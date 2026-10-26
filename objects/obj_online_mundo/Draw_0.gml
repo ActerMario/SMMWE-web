@@ -18,7 +18,8 @@ if (pantalla == "hub")
         draw_primitive_begin(pr_trianglestrip)
         for (var wx = 0; wx <= 384; wx += 8)
         {
-            draw_vertex(cx + wx, cy + ondas[o][0] + sin(wx * ondas[o][2] + ondas[o][3]) * ondas[o][1])
+            // Las ondas avanzan hacia la izquierda con el tiempo
+            draw_vertex(cx + wx, cy + ondas[o][0] + sin((wx + t * 25 * (o + 1)) * ondas[o][2] + ondas[o][3]) * ondas[o][1])
             draw_vertex(cx + wx, cy + 216)
         }
         draw_primitive_end()
@@ -26,7 +27,9 @@ if (pantalla == "hub")
     draw_set_alpha(1)
     for (var s = 0; s < 36; s++)
     {
-        var sx = (s * 97 + 13) mod 384, sy = (s * 61 + 7) mod 210
+        // Estrellas desplazándose hacia la izquierda (las lejanas más despacio)
+        var vel = ((s mod 3) + 1) * 6
+        var sx = ((s * 97 + 13 - t * vel) mod 384 + 384) mod 384, sy = (s * 61 + 7) mod 210
         draw_set_colour(((s mod 3) == 0) ? make_colour_rgb(255, 230, 120) : make_colour_rgb(90, 150, 200))
         draw_rectangle(cx + sx, cy + sy, cx + sx + ((s mod 5) == 0), cy + sy + ((s mod 5) == 0), false)
     }
@@ -59,9 +62,10 @@ if (pantalla == "hub")
 // Fondo: verde azulado + robots en mosaico (fondo de rm_niveles_mundiales)
 draw_set_color(col_teal)
 draw_rectangle(cx, cy, cx + 384, cy + 216, false)
-var desp_x = (current_time / 60) mod 50, desp_y = (current_time / 60) mod 40
-for (var bxx = -50; bxx < 384; bxx += 50)
-    for (var byy = -40; byy < 216; byy += 40)
+// Mosaico desplazándose de abajo a la derecha hacia arriba a la izquierda
+var desp_x = 50 - ((current_time / 35) mod 50), desp_y = 40 - ((current_time / 35) mod 40)
+for (var bxx = -50; bxx < 434; bxx += 50)
+    for (var byy = -40; byy < 256; byy += 40)
         draw_sprite(bg_nivelesmundiales, 0, cx + bxx + desp_x, cy + byy + desp_y)
 
 // --- Tarjetas de la lista ---

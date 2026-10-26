@@ -559,3 +559,13 @@ audio_sound_gain(scr_snd_starman(), val, 0)
 audio_sound_gain(scr_snd_switchsong(), val, 0)
 
 
+
+// Tecla "Restart": reinicia el nivel igual que "Volver a empezar" de la pausa
+if (canpause == 1 && room != rm_editor && room != rm_title && (!instance_exists(obj_player_goal_parent)) && (!instance_exists(obj_menu_pausa)) && keyboard_check_pressed(global.reiniciar))
+{
+    if (global.dsm == 0 || !instance_exists(obj_deadmario))
+    {
+        with (instance_create((camera_get_view_x(view_get_camera(0)) + 239), camera_get_view_y(view_get_camera(0)), obj_menu_pausa))
+            event_user(1)
+    }
+}

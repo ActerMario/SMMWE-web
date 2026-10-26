@@ -65,6 +65,10 @@ if file_exists((working_directory + "Settings_new.dat"))
 	file_text_readln(file)
     global.controller = real(file_text_read_string(file))
 	file_text_readln(file)
+    // Tecla "Restart" (no existe en ajustes antiguos)
+    var _r = file_text_eof(file) ? "" : file_text_read_string(file)
+    if (_r != "")
+        global.reiniciar = real(_r)
     audio_master_gain(global.audiomaster)
 }
 else

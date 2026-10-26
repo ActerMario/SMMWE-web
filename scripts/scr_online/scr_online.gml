@@ -141,7 +141,8 @@ function online_write_level(_file, _data) {
 // Envía usuario y contraseña de la ventana de inicio de sesión (obj_iname_control2)
 function online_send_credentials(_win, _path) {
 	var _u = instance_exists(obj_lun) ? string_trim(obj_lun.new_texto) : ""
-	var _p = instance_exists(obj_lp) ? obj_lp.new_texto : ""
+	// La ventana de inicio de sesión puede tener dos recuadros de contraseña (crear cuenta): se usa el primero
+	var _p = (variable_instance_exists(_win, "campo_clave") && instance_exists(_win.campo_clave)) ? _win.campo_clave.new_texto : (instance_exists(obj_lp) ? obj_lp.new_texto : "")
 	with (_win)
 	{
 		if (_u == "" || _p == "")

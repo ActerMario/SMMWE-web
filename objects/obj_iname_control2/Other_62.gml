@@ -4,7 +4,7 @@ req = -1
 var r = online_parse_response()
 if (r.ok)
 {
-    online_login_success(r.token, r.username, guardar_clave, instance_exists(obj_lp) ? obj_lp.new_texto : "")
+    online_login_success(r.token, r.username, guardar_clave, instance_exists(campo_clave) ? campo_clave.new_texto : "")
     audio_play_sound(snd_aceptar, 0, false)
     instance_destroy()
     // Desde el globo del menú de inicio se va al título; desde cualquier otro sitio te quedas donde estabas

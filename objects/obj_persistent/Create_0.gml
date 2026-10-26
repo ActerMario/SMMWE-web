@@ -9,6 +9,7 @@ port_y = 0
 prev_hspeeds = 0
 global.level_g = 0
 global.online_return = 0
+global.reiniciar = 82   // tecla "Restart" (R), como en SMM:WE 3.5.1
 global.init_DSM = 0
 global.vsync = 1
 global.DSM_2 = 0

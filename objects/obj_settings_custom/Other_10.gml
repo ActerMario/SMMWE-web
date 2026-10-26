@@ -1,44 +1,51 @@
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 60), (camera_get_view_y(view_get_camera(0)) + 41), obj_settings_controls))
+// Posiciones medidas sobre SMM:WE 3.5.1
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 78), (camera_get_view_y(view_get_camera(0)) + 51), obj_settings_controls))
 {
-    xx = 60
-    yy = 41
+    xx = 78
+    yy = 51
     key = 2
 }
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 200), (camera_get_view_y(view_get_camera(0)) + 41), obj_settings_controls))
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 24), (camera_get_view_y(view_get_camera(0)) + 92), obj_settings_controls))
 {
-    xx = 200
-    yy = 41
-    key = 3
-}
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 60), (camera_get_view_y(view_get_camera(0)) + 85), obj_settings_controls))
-{
-    xx = 60
-    yy = 85
+    xx = 24
+    yy = 92
     key = 4
 }
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 200), (camera_get_view_y(view_get_camera(0)) + 85), obj_settings_controls))
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 132), (camera_get_view_y(view_get_camera(0)) + 92), obj_settings_controls))
 {
-    xx = 200
-    yy = 85
+    xx = 132
+    yy = 92
     key = 5
 }
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 136), (camera_get_view_y(view_get_camera(0)) + 160), obj_settings_controls))
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 78), (camera_get_view_y(view_get_camera(0)) + 133), obj_settings_controls))
 {
-    xx = 136
-    yy = 160
-    key = 6
+    xx = 78
+    yy = 133
+    key = 3
 }
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 60), (camera_get_view_y(view_get_camera(0)) + 124), obj_settings_controls))
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 242), (camera_get_view_y(view_get_camera(0)) + 44), obj_settings_controls))
 {
-    xx = 60
-    yy = 124
+    xx = 242
+    yy = 44
     key = 1
 }
-with (instance_create((camera_get_view_x(view_get_camera(0)) + 200), (camera_get_view_y(view_get_camera(0)) + 124), obj_settings_controls))
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 242), (camera_get_view_y(view_get_camera(0)) + 76), obj_settings_controls))
 {
-    xx = 200
-    yy = 124
+    xx = 242
+    yy = 76
     key = 0
+}
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 242), (camera_get_view_y(view_get_camera(0)) + 108), obj_settings_controls))
+{
+    xx = 242
+    yy = 108
+    key = 6
+}
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 242), (camera_get_view_y(view_get_camera(0)) + 140), obj_settings_controls))
+{
+    xx = 242
+    yy = 140
+    key = 7
 }
 	global.keymod = 1
 	instance_create((camera_get_view_x(view_get_camera(0)) + 263), (camera_get_view_y(view_get_camera(0)) + 186), obj_button_settings_close2)

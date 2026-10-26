@@ -878,6 +878,8 @@
     {"id":{"name":"obj_bt_gb_publicar","path":"objects/obj_bt_gb_publicar/obj_bt_gb_publicar.yy",},},
     {"id":{"name":"obj_online_mundo","path":"objects/obj_online_mundo/obj_online_mundo.yy",},},
     {"id":{"name":"spr_gb_button_import","path":"sprites/spr_gb_button_import/spr_gb_button_import.yy",},},
+    {"id":{"name":"spr_controls_arrows","path":"sprites/spr_controls_arrows/spr_controls_arrows.yy",},},
+    {"id":{"name":"spr_controls_b2","path":"sprites/spr_controls_b2/spr_controls_b2.yy",},},
     {"id":{"name":"obj_btn_borrar_datos","path":"objects/obj_btn_borrar_datos/obj_btn_borrar_datos.yy",},},
     {"id":{"name":"obj_logo_c","path":"objects/obj_logo_c/obj_logo_c.yy",},},
     {"id":{"name":"obj_logo_game","path":"objects/obj_logo_game/obj_logo_game.yy",},},

@@ -21,6 +21,9 @@ switch key
 	case 6:
         set_keys(8, "Presiona Una Tecla...", 40)
         break
+    case 7:
+        set_keys(9, "Presiona Una Tecla...", 82)
+        break
 }
 
 

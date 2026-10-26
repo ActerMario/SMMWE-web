@@ -41,4 +41,4 @@ alarm[0] = 60
 
 
 // Botón de importar .swe (arriba a la izquierda, como en el 3.5.1)
-instance_create((camera_get_view_x(view_get_camera(0)) + 16), (camera_get_view_y(view_get_camera(0)) + 32), obj_btn_import)
+instance_create((camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 32), obj_btn_import)

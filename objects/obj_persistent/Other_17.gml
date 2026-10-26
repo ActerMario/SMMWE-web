@@ -44,6 +44,8 @@ file_text_write_string(file, string(real(global.hd)))
 file_text_writeln(file)
 file_text_write_string(file, string(real(global.controller)))
 file_text_writeln(file)
+file_text_write_string(file, string(real(global.reiniciar)))
+file_text_writeln(file)
 file_text_close(file)
 
 

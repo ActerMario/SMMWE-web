@@ -16,7 +16,7 @@
   "option_html5_icon":"${options_dir}/html5/fav.ico",
   "option_html5_index":"use_default",
   "option_html5_interpolate_pixels":false,
-  "option_html5_jsprepend":"(function(){var c='html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{cursor:none}';var a=function(){var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);var l=document.createElement('link');l.rel='icon';l.type='image/x-icon';l.href='favicon.ico?v=smmwe1';document.head.appendChild(l);};if(document.head){a();}else{document.addEventListener('DOMContentLoaded',a);}})();",
+  "option_html5_jsprepend":"(function(){var f=string_hash_to_newline;string_hash_to_newline=function(s){return f(typeof s=='string'?s:String(s));};})();(function(){var c='html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{cursor:none}';var a=function(){var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);var l=document.createElement('link');l.rel='icon';l.type='image/x-icon';l.href='favicon.ico?v=smmwe1';document.head.appendChild(l);};if(document.head){a();}else{document.addEventListener('DOMContentLoaded',a);}})();",
   "option_html5_loadingbar":"Use Default",
   "option_html5_localrunalert":false,
   "option_html5_outputdebugtoconsole":false,

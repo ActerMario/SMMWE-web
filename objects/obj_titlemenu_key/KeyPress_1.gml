@@ -34,6 +34,9 @@ if (ready == 1)
 			case 8:
                 global.saltar_spin = 40
                 break
+			case 9:
+                global.reiniciar = 82
+                break
         }
         
     }
@@ -74,6 +77,9 @@ if (ready == 1)
                 break
 			case 8:
                 global.saltar_spin = newKey
+                break
+			case 9:
+                global.reiniciar = newKey
                 break
         }
         
