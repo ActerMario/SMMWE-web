@@ -4,13 +4,13 @@ if shock_enabled
 {
     shader_set(shd_shockwave)
     var_time_var += 0.03
+    shader_set_uniform_f(uni_time, var_time_var)
+    shader_set_uniform_f(uni_mouse_pos, var_mouse_pos_x, var_mouse_pos_y)
+    shader_set_uniform_f(uni_resolution, var_resolution_x, var_resolution_y)
+    shader_set_uniform_f(uni_shock_amplitude, var_shock_amplitude)
+    shader_set_uniform_f(uni_shock_refraction, var_shock_refraction)
+    shader_set_uniform_f(uni_shock_width, var_shock_width)
 }
-shader_set_uniform_f(uni_time, var_time_var)
-shader_set_uniform_f(uni_mouse_pos, var_mouse_pos_x, var_mouse_pos_y)
-shader_set_uniform_f(uni_resolution, var_resolution_x, var_resolution_y)
-shader_set_uniform_f(uni_shock_amplitude, var_shock_amplitude)
-shader_set_uniform_f(uni_shock_refraction, var_shock_refraction)
-shader_set_uniform_f(uni_shock_width, var_shock_width)
 draw_surface_stretched(application_surface, 0, port_y, (global.gw * (filter + 1)), (global.gh * (filter + 1)))
 shader_reset()
 gpu_set_blendenable(1)

@@ -1,4 +1,5 @@
 #define _YY_GLSLES_ 1
+precision mediump float;
 varying vec2 v_texcoord;
 
 uniform float time;

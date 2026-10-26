@@ -1,0 +1,55 @@
+/// @description Entrada (Begin Step: antes que los eventos de ratón del resto)
+var cx = camera_get_view_x(view_get_camera(0))
+var cy = camera_get_view_y(view_get_camera(0))
+var mxv = mouse_x - cx
+var myv = mouse_y - cy
+var dentro = function(_x, _y, _x1, _y1, _w, _h) { return (_x >= _x1 && _y >= _y1 && _x < _x1 + _w && _y < _y1 + _h); }
+
+// Solo en el menú de inicio (Jugar, redes sociales...)
+var en_titulo = instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)
+visible = en_titulo || confirmando
+if (!visible)
+    exit
+
+if (!confirmando)
+{
+    hover = dentro(mxv, myv, bx, by, bw, bh) ? 1 : 0
+    // Pulsar o soltar: según el navegador, un clic muy rápido solo deja uno de los dos estados
+    if (hover == 1 && (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)))
+    {
+        audio_play_sound(snd_abrir_menu, 0, false)
+        confirmando = true
+        esperar_soltar = mouse_check_button(mb_left)
+        mouse_clear(mb_left)
+    }
+    exit
+}
+
+// Ignora el "soltar" del mismo clic que abrió la advertencia
+if (esperar_soltar)
+{
+    if (!mouse_check_button(mb_left))
+        esperar_soltar = false
+    io_clear()
+    exit
+}
+
+hover = 0
+if dentro(mxv, myv, sx, oy, ow, oh) hover = 2
+else if dentro(mxv, myv, nx, oy, ow, oh) hover = 3
+
+var pulsado = mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)
+if ((pulsado && hover == 3) || keyboard_check_pressed(vk_escape))
+{
+    audio_play_sound(snd_back, 0, false)
+    confirmando = false
+}
+else if (pulsado && hover == 2)
+{
+    audio_stop_all()
+    scr_borrar_datos()
+    game_restart()
+    exit
+}
+// Mientras la advertencia está abierta, nadie más recibe teclado ni ratón
+io_clear()

@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "init_shockwave",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Misc",
-    "path": "folders/Scripts/Misc.yy",
+  "$GMScript":"v1",
+  "%Name":"init_shockwave",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"init_shockwave",
+  "parent":{
+    "name":"Misc",
+    "path":"folders/Scripts/Misc.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

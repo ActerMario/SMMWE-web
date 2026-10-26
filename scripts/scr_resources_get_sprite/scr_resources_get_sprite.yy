@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_resources_get_sprite",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Sprites",
-    "path": "folders/Scripts/Sprites.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_resources_get_sprite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_resources_get_sprite",
+  "parent":{
+    "name":"Sprites",
+    "path":"folders/Scripts/Sprites.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

@@ -1,5 +1,5 @@
 function scr_load() {
-	var file = file_text_open_read("dsm_342.dat")
+	var file = file_text_open_read((working_directory + "dsm_342.dat"))
 	global.lives = real(base64_decode(file_text_read_string(file)))
 	file_text_readln(file)
 	global.completed_levels = real(base64_decode(file_text_read_string(file)))

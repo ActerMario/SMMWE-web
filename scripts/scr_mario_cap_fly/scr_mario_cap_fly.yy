@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_mario_cap_fly",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Mario",
-    "path": "folders/Scripts/Mario.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_mario_cap_fly",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_mario_cap_fly",
+  "parent":{
+    "name":"Mario",
+    "path":"folders/Scripts/Mario.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

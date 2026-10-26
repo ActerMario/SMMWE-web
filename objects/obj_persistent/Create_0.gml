@@ -109,8 +109,18 @@ global.showfps = 0
 scr_init_globals()
 global.gw = 384
 global.gh = 216
-global.font_google_legacy = font_add("font_as.ttf", 12, 0, 0, 32, 128)
-global.font_google = font_add("fontcjk.ttf", 12, 0, 0, 32, 128)
+if IS_WEB
+{
+    // font_add() con TTF no dibuja nada con WebGL en HTML5: usamos las fuentes del juego ya rasterizadas
+    global.font_google_legacy = fnt_web_legacy
+    global.font_google = fnt_web_main
+    window_set_cursor(cr_none)
+}
+else
+{
+    global.font_google_legacy = font_add("font_as.ttf", 12, 0, 0, 32, 128)
+    global.font_google = font_add("fontcjk.ttf", 12, 0, 0, 32, 128)
+}
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2024 | OpenWE" // 

@@ -20,7 +20,7 @@ else
 	sleep_tm = 10
 if file_exists((working_directory + "Settings_new.dat"))
 {
-    file = file_text_open_read("Settings_new.dat")
+    file = file_text_open_read((working_directory + "Settings_new.dat"))
     fullscreen = real(file_text_read_string(file))
     file_text_readln(file)
     filter = real(file_text_read_string(file))

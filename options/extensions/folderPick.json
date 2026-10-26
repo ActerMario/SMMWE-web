@@ -1,5 +1,4 @@
 {
-  "resourceType": "GMExtensionConfigSet",
-  "configurables": {},
-  "resourceVersion": "1.0"
+  "$GMExtensionConfigSet": "GMExtensionConfigSet",
+  "configurables": {}
 }

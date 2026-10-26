@@ -45,6 +45,10 @@ function __background_set_internal(argument0, argument1, argument2, argument3) {
 		case e__BG.Visible: layer_set_visible(__layerid, __val); layer_background_visible(__backid, __val); break;	
 		case e__BG.Index: 		
 			layer_background_change(__backid, __val);  
+			// La capa "Compatibility_Colour" comparte profundidad con el fondo; en HTML5 se dibuja
+			// encima y lo tapa. Adelantamos el fondo un paso para que el orden no dependa del runner.
+			if (!__isfore && layer_get_depth(__layerid) >= 16777216)
+				layer_depth(__layerid, 16777215);
 			// RK :: if we are setting a sprite then set the background colour to white so it is blending correctly
 			if (sprite_exists(__val)) { 
 				layer_background_blend(__backid, c_white ); 

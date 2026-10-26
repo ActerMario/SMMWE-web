@@ -1,3 +1,5 @@
+if IS_WEB
+    web_fit_window()
 if (global.pp == 0)
 {
 	if global.controller == 1{

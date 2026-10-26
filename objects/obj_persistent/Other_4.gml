@@ -1,3 +1,4 @@
+web_fix_background_layers()
 view_set_visible(0, true)
 view_enabled = true
 view_set_wport(0, (global.gw * 2))

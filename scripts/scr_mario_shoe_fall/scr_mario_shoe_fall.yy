@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_mario_shoe_fall",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Mario",
-    "path": "folders/Scripts/Mario.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_mario_shoe_fall",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_mario_shoe_fall",
+  "parent":{
+    "name":"Mario",
+    "path":"folders/Scripts/Mario.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_swim",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Sounds",
-    "path": "folders/Scripts/Sounds.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_swim",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_swim",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Scripts/Sounds.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

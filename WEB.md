@@ -2,20 +2,30 @@
 
 ## Compilar
 
-1. Instala **GameMaker IDE 2023.11.1.129** (la versión con la que está guardado el proyecto).
-2. Abre `SMM_WE.yyp`.
-3. En el selector de target elige **HTML5** → *Default* y descarga el runtime si lo pide.
-4. **Run** para probar en el navegador, o **Create Executable** → *Package as Zip* para obtener la carpeta `html5game` + `index.html`.
-5. Sube el contenido a cualquier hosting estático (GitHub Pages, itch.io, Netlify…). Tiene que servirse por HTTP; abrir `index.html` con doble clic no funciona.
+1. Instala **GameMaker LTS 2026** (el proyecto ya está convertido a su formato) e inicia sesión.
+2. Abre `SMM_WE.yyp`, elige el destino **HTML5** y descarga el módulo si lo pide.
+3. **Run** para probar, o **Create Executable** para obtener `index.html` + `html5game/`.
+4. Súbelo a cualquier hosting estático (GitHub Pages, itch.io, Netlify…). Tiene que servirse por HTTP; abrir `index.html` con doble clic no funciona.
+
+Para probar en local, usa un servidor que aguante archivos grandes (algunas texturas pesan ~6 MB). En Windows, el `python -m http.server` de serie corta las respuestas grandes; el de Java funciona bien:
+
+```
+jwebserver -p 8766 -b 127.0.0.1 -d build/html5
+```
 
 ## Qué cambia respecto a la versión de escritorio
 
-- `IS_WEB` (en `scripts/scr_web`) detecta que se ejecuta en navegador.
-- Los niveles y ajustes se guardan en el `localStorage` del navegador (carpeta virtual `Niveles/`).
-- Como `file_find_*` no existe en HTML5, Guardabot lista los niveles a partir de un índice (`levels_index.txt`) que se actualiza al guardar y borrar.
-- Discord Rich Presence (NekoPresence), los permisos de Android y `network_resolve` se desactivan en web.
+- `IS_WEB` (en `scripts/scr_web`) detecta que se ejecuta en navegador; el comportamiento de escritorio no cambia.
+- **Fuentes:** `font_add()` con TTF no dibuja nada con WebGL en HTML5, así que en web se usan `fnt_web_main` y `fnt_web_legacy`, generadas a partir de `fontcjk.ttf` y `font_as.ttf` (latín + los caracteres chinos que usan los textos del juego).
+- **Guardado:** niveles y ajustes van al `localStorage` del navegador (carpeta virtual `Niveles/`). Como `file_find_*` no existe en HTML5, Guardabot usa un índice (`levels_index.txt`).
+- **Pantalla:** el lienzo se ajusta a la ventana manteniendo 16:9 (`web_fit_window`) y se oculta el cursor del sistema.
+- **Fondos:** las capas `Compatibility_Background_*` se adelantan un paso sobre `Compatibility_Colour`, que en HTML5 las tapaba.
+- **Enlaces** externos se abren en otra pestaña.
+- Desactivado en web: Discord Rich Presence (NekoPresence), permisos de Android y `network_resolve`.
+- Menú de inicio: botón **Borrar datos** (papelera junto a las redes sociales) con confirmación; borra ajustes, progreso y niveles y reinicia.
 
 ## Limitaciones conocidas
 
-- Los niveles viven en el navegador: borrar los datos del sitio los elimina y no se pueden importar ni exportar `.swe` todavía.
-- Rendimiento: el runner HTML5 es más lento que el de escritorio; si va justo, prueba el target **GX.games** (WebAssembly).
+- Los niveles viven en el navegador: borrar los datos del sitio los elimina y aún no se pueden importar/exportar `.swe`.
+- Sin online (igual que OpenWE de escritorio).
+- Textos en chino: solo están los caracteres que ya usa el juego.

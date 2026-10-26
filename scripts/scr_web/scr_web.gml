@@ -75,3 +75,49 @@ function web_file_delete(_filename) {
 	file_delete(_filename)
 	web_index_remove(_filename)
 }
+
+// Borra ajustes, progreso y niveles guardados (botón "Borrar datos" del título).
+function scr_borrar_datos() {
+	file_delete(working_directory + "Settings_new.dat")
+	file_delete(working_directory + "dsm_342.dat")
+	var _niveles = ds_list_create()
+	if IS_WEB
+		web_index_list(global.directorio, _niveles)
+	else
+	{
+		for (var _f = file_find_first((global.directorio + "*.swe"), 0); _f != ""; _f = file_find_next())
+			ds_list_add(_niveles, _f)
+		file_find_close()
+	}
+	for (var i = 0; i < ds_list_size(_niveles); i++)
+		file_delete(global.directorio + _niveles[| i])
+	ds_list_destroy(_niveles)
+	if IS_WEB
+		file_delete(WEB_LEVEL_INDEX)
+}
+
+// En las salas convertidas de GMS1, "Compatibility_Colour" y "Compatibility_Background_N" comparten
+// profundidad. El runner de escritorio dibuja el fondo encima, pero HTML5 no; lo forzamos.
+function web_fix_background_layers() {
+	var _capas = layer_get_all()
+	for (var i = 0; i < array_length(_capas); i++)
+	{
+		var _nombre = layer_get_name(_capas[i])
+		if (string_pos("Compatibility_Background_", _nombre) == 1 && layer_get_depth(_capas[i]) >= 16777216)
+			layer_depth(_capas[i], 16777215)
+	}
+}
+
+// Hace que el lienzo ocupe toda la ventana del navegador manteniendo 16:9.
+// El tamaño de la GUI no cambia (lo fija event_user(1)), así que todo se escala solo.
+function web_fit_window() {
+	var _bw = browser_width
+	var _bh = browser_height
+	if (_bw <= 0 || _bh <= 0)
+		return;
+	var _s = min(_bw / global.gw, _bh / global.gh)
+	var _w = floor(global.gw * _s)
+	var _h = floor(global.gh * _s)
+	if (window_get_width() != _w || window_get_height() != _h)
+		window_set_size(_w, _h)
+}

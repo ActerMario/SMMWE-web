@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_NSMBU_jump3",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "marioU",
-    "path": "folders/Scripts/marioU.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_NSMBU_jump3",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_NSMBU_jump3",
+  "parent":{
+    "name":"marioU",
+    "path":"folders/Scripts/marioU.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

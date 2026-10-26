@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_snd_editor_mountain",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Editor Music",
-    "path": "folders/Scripts/Music/Editor Music.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_snd_editor_mountain",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_snd_editor_mountain",
+  "parent":{
+    "name":"Editor Music",
+    "path":"folders/Scripts/Music/Editor Music.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

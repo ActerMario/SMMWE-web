@@ -46,3 +46,5 @@ cont_panel_creator = 0
 anim_bottom = 0
 cont_panel_bottom = 0
 copy = 1
+// El cursor del juego siempre por encima de botones y menús
+depth = -15000
