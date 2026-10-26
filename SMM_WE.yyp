@@ -5848,6 +5848,7 @@
     {"id":{"name":"string_make_width","path":"scripts/string_make_width/string_make_width.yy",},},
     {"id":{"name":"turn_towards_direction","path":"scripts/turn_towards_direction/turn_towards_direction.yy",},},
     {"id":{"name":"has_internet","path":"scripts/has_internet/has_internet.yy",},},
+    {"id":{"name":"scr_web","path":"scripts/scr_web/scr_web.yy",},},
     {"id":{"name":"string_split2","path":"scripts/string_split2/string_split2.yy",},},
     {"id":{"name":"draw_circle_colour_precise","path":"scripts/draw_circle_colour_precise/draw_circle_colour_precise.yy",},},
     {"id":{"name":"spr_SMB_goomba_float_b","path":"sprites/spr_SMB_goomba_float_b/spr_SMB_goomba_float_b.yy",},},

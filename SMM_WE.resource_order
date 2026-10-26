@@ -5378,6 +5378,7 @@
     {"name":"string_make_width","order":6,"path":"scripts/string_make_width/string_make_width.yy",},
     {"name":"turn_towards_direction","order":7,"path":"scripts/turn_towards_direction/turn_towards_direction.yy",},
     {"name":"has_internet","order":8,"path":"scripts/has_internet/has_internet.yy",},
+    {"name":"scr_web","order":9,"path":"scripts/scr_web/scr_web.yy",},
     {"name":"string_split2","order":9,"path":"scripts/string_split2/string_split2.yy",},
     {"name":"draw_circle_colour_precise","order":10,"path":"scripts/draw_circle_colour_precise/draw_circle_colour_precise.yy",},
     {"name":"spr_SMB_goomba_float_b","order":155,"path":"sprites/spr_SMB_goomba_float_b/spr_SMB_goomba_float_b.yy",},

@@ -26,6 +26,9 @@ else if global.idioma = 4
 else
 	gb_head = spr_guardabot_head
 gb_text_level = scr_language(172)
+if IS_WEB
+    web_index_list(global.directorio, my_list)
+else
 for (fname = file_find_first((global.directorio + "*.swe"), 0); fname != ""; fname = file_find_next())
     ds_list_add(my_list, fname)
 cantidad = string(ds_list_size(my_list))

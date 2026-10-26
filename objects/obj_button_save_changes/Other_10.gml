@@ -1,4 +1,8 @@
-if (os_type != os_android)
+if (IS_WEB)
+{
+    // localStorage: no hay carpetas que crear
+}
+else if (os_type != os_android)
 {
     if (!directory_exists(global.directorio))
         directory_create(global.directorio)

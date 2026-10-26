@@ -1,4 +1,4 @@
-if (os_type != os_android)
+if (os_type != os_android && !IS_WEB)
 {
 	np_update();
 	game_end();

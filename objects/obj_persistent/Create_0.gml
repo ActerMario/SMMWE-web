@@ -126,7 +126,14 @@ global.time_digits = font_add_sprite_ext(spr_numbers_time, "0123456789", 0, 0)
 global.time_digits_white = font_add_sprite_ext(spr_numbers_time_white, "0123456789", 0, 0)
 global.numbers_lives = font_add_sprite_ext(spr_numbers_lives, "0123456789", 0, 0)
 directorio_temp = ""
-if (os_type == os_android)
+if IS_WEB
+{
+    // En navegador los archivos van a localStorage; solo usamos prefijos de nombre.
+    global.directorio_temp = "Niveles/"
+    global.directorio = "Niveles/"
+    global.directorio_temporal = "temp/"
+}
+else if (os_type == os_android)
 {
     global.directorio_temp = getDire1("SMM_WE")
     global.directorio = (global.directorio_temp + "/")
