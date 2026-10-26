@@ -25,11 +25,7 @@
             exit
         else
         {
-            global.my2 = 0
-            global.my3 = -1
-            global.my4 = -1
-            global.my5 = 0
-            global.my6 = -1
+            online_logout()
             room_goto(rm_title)
         }
     }

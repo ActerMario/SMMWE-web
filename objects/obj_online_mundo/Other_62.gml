@@ -1,0 +1,79 @@
+/// @description Respuestas del servidor
+var _id = async_load[? "id"]
+if (async_load[? "status"] == 1)
+    exit
+
+if (_id == req_lista)
+{
+    req_lista = -1
+    cargando = false
+    var r = online_parse_response()
+    if (r.ok)
+    {
+        niveles = r.levels
+        paginas = r.pages
+    }
+    else
+        mensaje = online_error_text(r.error)
+}
+else if (_id == req_nivel)
+{
+    // Búsqueda por ID: abre directamente la ficha
+    req_nivel = -1
+    cargando = false
+    var r = online_parse_response()
+    if (r.ok)
+    {
+        sel = r
+        volver_a = "busqueda"
+        pantalla = "detalle"
+    }
+    else
+    {
+        audio_play_sound(snd_wrong, 0, false)
+        scr_toast(1, online_error_text(r.error))
+    }
+}
+else if (_id == req_datos)
+{
+    req_datos = -1
+    var r = online_parse_response()
+    if (!r.ok)
+    {
+        scr_toast(1, online_error_text(r.error))
+        exit
+    }
+    if (!IS_WEB && !directory_exists(global.directorio))
+        directory_create(global.directorio)
+    if (accion_datos == "jugar")
+    {
+        online_write_level(global.directorio + ONLINE_TMP_LEVEL, r.data)
+        global.levelguardabot = ONLINE_TMP_LEVEL
+        global.level_g = 1
+        global.online_return = 1
+        // Modo Niveles Mundiales de OpenWE: obj_mariostart muestra la presentación y la pausa los datos
+        global.nm_play = 1
+        global.level_name = sel.name
+        global.author = sel.author
+        global.level_id = sel.code
+        global.number_like = 0
+        global.intentos = string(sel.plays)
+        global.tag1_pub = nombre_etiqueta(sel.tag1)
+        global.tag2_pub = nombre_etiqueta(sel.tag2)
+        global.record = "0"
+        global.style_course = sel.style
+        room_goto(rm_guardabot_play)
+    }
+    else
+    {
+        var _nombre = ""
+        for (var i = 1; i <= string_length(sel.name); i++)
+        {
+            var _c = string_char_at(sel.name, i)
+            _nombre += (string_pos(_c, "\/:*?\"<>|") > 0) ? "_" : _c
+        }
+        SaveStringToFile(global.directorio + _nombre + " (" + sel.code + ").swe", r.data)
+        audio_play_sound(snd_1up, 0, false)
+        scr_toast(1, txt.descargado)
+    }
+}

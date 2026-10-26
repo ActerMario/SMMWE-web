@@ -26,7 +26,7 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             alarm[1] = 15
             break
         case 1:
-            if (global.my1 == 0 || global.my2 == 0 || global.my3 == -1 || global.my4 == -1 || global.my5 == 0 || global.my6 == -1)
+            if (!online_logged_in())
             {
                 if instance_exists(obj_cursor)
                     obj_cursor.active_menu = 0
@@ -35,10 +35,15 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             }
             else
             {
+                // Desafío Super Mario: el modo no está en OpenWE
+                press = 1
+                if instance_exists(obj_cursor)
+                    obj_cursor.active_menu = 0
+                scr_toast(1, (global.idioma == 0) ? "Próximamente" : "Coming soon")
             }
             break
         case 2:
-            if (global.my1 == 0 || global.my2 == 0 || global.my3 == -1 || global.my4 == -1 || global.my5 == 0 || global.my6 == -1)
+            if (!online_logged_in())
             {
                 if instance_exists(obj_cursor)
                     obj_cursor.active_menu = 0
@@ -47,6 +52,9 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             }
             else
             {
+                audio_play_sound(snd_modo_historia, 0, false)
+                sprite_index = spr_buttons_plays_press
+                alarm[1] = 15
             }
             break
         case 3:

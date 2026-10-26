@@ -27,18 +27,18 @@ else
 
 if (room == rm_title)
 {
-    draw_sprite(sprite_index, image_index, camera_get_view_x(view_get_camera(0)) + 112, camera_get_view_y(view_get_camera(0)) + 141);
+    draw_sprite(sprite_index, image_index, camera_get_view_x(view_get_camera(0)) + 112, camera_get_view_y(view_get_camera(0)) + posy);
 
     if (effect_hover == 1)
     {
         anim += 0.3;
-        scr_anim_hover(camera_get_view_x(view_get_camera(0)) + 112, camera_get_view_y(view_get_camera(0)) + 141, anim, 2);
+        scr_anim_hover(camera_get_view_x(view_get_camera(0)) + 112, camera_get_view_y(view_get_camera(0)) + posy, anim, 2);
     }
 
     draw_set_font(global.font_google);
     draw_set_color(c_color);
     draw_set_halign(fa_center);
-    draw_text(camera_get_view_x(view_get_camera(0)) + 112 + 81 + string_width(text), camera_get_view_y(view_get_camera(0)) + 141 + 7.75, scr_language(text));
+    draw_text(camera_get_view_x(view_get_camera(0)) + 112 + 81 + string_width(text), camera_get_view_y(view_get_camera(0)) + posy + 7.75, scr_language(text));
 }
 else
 {

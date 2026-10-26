@@ -102,6 +102,9 @@ else
 instance_create((camera_get_view_x(view_get_camera(0)) + 8), (camera_get_view_y(view_get_camera(0)) + 191), obj_selecting_fps)
 instance_create((camera_get_view_x(view_get_camera(0)) + 39), (camera_get_view_y(view_get_camera(0)) + 191), obj_button_creditos)
 instance_create_depth((camera_get_view_x(view_get_camera(0)) + 102), (camera_get_view_y(view_get_camera(0)) + 191),-19, obj_vsync)
+// Botón "Borrar datos" al lado de VSYNC
+if (!instance_exists(obj_btn_borrar_datos))
+    instance_create_depth(0, 0, -10000, obj_btn_borrar_datos)
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 51), obj_selecting_player))
 {
     value = 0

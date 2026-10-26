@@ -1,0 +1,6 @@
+draw_sprite(spr_bt_publicar, (req != -1) ? 2 : (hover ? 1 : 0), x, y)
+draw_set_font(global.font_google)
+draw_set_halign(fa_center); draw_set_valign(fa_middle)
+draw_set_color(hover ? c_white : make_colour_rgb(29, 42, 67))
+draw_text(x + 26, y + 10, texto)
+draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white)

@@ -80,6 +80,8 @@ function web_file_delete(_filename) {
 function scr_borrar_datos() {
 	file_delete(working_directory + "Settings_new.dat")
 	file_delete(working_directory + "dsm_342.dat")
+	file_delete(working_directory + "online_session.dat")
+	file_delete(global.directorio + "_online_tmp.swe")
 	var _niveles = ds_list_create()
 	if IS_WEB
 		web_index_list(global.directorio, _niveles)

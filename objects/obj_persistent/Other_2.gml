@@ -83,6 +83,9 @@ else
     global.pause = 32
     global.w_scale = 1
 }
+// Sesión del servidor online propio guardada en una partida anterior
+online_load_session()
+online_apply_session()
 alarm[5] = 1
 audio_play_sound(snd_coin, 0, false)
 alarm[4] = 260

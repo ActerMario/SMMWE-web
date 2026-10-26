@@ -19,3 +19,8 @@ mw = 232; mh = 96
 mx = (384 - mw) div 2; my = (216 - mh) div 2
 ow = 48; oh = 16
 sx = mx + mw div 2 - ow - 6; nx = mx + mw div 2 + 6; oy = my + mh - oh - 8
+
+// En Ajustes: botón pequeño al lado de VSYNC (spr_settings_minibutton, 27x19)
+abx = 133; aby = 191; abw = 27; abh = 19
+anim_h = 0
+en_ajustes = false

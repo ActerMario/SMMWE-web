@@ -137,3 +137,6 @@ if file_exists((global.directorio + global.levelguardabot))
     global.tag2_pub = text[global.etiqueta2_temp]
 	
 }
+
+// Publicar en el servidor online propio
+instance_create_depth((camera_get_view_x(view_get_camera(0)) + 240), (camera_get_view_y(view_get_camera(0)) + 151), -7, obj_bt_gb_publicar)

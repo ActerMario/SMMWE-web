@@ -11,7 +11,30 @@ var caja = function(_x, _y, _w, _h, _col, _alpha) {
     draw_set_alpha(1)
 }
 
-if (!confirmando)
+if (!confirmando && en_ajustes)
+{
+    // Mismo estilo que FPS / CRÉDITOS / VSYNC
+    var ax = cx + abx, ay = cy + aby
+    draw_sprite(spr_settings_minibutton, 0, ax, ay)
+    var c_icono = make_colour_rgb(89, 15, 16)
+    draw_set_color(c_icono)
+    draw_rectangle(ax + 12, ay + 3, ax + 15, ay + 3, false)
+    draw_rectangle(ax + 8, ay + 4, ax + 19, ay + 5, false)
+    draw_rectangle(ax + 9, ay + 7, ax + 18, ay + 15, false)
+    draw_set_color(c_white)
+    draw_rectangle(ax + 11, ay + 8, ax + 11, ay + 14, false)
+    draw_rectangle(ax + 14, ay + 8, ax + 14, ay + 14, false)
+    draw_rectangle(ax + 16, ay + 8, ax + 16, ay + 14, false)
+    if (hover == 1)
+    {
+        anim_h += 0.3
+        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax, ay, 1, 1, 0, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax + abw, ay, 1, 1, 270, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax, ay + abh - 2, 1, 1, 90, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax + abw, ay + abh - 2, 1, 1, 180, c_white, 1)
+    }
+}
+else if (!confirmando)
 {
     var x0 = cx + bx, y0 = cy + by
     if (hover == 1)

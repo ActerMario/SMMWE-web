@@ -39,5 +39,10 @@ else
     instance_create(0, 0, obj_cursor)
     instance_create((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 189), obj_version)
     instance_create_depth(0, 0, -10000, obj_btn_borrar_datos)
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 352), (camera_get_view_y(view_get_camera(0)) + 15), obj_settings_button))
+    {
+        image_index = 2
+        image_blend = make_color_rgb(150, 150, 150)
+    }
 	}
 

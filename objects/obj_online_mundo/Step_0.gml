@@ -1,0 +1,229 @@
+// El menú principal (botón amarillo) bloquea esta pantalla mientras está abierto, y también el
+// paso en que se cierra: su botón de cerrar está encima del amarillo y ese clic lo volvería a abrir
+var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
+if (_bloqueo || bloqueado_antes)
+{
+    bloqueado_antes = _bloqueo
+    exit
+}
+
+var cx = camera_get_view_x(view_get_camera(0))
+var cy = camera_get_view_y(view_get_camera(0))
+var mx = mouse_x - cx, my = mouse_y - cy
+var clic = mouse_check_button_pressed(mb_left)
+
+// --- Escritura en campos de texto (búsqueda e identificador) ---
+if (foco != "")
+{
+    if (keyboard_check_pressed(vk_space) && foco == "id")
+    {
+        // Como en el original: espacio pega lo copiado
+        keyboard_string = string_replace_all(keyboard_string, " ", "")
+        if clipboard_has_text()
+            keyboard_string += string_trim(clipboard_get_text())
+    }
+    var _max = (foco == "id") ? 16 : 32
+    var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
+    keyboard_string = _t
+    if (foco == "nombre") f_nombre = _t
+    else if (foco == "creador") f_creador = _t
+    else id_texto = string_upper(_t)
+}
+
+// --- Ventana IDENTIFICADOR ---
+if (popup_id)
+{
+    var _ok = keyboard_check_pressed(vk_enter)
+    if (clic)
+    {
+        if dentro(mx, my, 358, 11, 15, 15) { popup_id = false; foco = ""; audio_play_sound(snd_back, 0, false) }
+        else if dentro(mx, my, 254, 72, 21, 18) _ok = true
+        else if dentro(mx, my, 107, 72, 146, 18) { foco = "id"; keyboard_string = id_texto }
+    }
+    if keyboard_check_pressed(vk_escape) { popup_id = false; foco = "" }
+    if (_ok && id_texto != "")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        popup_id = false
+        foco = ""
+        pestana = 3
+        abrir_por_id(id_texto)
+    }
+    exit
+}
+
+// --- Menú de Niveles Mundiales ---
+if (pantalla == "hub")
+{
+    if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
+    if (!clic) exit
+    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 54, 58, 128, 38) { audio_play_sound(snd_aceptar, 0, false); cambiar_pestana(0); exit }
+    if (dentro(mx, my, 191, 58, 128, 38) || dentro(mx, my, 191, 157, 128, 38))
+    {
+        audio_play_sound(snd_wrong, 0, false)
+        scr_toast(1, txt.pronto)
+        exit
+    }
+    exit
+}
+
+// --- Cabecera, pestañas y columna izquierda (lista, búsqueda y ficha) ---
+if (keyboard_check_pressed(vk_escape))
+{
+    audio_play_sound(snd_back, 0, false)
+    if (pantalla == "detalle") pantalla = volver_a
+    else pantalla = "hub"
+    foco = ""
+    exit
+}
+var rueda = mouse_wheel_down() - mouse_wheel_up()
+if (pantalla == "busqueda" && rueda != 0)
+    form_scroll = clamp(form_scroll + rueda * 20, 0, form_scroll_max)
+if (pantalla == "lista" && rueda != 0)
+    scroll = clamp(scroll + rueda * 27, 0, max(0, array_length(niveles) * card_paso - 160))
+
+if (!clic) exit
+
+if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+// Volver
+if dentro(mx, my, 5, 185, 23, 23)
+{
+    audio_play_sound(snd_back, 0, false)
+    if (pantalla == "detalle") pantalla = volver_a
+    else pantalla = "hub"
+    foco = ""
+    exit
+}
+// Pestañas
+for (var t = 0; t < 4; t++)
+{
+    if dentro(mx, my, t * 86, 30, 85, 18)
+    {
+        audio_play_sound(snd_select_guardabot, 0, false)
+        foco = ""
+        cambiar_pestana(t)
+        exit
+    }
+}
+if dentro(mx, my, 344, 30, 40, 18)
+{
+    audio_play_sound(snd_select_guardabot, 0, false)
+    if online_logged_in() cambiar_pestana(4)
+    exit
+}
+// Paginación
+if (pantalla == "lista")
+{
+    if dentro(mx, my, 258, 9, 21, 12) && pagina > 0 { pagina = 0; pedir_lista(); exit }
+    if dentro(mx, my, 279, 9, 21, 12) && pagina > 0 { pagina -= 1; pedir_lista(); exit }
+    if dentro(mx, my, 321, 9, 21, 12) && pagina < paginas - 1 { pagina += 1; pedir_lista(); exit }
+}
+// Columna izquierda: ID y recargar / buscar
+if dentro(mx, my, 0, 96, 29, 34)
+{
+    audio_play_sound(snd_abrir_menu, 0, false)
+    popup_id = true
+    id_texto = ""
+    foco = "id"
+    keyboard_string = ""
+    exit
+}
+if dentro(mx, my, 0, 136, 29, 34)
+{
+    audio_play_sound(snd_select_guardabot, 0, false)
+    foco = ""
+    if (pantalla == "busqueda") { pagina = 0; pantalla = "lista"; pedir_lista() }
+    else if (pantalla == "lista") pedir_lista()
+    exit
+}
+
+// --- Lista: abrir un nivel ---
+if (pantalla == "lista")
+{
+    for (var i = 0; i < array_length(niveles); i++)
+    {
+        var yy = card_y0 + i * card_paso - scroll
+        if (yy + 51 > 48 && dentro(mx, my, card_x, yy, 252, 51) && my > 48)
+        {
+            audio_play_sound(snd_aceptar, 0, false)
+            sel = niveles[i]
+            volver_a = "lista"
+            pantalla = "detalle"
+            exit
+        }
+    }
+    exit
+}
+
+// --- Búsqueda: campos, selectores y etiquetas (todo se desplaza con form_scroll) ---
+if (pantalla == "busqueda")
+{
+    foco = ""
+    if (my < 48) exit
+    var sc = form_scroll
+    if dentro(mx, my, 42, 68 - sc, 146, 18) { foco = "nombre"; keyboard_string = f_nombre; exit }
+    if dentro(mx, my, 208, 68 - sc, 146, 18) { foco = "creador"; keyboard_string = f_creador; exit }
+    for (var f = 0; f < array_length(filtros); f++)
+    {
+        var fl = filtros[f], fy = fl.y - sc, d = 0
+        if dentro(mx, my, fl.x, fy, 16, 18) d = -1
+        else if dentro(mx, my, fl.x + 130, fy, 16, 18) d = 1
+        if (d != 0)
+        {
+            var nuevo = clamp(fl.valor + d, 0, array_length(fl.opciones) - 1)
+            if (nuevo != fl.valor) { fl.valor = nuevo; audio_play_sound(snd_select_guardabot, 0, false) }
+            exit
+        }
+    }
+    // Etiquetas: 3 columnas x 5 filas
+    for (var e = 0; e < 15; e++)
+    {
+        var ex = [56, 150, 244][e mod 3], ey = 264 + (e div 3) * 20 - sc
+        if dentro(mx, my, ex, ey, 88, 15)
+        {
+            var pos = array_get_index(etiquetas_sel, e)
+            if (pos >= 0)
+                array_delete(etiquetas_sel, pos, 1)
+            else if (array_length(etiquetas_sel) < 2)
+                array_push(etiquetas_sel, e)
+            else
+                exit   // con 2 elegidas, las demás están bloqueadas
+            audio_play_sound(snd_select_guardabot, 0, false)
+            exit
+        }
+    }
+    exit
+}
+
+// --- Ficha del nivel ---
+if (pantalla == "detalle" && is_struct(sel))
+{
+    var dx = det_x, dy = det_y
+    if dentro(mx, my, dx + 233, dy + 89, 12, 12)
+    {
+        clipboard_set_text(sel.code)
+        scr_toast(1, txt.copiado)
+        exit
+    }
+    if (req_datos == -1 && dentro(mx, my, dx + 80, dy + 139, 81, 22))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        accion_datos = "descargar"
+        req_datos = online_request("GET", "/api/levels/" + sel.code + "/data", undefined)
+        exit
+    }
+    if (req_datos == -1 && dentro(mx, my, dx + 167, dy + 139, 81, 22))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        accion_datos = "jugar"
+        req_datos = online_request("GET", "/api/levels/" + sel.code + "/data", undefined)
+        exit
+    }
+    if dentro(mx, my, dx + 50, dy + 139, 21, 21)
+    {
+        audio_play_sound(snd_wrong, 0, false)
+        scr_toast(1, txt.pronto)
+        exit
+    }
+}

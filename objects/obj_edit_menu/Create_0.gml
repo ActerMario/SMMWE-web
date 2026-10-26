@@ -3,23 +3,20 @@ if instance_exists(obj_creator_jugar_editar)
 image_speed = 0
 image_index = global.idioma
 instance_create((camera_get_view_x(view_get_camera(0)) + 360), (camera_get_view_y(view_get_camera(0)) + 11), obj_button_close_menu)
+// Como en SMM:WE 3.5.1: Crear un nivel, Desafío Super Mario, Niveles Mundiales y Guardabot
 if (!instance_exists(obj_button_home))
 {
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 212), (camera_get_view_y(view_get_camera(0)) + 70), obj_button_home))
+    var _ys = [34, 69, 104, 139]
+    for (var _i = 0; _i < 4; _i++)
     {
-        if (room == rm_editor)
+        with (instance_create((camera_get_view_x(view_get_camera(0)) + 212), (camera_get_view_y(view_get_camera(0)) + _ys[_i]), obj_button_home))
         {
-            sprite_index = spr_buttons_plays_press
-            disabled = 1
-        }
-    }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 212), (camera_get_view_y(view_get_camera(0)) + 110), obj_button_home))
-    {
-        image_index = 3
-        if (room == rm_guardabot)
-        {
-            sprite_index = spr_buttons_plays_press
-            disabled = 1
+            image_index = _i
+            if ((_i == 0 && room == rm_editor) || (_i == 3 && room == rm_guardabot) || (_i == 2 && room == rm_course_world))
+            {
+                sprite_index = spr_buttons_plays_press
+                disabled = 1
+            }
         }
     }
 }

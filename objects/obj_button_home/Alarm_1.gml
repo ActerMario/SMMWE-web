@@ -6,6 +6,7 @@ switch image_index
     case 1:
         break
     case 2:
+        room_goto(rm_course_world)
         break
     case 3:
         room_goto(rm_guardabot)

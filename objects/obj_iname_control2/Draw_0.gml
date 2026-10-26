@@ -1,0 +1,36 @@
+if sprite_exists(back)
+{
+    gpu_set_blendenable(0)
+    draw_sprite_ext(back, 0, camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), 0.5, 0.5, 0, c_white, 1)
+    gpu_set_blendenable(1)
+}
+draw_sprite_ext(spr_expand_bg, 1, camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), (camera_get_view_width(view_get_camera(0)) / 16), (camera_get_view_height(view_get_camera(0)) / 16), 0, c_white, 1)
+draw_sprite_ext(sprite_index, 0, camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), 1, 1, 0, c_white, 1)
+draw_set_font(global.font_google)
+draw_set_color(c_white)
+draw_set_halign(fa_center)
+draw_text((x + 80), (y + 33), string_upper(texto))
+// Guardar contraseña
+draw_sprite(spr_login_password_check, guardar_clave ? 1 : 0, x + 14, y + 149)
+draw_set_halign(fa_left)
+draw_set_valign(fa_middle)
+draw_text(x + 28, y + 157, txt_guardar)
+// Mensaje de error / estado
+if (mensaje != "")
+{
+    draw_set_halign(fa_center)
+    draw_set_color(make_color_rgb(255, 90, 90))
+    draw_text(x + 80, y + 84, mensaje)
+}
+// Enlaces
+var hover_crear = (mouse_x >= x + 14 && mouse_x < x + 14 + string_width(txt_crear) && mouse_y >= y + 175 && mouse_y < y + 189)
+var hover_term = (mouse_x >= x + 146 - string_width(txt_terminos) && mouse_x < x + 146 && mouse_y >= y + 175 && mouse_y < y + 189)
+draw_set_halign(fa_left)
+draw_set_color(c_color); draw_set_alpha(hover_crear ? 0.6 : 1)
+draw_text(x + 14, y + 182, txt_crear)
+draw_set_halign(fa_right); draw_set_alpha(hover_term ? 0.6 : 1)
+draw_text(x + 146, y + 182, txt_terminos)
+draw_set_alpha(1)
+draw_set_color(c_white)
+draw_set_halign(fa_left)
+draw_set_valign(fa_top)

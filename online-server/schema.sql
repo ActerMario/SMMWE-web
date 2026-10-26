@@ -1,0 +1,33 @@
+-- Esquema de la base de datos D1 del online de OpenWE
+CREATE TABLE IF NOT EXISTS users (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  username   TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  pass_hash  TEXT NOT NULL,
+  salt       TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token      TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS levels (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  code        TEXT NOT NULL UNIQUE,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name        TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  style       INTEGER NOT NULL DEFAULT 0,
+  theme       INTEGER NOT NULL DEFAULT 0,
+  tag1        INTEGER NOT NULL DEFAULT -1,
+  tag2        INTEGER NOT NULL DEFAULT -1,
+  data        TEXT NOT NULL,
+  plays       INTEGER NOT NULL DEFAULT 0,
+  created_at  INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_levels_created ON levels(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_levels_plays   ON levels(plays DESC);
+CREATE INDEX IF NOT EXISTS idx_levels_user    ON levels(user_id);

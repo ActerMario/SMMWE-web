@@ -1,4 +1,5 @@
-if (disabled == 0 && (os_type != os_android) && active != 2)
+// En web el tamaño lo decide el navegador: los botones de Pantalla no hacen nada
+if (!IS_WEB && disabled == 0 && (os_type != os_android) && active != 2)
 {
     audio_stop_sound(snd_aceptar)
     audio_play_sound(snd_aceptar, 0, false)

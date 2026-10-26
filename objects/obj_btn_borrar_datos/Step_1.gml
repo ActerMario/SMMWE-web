@@ -5,15 +5,19 @@ var mxv = mouse_x - cx
 var myv = mouse_y - cy
 var dentro = function(_x, _y, _x1, _y1, _w, _h) { return (_x >= _x1 && _y >= _y1 && _x < _x1 + _w && _y < _y1 + _h); }
 
-// Solo en el menú de inicio (Jugar, redes sociales...)
-var en_titulo = instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)
-visible = en_titulo || confirmando
+// En el menú de inicio (junto a las redes sociales) y en Ajustes (junto a VSYNC)
+en_ajustes = instance_exists(obj_settings_panel)
+var en_titulo = (instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)) && !en_ajustes
+visible = en_titulo || en_ajustes || confirmando
 if (!visible)
     exit
 
 if (!confirmando)
 {
-    hover = dentro(mxv, myv, bx, by, bw, bh) ? 1 : 0
+    if (en_ajustes)
+        hover = dentro(mxv, myv, abx, aby, abw, abh) ? 1 : 0
+    else
+        hover = dentro(mxv, myv, bx, by, bw, bh) ? 1 : 0
     // Pulsar o soltar: según el navegador, un clic muy rápido solo deja uno de los dos estados
     if (hover == 1 && (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)))
     {

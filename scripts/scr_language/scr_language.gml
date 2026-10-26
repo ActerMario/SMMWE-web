@@ -5,7 +5,7 @@ if global.idioma == 0{
 switch argument0
 {
  case 0: return "¡ADVERTENCIA!"
- case 1: return "Este es un 'Fan Game' (de fans para fans)#por lo cual no está respaldado por Nintendo.#Todas las imágenes, músicas y recursos utilizados#en este son propiedad de Nintendo."
+ case 1: return "Esto es un 'fangame' (de fans para fans)#por lo cual no está respaldado por Nintendo.#Todas las imágenes, músicas y recursos utilizados#en este son propiedad de Nintendo.##Si has pagado por este juego, fuiste estafado.#Este proyecto es gratuito y siempre lo será."
  case 2: return "Lunes"
  case 3: return "Martes"
  case 4: return "Miércoles"
@@ -212,7 +212,7 @@ else if global.idioma == 1 {
 switch argument0
 {
  case 0: return "DISCLAIMER"
- case 1: return "This is a fan game (by fans for fans)#which is not endorsed Nintendo.#All images, music and resources used #in this are the owned by Nintendo."
+ case 1: return "This is a fan game (by fans for fans)#which is not endorsed by Nintendo.#All images, music and resources used#in this are owned by Nintendo.##If you paid for this game, you were scammed.#This project is free and always will be."
  case 2: return "Monday"
  case 3: return "Tuesday"
  case 4: return "Wednesday"
@@ -419,7 +419,7 @@ else if global.idioma == 2{
 switch argument0
 {
  case 0: return "AVISO!"
- case 1: return "Este é um 'Fã Game' (de fãs para fãs)#por isso não é endossado pela Nintendo.#Todas as imagens, músicas e recursos usados#são propriedades da Nintendo."
+ case 1: return "Este é um 'Fã Game' (de fãs para fãs)#por isso não é endossado pela Nintendo.#Todas as imagens, músicas e recursos usados#são propriedades da Nintendo.##Se você pagou por este jogo, foi enganado.#Este projeto é gratuito e sempre será."
  case 2: return "Segunda-feira"
  case 3: return "Terça-feira"
  case 4: return "Quarta-feira"
@@ -626,7 +626,7 @@ else if global.idioma == 3{
 switch argument0
 {
   case 0: return "ATTENZIONE!"
-  case 1: return "Questo è un 'Fan Game' (dai fan per i fan)#quindi non è approvato da Nintendo.#Tutte le immagini, la musica e le risorse utilizzate# sono di proprietà di Nintendo."
+  case 1: return "Questo è un 'Fan Game' (dai fan per i fan)#quindi non è approvato da Nintendo.#Tutte le immagini, la musica e le risorse utilizzate# sono di proprietà di Nintendo.##Se hai pagato per questo gioco, sei stato truffato.#Questo progetto è gratuito e lo sarà sempre."
   case 2: return "Lunedì"
   case 3: return "Martedì"
   case 4: return "Mercoledì"
@@ -833,7 +833,7 @@ else if global.idioma == 4{
 switch argument0
 {
  case 0: return "免责声明"
- case 1: return "本游戏为同人游戏，#未经任天堂许可，#其中的图像、声音等资源#版权归任天堂所有。"
+ case 1: return "本游戏为同人游戏，#未经任天堂许可，#其中的图像、声音等资源#版权归任天堂所有。##如果你为本游戏付了钱，你被骗了。#本项目免费，并将永远免费。"
  case 2: return "星期一"
  case 3: return "星期二"
  case 4: return "星期三"

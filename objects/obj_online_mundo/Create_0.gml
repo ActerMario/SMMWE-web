@@ -1,0 +1,197 @@
+/// @description Niveles Mundiales (diseño de SMM:WE 3.5.1, servidor online propio)
+online_load_session()
+online_apply_session()
+
+es = (global.idioma == 0)
+col_oscuro = make_colour_rgb(89, 15, 16)      // texto de tarjetas
+col_gris = make_colour_rgb(160, 120, 110)     // etiquetas grises de la ficha
+col_teal = make_colour_rgb(0, 151, 132)       // fondo del explorador
+col_teal_txt = make_colour_rgb(0, 150, 130)   // texto de pestañas inactivas
+
+bloqueado_antes = false
+pantalla = "hub"          // hub | lista | detalle | busqueda
+popup_id = false          // ventana "IDENTIFICADOR"
+pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 mis niveles
+pagina = 0
+paginas = 1
+niveles = []
+sel = undefined           // struct del nivel abierto
+cargando = false
+mensaje = ""
+scroll = 0
+volver_a = "lista"        // a dónde vuelve la ficha
+
+req_lista = -1
+req_nivel = -1
+req_datos = -1
+accion_datos = ""
+
+// Formulario de búsqueda
+f_nombre = ""
+f_creador = ""
+foco = ""                 // "nombre" | "creador" | "id"
+id_texto = ""
+
+por_pagina = 10
+card_x = 67; card_y0 = 56; card_paso = 54
+det_x = 63; det_y = 49
+
+estilos = ["SMB", "SMB3", "SMW", "NSMBU"]
+temas = [scr_language(52), scr_language(53), scr_language(54), scr_language(55), scr_language(56), scr_language(57), scr_language(58), scr_language(59), scr_language(60), scr_language(61), scr_language(62), scr_language(63), scr_language(64), scr_language(65)]
+nombres_tema = es
+    ? ["Superficie", "Subterráneo", "Acuático", "Desierto", "Nieve", "Cielo", "Bosque", "Casa fantasma", "Barco volador", "Castillo", "Otoño", "Playa", "Montaña", "Montaña (noche)"]
+    : ["Ground", "Underground", "Underwater", "Desert", "Snow", "Sky", "Forest", "Ghost house", "Airship", "Castle", "Autumn", "Beach", "Mountain", "Mountain (night)"]
+pestanas_api = ["promising", "popular", "recent"]
+
+txt = {
+    explorar: scr_language(108), clasificaciones: scr_language(109), local: scr_language(110), sinfin: scr_language(111),
+    prometedores: scr_language(112), populares: scr_language(113), novedades: scr_language(114), busqueda: scr_language(115),
+    identificador: scr_language(116), estilo: scr_language(117), tema: scr_language(118), orden: scr_language(123),
+    buscar: scr_language(124), cualquiera: scr_language(147), descargar: scr_language(143), id_nivel: scr_language(144),
+    sin_record: scr_language(145), victorias: scr_language(146), nombre_nivel: scr_language(148), nombre_creador: scr_language(149),
+    sin_desc: scr_language(190), cargando: scr_language(107), descargado: scr_language(178),
+    jugar: es ? "Jugar" : "Play", record: "Record",
+    vacio: es ? "No hay niveles" : "No levels found",
+    pronto: es ? "Próximamente" : "Coming soon",
+    copiado: es ? "ID copiado" : "ID copied"
+}
+
+// Ocultamos el fondo de la sala original: lo dibujamos nosotros
+var _capas = layer_get_all()
+for (var i = 0; i < array_length(_capas); i++)
+{
+    var _els = layer_get_all_elements(_capas[i])
+    for (var j = 0; j < array_length(_els); j++)
+        if (layer_get_element_type(_els[j]) == layerelementtype_background)
+            layer_set_visible(_capas[i], false)
+}
+
+dentro = function(_mx, _my, _x, _y, _w, _h) {
+    return (_mx >= _x && _my >= _y && _mx < _x + _w && _my < _y + _h)
+}
+
+recortar = function(_s, _ancho) {
+    _s = string(_s)
+    if (string_width(_s) <= _ancho) return _s
+    while (string_length(_s) > 1 && string_width(_s + "...") > _ancho)
+        _s = string_copy(_s, 1, string_length(_s) - 1)
+    return _s + "..."
+}
+
+url_enc = function(_s) {
+    var _h = "0123456789ABCDEF", _out = ""
+    for (var i = 1; i <= string_length(_s); i++)
+    {
+        var _c = string_char_at(_s, i), _o = ord(_c)
+        if ((_o >= 48 && _o <= 57) || (_o >= 65 && _o <= 90) || (_o >= 97 && _o <= 122) || _c == "-" || _c == "_") _out += _c
+        else if (_o < 128) _out += "%" + string_char_at(_h, (_o div 16) + 1) + string_char_at(_h, (_o mod 16) + 1)
+        else _out += _c
+    }
+    return _out
+}
+
+fecha = function(_unix) {
+    var _d = date_inc_second(date_create_datetime(1970, 1, 1, 0, 0, 0), _unix)
+    var _dd = date_get_day(_d), _mm = date_get_month(_d)
+    return ((_dd < 10) ? "0" : "") + string(_dd) + "/" + ((_mm < 10) ? "0" : "") + string(_mm) + "/" + string(date_get_year(_d))
+}
+
+nombre_etiqueta = function(_t) {
+    if (_t >= 0 && _t <= 13) return scr_language(52 + _t)
+    if (_t == 14) return "Link"
+    return "---"
+}
+
+pedir_lista = function() {
+    cargando = true
+    mensaje = ""
+    niveles = []
+    scroll = 0
+    var _q = "/api/levels?page=" + string(pagina) + "&size=" + string(por_pagina)
+    if (pestana <= 2)
+        _q += "&sort=" + pestanas_api[pestana]
+    else if (pestana == 4)
+        _q += "&sort=recent&author=" + url_enc(global.online_user)
+    else
+    {
+        _q += "&sort=" + ((filtros[6].valor == 0) ? "recent" : "oldest")
+        if (f_nombre != "") _q += "&q=" + url_enc(f_nombre)
+        if (f_creador != "") _q += "&author=" + url_enc(f_creador)
+        if (filtros[0].valor > 0) _q += "&style=" + string(filtros[0].valor - 1)
+        if (filtros[1].valor > 0) _q += "&theme=" + string(filtros[1].valor - 1)
+        if (filtros[3].valor > 0) _q += "&days=" + string(dias_filtro[filtros[3].valor])
+        if (filtros[7].valor > 0) _q += "&popularity=" + ((filtros[7].valor == 1) ? "most" : "least")
+        if (array_length(etiquetas_sel) > 0)
+        {
+            _q += "&tags=" + string(etiquetas_sel[0])
+            if (array_length(etiquetas_sel) > 1) _q += "," + string(etiquetas_sel[1])
+        }
+    }
+    req_lista = online_request("GET", _q, undefined)
+}
+
+abrir_por_id = function(_code) {
+    _code = string_upper(string_trim(_code))
+    if (_code == "") return;
+    cargando = true
+    mensaje = ""
+    req_nivel = online_request("GET", "/api/levels/" + url_enc(_code), undefined)
+}
+
+cambiar_pestana = function(_p) {
+    pestana = _p
+    pagina = 0
+    if (_p == 3)
+    {
+        pantalla = "busqueda"
+        niveles = []
+    }
+    else
+    {
+        pantalla = "lista"
+        pedir_lista()
+    }
+}
+
+// Esquinas animadas al pasar el ratón (las mismas que scr_anim_hover, para cualquier tamaño)
+anim_hover = 0
+esquinas = function(_x, _y, _w, _h) {
+    anim_hover += 0.3
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+}
+
+
+// Música de Niveles Mundiales (en SMM:WE 3.5.1 rm_course_world usa bg_super_experto y esta pista)
+audio_stop_sound(snd_titlemusic)
+audio_stop_sound(snd_titlemusic_modern)
+audio_stop_sound(snd_titlemusic_night)
+audio_stop_sound(snd_titlemusic_smw)
+if (!audio_is_playing(snd_super_experto))
+    audio_play_sound(snd_super_experto, 99, true)
+
+// ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
+// Los filtros que dependen de datos que el servidor aún no guarda
+// (dificultad, historial, reacción, idioma y prometedores) solo tienen "Cualquiera".
+var _cual = txt.cualquiera
+var _temas = [_cual]
+for (var i = 0; i < 14; i++) array_push(_temas, nombres_tema[i])
+var _idiomas = ["Español", "English", "Português", "Italiano", "中文"]
+filtros = [
+    { x: 42,  y: 99,  titulo: scr_language(117), opciones: [_cual, "SMB", "SMB3", "SMW", "NSMBU"], valor: 0 },
+    { x: 208, y: 99,  titulo: scr_language(118), opciones: _temas, valor: 0 },
+    { x: 42,  y: 130, titulo: scr_language(119), opciones: [_cual], valor: 0 },
+    { x: 208, y: 130, titulo: scr_language(120), opciones: [_cual, scr_language(129), scr_language(130), scr_language(131), scr_language(132), scr_language(133), scr_language(134), scr_language(135), scr_language(136)], valor: 0 },
+    { x: 42,  y: 160, titulo: scr_language(121), opciones: [_cual], valor: 0 },
+    { x: 208, y: 160, titulo: scr_language(122), opciones: [_cual], valor: 0 },
+    { x: 42,  y: 190, titulo: scr_language(123), opciones: [scr_language(141), scr_language(142)], valor: 0 },
+    { x: 208, y: 190, titulo: scr_language(193), opciones: [_cual, scr_language(192), scr_language(195)], valor: 0 },
+    { x: 42,  y: 220, titulo: scr_language(199), opciones: [_idiomas[clamp(global.idioma, 0, 4)]], valor: 0 },
+    { x: 208, y: 220, titulo: scr_language(198), opciones: [_cual], valor: 0 }
+]
+dias_filtro = [0, 1, 2, 3, 4, 5, 6, 7, 30]
+etiquetas_sel = []         // etiquetas elegidas en la sección ETIQUETAS (máximo 2, como en el original)
+form_scroll = 0
+form_scroll_max = 155

@@ -1,0 +1,308 @@
+// Servidor online de OpenWE: cuentas y niveles mundiales.
+// Cloudflare Worker + D1. Sin dependencias.
+
+const DEFAULT_PAGE_SIZE = 10;
+const MAX_PAGE_SIZE = 20;
+const MAX_LEVEL_BYTES = 1_500_000; // D1 admite filas de hasta ~2 MB
+const PBKDF2_ITERATIONS = 100_000; // máximo permitido por WebCrypto en Workers
+const CODE_ALPHABET = "0123456789BCDFGHJKLMNPQRSTVWXY"; // sin vocales para evitar palabras
+
+const CORS = {
+	"Access-Control-Allow-Origin": "*",
+	"Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+	"Access-Control-Allow-Headers": "Content-Type, Authorization",
+	"Access-Control-Max-Age": "86400",
+};
+
+class HttpError extends Error {
+	constructor(status, code) {
+		super(code);
+		this.status = status;
+		this.code = code;
+	}
+}
+
+function json(body, status = 200) {
+	return new Response(JSON.stringify(body), {
+		status,
+		headers: { "Content-Type": "application/json; charset=utf-8", ...CORS },
+	});
+}
+
+async function readJson(request) {
+	try {
+		return await request.json();
+	} catch {
+		throw new HttpError(400, "json_invalido");
+	}
+}
+
+function now() {
+	return Math.floor(Date.now() / 1000);
+}
+
+function toHex(buf) {
+	return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomHex(bytes) {
+	return toHex(crypto.getRandomValues(new Uint8Array(bytes)));
+}
+
+async function hashPassword(password, saltHex) {
+	const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+	const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+	const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITERATIONS }, key, 256);
+	return toHex(bits);
+}
+
+function safeEqual(a, b) {
+	if (a.length !== b.length) return false;
+	let diff = 0;
+	for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+	return diff === 0;
+}
+
+function newLevelCode() {
+	const r = crypto.getRandomValues(new Uint8Array(9));
+	const c = [...r].map((n) => CODE_ALPHABET[n % CODE_ALPHABET.length]).join("");
+	return `${c.slice(0, 3)}-${c.slice(3, 6)}-${c.slice(6, 9)}`;
+}
+
+function cleanText(value, max) {
+	return String(value ?? "")
+		.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "")
+		.trim()
+		.slice(0, max);
+}
+
+function toInt(value, fallback) {
+	const n = Number.parseInt(value, 10);
+	return Number.isFinite(n) ? n : fallback;
+}
+
+async function currentUser(request, env) {
+	const auth = request.headers.get("Authorization") || "";
+	const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+	if (!token) throw new HttpError(401, "sin_sesion");
+	const row = await env.DB.prepare(
+		"SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+	).bind(token).first();
+	if (!row) throw new HttpError(401, "sesion_invalida");
+	return row;
+}
+
+async function createSession(env, userId) {
+	const token = randomHex(32);
+	await env.DB.prepare("INSERT INTO sessions (token, user_id, created_at) VALUES (?, ?, ?)").bind(token, userId, now()).run();
+	return token;
+}
+
+// --- Cuentas ---
+
+async function register(request, env) {
+	const body = await readJson(request);
+	const username = cleanText(body.username, 20);
+	const password = String(body.password ?? "");
+	if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) throw new HttpError(400, "usuario_invalido");
+	if (password.length < 6 || password.length > 72) throw new HttpError(400, "contrasena_invalida");
+
+	const exists = await env.DB.prepare("SELECT 1 FROM users WHERE username = ?").bind(username).first();
+	if (exists) throw new HttpError(409, "usuario_ocupado");
+
+	const salt = randomHex(16);
+	const hash = await hashPassword(password, salt);
+	const res = await env.DB.prepare("INSERT INTO users (username, pass_hash, salt, created_at) VALUES (?, ?, ?, ?)")
+		.bind(username, hash, salt, now()).run();
+	const token = await createSession(env, res.meta.last_row_id);
+	return json({ token, username }, 201);
+}
+
+async function login(request, env) {
+	const body = await readJson(request);
+	const username = cleanText(body.username, 20);
+	const password = String(body.password ?? "");
+	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt FROM users WHERE username = ?").bind(username).first();
+	if (!user || !safeEqual(await hashPassword(password, user.salt), user.pass_hash)) {
+		throw new HttpError(401, "credenciales_incorrectas");
+	}
+	const token = await createSession(env, user.id);
+	return json({ token, username: user.username });
+}
+
+async function logout(request, env) {
+	const user = await currentUser(request, env);
+	const token = request.headers.get("Authorization").slice(7);
+	await env.DB.prepare("DELETE FROM sessions WHERE token = ? AND user_id = ?").bind(token, user.id).run();
+	return json({ ok: true });
+}
+
+// --- Niveles ---
+
+const LEVEL_COLUMNS =
+	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.created_at, u.username AS author";
+
+const SORTS = {
+	recent: "l.created_at DESC",
+	oldest: "l.created_at ASC",
+	popular: "l.plays DESC, l.created_at DESC",
+	// Prometedores: niveles de la última semana con más jugadas
+	promising: "l.plays DESC, l.created_at DESC",
+};
+
+async function listLevels(url, env) {
+	const sortKey = SORTS[url.searchParams.get("sort")] ? url.searchParams.get("sort") : "recent";
+	const page = Math.max(0, toInt(url.searchParams.get("page"), 0));
+	const size = Math.min(MAX_PAGE_SIZE, Math.max(1, toInt(url.searchParams.get("size"), DEFAULT_PAGE_SIZE)));
+	const q = cleanText(url.searchParams.get("q"), 40);
+	const author = cleanText(url.searchParams.get("author"), 20);
+	const tag = toInt(url.searchParams.get("tag"), -1);
+	const style = toInt(url.searchParams.get("style"), -1);
+	const theme = toInt(url.searchParams.get("theme"), -1);
+
+	const where = [];
+	const args = [];
+	if (q) {
+		where.push("(l.name LIKE ? ESCAPE '\\' OR l.code = ?)");
+		args.push(`%${q.replace(/[\\%_]/g, (m) => "\\" + m)}%`, q.toUpperCase());
+	}
+	if (author) {
+		where.push("u.username = ?");
+		args.push(author);
+	}
+	if (tag >= 0) {
+		where.push("(l.tag1 = ? OR l.tag2 = ?)");
+		args.push(tag, tag);
+	}
+	// Búsqueda por etiquetas (hasta 2, como en el original): el nivel tiene que llevar todas
+	const tags = String(url.searchParams.get("tags") ?? "").split(",").map((t) => toInt(t, -1)).filter((t) => t >= 0).slice(0, 2);
+	for (const t of tags) {
+		where.push("(l.tag1 = ? OR l.tag2 = ?)");
+		args.push(t, t);
+	}
+	if (style >= 0) {
+		where.push("l.style = ?");
+		args.push(style);
+	}
+	if (theme >= 0) {
+		where.push("l.theme = ?");
+		args.push(theme);
+	}
+	if (sortKey === "promising") {
+		where.push("l.created_at > ?");
+		args.push(now() - 7 * 86400);
+	}
+	// Filtro "Tiempo" de la búsqueda: niveles de los últimos N días
+	const days = toInt(url.searchParams.get("days"), 0);
+	if (days > 0) {
+		where.push("l.created_at > ?");
+		args.push(now() - Math.min(days, 366) * 86400);
+	}
+	// Filtro "Popularidad": más o menos jugados (tiene prioridad sobre el orden)
+	const pop = url.searchParams.get("popularity");
+	const sort = pop === "most" ? "l.plays DESC, l.created_at DESC"
+		: pop === "least" ? "l.plays ASC, l.created_at DESC"
+		: SORTS[sortKey];
+	const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+
+	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM levels l JOIN users u ON u.id = l.user_id ${whereSql}`)
+		.bind(...args).first("n");
+	const { results } = await env.DB.prepare(
+		`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id ${whereSql} ORDER BY ${sort} LIMIT ? OFFSET ?`
+	).bind(...args, size, page * size).all();
+
+	return json({ levels: results, total, page, pages: Math.max(1, Math.ceil(total / size)) });
+}
+
+async function getLevel(code, env) {
+	const level = await env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id WHERE l.code = ?`)
+		.bind(code).first();
+	if (!level) throw new HttpError(404, "nivel_no_encontrado");
+	return json(level);
+}
+
+async function downloadLevel(code, env) {
+	const row = await env.DB.prepare("SELECT data FROM levels WHERE code = ?").bind(code).first();
+	if (!row) throw new HttpError(404, "nivel_no_encontrado");
+	await env.DB.prepare("UPDATE levels SET plays = plays + 1 WHERE code = ?").bind(code).run();
+	return json({ code, data: row.data });
+}
+
+async function publishLevel(request, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const name = cleanText(body.name, 32);
+	const data = String(body.data ?? "");
+	if (!name) throw new HttpError(400, "nombre_invalido");
+	// Los .swe son base64 + hash HMAC-SHA1 de 40 caracteres hexadecimales
+	if (data.length < 41 || !/^[A-Za-z0-9+/=]+[0-9a-f]{40}$/.test(data)) throw new HttpError(400, "nivel_invalido");
+	if (data.length > MAX_LEVEL_BYTES) throw new HttpError(413, "nivel_demasiado_grande");
+
+	const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM levels WHERE user_id = ? AND created_at > ?")
+		.bind(user.id, now() - 3600).first("n");
+	if (recent >= 10) throw new HttpError(429, "demasiadas_publicaciones");
+
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const code = newLevelCode();
+		try {
+			await env.DB.prepare(
+				"INSERT INTO levels (code, user_id, name, description, style, theme, tag1, tag2, data, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+			).bind(
+				code, user.id, name, cleanText(body.description, 120),
+				toInt(body.style, 0), toInt(body.theme, 0), toInt(body.tag1, -1), toInt(body.tag2, -1),
+				data, now()
+			).run();
+			return json({ code }, 201);
+		} catch (e) {
+			if (!String(e).includes("UNIQUE")) throw e;
+		}
+	}
+	throw new HttpError(500, "codigo_no_disponible");
+}
+
+async function deleteLevel(request, code, env) {
+	const user = await currentUser(request, env);
+	const res = await env.DB.prepare("DELETE FROM levels WHERE code = ? AND user_id = ?").bind(code, user.id).run();
+	if (!res.meta.changes) throw new HttpError(404, "nivel_no_encontrado");
+	return json({ ok: true });
+}
+
+// --- Router ---
+
+async function route(request, env) {
+	const url = new URL(request.url);
+	const path = url.pathname.replace(/\/+$/, "");
+	const method = request.method;
+
+	if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+	if (path === "" || path === "/api") return json({ name: "OpenWE online", ok: true });
+
+	if (path === "/api/register" && method === "POST") return register(request, env);
+	if (path === "/api/login" && method === "POST") return login(request, env);
+	if (path === "/api/logout" && method === "POST") return logout(request, env);
+	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
+
+	if (path === "/api/levels" && method === "GET") return listLevels(url, env);
+	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);
+
+	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data)?$/i);
+	if (m) {
+		const code = m[1].toUpperCase();
+		if (m[2] && method === "GET") return downloadLevel(code, env);
+		if (!m[2] && method === "GET") return getLevel(code, env);
+		if (!m[2] && method === "DELETE") return deleteLevel(request, code, env);
+	}
+	throw new HttpError(404, "ruta_no_encontrada");
+}
+
+export default {
+	async fetch(request, env) {
+		try {
+			return await route(request, env);
+		} catch (e) {
+			if (e instanceof HttpError) return json({ error: e.code }, e.status);
+			console.error(e);
+			return json({ error: "error_interno" }, 500);
+		}
+	},
+};

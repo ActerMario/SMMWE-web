@@ -1,3 +1,5 @@
+if IS_WEB
+    exit
 if (active != 2)
 {
     if (effect_hover == 0)

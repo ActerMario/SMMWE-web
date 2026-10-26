@@ -11,3 +11,6 @@ with (obj_bt_rename)
 with (obj_gb_button)
     alarm[0] = 15
 
+
+with (obj_bt_gb_publicar)
+    instance_destroy()

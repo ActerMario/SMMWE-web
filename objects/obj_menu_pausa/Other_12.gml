@@ -20,6 +20,9 @@ audio_stop_sound(snd_pmeter)
 audio_stop_sound(snd_boomboom_ruleta)
 if (global.nm_play != 0) and (global.dsm == 0)
 {
+    // Volver a los niveles mundiales (online propio)
+    global.online_return = 0
+    room_goto(rm_course_world)
 }
 else
     room_goto(rm_guardabot)

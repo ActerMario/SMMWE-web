@@ -1,0 +1,208 @@
+// Cliente del servidor online propio (Cloudflare Worker, ver online-server/).
+
+#macro ONLINE_URL "https://smmwe-online.smmwe-online.workers.dev"
+#macro ONLINE_SESSION_FILE "online_session.dat"
+#macro ONLINE_LOGIN_FILE "online_login.dat"
+#macro ONLINE_TMP_LEVEL "_online_tmp.swe"
+
+function online_load_session() {
+	if (!variable_global_exists("online_token")) global.online_token = ""
+	if (!variable_global_exists("online_user")) global.online_user = ""
+	exit
+	if file_exists(working_directory + ONLINE_SESSION_FILE)
+	{
+		var _f = file_text_open_read(working_directory + ONLINE_SESSION_FILE)
+		global.online_token = file_text_read_string(_f)
+		file_text_readln(_f)
+		global.online_user = file_text_read_string(_f)
+		file_text_close(_f)
+	}
+}
+
+function online_save_session(_token, _user) {
+	global.online_token = _token
+	global.online_user = _user
+	var _f = file_text_open_write(working_directory + ONLINE_SESSION_FILE)
+	file_text_write_string(_f, _token)
+	file_text_writeln(_f)
+	file_text_write_string(_f, _user)
+	file_text_close(_f)
+}
+
+function online_clear_session() {
+	global.online_token = ""
+	global.online_user = ""
+	file_delete(working_directory + ONLINE_SESSION_FILE)
+}
+
+function online_logged_in() {
+	return (variable_global_exists("online_token") && global.online_token != "")
+}
+
+// Lanza una petición HTTP al servidor. _body es un struct (o undefined). Devuelve el id de la petición.
+function online_request(_method, _path, _body) {
+	var _headers = ds_map_create()
+	ds_map_add(_headers, "Content-Type", "application/json")
+	if online_logged_in()
+		ds_map_add(_headers, "Authorization", "Bearer " + global.online_token)
+	var _data = is_undefined(_body) ? "" : json_stringify(_body)
+	var _id = http_request(ONLINE_URL + _path, _method, _headers, _data)
+	ds_map_destroy(_headers)
+	return _id
+}
+
+// Convierte la respuesta de una petición (async_load) en un struct; añade .ok y .error.
+function online_parse_response() {
+	var _res = {}
+	var _text = async_load[? "result"]
+	if (is_string(_text) && _text != "")
+	{
+		try { _res = json_parse(_text) } catch (_e) { _res = {} }
+	}
+	if (!is_struct(_res))
+		_res = {}
+	var _code = async_load[? "http_status"]
+	_res.ok = (async_load[? "status"] == 0 && _code >= 200 && _code < 300)
+	if (!_res.ok && !variable_struct_exists(_res, "error"))
+		_res.error = (async_load[? "status"] < 0) ? "sin_conexion" : "error_" + string(_code)
+	return _res
+}
+
+// Mensaje legible para los códigos de error del servidor
+function online_error_text(_code) {
+	var _es = (global.idioma == 0)
+	switch (_code)
+	{
+		case "usuario_invalido": return _es ? "Usuario: 3-20 letras, números o _" : "Username: 3-20 letters, numbers or _";
+		case "contrasena_invalida": return _es ? "La contraseña necesita 6 caracteres o más" : "Password needs 6+ characters";
+		case "usuario_ocupado": return _es ? "Ese usuario ya existe" : "That username is taken";
+		case "credenciales_incorrectas": return _es ? "Usuario o contraseña incorrectos" : "Wrong username or password";
+		case "sesion_invalida": case "sin_sesion": return _es ? "Inicia sesión otra vez" : "Please log in again";
+		case "nivel_invalido": return _es ? "El nivel está dañado" : "The level file is damaged";
+		case "nivel_demasiado_grande": return _es ? "El nivel es demasiado grande" : "The level is too big";
+		case "demasiadas_publicaciones": return _es ? "Has publicado muchos niveles; espera un rato" : "Too many uploads, wait a bit";
+		case "nivel_no_encontrado": return _es ? "Ese nivel ya no existe" : "That level no longer exists";
+		case "sin_conexion": return _es ? "No se pudo conectar con el servidor" : "Could not reach the server";
+	}
+	return (_es ? "Error: " : "Error: ") + string(_code)
+}
+
+// Lee un .swe local y devuelve los datos para publicarlo (o undefined si está dañado).
+function online_level_payload(_file, _name) {
+	var _data = scr_verify_pub(_file)
+	if (!is_string(_data))
+		return undefined
+	var _mundos = LoadJSONFromFile(_file)
+	if (_mundos == 0)
+		return undefined
+	var _map = ds_list_find_value(ds_map_find_value(ds_map_find_value(_mundos, "MAIN"), "AJUSTES"), 0)
+	var _payload = {
+		name: _name,
+		description: ds_map_exists(_map, "description") ? string(ds_map_find_value(_map, "description")) : "",
+		style: ds_map_find_value(_map, "apariencia"),
+		theme: online_theme_index(ds_map_find_value(_map, "entorno"), ds_map_find_value(_map, "modo_noche")),
+		tag1: ds_map_find_value(_map, "etiqueta1"),
+		tag2: ds_map_find_value(_map, "etiqueta2"),
+		data: _data
+	}
+	ds_map_destroy(_mundos)
+	return _payload
+}
+
+// Mismo orden que spr_cards_entorno / obj_gb_level
+function online_theme_index(_entorno, _noche) {
+	switch (_entorno)
+	{
+		case "ground": return 0;
+		case "underground": return 1;
+		case "underwater": return 2;
+		case "desert": return 3;
+		case "snow": return 4;
+		case "sky": return 5;
+		case "forest": return 6;
+		case "ghost": return 7;
+		case "airship": return 8;
+		case "castle": return 9;
+		case "fall": return 10;
+		case "beach": return 11;
+		case "mountain": return 12 + ((_noche == 1) ? 1 : 0);
+	}
+	return 0;
+}
+
+// Guarda los datos descargados como .swe sin añadirlos al índice de Guardabot
+function online_write_level(_file, _data) {
+	var _buffer = buffer_create(string_byte_length(_data) + 1, buffer_fixed, 1)
+	buffer_write(_buffer, buffer_string, _data)
+	buffer_save(_buffer, _file)
+	buffer_delete(_buffer)
+}
+
+// Envía usuario y contraseña de la ventana de inicio de sesión (obj_iname_control2)
+function online_send_credentials(_win, _path) {
+	var _u = instance_exists(obj_lun) ? string_trim(obj_lun.new_texto) : ""
+	var _p = instance_exists(obj_lp) ? obj_lp.new_texto : ""
+	with (_win)
+	{
+		if (_u == "" || _p == "")
+		{
+			mensaje = (global.idioma == 0) ? "Escribe usuario y contraseña" : "Enter username and password"
+			audio_play_sound(snd_wrong, 0, false)
+			exit
+		}
+		mensaje = ""
+		req = online_request("POST", _path, { username: _u, password: _p })
+	}
+}
+
+// Marca la sesión como iniciada en las variables que usa el resto del juego (global.my1..my6)
+function online_apply_session() {
+	if online_logged_in()
+	{
+		global.my1 = global.online_user
+		global.my2 = global.online_token
+		global.my3 = 1
+		global.my4 = 1
+		global.my5 = 1
+		global.my6 = 1
+	}
+}
+
+function online_login_success(_token, _user, _remember, _password) {
+	// La sesión solo vive mientras el juego está abierto, como en el original
+	global.online_token = _token
+	global.online_user = _user
+	online_apply_session()
+	// Se recuerda siempre el usuario; la contraseña solo con "Guardar contraseña"
+	var _f = file_text_open_write(working_directory + ONLINE_LOGIN_FILE)
+	file_text_write_string(_f, _user)
+	file_text_writeln(_f)
+	file_text_write_string(_f, _remember ? base64_encode(_password) : "")
+	file_text_close(_f)
+}
+
+// Devuelve [usuario, contraseña] recordados ("" si no hay)
+function online_remembered_login() {
+	var _u = "", _p = ""
+	if file_exists(working_directory + ONLINE_LOGIN_FILE)
+	{
+		var _f = file_text_open_read(working_directory + ONLINE_LOGIN_FILE)
+		_u = file_text_read_string(_f)
+		file_text_readln(_f)
+		var _enc = file_text_read_string(_f)
+		file_text_close(_f)
+		if (_enc != "") _p = base64_decode(_enc)
+	}
+	return [_u, _p]
+}
+
+function online_logout() {
+	if online_logged_in()
+		online_request("POST", "/api/logout", undefined)
+	online_clear_session()
+	global.my2 = 0
+	global.my3 = -1
+	global.my4 = -1
+	global.my5 = 0
+	global.my6 = -1
+}

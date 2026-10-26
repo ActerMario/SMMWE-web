@@ -1,0 +1,271 @@
+var cx = camera_get_view_x(view_get_camera(0))
+var cy = camera_get_view_y(view_get_camera(0))
+var mx = mouse_x - cx, my = mouse_y - cy
+var t = current_time / 1000
+draw_set_font(global.font_google)
+draw_set_halign(fa_left); draw_set_valign(fa_top)
+
+// ================= MENÚ DE NIVELES MUNDIALES =================
+if (pantalla == "hub")
+{
+    // Degradado azul noche → azul verdoso, con dos ondas más claras y estrellas (como el original)
+    var c_arriba = make_colour_rgb(0, 25, 58), c_abajo = make_colour_rgb(16, 92, 128)
+    draw_rectangle_colour(cx, cy, cx + 384, cy + 216, c_arriba, c_arriba, c_abajo, c_abajo, false)
+    var ondas = [[70, 28, 0.010, 0.0, 0.18], [150, 22, 0.014, 2.0, 0.14]]
+    for (var o = 0; o < 2; o++)
+    {
+        draw_set_alpha(ondas[o][4]); draw_set_colour(make_colour_rgb(70, 150, 190))
+        draw_primitive_begin(pr_trianglestrip)
+        for (var wx = 0; wx <= 384; wx += 8)
+        {
+            draw_vertex(cx + wx, cy + ondas[o][0] + sin(wx * ondas[o][2] + ondas[o][3]) * ondas[o][1])
+            draw_vertex(cx + wx, cy + 216)
+        }
+        draw_primitive_end()
+    }
+    draw_set_alpha(1)
+    for (var s = 0; s < 36; s++)
+    {
+        var sx = (s * 97 + 13) mod 384, sy = (s * 61 + 7) mod 210
+        draw_set_colour(((s mod 3) == 0) ? make_colour_rgb(255, 230, 120) : make_colour_rgb(90, 150, 200))
+        draw_rectangle(cx + sx, cy + sy, cx + sx + ((s mod 5) == 0), cy + sy + ((s mod 5) == 0), false)
+    }
+    draw_sprite(spr_nm_planet_3, 0, cx + 110, cy + 27)
+    draw_sprite(spr_nm_planet_2, 0, cx + 275, cy + 71)
+    draw_sprite(spr_nm_planet_1, 0, cx + 14, cy + 106)
+    draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 1.5) * 3, 1, 1, sin(t * 0.8) * 25 - 20, c_white, 1)
+    draw_sprite(spr_menu, 0, cx + 361, cy + 4)
+    if (dentro(mx, my, 361, 4, 21, 22) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
+
+    var bx = [54, 191, 54, 191], by = [58, 58, 157, 157]
+    var lab = [txt.explorar, txt.clasificaciones, txt.local, txt.sinfin]
+    for (var i = 0; i < 4; i++)
+    {
+        var col = (i == 2) ? make_colour_rgb(140, 140, 140) : c_white
+        var hov = (i != 2 && dentro(mx, my, bx[i], by[i], 128, 38) && !instance_exists(obj_edit_menu))
+        draw_sprite_ext(spr_nm_buttons_big, i, cx + bx[i], cy + by[i], 0.5, 0.5, 0, col, 1)
+        if (hov) esquinas(cx + bx[i], cy + by[i], 128, 38)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_color((i == 2) ? make_colour_rgb(150, 120, 80) : c_white)
+        draw_text(cx + bx[i] + 64, cy + by[i] + 28, lab[i])
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 117)
+    draw_set_color(c_white)
+    exit
+}
+
+// ================= EXPLORADOR =================
+// Fondo: verde azulado + robots en mosaico (fondo de rm_niveles_mundiales)
+draw_set_color(col_teal)
+draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+var desp_x = (current_time / 60) mod 50, desp_y = (current_time / 60) mod 40
+for (var bxx = -50; bxx < 384; bxx += 50)
+    for (var byy = -40; byy < 216; byy += 40)
+        draw_sprite(bg_nivelesmundiales, 0, cx + bxx + desp_x, cy + byy + desp_y)
+
+// --- Tarjetas de la lista ---
+if (pantalla == "lista")
+{
+    for (var i = 0; i < array_length(niveles); i++)
+    {
+        var n = niveles[i]
+        var x0 = cx + card_x, y0 = cy + card_y0 + i * card_paso - scroll
+        if (y0 > cy + 216 || y0 + 51 < cy + 40) continue
+        var hov_card = (dentro(mx, my, card_x, card_y0 + i * card_paso - scroll, 252, 51) && my > 48 && !popup_id && !instance_exists(obj_edit_menu))
+        draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, hov_card ? 1.03 : 1, 1, 0, c_white, 1)
+        draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1)
+        draw_set_color(col_oscuro)
+        draw_text(x0 + 31, y0 + 2, recortar(n.name, 190))
+        draw_sprite(spr_nm_card_image, clamp(n.theme, 0, 13), x0 + 2, y0 + 13)
+        draw_set_color(c_black); draw_text(x0 + 5, y0 + 41, fecha(n.created_at))
+        draw_set_color(c_white); draw_text(x0 + 4, y0 + 40, fecha(n.created_at))
+        draw_set_color(col_oscuro)
+        draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18)
+        draw_text(x0 + 95, y0 + 16, "0")
+        draw_sprite(spr_nm_icons, 1, x0 + 117, y0 + 18)
+        draw_text(x0 + 131, y0 + 16, string(n.plays))
+        draw_sprite(spr_nm_icons, 3, x0 + 83, y0 + 37)
+        draw_text(x0 + 95, y0 + 35, nombre_etiqueta(n.tag1))
+        draw_set_halign(fa_right)
+        draw_text(x0 + 245, y0 + 35, n.author)
+        draw_set_halign(fa_left)
+    }
+    // Barra de desplazamiento
+    var total_h = max(1, array_length(niveles) * card_paso)
+    var vis = 160
+    draw_set_color(make_colour_rgb(0, 128, 112))
+    draw_rectangle(cx + 372, cy + 58, cx + 379, cy + 215, false)
+    var th = clamp(157 * vis / max(vis, total_h), 12, 157)
+    var ty = 58 + (157 - th) * ((total_h > vis) ? scroll / (total_h - vis) : 0)
+    draw_set_color(make_colour_rgb(0, 95, 85))
+    draw_rectangle(cx + 372, cy + ty, cx + 379, cy + ty + th, false)
+
+    // Cargando: indicador blanco girando con el texto debajo (como en el original)
+    if (cargando)
+        draw_sprite_ext(spr_load_image, 1, cx + 192, cy + 108, 1, 1, -current_time * 0.36, c_white, 1)
+    var aviso = cargando ? txt.cargando : ((mensaje != "") ? mensaje : ((array_length(niveles) == 0) ? txt.vacio : ""))
+    if (aviso != "")
+    {
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_white)
+        draw_text(cx + 192, cy + (cargando ? 127 : 120), aviso)
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+    }
+}
+
+// --- Formulario de búsqueda ---
+if (pantalla == "busqueda")
+{
+    var sc = form_scroll
+    var campos = [[42, txt.nombre_nivel, f_nombre, "nombre"], [208, txt.nombre_creador, f_creador, "creador"]]
+    for (var f = 0; f < 2; f++)
+    {
+        var fx = cx + campos[f][0], fy = cy + 62 - sc
+        draw_set_color(c_white); draw_text(fx, fy - 6, campos[f][1])
+        draw_sprite(spr_sid_inputs, 0, fx, fy + 6)
+        draw_set_color(c_black)
+        var cur = (foco == campos[f][3] && (current_time div 500) mod 2 == 0) ? "|" : ""
+        draw_text(fx + 4, fy + 9, recortar(campos[f][2], 132) + cur)
+    }
+    for (var k = 0; k < array_length(filtros); k++)
+    {
+        var fl = filtros[k]
+        var sx = cx + fl.x, sy = cy + fl.y - sc
+        var puede_izq = fl.valor > 0, puede_der = fl.valor < array_length(fl.opciones) - 1
+        draw_set_color(c_white); draw_text(sx, sy - 11, fl.titulo)
+        // spr_sid_button_arrow tiene el origen en el centro (8, 9)
+        draw_sprite(spr_sid_button_arrow, puede_izq ? 1 : 0, sx + 8, sy + 9)
+        draw_sprite(spr_sid_inputs2, 0, sx + 17, sy)
+        draw_sprite_ext(spr_sid_button_arrow, puede_der ? 1 : 0, sx + 138, sy + 9, -1, 1, 0, c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_black)
+        draw_text(sx + 73, sy + 9, recortar(fl.opciones[fl.valor], 108))
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+    }
+    // ETIQUETAS
+    draw_set_halign(fa_center); draw_set_color(c_white)
+    draw_text_transformed(cx + 192, cy + 246 - sc, scr_language(191), 1.5, 1.5, 0)
+    for (var e = 0; e < 15; e++)
+    {
+        var ex = cx + [56, 150, 244][e mod 3], ey = cy + 264 + (e div 3) * 20 - sc
+        var marcada = (array_get_index(etiquetas_sel, e) >= 0)
+        var bloqueada = (!marcada && array_length(etiquetas_sel) >= 2)
+        draw_sprite(spr_nm_etiquetas_bg, marcada ? 1 : (bloqueada ? 2 : 0), ex, ey)
+        draw_set_valign(fa_middle)
+        draw_set_color(marcada ? c_white : (bloqueada ? make_colour_rgb(200, 200, 205) : col_oscuro))
+        draw_text(ex + 44, ey + 7, nombre_etiqueta(e))
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    // Barra de desplazamiento
+    draw_set_color(make_colour_rgb(0, 128, 112))
+    draw_rectangle(cx + 372, cy + 58, cx + 379, cy + 215, false)
+    var th = 40, ty = 58 + (157 - th) * (sc / form_scroll_max)
+    draw_set_color(make_colour_rgb(0, 95, 85))
+    draw_rectangle(cx + 372, cy + ty, cx + 379, cy + ty + th, false)
+}
+
+// --- Ficha del nivel ---
+if (pantalla == "detalle" && is_struct(sel))
+{
+    var n = sel
+    var dx = cx + det_x, dy = cy + det_y
+    var alterna = (current_time div 2500) mod 2
+    draw_sprite(spr_nm_card_expand, 0, dx, dy)
+    draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), dx + 3, dy + 1)
+    draw_set_color(col_oscuro)
+    draw_text(dx + 36, dy + 2, recortar(n.name, 205))
+    draw_sprite(spr_nm_card_image, clamp(n.theme, 0, 13), dx + 3, dy + 14)
+    draw_set_color(c_black); draw_text(dx + 6, dy + 41, fecha(n.created_at))
+    draw_set_color(c_white); draw_text(dx + 5, dy + 40, fecha(n.created_at))
+    draw_set_color(col_oscuro)
+    draw_sprite(spr_nm_icons, alterna ? 6 : 0, dx + 83, dy + 25)
+    draw_text(dx + 96, dy + 23, "0")
+    draw_sprite(spr_nm_icons, 1, dx + 114, dy + 25)
+    draw_text(dx + 128, dy + 23, string(n.plays))
+    draw_sprite(spr_nm_icons, 3, dx + 85, dy + 37)
+    var etiqueta = alterna ? n.tag2 : n.tag1
+    if (etiqueta < 0) etiqueta = n.tag1
+    draw_text(dx + 96, dy + 35, nombre_etiqueta(etiqueta))
+    draw_set_halign(fa_right)
+    draw_text(dx + 237, dy + 41, n.author)
+    draw_set_halign(fa_left)
+    draw_text_ext(dx + 14, dy + 57, (n.description != "") ? n.description : txt.sin_desc, 12, 220)
+    // Cajas: Record, Victorias, ID
+    draw_set_halign(fa_center)
+    draw_set_color(col_gris)
+    draw_text(dx + 35, dy + 91, txt.record)
+    draw_text(dx + 102, dy + 91, txt.victorias)
+    draw_text(dx + 180, dy + 91, txt.id_nivel)
+    draw_set_color(col_oscuro)
+    draw_text(dx + 35, dy + 105, txt.sin_record)
+    draw_text(dx + 102, dy + 105, alterna ? "0%" : string(n.plays))
+    draw_text(dx + 193, dy + 107, n.code)
+    draw_set_halign(fa_left)
+    draw_sprite(spr_nm_icons, 11, dx + 235, dy + 90)
+    // Botones
+    var hd = dentro(mx, my, det_x + 80, det_y + 139, 81, 22), hj = dentro(mx, my, det_x + 167, det_y + 139, 81, 22)
+    draw_sprite(spr_nm_button_report, dentro(mx, my, det_x + 50, det_y + 139, 21, 21) ? 1 : 0, dx + 50, dy + 139)
+    draw_sprite(spr_nm_button_download, (req_datos != -1) ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
+    draw_sprite(spr_nm_button_play, hj ? 1 : 0, dx + 167, dy + 139)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle)
+    draw_set_color(hd ? make_colour_rgb(253, 203, 0) : col_oscuro); draw_text(dx + 80 + 50, dy + 150, txt.descargar)
+    draw_set_color(hj ? make_colour_rgb(253, 203, 0) : col_oscuro); draw_text(dx + 167 + 52, dy + 150, txt.jugar)
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+}
+
+// --- Cabecera (encima de las tarjetas al desplazar) ---
+draw_sprite(spr_nm_bg, 0, cx, cy)
+draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 1.5) * 2, 1, 1, sin(t * 0.8) * 30 + 90, c_white, 1)
+draw_sprite(spr_nm_profile, 0, cx + 4, cy + 5)
+draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), cx + 4, cy + 5)
+if (dentro(mx, my, 4, 5, 20, 20) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 4, cy + 5, 20, 20)
+draw_sprite(spr_nm_mode_icon, 0, cx + 35, cy + 8)
+draw_set_color(c_white); draw_set_valign(fa_middle)
+draw_text(cx + 54, cy + 16, txt.explorar)
+draw_sprite(spr_nm_pages, 0, cx + 258, cy + 9)
+draw_set_halign(fa_center)
+draw_text(cx + 310, cy + 15, string(pagina + 1))
+draw_set_halign(fa_left); draw_set_valign(fa_top)
+draw_sprite(spr_menu, 0, cx + 361, cy + 4)
+    if (dentro(mx, my, 361, 4, 21, 22) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
+
+// --- Pestañas ---
+var nombres = [txt.prometedores, txt.populares, txt.novedades, txt.busqueda]
+for (var p = 0; p < 4; p++)
+{
+    var act = (pestana == p)
+    var hov_tab = (!act && dentro(mx, my, p * 86, 30, 85, 18) && !popup_id && !instance_exists(obj_edit_menu))
+    draw_sprite_ext(spr_nm_tabs, act ? 1 : 0, cx + p * 86, cy + 30, 1, 1, 0, hov_tab ? make_colour_rgb(205, 215, 215) : c_white, 1)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle)
+    draw_set_color(act ? c_white : col_teal_txt)
+    draw_text(cx + p * 86 + 42, cy + 39, nombres[p])
+}
+var hov_star = (pestana != 4 && dentro(mx, my, 344, 30, 40, 18) && !popup_id && !instance_exists(obj_edit_menu))
+draw_sprite_ext(spr_nm_tabs_small, (pestana == 4) ? 1 : 0, cx + 344, cy + 30, 1, 1, 0, hov_star ? make_colour_rgb(205, 215, 215) : c_white, 1)
+draw_sprite(spr_nm_ministar, (pestana == 4) ? 1 : 0, cx + 359, cy + 34)
+draw_set_halign(fa_left); draw_set_valign(fa_top)
+
+// --- Columna izquierda ---
+draw_sprite(spr_nm_search_id_bn, dentro(mx, my, 0, 96, 29, 34) ? 1 : 0, cx, cy + 96)
+if (pantalla == "busqueda")
+    draw_sprite(spr_nm_search_button, 0, cx, cy + 139)
+else
+    draw_sprite(spr_nm_refresh, dentro(mx, my, 0, 136, 29, 34) ? 1 : 0, cx, cy + 136)
+draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+
+// --- Ventana IDENTIFICADOR ---
+if (popup_id)
+{
+    draw_set_alpha(0.6); draw_set_color(make_colour_rgb(0, 20, 60))
+    draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+    draw_set_alpha(1)
+    draw_set_color(c_white); draw_set_halign(fa_center)
+    draw_text(cx + 184, cy + 56, txt.identificador)
+    draw_set_halign(fa_left)
+    draw_sprite(spr_sid_inputs, 0, cx + 107, cy + 72)
+    draw_set_color(c_black)
+    var cur = ((current_time div 500) mod 2 == 0) ? "|" : ""
+    draw_text(cx + 111, cy + 75, id_texto + cur)
+    draw_sprite(spr_sid_search, dentro(mx, my, 254, 72, 21, 18) ? 1 : 0, cx + 254, cy + 72)
+    draw_sprite(spr_button_close, 0, cx + 358, cy + 11)
+}
+draw_set_color(c_white)

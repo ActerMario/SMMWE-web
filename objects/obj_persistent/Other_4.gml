@@ -1,4 +1,19 @@
 web_fix_background_layers()
+// Online: crear la pantalla de niveles mundiales y volver a ella al acabar un nivel descargado
+if (room == rm_course_world)
+{
+    if (!instance_exists(obj_online_mundo))
+        instance_create_depth(0, 0, 1000, obj_online_mundo)
+    if (!instance_exists(obj_cursor))
+        instance_create(0, 0, obj_cursor)
+    // Al venir desde un botón del menú el cursor se queda en "menú activo" y el botón de cerrar no responde
+    obj_cursor.active_menu = 0
+}
+else if (room == rm_guardabot && global.online_return == 1)
+{
+    global.online_return = 0
+    room_goto(rm_course_world)
+}
 view_set_visible(0, true)
 view_enabled = true
 view_set_wport(0, (global.gw * 2))

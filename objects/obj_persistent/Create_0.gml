@@ -8,6 +8,7 @@ airship = 0
 port_y = 0
 prev_hspeeds = 0
 global.level_g = 0
+global.online_return = 0
 global.init_DSM = 0
 global.vsync = 1
 global.DSM_2 = 0
