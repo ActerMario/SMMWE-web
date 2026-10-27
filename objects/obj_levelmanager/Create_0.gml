@@ -43,7 +43,8 @@ atime = 0
 nopause = 0
 modo_noche = 0
 angrysun = 0
-leveltime = 0
+// En el editor un nivel nuevo empieza con 300 segundos (al cargar uno se usa el suyo)
+leveltime = (room == rm_editor) ? 300 : 0
 levelmusic = snd_SMB_music_ground
 levelmusic_original = snd_music_sky
 levelmusic_temp = snd_music_mario_land
