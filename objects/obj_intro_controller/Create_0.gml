@@ -37,3 +37,8 @@ else
     }
 
 }
+
+// En la web las texturas se cargan al usarse por primera vez: precargamos el fondo de la pantalla
+// de inicio para que al saltar la intro con Enter no se vea un segundo todo amarillo
+sprite_prefetch(bg_lg)
+sprite_prefetch(spr_letters)

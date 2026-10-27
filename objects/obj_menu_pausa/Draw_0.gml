@@ -72,3 +72,38 @@ if cond_cont != 0
 	draw_text((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 63), string_hash_to_newline(textcnd[cond_cont]))
 else
 	draw_text((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 63), string_hash_to_newline("--"))	
+// --- Pausa de Niveles Mundiales: votos y botón de reportar ---
+if (pausa_nm)
+{
+    var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
+    var _sesion = online_logged_in()
+    var _txt = [scr_language(78), scr_language(79)]
+    for (var v = 0; v < 2; v++)
+    {
+        var _voto = (v == 0) ? 1 : -1
+        var _bx = vx + 281 + v * 60, _by = vy + 71
+        var _elegido = (global.nm_voto == _voto)
+        var _sc = (voto_hover == _voto) ? 1.06 : 1
+        // Fondo: blanco, o rojo/azul si es tu voto; gris sin sesión
+        var _fondo = !_sesion ? 3 : (_elegido ? ((v == 0) ? 1 : 2) : 0)
+        draw_sprite_ext(spr_nm_likes_bg, _fondo, _bx, _by, _sc, _sc, 0, c_white, 1)
+        // Corazón: de color, blanco si es tu voto, gris sin sesión
+        var _cor = !_sesion ? 2 : (_elegido ? 1 : 0)
+        draw_sprite_ext((v == 0) ? spr_nm_likes_heart : spr_nm_likes_brokenheart, _cor, _bx, _by - 7, _sc, _sc, 0, c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_color(_elegido ? c_white : make_colour_rgb(89, 15, 16))
+        draw_text(_bx, _by + 10, _txt[v])
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+    }
+    draw_sprite(spr_nm_button_report, 0, vx + 329, vy + 183)
+    if (reporte_hover)
+    {
+        voto_anim += 0.3
+        // Esquinas animadas (scr_anim_hover usa el tamaño del sprite propio, que aquí no sirve)
+        var _hx = vx + 329, _hy = vy + 183
+        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx, _hy, 1, 1, 0, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy, 1, 1, 270, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx, _hy + 20, 1, 1, 90, c_white, 1)
+        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy + 20, 1, 1, 180, c_white, 1)
+    }
+}

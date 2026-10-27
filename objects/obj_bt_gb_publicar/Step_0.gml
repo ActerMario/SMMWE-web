@@ -1,5 +1,6 @@
 var antes = hover
-hover = (obj_guardabot.active == 1 && mouse_x >= x && mouse_y >= y && mouse_x < x + 109 && mouse_y < y + 21)
+var _bloq = (modo == 0 && instance_exists(obj_gb_level) && obj_gb_level.user != global.my1)
+hover = (!_bloq && obj_guardabot.active == 1 && mouse_x >= x && mouse_y >= y && mouse_x < x + 109 && mouse_y < y + 21)
 if (hover && !antes)
 {
     audio_stop_sound(snd_panel_right_move)

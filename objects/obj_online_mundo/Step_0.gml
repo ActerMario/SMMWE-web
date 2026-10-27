@@ -1,6 +1,6 @@
 // El menú principal (botón amarillo) bloquea esta pantalla mientras está abierto, y también el
 // paso en que se cierra: su botón de cerrar está encima del amarillo y ese clic lo volvería a abrir
-var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
+var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
 if (_bloqueo || bloqueado_antes)
 {
     bloqueado_antes = _bloqueo
@@ -58,9 +58,10 @@ if (pantalla == "hub")
     if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
-    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); cambiar_pestana(0); exit }
+    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(); cambiar_pestana(0); exit }
     if (dentro(mx, my, 191, 49, 128, 38) || dentro(mx, my, 191, 148, 128, 38))
     {
+        fundido()
         audio_play_sound(snd_wrong, 0, false)
         scr_toast(1, txt.pronto)
         exit
@@ -112,6 +113,13 @@ if dentro(mx, my, 344, 30, 40, 18)
     if online_logged_in() cambiar_pestana(4)
     exit
 }
+// Tu icono: tus niveles publicados (se ve como la pestaña de la estrella)
+if dentro(mx, my, 4, 5, 20, 20)
+{
+    audio_play_sound(snd_select_guardabot, 0, false)
+    if online_logged_in() cambiar_pestana(5)
+    exit
+}
 // Paginación
 if (pantalla == "lista")
 {
@@ -141,6 +149,13 @@ if dentro(mx, my, 0, 136, 29, 34)
 // --- Lista: abrir un nivel ---
 if (pantalla == "lista")
 {
+    // Sin resultados: botón Reintentar (se activa tras la cuenta atrás de 3 s, como en el original)
+    if (!cargando && array_length(niveles) == 0 && current_time >= reintentar_t && dentro(mx, my, 136, 126, 112, 22))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        pedir_lista()
+        exit
+    }
     for (var i = 0; i < array_length(niveles); i++)
     {
         var yy = card_y0 + i * card_paso - scroll
@@ -203,10 +218,17 @@ if (pantalla == "detalle" && is_struct(sel))
     if dentro(mx, my, dx + 233, dy + 89, 12, 12)
     {
         clipboard_set_text(sel.code)
-        scr_toast(1, txt.copiado)
+        scr_toast(0, txt.copiado)
         exit
     }
-    if (req_datos == -1 && dentro(mx, my, dx + 80, dy + 139, 81, 22))
+    if dentro(mx, my, dx + 50, dy + 139, 21, 21)
+    {
+        audio_play_sound(snd_abrir_menu, 0, false)
+        with (instance_create_depth(0, 0, depth - 100, obj_nm_reportar))
+            codigo = other.sel.code
+        exit
+    }
+    if (req_datos == -1 && !file_exists(ruta_descarga(sel)) && dentro(mx, my, dx + 80, dy + 139, 81, 22))
     {
         audio_play_sound(snd_aceptar, 0, false)
         accion_datos = "descargar"
@@ -217,7 +239,7 @@ if (pantalla == "detalle" && is_struct(sel))
     {
         audio_play_sound(snd_aceptar, 0, false)
         accion_datos = "jugar"
-        req_datos = online_request("GET", "/api/levels/" + sel.code + "/data", undefined)
+        req_datos = online_request("GET", "/api/levels/" + sel.code + "/data?play=1", undefined)
         exit
     }
     if dentro(mx, my, dx + 50, dy + 139, 21, 21)

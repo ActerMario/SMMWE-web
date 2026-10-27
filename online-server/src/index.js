@@ -140,7 +140,7 @@ async function logout(request, env) {
 // --- Niveles ---
 
 const LEVEL_COLUMNS =
-	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.created_at, u.username AS author";
+	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.created_at, u.username AS author";
 
 const SORTS = {
 	recent: "l.created_at DESC",
@@ -150,7 +150,7 @@ const SORTS = {
 	promising: "l.plays DESC, l.created_at DESC",
 };
 
-async function listLevels(url, env) {
+async function listLevels(request, url, env) {
 	const sortKey = SORTS[url.searchParams.get("sort")] ? url.searchParams.get("sort") : "recent";
 	const page = Math.max(0, toInt(url.searchParams.get("page"), 0));
 	const size = Math.min(MAX_PAGE_SIZE, Math.max(1, toInt(url.searchParams.get("size"), DEFAULT_PAGE_SIZE)));
@@ -200,7 +200,15 @@ async function listLevels(url, env) {
 	}
 	// Filtro "Popularidad": más o menos jugados (tiene prioridad sobre el orden)
 	const pop = url.searchParams.get("popularity");
-	const sort = pop === "most" ? "l.plays DESC, l.created_at DESC"
+	// Pestaña de la estrella: niveles que ha jugado el usuario, el último jugado primero
+	let playedSort = "";
+	if (url.searchParams.get("played") === "1") {
+		const user = await currentUser(request, env);
+		const uid = Number(user.id) | 0;
+		where.push(`l.code IN (SELECT code FROM level_players WHERE user_id = ${uid})`);
+		playedSort = `(SELECT p.created_at FROM level_players p WHERE p.code = l.code AND p.user_id = ${uid}) DESC`;
+	}
+	const sort = playedSort ? playedSort : pop === "most" ? "l.plays DESC, l.created_at DESC"
 		: pop === "least" ? "l.plays ASC, l.created_at DESC"
 		: SORTS[sortKey];
 	const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
@@ -227,13 +235,53 @@ async function downloadLevel(request, code, env) {
 	// "plays" cuenta jugadores distintos (con sesión iniciada), no partidas: cada usuario suma una sola vez
 	let user = null;
 	try { user = await currentUser(request, env); } catch (e) { user = null; }
-	if (user) {
+	// Solo cuenta al jugarlo (?play=1), no al descargarlo
+	if (user && new URL(request.url).searchParams.get("play") === "1") {
 		const res = await env.DB.prepare("INSERT OR IGNORE INTO level_players (code, user_id, created_at) VALUES (?, ?, ?)")
 			.bind(code, user.id, now()).run();
 		if (res.meta && res.meta.changes > 0)
 			await env.DB.prepare("UPDATE levels SET plays = plays + 1 WHERE code = ?").bind(code).run();
 	}
-	return json({ code, data: row.data });
+	// Voto que ya tenía el jugador (1 ¡Genial!, -1 ¡Así no!, 0 ninguno) para mostrarlo en la pausa
+	let vote = 0;
+	if (user)
+		vote = (await env.DB.prepare("SELECT vote FROM level_votes WHERE code = ? AND user_id = ?").bind(code, user.id).first("vote")) || 0;
+	return json({ code, data: row.data, vote });
+}
+
+// Voto ¡Genial! (1) / ¡Así no! (-1) / quitar voto (0). Un voto por jugador; se puede cambiar.
+async function voteLevel(request, code, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const vote = Math.max(-1, Math.min(1, toInt(body.vote, 0)));
+	const exists = await env.DB.prepare("SELECT 1 AS x FROM levels WHERE code = ?").bind(code).first("x");
+	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
+	if (vote === 0)
+		await env.DB.prepare("DELETE FROM level_votes WHERE code = ? AND user_id = ?").bind(code, user.id).run();
+	else
+		await env.DB.prepare(
+			"INSERT INTO level_votes (code, user_id, vote, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (code, user_id) DO UPDATE SET vote = excluded.vote"
+		).bind(code, user.id, vote, now()).run();
+	await env.DB.prepare(
+		"UPDATE levels SET likes = (SELECT COUNT(*) FROM level_votes WHERE code = ?1 AND vote = 1), boos = (SELECT COUNT(*) FROM level_votes WHERE code = ?1 AND vote = -1) WHERE code = ?1"
+	).bind(code).run();
+	const counts = await env.DB.prepare("SELECT likes, boos FROM levels WHERE code = ?").bind(code).first();
+	return json({ vote, likes: counts.likes, boos: counts.boos });
+}
+
+// Reporte de nivel: 0 insultos/contenido, 1 imposible, 2 abusa de un bug, 3 récord hackeado.
+// Un reporte por jugador y nivel (si repite, se actualiza el motivo).
+async function reportLevel(request, code, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const reason = toInt(body.reason, -1);
+	if (reason < 0 || reason > 3) throw new HttpError(400, "motivo_invalido");
+	const exists = await env.DB.prepare("SELECT 1 AS x FROM levels WHERE code = ?").bind(code).first("x");
+	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
+	await env.DB.prepare(
+		"INSERT INTO level_reports (code, user_id, reason, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (code, user_id) DO UPDATE SET reason = excluded.reason, created_at = excluded.created_at"
+	).bind(code, user.id, reason, now()).run();
+	return json({ ok: true });
 }
 
 async function publishLevel(request, env) {
@@ -290,13 +338,15 @@ async function route(request, env) {
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
 
-	if (path === "/api/levels" && method === "GET") return listLevels(url, env);
+	if (path === "/api/levels" && method === "GET") return listLevels(request, url, env);
 	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);
 
-	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data)?$/i);
+	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data|\/vote|\/report)?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();
-		if (m[2] && method === "GET") return downloadLevel(request, code, env);
+		if (m[2] === "/vote" && method === "POST") return voteLevel(request, code, env);
+		if (m[2] === "/report" && method === "POST") return reportLevel(request, code, env);
+		if (m[2] === "/data" && method === "GET") return downloadLevel(request, code, env);
 		if (!m[2] && method === "GET") return getLevel(code, env);
 		if (!m[2] && method === "DELETE") return deleteLevel(request, code, env);
 	}

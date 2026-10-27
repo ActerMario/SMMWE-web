@@ -94,7 +94,7 @@ if (pantalla == "lista")
         draw_text(x0 + 4, y0 + 46, fecha(n.created_at))
         draw_set_color(col_oscuro)
         draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18)
-        draw_text(x0 + 95, y0 + 21, "0")
+        draw_text(x0 + 95, y0 + 21, string(variable_struct_exists(n, "likes") ? n.likes : 0))
         draw_sprite(spr_nm_icons, 1, x0 + 117, y0 + 18)
         draw_text(x0 + 131, y0 + 21, string(n.plays))
         draw_sprite(spr_nm_icons, 3, x0 + 83, y0 + 37)
@@ -106,13 +106,7 @@ if (pantalla == "lista")
     }
     // Barra de desplazamiento
     var total_h = max(1, array_length(niveles) * card_paso)
-    var vis = 160
-    draw_set_color(make_colour_rgb(0, 128, 112))
-    draw_rectangle(cx + 372, cy + 58, cx + 379, cy + 215, false)
-    var th = clamp(157 * vis / max(vis, total_h), 12, 157)
-    var ty = 58 + (157 - th) * ((total_h > vis) ? scroll / (total_h - vis) : 0)
-    draw_set_color(make_colour_rgb(0, 95, 85))
-    draw_rectangle(cx + 372, cy + ty, cx + 379, cy + ty + th, false)
+    barra(cx, cy, (total_h > 160) ? scroll / (total_h - 160) : 0)
 
     // Cargando: indicador blanco girando con el texto debajo (como en el original)
     if (cargando)
@@ -121,8 +115,20 @@ if (pantalla == "lista")
     if (aviso != "")
     {
         draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_white)
-        draw_text(cx + 192, cy + (cargando ? 127 : 120), aviso)
+        draw_text(cx + 192, cy + (cargando ? 127 : 110), aviso)
         draw_set_halign(fa_left); draw_set_valign(fa_top)
+    }
+    // Sin resultados: cuenta atrás de 3 s en rojo oscuro y luego "Reintentar" en amarillo
+    if (!cargando && array_length(niveles) == 0)
+    {
+        var _espera = reintentar_t - current_time
+        draw_sprite(spr_bt_parent, (_espera > 0) ? 1 : 0, cx + 136, cy + 126)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_color((_espera > 0) ? c_white : col_oscuro)
+        draw_text(cx + 192, cy + 137, (_espera > 0) ? string(ceil(_espera / 1000)) + "s" : txt.reintentar)
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+        if (_espera <= 0 && dentro(mouse_x - cx, mouse_y - cy, 136, 126, 112, 22))
+            esquinas(cx + 136, cy + 126, 112, 22)
     }
 }
 
@@ -169,11 +175,7 @@ if (pantalla == "busqueda")
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top)
     // Barra de desplazamiento
-    draw_set_color(make_colour_rgb(0, 128, 112))
-    draw_rectangle(cx + 372, cy + 58, cx + 379, cy + 215, false)
-    var th = 40, ty = 58 + (157 - th) * (sc / form_scroll_max)
-    draw_set_color(make_colour_rgb(0, 95, 85))
-    draw_rectangle(cx + 372, cy + ty, cx + 379, cy + ty + th, false)
+    barra(cx, cy, sc / form_scroll_max)
 }
 
 // --- Ficha del nivel ---
@@ -191,7 +193,8 @@ if (pantalla == "detalle" && is_struct(sel))
     draw_set_color(c_white); draw_text(dx + 5, dy + 40, fecha(n.created_at))
     draw_set_color(col_oscuro)
     draw_sprite(spr_nm_icons, alterna ? 6 : 0, dx + 83, dy + 25)
-    draw_text(dx + 96, dy + 23, "0")
+    // Corazón: ¡Genial!; alternando con el corazón roto: ¡Así no!
+    draw_text(dx + 96, dy + 23, string(variable_struct_exists(n, "likes") ? (alterna ? n.boos : n.likes) : 0))
     draw_sprite(spr_nm_icons, 1, dx + 114, dy + 25)
     draw_text(dx + 128, dy + 23, string(n.plays))
     draw_sprite(spr_nm_icons, 3, dx + 85, dy + 37)
@@ -215,12 +218,14 @@ if (pantalla == "detalle" && is_struct(sel))
     draw_set_halign(fa_left)
     draw_sprite(spr_nm_icons, 11, dx + 235, dy + 90)
     // Botones
-    var hd = dentro(mx, my, det_x + 80, det_y + 139, 81, 22), hj = dentro(mx, my, det_x + 167, det_y + 139, 81, 22)
+    // Descargar se queda bloqueado (gris) si ya tienes el nivel descargado
+    var ya = (req_datos != -1 && accion_datos == "descargar") || file_exists(ruta_descarga(n))
+    var hd = !ya && dentro(mx, my, det_x + 80, det_y + 139, 81, 22), hj = dentro(mx, my, det_x + 167, det_y + 139, 81, 22)
     draw_sprite(spr_nm_button_report, dentro(mx, my, det_x + 50, det_y + 139, 21, 21) ? 1 : 0, dx + 50, dy + 139)
-    draw_sprite(spr_nm_button_download, (req_datos != -1) ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
+    draw_sprite(spr_nm_button_download, ya ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
     draw_sprite(spr_nm_button_play, hj ? 1 : 0, dx + 167, dy + 139)
     draw_set_halign(fa_center); draw_set_valign(fa_middle)
-    draw_set_color(hd ? make_colour_rgb(253, 203, 0) : col_oscuro); draw_text(dx + 80 + 50, dy + 150, txt.descargar)
+    draw_set_color(ya ? make_colour_rgb(222, 225, 230) : (hd ? make_colour_rgb(253, 203, 0) : col_oscuro)); draw_text(dx + 80 + 50, dy + 150, txt.descargar)
     draw_set_color(hj ? make_colour_rgb(253, 203, 0) : col_oscuro); draw_text(dx + 167 + 52, dy + 150, txt.jugar)
     draw_set_halign(fa_left); draw_set_valign(fa_top)
 }
@@ -252,9 +257,9 @@ for (var p = 0; p < 4; p++)
     draw_set_color(act ? c_white : col_teal_txt)
     draw_text(cx + p * 86 + 42, cy + 39, nombres[p])
 }
-var hov_star = (pestana != 4 && dentro(mx, my, 344, 30, 40, 18) && !popup_id && !instance_exists(obj_edit_menu))
-draw_sprite_ext(spr_nm_tabs_small, (pestana == 4) ? 1 : 0, cx + 344, cy + 30, 1, 1, 0, hov_star ? make_colour_rgb(205, 215, 215) : c_white, 1)
-draw_sprite(spr_nm_ministar, (pestana == 4) ? 1 : 0, cx + 359, cy + 34)
+var hov_star = (pestana < 4 && dentro(mx, my, 344, 30, 40, 18) && !popup_id && !instance_exists(obj_edit_menu))
+draw_sprite_ext(spr_nm_tabs_small, (pestana >= 4) ? 1 : 0, cx + 344, cy + 30, 1, 1, 0, hov_star ? make_colour_rgb(205, 215, 215) : c_white, 1)
+draw_sprite(spr_nm_ministar, (pestana >= 4) ? 1 : 0, cx + 359, cy + 34)
 draw_set_halign(fa_left); draw_set_valign(fa_top)
 
 // --- Columna izquierda ---

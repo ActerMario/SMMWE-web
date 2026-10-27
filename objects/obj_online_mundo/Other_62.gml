@@ -15,6 +15,7 @@ if (_id == req_lista)
     }
     else
         mensaje = online_error_text(r.error)
+    reintentar_t = current_time + 3000
 }
 else if (_id == req_nivel)
 {
@@ -56,7 +57,8 @@ else if (_id == req_datos)
         global.level_name = sel.name
         global.author = sel.author
         global.level_id = sel.code
-        global.number_like = 0
+        global.number_like = variable_struct_exists(sel, "likes") ? sel.likes : 0
+        global.nm_voto = variable_struct_exists(r, "vote") ? r.vote : 0   // 1 ¡Genial!, -1 ¡Así no!, 0 sin votar
         global.intentos = string(sel.plays)
         global.tag1_pub = nombre_etiqueta(sel.tag1)
         global.tag2_pub = nombre_etiqueta(sel.tag2)
@@ -66,14 +68,8 @@ else if (_id == req_datos)
     }
     else
     {
-        var _nombre = ""
-        for (var i = 1; i <= string_length(sel.name); i++)
-        {
-            var _c = string_char_at(sel.name, i)
-            _nombre += (string_pos(_c, "\/:*?\"<>|") > 0) ? "_" : _c
-        }
-        SaveStringToFile(global.directorio + _nombre + " (" + sel.code + ").swe", r.data)
+        SaveStringToFile(ruta_descarga(sel), r.data)
         audio_play_sound(snd_1up, 0, false)
-        scr_toast(1, txt.descargado)
+        scr_toast(0, txt.descargado)
     }
 }

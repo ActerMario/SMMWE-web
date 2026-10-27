@@ -28,12 +28,3 @@ draw_set_font(global.font_google);
 draw_set_color(c_white);
 draw_text((camera_get_view_x(view_get_camera(0)) + 47), (camera_get_view_y(view_get_camera(0)) + 144), string_hash_to_newline(fecha));
 draw_text((camera_get_view_x(view_get_camera(0)) + 152), (camera_get_view_y(view_get_camera(0)) + 144), string_hash_to_newline(hora));
-
-// Esquinas del efecto al pasar el cursor por los botones: se dibujan desde aquí, por debajo de
-// los botones, para que los botones de al lado las tapen (como en 3.5.1)
-with (obj_bt_gb_play)
-    if (effect_hover == 1) { anim += 0.3; scr_anim_hover(x, y, anim, 1) }
-with (obj_bt_gb_publicar)
-    if (hover) { anim += 0.3; scr_anim_hover(x, y, anim, 1) }
-with (obj_bt_gb_delete)
-    if (effect_hover == 1) { anim += 0.3; scr_anim_hover(x, y, anim, 1) }

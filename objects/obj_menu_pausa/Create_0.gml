@@ -65,16 +65,24 @@ audio_stop_sound(snd_NSMBU_squirrel_plan)
 audio_stop_sound(snd_NSMBU_vine_up)
 audio_play_sound(snd_pausa, 0, false)
 
+// Pausa de Niveles Mundiales (como en 3.5.1): arriba los votos ¡Genial! / ¡Así No!, los botones más
+// abajo y el botón "!" para reportar el nivel junto a la llave de ajustes
+pausa_nm = (global.nm_play != 0 && global.dsm == 0 && global.postnivel == 0)
+var _bdy = pausa_nm ? 24 : 0
+voto_hover = 0
+voto_anim = 0
+reporte_hover = 0
+req_voto = -1
 if (global.postnivel == 0)
 {
-    instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 81), obj_pausa_button)
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 107), obj_pausa_button))
+    instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 81 + _bdy), obj_pausa_button)
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 107 + _bdy), obj_pausa_button))
     {
         type = 1
 		text = scr_language(150)
         sprite_index = spr_bt_parent
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 133), obj_pausa_button))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 133 + _bdy), obj_pausa_button))
     {
         type = 2
 		text = scr_language(161)

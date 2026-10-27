@@ -27,5 +27,5 @@ if (LoadJSONFromFile(global.directorio + _nombre) == 0)
     scr_toast(1, scr_language(103))
     exit
 }
-scr_toast(1, scr_language(178))
+scr_toast(0, scr_language(178))
 room_restart()

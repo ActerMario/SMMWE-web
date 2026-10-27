@@ -39,3 +39,23 @@ CREATE TABLE IF NOT EXISTS level_players (
   created_at INTEGER NOT NULL,
   PRIMARY KEY (code, user_id)
 );
+
+-- Votos ¡Genial! (1) / ¡Así no! (-1); levels.likes y levels.boos son sus recuentos
+ALTER TABLE levels ADD COLUMN likes INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE levels ADD COLUMN boos  INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS level_votes (
+  code       TEXT NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  vote       INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (code, user_id)
+);
+
+-- Reportes de niveles (motivo 0-3), uno por jugador y nivel
+CREATE TABLE IF NOT EXISTS level_reports (
+  code       TEXT NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reason     INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (code, user_id)
+);

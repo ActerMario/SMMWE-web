@@ -11,7 +11,7 @@ col_teal_txt = make_colour_rgb(0, 150, 130)   // texto de pestañas inactivas
 bloqueado_antes = false
 pantalla = "hub"          // hub | lista | detalle | busqueda
 popup_id = false          // ventana "IDENTIFICADOR"
-pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 mis niveles
+pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 jugados (estrella), 5 creados (tu icono)
 pagina = 0
 paginas = 1
 niveles = []
@@ -21,6 +21,7 @@ mensaje = ""
 scroll = 0
 volver_a = "lista"        // a dónde vuelve la ficha
 
+reintentar_t = 0          // momento en que se puede pulsar "Reintentar" si no hay resultados
 req_lista = -1
 req_nivel = -1
 req_datos = -1
@@ -51,7 +52,8 @@ txt = {
     sin_record: scr_language(145), victorias: scr_language(146), nombre_nivel: scr_language(148), nombre_creador: scr_language(149),
     sin_desc: scr_language(190), cargando: scr_language(107), descargado: scr_language(178),
     jugar: tr("Jugar", "Play", "Jogar", "Gioca", "游玩"), record: "Record",
-    vacio: tr("No hay niveles", "No levels found", "Nenhum nível encontrado", "Nessun livello trovato", "没有找到关卡"),
+    vacio: tr("No se encontró resultados. Código: 029", "No results found. Code: 029", "Nenhum resultado encontrado. Código: 029", "Nessun risultato trovato. Codice: 029", "未找到结果。代码：029"),
+    reintentar: tr("Reintentar", "Retry", "Tentar de novo", "Riprova", "重试"),
     pronto: tr("Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出"),
     copiado: tr("ID copiado", "ID copied", "ID copiado", "ID copiato", "ID已复制")
 }
@@ -98,6 +100,17 @@ fecha = function(_unix) {
     return ((_dd < 10) ? "0" : "") + string(_dd) + "/" + ((_mm < 10) ? "0" : "") + string(_mm) + "/" + string(date_get_year(_d))
 }
 
+// Archivo donde se guarda un nivel descargado: "Nombre (CÓDIGO).swe"
+ruta_descarga = function(_n) {
+    var _nombre = ""
+    for (var i = 1; i <= string_length(_n.name); i++)
+    {
+        var _c = string_char_at(_n.name, i)
+        _nombre += (string_pos(_c, "\/:*?\"<>|") > 0) ? "_" : _c
+    }
+    return global.directorio + _nombre + " (" + _n.code + ").swe"
+}
+
 nombre_etiqueta = function(_t) {
     if (_t >= 0 && _t <= 13) return scr_language(52 + _t)
     if (_t == 14) return "Link"
@@ -113,7 +126,9 @@ pedir_lista = function() {
     if (pestana <= 2)
         _q += "&sort=" + pestanas_api[pestana]
     else if (pestana == 4)
-        _q += "&sort=recent&author=" + url_enc(global.online_user)
+        _q += "&played=1"                                         // estrella: niveles que has jugado
+    else if (pestana == 5)
+        _q += "&sort=recent&author=" + url_enc(global.online_user) // tu icono: niveles que has creado
     else
     {
         _q += "&sort=" + ((filtros[6].valor == 0) ? "recent" : "oldest")
@@ -153,6 +168,22 @@ cambiar_pestana = function(_p) {
         pantalla = "lista"
         pedir_lista()
     }
+}
+
+// Fundido desde negro, el mismo que al entrar en Niveles Mundiales (lo dibuja obj_persistent)
+fundido = function() {
+    with (obj_persistent) { mode = 0; done = 0 }
+}
+
+// Barra de desplazamiento (igual en todas las pantallas, como en 3.5.1): carril fino y barrita
+// de tamaño fijo; _f va de 0 (arriba) a 1 (abajo)
+barra = function(_cx, _cy, _f) {
+    draw_set_color(make_colour_rgb(0, 128, 112))
+    draw_rectangle(_cx + 374, _cy + 58, _cx + 377, _cy + 208, false)
+    var _ty = _cy + 58 + round(134 * clamp(_f, 0, 1))
+    draw_set_color(make_colour_rgb(52, 96, 100))
+    draw_rectangle(_cx + 373, _ty, _cx + 378, _ty + 15, false)
+    draw_rectangle(_cx + 372, _ty + 1, _cx + 379, _ty + 14, false)
 }
 
 // Esquinas animadas al pasar el ratón (las mismas que scr_anim_hover, para cualquier tamaño)

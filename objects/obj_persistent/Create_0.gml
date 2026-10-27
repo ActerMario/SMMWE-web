@@ -19,6 +19,7 @@ global.pp = 0
 global.level_group = 0
 global.levelguardabot = ""
 global.nm_play = 0
+global.nm_voto = 0
 global.level_id = ""
 global.level_name = ""
 global.intentos = ""

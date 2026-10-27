@@ -15,7 +15,7 @@ else
         if (!directory_exists(global.directorio))
             directory_create(global.directorio)
         file_copy(_ruta, global.directorio + filename_name(_ruta))
-        scr_toast(1, scr_language(178))
+        scr_toast(0, scr_language(178))
         room_restart()
     }
 }

@@ -11,7 +11,7 @@ if (r.ok)
     if (room == rm_intro)
         room_goto(rm_title)
     else
-        scr_toast(1, scr_language(97))
+        scr_toast(0, scr_language(97))
 }
 else
 {

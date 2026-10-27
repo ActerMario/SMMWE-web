@@ -5,10 +5,15 @@ if ((!instance_exists(obj_settings_panel)) && instance_exists(obj_cursor) && obj
         instance_destroy()
     if instance_exists(obj_editormanager)
         obj_editormanager.expand_open = 0
+    // El botón amarillo del menú está debajo de esta X: al reactivarse recibía este mismo clic y
+    // volvía a abrir el menú (pasaba en el Guardabot). Lo bloqueamos hasta que salte su alarma.
     if instance_exists(obj_menu_editor_ext)
     {
         with (obj_menu_editor_ext)
+        {
+            can_press = 0
             alarm[0] = 15
+        }
     }
     if instance_exists(obj_guardabot)
     {

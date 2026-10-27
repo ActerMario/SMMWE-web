@@ -8,7 +8,16 @@ if (global.levelguardabot != "")
         if (mundos == 0 || !ds_map_exists(mundos, "MAIN"))
         {
             show_debug_message("Error loading JSON or incorrect structure.");
-            room_goto(rm_guardabot);
+            // En la pantalla de título el nivel solo es la demo de fondo: si no se puede
+            // cargar se olvida y se sigue sin demo (no se manda al jugador al Guardabot)
+            if (room == rm_title)
+            {
+                global.levelguardabot = "";
+                global.last_level = "";
+                event_user(5);
+            }
+            else
+                room_goto(rm_guardabot);
             exit;
         }
         _wrapper = ds_map_find_value(mundos, "MAIN");
@@ -16,7 +25,16 @@ if (global.levelguardabot != "")
         if (!ds_map_exists(_wrapper, "AJUSTES"))
         {
             show_debug_message("Key 'AJUSTES' not found or not a list in JSON.");
-            room_goto(rm_guardabot);
+            // En la pantalla de título el nivel solo es la demo de fondo: si no se puede
+            // cargar se olvida y se sigue sin demo (no se manda al jugador al Guardabot)
+            if (room == rm_title)
+            {
+                global.levelguardabot = "";
+                global.last_level = "";
+                event_user(5);
+            }
+            else
+                room_goto(rm_guardabot);
             exit;
         }
 
@@ -25,7 +43,16 @@ if (global.levelguardabot != "")
          if (ds_list_size(_list) == 0 || !ds_map_exists(ds_list_find_value(_list, 0), "user"))
         { 
             show_debug_message("Invalid data structure for 'AJUSTES' in JSON.");
-            room_goto(rm_guardabot);
+            // En la pantalla de título el nivel solo es la demo de fondo: si no se puede
+            // cargar se olvida y se sigue sin demo (no se manda al jugador al Guardabot)
+            if (room == rm_title)
+            {
+                global.levelguardabot = "";
+                global.last_level = "";
+                event_user(5);
+            }
+            else
+                room_goto(rm_guardabot);
             exit;
         }
         _map = ds_list_find_value(_list, 0)
