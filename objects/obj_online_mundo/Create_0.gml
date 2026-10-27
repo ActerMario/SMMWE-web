@@ -230,4 +230,22 @@ filtros = [
 dias_filtro = [0, 1, 2, 3, 4, 5, 6, 7, 30]
 etiquetas_sel = []         // etiquetas elegidas en la sección ETIQUETAS (máximo 2, como en el original)
 form_scroll = 0
+arrastrando_barra = false
+
+// ---- Clasificaciones (como en SMM:WE 3.5.1) ----
+clasif_tab = 0            // 0 prometedores (creadores con más ¡Genial!), 1 Desafío de Mario Sin Fin
+dificultad = 0            // Sin Fin: 0-3 = de 1 a 4 estrellas
+clasif = []
+clasif_hov = []
+clasif_scroll = 0
+req_clasif = -1
+pedir_clasif = function() {
+    cargando = true
+    mensaje = ""
+    clasif = []
+    clasif_hov = []
+    clasif_scroll = 0
+    var _q = (clasif_tab == 0) ? "/api/rankings?type=creators" : "/api/rankings?type=endless&stars=" + string(dificultad + 1)
+    req_clasif = online_request("GET", _q, undefined)
+}
 form_scroll_max = 155

@@ -323,6 +323,18 @@ async function deleteLevel(request, code, env) {
 	return json({ ok: true });
 }
 
+// --- Clasificaciones ---
+// "Prometedores": creadores ordenados por los ¡Genial! que han recibido sus niveles.
+// "Sin Fin" (stars 1-4): aún no hay modo Desafío de Mario Sin Fin, así que la lista va vacía.
+async function rankings(url, env) {
+	const type = url.searchParams.get("type") === "endless" ? "endless" : "creators";
+	if (type === "endless") return json({ entries: [] });
+	const { results } = await env.DB.prepare(
+		"SELECT u.username AS name, SUM(l.likes) AS record FROM levels l JOIN users u ON u.id = l.user_id GROUP BY u.id HAVING record > 0 ORDER BY record DESC, MIN(l.created_at) ASC LIMIT 50"
+	).all();
+	return json({ entries: results });
+}
+
 // --- Router ---
 
 async function route(request, env) {
@@ -338,6 +350,7 @@ async function route(request, env) {
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
 
+	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
 	if (path === "/api/levels" && method === "GET") return listLevels(request, url, env);
 	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);
 

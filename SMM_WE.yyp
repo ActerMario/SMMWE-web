@@ -10,6 +10,7 @@
   },
   "defaultScriptType":1,
   "Folders":[
+    {"$GMFolder":"","%Name":"Clasificaciones351","folderPath":"folders/Sprites/Clasificaciones351.yy","name":"Clasificaciones351","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Guardabot351","folderPath":"folders/Sprites/Guardabot351.yy","name":"Guardabot351","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Online","folderPath":"folders/Sprites/Online.yy","name":"Online","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},

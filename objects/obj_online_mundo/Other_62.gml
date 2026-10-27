@@ -3,6 +3,18 @@ var _id = async_load[? "id"]
 if (async_load[? "status"] == 1)
     exit
 
+if (_id == req_clasif)
+{
+    req_clasif = -1
+    cargando = false
+    var r = online_parse_response()
+    if (r.ok)
+        clasif = r.entries
+    else
+        mensaje = online_error_text(r.error)
+    reintentar_t = current_time + 3000
+    exit
+}
 if (_id == req_lista)
 {
     req_lista = -1

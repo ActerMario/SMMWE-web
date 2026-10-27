@@ -58,6 +58,93 @@ if (pantalla == "hub")
     exit
 }
 
+// ================= CLASIFICACIONES =================
+if (pantalla == "clasif")
+{
+    var c_lila = make_colour_rgb(111, 82, 167)
+    draw_set_color(c_lila)
+    draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+    var dlx = 32 - ((current_time / 35) mod 32), dly = 48 - ((current_time / 35) mod 48)
+    for (var bxx = -32; bxx < 416; bxx += 32)
+        for (var byy = -48; byy < 264; byy += 48)
+            draw_sprite(bg_leaderboards, 0, cx + bxx + dlx, cy + byy + dly)
+    // Tarjetas: puesto, nombre y récord; al pasar el ratón se ensanchan un poco (como en Explorar)
+    for (var i = 0; i < array_length(clasif); i++)
+    {
+        var y0 = cy + 60 + i * 30 - clasif_scroll
+        if (array_length(clasif_hov) <= i) clasif_hov[i] = 0
+        var hov_c = (dentro(mx, my, 57, y0 - cy, 270, 26) && my > 48 && !instance_exists(obj_edit_menu))
+        clasif_hov[i] = lerp(clasif_hov[i], hov_c ? 1 : 0, 0.25)
+        if (y0 + 26 < cy + 48 || y0 > cy + 216) continue
+        var e = clasif[i]
+        draw_sprite_ext(spr_lb_card, (i < 3) ? 0 : 1, cx + 192, y0, 0.5 * (1 + 0.03 * clasif_hov[i]), 0.5, 0, c_white, 1)
+        draw_set_valign(fa_middle)
+        draw_set_halign(fa_center); draw_set_color(c_white)
+        draw_text_transformed(cx + 72, y0 + 13, string(i + 1), 2, 2, 0)
+        draw_set_halign(fa_left); draw_set_color(col_oscuro)
+        draw_text(cx + 98, y0 + 7, recortar(e.name, 170))
+        draw_set_halign(fa_right)
+        draw_text(cx + 321, y0 + 7, txt.record)
+        draw_set_halign(fa_left)
+        draw_text(cx + 302, y0 + 20, string(e.record))
+        draw_set_valign(fa_top)
+    }
+    var _maxc = max(0, array_length(clasif) * 30 - 150)
+    barra(cx, cy, (_maxc > 0) ? clasif_scroll / _maxc : 0)
+    // Cargando / sin resultados (con cuenta atrás y Reintentar, como en Explorar)
+    if (cargando)
+        draw_sprite_ext(spr_load_image, 1, cx + 192, cy + 108, 1, 1, -current_time * 0.36, c_white, 1)
+    var aviso_c = cargando ? txt.cargando : ((mensaje != "") ? mensaje : ((array_length(clasif) == 0) ? txt.vacio : ""))
+    if (aviso_c != "")
+    {
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_white)
+        draw_text(cx + 192, cy + (cargando ? 127 : 110), aviso_c)
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+    }
+    if (!cargando && array_length(clasif) == 0)
+    {
+        var _esp = reintentar_t - current_time
+        draw_sprite(spr_bt_parent, (_esp > 0) ? 1 : 0, cx + 136, cy + 126)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_color((_esp > 0) ? c_white : col_oscuro)
+        draw_text(cx + 192, cy + 137, (_esp > 0) ? string(ceil(_esp / 1000)) + "s" : txt.reintentar)
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+        if (_esp <= 0 && dentro(mx, my, 136, 126, 112, 22)) esquinas(cx + 136, cy + 126, 112, 22)
+    }
+    // Cabecera
+    draw_sprite(spr_nm_bg, 0, cx, cy)
+    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 1.5) * 2, 1, 1, sin(t * 0.8) * 30 + 90, c_white, 1)
+    draw_sprite(spr_nm_profile, 0, cx + 4, cy + 5)
+    draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), cx + 4, cy + 5)
+    draw_sprite(spr_nm_mode_icon, 1, cx + 35, cy + 8)
+    draw_set_color(c_white); draw_set_valign(fa_middle)
+    draw_text(cx + 54, cy + 16, txt.clasificaciones)
+    draw_set_valign(fa_top)
+    draw_sprite(spr_menu, 0, cx + 361, cy + 4)
+    if (dentro(mx, my, 361, 4, 21, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
+    // Pestañas
+    var nombres_c = [txt.prometedores, txt.sinfin]
+    for (var p = 0; p < 2; p++)
+    {
+        var act_c = (clasif_tab == p)
+        var hov_t = (!act_c && dentro(mx, my, p * 193, 30, 191, 18) && !instance_exists(obj_edit_menu))
+        draw_sprite_ext(spr_lb_tabs, act_c ? 1 : 0, cx + p * 193, cy + 30, 0.5, 0.5, 0, hov_t ? make_colour_rgb(225, 215, 240) : c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_color(act_c ? c_white : make_colour_rgb(111, 82, 167))
+        draw_text(cx + p * 193 + 96, cy + 39, nombres_c[p])
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    // Columna izquierda: dificultad (solo Sin Fin) y volver
+    if (clasif_tab == 1)
+    {
+        draw_sprite_ext(spr_lb_difficulty, dificultad, cx, cy + 93, 0.5, 0.5, 0, c_white, 1)
+        if (dentro(mx, my, 0, 93, 29, 35) && !instance_exists(obj_edit_menu)) esquinas(cx, cy + 93, 29, 35)
+    }
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+    draw_set_color(c_white)
+    exit
+}
+
 // ================= EXPLORADOR =================
 // Fondo: verde azulado + robots en mosaico (fondo de rm_niveles_mundiales)
 draw_set_color(col_teal)

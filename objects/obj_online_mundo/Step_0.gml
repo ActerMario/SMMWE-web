@@ -72,11 +72,64 @@ if (pantalla == "hub")
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
-    if (dentro(mx, my, 191, 49, 128, 38) || dentro(mx, my, 191, 148, 128, 38))
+    if dentro(mx, my, 191, 49, 128, 38)
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
+        exit
+    }
+    if dentro(mx, my, 191, 148, 128, 38)
     {
         audio_play_sound(snd_aceptar, 0, false)
         fundido(function() { scr_toast(1, txt.pronto) })
         exit
+    }
+    exit
+}
+
+// --- Clasificaciones ---
+if (pantalla == "clasif")
+{
+    if (keyboard_check_pressed(vk_escape))
+    {
+        audio_play_sound(snd_back, 0, false)
+        fundido(function() { pantalla = "hub" })
+        exit
+    }
+    var _max = max(0, array_length(clasif) * 30 - 150)
+    var _rueda = mouse_wheel_down() - mouse_wheel_up()
+    if (_rueda != 0) clasif_scroll = clamp(clasif_scroll + _rueda * 30, 0, _max)
+    if (clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
+    if (!mouse_check_button(mb_left)) arrastrando_barra = false
+    if (arrastrando_barra) { clasif_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
+    if (!clic) exit
+    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    for (var _t = 0; _t < 2; _t++)
+        if (clasif_tab != _t && dentro(mx, my, _t * 193, 30, 191, 18))
+        {
+            audio_play_sound(snd_select_guardabot, 0, false)
+            clasif_tab = _t
+            pedir_clasif()
+            exit
+        }
+    // Sin Fin: el botón de la izquierda cambia la dificultad (1 a 4 estrellas)
+    if (clasif_tab == 1 && dentro(mx, my, 0, 93, 29, 35))
+    {
+        audio_play_sound(snd_select_guardabot, 0, false)
+        dificultad = (dificultad + 1) mod 4
+        pedir_clasif()
+        exit
+    }
+    if dentro(mx, my, 5, 185, 23, 23)
+    {
+        audio_play_sound(snd_back, 0, false)
+        fundido(function() { pantalla = "hub" })
+        exit
+    }
+    if (!cargando && array_length(clasif) == 0 && current_time >= reintentar_t && dentro(mx, my, 136, 126, 112, 22))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        pedir_clasif()
     }
     exit
 }
@@ -95,6 +148,20 @@ if (pantalla == "busqueda" && rueda != 0)
     form_scroll = clamp(form_scroll + rueda * 20, 0, form_scroll_max)
 if (pantalla == "lista" && rueda != 0)
     scroll = clamp(scroll + rueda * 27, 0, max(0, array_length(niveles) * card_paso - 160))
+// Barra de desplazamiento: se puede arrastrar la barrita (o pulsar en el carril para saltar)
+if ((pantalla == "lista" || pantalla == "busqueda") && clic && dentro(mx, my, 370, 56, 12, 154))
+    arrastrando_barra = true
+if (!mouse_check_button(mb_left))
+    arrastrando_barra = false
+if (arrastrando_barra)
+{
+    var _f = clamp((my - 58 - 8) / 134, 0, 1)
+    if (pantalla == "lista")
+        scroll = _f * max(0, array_length(niveles) * card_paso - 160)
+    else if (pantalla == "busqueda")
+        form_scroll = _f * form_scroll_max
+    exit
+}
 
 if (!clic) exit
 
