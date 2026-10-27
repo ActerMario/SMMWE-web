@@ -1,9 +1,8 @@
 var mundos, _wrapper, _list, _map;
 instance_create((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 105), obj_bt_gb_play)
-instance_create((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 82), obj_bt_gb_edit)
-instance_create((camera_get_view_x(view_get_camera(0)) + 297), (camera_get_view_y(view_get_camera(0)) + 138), obj_bt_gb_delete)
+instance_create((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 84), obj_bt_gb_edit)
+instance_create((camera_get_view_x(view_get_camera(0)) + 297), (camera_get_view_y(view_get_camera(0)) + 139), obj_bt_gb_delete)
 instance_create((camera_get_view_x(view_get_camera(0)) + 330), (camera_get_view_y(view_get_camera(0)) + 54), obj_bt_gb_close)
-instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 151),-7, obj_bt_rename)
 c_etiquetas = make_colour_rgb(110, 119, 126)
 user = 0
 fecha = 0
@@ -138,5 +137,15 @@ if file_exists((global.directorio + global.levelguardabot))
 	
 }
 
-// Publicar en el servidor online propio
-instance_create_depth((camera_get_view_x(view_get_camera(0)) + 240), (camera_get_view_y(view_get_camera(0)) + 151), -7, obj_bt_gb_publicar)
+// Como en SMM:WE 3.5.1: Editar, Jugar, Publicar y Exportar uno debajo de otro
+instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 126), -7, obj_bt_gb_publicar)
+with (instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 147), -7, obj_bt_gb_publicar))
+    modo = 1
+// Tamaño del nivel ("1/3000 KB")
+kb = 0
+if file_exists(global.directorio + global.levelguardabot)
+{
+    var _b = buffer_load(global.directorio + global.levelguardabot)
+    kb = max(1, ceil(buffer_get_size(_b) / 1024))
+    buffer_delete(_b)
+}

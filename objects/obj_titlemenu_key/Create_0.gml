@@ -13,6 +13,11 @@ for (i = 0; i < 8; i++)
 	layer_hspeed(0, i)
 	layer_vspeed(0, i)
 }
+// Se apuntan los objetos activos para reactivar solo esos al terminar
+// (dentro de un nivel la pausa ya tiene el resto desactivado)
+activos = []
+with (all)
+    array_push(other.activos, id)
 instance_deactivate_all(true)
 instance_activate_object(obj_persistent)
 

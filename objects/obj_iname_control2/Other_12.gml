@@ -9,17 +9,17 @@ mensaje = ""
 audio_play_sound(snd_select_guardabot, 0, false)
 if (modo_registro)
 {
-    campo_user.y = y + 96
-    campo_clave.y = y + 119
-    campo_repetir = instance_create((x + 14), (y + 142), obj_lp)
-    flecha.y = y + 142
+    campo_user.y = y + 80
+    campo_clave.y = y + 104
+    campo_repetir = instance_create((x + 14), (y + 128), obj_lp)
+    flecha.y = y + 128
 }
 else
 {
     if instance_exists(campo_repetir)
         instance_destroy(campo_repetir)
     campo_repetir = noone
-    campo_user.y = y + 103
-    campo_clave.y = y + 128
-    flecha.y = y + 128
+    campo_user.y = y + 95
+    campo_clave.y = y + 120
+    flecha.y = y + 120
 }

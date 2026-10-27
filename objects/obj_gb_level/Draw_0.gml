@@ -8,6 +8,9 @@ draw_text((camera_get_view_x(view_get_camera(0)) + 52), (camera_get_view_y(view_
 draw_text((camera_get_view_x(view_get_camera(0)) + 55), (camera_get_view_y(view_get_camera(0)) + 176), string_hash_to_newline(global.desc));
 draw_set_color(c_etiquetas);
 draw_text((camera_get_view_x(view_get_camera(0)) + 59), (camera_get_view_y(view_get_camera(0)) + 69), string_hash_to_newline(user));
+draw_set_halign(fa_right);
+draw_text((camera_get_view_x(view_get_camera(0)) + 342), (camera_get_view_y(view_get_camera(0)) + 69), string(kb) + "/3000 KB");
+draw_set_halign(fa_left);
 /*
 draw_text((camera_get_view_x(view_get_camera(0)) + 195), (camera_get_view_y(view_get_camera(0)) + 159), string_hash_to_newline(text[global.etiqueta1_temp]));
 /**/

@@ -1,3 +1,5 @@
+if instance_exists(obj_terminos)
+    exit
 with (obj_iname_control2)
 {
     if (req == -1)

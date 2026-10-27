@@ -1,6 +1,15 @@
-draw_sprite(spr_bt_publicar, (req != -1) ? 2 : (hover ? 1 : 0), x, y)
+// Mismo aspecto que Editar y Jugar (spr_bt_play + icono de spr_gb_btn_icons)
+var texto = (modo == 0) ? (es ? "Publicar" : "Upload") : (es ? "Exportar" : "Export")
+draw_sprite(spr_bt_play, (req != -1) ? 1 : 0, x, y)
 draw_set_font(global.font_google)
-draw_set_halign(fa_center); draw_set_valign(fa_middle)
-draw_set_color(hover ? c_white : make_colour_rgb(29, 42, 67))
-draw_text(x + 26, y + 10, texto)
-draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white)
+draw_set_halign(fa_center)
+draw_set_color((req != -1) ? make_colour_rgb(253, 203, 0) : c_button)
+draw_text(x + 54, y + 2, texto)
+draw_set_halign(fa_left)
+draw_sprite(spr_gb_btn_icons, (modo == 0) ? 3 : 2, x, y)
+if (hover)
+{
+    anim += 0.3
+    scr_anim_hover(x, y, anim, 1)
+}
+draw_set_color(c_white)

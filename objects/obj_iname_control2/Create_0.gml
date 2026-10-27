@@ -12,12 +12,12 @@ instance_deactivate_all(true)
 instance_activate_object(obj_persistent)
 instance_activate_object(obj_cursor)
 // Posiciones medidas sobre la versión 3.5.1 (ventana en x = 112, y = 12)
-campo_user = instance_create((x + 14), (y + 103), obj_lun)
-campo_clave = instance_create((x + 14), (y + 128), obj_lp)
+campo_user = instance_create((x + 14), (y + 95), obj_lun)
+campo_clave = instance_create((x + 14), (y + 120), obj_lp)
 campo_repetir = noone       // tercer recuadro ("repite la contraseña"), solo en modo crear cuenta
-flecha = instance_create_depth((x + 122), (y + 128), -23, obj_bl)
+flecha = instance_create_depth((x + 122), (y + 120), -23, obj_bl)
 modo_registro = 0
-instance_create((x + 138), (y + 15), obj_iname_close)
+instance_create((x + 138), (y + 7), obj_iname_close)
 // Datos recordados del último inicio de sesión
 var _rec = online_remembered_login()
 guardar_clave = (_rec[1] != "")
@@ -31,5 +31,6 @@ es = (global.idioma == 0)
 txt_guardar = es ? "Guardar contraseña" : "Remember me"
 txt_crear = scr_language(188)
 txt_iniciar = es ? "Iniciar sesión" : "Log in"
+txt_titulo = es ? "INICIAR SESIóN" : "LOG IN"   // como en 3.5.1 (la fuente usa la ó minúscula)
 txt_titulo_registro = es ? "Crear cuenta" : "Create account"
 txt_terminos = es ? "Términos" : "Terms"

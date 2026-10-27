@@ -42,3 +42,16 @@ function web_import_result() {
 	}
 	return "";
 }
+
+// Exportar: descarga un nivel .swe (texto) como archivo desde el navegador.
+function web_export_file(nombre, contenido) {
+	var blob = new Blob([contenido], { type: "application/octet-stream" });
+	var enlace = document.createElement("a");
+	enlace.href = URL.createObjectURL(blob);
+	enlace.download = nombre;
+	enlace.style.display = "none";
+	document.body.appendChild(enlace);
+	enlace.click();
+	setTimeout(function () { URL.revokeObjectURL(enlace.href); enlace.remove(); }, 5000);
+	return 1;
+}

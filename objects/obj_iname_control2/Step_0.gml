@@ -1,20 +1,21 @@
 // Enter = entrar; clics en la casilla y en los enlaces
-if (req != -1)
+// (con la ventana de Términos abierta no se toca nada de detrás)
+if (req != -1 || instance_exists(obj_terminos))
     exit
 if keyboard_check_pressed(vk_enter)
     event_user(0)
 if (!mouse_check_button_pressed(mb_left))
     exit
 var txt_enlace = modo_registro ? txt_iniciar : txt_crear
-if (!modo_registro && mouse_x >= x + 14 && mouse_x < x + 30 && mouse_y >= y + 149 && mouse_y < y + 165)
+if (!modo_registro && mouse_x >= x + 12 && mouse_x < x + 28 + string_width(txt_guardar) && mouse_y >= y + 143 && mouse_y < y + 155)
 {
     guardar_clave = !guardar_clave
     audio_play_sound(snd_select_guardabot, 0, false)
 }
-else if (mouse_x >= x + 14 && mouse_x < x + 14 + string_width(txt_enlace) && mouse_y >= y + 175 && mouse_y < y + 189)
+else if (mouse_x >= x + 14 && mouse_x < x + 14 + string_width(txt_enlace) && mouse_y >= y + 170 && mouse_y < y + 184)
     event_user(2)
-else if (mouse_x >= x + 146 - string_width(txt_terminos) && mouse_x < x + 146 && mouse_y >= y + 175 && mouse_y < y + 189)
+else if (mouse_x >= x + 146 - string_width(txt_terminos) && mouse_x < x + 146 && mouse_y >= y + 170 && mouse_y < y + 184)
 {
-    if IS_WEB url_open_ext("https://game.smmwe.xyz/terms/", "_blank")
-    else url_open("https://game.smmwe.xyz/terms/")
+    audio_play_sound(snd_select_guardabot, 0, false)
+    instance_create_depth(0, 0, -100, obj_terminos)
 }

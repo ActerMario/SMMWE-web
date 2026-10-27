@@ -85,7 +85,8 @@ if (ready == 1)
         
     }
     sprite_delete(back)
-	instance_activate_all()
+	for (i = 0; i < array_length(activos); i++)
+		instance_activate_object(activos[i])
     for (i = 0; i < 8; i++)
     {
         __background_set( e__BG.HSpeed, i, temp_h[i] )
