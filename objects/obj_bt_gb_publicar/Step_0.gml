@@ -30,7 +30,7 @@ if (modo == 1)
 if (!online_logged_in())
 {
     audio_play_sound(snd_wrong, 0, false)
-    scr_toast(1, es ? "Inicia sesión en Niveles Mundiales" : "Log in from Course World first")
+    scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
     exit
 }
 var nombre = global.levelguardabot

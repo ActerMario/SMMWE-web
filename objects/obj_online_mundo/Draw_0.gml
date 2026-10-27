@@ -40,7 +40,7 @@ if (pantalla == "hub")
     draw_sprite(spr_menu, 0, cx + 361, cy + 4)
     if (dentro(mx, my, 361, 4, 21, 22) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
 
-    var bx = [54, 191, 54, 191], by = [58, 58, 157, 157]
+    var bx = [54, 191, 54, 191], by = [49, 49, 148, 148]   // medidas sobre 3.5.1
     var lab = [txt.explorar, txt.clasificaciones, txt.local, txt.sinfin]
     for (var i = 0; i < 4; i++)
     {
@@ -53,7 +53,7 @@ if (pantalla == "hub")
         draw_text(cx + bx[i] + 64, cy + by[i] + 28, lab[i])
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top)
-    draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 117)
+    draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 108)
     draw_set_color(c_white)
     exit
 }

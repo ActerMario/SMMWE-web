@@ -73,16 +73,16 @@ function online_error_text(_code) {
 	var _es = (global.idioma == 0)
 	switch (_code)
 	{
-		case "usuario_invalido": return _es ? "Usuario: 3-20 letras, números o _" : "Username: 3-20 letters, numbers or _";
-		case "contrasena_invalida": return _es ? "La contraseña necesita 6 caracteres o más" : "Password needs 6+ characters";
-		case "usuario_ocupado": return _es ? "Ese usuario ya existe" : "That username is taken";
-		case "credenciales_incorrectas": return _es ? "Usuario o contraseña incorrectos" : "Wrong username or password";
-		case "sesion_invalida": case "sin_sesion": return _es ? "Inicia sesión otra vez" : "Please log in again";
-		case "nivel_invalido": return _es ? "El nivel está dañado" : "The level file is damaged";
-		case "nivel_demasiado_grande": return _es ? "El nivel es demasiado grande" : "The level is too big";
-		case "demasiadas_publicaciones": return _es ? "Has publicado muchos niveles; espera un rato" : "Too many uploads, wait a bit";
-		case "nivel_no_encontrado": return _es ? "Ese nivel ya no existe" : "That level no longer exists";
-		case "sin_conexion": return _es ? "No se pudo conectar con el servidor" : "Could not reach the server";
+		case "usuario_invalido": return tr("Usuario: 3-20 letras, números o _", "Username: 3-20 letters, numbers or _", "Usuário: 3-20 letras, números ou _", "Utente: 3-20 lettere, numeri o _", "用户名：3-20个字母、数字或_");
+		case "contrasena_invalida": return tr("La contraseña necesita 6 caracteres o más", "Password needs 6+ characters", "A senha precisa de 6 caracteres ou mais", "La password deve avere almeno 6 caratteri", "密码至少需要6个字符");
+		case "usuario_ocupado": return tr("Ese usuario ya existe", "That username is taken", "Esse usuário já existe", "Questo utente esiste già", "该用户名已被使用");
+		case "credenciales_incorrectas": return tr("Usuario o contraseña incorrectos", "Wrong username or password", "Usuário ou senha incorretos", "Utente o password errati", "用户名或密码错误");
+		case "sesion_invalida": case "sin_sesion": return tr("Inicia sesión otra vez", "Please log in again", "Inicie sessão novamente", "Accedi di nuovo", "请重新登录");
+		case "nivel_invalido": return tr("El nivel está dañado", "The level file is damaged", "O nível está danificado", "Il livello è danneggiato", "关卡文件已损坏");
+		case "nivel_demasiado_grande": return tr("El nivel es demasiado grande", "The level is too big", "O nível é grande demais", "Il livello è troppo grande", "关卡太大");
+		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试");
+		case "nivel_no_encontrado": return tr("Ese nivel ya no existe", "That level no longer exists", "Esse nível não existe mais", "Questo livello non esiste più", "该关卡已不存在");
+		case "sin_conexion": return tr("No se pudo conectar con el servidor", "Could not reach the server", "Não foi possível conectar ao servidor", "Impossibile connettersi al server", "无法连接服务器");
 	}
 	return (_es ? "Error: " : "Error: ") + string(_code)
 }
@@ -147,7 +147,7 @@ function online_send_credentials(_win, _path) {
 	{
 		if (_u == "" || _p == "")
 		{
-			mensaje = (global.idioma == 0) ? "Escribe usuario y contraseña" : "Enter username and password"
+			mensaje = tr("Escribe usuario y contraseña", "Enter username and password", "Digite usuário e senha", "Inserisci utente e password", "请输入用户名和密码")
 			audio_play_sound(snd_wrong, 0, false)
 			exit
 		}

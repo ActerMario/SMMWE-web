@@ -5,7 +5,7 @@ var r = online_parse_response()
 if (r.ok)
 {
     audio_play_sound(snd_1up, 0, false)
-    scr_toast(1, ((global.idioma == 0) ? "¡Publicado! Código: " : "Uploaded! Code: ") + r.code)
+    scr_toast(1, (tr("¡Publicado! Código: ", "Uploaded! Code: ", "Publicado! Código: ", "Pubblicato! Codice: ", "已发布！代码：")) + r.code)
 }
 else
 {

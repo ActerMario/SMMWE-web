@@ -58,8 +58,8 @@ if (pantalla == "hub")
     if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
-    if dentro(mx, my, 54, 58, 128, 38) { audio_play_sound(snd_aceptar, 0, false); cambiar_pestana(0); exit }
-    if (dentro(mx, my, 191, 58, 128, 38) || dentro(mx, my, 191, 157, 128, 38))
+    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); cambiar_pestana(0); exit }
+    if (dentro(mx, my, 191, 49, 128, 38) || dentro(mx, my, 191, 148, 128, 38))
     {
         audio_play_sound(snd_wrong, 0, false)
         scr_toast(1, txt.pronto)

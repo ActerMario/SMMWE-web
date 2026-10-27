@@ -28,9 +28,9 @@ if (_rec[1] != "")
 req = -1
 mensaje = ""
 es = (global.idioma == 0)
-txt_guardar = es ? "Guardar contraseña" : "Remember me"
+txt_guardar = tr("Guardar contraseña", "Remember me", "Lembrar senha", "Ricorda password", "记住密码")
 txt_crear = scr_language(188)
-txt_iniciar = es ? "Iniciar sesión" : "Log in"
-txt_titulo = es ? "INICIAR SESIóN" : "LOG IN"   // como en 3.5.1 (la fuente usa la ó minúscula)
-txt_titulo_registro = es ? "Crear cuenta" : "Create account"
-txt_terminos = es ? "Términos" : "Terms"
+txt_iniciar = tr("Iniciar sesión", "Log in", "Iniciar sessão", "Accedi", "登录")
+txt_titulo = tr("INICIAR SESIóN", "LOG IN", "INICIAR SESSÃO", "ACCEDI", "登录")   // como en 3.5.1 (la fuente usa la ó minúscula)
+txt_titulo_registro = tr("Crear cuenta", "Create account", "Criar conta", "Crea account", "创建账号")
+txt_terminos = tr("Términos", "Terms", "Termos", "Termini", "条款")

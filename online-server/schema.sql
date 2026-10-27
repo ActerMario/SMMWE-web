@@ -31,3 +31,11 @@ CREATE TABLE IF NOT EXISTS levels (
 CREATE INDEX IF NOT EXISTS idx_levels_created ON levels(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_levels_plays   ON levels(plays DESC);
 CREATE INDEX IF NOT EXISTS idx_levels_user    ON levels(user_id);
+
+-- Jugadores distintos que han jugado cada nivel (levels.plays es su recuento)
+CREATE TABLE IF NOT EXISTS level_players (
+  code       TEXT NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (code, user_id)
+);

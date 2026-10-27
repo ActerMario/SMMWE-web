@@ -221,10 +221,18 @@ async function getLevel(code, env) {
 	return json(level);
 }
 
-async function downloadLevel(code, env) {
+async function downloadLevel(request, code, env) {
 	const row = await env.DB.prepare("SELECT data FROM levels WHERE code = ?").bind(code).first();
 	if (!row) throw new HttpError(404, "nivel_no_encontrado");
-	await env.DB.prepare("UPDATE levels SET plays = plays + 1 WHERE code = ?").bind(code).run();
+	// "plays" cuenta jugadores distintos (con sesión iniciada), no partidas: cada usuario suma una sola vez
+	let user = null;
+	try { user = await currentUser(request, env); } catch (e) { user = null; }
+	if (user) {
+		const res = await env.DB.prepare("INSERT OR IGNORE INTO level_players (code, user_id, created_at) VALUES (?, ?, ?)")
+			.bind(code, user.id, now()).run();
+		if (res.meta && res.meta.changes > 0)
+			await env.DB.prepare("UPDATE levels SET plays = plays + 1 WHERE code = ?").bind(code).run();
+	}
 	return json({ code, data: row.data });
 }
 
@@ -288,7 +296,7 @@ async function route(request, env) {
 	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data)?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();
-		if (m[2] && method === "GET") return downloadLevel(code, env);
+		if (m[2] && method === "GET") return downloadLevel(request, code, env);
 		if (!m[2] && method === "GET") return getLevel(code, env);
 		if (!m[2] && method === "DELETE") return deleteLevel(request, code, env);
 	}

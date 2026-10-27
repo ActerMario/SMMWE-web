@@ -123,3 +123,15 @@ function web_fit_window() {
 	if (window_get_width() != _w || window_get_height() != _h)
 		window_set_size(_w, _h)
 }
+
+// Texto en el idioma del juego: 0 español, 1 inglés, 2 portugués, 3 italiano, 4 chino
+function tr(_es, _en, _pt, _it, _zh) {
+	switch (global.idioma)
+	{
+		case 0: return _es;
+		case 2: return _pt;
+		case 3: return _it;
+		case 4: return _zh;
+	}
+	return _en;
+}

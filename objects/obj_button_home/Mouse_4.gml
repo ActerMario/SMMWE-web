@@ -39,7 +39,7 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
                 press = 1
                 if instance_exists(obj_cursor)
                     obj_cursor.active_menu = 0
-                scr_toast(1, (global.idioma == 0) ? "Próximamente" : "Coming soon")
+                scr_toast(1, tr("Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出"))
             }
             break
         case 2:

@@ -50,10 +50,10 @@ txt = {
     buscar: scr_language(124), cualquiera: scr_language(147), descargar: scr_language(143), id_nivel: scr_language(144),
     sin_record: scr_language(145), victorias: scr_language(146), nombre_nivel: scr_language(148), nombre_creador: scr_language(149),
     sin_desc: scr_language(190), cargando: scr_language(107), descargado: scr_language(178),
-    jugar: es ? "Jugar" : "Play", record: "Record",
-    vacio: es ? "No hay niveles" : "No levels found",
-    pronto: es ? "Próximamente" : "Coming soon",
-    copiado: es ? "ID copiado" : "ID copied"
+    jugar: tr("Jugar", "Play", "Jogar", "Gioca", "游玩"), record: "Record",
+    vacio: tr("No hay niveles", "No levels found", "Nenhum nível encontrado", "Nessun livello trovato", "没有找到关卡"),
+    pronto: tr("Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出"),
+    copiado: tr("ID copiado", "ID copied", "ID copiado", "ID copiato", "ID已复制")
 }
 
 // Ocultamos el fondo de la sala original: lo dibujamos nosotros
@@ -91,7 +91,9 @@ url_enc = function(_s) {
 }
 
 fecha = function(_unix) {
-    var _d = date_inc_second(date_create_datetime(1970, 1, 1, 0, 0, 0), _unix)
+    // Las fechas de GameMaker son días desde el 30/12/1899 y el servidor manda segundos desde 1970
+    // (date_inc_second en HTML5 sumaba 70 años de más)
+    var _d = 25569 + _unix / 86400
     var _dd = date_get_day(_d), _mm = date_get_month(_d)
     return ((_dd < 10) ? "0" : "") + string(_dd) + "/" + ((_mm < 10) ? "0" : "") + string(_mm) + "/" + string(date_get_year(_d))
 }
