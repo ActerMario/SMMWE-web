@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if obj_input.new_texto != ""
 and obj_input_desc.new_texto != "" {
     if (global.etiqueta1 == -1 && global.etiqueta2 == -1)

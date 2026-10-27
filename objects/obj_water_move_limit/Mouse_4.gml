@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (global.play == 0 && global.resource_create == 0)
 {
     if (global.editor_activity == 1)

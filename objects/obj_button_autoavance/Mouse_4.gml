@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (value != global.autoavance)
 {
     audio_stop_sound(snd_aceptar)

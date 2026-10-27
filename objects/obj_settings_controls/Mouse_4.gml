@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 switch key
 {
     case 0:

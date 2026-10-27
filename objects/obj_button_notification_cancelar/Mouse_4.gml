@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if ((!instance_exists(obj_toast)) && (!instance_exists(obj_load_image)))
 {
     if instance_exists(obj_window_alert)

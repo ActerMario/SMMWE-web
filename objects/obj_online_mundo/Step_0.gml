@@ -1,5 +1,18 @@
 // El menú principal (botón amarillo) bloquea esta pantalla mientras está abierto, y también el
 // paso en que se cierra: su botón de cerrar está encima del amarillo y ese clic lo volvería a abrir
+// Durante el fundido no se puede tocar nada; cuando la pantalla ya está negra se cambia de
+// pantalla y empieza a aparecer
+if (!is_undefined(fundido_pend))
+{
+    if (obj_persistent.done >= 1)
+    {
+        var _f = fundido_pend
+        fundido_pend = undefined
+        _f()
+        with (obj_persistent) { mode = 0; done = 0 }
+    }
+    exit
+}
 var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
 if (_bloqueo || bloqueado_antes)
 {
@@ -58,12 +71,11 @@ if (pantalla == "hub")
     if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
-    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(); cambiar_pestana(0); exit }
+    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
     if (dentro(mx, my, 191, 49, 128, 38) || dentro(mx, my, 191, 148, 128, 38))
     {
-        fundido()
-        audio_play_sound(snd_wrong, 0, false)
-        scr_toast(1, txt.pronto)
+        audio_play_sound(snd_aceptar, 0, false)
+        fundido(function() { scr_toast(1, txt.pronto) })
         exit
     }
     exit
@@ -73,9 +85,9 @@ if (pantalla == "hub")
 if (keyboard_check_pressed(vk_escape))
 {
     audio_play_sound(snd_back, 0, false)
-    if (pantalla == "detalle") pantalla = volver_a
-    else pantalla = "hub"
     foco = ""
+    if (pantalla == "detalle") pantalla = volver_a
+    else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
     exit
 }
 var rueda = mouse_wheel_down() - mouse_wheel_up()
@@ -91,9 +103,9 @@ if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); 
 if dentro(mx, my, 5, 185, 23, 23)
 {
     audio_play_sound(snd_back, 0, false)
-    if (pantalla == "detalle") pantalla = volver_a
-    else pantalla = "hub"
     foco = ""
+    if (pantalla == "detalle") pantalla = volver_a
+    else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
     exit
 }
 // Pestañas

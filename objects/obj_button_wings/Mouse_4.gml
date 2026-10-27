@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (s_index == 0)
 {
     if (id_object != obj_lighting && instance_exists(id_object))

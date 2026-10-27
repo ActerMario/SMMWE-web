@@ -135,3 +135,13 @@ function tr(_es, _en, _pt, _it, _zh) {
 	}
 	return _en;
 }
+
+// ¿Hay un menú abierto delante de algo que está a la profundidad _d? (los ajustes o el menú
+// principal amarillo). Sirve para que los botones de detrás no reaccionen al ratón ni a los clics.
+function menu_tapa(_d) {
+	if (instance_exists(obj_settings_panel) && _d > obj_settings_panel.depth)
+		return true;
+	if (instance_exists(obj_edit_menu) && _d > obj_edit_menu.depth)
+		return true;
+	return false;
+}

@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (canpress == 1)
 {
     if instance_exists(obj_creator_jugar_editar)

@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1 && instance_exists(obj_card_logo))
 {
     __background_set( e__BG.Visible, 1, 0 )

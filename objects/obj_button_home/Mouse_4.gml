@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && sprite_index == spr_buttons_plays)
 {
     if instance_exists(obj_creator_jugar_editar)

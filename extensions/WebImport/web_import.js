@@ -46,6 +46,26 @@ function web_import_result() {
 // Exportar: descarga un nivel .swe (texto) como archivo desde el navegador.
 function web_export_file(nombre, contenido) {
 	var blob = new Blob([contenido], { type: "application/octet-stream" });
+	// Chrome/Edge: ventana "Guardar como" para elegir dónde guardarlo
+	if (typeof window.showSaveFilePicker === "function") {
+		window.showSaveFilePicker({
+			suggestedName: nombre,
+			types: [{ description: "SMM:WE", accept: { "application/octet-stream": [".swe"] } }]
+		}).then(function (archivo) {
+			return archivo.createWritable().then(function (w) {
+				return w.write(blob).then(function () { return w.close(); });
+			});
+		}).catch(function (e) {
+			// Si el usuario cancela no se hace nada; si falla por otra cosa, se descarga como antes
+			if (!e || e.name !== "AbortError") web_descargar_blob(nombre, blob);
+		});
+		return 1;
+	}
+	web_descargar_blob(nombre, blob);
+	return 1;
+}
+
+function web_descargar_blob(nombre, blob) {
 	var enlace = document.createElement("a");
 	enlace.href = URL.createObjectURL(blob);
 	enlace.download = nombre;

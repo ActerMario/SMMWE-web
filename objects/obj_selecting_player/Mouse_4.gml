@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (active != 2)
 {
     with (obj_selecting_player)

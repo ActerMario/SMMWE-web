@@ -9,6 +9,15 @@ else
         instance_destroy()
     audio_play_sound(snd_add_paracaidas, 0, false)
 	__background_set( e__BG.Index, 0, bg_lg)
+	// El color de fondo de la intro es amarillo: si la imagen del fondo aún no ha cargado (en la web
+	// se carga al usarse) se veía un segundo amarillo. Lo cambiamos al gris oscuro de la pantalla.
+	var _capa_color = layer_get_id("Compatibility_Colour")
+	if (_capa_color != -1)
+	{
+	    var _fondo_color = layer_background_get_id(_capa_color)
+	    if (_fondo_color != -1)
+	        layer_background_blend(_fondo_color, make_colour_rgb(21, 21, 21))
+	}
 	/*
     with (instance_create(4, 11, obj_btn_idioma))
         value = 0

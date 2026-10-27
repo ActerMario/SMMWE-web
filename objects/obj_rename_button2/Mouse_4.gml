@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_rename_input) && obj_rename_input.new_texto != "" && obj_rename_input.new_texto != " " && (!instance_exists(obj_toast)))
 {
     audio_play_sound(snd_aceptar, 0, false)

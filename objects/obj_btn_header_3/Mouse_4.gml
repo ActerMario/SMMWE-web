@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if visible == 1
 {
 obj_panel_expand.value = 4

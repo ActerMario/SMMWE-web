@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (time == 0)
 {
     if (effect_hover == 0)

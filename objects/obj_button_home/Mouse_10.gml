@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (effect_hover == 0)
 {
     audio_stop_sound(snd_button_home_move)

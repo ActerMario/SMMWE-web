@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if instance_exists(obj_editormanager)
 {
     with (obj_editormanager)

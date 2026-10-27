@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1 && obj_editormanager.expand_open != 2 && (!instance_exists(obj_apariencia)) && (!instance_exists(obj_bg_selection)) && (!instance_exists(obj_autoavance)) && (!instance_exists(obj_time)) && (!instance_exists(obj_condiciones)) && global.cursor == 0 && obj_creator_jugar_editar.image_speed == 0 && canpress == 0)
 {
     if (instance_exists(obj_panel_save_load) && obj_panel_save_load.image_speed == 0)

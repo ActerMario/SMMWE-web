@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (press == 1)
 {
     audio_stop_sound(snd_panel_close)

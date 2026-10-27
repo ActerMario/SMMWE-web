@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (canpress == 1)
 {
     audio_play_sound(snd_aceptar, 0, false)

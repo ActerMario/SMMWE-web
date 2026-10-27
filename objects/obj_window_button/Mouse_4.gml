@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (transform != 4)
     audio_play_sound(snd_cambio_objecto, 0, false)
 if (image_index == 0)

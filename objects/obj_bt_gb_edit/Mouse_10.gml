@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_guardabot.active == 1 and image_index == 0)
 {
     if (effect_hover == 0)

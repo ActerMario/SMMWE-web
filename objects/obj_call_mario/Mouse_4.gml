@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_mario_editor) && (press == 1))
 {
     audio_stop_sound(snd_trayectoria)

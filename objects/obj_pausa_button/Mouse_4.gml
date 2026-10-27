@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if ((!instance_exists(obj_settings_panel)) && !instance_exists(obj_nm_reportar) && canpress == 1 && image_index == 0)
 {
     switch (type)

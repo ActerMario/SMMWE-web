@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (global.cursor == 0 && can_press == 1 && global.press_load == 0 && (!instance_exists(obj_gb_level)) && ((!instance_exists(obj_guardabot)) || (instance_exists(obj_guardabot) && obj_guardabot.active == 1)))
 {
     audio_play_sound(snd_abrir_menu, 0, false)

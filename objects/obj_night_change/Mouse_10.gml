@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 ///@description Enable the hover effect
 if (effect_hover == 0)
 {

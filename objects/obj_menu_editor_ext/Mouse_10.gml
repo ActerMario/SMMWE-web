@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if ((!instance_exists(obj_edit_menu)) && ((!instance_exists(obj_settings_panel))))
 {
     if (effect_hover == 0)

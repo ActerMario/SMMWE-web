@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if disabled = 0{
 if (global.levelguardabot != "" && press == 1 && image_index == 0 && obj_guardabot.active == 1)
 {

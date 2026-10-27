@@ -1,4 +1,5 @@
-if (esperando || instance_exists(obj_settings_panel) || (instance_exists(obj_guardabot) && obj_guardabot.active != 1) || instance_exists(obj_gb_level) || instance_exists(obj_edit_menu))
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
+if (esperando || reiniciar || instance_exists(obj_settings_panel) || (instance_exists(obj_guardabot) && obj_guardabot.active != 1) || instance_exists(obj_gb_level) || instance_exists(obj_edit_menu))
     exit
 audio_play_sound(snd_aceptar, 0, false)
 if IS_WEB
@@ -15,7 +16,6 @@ else
         if (!directory_exists(global.directorio))
             directory_create(global.directorio)
         file_copy(_ruta, global.directorio + filename_name(_ruta))
-        scr_toast(0, scr_language(178))
-        room_restart()
+        importado()
     }
 }

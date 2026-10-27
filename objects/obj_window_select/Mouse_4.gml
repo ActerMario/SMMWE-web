@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 // En web el tamaño lo decide el navegador: los botones de Pantalla no hacen nada
 if (!IS_WEB && disabled == 0 && (os_type != os_android) && active != 2)
 {

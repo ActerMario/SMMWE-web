@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1 && obj_editormanager.expand_open != 2 && obj_creator_jugar_editar.image_speed == 0)
 {
 if image_index != 2{

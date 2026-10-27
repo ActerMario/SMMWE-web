@@ -170,9 +170,12 @@ cambiar_pestana = function(_p) {
     }
 }
 
-// Fundido desde negro, el mismo que al entrar en Niveles Mundiales (lo dibuja obj_persistent)
-fundido = function() {
-    with (obj_persistent) { mode = 0; done = 0 }
+// Fundido como al entrar en Niveles Mundiales (lo dibuja obj_persistent): se oscurece, se hace
+// el cambio de pantalla (_accion) y vuelve a aparecer desde negro
+fundido_pend = undefined
+fundido = function(_accion) {
+    fundido_pend = _accion
+    with (obj_persistent) { mode = 1; done = 0 }
 }
 
 // Barra de desplazamiento (igual en todas las pantallas, como en 3.5.1): carril fino y barrita

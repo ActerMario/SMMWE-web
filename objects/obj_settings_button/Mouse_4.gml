@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
  if (instance_exists(obj_cursor) && obj_cursor.active_menu == 0 and !instance_exists(obj_settings_panel) and !instance_exists(obj_nm_reportar))
 {
     if (image_index == 2)

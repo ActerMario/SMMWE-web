@@ -1,4 +1,11 @@
-draw_self()
+if (ancho_completo)
+{
+    // Candado y principio de spr_lg2 + final redondeado del recuadro largo (spr_lg)
+    draw_sprite_part(spr_lg2, image_index, 0, 0, 80, 20, x, y)
+    draw_sprite_part(spr_lg, image_index, 80, 0, 52, 20, x + 80, y)
+}
+else
+    draw_self()
 draw_set_font(global.font_google)
 string_l = string_length(new_texto)
 if (string_l > 13)

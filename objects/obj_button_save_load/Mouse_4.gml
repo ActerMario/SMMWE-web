@@ -1,3 +1,4 @@
+if (menu_tapa(depth)) exit   // hay un menú abierto delante
 audio_play_sound(snd_select_guardabot, 0, false)
 if (sprite_index == spr_button_save)
 {

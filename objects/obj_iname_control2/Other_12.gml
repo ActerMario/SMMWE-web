@@ -11,6 +11,9 @@ if (modo_registro)
 {
     campo_user.y = y + 80
     campo_clave.y = y + 104
+    // En crear cuenta la flecha baja al tercer recuadro, así que el de la contraseña va entero
+    campo_clave.ancho_completo = 1
+    campo_clave.mask_index = spr_lg
     campo_repetir = instance_create((x + 14), (y + 128), obj_lp)
     flecha.y = y + 128
 }
@@ -21,5 +24,7 @@ else
     campo_repetir = noone
     campo_user.y = y + 95
     campo_clave.y = y + 120
+    campo_clave.ancho_completo = 0
+    campo_clave.mask_index = spr_lg2
     flecha.y = y + 120
 }

@@ -1,3 +1,11 @@
+// Tras importar: cuando el fundido a negro termina se recarga la sala (y vuelve a aparecer)
+if (reiniciar && obj_persistent.done >= 1)
+{
+    global.import_toast = true
+    with (obj_persistent) { mode = 0; done = 0 }
+    room_restart()
+    exit
+}
 // Web: esperar a que el navegador termine de leer el archivo elegido
 if (!esperando)
     exit
@@ -27,5 +35,4 @@ if (LoadJSONFromFile(global.directorio + _nombre) == 0)
     scr_toast(1, scr_language(103))
     exit
 }
-scr_toast(0, scr_language(178))
-room_restart()
+importado()
