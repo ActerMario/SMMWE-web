@@ -2,7 +2,7 @@ event_inherited()
 event_inherited()
 exception = 1
 grid_selected = spr_grid_selected_32x32_2
-s_music_editor = 109
+s_music_editor = scr_snd_editor_ground()
 img_ground = 72
 img_pendiente1 = 195
 img_block = 64

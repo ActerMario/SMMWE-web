@@ -9,20 +9,8 @@ contador = 0
 effect_hover = 0
 anim = 0
 anim2 = 0
-switch global.apariencia
-{
-    case 0:
-        music_editor = 20
-        break
-    case 1:
-        music_editor = 61
-        break
-    case 2:
-        music_editor = 154
-        break
-    case 3:
-        music_editor = 390
-        break
-}
+// Música del editor según el estilo (antes eran números de sonido fijos del juego original, que en
+// este proyecto apuntan a otros sonidos: al parar un nivel sonaba en bucle la voz de Luigi)
+music_editor = scr_snd_editor_ground()
 
 

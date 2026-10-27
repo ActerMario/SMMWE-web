@@ -45,6 +45,8 @@ function swe_351_a_openwe(_json) {
 	var _sub1 = ds_map_create()
 	ds_map_add_list(_sub1, "AJUSTES", ds_list_create())
 	ds_map_add_map(_mundo, "SUB1", _sub1)
+	// 3.5.1 numera las piezas del suelo de otra forma: los cargadores las recalculan con scr_auto_tile
+	ds_map_add(_mundo, "RECALCULAR_SUELO", 1)
 	ds_map_destroy(_json)
 	return _mundo;
 }

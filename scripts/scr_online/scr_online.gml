@@ -207,3 +207,20 @@ function online_logout() {
 	global.my5 = 0
 	global.my6 = -1
 }
+
+// Estado de la casilla "Guardar contraseña" (se guarda al pulsarla). Si nunca se ha pulsado, _defecto.
+#macro ONLINE_CASILLA_FILE "online_recordar.dat"
+function online_recordar_casilla(_defecto) {
+	if (!file_exists(working_directory + ONLINE_CASILLA_FILE))
+		return _defecto;
+	var _f = file_text_open_read(working_directory + ONLINE_CASILLA_FILE)
+	var _v = file_text_read_string(_f)
+	file_text_close(_f)
+	return (_v == "1");
+}
+
+function online_guardar_casilla(_valor) {
+	var _f = file_text_open_write(working_directory + ONLINE_CASILLA_FILE)
+	file_text_write_string(_f, _valor ? "1" : "0")
+	file_text_close(_f)
+}

@@ -10,6 +10,7 @@ var txt_enlace = modo_registro ? txt_iniciar : txt_crear
 if (!modo_registro && mouse_x >= x + 12 && mouse_x < x + 28 + string_width(txt_guardar) && mouse_y >= y + 143 && mouse_y < y + 155)
 {
     guardar_clave = !guardar_clave
+    online_guardar_casilla(guardar_clave)
     audio_play_sound(snd_select_guardabot, 0, false)
 }
 else if (mouse_x >= x + 14 && mouse_x < x + 14 + string_width(txt_enlace) && mouse_y >= y + 170 && mouse_y < y + 184)

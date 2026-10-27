@@ -20,7 +20,8 @@ modo_registro = 0
 instance_create((x + 138), (y + 7), obj_iname_close)
 // Datos recordados del último inicio de sesión
 var _rec = online_remembered_login()
-guardar_clave = (_rec[1] != "")
+// La casilla "Guardar contraseña" recuerda su estado aunque cierres la ventana sin entrar
+guardar_clave = online_recordar_casilla(_rec[1] != "")
 if (_rec[0] != "")
     campo_user.new_texto = _rec[0]
 if (_rec[1] != "")
