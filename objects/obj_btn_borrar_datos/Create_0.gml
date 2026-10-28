@@ -2,6 +2,7 @@
 confirmando = false
 esperar_soltar = false
 hover = 0      // 0 nada, 1 botón, 2 sí, 3 no
+hover_antes = false
 
 switch (global.idioma)
 {

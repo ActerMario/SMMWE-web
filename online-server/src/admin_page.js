@@ -1,0 +1,307 @@
+// Página del panel /admin con el aspecto de Niveles Mundiales de SMM:WE (sprites y fuente del juego,
+// pixelados). Los sprites y la fuente vienen de admin_assets.js (tools/gen_admin_assets.py).
+import { ASSETS } from "./admin_assets.js";
+
+export function adminPage() {
+	return new Response(HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+const A = (n) => ASSETS[n].src;
+
+const HTML = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin SMM:WE Online</title>
+<style>
+@font-face { font-family: "SMMWE"; src: url(${ASSETS.fuente}) format("truetype"); }
+:root {
+  --teal: #009784; --teal-claro: #90f0e5; --teal-oscuro: #006b5d; --navy: #00193a;
+  --crema: #fefcee; --granate: #590f10; --amarillo: #f9c300; --gris: #aab0b8; --rojo: #e8202a; --blanco: #fff;
+  --e: 2px; /* tamaño de un píxel del juego */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--teal) url(${A("bg_nivelesmundiales")}) repeat; background-size: 100px 80px;
+  font-family: "SMMWE", monospace; font-size: 26px; line-height: 1.15; color: var(--granate);
+  image-rendering: pixelated; -webkit-font-smoothing: none; font-smooth: never; min-height: 100vh;
+}
+img, .spr { image-rendering: pixelated; }
+.spr { display: inline-block; background-repeat: no-repeat; vertical-align: middle; flex: none; }
+/* Recorte de esquinas de un píxel, como los botones y fichas del juego */
+.px { clip-path: polygon(0 var(--e), var(--e) var(--e), var(--e) 0, calc(100% - var(--e)) 0, calc(100% - var(--e)) var(--e), 100% var(--e), 100% calc(100% - var(--e)), calc(100% - var(--e)) calc(100% - var(--e)), calc(100% - var(--e)) 100%, var(--e) 100%, var(--e) calc(100% - var(--e)), 0 calc(100% - var(--e))); }
+
+header { position: relative; height: 96px; background: var(--navy) url(${A("spr_nm_bg")}) repeat-x; background-size: 768px 96px; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+header .planeta { position: absolute; pointer-events: none; }
+header h1 { margin: 0; font-weight: normal; font-size: 32px; color: var(--blanco); flex: 1; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#robot { position: absolute; left: 50%; top: 22px; width: 64px; height: 64px; animation: gira 4.5s linear infinite, flota 2.5s ease-in-out infinite; }
+@keyframes gira { to { rotate: -360deg; } }
+@keyframes flota { 50% { translate: 0 6px; } }
+#quien { color: var(--blanco); position: relative; font-size: 22px; }
+
+nav { display: flex; background: var(--teal-oscuro); box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+.tab { flex: 1; border: 0; margin: 0 2px; padding: 8px 4px 6px; font: inherit; font-size: 26px; cursor: pointer; background: var(--teal-claro); color: var(--teal); }
+.tab.on { background: var(--teal); color: var(--blanco); }
+.tab:hover:not(.on) { filter: brightness(1.06); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 22px 16px 40px; }
+.caja { background: var(--crema); padding: 16px 18px; }
+.titulo { color: var(--blanco); font-size: 26px; margin: 4px 0 10px; text-shadow: 0 var(--e) 0 rgba(0,0,0,.25); }
+
+.btn { border: 0; font: inherit; font-size: 22px; padding: 6px 16px 4px; cursor: pointer; background: var(--amarillo); color: var(--granate); box-shadow: inset 0 calc(-1 * var(--e) * 2) 0 rgba(0,0,0,.12); }
+.btn:hover { background: var(--granate); color: var(--blanco); }
+.btn.malo { background: var(--granate); color: var(--blanco); }
+.btn.malo:hover { background: var(--rojo); }
+.btn.blanco { background: var(--blanco); }
+.btn.blanco:hover { background: var(--granate); }
+.sprbtn { border: 0; padding: 0; background-color: transparent; cursor: pointer; width: 42px; height: 42px; background-size: auto 42px; }
+.sprbtn:hover { outline: var(--e) solid var(--amarillo); outline-offset: 2px; }
+input, select { font: inherit; font-size: 22px; padding: 6px 10px 4px; border: 0; background: var(--blanco); color: #000; width: 100%; outline: none; }
+input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
+
+#login { max-width: 420px; margin: 50px auto; display: grid; gap: 12px; text-align: center; }
+#login .spr { margin: 0 auto; }
+.nota { font-size: 18px; color: #8b5a5a; }
+.err { color: var(--rojo); min-height: 1.1em; font-size: 20px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.stat { background: var(--crema); padding: 12px 14px 10px; display: flex; gap: 12px; align-items: center; }
+.stat b { font-weight: normal; font-size: 36px; display: block; line-height: 1; }
+.stat span { font-size: 18px; }
+
+.barra { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.barra input { flex: 1; min-width: 180px; width: auto; }
+.barra select { width: auto; }
+
+.fichas { display: grid; gap: 12px; }
+.ficha { background: var(--crema); display: grid; grid-template-columns: 148px 1fr auto; gap: 14px; padding: 4px; align-items: stretch; }
+.mini { position: relative; width: 148px; height: 102px; }
+.mini .img { position: absolute; left: 0; top: 26px; }
+.mini .estilo { position: absolute; left: 0; top: 0; }
+.mini .fecha { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(40,40,110,.75); color: var(--blanco); font-size: 18px; padding: 1px 6px 0; }
+.datos { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 4px 0; }
+.nombre { font-size: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 22px; }
+.fila > span { display: inline-flex; gap: 6px; align-items: center; }
+.code { color: #8b5a5a; font-size: 20px; }
+.acciones { display: flex; gap: 8px; align-items: center; padding-right: 10px; }
+.etiqueta { background: var(--granate); color: var(--blanco); padding: 1px 8px 0; font-size: 18px; }
+.etiqueta.ok { background: var(--teal); } .etiqueta.am { background: var(--amarillo); color: var(--granate); } .etiqueta.gris { background: var(--gris); color: var(--blanco); }
+
+.persona { background: var(--crema); display: flex; gap: 14px; align-items: center; padding: 8px 12px; flex-wrap: wrap; }
+.persona .nombre { flex: 1; min-width: 140px; }
+
+.paginas { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 14px; color: var(--blanco); font-size: 22px; }
+.vacio { color: var(--blanco); font-size: 24px; text-align: center; padding: 30px; }
+.cargando { width: 60px; height: 60px; margin: 30px auto; animation: gira 1s steps(8) infinite; }
+.hidden { display: none !important; }
+
+@media (max-width: 700px) {
+  body { font-size: 20px; }
+  .tab { font-size: 20px; }
+  header h1 { font-size: 24px; }
+  #robot { display: none; }
+  .ficha { grid-template-columns: 1fr; }
+  .acciones { padding: 0 6px 6px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="spr planeta" style="left:22%;top:6px;width:${ASSETS.spr_nm_planet_3.w * 2}px;height:${ASSETS.spr_nm_planet_3.h * 2}px;background-image:url(${A("spr_nm_planet_3")});background-size:100% 100%"></span>
+  <span class="spr planeta" style="right:20%;top:-20px;width:${ASSETS.spr_nm_planet_1.w * 2}px;height:${ASSETS.spr_nm_planet_1.h * 2}px;background-image:url(${A("spr_nm_planet_1")});background-size:100% 100%;opacity:.6"></span>
+  <span class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_player")}) 0 0/208px 52px no-repeat, url(${A("spr_nm_profile")}) 0 0/52px 52px;position:relative"></span>
+  <span class="spr" style="width:34px;height:30px;background-image:url(${A("spr_nm_mode_icon")});background-size:102px 30px;position:relative"></span>
+  <h1>Panel de admin</h1>
+  <span id="robot" class="spr" style="background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
+  <span id="quien"></span>
+  <button id="salir" class="btn px hidden">Salir</button>
+</header>
+<nav id="tabs" class="hidden">
+  <button class="tab px on" data-t="resumen">Resumen</button>
+  <button class="tab px" data-t="niveles">Niveles</button>
+  <button class="tab px" data-t="reportes">Reportes</button>
+  <button class="tab px" data-t="usuarios">Usuarios</button>
+</nav>
+<main>
+  <form id="login" class="caja px">
+    <span class="spr" style="width:96px;height:96px;background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
+    <div style="font-size:30px">Iniciar sesión</div>
+    <div class="nota">Con tu cuenta del juego (tiene que ser administradora)</div>
+    <input id="u" class="px" placeholder="Usuario" autocomplete="username" required>
+    <input id="p" class="px" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn px" type="submit">Entrar</button>
+    <div id="lerr" class="err"></div>
+  </form>
+
+  <section id="resumen" class="hidden"><div class="titulo">Resumen del online</div><div class="stats" id="stats"></div></section>
+
+  <section id="niveles" class="hidden">
+    <div class="barra">
+      <input id="nq" class="px" placeholder="Nombre, código o creador">
+      <select id="nf" class="px"><option value="">Todos</option><option value="promising">Prometedores</option><option value="reported">Reportados</option></select>
+      <button id="nb" class="btn px">Buscar</button>
+    </div>
+    <div class="fichas" id="nt"></div>
+    <div class="paginas"><button id="np" class="btn px">◀</button><span id="npg"></span><button id="nn" class="btn px">▶</button></div>
+  </section>
+
+  <section id="reportes" class="hidden"><div class="titulo">Reportes</div><div class="fichas" id="rt"></div></section>
+
+  <section id="usuarios" class="hidden">
+    <div class="barra"><input id="uq" class="px" placeholder="Usuario"><button id="ub" class="btn px">Buscar</button></div>
+    <div class="fichas" id="ut"></div>
+    <div class="paginas"><button id="up" class="btn px">◀</button><span id="upg"></span><button id="un" class="btn px">▶</button></div>
+  </section>
+</main>
+<script>
+const S = ${JSON.stringify(Object.fromEntries(Object.entries(ASSETS).filter(([k]) => k !== "fuente" && !k.startsWith("spr_nm_planet") && k !== "spr_nm_bg" && k !== "bg_nivelesmundiales")))};
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem("admin_token") || "";
+let nPage = 0, nPages = 1, uPage = 0, uPages = 1;
+// Orden de las imágenes de spr_nm_card_image según el tema guardado (igual que online_theme_imagen del juego)
+const TEMA_IMG = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13];
+const ETIQUETAS = ["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Temático", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario", "Link"];
+
+// Un fotograma de un sprite del juego, a escala _k
+function spr(n, f = 0, k = 2, extra = "") {
+  const s = S[n];
+  return '<span class="spr" style="width:' + s.w * k + 'px;height:' + s.h * k + 'px;background-image:url(' + s.src + ');background-size:' + s.w * s.n * k + 'px ' + s.h * k + 'px;background-position:' + (-f * s.w * k) + 'px 0;' + extra + '"></span>';
+}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fecha = (t) => t ? new Date(t * 1000).toLocaleDateString("es-ES") : "—";
+const fechaHora = (t) => t ? new Date(t * 1000).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "—";
+const cargando = '<div class="cargando spr" style="background-image:url(' + S.spr_load_image.src + ');background-size:' + S.spr_load_image.n * 60 + 'px 60px;background-position:-60px 0"></div>';
+
+async function api(path, method = "GET", body) {
+  const r = await fetch(path, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 || (r.status === 403 && d.error !== "no_a_ti_mismo")) salir(d.error);
+  if (!r.ok) throw new Error(d.error || "error_" + r.status);
+  return d;
+}
+
+function salir(motivo) {
+  token = ""; sessionStorage.removeItem("admin_token");
+  ["tabs", "salir", "resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.add("hidden"));
+  $("login").classList.remove("hidden"); $("quien").textContent = "";
+  if (motivo) $("lerr").textContent = motivo === "no_eres_admin" ? "Esa cuenta no es administradora" : motivo === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Sesión cerrada";
+}
+
+async function entrar() {
+  try {
+    const me = await api("/api/me");
+    if (!me.is_admin) return salir("no_eres_admin");
+    $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); $("salir").classList.remove("hidden");
+    $("quien").textContent = me.username;
+    mostrar("resumen");
+  } catch (e) { salir(); }
+}
+
+$("login").onsubmit = async (e) => {
+  e.preventDefault(); $("lerr").textContent = "";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: $("u").value, password: $("p").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    token = d.token; sessionStorage.setItem("admin_token", token); $("p").value = ""; entrar();
+  } catch (err) {
+    $("lerr").textContent = err.message === "credenciales_incorrectas" ? "Usuario o contraseña incorrectos" : err.message === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Error: " + err.message;
+  }
+};
+$("salir").onclick = () => { api("/api/logout", "POST").catch(() => {}); salir(); };
+
+function mostrar(t) {
+  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  ["resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.toggle("hidden", i !== t));
+  ({ resumen: cargarResumen, niveles: cargarNiveles, reportes: cargarReportes, usuarios: cargarUsuarios })[t]();
+}
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => mostrar(b.dataset.t));
+
+async function cargarResumen() {
+  $("stats").innerHTML = cargando;
+  const s = await api("/api/admin/stats");
+  // [dato, texto, icono de spr_nm_icons]
+  const items = [["usuarios", "Usuarios", 9], ["usuarios_semana", "Usuarios nuevos (7 días)", 9], ["sesiones_dia", "Inicios de sesión (24 h)", 4], ["bloqueados", "Cuentas bloqueadas", 10],
+    ["niveles", "Niveles publicados", 5], ["niveles_semana", "Niveles nuevos (7 días)", 5], ["prometedores", "Prometedores", 8], ["jugadas", "Jugadores en total", 1],
+    ["jugadas_dia", "Jugadas (24 h)", 1], ["niveles_reportados", "Niveles reportados", 2], ["reportes", "Reportes", 2]];
+  $("stats").innerHTML = items.map(([k, t, i]) => '<div class="stat px">' + spr("spr_nm_icons", i, 4) + '<div><b>' + (s[k] ?? 0) + '</b><span>' + t + '</span></div></div>').join("");
+}
+
+function fichaNivel(l) {
+  const etq = [l.tag1, l.tag2].filter((t) => t >= 0 && t < ETIQUETAS.length).map((t) => ETIQUETAS[t]).join(" · ") || "---";
+  return '<div class="ficha px">' +
+    '<div class="mini">' + spr("spr_nm_card_image", TEMA_IMG[Math.max(0, Math.min(13, l.theme))], 2, "position:absolute;left:0;top:26px") +
+      spr("spr_carteles_small", Math.max(0, Math.min(3, l.style)), 2, "position:absolute;left:0;top:0") +
+      '<div class="fecha">' + fecha(l.created_at) + '</div></div>' +
+    '<div class="datos"><div class="nombre">' + (l.promising ? spr("spr_nm_icons", 8, 2, "margin-right:6px") : "") + esc(l.name) + '</div>' +
+      '<div class="fila"><span>' + spr("spr_nm_icons", 0) + l.likes + '</span><span>' + spr("spr_nm_icons", 6) + l.boos + '</span><span>' + spr("spr_nm_icons", 1) + l.plays + '</span><span>' + spr("spr_nm_icons", 7) + l.clears + '</span>' +
+      (l.reports ? '<span class="etiqueta">' + l.reports + ' reporte' + (l.reports > 1 ? 's' : '') + '</span>' : '') + '</div>' +
+      '<div class="fila"><span>' + spr("spr_nm_icons", 3) + esc(etq) + '</span></div>' +
+      '<div class="fila"><span class="code">' + esc(l.code) + '</span><span>por ' + esc(l.author) + '</span></div></div>' +
+    '<div class="acciones">' +
+      '<button class="sprbtn" title="' + (l.promising ? 'Quitar de prometedores' : 'Añadir a prometedores') + '" data-star="' + esc(l.code) + '" data-v="' + (l.promising ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_star.src + ');background-size:84px 42px;background-position:' + (l.promising ? -42 : 0) + 'px 0"></button>' +
+      '<button class="sprbtn" title="Borrar nivel" data-del="' + esc(l.code) + '" style="background-image:url(' + S.spr_nm_btn_delete.src + ');background-size:126px 42px"></button>' +
+    '</div></div>';
+}
+
+async function cargarNiveles() {
+  $("nt").innerHTML = cargando;
+  const d = await api("/api/admin/levels?" + new URLSearchParams({ page: nPage, q: $("nq").value, filter: $("nf").value }));
+  nPages = d.pages; $("npg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " niveles";
+  $("nt").innerHTML = d.levels.map(fichaNivel).join("") || '<div class="vacio">No se encontraron niveles</div>';
+}
+$("nb").onclick = () => { nPage = 0; cargarNiveles(); };
+$("nq").onkeydown = (e) => { if (e.key === "Enter") $("nb").click(); };
+$("nf").onchange = () => $("nb").click();
+$("np").onclick = () => { if (nPage > 0) { nPage--; cargarNiveles(); } };
+$("nn").onclick = () => { if (nPage < nPages - 1) { nPage++; cargarNiveles(); } };
+
+async function cargarReportes() {
+  $("rt").innerHTML = cargando;
+  const d = await api("/api/admin/reports");
+  $("rt").innerHTML = d.reports.map((r) => '<div class="persona px">' + spr("spr_nm_icons", 2, 3) +
+    '<div class="nombre">' + (r.name ? esc(r.name) : '<span class="code">(nivel borrado)</span>') + '<div class="fila"><span class="code">' + esc(r.code) + '</span>' + (r.author ? '<span>por ' + esc(r.author) + '</span>' : '') + '</div></div>' +
+    '<span class="etiqueta">' + esc(r.motivo) + '</span><span style="font-size:18px">' + esc(r.reporter) + '<br>' + fechaHora(r.created_at) + '</span>' +
+    '<button class="btn blanco px" data-clr="' + esc(r.code) + '">Descartar</button>' + (r.name ? '<button class="btn malo px" data-del="' + esc(r.code) + '">Borrar nivel</button>' : '') + '</div>').join("")
+    || '<div class="vacio">No hay reportes</div>';
+}
+
+async function cargarUsuarios() {
+  $("ut").innerHTML = cargando;
+  const d = await api("/api/admin/users?" + new URLSearchParams({ page: uPage, q: $("uq").value }));
+  uPages = d.pages; $("upg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " usuarios";
+  $("ut").innerHTML = d.users.map((u) => '<div class="persona px">' + spr("spr_nm_player", 0, 2, "background-color:#fff") +
+    '<div class="nombre">' + esc(u.username) + ' ' + (u.banned ? '<span class="etiqueta">Bloqueado</span>' : u.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
+      '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>Último acceso: ' + fechaHora(u.last_login) + '</span></div></div>' +
+    '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
+    '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
+    '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' +
+    '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button></div>').join("")
+    || '<div class="vacio">No se encontraron usuarios</div>';
+}
+$("ub").onclick = () => { uPage = 0; cargarUsuarios(); };
+$("uq").onkeydown = (e) => { if (e.key === "Enter") $("ub").click(); };
+$("up").onclick = () => { if (uPage > 0) { uPage--; cargarUsuarios(); } };
+$("un").onclick = () => { if (uPage < uPages - 1) { uPage++; cargarUsuarios(); } };
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  try {
+    if (d.star) { await api("/api/admin/levels/" + d.star + "/promising", "POST", { value: d.v === "1" }); cargarNiveles(); }
+    else if (d.del && confirm("¿Borrar el nivel " + d.del + "? No se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
+    else if (d.clr) { await api("/api/admin/reports/" + d.clr, "DELETE"); cargarReportes(); }
+    else if (d.ban && confirm((d.v === "1" ? "¿Bloquear a " : "¿Desbloquear a ") + d.ban + "?")) { await api("/api/admin/users/" + d.ban + "/ban", "POST", { value: d.v === "1" }); cargarUsuarios(); }
+    else if (d.adm && confirm((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) { await api("/api/admin/users/" + d.adm + "/admin", "POST", { value: d.v === "1" }); cargarUsuarios(); }
+    else if (d.ver) { $("nq").value = d.ver; $("nf").value = ""; nPage = 0; mostrar("niveles"); }
+  } catch (err) { alert("Error: " + err.message); }
+});
+
+if (token) entrar();
+</script>
+</body>
+</html>`;

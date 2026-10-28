@@ -18,6 +18,13 @@ if (!confirmando)
         hover = dentro(mxv, myv, abx, aby, abw, abh) ? 1 : 0
     else
         hover = dentro(mxv, myv, bx, by, bw, bh) ? 1 : 0
+    // Sonido al pasar por encima, como el resto de botones de Ajustes (FPS, CRÉDITOS, VSYNC)
+    if (hover == 1 && !hover_antes && en_ajustes)
+    {
+        audio_stop_sound(snd_settings_move)
+        audio_play_sound(snd_settings_move, 0, false)
+    }
+    hover_antes = (hover == 1)
     // Pulsar o soltar: según el navegador, un clic muy rápido solo deja uno de los dos estados
     if (hover == 1 && (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)))
     {
