@@ -930,6 +930,7 @@
     {"id":{"name":"spr_dsm_x","path":"sprites/spr_dsm_x/spr_dsm_x.yy",},},
     {"id":{"name":"spr_DSM_buttons_hover","path":"sprites/spr_DSM_buttons_hover/spr_DSM_buttons_hover.yy",},},
     {"id":{"name":"spr_DSM_shadow_1","path":"sprites/spr_DSM_shadow_1/spr_DSM_shadow_1.yy",},},
+    {"id":{"name":"spr_DSM_mario_go","path":"sprites/spr_DSM_mario_go/spr_DSM_mario_go.yy",},},
     {"id":{"name":"obj_btn_borrar_datos","path":"objects/obj_btn_borrar_datos/obj_btn_borrar_datos.yy",},},
     {"id":{"name":"obj_logo_c","path":"objects/obj_logo_c/obj_logo_c.yy",},},
     {"id":{"name":"obj_logo_game","path":"objects/obj_logo_game/obj_logo_game.yy",},},

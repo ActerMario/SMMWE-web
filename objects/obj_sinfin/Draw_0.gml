@@ -43,7 +43,7 @@ if (pantalla == "menu")
     if (hay_partida(d))
     {
         draw_sprite_ext(spr_DSM_level_active, 0, cx + nodos_x[0], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
-        draw_sprite(scr_marioidle(), 0, cx + nodos_x[0], cy + camino_y - 30)
+        draw_sprite(spr_DSM_mario_go, 0, cx + nodos_x[0], cy + camino_y - 30)   // Mario de frente saludando (3.3.3)
     }
     // Ondas de abajo y botones
     for (var fx = 0; fx < 384; fx += 16)
@@ -88,7 +88,8 @@ if (andando > 0)
     draw_sprite_ext(spr_DSM_level, 0, cx + nodos_x[global.sf_nodo], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
 else
     draw_sprite_ext(spr_DSM_level_active, 0, cx + mario_x, cy + camino_y, 0.5, 0.5, 0, c_white, 1)
-var _spr = (andando > 0) ? scr_mariowalk() : scr_marioidle()
+// Siempre el Mario de SMB, sea cual sea el estilo del último nivel: andando de lado o saludando de frente
+var _spr = (andando > 0) ? spr_SMB_mario_small_walk : spr_DSM_mario_go
 draw_sprite(_spr, (andando > 0) ? anim : 0, cx + mario_x, cy + camino_y - 30)
 // Bocadillo "Jugar"
 if (listo && !cargando && espera_jugar < 0)
@@ -101,7 +102,7 @@ if (listo && !cargando && espera_jugar < 0)
 }
 // Arriba: vidas y niveles superados
 // Mario de cuerpo entero (sprite quieto del estilo, pequeño) y la "x"
-draw_sprite(scr_marioidle(), 0, cx + 21, cy - 3)
+draw_sprite(spr_SMB_mario_small_idle, 0, cx + 21, cy - 3)
 draw_sprite_ext(spr_dsm_x, 0, cx + 29, cy + 17, 0.5, 0.5, 0, c_white, 1)
 draw_set_font(global.numbers_lives); draw_set_color(c_white)
 draw_text_transformed(cx + 41, cy + 14, string_add_zeros(global.lives, 2), 0.5, 0.5, 0)
