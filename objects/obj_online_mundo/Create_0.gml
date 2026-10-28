@@ -39,9 +39,8 @@ det_x = 63; det_y = 49
 
 estilos = ["SMB", "SMB3", "SMW", "NSMBU"]
 temas = [scr_language(52), scr_language(53), scr_language(54), scr_language(55), scr_language(56), scr_language(57), scr_language(58), scr_language(59), scr_language(60), scr_language(61), scr_language(62), scr_language(63), scr_language(64), scr_language(65)]
-nombres_tema = es
-    ? ["Superficie", "Subterráneo", "Acuático", "Desierto", "Nieve", "Cielo", "Bosque", "Casa fantasma", "Barco volador", "Castillo", "Otoño", "Playa", "Montaña", "Montaña (noche)"]
-    : ["Ground", "Underground", "Underwater", "Desert", "Snow", "Sky", "Forest", "Ghost house", "Airship", "Castle", "Autumn", "Beach", "Mountain", "Mountain (night)"]
+// Los temas del curso salen siempre en inglés, como en SMM:WE 3.5.1
+nombres_tema = ["Overworld", "Underground", "Underwater", "Desert", "Snow", "Sky", "Forest", "Ghost House", "Airship", "Castle", "Autumn", "Beach", "Mountain", "Volcano"]
 pestanas_api = ["promising", "popular", "recent"]
 
 txt = {

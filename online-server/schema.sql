@@ -78,3 +78,8 @@ CREATE TABLE IF NOT EXISTS endless_records (
 
 -- Idioma del juego de quien publicó el nivel (0 español, 1 inglés, 2 portugués, 3 italiano, 4 chino; -1 desconocido)
 ALTER TABLE levels ADD COLUMN lang INTEGER NOT NULL DEFAULT -1;
+
+-- Administración: cuentas de administrador, cuentas bloqueadas y niveles prometedores (estrella)
+ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN banned   INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE levels ADD COLUMN promising INTEGER NOT NULL DEFAULT 0;

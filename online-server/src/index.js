@@ -1,3 +1,4 @@
+import { adminPage, adminRoute } from "./admin.js";
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
 
@@ -86,9 +87,10 @@ async function currentUser(request, env) {
 	const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
 	if (!token) throw new HttpError(401, "sin_sesion");
 	const row = await env.DB.prepare(
-		"SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+		"SELECT u.id, u.username, u.is_admin, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
 	).bind(token).first();
 	if (!row) throw new HttpError(401, "sesion_invalida");
+	if (row.banned) throw new HttpError(403, "cuenta_bloqueada");
 	return row;
 }
 
@@ -122,10 +124,11 @@ async function login(request, env) {
 	const body = await readJson(request);
 	const username = cleanText(body.username, 20);
 	const password = String(body.password ?? "");
-	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt FROM users WHERE username = ?").bind(username).first();
+	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt, banned FROM users WHERE username = ?").bind(username).first();
 	if (!user || !safeEqual(await hashPassword(password, user.salt), user.pass_hash)) {
 		throw new HttpError(401, "credenciales_incorrectas");
 	}
+	if (user.banned) throw new HttpError(403, "cuenta_bloqueada");
 	const token = await createSession(env, user.id);
 	return json({ token, username: user.username });
 }
@@ -140,14 +143,14 @@ async function logout(request, env) {
 // --- Niveles ---
 
 const LEVEL_COLUMNS =
-	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.created_at, u.username AS author";
+	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.promising, l.created_at, u.username AS author";
 
 const SORTS = {
 	recent: "l.created_at DESC",
 	oldest: "l.created_at ASC",
 	popular: "l.plays DESC, l.created_at DESC",
-	// Prometedores: niveles de la última semana con más jugadas
-	promising: "l.plays DESC, l.created_at DESC",
+	// Prometedores: los que un administrador ha marcado con la estrella (como en SMM:WE 3.3.3), los últimos primero
+	promising: "l.created_at DESC",
 };
 
 async function listLevels(request, url, env) {
@@ -188,10 +191,7 @@ async function listLevels(request, url, env) {
 		where.push("l.theme = ?");
 		args.push(theme);
 	}
-	if (sortKey === "promising") {
-		where.push("l.created_at > ?");
-		args.push(now() - 7 * 86400);
-	}
+	if (sortKey === "promising") where.push("l.promising = 1");
 	// Filtro "Tiempo" de la búsqueda: niveles de los últimos N días
 	const days = toInt(url.searchParams.get("days"), 0);
 	if (days > 0) {
@@ -217,12 +217,9 @@ async function listLevels(request, url, env) {
 		where.push("l.lang = ?");
 		args.push(lang);
 	}
-	// Filtro "Prometedores": niveles de la última semana (los de la pestaña Prometedores) o el resto
+	// Filtro "Prometedores": marcados o no con la estrella de administrador
 	const prom = url.searchParams.get("promising");
-	if (prom === "1" || prom === "0") {
-		where.push(prom === "1" ? "l.created_at > ?" : "l.created_at <= ?");
-		args.push(now() - 7 * 86400);
-	}
+	if (prom === "1" || prom === "0") where.push(`l.promising = ${prom === "1" ? 1 : 0}`);
 	// Filtros "Historial" (superados / jugados sin superar) y "Reacción" (¡Genial! / ¡Así no!): necesitan sesión
 	const hist = url.searchParams.get("cleared"), reac = url.searchParams.get("reaction");
 	if (hist === "1" || hist === "0" || reac === "1" || reac === "-1") {
@@ -467,6 +464,8 @@ async function route(request, env) {
 	if (path === "/api/login" && method === "POST") return login(request, env);
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
+	if (path === "/admin") return adminPage();
+	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS });
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
 	if (path === "/api/endless/next" && method === "GET") return endlessNext(request, url, env);
