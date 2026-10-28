@@ -7,3 +7,6 @@ anim = 0
 req = -1
 es = (global.idioma == 0)
 c_button = make_colour_rgb(29, 42, 67)
+// Como Editar/Jugar (alarm[0] = 15): no responde nada más aparecer, para que el clic que abre la
+// ficha del nivel no pulse también Publicar o Exportar
+espera = 15
