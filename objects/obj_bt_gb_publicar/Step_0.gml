@@ -31,8 +31,10 @@ if (modo == 1)
 // --- Publicar en el servidor online propio ---
 if (!online_logged_in())
 {
-    audio_play_sound(snd_wrong, 0, false)
-    scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
+    // Sin sesión: se abre la ventana de iniciar sesión (como desde el menú principal)
+    audio_play_sound(snd_abrir_menu, 0, false)
+    if (!instance_exists(obj_iname_control2))
+        instance_create((camera_get_view_x(view_get_camera(0)) + 112), (camera_get_view_y(view_get_camera(0)) + 12), obj_iname_control2)
     exit
 }
 // Como en 3.5.1: hay que completar el nivel (Jugar desde el Guardabot) antes de publicarlo

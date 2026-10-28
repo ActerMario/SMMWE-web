@@ -26,7 +26,8 @@ if (obj_levelmanager.editor == 1 && instance_exists(obj_mario_editor))
         else
             vspeed = 0
     }
-    if ((obj_editormanager.expand_open == 0 || obj_levelmanager.editor_water == 1) && instance_exists(obj_mario_editor) && (!instance_exists(obj_ventana_water)))
+    // Mientras arrastras a Mario (move_view) la cámara la mueve el ratón: el teclado no debe ponerla a 0
+    if (obj_cursor.move_view == 0 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_water == 1) && instance_exists(obj_mario_editor) && (!instance_exists(obj_ventana_water)))
     {
         if keyboard_check(global.lanzar_agarrar)
             move_velocity = 8
