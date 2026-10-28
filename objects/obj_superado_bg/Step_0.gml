@@ -1,7 +1,7 @@
 t++
 if (fase == 0 && t >= 26) { fase = 1; t = 0 }
 else if (fase == 1 && t >= 110) { fase = 2; t = 0 }
-else if (fase == 2 && t >= 14) { fase = 3; t = 0 }
+else if (fase == 2 && t >= 13) { fase = 3; t = 0 }
 if (fase != 3)
     exit
 // Botones "Volver a empezar" y "Salir" (obj_button_superado)

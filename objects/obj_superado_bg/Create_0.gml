@@ -20,10 +20,8 @@ anim = 0
 voto_hover = 0
 req_voto = -1
 botones = false
-// Tiempo que has tardado (segundos del cronómetro gastados)
-segundos = 0
-if (instance_exists(obj_levelmanager) && obj_levelmanager.leveltime > 0)
-    segundos = max(0, obj_levelmanager.leveltime - global.timer)
+// Tiempo que has tardado (global.ms lo cuenta obj_levelmanager mientras juegas)
+milis = floor(global.ms)
 // Datos del nivel: el de Niveles Mundiales o el del Guardabot
 if (global.nm_play != 0)
     nombre = global.level_name

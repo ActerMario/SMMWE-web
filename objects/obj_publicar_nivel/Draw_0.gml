@@ -5,18 +5,11 @@ draw_set_halign(fa_center); draw_set_valign(fa_middle)
 if (fase == 0)
 {
     // ¡NIVEL SUPERADO!: mosaico que tapa la pantalla y el texto animado (como obj_superado_bg)
-    if (t < 26)
+    draw_sprite_ext(spr_superado_bg, min(t, 25), vx, vy, 384 / 43, 216 / 24, 0, c_white, 1)
+    if (t >= 26)
     {
-        for (var i = 0; i < 9; i++)
-            for (var j = 0; j < 9; j++)
-                draw_sprite(spr_superado_bg, t, vx + i * 43, vy + j * 24)
-    }
-    else
-    {
-        draw_set_color(make_colour_rgb(255, 206, 10))
-        draw_rectangle(vx, vy, vx + 384, vy + 216, false)
         var _spr = (global.idioma == 0 || global.idioma == 2) ? spr_superado_text : spr_superado_text_en
-        draw_sprite(_spr, min((t - 26) * 0.5, sprite_get_number(_spr) - 1), vx + 192 - sprite_get_width(_spr) / 2, vy + 100)
+        draw_sprite(_spr, min(t - 26, sprite_get_number(_spr) - 1), vx + 192 - sprite_get_width(_spr) / 2, vy + 87)
     }
 }
 else
