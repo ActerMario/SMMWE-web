@@ -36,5 +36,13 @@ texto_spr = (global.idioma == 0 || global.idioma == 2) ? spr_superado_text : spr
 instance_deactivate_all(true)
 instance_activate_object(obj_persistent)
 instance_activate_object(obj_cursor)
+// En la sala de jugar no hay cursor (la pausa lo crea): se crea aquí y por delante de esta pantalla
+if (!instance_exists(obj_cursor))
+    instance_create(mouse_x, mouse_y, obj_cursor)
+with (obj_cursor)
+{
+    visible = true
+    depth = other.depth - 10
+}
 audio_stop_all()
 audio_play_sound(snd_course_clear, 0, false)

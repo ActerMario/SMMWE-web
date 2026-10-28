@@ -12,6 +12,14 @@ archivo = global.levelguardabot
 instance_deactivate_all(true)
 instance_activate_object(obj_persistent)
 instance_activate_object(obj_cursor)
+// En la sala de jugar no hay cursor (la pausa lo crea): se crea aquí y por delante de esta pantalla
+if (!instance_exists(obj_cursor))
+    instance_create(mouse_x, mouse_y, obj_cursor)
+with (obj_cursor)
+{
+    visible = true
+    depth = other.depth - 10
+}
 txt_superado = tr("¡NIVEL SUPERADO!", "COURSE CLEAR!", "NÍVEL CONCLUÍDO!", "LIVELLO SUPERATO!", "关卡通关！")
 txt_publicando = tr("Publicando...", "Uploading...", "Publicando...", "Pubblicazione...", "发布中...")
 txt_ok = tr("Se ha publicado el nivel exitosamente.", "The course was uploaded successfully.", "O nível foi publicado com sucesso.", "Il livello è stato pubblicato.", "关卡发布成功。")
