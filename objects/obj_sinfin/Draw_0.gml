@@ -6,13 +6,12 @@ anim += 0.25
 draw_set_font(global.font_google)
 var col_camino = [make_colour_rgb(140, 200, 190), make_colour_rgb(150, 215, 125), make_colour_rgb(210, 185, 160), make_colour_rgb(150, 155, 205)][d]
 
-// Fondo: color de la dificultad (pestañas) o montañas (partida)
-if (pantalla == "menu")
-    draw_sprite(spr_DSM_bg, d, cx, cy)
-else
+// Fondo: color de la dificultad con la cuadrícula de cuadros (spr_DSM_grid); en la partida, montañas y nubes encima
+draw_sprite(spr_DSM_bg, d, cx, cy)
+draw_sprite(spr_DSM_grid, 0, cx, cy)
+if (pantalla != "menu")
 {
-    // Fondo del color de la dificultad con las montañas oscuras (spr_DSM_shadow a la mitad) y nubes
-    draw_sprite(spr_DSM_bg, d, cx, cy)
+    // Montañas oscuras (spr_DSM_shadow a la mitad) y nubes
     draw_sprite_ext([spr_DSM_shadow, spr_DSM_shadow_1, spr_DSM_shadow_2, spr_DSM_shadow][d], 0, cx, cy, 0.5, 0.5, 0, c_white, 1)
     for (var n = 0; n < array_length(nubes); n++)
         draw_sprite_ext(spr_DSM_cloud, min(d, 2), cx + nubes[n][0], cy + nubes[n][1], 0.5, 0.5, 0, c_white, 1)
