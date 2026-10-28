@@ -350,6 +350,8 @@ async function clearLevel(request, code, env) {
 // Siguiente nivel "al azar" para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;
 // si no hay ninguno de esa dificultad, se elige entre todos. Como en 3.5.1 (el azar no se siembra),
 // la elección es fija: misma dificultad y mismos niveles ya jugados => mismo nivel siguiente.
+// Se queda el nivel con el hash (semilla + código) más bajo, así publicar niveles nuevos casi
+// nunca cambia la secuencia (solo si el nuevo saca un hash menor).
 function hashSemilla(texto) {
 	let h = 2166136261;
 	for (let i = 0; i < texto.length; i++) h = Math.imul(h ^ texto.charCodeAt(i), 16777619);
@@ -367,11 +369,15 @@ async function endlessNext(request, url, env) {
 		base.push(`l.code NOT IN (${excl.map(() => "?").join(",")})`);
 		args.push(...excl);
 	}
-	const semilla = hashSemilla(stars + "|" + excl.join(","));
+	const semilla = stars + "|" + excl.join(",");
 	const elegir = async (where, binds) => {
-		const { results } = await env.DB.prepare(`SELECT l.code FROM levels l WHERE ${where} ORDER BY l.created_at, l.code`).bind(...binds).all();
+		const { results } = await env.DB.prepare(`SELECT l.code FROM levels l WHERE ${where}`).bind(...binds).all();
 		if (!results || !results.length) return null;
-		const code = results[semilla % results.length].code;
+		let code = null, mejor = Infinity;
+		for (const r of results) {
+			const h = hashSemilla(semilla + ":" + r.code);
+			if (h < mejor) { mejor = h; code = r.code; }
+		}
 		return env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id WHERE l.code = ?`).bind(code).first();
 	};
 	const pick = (extra) => elegir([...base, ...extra].join(" AND "), args);
