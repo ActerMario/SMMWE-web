@@ -33,26 +33,24 @@ if (obj_levelmanager.editor == 1 && instance_exists(obj_mario_editor))
             move_velocity = 8
         else
             move_velocity = 0
-        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)) && obj_mario_editor.y < (camera_get_view_y(view_get_camera(0)) + 48))
+        // Mario se mueve solo (obj_mario_editor); la cámara le sigue cuando llega cerca de un borde en la
+        // dirección en la que va. Antes las condiciones estaban al revés y además frenaban a Mario, así
+        // que desde el principio solo se podía ir a la izquierda y nunca arriba ni abajo.
+        var _cx = camera_get_view_x(view_get_camera(0)), _cy = camera_get_view_y(view_get_camera(0))
+        var _cw = camera_get_view_width(view_get_camera(0)), _ch = camera_get_view_height(view_get_camera(0))
+        var _mx = obj_mario_editor.x, _my = obj_mario_editor.y
+        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)) && _my < (_cy + 48))
             vspeed = (-4 - move_velocity)
-        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)) && obj_mario_editor.y > ((camera_get_view_y(view_get_camera(0)) + camera_get_view_height(view_get_camera(0))) - 48))
+        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)) && _my > (_cy + _ch - 48))
             vspeed = (4 + move_velocity)
         else
-        {
             vspeed = 0
-            with (obj_mario_editor)
-                vspeed = 0
-        }
-        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && obj_mario_editor.x > (camera_get_view_x(view_get_camera(0)) + 80))
+        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && _mx > (_cx + _cw - 80))
             hspeed = (4 + move_velocity)
-        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && obj_mario_editor.x < ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 80))
+        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && _mx < (_cx + 80))
             hspeed = (-4 - move_velocity)
         else
-        {
             hspeed = 0
-            with (obj_mario_editor)
-                hspeed = 0
-        }
     }
 }
 else
