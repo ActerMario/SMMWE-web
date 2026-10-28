@@ -40,7 +40,7 @@ if (pantalla == "hub")
     draw_sprite(spr_nm_planet_3, 0, cx + 110, cy + 27)
     draw_sprite(spr_nm_planet_2, 0, cx + 275, cy + 71)
     draw_sprite(spr_nm_planet_1, 0, cx + 14, cy + 106)
-    draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 2.5) * 3, 1, 1, (t * 200) mod 360, c_white, 1)   // gira sin parar hacia la izquierda
+    draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 2.5) * 3, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
     draw_sprite(spr_menu, 0, cx + 361, cy + 4)
     if (dentro(mx, my, 361, 4, 21, 22) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
 
@@ -119,7 +119,7 @@ if (pantalla == "clasif")
     }
     // Cabecera
     draw_sprite(spr_nm_bg, 0, cx, cy)
-    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 2.5) * 2, 1, 1, (t * 200) mod 360, c_white, 1)   // gira sin parar hacia la izquierda
+    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 2.5) * 2, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
     draw_sprite(spr_nm_profile, 0, cx + 4, cy + 5)
     draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), cx + 4, cy + 5)
     draw_sprite(spr_nm_mode_icon, 2, cx + 35, cy + 8)
@@ -335,7 +335,7 @@ if (pantalla == "detalle" && is_struct(sel))
 
 // --- Cabecera (encima de las tarjetas al desplazar) ---
 draw_sprite(spr_nm_bg, 0, cx, cy)
-draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 2.5) * 2, 1, 1, (t * 200) mod 360, c_white, 1)   // gira sin parar hacia la izquierda
+draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 13 + sin(t * 2.5) * 2, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
 draw_sprite(spr_nm_profile, 0, cx + 4, cy + 5)
 draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), cx + 4, cy + 5)
 if (dentro(mx, my, 4, 5, 20, 20) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 4, cy + 5, 20, 20)
