@@ -268,3 +268,37 @@ function nivel_completado(_nombre) {
 	var _m = niveles_completados_leer()
 	return (variable_struct_exists(_m, _nombre) && _m[$ _nombre] == nivel_huella(_nombre));
 }
+
+
+// ---- Desafío de Mario Sin Fin: partida guardada por dificultad ----
+// Las vidas cuentan siempre: se guardan en cuanto se pierde una (aunque cierres el juego a mitad de nivel)
+function sinfin_archivo(_d) { return working_directory + "sinfin_" + string(_d) + ".dat"; }
+function sinfin_guardar()
+{
+	var _f = file_text_open_write(sinfin_archivo(global.sf_estrellas))
+	file_text_write_string(_f, json_stringify({ vidas: global.lives, superados: global.sf_superados, nodo: global.sf_nodo, jugados: global.sf_jugados }))
+	file_text_close(_f)
+}
+// Game Over: se borra la partida y cambia la secuencia de niveles (la siguiente partida empieza por otro)
+function sinfin_game_over()
+{
+	if (file_exists(sinfin_archivo(global.sf_estrellas)))
+		file_delete(sinfin_archivo(global.sf_estrellas))
+	var _n = sinfin_num_partida() + 1
+	var _f = file_text_open_write(working_directory + "sinfin_n_" + string(global.sf_estrellas) + ".dat")
+	file_text_write_string(_f, string(_n))
+	file_text_close(_f)
+}
+// Cuántas partidas se han perdido en esta dificultad (cambia el nivel con el que se empieza)
+function sinfin_num_partida()
+{
+	var _a = working_directory + "sinfin_n_" + string(global.sf_estrellas) + ".dat"
+	if (!file_exists(_a))
+		return 0;
+	var _f = file_text_open_read(_a)
+	var _t = file_text_read_string(_f)
+	file_text_close(_f)
+	var _n = 0
+	try { _n = real(_t) } catch (_e) { _n = 0 }
+	return _n;
+}

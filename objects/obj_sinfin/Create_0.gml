@@ -43,13 +43,9 @@ dentro = function(_mx, _my, _x, _y, _w, _h) {
 }
 
 // ---- Partidas guardadas (una por dificultad) ----
-archivo_partida = function(_d) { return working_directory + "sinfin_" + string(_d) + ".dat"; }
+archivo_partida = function(_d) { return sinfin_archivo(_d); }
 hay_partida = function(_d) { return file_exists(archivo_partida(_d)); }
-guardar_partida = function() {
-    var _f = file_text_open_write(archivo_partida(global.sf_estrellas))
-    file_text_write_string(_f, json_stringify({ vidas: global.lives, superados: global.sf_superados, nodo: global.sf_nodo, jugados: global.sf_jugados }))
-    file_text_close(_f)
-}
+guardar_partida = function() { sinfin_guardar(); }
 cargar_partida = function() {
     var _f = file_text_open_read(archivo_partida(global.sf_estrellas))
     var _t = file_text_read_string(_f)
@@ -63,7 +59,7 @@ cargar_partida = function() {
 }
 borrar_partida = function() {
     if (hay_partida(global.sf_estrellas))
-        file_delete(archivo_partida(global.sf_estrellas))
+        sinfin_game_over()
 }
 
 pedir_record = function() {
@@ -84,7 +80,7 @@ pedir_siguiente = function() {
     // Solo los últimos 40 para no hacer la petición enorme
     while (string_count(",", _j) >= 40)
         _j = string_delete(_j, 1, string_pos(",", _j))
-    req_siguiente = online_request("GET", "/api/endless/next?stars=" + string(global.sf_estrellas + 1) + "&exclude=" + _j, undefined)
+    req_siguiente = online_request("GET", "/api/endless/next?stars=" + string(global.sf_estrellas + 1) + "&partida=" + string(sinfin_num_partida()) + "&exclude=" + _j, undefined)
 }
 
 // Game Over: se borra la partida y se vuelve a las pestañas

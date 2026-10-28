@@ -369,7 +369,8 @@ async function endlessNext(request, url, env) {
 		base.push(`l.code NOT IN (${excl.map(() => "?").join(",")})`);
 		args.push(...excl);
 	}
-	const semilla = stars + "|" + excl.join(",");
+	// ?partida= cuenta los Game Over: tras perder todas las vidas la secuencia empieza por otro nivel
+	const semilla = stars + "|" + toInt(url.searchParams.get("partida"), 0) + "|" + excl.join(",");
 	const elegir = async (where, binds) => {
 		const { results } = await env.DB.prepare(`SELECT l.code FROM levels l WHERE ${where}`).bind(...binds).all();
 		if (!results || !results.length) return null;

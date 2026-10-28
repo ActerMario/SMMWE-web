@@ -23,9 +23,11 @@ else
             global.lives = 0
             global.sf_resultado = "gameover"
             global.online_return = 0
+            sinfin_game_over()
             room_goto(rm_gameover)
             exit
         }
+        sinfin_guardar()
     }
     scr_restart()
 }

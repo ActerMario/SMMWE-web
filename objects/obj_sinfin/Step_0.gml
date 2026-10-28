@@ -68,7 +68,11 @@ if (pantalla == "menu")
             cargar_partida()
         else
         {
-            global.lives = 10
+            // Las vidas no se recuperan empezando otra partida: solo vuelven a 10 tras un Game Over
+            if (hay_partida(global.sf_estrellas))
+                cargar_partida()
+            else
+                global.lives = 10
             global.sf_superados = 0
             global.sf_nodo = 0
             global.sf_jugados = ""
