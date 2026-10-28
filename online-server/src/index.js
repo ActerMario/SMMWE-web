@@ -347,8 +347,14 @@ async function clearLevel(request, code, env) {
 	return json({ ok: true });
 }
 
-// Siguiente nivel al azar para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;
-// si no hay ninguno de esa dificultad, se elige entre todos.
+// Siguiente nivel "al azar" para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;
+// si no hay ninguno de esa dificultad, se elige entre todos. Como en 3.5.1 (el azar no se siembra),
+// la elección es fija: misma dificultad y mismos niveles ya jugados => mismo nivel siguiente.
+function hashSemilla(texto) {
+	let h = 2166136261;
+	for (let i = 0; i < texto.length; i++) h = Math.imul(h ^ texto.charCodeAt(i), 16777619);
+	return h >>> 0;
+}
 async function endlessNext(request, url, env) {
 	let uid = 0;
 	try { uid = Number((await currentUser(request, env)).id) | 0; } catch (e) { uid = 0; }
@@ -361,15 +367,19 @@ async function endlessNext(request, url, env) {
 		base.push(`l.code NOT IN (${excl.map(() => "?").join(",")})`);
 		args.push(...excl);
 	}
-	const pick = async (extra) => env.DB.prepare(
-		`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id WHERE ${[...base, ...extra].join(" AND ")} ORDER BY RANDOM() LIMIT 1`
-	).bind(...args).first();
+	const semilla = hashSemilla(stars + "|" + excl.join(","));
+	const elegir = async (where, binds) => {
+		const { results } = await env.DB.prepare(`SELECT l.code FROM levels l WHERE ${where} ORDER BY l.created_at, l.code`).bind(...binds).all();
+		if (!results || !results.length) return null;
+		const code = results[semilla % results.length].code;
+		return env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id WHERE l.code = ?`).bind(code).first();
+	};
+	const pick = (extra) => elegir([...base, ...extra].join(" AND "), args);
 	let level = await pick([DIFICULTAD_SQL[stars - 1]]);
 	if (!level) level = await pick([]);
 	// Si no hay más niveles (pocos publicados o todos jugados), se permiten repetidos y los propios
 	if (!level) {
-		const r = await env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id ORDER BY RANDOM() LIMIT 1`).first();
-		level = r;
+		level = await elegir("1 = 1", []);
 	}
 	if (!level) throw new HttpError(404, "sin_niveles");
 	return json(level);
