@@ -23,6 +23,11 @@ if (!_libre || !mouse_check_button_pressed(mb_left))
 
 if (voto_hover != 0)
 {
+    if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user))
+    {
+        audio_play_sound(snd_wrong, 0, false)
+        exit
+    }
     if (!online_logged_in())
     {
         audio_play_sound(snd_wrong, 0, false)

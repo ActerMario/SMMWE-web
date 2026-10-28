@@ -83,7 +83,8 @@ draw_text(_px + 26, _py + 192, string_hash_to_newline((global.nm_play != 0) ? "-
 if (pausa_nm)
 {
     var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
-    var _sesion = online_logged_in()
+    // Sin sesión o en tus propios niveles los votos salen bloqueados (en gris)
+    var _sesion = online_logged_in() && string_lower(string(global.author)) != string_lower(global.online_user)
     var _txt = [scr_language(78), scr_language(79)]
     for (var v = 0; v < 2; v++)
     {

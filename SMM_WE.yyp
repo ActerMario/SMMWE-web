@@ -413,6 +413,8 @@
     {"id":{"name":"obj_bl","path":"objects/obj_bl/obj_bl.yy",},},
     {"id":{"name":"obj_terminos","path":"objects/obj_terminos/obj_terminos.yy",},},
     {"id":{"name":"obj_nm_reportar","path":"objects/obj_nm_reportar/obj_nm_reportar.yy",},},
+    {"id":{"name":"obj_superado_bg","path":"objects/obj_superado_bg/obj_superado_bg.yy",},},
+    {"id":{"name":"obj_publicar_nivel","path":"objects/obj_publicar_nivel/obj_publicar_nivel.yy",},},
     {"id":{"name":"obj_ventana_verificar","path":"objects/obj_ventana_verificar/obj_ventana_verificar.yy",},},
     {"id":{"name":"obj_bl2","path":"objects/obj_bl2/obj_bl2.yy",},},
     {"id":{"name":"obj_blend_ring","path":"objects/obj_blend_ring/obj_blend_ring.yy",},},

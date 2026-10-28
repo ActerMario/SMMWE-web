@@ -42,15 +42,7 @@ if (!nivel_completado(global.levelguardabot))
     instance_create_depth(0, 0, -1000, obj_ventana_verificar)
     exit
 }
-var nombre = global.levelguardabot
-if (string_pos(".swe", nombre) == string_length(nombre) - 3)
-    nombre = string_copy(nombre, 1, string_length(nombre) - 4)
-var datos = online_level_payload(archivo, nombre)
-if (is_undefined(datos))
-{
-    audio_play_sound(snd_wrong, 0, false)
-    scr_toast(1, online_error_text("nivel_invalido"))
-    exit
-}
+// Ya completado: "Publicando..." y la ventana con el ID (obj_publicar_nivel)
 audio_play_sound(snd_aceptar, 0, false)
-req = online_request("POST", "/api/levels", datos)
+with (instance_create_depth(0, 0, -100000, obj_publicar_nivel))
+    publicar()

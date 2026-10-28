@@ -254,8 +254,10 @@ async function voteLevel(request, code, env) {
 	const user = await currentUser(request, env);
 	const body = await readJson(request);
 	const vote = Math.max(-1, Math.min(1, toInt(body.vote, 0)));
-	const exists = await env.DB.prepare("SELECT 1 AS x FROM levels WHERE code = ?").bind(code).first("x");
-	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
+	const owner = await env.DB.prepare("SELECT user_id FROM levels WHERE code = ?").bind(code).first("user_id");
+	if (owner === null || owner === undefined) throw new HttpError(404, "nivel_no_encontrado");
+	// No se pueden votar los niveles propios
+	if (owner === user.id) throw new HttpError(403, "nivel_propio");
 	if (vote === 0)
 		await env.DB.prepare("DELETE FROM level_votes WHERE code = ? AND user_id = ?").bind(code, user.id).run();
 	else

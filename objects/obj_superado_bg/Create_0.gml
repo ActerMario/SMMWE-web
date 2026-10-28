@@ -1,0 +1,40 @@
+/// @description Pantalla de "¡NIVEL SUPERADO!" (como en SMM:WE 3.5.1): fundido en mosaico a amarillo,
+/// el texto animado y después la franja amarilla con los datos del nivel, los votos y los botones
+// Desde el Guardabot (no Niveles Mundiales) se hace lo mismo que en las demás metas
+if (global.nm_play == 0 && global.level_g == 1)
+{
+    nivel_marcar_completado(global.levelguardabot)
+    if (global.verpub == 1)
+        instance_create_depth(0, 0, -100000, obj_publicar_nivel)
+    else
+    {
+        scr_init_globals()
+        room_goto(rm_guardabot)
+    }
+    instance_destroy()
+    exit
+}
+t = 0
+fase = 0              // 0 mosaico, 1 texto, 2 la franja se forma, 3 pantalla final
+anim = 0
+voto_hover = 0
+req_voto = -1
+botones = false
+// Tiempo que has tardado (segundos del cronómetro gastados)
+segundos = 0
+if (instance_exists(obj_levelmanager) && obj_levelmanager.leveltime > 0)
+    segundos = max(0, obj_levelmanager.leveltime - global.timer)
+// Datos del nivel: el de Niveles Mundiales o el del Guardabot
+if (global.nm_play != 0)
+    nombre = global.level_name
+else
+    nombre = string_copy(global.levelguardabot, 1, max(0, string_length(global.levelguardabot) - 4))
+etiqueta1 = global.tag1_pub
+etiqueta2 = global.tag2_pub
+texto_spr = (global.idioma == 0 || global.idioma == 2) ? spr_superado_text : spr_superado_text_en
+// Se para todo lo demás y suena la fanfarria
+instance_deactivate_all(true)
+instance_activate_object(obj_persistent)
+instance_activate_object(obj_cursor)
+audio_stop_all()
+audio_play_sound(snd_course_clear, 0, false)
