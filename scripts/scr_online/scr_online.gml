@@ -132,6 +132,9 @@ function online_theme_index(_entorno, _noche) {
 
 // Guarda los datos descargados como .swe sin añadirlos al índice de Guardabot
 function online_write_level(_file, _data) {
+	// Se borra el anterior para que, si falla la escritura, nunca se cargue un nivel viejo
+	if (file_exists(_file))
+		file_delete(_file)
 	var _buffer = buffer_create(string_byte_length(_data) + 1, buffer_fixed, 1)
 	buffer_write(_buffer, buffer_string, _data)
 	buffer_save(_buffer, _file)

@@ -17,7 +17,10 @@ if (global.levelguardabot != "")
                 event_user(5);
             }
             else
+            {
+                if (global.nm_play != 0) global.nm_fallo_carga = 1   // aviso al volver a Niveles Mundiales
                 room_goto(rm_guardabot);
+            }
             exit;
         }
         _wrapper = ds_map_find_value(mundos, "MAIN");
@@ -34,7 +37,10 @@ if (global.levelguardabot != "")
                 event_user(5);
             }
             else
+            {
+                if (global.nm_play != 0) global.nm_fallo_carga = 1   // aviso al volver a Niveles Mundiales
                 room_goto(rm_guardabot);
+            }
             exit;
         }
 
@@ -52,7 +58,10 @@ if (global.levelguardabot != "")
                 event_user(5);
             }
             else
+            {
+                if (global.nm_play != 0) global.nm_fallo_carga = 1   // aviso al volver a Niveles Mundiales
                 room_goto(rm_guardabot);
+            }
             exit;
         }
         _map = ds_list_find_value(_list, 0)

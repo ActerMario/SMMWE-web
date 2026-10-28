@@ -69,11 +69,28 @@ else if (_id == req_datos)
 {
     req_datos = -1
     var r = online_parse_response()
+    // A veces la respuesta llega vacía o cortada: se reintenta una vez y, si vuelve a fallar, se avisa
+    // (antes se entraba con un nivel vacío y el juego te devolvía al menú de Niveles Mundiales)
+    if (r.ok && (!variable_struct_exists(r, "data") || !is_string(r.data) || string_length(r.data) < 41))
+    {
+        r.ok = false
+        r.error = "nivel_invalido"
+    }
     if (!r.ok)
     {
+        if (reintentos_datos < 1)
+        {
+            reintentos_datos++
+            var _ruta_d = "/api/levels/" + sel.code + "/data" + ((accion_datos == "jugar") ? "?play=1" : "")
+            req_datos = online_request("GET", _ruta_d, undefined)
+            exit
+        }
+        reintentos_datos = 0
+        audio_play_sound(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
         exit
     }
+    reintentos_datos = 0
     if (!IS_WEB && !directory_exists(global.directorio))
         directory_create(global.directorio)
     if (accion_datos == "jugar")

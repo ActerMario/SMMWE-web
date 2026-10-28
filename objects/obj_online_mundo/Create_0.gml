@@ -242,6 +242,13 @@ clasif_hov = []
 clasif_scroll = 0
 req_clasif = -1
 req_borrar = -1
+reintentos_datos = 0
+// Si el último nivel mundial no se pudo cargar, se avisa
+if (variable_global_exists("nm_fallo_carga") && global.nm_fallo_carga)
+{
+    global.nm_fallo_carga = 0
+    scr_toast(1, scr_language(96))
+}
 pedir_clasif = function() {
     cargando = true
     mensaje = ""
