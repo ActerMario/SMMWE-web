@@ -42,7 +42,7 @@ if (pantalla == "menu")
     // Mario en el punto de la partida guardada
     if (hay_partida(d))
     {
-        draw_sprite_ext(spr_DSM_level_active, 0, cx + nodos_x[0] - 9, cy + camino_y - 6, 0.5, 0.5, 0, c_white, 1)
+        draw_sprite_ext(spr_DSM_level_active, 0, cx + nodos_x[0], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
         draw_sprite(scr_marioidle(), 0, cx + nodos_x[0], cy + camino_y - 30)
     }
     // Ondas de abajo y botones
@@ -85,9 +85,9 @@ if (pantalla == "menu")
 // ================= MAPA (partida en marcha) =================
 // Punto al que va Mario (azul) o el suyo (amarillo)
 if (andando > 0)
-    draw_sprite_ext(spr_DSM_level, 0, cx + nodos_x[global.sf_nodo] - 4, cy + camino_y - 3, 0.5, 0.5, 0, c_white, 1)
+    draw_sprite_ext(spr_DSM_level, 0, cx + nodos_x[global.sf_nodo], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
 else
-    draw_sprite_ext(spr_DSM_level_active, 0, cx + mario_x - 9, cy + camino_y - 6, 0.5, 0.5, 0, c_white, 1)
+    draw_sprite_ext(spr_DSM_level_active, 0, cx + mario_x, cy + camino_y, 0.5, 0.5, 0, c_white, 1)
 var _spr = (andando > 0) ? scr_mariowalk() : scr_marioidle()
 draw_sprite(_spr, (andando > 0) ? anim : 0, cx + mario_x, cy + camino_y - 30)
 // Bocadillo "Jugar"
