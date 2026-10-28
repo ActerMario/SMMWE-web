@@ -99,6 +99,47 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 .cargando { width: 60px; height: 60px; margin: 30px auto; animation: gira 1s steps(8) infinite; }
 .hidden { display: none !important; }
 
+/* ===== Animaciones (como en Niveles Mundiales) ===== */
+/* Fondo de cabezas de Guardabot desplazándose en diagonal, como bg_nivelesmundiales en el juego */
+body { animation: fondo 1.75s linear infinite; }
+@keyframes fondo { to { background-position: -100px -80px; } }
+/* Estrellitas que parpadean en la cabecera */
+.estrellita { position: absolute; width: 10px; height: 10px; background-size: 20px 10px; opacity: .55; animation: parpadeo var(--d, 1.4s) steps(1) infinite; pointer-events: none; }
+@keyframes parpadeo { 50% { background-position: -10px 0; } 75% { opacity: .15; } }
+header .planeta { animation: planeta 7s ease-in-out infinite; }
+header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reverse; }
+@keyframes planeta { 50% { translate: 6px 4px; } }
+/* Esquinas animadas al pasar el ratón (spr_nm_buttons_hover, igual que scr_anim_hover) */
+#esquinas { position: fixed; pointer-events: none; z-index: 50; display: none; }
+#esquinas i { position: absolute; width: 20px; height: 20px; background-size: 200px 20px; animation: esquina .55s steps(10) infinite; }
+#esquinas i:nth-child(1) { left: -10px; top: -10px; }
+#esquinas i:nth-child(2) { right: -10px; top: -10px; rotate: 90deg; }
+#esquinas i:nth-child(3) { right: -10px; bottom: -10px; rotate: 180deg; }
+#esquinas i:nth-child(4) { left: -10px; bottom: -10px; rotate: 270deg; }
+@keyframes esquina { to { background-position: -200px 0; } }
+/* Fundido a negro al cambiar de pantalla, como obj_persistent */
+#fundido { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 100; transition: opacity .16s steps(4); }
+#fundido.on { opacity: 1; }
+/* Las fichas entran desde la derecha una detrás de otra y se ensanchan al pasar el ratón */
+.entra { animation: entra .32s steps(6) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes entra { from { opacity: 0; translate: 60px 0; } }
+.ficha, .stat, .persona { transition: transform .12s steps(3); transform-origin: left center; }
+.ficha:hover, .persona:hover { transform: scaleX(1.015); }
+.stat:hover { transform: translateY(-4px); }
+.stat:hover .spr { animation: salta .4s steps(4); }
+@keyframes salta { 50% { translate: 0 -8px; } }
+.btn:active, .sprbtn:active, .tab:active { translate: 0 var(--e); }
+.pop { animation: pop .3s steps(5); }
+@keyframes pop { 40% { scale: 1.35; } }
+.tiembla { animation: tiembla .3s steps(6); }
+@keyframes tiembla { 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
+#login { animation: aparece .35s steps(5) both; }
+@keyframes aparece { from { scale: .6; opacity: 0; } }
+#login .spr { animation: flota 2.5s ease-in-out infinite; }
+.tab.on { animation: pestana .25s steps(3); }
+@keyframes pestana { from { translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
 @media (max-width: 700px) {
   body { font-size: 20px; }
   .tab { font-size: 20px; }
@@ -113,7 +154,8 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 <header>
   <span class="spr planeta" style="left:22%;top:6px;width:${ASSETS.spr_nm_planet_3.w * 2}px;height:${ASSETS.spr_nm_planet_3.h * 2}px;background-image:url(${A("spr_nm_planet_3")});background-size:100% 100%"></span>
   <span class="spr planeta" style="right:20%;top:-20px;width:${ASSETS.spr_nm_planet_1.w * 2}px;height:${ASSETS.spr_nm_planet_1.h * 2}px;background-image:url(${A("spr_nm_planet_1")});background-size:100% 100%;opacity:.6"></span>
-  <span class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_player")}) 0 0/208px 52px no-repeat, url(${A("spr_nm_profile")}) 0 0/52px 52px;position:relative"></span>
+  <span id="perfil" class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_player")}) 0 0/208px 52px no-repeat, url(${A("spr_nm_profile")}) 0 0/52px 52px;position:relative"></span>
+  <span id="perfil-robot" class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_robot")}) 0 0/52px 52px;position:relative;rotate:-15deg"></span>
   <span class="spr" style="width:34px;height:30px;background-image:url(${A("spr_nm_mode_icon")});background-size:102px 30px;position:relative"></span>
   <h1>Panel de admin</h1>
   <span id="robot" class="spr" style="background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
@@ -126,6 +168,8 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
   <button class="tab px" data-t="reportes">Reportes</button>
   <button class="tab px" data-t="usuarios">Usuarios</button>
 </nav>
+<div id="esquinas"><i></i><i></i><i></i><i></i></div>
+<div id="fundido"></div>
 <main>
   <form id="login" class="caja px">
     <span class="spr" style="width:96px;height:96px;background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
@@ -188,6 +232,7 @@ function salir(motivo) {
   token = ""; sessionStorage.removeItem("admin_token");
   ["tabs", "salir", "resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.add("hidden"));
   $("login").classList.remove("hidden"); $("quien").textContent = "";
+  $("perfil").classList.add("hidden"); $("perfil-robot").classList.remove("hidden");
   if (motivo) $("lerr").textContent = motivo === "no_eres_admin" ? "Esa cuenta no es administradora" : motivo === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Sesión cerrada";
 }
 
@@ -197,6 +242,8 @@ async function entrar() {
     if (!me.is_admin) return salir("no_eres_admin");
     $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); $("salir").classList.remove("hidden");
     $("quien").textContent = me.username;
+    $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden");
+    $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
     mostrar("resumen");
   } catch (e) { salir(); }
 }
@@ -214,11 +261,11 @@ $("login").onsubmit = async (e) => {
 };
 $("salir").onclick = () => { api("/api/logout", "POST").catch(() => {}); salir(); };
 
-function mostrar(t) {
+let mostrar = function (t) {
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
   ["resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.toggle("hidden", i !== t));
   ({ resumen: cargarResumen, niveles: cargarNiveles, reportes: cargarReportes, usuarios: cargarUsuarios })[t]();
-}
+};
 document.querySelectorAll(".tab").forEach((b) => b.onclick = () => mostrar(b.dataset.t));
 
 async function cargarResumen() {
@@ -301,6 +348,60 @@ document.addEventListener("click", async (e) => {
   } catch (err) { alert("Error: " + err.message); }
 });
 
+// Estrellitas de la cabecera
+for (let i = 0; i < 7; i++) {
+  const e = document.createElement("span");
+  e.className = "estrellita";
+  e.style.cssText = "left:" + (Math.random() * 100) + "%;top:" + (6 + Math.random() * 70) + "px;background-image:url(" + S.spr_nm_ministar.src + ");--d:" + (0.9 + Math.random() * 1.6).toFixed(2) + "s;animation-delay:-" + (Math.random() * 2).toFixed(2) + "s";
+  document.querySelector("header").prepend(e);
+}
+
+// Esquinas al pasar el ratón por botones, pestañas y fichas
+const esq = $("esquinas");
+esq.querySelectorAll("i").forEach((i) => i.style.backgroundImage = "url(" + S.spr_nm_buttons_hover.src + ")");
+let esqSobre = null;
+function ponerEsquinas() {
+  if (!esqSobre || !document.body.contains(esqSobre)) { esq.style.display = "none"; esqSobre = null; return; }
+  const r = esqSobre.getBoundingClientRect();
+  Object.assign(esq.style, { display: "block", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+}
+document.addEventListener("mouseover", (e) => {
+  const t = e.target.closest(".btn, .tab:not(.on), .sprbtn, .stat, .ficha, .persona, input, select");
+  if (t !== esqSobre) { esqSobre = t; ponerEsquinas(); }
+});
+addEventListener("scroll", ponerEsquinas, true);
+addEventListener("resize", ponerEsquinas);
+setInterval(ponerEsquinas, 120);   // las fichas se mueven al entrar y al ensancharse
+
+// Fundido a negro al cambiar de pestaña
+const _mostrar = mostrar;
+mostrar = (t) => {
+  $("fundido").classList.add("on");
+  setTimeout(() => { _mostrar(t); $("fundido").classList.remove("on"); }, 170);
+};
+
+// Entrada escalonada de fichas y contadores que suben al cargar
+new MutationObserver((ms) => {
+  for (const m of ms) {
+    let i = 0;
+    m.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1 || !n.matches(".ficha, .stat, .persona")) return;
+      n.style.setProperty("--i", i++); n.classList.add("entra");
+      n.querySelectorAll("b").forEach((b) => {
+        const fin = parseInt(b.textContent, 10) || 0, ini = performance.now();
+        if (!fin) return;
+        const paso = (ahora) => { const f = Math.min(1, (ahora - ini) / 600); b.textContent = Math.round(fin * f); if (f < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      });
+    });
+  }
+}).observe(document.querySelector("main"), { childList: true, subtree: true });
+
+// Rebote de la estrella al marcar un prometedor y temblor si falla el inicio de sesión
+document.addEventListener("click", (e) => { const b = e.target.closest(".sprbtn"); if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }, true);
+new MutationObserver(() => { if ($("lerr").textContent) { const f = $("login"); f.classList.remove("tiembla"); void f.offsetWidth; f.classList.add("tiembla"); } }).observe($("lerr"), { childList: true, characterData: true, subtree: true });
+
+$("perfil").classList.add("hidden");
 if (token) entrar();
 </script>
 </body>
