@@ -78,15 +78,19 @@ if (pantalla == "clasif")
         var y0 = cy + 60 + i * 30 - clasif_scroll
         if (array_length(clasif_hov) <= i) clasif_hov[i] = 0
         var hov_c = (dentro(mx, my, 57, y0 - cy, 270, 26) && my > 48 && !instance_exists(obj_edit_menu))
-        clasif_hov[i] = hov_c ? 1 : 0   // en el original se ensancha de golpe, sin animación
+        clasif_hov[i] = lerp(clasif_hov[i], hov_c ? 1 : 0, 0.25)   // la tarjeta se ensancha con animación
         if (y0 + 26 < cy + 48 || y0 > cy + 216) continue
         var e = clasif[i]
-        // Con el ratón encima la tarjeta se ensancha (~5 px) y el círculo con el número se mueve con ella
+        // Con el ratón encima la tarjeta se ensancha (~5 px, animada); el número salta de golpe a su sitio
         var _xs = 1 + 0.0185 * clasif_hov[i]
+        var _xs_num = 1 + 0.0185 * (hov_c ? 1 : 0)
         draw_sprite_ext(spr_lb_card, (i < 3) ? 0 : 1, cx + 192, y0, 0.5 * _xs, 0.5, 0, c_white, 1)
         draw_set_valign(fa_middle)
         draw_set_halign(fa_center); draw_set_color(c_white)
-        draw_text_transformed(cx + 192 + (72 - 192) * _xs, y0 + 7, string(i + 1), 2, 2, 0)
+        // Misma fuente que los números de las vidas (spr_numbers_lives), a la mitad, centrada en el círculo
+        draw_set_font(global.numbers_lives)
+        draw_text_transformed(cx + 192 + (72 - 192) * _xs_num, y0 + 13, string(i + 1), 0.5, 0.5, 0)
+        draw_set_font(global.font_google)
         draw_set_halign(fa_left); draw_set_color(col_oscuro)
         draw_text(cx + 98, y0 + 7, recortar(e.name, 170))
         draw_set_halign(fa_right)
