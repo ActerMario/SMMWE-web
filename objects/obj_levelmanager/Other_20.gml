@@ -29,6 +29,6 @@ draw_set_font(global.wdigits_NSMBU)
 draw_sprite_ext(spr_NSMBU_timehud, global.apariencia, (camera_get_view_x(view_get_camera(0)) + 338), (camera_get_view_y(view_get_camera(0)) + 10), 0.5, 0.5, 0, c_white, 1)
 draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 348), (camera_get_view_y(view_get_camera(0)) + 10), string_hash_to_newline(string_add_zeros(global.timer, 3)),0.5,0.5,0)
 if (global.pink_coins_total != 0 && pink_coins_draw == 1)
-    draw_sprite_ext(s_pink_coins, global.pink_coins, (camera_get_view_x(view_get_camera(0)) + 240), (camera_get_view_y(view_get_camera(0)) + 24), 0.5, 0.5, 0, c_white, 1)
+    scr_pink_hud(camera_get_view_x(view_get_camera(0)) + 240, camera_get_view_y(view_get_camera(0)) + 24, 0.5)
 draw_set_alpha(1)
 

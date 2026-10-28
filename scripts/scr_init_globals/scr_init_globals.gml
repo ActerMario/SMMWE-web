@@ -91,6 +91,7 @@ function scr_init_globals() {
 	global.world = 1
 	global.coins = 0
 	global.pink_coins_total = 0
+	global.pink_lista = []
 	global.pink_coins = 0
 	global.pink_coins_draw = 0
 	global.pinkcoins_count = 0

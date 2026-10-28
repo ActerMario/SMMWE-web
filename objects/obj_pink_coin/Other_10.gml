@@ -1,4 +1,5 @@
 global.pink_coins++
+cogida = true
 if (global.pink_coins == global.pink_coins_total)
     audio_play_sound(snd_pink_coin5, 0, false)
 else

@@ -110,3 +110,40 @@ function scr_pink_coins()
 	}
 }
 
+
+
+// Apunta las monedas rojas del nivel (posición inicial), de izquierda a derecha: cada una tiene su hueco en el HUD
+function scr_pink_lista()
+{
+	global.pink_lista = []
+	with (obj_pink_coin)
+		array_push(global.pink_lista, [xstart, ystart])
+	array_sort(global.pink_lista, function(a, b) { return (a[0] != b[0]) ? (a[0] - b[0]) : (a[1] - b[1]); })
+}
+
+// HUD de monedas rojas como en 3.5.1: "[. . .]" con la moneda en el hueco de cada una que ya has cogido
+// (no se rellenan por orden). _x/_y: donde iría el sprite del contador; _e: escala
+function scr_pink_hud(_x, _y, _e)
+{
+	var _s = scr_pink_coins()
+	var _n = global.pink_coins_total
+	draw_sprite_ext(_s, 0, _x, _y, _e, _e, 0, c_white, 1)
+	if (array_length(global.pink_lista) != _n)
+	{
+		// Sin lista (no debería pasar): como antes, por número
+		draw_sprite_ext(_s, global.pink_coins, _x, _y, _e, _e, 0, c_white, 1)
+		return;
+	}
+	var _k = sprite_get_width(_s) / 144   // NSMBU va a doble tamaño
+	var _h = sprite_get_height(_s)
+	for (var i = 0; i < _n; i++)
+	{
+		var _p = global.pink_lista[i], _cogida = true
+		with (obj_pink_coin)
+			if (xstart == _p[0] && ystart == _p[1] && !cogida) _cogida = false
+		if (!_cogida)
+			continue
+		var _x0 = (120 - 12 * (_n - 1 - i)) * _k + ((_k > 1) ? 3 : 0)
+		draw_sprite_part_ext(_s, _n, _x0, 0, 12 * _k, _h, _x + _x0 * _e, _y, _e, _e, c_white, 1)
+	}
+}

@@ -42,12 +42,18 @@ if (global.condiciones == 1 && editor == 0){
 	if global.dsm = 0
 		draw_sprite(spr_cond_hud, global.condiciones_count, (camera_get_view_x(view_get_camera(0)) + 58), (camera_get_view_y(view_get_camera(0)) + 6))
 	else
-		draw_sprite(spr_cond_hud, global.condiciones_count, (camera_get_view_x(view_get_camera(0)) + 58), (camera_get_view_y(view_get_camera(0)) + 6))
+		draw_sprite(spr_cond_hud, global.condiciones_count, (camera_get_view_x(view_get_camera(0)) + 108), (camera_get_view_y(view_get_camera(0)) + 6))
 }
 draw_text((camera_get_view_x(view_get_camera(0)) + 257), (camera_get_view_y(view_get_camera(0)) + 11), string_hash_to_newline(string_add_zeros(score, 9)))
 draw_sprite_ext(spr_timehud, global.apariencia, (camera_get_view_x(view_get_camera(0)) + 337), (camera_get_view_y(view_get_camera(0)) + 11), 1, 1, 0, c_white, 1)
 draw_text((camera_get_view_x(view_get_camera(0)) + 346), (camera_get_view_y(view_get_camera(0)) + 11), string_hash_to_newline(string_add_zeros(global.timer, 3)))
 if (global.pink_coins_total != 0 && pink_coins_draw == 1)
-    draw_sprite_ext(s_pink_coins, global.pink_coins, (camera_get_view_x(view_get_camera(0)) + 235), (camera_get_view_y(view_get_camera(0)) + 22), 1, 1, 0, c_white, 1)
+{
+    // En el Desafío va justo después de las vidas (medido en 3.5.1: "[" en x 61, y 8)
+    if (global.dsm == 1)
+        scr_pink_hud(camera_get_view_x(view_get_camera(0)) + 61 - (128 - 12 * global.pink_coins_total), camera_get_view_y(view_get_camera(0)) + 4, 1)
+    else
+        scr_pink_hud(camera_get_view_x(view_get_camera(0)) + 235, camera_get_view_y(view_get_camera(0)) + 22, 1)
+}
 draw_set_alpha(1)
 

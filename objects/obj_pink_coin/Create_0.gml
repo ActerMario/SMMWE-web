@@ -25,4 +25,5 @@ else
     image_speed = 0.15
 alarm[0] = 1
 lock = 0
+cogida = false   // ya cogida (subiendo antes de desaparecer)
 

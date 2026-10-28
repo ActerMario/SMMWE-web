@@ -153,6 +153,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
         audio_stop_sound(snd_NSMBU_dead_lava)
         audio_stop_sound(snd_NSMBU_dead_veneno)
         global.pink_coins_total = instance_number(obj_pink_coin)
+        scr_pink_lista()
         if (global.pink_coins_total != 0){
             global.pink_coins_draw = 1
 			with (obj_levelmanager) pink_coins_draw = 1
