@@ -155,7 +155,7 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
   <span class="spr planeta" style="left:22%;top:6px;width:${ASSETS.spr_nm_planet_3.w * 2}px;height:${ASSETS.spr_nm_planet_3.h * 2}px;background-image:url(${A("spr_nm_planet_3")});background-size:100% 100%"></span>
   <span class="spr planeta" style="right:20%;top:-20px;width:${ASSETS.spr_nm_planet_1.w * 2}px;height:${ASSETS.spr_nm_planet_1.h * 2}px;background-image:url(${A("spr_nm_planet_1")});background-size:100% 100%;opacity:.6"></span>
   <span id="perfil" class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_player")}) 0 0/208px 52px no-repeat, url(${A("spr_nm_profile")}) 0 0/52px 52px;position:relative"></span>
-  <span id="perfil-robot" class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_robot")}) 0 0/52px 52px;position:relative;rotate:-15deg"></span>
+  <span id="perfil-robot" class="spr" style="width:52px;height:52px;background:url(${A("spr_nm_robot")}) center/40px 40px no-repeat, url(${A("spr_nm_profile")}) 0 0/52px 52px;position:relative"></span>
   <span class="spr" style="width:34px;height:30px;background-image:url(${A("spr_nm_mode_icon")});background-size:102px 30px;position:relative"></span>
   <h1>Panel de admin</h1>
   <span id="robot" class="spr" style="background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
