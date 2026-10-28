@@ -80,6 +80,7 @@ if (global.postnivel == 0)
     {
         type = 1
 		text = scr_language(150)
+        bloqueado = (global.dsm == 1)   // en el Desafío no se puede volver a empezar (como en 3.5.1)
         sprite_index = spr_bt_parent
     }
     with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 133 + _bdy), obj_pausa_button))

@@ -14,6 +14,7 @@ if (global.nm_play != 0)
     var icon_pausa = 1
 else
     icon_pausa = 0
+if (global.dsm == 1) icon_pausa = 3   // castillo (Desafío de Mario Sin Fin)
 draw_sprite(spr_pausa_icons, icon_pausa, (camera_get_view_x(view_get_camera(0)) + 5), (camera_get_view_y(view_get_camera(0)) + 10))
 draw_sprite(spr_pausa_icons, 2, (camera_get_view_x(view_get_camera(0)) + 14), (camera_get_view_y(view_get_camera(0)) + 65))
 draw_sprite(spr_pausaicons, 0, (camera_get_view_x(view_get_camera(0)) + 14), (camera_get_view_y(view_get_camera(0)) + 88))

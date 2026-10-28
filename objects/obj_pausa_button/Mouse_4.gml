@@ -9,7 +9,7 @@ if ((!instance_exists(obj_settings_panel)) && !instance_exists(obj_nm_reportar) 
             c_button = 16777215;
             break;
         case 1:
-            if (global.lives > 1 || global.dsm == 0)
+            if (!bloqueado)
             {
                 image_index = 1;
                 audio_play_sound(snd_volver_a_empezar, 0, false);

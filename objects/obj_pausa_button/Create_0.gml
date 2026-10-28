@@ -4,3 +4,4 @@ text = scr_language(152)
 type = 0
 button_c = c_white
 alarm[0] = 15
+bloqueado = 0   // gris y sin pulsar (Volver a empezar en el Desafío de Mario Sin Fin)
