@@ -226,7 +226,7 @@ const cargando = '<div class="cargando spr" style="background-image:url(' + S.sp
 async function api(path, method = "GET", body) {
   const r = await fetch(path, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body ? JSON.stringify(body) : undefined });
   const d = await r.json().catch(() => ({}));
-  if (r.status === 401 || (r.status === 403 && d.error !== "no_a_ti_mismo")) salir(d.error);
+  if (r.status === 401 || (r.status === 403 && d.error !== "cuenta_protegida")) salir(d.error);
   if (!r.ok) throw new Error(d.error || "error_" + r.status);
   return d;
 }
@@ -329,8 +329,9 @@ async function cargarUsuarios() {
       '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>Último acceso: ' + fechaHora(u.last_login) + '</span></div></div>' +
     '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
     '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
+    (u.protegida ? '<span class="etiqueta gris">Protegida</span>' :
     '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' +
-    '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button></div>').join("")
+    '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button>') + '</div>').join("")
     || '<div class="vacio">No se encontraron usuarios</div>';
 }
 $("ub").onclick = () => { uPage = 0; cargarUsuarios(); };

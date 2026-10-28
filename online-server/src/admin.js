@@ -2,6 +2,9 @@
 // Se entra con una cuenta del juego que tenga users.is_admin = 1.
 
 const PAGE = 25;
+// Cuentas que nadie puede bloquear ni quitar de administrador (el creador del port)
+const PROTEGIDAS = ["acter_mario"];
+const protegida = (nombre) => PROTEGIDAS.includes(String(nombre).toLowerCase());
 const MOTIVOS = ["Insultos / contenido sexual", "Imposible de completar", "Abusa de un bug", "Récord hackeado"];
 
 async function requireAdmin(request, env, h) {
@@ -72,6 +75,7 @@ async function users(url, env, h) {
 		 (SELECT MAX(created_at) FROM sessions s WHERE s.user_id = u.id) AS last_login
 		 FROM users u ${w} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`
 	).bind(...args, PAGE, page * PAGE).all();
+	for (const u of results) u.protegida = protegida(u.username) ? 1 : 0;
 	return h.json({ users: results, total, page, pages: Math.max(1, Math.ceil(total / PAGE)) });
 }
 
@@ -111,6 +115,7 @@ export async function adminRoute(request, url, path, method, env, h) {
 		const body = await h.readJson(request);
 		const value = body.value ? 1 : 0;
 		if (m[1].toLowerCase() === admin.username.toLowerCase()) throw new h.HttpError(400, "no_a_ti_mismo");
+		if (protegida(m[1])) throw new h.HttpError(403, "cuenta_protegida");
 		const col = m[2] === "ban" ? "banned" : "is_admin";
 		const res = await env.DB.prepare(`UPDATE users SET ${col} = ? WHERE username = ?`).bind(value, m[1]).run();
 		if (!res.meta.changes) throw new h.HttpError(404, "usuario_no_encontrado");
