@@ -208,6 +208,30 @@ async function listLevels(request, url, env) {
 		where.push(`l.code IN (SELECT code FROM level_players WHERE user_id = ${uid})`);
 		playedSort = `(SELECT p.created_at FROM level_players p WHERE p.code = l.code AND p.user_id = ${uid}) DESC`;
 	}
+	// Filtro "Dificultad" (1-4, la misma que el Desafío de Mario Sin Fin)
+	const dif = toInt(url.searchParams.get("difficulty"), 0);
+	if (dif >= 1 && dif <= 4) where.push(DIFICULTAD_SQL[dif - 1]);
+	// Filtro "Idioma etiquetas": idioma del juego de quien publicó el nivel
+	const lang = toInt(url.searchParams.get("lang"), -1);
+	if (lang >= 0) {
+		where.push("l.lang = ?");
+		args.push(lang);
+	}
+	// Filtro "Prometedores": niveles de la última semana (los de la pestaña Prometedores) o el resto
+	const prom = url.searchParams.get("promising");
+	if (prom === "1" || prom === "0") {
+		where.push(prom === "1" ? "l.created_at > ?" : "l.created_at <= ?");
+		args.push(now() - 7 * 86400);
+	}
+	// Filtros "Historial" (superados / jugados sin superar) y "Reacción" (¡Genial! / ¡Así no!): necesitan sesión
+	const hist = url.searchParams.get("cleared"), reac = url.searchParams.get("reaction");
+	if (hist === "1" || hist === "0" || reac === "1" || reac === "-1") {
+		const user = await currentUser(request, env);
+		const uid = Number(user.id) | 0;
+		if (hist === "1") where.push(`l.code IN (SELECT code FROM level_clears WHERE user_id = ${uid})`);
+		if (hist === "0") where.push(`l.code IN (SELECT code FROM level_players WHERE user_id = ${uid}) AND l.code NOT IN (SELECT code FROM level_clears WHERE user_id = ${uid})`);
+		if (reac === "1" || reac === "-1") where.push(`l.code IN (SELECT code FROM level_votes WHERE user_id = ${uid} AND vote = ${reac === "1" ? 1 : -1})`);
+	}
 	const sort = playedSort ? playedSort : pop === "most" ? "l.plays DESC, l.created_at DESC"
 		: pop === "least" ? "l.plays ASC, l.created_at DESC"
 		: SORTS[sortKey];
@@ -304,11 +328,11 @@ async function publishLevel(request, env) {
 		const code = newLevelCode();
 		try {
 			await env.DB.prepare(
-				"INSERT INTO levels (code, user_id, name, description, style, theme, tag1, tag2, data, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+				"INSERT INTO levels (code, user_id, name, description, style, theme, tag1, tag2, data, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 			).bind(
 				code, user.id, name, cleanText(body.description, 120),
 				toInt(body.style, 0), toInt(body.theme, 0), toInt(body.tag1, -1), toInt(body.tag2, -1),
-				data, now()
+				data, now(), Math.max(-1, Math.min(4, toInt(body.lang, -1)))
 			).run();
 			return json({ code }, 201);
 		} catch (e) {

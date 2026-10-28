@@ -75,3 +75,6 @@ CREATE TABLE IF NOT EXISTS endless_records (
   created_at INTEGER NOT NULL,
   PRIMARY KEY (user_id, stars)
 );
+
+-- Idioma del juego de quien publicó el nivel (0 español, 1 inglés, 2 portugués, 3 italiano, 4 chino; -1 desconocido)
+ALTER TABLE levels ADD COLUMN lang INTEGER NOT NULL DEFAULT -1;

@@ -103,6 +103,7 @@ function online_level_payload(_file, _name) {
 		theme: online_theme_index(ds_map_find_value(_map, "entorno"), ds_map_find_value(_map, "modo_noche")),
 		tag1: ds_map_find_value(_map, "etiqueta1"),
 		tag2: ds_map_find_value(_map, "etiqueta2"),
+		lang: global.idioma,
 		data: _data
 	}
 	ds_map_destroy(_mundos)

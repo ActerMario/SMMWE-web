@@ -140,6 +140,11 @@ pedir_lista = function() {
         if (filtros[1].valor > 0) _q += "&theme=" + string(filtros[1].valor - 1)
         if (filtros[3].valor > 0) _q += "&days=" + string(dias_filtro[filtros[3].valor])
         if (filtros[7].valor > 0) _q += "&popularity=" + ((filtros[7].valor == 1) ? "most" : "least")
+        if (filtros[2].valor > 0) _q += "&difficulty=" + string(filtros[2].valor)
+        if (filtros[4].valor > 0) _q += "&cleared=" + ((filtros[4].valor == 1) ? "1" : "0")
+        if (filtros[5].valor > 0) _q += "&reaction=" + ((filtros[5].valor == 1) ? "1" : "-1")
+        if (filtros[8].valor > 0) _q += "&lang=" + string(filtros[8].valor - 1)
+        if (filtros[9].valor > 0) _q += "&promising=" + ((filtros[9].valor == 1) ? "1" : "0")
         if (array_length(etiquetas_sel) > 0)
         {
             _q += "&tags=" + string(etiquetas_sel[0])
@@ -211,23 +216,24 @@ if (!audio_is_playing(snd_super_experto))
     audio_play_sound(snd_super_experto, 99, true)
 
 // ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
-// Los filtros que dependen de datos que el servidor aún no guarda
-// (dificultad, historial, reacción, idioma y prometedores) solo tienen "Cualquiera".
+// Historial y Reacción usan la cuenta (superados, jugados sin superar, votos); Idioma etiquetas es
+// el idioma del juego de quien publicó el nivel; Prometedores son los niveles de la última semana
 var _cual = txt.cualquiera
 var _temas = [_cual]
 for (var i = 0; i < 14; i++) array_push(_temas, nombres_tema[i])
-var _idiomas = ["Español", "English", "Português", "Italiano", "中文"]
+var _idiomas = [_cual, tr("Español", "Spanish", "Espanhol", "Spagnolo", "西班牙语"), tr("Ingles", "English", "Inglês", "Inglese", "英语"),
+                tr("Portugues", "Portuguese", "Português", "Portoghese", "葡萄牙语"), tr("Italiano", "Italian", "Italiano", "Italiano", "意大利语"), tr("Chino", "Chinese", "Chinês", "Cinese", "中文")]
 filtros = [
     { x: 42,  y: 99,  titulo: scr_language(117), opciones: [_cual, "SMB", "SMB3", "SMW", "NSMBU"], valor: 0 },
     { x: 208, y: 99,  titulo: scr_language(118), opciones: _temas, valor: 0 },
-    { x: 42,  y: 130, titulo: scr_language(119), opciones: [_cual], valor: 0 },
+    { x: 42,  y: 130, titulo: scr_language(119), opciones: [_cual, scr_language(125), scr_language(126), scr_language(127), scr_language(128)], valor: 0 },
     { x: 208, y: 130, titulo: scr_language(120), opciones: [_cual, scr_language(129), scr_language(130), scr_language(131), scr_language(132), scr_language(133), scr_language(134), scr_language(135), scr_language(136)], valor: 0 },
-    { x: 42,  y: 160, titulo: scr_language(121), opciones: [_cual], valor: 0 },
-    { x: 208, y: 160, titulo: scr_language(122), opciones: [_cual], valor: 0 },
+    { x: 42,  y: 160, titulo: scr_language(121), opciones: [_cual, scr_language(137), scr_language(138)], valor: 0 },
+    { x: 208, y: 160, titulo: scr_language(122), opciones: [_cual, scr_language(139), scr_language(140)], valor: 0 },
     { x: 42,  y: 190, titulo: scr_language(123), opciones: [scr_language(141), scr_language(142)], valor: 0 },
     { x: 208, y: 190, titulo: scr_language(193), opciones: [_cual, scr_language(192), scr_language(195)], valor: 0 },
-    { x: 42,  y: 220, titulo: scr_language(199), opciones: [_idiomas[clamp(global.idioma, 0, 4)]], valor: 0 },
-    { x: 208, y: 220, titulo: scr_language(198), opciones: [_cual], valor: 0 }
+    { x: 42,  y: 220, titulo: scr_language(199), opciones: _idiomas, valor: 0 },
+    { x: 208, y: 220, titulo: scr_language(198), opciones: [_cual, scr_language(197), scr_language(196)], valor: 0 }
 ]
 dias_filtro = [0, 1, 2, 3, 4, 5, 6, 7, 30]
 etiquetas_sel = []         // etiquetas elegidas en la sección ETIQUETAS (máximo 2, como en el original)
