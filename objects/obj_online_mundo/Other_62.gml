@@ -3,6 +3,24 @@ var _id = async_load[? "id"]
 if (async_load[? "status"] == 1)
     exit
 
+if (_id == req_borrar)
+{
+    req_borrar = -1
+    var r = online_parse_response()
+    if (r.ok)
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        scr_toast(0, txt.borrado)
+        pantalla = volver_a
+        if (pantalla == "lista") pedir_lista()
+    }
+    else
+    {
+        audio_play_sound(snd_wrong, 0, false)
+        scr_toast(1, online_error_text(r.error))
+    }
+    exit
+}
 if (_id == req_clasif)
 {
     req_clasif = -1

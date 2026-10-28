@@ -9,6 +9,8 @@ texto = tr("Para poder publicar el nivel, debes comprobar\nque puedes superarlo.
            "Per pubblicare il livello devi dimostrare\ndi poterlo superare. Vuoi provarci ora?",
            "要发布关卡，你必须先证明\n自己能通关。现在要试试吗？")
 txt_si = tr("Sí", "Yes", "Sim", "Sì", "是")
+// Si quien la crea pone aquí una función, "Sí" la ejecuta en vez de empezar a comprobar el nivel
+accion = undefined
 // Mientras está abierta, el Guardabot de detrás no responde
 if instance_exists(obj_guardabot)
     obj_guardabot.active = 0

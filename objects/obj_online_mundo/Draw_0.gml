@@ -308,7 +308,17 @@ if (pantalla == "detalle" && is_struct(sel))
     // Descargar se queda bloqueado (gris) si ya tienes el nivel descargado
     var ya = (req_datos != -1 && accion_datos == "descargar") || file_exists(ruta_descarga(n))
     var hd = !ya && dentro(mx, my, det_x + 80, det_y + 139, 81, 22), hj = dentro(mx, my, det_x + 167, det_y + 139, 81, 22)
-    draw_sprite(spr_nm_button_report, dentro(mx, my, det_x + 50, det_y + 139, 21, 21) ? 1 : 0, dx + 50, dy + 139)
+    var propio = online_logged_in() && string_lower(n.author) == string_lower(global.online_user)
+    if (propio)
+    {
+        // Tu nivel: papelera (se pone roja al pasar el ratón) y el de reportar en gris
+        var hb = dentro(mx, my, det_x + 5, det_y + 139, 21, 21) && !instance_exists(obj_ventana_verificar)
+        draw_sprite(spr_nm_btn_delete, (req_borrar != -1) ? 2 : (hb ? 1 : 0), dx + 5, dy + 139)
+        if (hb) esquinas(dx + 5, dy + 139, 21, 21)
+        draw_sprite(spr_nm_button_report, 2, dx + 50, dy + 139)
+    }
+    else
+        draw_sprite(spr_nm_button_report, dentro(mx, my, det_x + 50, det_y + 139, 21, 21) ? 1 : 0, dx + 50, dy + 139)
     draw_sprite(spr_nm_button_download, ya ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
     draw_sprite(spr_nm_button_play, hj ? 1 : 0, dx + 167, dy + 139)
     draw_set_halign(fa_center); draw_set_valign(fa_middle)

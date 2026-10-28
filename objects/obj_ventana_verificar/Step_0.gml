@@ -21,6 +21,13 @@ if ((hover == 1 && mouse_check_button_pressed(mb_left)) || keyboard_check_presse
     // Sí: a jugar el nivel; al llegar a la meta queda marcado como completado y ya se puede publicar
     audio_stop_sound(snd_guardabot)
     audio_play_sound(snd_inventory, 0, false)
+    if (!is_undefined(accion))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        accion()
+        instance_destroy()
+        exit
+    }
     // Modo comprobación de OpenWE: "¡Supéralo desde el principio!" y al morir se empieza de cero
     global.postnivel = 1
     global.verpub = 1

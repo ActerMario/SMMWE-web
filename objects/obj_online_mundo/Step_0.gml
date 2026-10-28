@@ -13,7 +13,7 @@ if (!is_undefined(fundido_pend))
     }
     exit
 }
-var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
+var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
 if (_bloqueo || bloqueado_antes)
 {
     bloqueado_antes = _bloqueo
@@ -300,7 +300,20 @@ if (pantalla == "detalle" && is_struct(sel))
         scr_toast(0, txt.copiado)
         exit
     }
-    if dentro(mx, my, dx + 50, dy + 139, 21, 21)
+    // Tus niveles: papelera para quitarlos de Niveles Mundiales (y no se pueden reportar)
+    var _propio = online_logged_in() && string_lower(sel.author) == string_lower(global.online_user)
+    if (_propio && req_borrar == -1 && dentro(mx, my, dx + 5, dy + 139, 21, 21))
+    {
+        audio_play_sound(snd_abrir_menu, 0, false)
+        var _code = sel.code
+        var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
+        _v.texto = txt.borrar_pregunta
+        _v.accion = method(self, function() {
+            req_borrar = online_request("DELETE", "/api/levels/" + sel.code, undefined)
+        })
+        exit
+    }
+    if (!_propio && dentro(mx, my, dx + 50, dy + 139, 21, 21))
     {
         audio_play_sound(snd_abrir_menu, 0, false)
         with (instance_create_depth(0, 0, depth - 100, obj_nm_reportar))
@@ -319,12 +332,6 @@ if (pantalla == "detalle" && is_struct(sel))
         audio_play_sound(snd_aceptar, 0, false)
         accion_datos = "jugar"
         req_datos = online_request("GET", "/api/levels/" + sel.code + "/data?play=1", undefined)
-        exit
-    }
-    if dentro(mx, my, dx + 50, dy + 139, 21, 21)
-    {
-        audio_play_sound(snd_wrong, 0, false)
-        scr_toast(1, txt.pronto)
         exit
     }
 }

@@ -55,6 +55,8 @@ txt = {
     vacio: tr("No se encontró resultados. Código: 029", "No results found. Code: 029", "Nenhum resultado encontrado. Código: 029", "Nessun risultato trovato. Codice: 029", "未找到结果。代码：029"),
     reintentar: tr("Reintentar", "Retry", "Tentar de novo", "Riprova", "重试"),
     pronto: tr("Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出"),
+    borrar_pregunta: tr("¿Quieres borrar este nivel de los Niveles Mundiales?\nNo se puede deshacer.", "Do you want to delete this course from Course World?\nThis cannot be undone.", "Quer apagar este nível dos Níveis Mundiais?\nIsso não pode ser desfeito.", "Vuoi eliminare questo livello dai Livelli Mondiali?\nNon si può annullare.", "要从世界关卡中删除这个关卡吗？\n此操作无法撤销。"),
+    borrado: tr("Nivel borrado", "Course deleted", "Nível apagado", "Livello eliminato", "关卡已删除"),
     copiado: tr("ID copiado", "ID copied", "ID copiado", "ID copiato", "ID已复制")
 }
 
@@ -239,6 +241,7 @@ clasif = []
 clasif_hov = []
 clasif_scroll = 0
 req_clasif = -1
+req_borrar = -1
 pedir_clasif = function() {
     cargando = true
     mensaje = ""
