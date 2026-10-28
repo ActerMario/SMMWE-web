@@ -15,6 +15,7 @@ const HTML = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin SMM:WE Online</title>
+<link id="icono" rel="icon" type="image/png">
 <style>
 @font-face { font-family: "SMMWE"; src: url(${ASSETS.fuente}) format("truetype"); }
 :root {
@@ -204,7 +205,9 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
 <script>
 const S = ${JSON.stringify(Object.fromEntries(Object.entries(ASSETS).filter(([k]) => k !== "fuente" && !k.startsWith("spr_nm_planet") && k !== "spr_nm_bg" && k !== "bg_nivelesmundiales")))};
 const $ = (id) => document.getElementById(id);
-let token = sessionStorage.getItem("admin_token") || "";
+// La sesión solo existe mientras la página está abierta (no se guarda): al cerrar o recargar hay que volver a entrar
+let token = "";
+try { sessionStorage.removeItem("admin_token"); } catch (e) {}
 let nPage = 0, nPages = 1, uPage = 0, uPages = 1;
 // Orden de las imágenes de spr_nm_card_image según el tema guardado (igual que online_theme_imagen del juego)
 const TEMA_IMG = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13];
@@ -229,7 +232,7 @@ async function api(path, method = "GET", body) {
 }
 
 function salir(motivo) {
-  token = ""; sessionStorage.removeItem("admin_token");
+  token = ""; ponerIcono(false);
   ["tabs", "salir", "resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.add("hidden"));
   $("login").classList.remove("hidden"); $("quien").textContent = "";
   $("perfil").classList.add("hidden"); $("perfil-robot").classList.remove("hidden");
@@ -242,7 +245,7 @@ async function entrar() {
     if (!me.is_admin) return salir("no_eres_admin");
     $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); $("salir").classList.remove("hidden");
     $("quien").textContent = me.username;
-    $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden");
+    $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden"); ponerIcono(true);
     $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
     mostrar("resumen");
   } catch (e) { salir(); }
@@ -254,7 +257,7 @@ $("login").onsubmit = async (e) => {
     const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: $("u").value, password: $("p").value }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
-    token = d.token; sessionStorage.setItem("admin_token", token); $("p").value = ""; entrar();
+    token = d.token; $("p").value = ""; entrar();
   } catch (err) {
     $("lerr").textContent = err.message === "credenciales_incorrectas" ? "Usuario o contraseña incorrectos" : err.message === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Error: " + err.message;
   }
@@ -402,7 +405,24 @@ document.addEventListener("click", (e) => { const b = e.target.closest(".sprbtn"
 new MutationObserver(() => { if ($("lerr").textContent) { const f = $("login"); f.classList.remove("tiembla"); void f.offsetWidth; f.classList.add("tiembla"); } }).observe($("lerr"), { childList: true, characterData: true, subtree: true });
 
 $("perfil").classList.add("hidden");
-if (token) entrar();
+
+// Icono de la pestaña: el robot sin sesión y Mario (spr_nm_player) con la sesión iniciada, pixelados
+function ponerIcono(conSesion) {
+  const s = conSesion ? S.spr_nm_player : S.spr_nm_robot, img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+    const k = Math.floor(64 / Math.max(s.w, s.h)), w = s.w * k, h = s.h * k;
+    g.drawImage(img, 0, 0, s.w, s.h, (64 - w) / 2, (64 - h) / 2, w, h);
+    $("icono").href = c.toDataURL("image/png");
+  };
+  img.src = s.src;
+}
+ponerIcono(false);
+// Al cerrar la ventana se cierra también la sesión en el servidor
+addEventListener("pagehide", () => {
+  if (token) fetch("/api/logout", { method: "POST", keepalive: true, headers: { Authorization: "Bearer " + token } }).catch(() => {});
+});
 </script>
 </body>
 </html>`;
