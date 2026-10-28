@@ -5,6 +5,9 @@ if (instance_exists(obj_editormanager) && obj_levelmanager.editor == 0)
 }
 else if (global.level_g == 1)
 {
+    // Nivel completado desde el Guardabot: ya se puede publicar
+    if (global.nm_play == 0)
+        nivel_marcar_completado(global.levelguardabot)
     scr_init_globals()
     room_goto(rm_guardabot)
 }

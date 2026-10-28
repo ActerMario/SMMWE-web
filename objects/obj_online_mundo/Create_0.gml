@@ -180,11 +180,11 @@ fundido = function(_accion) {
 
 // Barra de desplazamiento (igual en todas las pantallas, como en 3.5.1): carril fino y barrita
 // de tamaño fijo; _f va de 0 (arriba) a 1 (abajo)
-barra = function(_cx, _cy, _f) {
-    draw_set_color(make_colour_rgb(0, 128, 112))
+barra = function(_cx, _cy, _f, _c_carril = make_colour_rgb(0, 128, 112), _c_barrita = make_colour_rgb(52, 96, 100)) {
+    draw_set_color(_c_carril)
     draw_rectangle(_cx + 374, _cy + 58, _cx + 377, _cy + 208, false)
     var _ty = _cy + 58 + round(134 * clamp(_f, 0, 1))
-    draw_set_color(make_colour_rgb(52, 96, 100))
+    draw_set_color(_c_barrita)
     draw_rectangle(_cx + 373, _ty, _cx + 378, _ty + 15, false)
     draw_rectangle(_cx + 372, _ty + 1, _cx + 379, _ty + 14, false)
 }

@@ -224,3 +224,44 @@ function online_guardar_casilla(_valor) {
 	file_text_write_string(_f, _valor ? "1" : "0")
 	file_text_close(_f)
 }
+
+// ---- Niveles completados (para poder publicarlos, como en SMM:WE 3.5.1) ----
+// Se guarda el nombre del nivel con una huella de su contenido: si se edita, hay que volver a completarlo.
+#macro NIVELES_COMPLETADOS_FILE "niveles_completados.dat"
+function nivel_huella(_nombre) {
+	var _ruta = global.directorio + _nombre
+	if (!file_exists(_ruta))
+		return "";
+	var _b = buffer_load(_ruta)
+	var _h = buffer_md5(_b, 0, buffer_get_size(_b))
+	buffer_delete(_b)
+	return _h;
+}
+
+function niveles_completados_leer() {
+	var _m = {}
+	if (file_exists(working_directory + NIVELES_COMPLETADOS_FILE))
+	{
+		var _f = file_text_open_read(working_directory + NIVELES_COMPLETADOS_FILE)
+		var _t = file_text_read_string(_f)
+		file_text_close(_f)
+		try { _m = json_parse(_t) } catch (_e) { _m = {} }
+		if (!is_struct(_m)) _m = {}
+	}
+	return _m;
+}
+
+function nivel_marcar_completado(_nombre) {
+	if (_nombre == "" || _nombre == ONLINE_TMP_LEVEL)
+		return;
+	var _m = niveles_completados_leer()
+	_m[$ _nombre] = nivel_huella(_nombre)
+	var _f = file_text_open_write(working_directory + NIVELES_COMPLETADOS_FILE)
+	file_text_write_string(_f, json_stringify(_m))
+	file_text_close(_f)
+}
+
+function nivel_completado(_nombre) {
+	var _m = niveles_completados_leer()
+	return (variable_struct_exists(_m, _nombre) && _m[$ _nombre] == nivel_huella(_nombre));
+}

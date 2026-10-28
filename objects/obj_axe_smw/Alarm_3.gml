@@ -8,7 +8,12 @@ if ((!audio_is_playing(snd_SMB_course_clear_castle)) && (!audio_is_playing(snd_S
     else if (room == rm_title)
         scr_restart()
     else if (global.level_g == 1)
+    {
+        // Nivel completado desde el Guardabot: ya se puede publicar
+        if (global.nm_play == 0)
+            nivel_marcar_completado(global.levelguardabot)
         room_goto(rm_guardabot)
+    }
     else
         instance_create(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), obj_superado_bg)
 }

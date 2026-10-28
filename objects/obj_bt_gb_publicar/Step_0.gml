@@ -34,6 +34,13 @@ if (!online_logged_in())
     scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
     exit
 }
+// Como en 3.5.1: hay que completar el nivel (Jugar desde el Guardabot) antes de publicarlo
+if (!nivel_completado(global.levelguardabot))
+{
+    audio_play_sound(snd_wrong, 0, false)
+    scr_toast(1, tr("Completa el nivel para poder publicarlo", "Clear the course to upload it", "Complete o nível para poder publicá-lo", "Completa il livello per poterlo pubblicare", "通关后才能发布关卡"))
+    exit
+}
 var nombre = global.levelguardabot
 if (string_pos(".swe", nombre) == string_length(nombre) - 3)
     nombre = string_copy(nombre, 1, string_length(nombre) - 4)
