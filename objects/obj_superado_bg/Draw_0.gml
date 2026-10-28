@@ -1,37 +1,33 @@
 var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
 var amarillo = make_colour_rgb(255, 206, 10), marino = make_colour_rgb(8, 42, 86), oscuro = make_colour_rgb(89, 15, 16)
-// Como en 3.5.1: spr_superado_bg (43x24) es la pantalla entera en pequeño, ampliada (384/43, 216/24);
-// se reproduce a una imagen por paso, luego el texto animado y después spr_superado_bg2 forma la franja
-var _ex = 384 / 43, _ey = 216 / 24
+// Como en el original: spr_superado_bg (43x24) es la pantalla en pequeño ampliada 9 veces
 if (fase == 0)
 {
-    draw_sprite_ext(spr_superado_bg, min(t, 25), vx, vy, _ex, _ey, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg, min(t * 0.5, 25), vx, vy, 9, 9, 0, c_white, 1)
     exit
 }
 if (fase == 1)
 {
-    draw_sprite_ext(spr_superado_bg, 25, vx, vy, _ex, _ey, 0, c_white, 1)
-    draw_sprite(texto_spr, min(t, sprite_get_number(texto_spr) - 1), vx + 192 - sprite_get_width(texto_spr) / 2, vy + 87)
+    draw_sprite_ext(spr_superado_bg, 25, vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite(texto_spr, min(t * 0.5, 20.5), vx + 85, vy + 104)
     exit
 }
-draw_sprite_ext(spr_superado_bg2, min((fase == 2) ? t : 12, 12), vx, vy, _ex, _ey, 0, c_white, 1)
+draw_sprite_ext(spr_superado_bg2, (fase == 2) ? min(t * 0.5, 12) : 12, vx, vy, 9, 9, 0, c_white, 1)
 if (fase == 2)
     exit
-// Datos del nivel
+// Datos del nivel (mismas posiciones que el original)
 draw_set_font(global.font_google)
-draw_set_halign(fa_left); draw_set_valign(fa_middle)
+draw_set_halign(fa_left); draw_set_valign(fa_top)
 draw_set_color(oscuro)
-draw_text(vx + 18, vy + 66, nombre)
-draw_sprite_ext(spr_pausaicons, 3, vx + 17, vy + 88, 1, 1, 0, oscuro, 1)
-draw_text(vx + 29, vy + 88, etiqueta1)
-draw_sprite_ext(spr_pausaicons, 3, vx + 17, vy + 101, 1, 1, 0, oscuro, 1)
-draw_text(vx + 29, vy + 101, etiqueta2)
-// Reloj y tiempo (mm:ss:mmm)
-draw_circle_colour(vx + 21, vy + 120, 4, oscuro, oscuro, true)
-draw_line_colour(vx + 21, vy + 120, vx + 21, vy + 117, oscuro, oscuro)
-draw_line_colour(vx + 21, vy + 120, vx + 23, vy + 120, oscuro, oscuro)
+draw_text(vx + 18, vy + 58, nombre)
+draw_sprite(spr_nm_icons, 3, vx + 16, vy + 84)
+draw_sprite(spr_nm_icons, 3, vx + 16, vy + 97)
+draw_text(vx + 29, vy + 80, etiqueta1)
+draw_text(vx + 29, vy + 93, etiqueta2)
+draw_sprite(spr_nm_icons, 4, vx + 16, vy + 116)
 var _mm = milis div 60000, _ss = (milis div 1000) mod 60, _ms = milis mod 1000
-draw_text(vx + 29, vy + 120, string_replace_all(string_format(_mm, 2, 0), " ", "0") + ":" + string_replace_all(string_format(_ss, 2, 0), " ", "0") + ":" + string_replace_all(string_format(_ms, 3, 0), " ", "0"))
+draw_text(vx + 29, vy + 112, string_add_zeros(_mm, 2) + ":" + string_add_zeros(_ss, 2) + ":" + string_add_zeros(_ms, 3))
+draw_set_valign(fa_middle)
 // Votos (solo Niveles Mundiales); bloqueados sin sesión o si el nivel es tuyo
 if (global.nm_play != 0)
 {

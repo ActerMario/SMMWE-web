@@ -21,7 +21,7 @@ voto_hover = 0
 req_voto = -1
 botones = false
 // Tiempo que has tardado (global.ms lo cuenta obj_levelmanager mientras juegas)
-milis = floor(global.ms)
+milis = round(global.ms + global.ms_check)   // como el original
 // Datos del nivel: el de Niveles Mundiales o el del Guardabot
 if (global.nm_play != 0)
     nombre = global.level_name

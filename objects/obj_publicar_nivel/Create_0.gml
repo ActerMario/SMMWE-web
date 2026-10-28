@@ -4,6 +4,7 @@
 fase = 0
 t = 0
 req = -1
+espera_envio = 0
 codigo = ""
 error_txt = ""
 hover = false

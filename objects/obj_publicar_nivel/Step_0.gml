@@ -5,8 +5,18 @@ if (fase == 0 && t == 1)
     audio_stop_all()
     audio_play_sound(snd_course_clear, 0, false)
 }
-if (fase == 0 && t >= 136)
-    publicar()
+// Como el original: fondo (52 pasos), texto (60), franja (26) y "Publicando.." 120 pasos antes de enviar
+if (fase == 0 && t >= 138)
+{
+    fase = 1
+    espera_envio = 120
+}
+if (fase == 1 && espera_envio > 0)
+{
+    espera_envio--
+    if (espera_envio == 0)
+        publicar()
+}
 if (fase < 2)
     exit
 var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))

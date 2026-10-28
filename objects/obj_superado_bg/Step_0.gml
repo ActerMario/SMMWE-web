@@ -1,7 +1,10 @@
+// Tiempos de obj_superado_bg de SMM:WE (código de la 3.3.3): spr_superado_bg a image_speed 0.5,
+// se queda en la última imagen con el texto animándose (+0.5 por paso) durante alarm[0] = 60 y
+// después spr_superado_bg2 (también a 0.5) forma la franja
 t++
-if (fase == 0 && t >= 26) { fase = 1; t = 0 }
-else if (fase == 1 && t >= 110) { fase = 2; t = 0 }
-else if (fase == 2 && t >= 13) { fase = 3; t = 0 }
+if (fase == 0 && t >= 52) { fase = 1; t = 0 }
+else if (fase == 1 && t >= 60) { fase = 2; t = 0 }
+else if (fase == 2 && t >= 26) { fase = 3; t = 0 }
 if (fase != 3)
     exit
 // Botones "Volver a empezar" y "Salir" (obj_button_superado)
