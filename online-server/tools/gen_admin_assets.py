@@ -34,6 +34,11 @@ op = subset.Options(); op.flavor = None; op.layout_features = []
 s = subset.Subsetter(op)
 s.populate(unicodes=list(range(0x20, 0x7F)) + list(range(0xA0, 0x180)) + [0x2014, 0x2026, 0x2605, 0x2606, 0x25C0, 0x25B6])
 s.subset(fuente)
+# Los puntos de las contraseñas (• y ●) se dibujan como "*", igual que el recuadro de contraseña del juego (obj_lp)
+for t in fuente["cmap"].tables:
+    if t.isUnicode() and 0x2A in t.cmap:
+        t.cmap[0x2022] = t.cmap[0x2A]
+        t.cmap[0x25CF] = t.cmap[0x2A]
 b = io.BytesIO(); fuente.save(b)
 out["fuente"] = "data:font/ttf;base64," + base64.b64encode(b.getvalue()).decode()
 
