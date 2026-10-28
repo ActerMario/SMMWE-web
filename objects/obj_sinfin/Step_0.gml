@@ -19,10 +19,10 @@ if (pantalla == "menu")
     if (dentro(mx, my, 4, 190, 23, 23)) hover = "volver"
     if (dentro(mx, my, 361, 4, 21, 22)) hover = "menu"
 }
-else if (!cargando && andando == 0 && espera_jugar < 0)
+else if (!cargando && andando == 0 && !entrando && espera_jugar < 0)
 {
     if (dentro(mx, my, 11, 192, 40, 16)) hover = "salir"
-    if (listo && (dentro(mx, my, mario_x - 22, camino_y - 52, 44, 17) || dentro(mx, my, mario_x - 9, camino_y - 18, 18, 22))) hover = "jugar"
+    if (listo && (dentro(mx, my, mario_x - 22, camino_y - 43, 44, 17) || dentro(mx, my, mario_x - 9, camino_y - 18, 18, 22))) hover = "jugar"
 }
 if (hover != hover_antes && hover != "")
 {
@@ -81,8 +81,9 @@ if (pantalla == "menu")
                 with (obj_sinfin)
                 {
                     pantalla = "mapa"
-                    mario_x = nodos_x[global.sf_nodo]
-                    listo = true
+                    mario_x = X_SALIDA
+                    entrando = true
+                    listo = false
                 }
             })
     }
@@ -90,6 +91,16 @@ if (pantalla == "menu")
 }
 
 // --- Mapa ---
+// Empieza la partida: Mario sale del castillo y anda hasta su punto
+if (entrando)
+{
+    mario_x = min(mario_x + 1.15, nodos_x[global.sf_nodo])
+    if (mario_x >= nodos_x[global.sf_nodo])
+    {
+        entrando = false
+        listo = true
+    }
+}
 if (andando > 0)
 {
     andando--

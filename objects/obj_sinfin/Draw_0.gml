@@ -43,7 +43,7 @@ if (pantalla == "menu")
     if (hay_partida(d))
     {
         draw_sprite_ext(spr_DSM_level_active, 0, cx + nodos_x[0], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
-        draw_sprite(spr_DSM_mario_go, 0, cx + nodos_x[0], cy + camino_y - 30)   // Mario de frente saludando (3.3.3)
+        draw_sprite(spr_SMB_mario_small_idle, 0, cx + nodos_x[0], cy + camino_y - 30)
     }
     // Ondas de abajo y botones
     for (var fx = 0; fx < 384; fx += 16)
@@ -84,20 +84,22 @@ if (pantalla == "menu")
 
 // ================= MAPA (partida en marcha) =================
 // Punto al que va Mario (azul) o el suyo (amarillo)
-if (andando > 0)
+if (andando > 0 || entrando)
     draw_sprite_ext(spr_DSM_level, 0, cx + nodos_x[global.sf_nodo], cy + camino_y, 0.5, 0.5, 0, c_white, 1)
 else
     draw_sprite_ext(spr_DSM_level_active, 0, cx + mario_x, cy + camino_y, 0.5, 0.5, 0, c_white, 1)
-// Siempre el Mario de SMB, sea cual sea el estilo del último nivel: andando de lado o saludando de frente
-var _spr = (andando > 0) ? spr_SMB_mario_small_walk : spr_DSM_mario_go
-draw_sprite(_spr, (andando > 0) ? anim : 0, cx + mario_x, cy + camino_y - 30)
+// Siempre el Mario de SMB, sea cual sea el estilo del último nivel: andando, quieto de lado,
+// y de frente saludando (spr_DSM_mario_go de la 3.3.3) solo después de darle a "Jugar"
+var _anda = (andando > 0 || entrando)
+var _spr = _anda ? spr_SMB_mario_small_walk : ((cargando || espera_jugar > 0) ? spr_DSM_mario_go : spr_SMB_mario_small_idle)
+draw_sprite(_spr, _anda ? anim : 0, cx + mario_x, cy + camino_y - 30)
 // Bocadillo "Jugar"
 if (listo && !cargando && espera_jugar < 0)
 {
     var _hj = (hover == "jugar")
-    draw_sprite_ext(spr_DSM_play, 0, cx + mario_x, cy + camino_y - 35, 0.5, 0.5, 0, _hj ? make_colour_rgb(255, 210, 210) : c_white, 1)
+    draw_sprite_ext(spr_DSM_play, 0, cx + mario_x, cy + camino_y - 26, 0.5, 0.5, 0, _hj ? make_colour_rgb(255, 210, 210) : c_white, 1)
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_white)
-    draw_text(cx + mario_x, cy + camino_y - 43, txt.jugar)
+    draw_text(cx + mario_x, cy + camino_y - 37, txt.jugar)
     draw_set_halign(fa_left); draw_set_valign(fa_top)
 }
 // Arriba: vidas y niveles superados

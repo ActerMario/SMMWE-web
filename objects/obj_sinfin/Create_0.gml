@@ -15,6 +15,8 @@ siguiente = undefined      // struct del nivel que toca
 espera_jugar = -1          // pasos hasta empezar el nivel ya descargado
 andando = 0                // pasos que le quedan a Mario andando hasta el siguiente punto
 listo = false              // Mario ha llegado: sale el bocadillo "Jugar"
+entrando = false           // al empezar la partida Mario sale del castillo andando hasta su punto
+X_SALIDA = 46              // esquina del camino bajo el castillo
 mensaje = ""
 record = 0
 nodos_x = [110, 156, 202, 248, 294, 340]   // medidos sobre las capturas de 3.5.1
@@ -135,8 +137,8 @@ if (pantalla == "mapa")
             else
             {
                 global.sf_nodo = 0
-                mario_x = nodos_x[0]
-                listo = true
+                mario_x = X_SALIDA
+                entrando = true
             }
         }
         else
