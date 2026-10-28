@@ -3,6 +3,24 @@ if (!pausa_nm)
     exit
 var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
 var mx = mouse_x - cx, my = mouse_y - cy
+// Desafío de Mario Sin Fin: Skip! pasa al siguiente nivel sin contarlo como superado
+if (global.dsm == 1 && !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar))
+{
+    var _sa = skip_hover
+    skip_hover = (mx >= 255 && my >= 183 && mx < 321 && my < 204)
+    if (skip_hover && !_sa)
+    {
+        audio_stop_sound(snd_paloma_move)
+        audio_play_sound(snd_paloma_move, 0, false)
+    }
+    if (skip_hover && mouse_check_button_pressed(mb_left))
+    {
+        audio_play_sound(snd_salir_del_nivel, 0, false)
+        global.sf_resultado = "skip"
+        event_user(2)
+        exit
+    }
+}
 var _libre = (!instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar))
 var _antes = voto_hover, _antes_r = reporte_hover
 voto_hover = 0

@@ -59,3 +59,19 @@ CREATE TABLE IF NOT EXISTS level_reports (
   created_at INTEGER NOT NULL,
   PRIMARY KEY (code, user_id)
 );
+
+-- Desafío de Mario Sin Fin: quién superó cada nivel (levels.clears) y mejores récords por dificultad
+ALTER TABLE levels ADD COLUMN clears INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS level_clears (
+  code       TEXT NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (code, user_id)
+);
+CREATE TABLE IF NOT EXISTS endless_records (
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  stars      INTEGER NOT NULL,
+  best       INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, stars)
+);

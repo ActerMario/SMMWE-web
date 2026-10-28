@@ -1,4 +1,6 @@
 if (global.lives > 1 || global.dsm == 0){
+if (global.dsm == 1)
+    global.lives--   // en el Desafío de Mario Sin Fin volver a empezar cuesta una vida
 instance_activate_all()
 instance_activate_object(obj_mario)
 if sprite_exists(back)

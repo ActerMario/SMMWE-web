@@ -259,3 +259,12 @@ pedir_clasif = function() {
     req_clasif = online_request("GET", _q, undefined)
 }
 form_scroll_max = 155
+
+// Vuelta de un nivel del Desafío de Mario Sin Fin, o se entra desde el menú principal
+if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
+{
+    global.sf_abrir = 0
+    pantalla = "sinfin"
+    audio_stop_sound(snd_super_experto)
+    instance_create_depth(0, 0, depth - 1, obj_sinfin)
+}

@@ -14,6 +14,19 @@ else
     }
 	if global.dsm = 1 and !instance_exists(obj_button_superado)
 		global.coins = 0	
+    // Desafío de Mario Sin Fin: cada muerte cuesta una vida; sin vidas, Game Over
+    if (global.dsm == 1)
+    {
+        global.lives--
+        if (global.lives <= 0)
+        {
+            global.lives = 0
+            global.sf_resultado = "gameover"
+            global.online_return = 0
+            room_goto(rm_gameover)
+            exit
+        }
+    }
     scr_restart()
 }
 

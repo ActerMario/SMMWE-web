@@ -5,6 +5,10 @@ var t = current_time / 1000
 draw_set_font(global.font_google)
 draw_set_halign(fa_left); draw_set_valign(fa_top)
 
+// El Desafío de Mario Sin Fin (obj_sinfin) dibuja su propia pantalla
+if (pantalla == "sinfin")
+    exit
+
 // ================= MENÚ DE NIVELES MUNDIALES =================
 if (pantalla == "hub")
 {

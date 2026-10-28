@@ -27,10 +27,13 @@ if global.dsm = 0
 else
 {
     
-    draw_text((camera_get_view_x(view_get_camera(0)) + 36), (camera_get_view_y(view_get_camera(0)) + 11), string_hash_to_newline(string_add_zeros(global.lives, 2)))
-    draw_sprite_ext(scr_cont_lives(), global.liveleves, (camera_get_view_x(view_get_camera(0)) + 53), (camera_get_view_y(view_get_camera(0)) + 4), 1, 1, 0, c_white, 1)
-   
-    draw_text((camera_get_view_x(view_get_camera(0)) + 36), (camera_get_view_y(view_get_camera(0)) + 25), string_hash_to_newline(string_add_zeros(global.coins, 2)))
+    // Desafío de Mario Sin Fin: icono del personaje con "x" y vidas; debajo, moneda con "x" (sprites de 3.5.1)
+    var _vid = [spr_DSM_SMB_lives, spr_DSM_SMB3_lives, spr_DSM_SMW_lives][clamp(global.apariencia, 0, 2)]
+    draw_sprite(_vid, clamp(global.jugador, 0, 3), (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 11))
+    draw_text((camera_get_view_x(view_get_camera(0)) + 40), (camera_get_view_y(view_get_camera(0)) + 11), string_hash_to_newline(string_add_zeros(global.lives, 2)))
+    draw_sprite_ext(scr_cont_lives(), global.liveleves, (camera_get_view_x(view_get_camera(0)) + 57), (camera_get_view_y(view_get_camera(0)) + 4), 1, 1, 0, c_white, 1)
+    draw_sprite(spr_dsm_coinhud, clamp(global.apariencia, 0, 2), (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 25))
+    draw_text((camera_get_view_x(view_get_camera(0)) + 40), (camera_get_view_y(view_get_camera(0)) + 25), string_hash_to_newline(string_add_zeros(global.coins, 2)))
     if (global.apariencia == 1)
         draw_sprite(spr_pmeter, pmeter, (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 40))
 }

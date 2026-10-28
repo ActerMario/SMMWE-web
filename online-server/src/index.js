@@ -325,12 +325,87 @@ async function deleteLevel(request, code, env) {
 	return json({ ok: true });
 }
 
+// --- Desafío de Mario Sin Fin ---
+// Dificultad de un nivel según cuántos de los que lo jugaron lo superaron (clears / plays).
+// Con pocos datos (menos de 3 jugadores) se considera Fácil.
+const DIFICULTAD_SQL = [
+	"(l.plays < 3 OR l.clears * 1.0 / l.plays >= 0.5)",
+	"(l.plays >= 3 AND l.clears * 1.0 / l.plays >= 0.2 AND l.clears * 1.0 / l.plays < 0.5)",
+	"(l.plays >= 3 AND l.clears * 1.0 / l.plays >= 0.05 AND l.clears * 1.0 / l.plays < 0.2)",
+	"(l.plays >= 3 AND l.clears * 1.0 / l.plays < 0.05)",
+];
+
+// Marca un nivel como superado por el usuario (una vez por usuario)
+async function clearLevel(request, code, env) {
+	const user = await currentUser(request, env);
+	const exists = await env.DB.prepare("SELECT 1 AS x FROM levels WHERE code = ?").bind(code).first("x");
+	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
+	const res = await env.DB.prepare("INSERT OR IGNORE INTO level_clears (code, user_id, created_at) VALUES (?, ?, ?)")
+		.bind(code, user.id, now()).run();
+	if (res.meta && res.meta.changes > 0)
+		await env.DB.prepare("UPDATE levels SET clears = clears + 1 WHERE code = ?").bind(code).run();
+	return json({ ok: true });
+}
+
+// Siguiente nivel al azar para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;
+// si no hay ninguno de esa dificultad, se elige entre todos.
+async function endlessNext(request, url, env) {
+	let uid = 0;
+	try { uid = Number((await currentUser(request, env)).id) | 0; } catch (e) { uid = 0; }
+	const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
+	const excl = String(url.searchParams.get("exclude") ?? "").split(",").map((c) => c.trim().toUpperCase())
+		.filter((c) => /^[0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/.test(c)).slice(0, 50);
+	const base = ["l.user_id != ?"];
+	const args = [uid];
+	if (excl.length) {
+		base.push(`l.code NOT IN (${excl.map(() => "?").join(",")})`);
+		args.push(...excl);
+	}
+	const pick = async (extra) => env.DB.prepare(
+		`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id WHERE ${[...base, ...extra].join(" AND ")} ORDER BY RANDOM() LIMIT 1`
+	).bind(...args).first();
+	let level = await pick([DIFICULTAD_SQL[stars - 1]]);
+	if (!level) level = await pick([]);
+	// Si no hay más niveles (pocos publicados o todos jugados), se permiten repetidos y los propios
+	if (!level) {
+		const r = await env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id ORDER BY RANDOM() LIMIT 1`).first();
+		level = r;
+	}
+	if (!level) throw new HttpError(404, "sin_niveles");
+	return json(level);
+}
+
+// Récord de Sin Fin (niveles superados) por dificultad: se guarda el mejor
+async function endlessRecord(request, url, env) {
+	const user = await currentUser(request, env);
+	if (request.method === "GET") {
+		const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
+		const best = await env.DB.prepare("SELECT best FROM endless_records WHERE user_id = ? AND stars = ?")
+			.bind(user.id, stars).first("best");
+		return json({ stars, best: best || 0 });
+	}
+	const body = await readJson(request);
+	const stars = Math.max(1, Math.min(4, toInt(body.stars, 1)));
+	const record = Math.max(0, Math.min(100000, toInt(body.record, 0)));
+	await env.DB.prepare(
+		"INSERT INTO endless_records (user_id, stars, best, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, stars) DO UPDATE SET best = MAX(best, excluded.best), created_at = CASE WHEN excluded.best > best THEN excluded.created_at ELSE created_at END"
+	).bind(user.id, stars, record, now()).run();
+	const best = await env.DB.prepare("SELECT best FROM endless_records WHERE user_id = ? AND stars = ?").bind(user.id, stars).first("best");
+	return json({ stars, best });
+}
+
 // --- Clasificaciones ---
 // "Prometedores": creadores ordenados por los ¡Genial! que han recibido sus niveles.
-// "Sin Fin" (stars 1-4): aún no hay modo Desafío de Mario Sin Fin, así que la lista va vacía.
+// "Sin Fin" (stars 1-4): mejores récords (niveles superados seguidos) de cada dificultad.
 async function rankings(url, env) {
 	const type = url.searchParams.get("type") === "endless" ? "endless" : "creators";
-	if (type === "endless") return json({ entries: [] });
+	if (type === "endless") {
+		const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
+		const { results } = await env.DB.prepare(
+			"SELECT u.username AS name, e.best AS record FROM endless_records e JOIN users u ON u.id = e.user_id WHERE e.stars = ? AND e.best > 0 ORDER BY e.best DESC, e.created_at ASC LIMIT 50"
+		).bind(stars).all();
+		return json({ entries: results });
+	}
 	const { results } = await env.DB.prepare(
 		"SELECT u.username AS name, SUM(l.likes) AS record FROM levels l JOIN users u ON u.id = l.user_id GROUP BY u.id HAVING record > 0 ORDER BY record DESC, MIN(l.created_at) ASC LIMIT 50"
 	).all();
@@ -353,14 +428,17 @@ async function route(request, env) {
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
+	if (path === "/api/endless/next" && method === "GET") return endlessNext(request, url, env);
+	if (path === "/api/endless/record" && (method === "GET" || method === "POST")) return endlessRecord(request, url, env);
 	if (path === "/api/levels" && method === "GET") return listLevels(request, url, env);
 	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);
 
-	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data|\/vote|\/report)?$/i);
+	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data|\/vote|\/report|\/clear)?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();
 		if (m[2] === "/vote" && method === "POST") return voteLevel(request, code, env);
 		if (m[2] === "/report" && method === "POST") return reportLevel(request, code, env);
+		if (m[2] === "/clear" && method === "POST") return clearLevel(request, code, env);
 		if (m[2] === "/data" && method === "GET") return downloadLevel(request, code, env);
 		if (!m[2] && method === "GET") return getLevel(code, env);
 		if (!m[2] && method === "DELETE") return deleteLevel(request, code, env);

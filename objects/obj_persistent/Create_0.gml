@@ -95,6 +95,13 @@ global.modo_noche = 0
 global.entorno = "ground"
 global.apariencia = 2
 global.dsm = 0
+// Desafío de Mario Sin Fin (obj_sinfin)
+global.sf_activo = 0       // hay una partida en marcha
+global.sf_estrellas = 0    // dificultad 0-3
+global.sf_superados = 0    // niveles superados en esta partida
+global.sf_nodo = 0         // punto del camino del mapa
+global.sf_jugados = ""     // códigos ya jugados (para no repetir)
+global.sf_resultado = ""   // cómo acabó el último nivel: superado, skip, gameover, salir
 global.difficultyd = -1
 global.difficulty = 0
 if (global.apariencia == 0)

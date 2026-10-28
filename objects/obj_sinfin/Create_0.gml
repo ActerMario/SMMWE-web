@@ -1,0 +1,146 @@
+/// @description Desafío de Mario Sin Fin (= Desafío Super Mario) como en SMM:WE 3.5.1.
+/// "menu": pestañas de dificultad, récord, mapa de fondo y Continuar / Nueva Partida.
+/// "mapa": partida en marcha (vidas, niveles superados, récord, Mario en el camino, "Jugar" y Salir).
+/// Los niveles salen al azar de Niveles Mundiales; la partida de cada dificultad se guarda.
+pantalla = global.sf_activo ? "mapa" : "menu"
+anim = 0
+hover = ""
+hover_antes = ""
+req_record = -1
+req_siguiente = -1
+req_datos = -1
+req_fin = -1
+cargando = false
+siguiente = undefined      // struct del nivel que toca
+espera_jugar = -1          // pasos hasta empezar el nivel ya descargado
+andando = 0                // pasos que le quedan a Mario andando hasta el siguiente punto
+listo = false              // Mario ha llegado: sale el bocadillo "Jugar"
+mensaje = ""
+record = 0
+nodos_x = [110, 156, 202, 248, 294, 340]   // medidos sobre las capturas de 3.5.1
+camino_y = 155
+mario_x = nodos_x[0]
+nubes = [[40, 6, 0.6], [110, 26, 0.5], [230, 16, 0.55], [330, 5, 0.6], [180, 40, 0.45]]   // x, y, velocidad (hacia la izquierda)
+
+col_oscuro = make_colour_rgb(89, 15, 16)
+txt = {
+    titulo: scr_language(111),
+    dificultad: [tr("Fácil", "Easy", "Fácil", "Facile", "简单"), tr("Normal", "Normal", "Normal", "Normale", "普通"),
+                 tr("Difícil", "Expert", "Difícil", "Difficile", "困难"), tr("Experto", "Super Expert", "Especialista", "Esperto", "专家")],
+    continuar: tr("Continuar", "Continue", "Continuar", "Continua", "继续"),
+    nueva: tr("Nueva Partida", "New Game", "Novo Jogo", "Nuova partita", "新游戏"),
+    jugar: tr("Jugar", "Play", "Jogar", "Gioca", "游玩"),
+    salir: tr("Salir", "Exit", "Sair", "Esci", "退出"),
+    record: "Record",
+    fin: tr("Fin del desafío. Niveles superados: ", "Challenge over. Courses cleared: ", "Fim do desafio. Níveis superados: ", "Fine della sfida. Livelli superati: ", "挑战结束。通过关卡数："),
+    nuevo_record: tr("¡Nuevo récord!", "New record!", "Novo recorde!", "Nuovo record!", "新纪录！")
+}
+
+dentro = function(_mx, _my, _x, _y, _w, _h) {
+    return (_mx >= _x && _my >= _y && _mx < _x + _w && _my < _y + _h)
+}
+
+// ---- Partidas guardadas (una por dificultad) ----
+archivo_partida = function(_d) { return working_directory + "sinfin_" + string(_d) + ".dat"; }
+hay_partida = function(_d) { return file_exists(archivo_partida(_d)); }
+guardar_partida = function() {
+    var _f = file_text_open_write(archivo_partida(global.sf_estrellas))
+    file_text_write_string(_f, json_stringify({ vidas: global.lives, superados: global.sf_superados, nodo: global.sf_nodo, jugados: global.sf_jugados }))
+    file_text_close(_f)
+}
+cargar_partida = function() {
+    var _f = file_text_open_read(archivo_partida(global.sf_estrellas))
+    var _t = file_text_read_string(_f)
+    file_text_close(_f)
+    var _p = {}
+    try { _p = json_parse(_t) } catch (_e) { _p = {} }
+    global.lives = variable_struct_exists(_p, "vidas") ? _p.vidas : 10
+    global.sf_superados = variable_struct_exists(_p, "superados") ? _p.superados : 0
+    global.sf_nodo = variable_struct_exists(_p, "nodo") ? clamp(_p.nodo, 0, 5) : 0
+    global.sf_jugados = variable_struct_exists(_p, "jugados") ? _p.jugados : ""
+}
+borrar_partida = function() {
+    if (hay_partida(global.sf_estrellas))
+        file_delete(archivo_partida(global.sf_estrellas))
+}
+
+pedir_record = function() {
+    req_record = online_request("GET", "/api/endless/record?stars=" + string(global.sf_estrellas + 1), undefined)
+}
+// El récord se guarda en el servidor cada vez que superas un nivel (se queda con el mejor)
+enviar_record = function() {
+    req_fin = online_request("POST", "/api/endless/record", { stars: global.sf_estrellas + 1, record: global.sf_superados })
+}
+
+// Pide el siguiente nivel al azar de la dificultad elegida (sin repetir los ya jugados)
+pedir_siguiente = function() {
+    cargando = true
+    listo = false
+    mensaje = ""
+    siguiente = undefined
+    var _j = global.sf_jugados
+    // Solo los últimos 40 para no hacer la petición enorme
+    while (string_count(",", _j) >= 40)
+        _j = string_delete(_j, 1, string_pos(",", _j))
+    req_siguiente = online_request("GET", "/api/endless/next?stars=" + string(global.sf_estrellas + 1) + "&exclude=" + _j, undefined)
+}
+
+// Game Over: se borra la partida y se vuelve a las pestañas
+terminar = function() {
+    scr_toast(0, txt.fin + string(global.sf_superados))
+    borrar_partida()
+    global.sf_activo = 0
+    global.dsm = 0
+    pantalla = "menu"
+    pedir_record()
+}
+
+// Música del modo: snd_DSM_1..4, una por dificultad
+musica = -1
+parar_musica = function() {
+    audio_stop_sound(snd_DSM_1); audio_stop_sound(snd_DSM_2); audio_stop_sound(snd_DSM_3); audio_stop_sound(snd_DSM_4)
+}
+poner_musica = function() {
+    var _m = [snd_DSM_1, snd_DSM_2, snd_DSM_3, snd_DSM_4][global.sf_estrellas]
+    if (_m == musica && audio_is_playing(musica))
+        return;
+    parar_musica()
+    musica = _m
+    audio_play_sound(musica, 1, true)
+}
+audio_stop_sound(snd_super_experto)
+poner_musica()
+pedir_record()
+
+if (pantalla == "mapa")
+{
+    // Vuelta de un nivel
+    var _res = global.sf_resultado
+    global.sf_resultado = ""
+    mario_x = nodos_x[global.sf_nodo]
+    if (_res == "gameover")
+        terminar()
+    else
+    {
+        if (_res == "superado")
+        {
+            global.sf_superados++
+            enviar_record()
+            // Mario avanza; al final del camino vuelve a empezar desde el castillo
+            if (global.sf_nodo < 5)
+            {
+                global.sf_nodo++
+                andando = 40
+            }
+            else
+            {
+                global.sf_nodo = 0
+                mario_x = nodos_x[0]
+                listo = true
+            }
+        }
+        else
+            listo = true
+        guardar_partida()
+    }
+}

@@ -7,6 +7,17 @@ else if (fase == 1 && t >= 60) { fase = 2; t = 0 }
 else if (fase == 2 && t >= 26) { fase = 3; t = 0 }
 if (fase != 3)
     exit
+// Desafío de Mario Sin Fin: de vuelta al mapa (Mario avanza un punto)
+if (global.dsm == 1)
+{
+    global.sf_resultado = "superado"
+    global.online_return = 0
+    instance_activate_all()
+    scr_init_globals()
+    room_goto(rm_course_world)
+    instance_destroy()
+    exit
+}
 // Botones "Volver a empezar" y "Salir" (obj_button_superado)
 if (!botones)
 {

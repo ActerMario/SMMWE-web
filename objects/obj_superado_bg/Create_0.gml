@@ -14,6 +14,9 @@ if (global.nm_play == 0 && global.level_g == 1)
     instance_destroy()
     exit
 }
+// Niveles Mundiales / Sin Fin: se apunta en el servidor que lo has superado (para la dificultad)
+if (global.nm_play != 0 && online_logged_in() && string(global.level_id) != "")
+    online_request("POST", "/api/levels/" + string(global.level_id) + "/clear", undefined)
 t = 0
 fase = 0              // 0 mosaico, 1 texto, 2 la franja se forma, 3 pantalla final
 anim = 0

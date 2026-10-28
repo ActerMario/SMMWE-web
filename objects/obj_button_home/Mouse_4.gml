@@ -36,11 +36,11 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             }
             else
             {
-                // Desafío Super Mario: el modo no está en OpenWE
-                press = 1
-                if instance_exists(obj_cursor)
-                    obj_cursor.active_menu = 0
-                scr_toast(1, tr("Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出"))
+                // Desafío Super Mario: el Desafío de Mario Sin Fin (en la sala de Niveles Mundiales)
+                global.sf_abrir = 1
+                audio_play_sound(snd_modo_historia, 0, false)
+                sprite_index = spr_buttons_plays_press
+                alarm[1] = 15
             }
             break
         case 2:

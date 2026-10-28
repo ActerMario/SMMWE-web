@@ -10,3 +10,7 @@ if (obj_persistent.modo_android == 1 && global.controles_tactiles == 1)
 image_speed = 0.4
 alarm[0] = 360
 
+
+// Desafío de Mario Sin Fin: tras el Game Over se vuelve al mapa, que guarda el récord
+if (global.sf_activo)
+    alarm[1] = 300

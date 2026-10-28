@@ -13,6 +13,9 @@ if (!is_undefined(fundido_pend))
     }
     exit
 }
+// El Desafío de Mario Sin Fin (obj_sinfin) tiene su propia pantalla
+if (pantalla == "sinfin")
+    exit
 var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
 if (_bloqueo || bloqueado_antes)
 {
@@ -80,8 +83,15 @@ if (pantalla == "hub")
     }
     if dentro(mx, my, 191, 148, 128, 38)
     {
+        // Desafío de Mario Sin Fin (hace falta sesión para guardar el récord)
+        if (!online_logged_in())
+        {
+            audio_play_sound(snd_abrir_menu, 0, false)
+            instance_create(cx + 112, cy + 12, obj_iname_control2)
+            exit
+        }
         audio_play_sound(snd_aceptar, 0, false)
-        fundido(function() { scr_toast(1, txt.pronto) })
+        fundido(function() { pantalla = "sinfin"; instance_create_depth(0, 0, depth - 1, obj_sinfin) })
         exit
     }
     exit

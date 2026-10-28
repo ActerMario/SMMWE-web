@@ -67,7 +67,7 @@ audio_play_sound(snd_pausa, 0, false)
 
 // Pausa de Niveles Mundiales (como en 3.5.1): arriba los votos ¡Genial! / ¡Así No!, los botones más
 // abajo y el botón "!" para reportar el nivel junto a la llave de ajustes
-pausa_nm = (global.nm_play != 0 && global.dsm == 0 && global.postnivel == 0)
+pausa_nm = (global.nm_play != 0 && global.postnivel == 0)   // también en el Desafío de Mario Sin Fin
 var _bdy = pausa_nm ? 24 : 0
 voto_hover = 0
 voto_anim = 0
@@ -106,8 +106,8 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 352), (camera_get
     y = (camera_get_view_y(view_get_camera(0)) + 183)
     depth = -17
 }
-if global.dsm = 1
-	instance_create_depth(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)),0, obj_skip_control)
+// Desafío de Mario Sin Fin: botón Skip! (lo maneja el Step de esta pausa)
+skip_hover = 0
 if instance_exists(obj_persistent)
 {
     if (obj_persistent.modo_android == 0)

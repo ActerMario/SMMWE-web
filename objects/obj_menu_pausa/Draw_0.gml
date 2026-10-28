@@ -29,7 +29,7 @@ draw_set_font(global.font_google)
 draw_set_color(c_white)
 if (global.nm_play != 0)
 {
-	title = scr_language(14)
+	title = (global.dsm == 1) ? scr_language(111) : scr_language(14)   // "Desafío de Mario Sin Fin"
     var texto = global.level_name
     if (string_width(string_hash_to_newline(texto)) > 205)
     {
@@ -104,6 +104,18 @@ if (pausa_nm)
         draw_set_halign(fa_left); draw_set_valign(fa_top)
     }
     draw_sprite(spr_nm_button_report, 0, vx + 329, vy + 183)
+    if (global.dsm == 1)
+    {
+        draw_sprite(spr_skip, 0, vx + 255, vy + 183)
+        if (skip_hover)
+        {
+            voto_anim += 0.3
+            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 183, 1, 1, 0, c_white, 1)
+            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 183, 1, 1, 270, c_white, 1)
+            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 203, 1, 1, 90, c_white, 1)
+            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 203, 1, 1, 180, c_white, 1)
+        }
+    }
     if (reporte_hover)
     {
         voto_anim += 0.3

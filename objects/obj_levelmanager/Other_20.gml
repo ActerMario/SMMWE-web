@@ -10,7 +10,9 @@ if global.dsm = 0
 else
 {
   
-	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 29), (camera_get_view_y(view_get_camera(0)) + 9), string_hash_to_newline(string_add_zeros(global.lives, 2)),0.5,0.5,0)
+	// Desafío de Mario Sin Fin: icono del personaje con "x" (sprite de 3.5.1)
+	draw_sprite_ext(spr_DSM_NSMBU_lives, clamp(global.jugador, 0, 3), (camera_get_view_x(view_get_camera(0)) + 8), (camera_get_view_y(view_get_camera(0)) + 6), 0.5, 0.5, 0, c_white, 1)
+	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 31), (camera_get_view_y(view_get_camera(0)) + 9), string_hash_to_newline(string_add_zeros(global.lives, 2)),0.5,0.5,0)
     draw_sprite_ext(spr_NSMBU_cont_lives, global.liveleves, (camera_get_view_x(view_get_camera(0)) + 47), (camera_get_view_y(view_get_camera(0)) + 7.5), 0.5, 0.5, 0, c_white, 1)
     draw_sprite_ext(spr_NSMBU_coinhud, 0, (camera_get_view_x(view_get_camera(0)) + 13), (camera_get_view_y(view_get_camera(0)) + 22),0.5,0.5,0,c_white,1)
 	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 29), (camera_get_view_y(view_get_camera(0)) + 25), string_hash_to_newline(string_add_zeros(global.coins, 2)),0.5,0.5,0)

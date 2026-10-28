@@ -4,6 +4,7 @@ switch image_index
         room_goto(rm_editor)
         break
     case 1:
+        room_goto(rm_course_world)   // Desafío de Mario Sin Fin
         break
     case 2:
         room_goto(rm_course_world)

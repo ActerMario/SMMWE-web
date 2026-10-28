@@ -18,7 +18,15 @@ audio_stop_sound(bgm_smwclear_castle)
 audio_stop_sound(scr_snd_skid())
 audio_stop_sound(snd_pmeter)
 audio_stop_sound(snd_boomboom_ruleta)
-if (global.nm_play != 0) and (global.dsm == 0)
+if (global.dsm == 1)
+{
+    // Desafío de Mario Sin Fin: salir termina la partida (se guarda el récord en el mapa)
+    if (global.sf_resultado != "skip")
+        global.sf_resultado = "salir"
+    global.online_return = 0
+    room_goto(rm_course_world)
+}
+else if (global.nm_play != 0) and (global.dsm == 0)
 {
     // Volver a los niveles mundiales (online propio)
     global.online_return = 0
