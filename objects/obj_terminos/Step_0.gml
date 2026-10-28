@@ -9,6 +9,13 @@ if (keyboard_check_pressed(vk_escape) || (cierre_hover && mouse_check_button_pre
     instance_destroy()
     exit
 }
+// Enlace "Código fuente" (arriba a la izquierda, en la cabecera)
+codigo_hover = (mouse_x >= wx + 6 && mouse_x < wx + 6 + string_width(txt_codigo) && mouse_y >= wy + 4 && mouse_y < wy + 17)
+if (codigo_hover && mouse_check_button_pressed(mb_left))
+{
+    audio_play_sound(snd_select_guardabot, 0, false)
+    url_open_ext(CODIGO_FUENTE_URL, "_blank")
+}
 // Desplazamiento: rueda, flechas o arrastrando la barra
 scroll += (mouse_wheel_down() - mouse_wheel_up()) * 16
 scroll += (keyboard_check(vk_down) - keyboard_check(vk_up)) * 2

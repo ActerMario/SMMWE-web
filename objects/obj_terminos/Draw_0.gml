@@ -23,6 +23,12 @@ draw_set_font(global.font_google)
 draw_set_halign(fa_center); draw_set_valign(fa_middle)
 draw_text(wx + ww / 2, wy + 10, titulo)
 draw_set_halign(fa_left); draw_set_valign(fa_top)
+// Enlace al código fuente (licencia AGPL)
+draw_set_halign(fa_left); draw_set_valign(fa_middle)
+draw_set_color(codigo_hover ? make_colour_rgb(16, 120, 200) : oscuro)
+draw_text(wx + 6, wy + 10, txt_codigo)
+draw_line(wx + 6, wy + 16, wx + 6 + string_width(txt_codigo), wy + 16)
+draw_set_valign(fa_top)
 // Cerrar
 draw_sprite_ext(spr_button_close, 0, wx + ww - 20, wy + 3, 1, 1, 0, cierre_hover ? c_ltgray : c_white, 1)
 // Texto en una superficie del tamaño del cuerpo, a 1x para que se vea pixelado como el resto del juego

@@ -145,3 +145,7 @@ function menu_tapa(_d) {
 		return true;
 	return false;
 }
+
+// Código fuente de esta versión (licencia GNU AGPL 3.0 de OpenWE: hay que ofrecerlo a quien juegue
+// por internet). Cambiar por la dirección del repositorio público cuando esté subido.
+#macro CODIGO_FUENTE_URL "https://github.com/Sicraftails/SMM-WE-OpenWE"
