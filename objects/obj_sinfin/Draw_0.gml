@@ -61,7 +61,7 @@ if (pantalla == "menu")
     }
     // Cabecera como en Niveles Mundiales
     draw_sprite(spr_nm_bg, 0, cx, cy)
-    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy + 15, 1, 1, 115, c_white, 1)   // en Sin Fin el robot no se mueve
+    draw_sprite_ext(spr_nm_robot, 0, cx + 197, cy + 10, 1, 1, -8, c_white, 1)   // en Sin Fin el robot no se mueve
     draw_sprite(spr_nm_profile, 0, cx + 4, cy + 5)
     draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), cx + 4, cy + 5)
     draw_sprite(spr_nm_mode_icon, 1, cx + 35, cy + 8)
