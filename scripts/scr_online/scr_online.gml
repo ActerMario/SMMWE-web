@@ -302,3 +302,10 @@ function sinfin_num_partida()
 	try { _n = real(_t) } catch (_e) { _n = 0 }
 	return _n;
 }
+
+// Imagen de spr_nm_card_image para un tema (los fotogramas van en otro orden que online_theme_index:
+// suelo, subterráneo, castillo, agua, fantasmas, aeronave, bosque, cielo, desierto, nieve, otoño, playa, montaña, volcán)
+function online_theme_imagen(_theme) {
+	var _img = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13]
+	return _img[clamp(_theme, 0, 13)];
+}

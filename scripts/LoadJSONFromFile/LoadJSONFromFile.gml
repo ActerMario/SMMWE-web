@@ -24,6 +24,14 @@ function LoadJSONFromFile(argument0) {
 	// Los niveles de SMM:WE 3.5.1 (claves S0/S1/...) se convierten al formato OpenWE
 	// (MAIN/AJUSTES/...). Devuelve 0 si el JSON está dañado.
 	_json = swe_351_a_openwe(_json)
+	// Los ds_map se numeran desde 0 y quien llama toma 0 como "no se pudo cargar": si al nivel le toca
+	// el mapa 0 (pasa a menudo en la web) se devuelve una copia y el 0 se queda reservado para siempre
+	if (swe_351_es_mapa(_json) && _json == 0)
+	{
+	    var _copia = ds_map_create()
+	    ds_map_copy(_copia, _json)
+	    _json = _copia
+	}
 	return _json;
 
 
