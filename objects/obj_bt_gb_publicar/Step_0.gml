@@ -37,8 +37,8 @@ if (!online_logged_in())
 // Como en 3.5.1: hay que completar el nivel (Jugar desde el Guardabot) antes de publicarlo
 if (!nivel_completado(global.levelguardabot))
 {
-    audio_play_sound(snd_wrong, 0, false)
-    scr_toast(1, tr("Completa el nivel para poder publicarlo", "Clear the course to upload it", "Complete o nível para poder publicá-lo", "Completa il livello per poterlo pubblicare", "通关后才能发布关卡"))
+    audio_play_sound(snd_abrir_menu, 0, false)
+    instance_create_depth(0, 0, -1000, obj_ventana_verificar)
     exit
 }
 var nombre = global.levelguardabot

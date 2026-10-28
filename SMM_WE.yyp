@@ -413,6 +413,7 @@
     {"id":{"name":"obj_bl","path":"objects/obj_bl/obj_bl.yy",},},
     {"id":{"name":"obj_terminos","path":"objects/obj_terminos/obj_terminos.yy",},},
     {"id":{"name":"obj_nm_reportar","path":"objects/obj_nm_reportar/obj_nm_reportar.yy",},},
+    {"id":{"name":"obj_ventana_verificar","path":"objects/obj_ventana_verificar/obj_ventana_verificar.yy",},},
     {"id":{"name":"obj_bl2","path":"objects/obj_bl2/obj_bl2.yy",},},
     {"id":{"name":"obj_blend_ring","path":"objects/obj_blend_ring/obj_blend_ring.yy",},},
     {"id":{"name":"obj_block_coinchain","path":"objects/obj_block_coinchain/obj_block_coinchain.yy",},},
