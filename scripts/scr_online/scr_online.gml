@@ -174,11 +174,18 @@ function online_apply_session() {
 	}
 }
 
+// Manda al servidor el personaje elegido (Mario, Luigi, Toad o Toadette) para que lo vea el panel /admin
+function online_send_character() {
+	if online_logged_in()
+		online_request("POST", "/api/me/character", { character: clamp(global.jugador, 0, 3) })
+}
+
 function online_login_success(_token, _user, _remember, _password) {
 	// La sesión solo vive mientras el juego está abierto, como en el original
 	global.online_token = _token
 	global.online_user = _user
 	online_apply_session()
+	online_send_character()
 	// Se recuerda siempre el usuario; la contraseña solo con "Guardar contraseña"
 	var _f = file_text_open_write(working_directory + ONLINE_LOGIN_FILE)
 	file_text_write_string(_f, _user)

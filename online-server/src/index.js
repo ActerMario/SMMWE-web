@@ -87,7 +87,7 @@ async function currentUser(request, env) {
 	const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
 	if (!token) throw new HttpError(401, "sin_sesion");
 	const row = await env.DB.prepare(
-		"SELECT u.id, u.username, u.is_admin, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+		"SELECT u.id, u.username, u.is_admin, u.banned, u.character FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
 	).bind(token).first();
 	if (!row) throw new HttpError(401, "sesion_invalida");
 	if (row.banned) throw new HttpError(403, "cuenta_bloqueada");
@@ -131,6 +131,15 @@ async function login(request, env) {
 	if (user.banned) throw new HttpError(403, "cuenta_bloqueada");
 	const token = await createSession(env, user.id);
 	return json({ token, username: user.username });
+}
+
+// Personaje elegido en Ajustes (0 Mario, 1 Luigi, 2 Toad, 3 Toadette): lo muestra el panel /admin
+async function setCharacter(request, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const character = Math.max(0, Math.min(3, toInt(body.character, 0)));
+	await env.DB.prepare("UPDATE users SET character = ? WHERE id = ?").bind(character, user.id).run();
+	return json({ ok: true, character });
 }
 
 async function logout(request, env) {
@@ -464,6 +473,7 @@ async function route(request, env) {
 	if (path === "/api/login" && method === "POST") return login(request, env);
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
+	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	if (path === "/admin") return adminPage();
 	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS });
 

@@ -33,5 +33,6 @@ if (active != 2)
     }
 
     global.jugador = value
+    online_send_character()   // el panel /admin muestra el personaje de la cuenta
 }
 

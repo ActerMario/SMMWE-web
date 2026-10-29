@@ -245,7 +245,8 @@ async function entrar() {
     if (!me.is_admin) return salir("no_eres_admin");
     $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); $("salir").classList.remove("hidden");
     $("quien").textContent = me.username;
-    $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden"); ponerIcono(true);
+    $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden");
+    personaje = -1; ponerPersonaje(me.character | 0);
     $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
     mostrar("resumen");
   } catch (e) { salir(); }
@@ -407,19 +408,37 @@ new MutationObserver(() => { if ($("lerr").textContent) { const f = $("login"); 
 
 $("perfil").classList.add("hidden");
 
-// Icono de la pestaña: el robot sin sesión y Mario (spr_nm_player) con la sesión iniciada, pixelados
+// Icono de la pestaña: el robot sin sesión y, con la sesión iniciada, el personaje que la cuenta tiene
+// elegido en el juego (spr_nm_player: 0 Mario, 1 Luigi, 2 Toad, 3 Toadette), pixelados
+let personaje = 0;
 function ponerIcono(conSesion) {
   const s = conSesion ? S.spr_nm_player : S.spr_nm_robot, img = new Image();
+  const f = conSesion ? personaje : 0;
   img.onload = () => {
     const c = document.createElement("canvas"); c.width = c.height = 64;
     const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
     const k = Math.floor(64 / Math.max(s.w, s.h)), w = s.w * k, h = s.h * k;
-    g.drawImage(img, 0, 0, s.w, s.h, (64 - w) / 2, (64 - h) / 2, w, h);
+    g.drawImage(img, f * s.w, 0, s.w, s.h, (64 - w) / 2, (64 - h) / 2, w, h);
     $("icono").href = c.toDataURL("image/png");
   };
   img.src = s.src;
 }
 ponerIcono(false);
+
+// Cambia el personaje del perfil y del icono (con el rebote) si es distinto del que hay
+function ponerPersonaje(n) {
+  n = Math.max(0, Math.min(3, n | 0));
+  if (n === personaje) return;
+  personaje = n;
+  $("perfil").style.backgroundPosition = (-n * 52) + "px 0, 0 0";
+  $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
+  ponerIcono(true);
+}
+// Si se cambia de personaje en el juego, el panel lo ve en unos segundos
+setInterval(async () => {
+  if (!token || document.hidden) return;
+  try { const me = await api("/api/me"); ponerPersonaje(me.character | 0); } catch (e) {}
+}, 4000);
 // Al cerrar la ventana se cierra también la sesión en el servidor
 addEventListener("pagehide", () => {
   if (token) fetch("/api/logout", { method: "POST", keepalive: true, headers: { Authorization: "Bearer " + token } }).catch(() => {});
