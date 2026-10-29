@@ -1834,7 +1834,10 @@ function scr_edit_to_play() {
 	    with (obj_fireflower_res)
 	    {
 	        visible = false
-	        with (instance_create(x, y, obj_fireflower))
+	        // Flor fusionada con champiñón (progresivo): como en los bloques, si Mario es pequeño sale
+	        // un champiñón y si ya es grande, la flor de fuego
+	        var _obj = (progresivo == 1 && global.powerup == 0) ? obj_mushroom : obj_fireflower
+	        with (instance_create(x, y, _obj))
 	        {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
@@ -1847,7 +1850,16 @@ function scr_edit_to_play() {
 	    with (obj_superflower_res)
 	    {
 	        visible = false
-	        if (global.apariencia != 0)
+	        if (progresivo == 1 && global.powerup == 0)
+	        {
+	            // Fusionada con champiñón y Mario pequeño: champiñón (ver obj_fireflower_res)
+	            with (instance_create(x, y, obj_mushroom))
+	            {
+	                wings = other.wings
+	                paracaidas = other.paracaidas
+	            }
+	        }
+	        else if (global.apariencia != 0)
 	        {
 	            with (instance_create(x, y, obj_fireflower))
 	            {
