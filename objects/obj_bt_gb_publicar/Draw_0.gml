@@ -1,7 +1,7 @@
 // Mismo aspecto que Editar y Jugar (spr_bt_play + icono de spr_gb_btn_icons)
 var texto = (modo == 0) ? (tr("Publicar", "Upload", "Publicar", "Pubblica", "发布")) : (tr("Exportar", "Export", "Exportar", "Esporta", "导出"))
 // Publicar queda en gris si el nivel no es tuyo (como Editar)
-var _bloq = (modo == 0 && instance_exists(obj_gb_level) && obj_gb_level.user != global.my1)
+var _bloq = (modo == 0 && instance_exists(obj_gb_level) && !autor_es_propio(obj_gb_level.user))
 draw_sprite(spr_bt_play, _bloq ? 2 : ((req != -1) ? 1 : 0), x, y)
 draw_set_font(global.font_google)
 draw_set_halign(fa_center)

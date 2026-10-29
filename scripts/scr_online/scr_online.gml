@@ -165,6 +165,7 @@ function online_apply_session() {
 	if online_logged_in()
 	{
 		global.my1 = global.online_user
+		autor_registrar(global.my1)
 		global.my2 = global.online_token
 		global.my3 = 1
 		global.my4 = 1
@@ -309,4 +310,41 @@ function sinfin_num_partida()
 function online_theme_imagen(_theme) {
 	var _img = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13]
 	return _img[clamp(_theme, 0, 13)];
+}
+
+// ---- Autores propios ----
+// Los niveles guardan el nombre de quien los creó ("user") y solo se pueden editar si es el tuyo.
+// Como puedes haberlos hecho como invitado o con otra cuenta, se recuerdan todos los nombres que
+// se han usado en este ordenador y cualquiera de ellos cuenta como propio.
+function autores_archivo() { return working_directory + "autores_propios.dat"; }
+function autores_leer() {
+	var _l = []
+	if (file_exists(autores_archivo()))
+	{
+		var _f = file_text_open_read(autores_archivo())
+		var _t = file_text_read_string(_f)
+		file_text_close(_f)
+		try { _l = json_parse(_t) } catch (_e) { _l = [] }
+		if (!is_array(_l)) _l = []
+	}
+	return _l;
+}
+function autor_registrar(_nombre) {
+	_nombre = string(_nombre)
+	if (_nombre == "" || _nombre == "0") return;
+	var _l = autores_leer()
+	for (var i = 0; i < array_length(_l); i++)
+		if (_l[i] == _nombre) return;
+	array_push(_l, _nombre)
+	var _f = file_text_open_write(autores_archivo())
+	file_text_write_string(_f, json_stringify(_l))
+	file_text_close(_f)
+}
+function autor_es_propio(_nombre) {
+	_nombre = string(_nombre)
+	if (_nombre == string(global.my1)) return true;
+	var _l = autores_leer()
+	for (var i = 0; i < array_length(_l); i++)
+		if (_l[i] == _nombre) return true;
+	return false;
 }

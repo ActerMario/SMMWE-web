@@ -7,7 +7,7 @@ if (global.levelguardabot != "")
         _wrapper = ds_map_find_value(mundos, "MAIN")
         _list = ds_map_find_value(_wrapper, "AJUSTES")
         _map = ds_list_find_value(_list, 0)
-        if (global.my1 != ds_map_find_value(_map, "user"))
+        if (!autor_es_propio(ds_map_find_value(_map, "user")))
         {
             ds_map_destroy(_wrapper)
             scr_toast(1, scr_language(96))

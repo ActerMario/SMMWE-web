@@ -65,7 +65,7 @@ if (global.levelguardabot != "")
             exit;
         }
         _map = ds_list_find_value(_list, 0)
-        if (global.my1 == ds_map_find_value(_map, "user"))
+        if (autor_es_propio(ds_map_find_value(_map, "user")))
         {
             global.save_changes = global.levelguardabot
             global.last_level = global.levelguardabot

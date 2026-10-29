@@ -4,6 +4,7 @@ if (instance_exists(obj_iname) && obj_iname.new_texto != "" && obj_iname.new_tex
     audio_play_sound(snd_aceptar, 0, false)
     image_index = 1
     global.my1 = obj_iname.new_texto
+    autor_registrar(global.my1)
     press = 1
     mensaje = ""
     codigo = ""
