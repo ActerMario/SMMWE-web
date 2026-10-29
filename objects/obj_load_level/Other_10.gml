@@ -4,6 +4,17 @@ if (global.levelguardabot != "")
     if file_exists((global.directorio + global.levelguardabot))
     {
         mundos = LoadJSONFromFile((global.directorio + global.levelguardabot))
+        // Archivo dañado o ilegible: se avisa en vez de abrir el editor vacío sin decir nada
+        if (!swe_351_es_mapa(mundos) || !ds_map_exists(mundos, "MAIN"))
+        {
+            scr_toast(1, tr("No se pudo leer el nivel: ", "Could not read the level: ", "Não foi possível ler o nível: ", "Impossibile leggere il livello: ", "无法读取关卡：") + string(global.levelguardabot))
+            if instance_exists(obj_levelmanager)
+                obj_levelmanager.leveltime = 300
+            event_user(1)
+            event_user(2)
+            instance_destroy()
+            exit
+        }
         _wrapper = ds_map_find_value(mundos, "MAIN")
         _list = ds_map_find_value(_wrapper, "AJUSTES")
         _map = ds_list_find_value(_list, 0)
@@ -235,6 +246,8 @@ if (global.levelguardabot != "")
     }
     else
     {
+        // No está el archivo del nivel: se avisa (antes se abría el editor vacío sin decir nada)
+        scr_toast(1, tr("No se encontró el nivel: ", "Level not found: ", "Nível não encontrado: ", "Livello non trovato: ", "找不到关卡：") + string(global.levelguardabot))
         if instance_exists(obj_levelmanager)
             obj_levelmanager.leveltime = 300
         event_user(1)

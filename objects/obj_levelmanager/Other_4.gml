@@ -1,5 +1,8 @@
 if (room == rm_editor)
-    instance_create(0, 0, obj_load_level)
+{
+    with (instance_create(0, 0, obj_load_level))
+        event_perform(ev_other, ev_room_start)
+}
 if (global.levelmusic != levelmusic)
 {
     audio_stop_sound(global.levelmusic)

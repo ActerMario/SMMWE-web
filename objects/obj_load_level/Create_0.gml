@@ -1,3 +1,4 @@
+cargado = false
 global.powerup = 0
 img_ground = 72
 img_pendiente1 = 195
