@@ -1,3 +1,14 @@
+// Champiñón recién puesto encima de una flor de fuego: se fusionan en vez de borrar la flor
+if (pos_cal == 1 && object_index == obj_mushroom_res && (other.object_index == obj_fireflower_res || other.object_index == obj_superflower_res) && obj_levelmanager.editor == 1)
+{
+    with (other.id)
+    {
+        if (progresivo == 0)
+            event_user(3)
+    }
+    instance_destroy()
+    exit
+}
 if (pos_cal == 1 && other != id && object_get_parent(other.object_index) != obj_parent_sounds)
 {
     with (other.id)
