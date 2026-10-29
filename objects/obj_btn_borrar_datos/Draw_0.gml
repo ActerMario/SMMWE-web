@@ -11,7 +11,8 @@ var caja = function(_x, _y, _w, _h, _col, _alpha) {
     draw_set_alpha(1)
 }
 
-if (!confirmando && en_ajustes)
+// El botón se sigue dibujando debajo de la advertencia mientras está abierta
+if (en_ajustes)
 {
     // Mismo estilo que FPS / CRÉDITOS / VSYNC
     var ax = cx + abx, ay = cy + aby
@@ -34,7 +35,7 @@ if (!confirmando && en_ajustes)
         draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax + abw, ay + abh - 2, 1, 1, 180, c_white, 1)
     }
 }
-else if (!confirmando)
+else
 {
     var x0 = cx + bx, y0 = cy + by
     if (hover == 1)
@@ -51,7 +52,7 @@ else if (!confirmando)
     draw_rectangle(x0 + 6, y0 + 7, x0 + 6, y0 + 12, false)
     draw_rectangle(x0 + 9, y0 + 7, x0 + 9, y0 + 12, false)
 }
-else
+if (confirmando)
 {
     draw_set_alpha(0.6)
     draw_set_color(c_black)

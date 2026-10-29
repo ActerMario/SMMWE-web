@@ -6,8 +6,9 @@ var myv = mouse_y - cy
 var dentro = function(_x, _y, _x1, _y1, _w, _h) { return (_x >= _x1 && _y >= _y1 && _x < _x1 + _w && _y < _y1 + _h); }
 
 // En el menú de inicio (junto a las redes sociales) y en Ajustes (junto a VSYNC)
-en_ajustes = instance_exists(obj_settings_panel)
-var en_titulo = (instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)) && !en_ajustes
+// Solo en la pantalla principal de Ajustes, junto a VSYNC (en Configurar los Controles VSYNC no está)
+en_ajustes = instance_exists(obj_settings_panel) && instance_exists(obj_vsync)
+var en_titulo = (instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)) && !instance_exists(obj_settings_panel)
 visible = en_titulo || en_ajustes || confirmando
 if (!visible)
     exit
@@ -22,13 +23,15 @@ if (!confirmando)
     if (hover == 1 && !hover_antes && en_ajustes)
     {
         audio_stop_sound(snd_settings_move)
-        audio_play_sound(snd_settings_move, 0, false)
+        audio_stop_sound(snd_settings_player_move)
+        audio_play_sound(snd_settings_player_move, 0, false)
     }
     hover_antes = (hover == 1)
     // Pulsar o soltar: según el navegador, un clic muy rápido solo deja uno de los dos estados
     if (hover == 1 && (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)))
     {
         audio_play_sound(snd_abrir_menu, 0, false)
+        textos()
         confirmando = true
         esperar_soltar = mouse_check_button(mb_left)
         mouse_clear(mb_left)
@@ -45,9 +48,16 @@ if (esperar_soltar)
     exit
 }
 
+var _hover_antes = hover
 hover = 0
 if dentro(mxv, myv, sx, oy, ow, oh) hover = 2
 else if dentro(mxv, myv, nx, oy, ow, oh) hover = 3
+// Sonido al pasar por Sí / No, como en las demás ventanas de confirmación (obj_ventana_verificar)
+if (hover != 0 && hover != _hover_antes)
+{
+    audio_stop_sound(snd_paloma_move)
+    audio_play_sound(snd_paloma_move, 0, false)
+}
 
 var pulsado = mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)
 if ((pulsado && hover == 3) || keyboard_check_pressed(vk_escape))
