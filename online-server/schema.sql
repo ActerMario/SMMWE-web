@@ -86,3 +86,11 @@ ALTER TABLE levels ADD COLUMN promising INTEGER NOT NULL DEFAULT 0;
 
 -- Personaje elegido en el juego (0 Mario, 1 Luigi, 2 Toad, 3 Toadette)
 ALTER TABLE users ADD COLUMN character INTEGER NOT NULL DEFAULT 0;
+
+-- Intentos fallidos de inicio de sesión (clave: resumen de conexión + usuario)
+CREATE TABLE IF NOT EXISTS login_attempts (
+  key          TEXT PRIMARY KEY,
+  fails        INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER NOT NULL DEFAULT 0,
+  updated_at   INTEGER NOT NULL
+);

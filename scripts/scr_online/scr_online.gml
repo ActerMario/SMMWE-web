@@ -78,6 +78,7 @@ function online_error_text(_code) {
 		case "usuario_ocupado": return tr("Ese usuario ya existe", "That username is taken", "Esse usuário já existe", "Questo utente esiste già", "该用户名已被使用");
 		case "credenciales_incorrectas": return tr("Usuario o contraseña incorrectos", "Wrong username or password", "Usuário ou senha incorretos", "Utente o password errati", "用户名或密码错误");
 		case "sesion_invalida": case "sin_sesion": return tr("Inicia sesión otra vez", "Please log in again", "Inicie sessão novamente", "Accedi di nuovo", "请重新登录");
+		case "demasiados_intentos": return tr("Demasiados intentos. Espera 5 minutos", "Too many attempts. Wait 5 minutes", "Muitas tentativas. Espere 5 minutos", "Troppi tentativi. Attendi 5 minuti", "尝试次数过多，请等待5分钟");
 		case "nivel_invalido": return tr("El nivel está dañado", "The level file is damaged", "O nível está danificado", "Il livello è danneggiato", "关卡文件已损坏");
 		case "nivel_demasiado_grande": return tr("El nivel es demasiado grande", "The level is too big", "O nível é grande demais", "Il livello è troppo grande", "关卡太大");
 		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试");
@@ -297,6 +298,21 @@ function sinfin_game_over()
 	var _f = file_text_open_write(working_directory + "sinfin_n_" + string(global.sf_estrellas) + ".dat")
 	file_text_write_string(_f, string(_n))
 	file_text_close(_f)
+}
+// Nueva partida: se pierde el progreso de las demás dificultades (como avisa SMM:WE 3.5.1)
+function sinfin_borrar_otras()
+{
+	for (var _d = 0; _d < 4; _d++)
+		if (_d != global.sf_estrellas && file_exists(sinfin_archivo(_d)))
+			file_delete(sinfin_archivo(_d))
+}
+// ¿Hay alguna partida guardada, en cualquier dificultad?
+function sinfin_hay_alguna()
+{
+	for (var _d = 0; _d < 4; _d++)
+		if (file_exists(sinfin_archivo(_d)))
+			return true;
+	return false;
 }
 // Cuántas partidas se han perdido en esta dificultad (cambia el nivel con el que se empieza)
 function sinfin_num_partida()

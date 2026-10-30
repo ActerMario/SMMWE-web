@@ -120,14 +120,41 @@ async function register(request, env) {
 	return json({ token, username }, 201);
 }
 
+// Límite de inicios de sesión: tras 5 fallos seguidos hay que esperar 5 minutos. Se cuenta por usuario
+// y conexión, para que nadie pueda dejar fuera al dueño de una cuenta fallando a propósito desde otro
+// sitio, y la clave va resumida para no guardar direcciones IP.
+const MAX_LOGIN_FAILS = 5;
+const LOGIN_LOCK_SECONDS = 300;
+
+async function loginKey(request, username) {
+	const ip = request.headers.get("CF-Connecting-IP") || "";
+	return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${ip}|${username.toLowerCase()}`)));
+}
+
+async function registerLoginFail(env, key, row) {
+	const t = now();
+	const fails = (row && t - row.updated_at < LOGIN_LOCK_SECONDS ? row.fails : 0) + 1;
+	const locked = fails >= MAX_LOGIN_FAILS;
+	await env.DB.prepare(
+		"INSERT INTO login_attempts (key, fails, locked_until, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT (key) DO UPDATE SET fails = excluded.fails, locked_until = excluded.locked_until, updated_at = excluded.updated_at"
+	).bind(key, locked ? 0 : fails, locked ? t + LOGIN_LOCK_SECONDS : 0, t).run();
+	await env.DB.prepare("DELETE FROM login_attempts WHERE updated_at < ?").bind(t - 86400).run();
+	return locked;
+}
+
 async function login(request, env) {
 	const body = await readJson(request);
 	const username = cleanText(body.username, 20);
 	const password = String(body.password ?? "");
+	const key = await loginKey(request, username);
+	const attempt = await env.DB.prepare("SELECT fails, locked_until, updated_at FROM login_attempts WHERE key = ?").bind(key).first();
+	if (attempt && attempt.locked_until > now()) return json({ error: "demasiados_intentos", espera: attempt.locked_until - now() }, 429);
 	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt, banned FROM users WHERE username = ?").bind(username).first();
 	if (!user || !safeEqual(await hashPassword(password, user.salt), user.pass_hash)) {
+		if (await registerLoginFail(env, key, attempt)) return json({ error: "demasiados_intentos", espera: LOGIN_LOCK_SECONDS }, 429);
 		throw new HttpError(401, "credenciales_incorrectas");
 	}
+	if (attempt) await env.DB.prepare("DELETE FROM login_attempts WHERE key = ?").bind(key).run();
 	if (user.banned) throw new HttpError(403, "cuenta_bloqueada");
 	const token = await createSession(env, user.id);
 	return json({ token, username: user.username });

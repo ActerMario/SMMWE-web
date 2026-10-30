@@ -6,7 +6,7 @@ for (var n = 0; n < array_length(nubes); n++)
     nubes[n][0] -= nubes[n][2]
     if (nubes[n][0] < -30) nubes[n][0] += 414
 }
-if (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_iname_control))
+if (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_iname_control) || instance_exists(obj_ventana_verificar))
     exit
 
 hover = ""
@@ -61,35 +61,26 @@ if (pantalla == "menu")
             poner_musica()
         }
     }
-    else if (hover == "nueva" || hover == "continuar")
+    else if (hover == "continuar")
     {
         audio_play_sound(snd_aceptar, 0, false)
-        if (hover == "continuar")
-            cargar_partida()
+        empezar(false)
+    }
+    else if (hover == "nueva")
+    {
+        if (sinfin_hay_alguna())
+        {
+            // Como en 3.5.1: empezar de nuevo hace perder el progreso del resto de dificultades
+            audio_play_sound(snd_abrir_menu, 0, false)
+            var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
+            _v.texto = string_hash_to_newline(scr_language(201))
+            _v.accion = method(self, function() { empezar(true) })
+        }
         else
         {
-            // Las vidas no se recuperan empezando otra partida: solo vuelven a 10 tras un Game Over
-            if (hay_partida(global.sf_estrellas))
-                cargar_partida()
-            else
-                global.lives = 10
-            global.sf_superados = 0
-            global.sf_nodo = 0
-            global.sf_jugados = ""
+            audio_play_sound(snd_aceptar, 0, false)
+            empezar(true)
         }
-        global.sf_activo = 1
-        global.sf_resultado = ""
-        guardar_partida()
-        with (obj_online_mundo)
-            fundido(function() {
-                with (obj_sinfin)
-                {
-                    pantalla = "mapa"
-                    mario_x = X_SALIDA
-                    entrando = true
-                    listo = false
-                }
-            })
     }
     exit
 }

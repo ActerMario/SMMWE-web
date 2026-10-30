@@ -62,6 +62,37 @@ borrar_partida = function() {
         sinfin_game_over()
 }
 
+// Entra en la partida de la dificultad elegida; con _nueva empieza desde el principio del camino
+empezar = function(_nueva) {
+    if (!_nueva)
+        cargar_partida()
+    else
+    {
+        // Las vidas no se recuperan empezando otra partida: solo vuelven a 10 tras un Game Over
+        if (hay_partida(global.sf_estrellas))
+            cargar_partida()
+        else
+            global.lives = 10
+        sinfin_borrar_otras()
+        global.sf_superados = 0
+        global.sf_nodo = 0
+        global.sf_jugados = ""
+    }
+    global.sf_activo = 1
+    global.sf_resultado = ""
+    guardar_partida()
+    with (obj_online_mundo)
+        fundido(function() {
+            with (obj_sinfin)
+            {
+                pantalla = "mapa"
+                mario_x = X_SALIDA
+                entrando = true
+                listo = false
+            }
+        })
+}
+
 pedir_record = function() {
     req_record = online_request("GET", "/api/endless/record?stars=" + string(global.sf_estrellas + 1), undefined)
 }

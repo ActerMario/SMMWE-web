@@ -257,10 +257,10 @@ $("login").onsubmit = async (e) => {
   try {
     const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: $("u").value, password: $("p").value }) });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error);
+    if (!r.ok) throw new Error(d.error === "demasiados_intentos" ? "espera:" + d.espera : d.error);
     token = d.token; $("p").value = ""; entrar();
   } catch (err) {
-    $("lerr").textContent = err.message === "credenciales_incorrectas" ? "Usuario o contraseña incorrectos" : err.message === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Error: " + err.message;
+    $("lerr").textContent = err.message.startsWith("espera:") ? "Demasiados intentos. Espera " + Math.ceil(err.message.slice(7) / 60) + " min" : err.message === "credenciales_incorrectas" ? "Usuario o contraseña incorrectos" : err.message === "cuenta_bloqueada" ? "Esa cuenta está bloqueada" : "Error: " + err.message;
   }
 };
 $("salir").onclick = () => { api("/api/logout", "POST").catch(() => {}); salir(); };
