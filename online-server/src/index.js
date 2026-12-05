@@ -149,7 +149,9 @@ async function login(request, env) {
 	const key = await loginKey(request, username);
 	const attempt = await env.DB.prepare("SELECT fails, locked_until, updated_at FROM login_attempts WHERE key = ?").bind(key).first();
 	if (attempt && attempt.locked_until > now()) return json({ error: "demasiados_intentos", espera: attempt.locked_until - now() }, 429);
-	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt, banned FROM users WHERE username = ?").bind(username).first();
+	// El nombre de usuario tiene que ir escrito exactamente igual, mayúsculas incluidas (la tabla compara
+	// sin distinguirlas para que no haya dos cuentas "Pepe" y "pepe", así que aquí se fuerza BINARY)
+	const user = await env.DB.prepare("SELECT id, username, pass_hash, salt, banned FROM users WHERE username = ? COLLATE BINARY").bind(username).first();
 	if (!user || !safeEqual(await hashPassword(password, user.salt), user.pass_hash)) {
 		if (await registerLoginFail(env, key, attempt)) return json({ error: "demasiados_intentos", espera: LOGIN_LOCK_SECONDS }, 429);
 		throw new HttpError(401, "credenciales_incorrectas");
