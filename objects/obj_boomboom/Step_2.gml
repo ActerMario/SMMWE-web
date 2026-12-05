@@ -10,7 +10,8 @@ switch increment
         }
 }
 
-if (global.apariencia == 2 && hspeed != 0 && vspeed == 0)
+// Pasos solo mientras anda: derrotado (o herido) ya no suenan
+if (global.apariencia == 2 && hspeed != 0 && vspeed == 0 && sprite_index == s_boomboom && stomp != -1)
 {
     switch increment
     {

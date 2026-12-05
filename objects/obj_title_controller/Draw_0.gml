@@ -1,4 +1,7 @@
 draw_sprite(spr_letters_super, dark, (camera_get_view_x(view_get_camera(0)) + 96), ((camera_get_view_y(view_get_camera(0)) + 36) + anim[11]))
+// En diciembre, gorro de Papá Noel sobre la "S" de SUPER (se mueve con la letra)
+if (current_month == 12)
+    draw_sprite(spr_gorro_navidad, 0, (camera_get_view_x(view_get_camera(0)) + 89), ((camera_get_view_y(view_get_camera(0)) + 27) + anim[11]))
 draw_sprite(sprite, 0, (camera_get_view_x(view_get_camera(0)) + 96), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[10]))
 draw_sprite(sprite, 1, (camera_get_view_x(view_get_camera(0)) + 119), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[9]))
 draw_sprite(sprite, 2, (camera_get_view_x(view_get_camera(0)) + 138), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[8]))
