@@ -39,7 +39,8 @@ SMM:WE 3.5.1, con su propio servidor online.
 
 ## Compilar el juego
 
-Necesitas **GameMaker LTS 2026** (runtime 2026.0.0.23) con el módulo HTML5.
+Necesitas **GameMaker LTS 2026** (runtime 2026.0.0.23) con el módulo HTML5, y **Python 3** para los parches
+que se aplican después de compilar.
 
 - **Desde GameMaker:** abre `SMM_WE.yyp`, elige el destino **HTML5** y pulsa **Run** o
   **Create Executable**.
