@@ -14,7 +14,10 @@ codigo_hover = (mouse_x >= wx + 6 && mouse_x < wx + 6 + string_width(txt_codigo)
 if (codigo_hover && mouse_check_button_pressed(mb_left))
 {
     audio_play_sound(snd_select_guardabot, 0, false)
-    url_open_ext(CODIGO_FUENTE_URL, "_blank")
+    if IS_WEB
+        web_open_url(CODIGO_FUENTE_URL)   // se abre al soltar el clic, para que no lo bloqueen como ventana emergente
+    else
+        url_open(CODIGO_FUENTE_URL)
 }
 // Desplazamiento: rueda, flechas o arrastrando la barra
 scroll += (mouse_wheel_down() - mouse_wheel_up()) * 16

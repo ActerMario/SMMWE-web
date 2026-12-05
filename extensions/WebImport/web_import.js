@@ -167,3 +167,24 @@ function __smmwe_numero(ctx, texto, x, y, k) {
 				if (g[fy][c] === "1") ctx.fillRect(x + (i * 4 + c) * k, y + fy * k, k, k);
 	}
 }
+
+// ---------------------------------------------------------------------------------------------
+// Abrir enlaces en otra pestaña sin que el navegador lo bloquee como ventana emergente.
+// GameMaker procesa los clics en su siguiente fotograma, cuando el navegador ya no lo cuenta como
+// un clic del usuario. web_open_url(url) guarda el enlace y lo abre al soltar el botón del ratón
+// (o el dedo), que sí es un gesto del usuario.
+var __smmwe_enlace = "";
+function __smmwe_abrir_pendiente() {
+	if (__smmwe_enlace === "") return;
+	var url = __smmwe_enlace;
+	__smmwe_enlace = "";
+	var w = window.open(url, "_blank", "noopener");
+	if (w) w.opener = null;
+}
+window.addEventListener("pointerup", __smmwe_abrir_pendiente, true);
+window.addEventListener("click", __smmwe_abrir_pendiente, true);
+window.addEventListener("keyup", __smmwe_abrir_pendiente, true);
+function web_open_url(url) {
+	__smmwe_enlace = String(url);
+	return 1;
+}

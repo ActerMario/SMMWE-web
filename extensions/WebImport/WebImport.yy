@@ -18,6 +18,7 @@
   "files":[
     {"$GMExtensionFile":"v1","%Name":"web_import.js","constants":[],"copyToTargets":32,"filename":"web_import.js","final":"","functions":[
         {"$GMExtensionFunction":"","%Name":"web_import_start","argCount":0,"args":[],"documentation":"","externalName":"web_import_start","help":"web_import_start()","hidden":false,"kind":5,"name":"web_import_start","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
+        {"$GMExtensionFunction":"","%Name":"web_open_url","argCount":1,"args":[1,],"documentation":"","externalName":"web_open_url","help":"web_open_url(url)","hidden":false,"kind":5,"name":"web_open_url","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"web_import_result","argCount":0,"args":[],"documentation":"","externalName":"web_import_result","help":"web_import_result()","hidden":false,"kind":5,"name":"web_import_result","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":1,},
         {"$GMExtensionFunction":"","%Name":"web_export_file","argCount":2,"args":[1,1,],"documentation":"","externalName":"web_export_file","help":"web_export_file(nombre, contenido)","hidden":false,"kind":5,"name":"web_export_file","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
       ],"init":"","kind":5,"name":"web_import.js","origname":"","ProxyFiles":[],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
