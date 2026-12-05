@@ -78,6 +78,12 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 .barra { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .barra input { flex: 1; min-width: 180px; width: auto; }
 .barra select { width: auto; }
+/* Selector con flechas, como los filtros de la Búsqueda del juego (spr_sid_button_arrow + recuadro blanco) */
+.selector { display: flex; align-items: center; gap: 2px; }
+.selector span { background: var(--blanco); color: #000; min-width: 190px; text-align: center; padding: 6px 10px 4px; font-size: 22px; }
+.flecha { border: 0; padding: 0; width: 32px; height: 36px; background-color: transparent; background-size: 64px 36px; background-position: -32px 0; }
+.flecha:disabled { background-position: 0 0; }
+.flecha.der { transform: scaleX(-1); }
 
 .fichas { display: grid; gap: 12px; }
 .ficha { background: var(--crema); display: grid; grid-template-columns: 148px 1fr auto; gap: 14px; padding: 4px; align-items: stretch; }
@@ -101,6 +107,16 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 .vacio { color: var(--blanco); font-size: 24px; text-align: center; padding: 30px; }
 .cargando { width: 60px; height: 60px; margin: 30px auto; animation: gira 1s steps(8) infinite; }
 .hidden { display: none !important; }
+/* Ventana de confirmación como obj_ventana_verificar del juego: fondo oscurecido, ventana blanca con
+   franja amarilla arriba, la X para cerrar y el botón amarillo */
+#ventana { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 90; padding: 16px; }
+#ventana .caja { position: relative; width: 560px; max-width: 100%; padding: 46px 28px 26px; text-align: center; border-top: 18px solid var(--amarillo); }
+#ventana .texto { white-space: pre-line; font-size: 24px; margin-bottom: 24px; }
+#ventana .botones { display: flex; gap: 14px; justify-content: center; }
+#ventana .botones .btn { min-width: 160px; }
+#ventana .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
+#ventana .cerrar:hover { background: #3c3c3c; }
+#ventana .caja { animation: aparece .25s steps(4) both; }
 
 /* ===== Animaciones (como en Niveles Mundiales) ===== */
 /* Fondo de cabezas de Guardabot desplazándose en diagonal, como bg_nivelesmundiales en el juego */
@@ -173,6 +189,7 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
 </nav>
 <div id="esquinas"><i></i><i></i><i></i><i></i></div>
 <div id="fundido"></div>
+<div id="ventana" class="hidden"><div class="caja px"><button class="cerrar" id="vcerrar" title="Cerrar">×</button><div class="texto" id="vtexto"></div><div class="botones"><button class="btn px" id="vsi">Sí</button><button class="btn blanco px" id="vno">No</button></div></div></div>
 <main>
   <form id="login" class="caja px">
     <span class="spr" style="width:96px;height:96px;background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
@@ -189,7 +206,8 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
   <section id="niveles" class="hidden">
     <div class="barra">
       <input id="nq" class="px" placeholder="Nombre, código o creador">
-      <select id="nf" class="px"><option value="">Todos</option><option value="promising">Prometedores</option><option value="reported">Reportados</option></select>
+      <div class="selector"><button id="nfi" class="flecha" title="Anterior"></button><span id="nftxt" class="px">Todos</span><button id="nfd" class="flecha der" title="Siguiente"></button></div>
+      <input type="hidden" id="nf" value="">
       <button id="nb" class="btn px">Buscar</button>
     </div>
     <div class="fichas" id="nt"></div>
@@ -309,7 +327,38 @@ async function cargarNiveles() {
 }
 $("nb").onclick = () => { nPage = 0; cargarNiveles(); };
 $("nq").onkeydown = (e) => { if (e.key === "Enter") $("nb").click(); };
-$("nf").onchange = () => $("nb").click();
+// Ventana de confirmación del juego en vez de confirm()/alert() del navegador.
+// Devuelve una promesa con true si se pulsa Sí; con soloAviso sale un único botón "Vale".
+function confirmar(texto, soloAviso) {
+  return new Promise((resolver) => {
+    $("vtexto").textContent = texto;
+    $("vsi").textContent = soloAviso ? "Vale" : "Sí";
+    $("vno").classList.toggle("hidden", !!soloAviso);
+    $("ventana").classList.remove("hidden");
+    const caja = $("ventana").querySelector(".caja");
+    caja.style.animation = "none"; void caja.offsetWidth; caja.style.animation = "";
+    const fin = (v) => { $("ventana").classList.add("hidden"); removeEventListener("keydown", tecla); resolver(v); };
+    const tecla = (e) => { if (e.key === "Escape") fin(false); else if (e.key === "Enter") fin(true); };
+    addEventListener("keydown", tecla);
+    $("vsi").onclick = () => fin(true);
+    $("vno").onclick = $("vcerrar").onclick = () => fin(false);
+    $("ventana").onclick = (e) => { if (e.target === $("ventana")) fin(false); };
+    $("vsi").focus();
+  });
+}
+
+// Filtro de niveles con flechas (Todos / Prometedores / Reportados); en los extremos la flecha se apaga
+const FILTROS = [["", "Todos"], ["promising", "Prometedores"], ["reported", "Reportados"]];
+function ponerFiltro(i) {
+  i = Math.max(0, Math.min(FILTROS.length - 1, i));
+  $("nf").value = FILTROS[i][0]; $("nftxt").textContent = FILTROS[i][1];
+  $("nfi").disabled = (i === 0); $("nfd").disabled = (i === FILTROS.length - 1);
+}
+["nfi", "nfd"].forEach((id) => $(id).style.backgroundImage = "url(" + S.spr_sid_button_arrow.src + ")");
+ponerFiltro(0);
+const cambiarFiltro = (d) => { ponerFiltro(FILTROS.findIndex((f) => f[0] === $("nf").value) + d); $("nb").click(); };
+$("nfi").onclick = () => cambiarFiltro(-1);
+$("nfd").onclick = () => cambiarFiltro(1);
 $("np").onclick = () => { if (nPage > 0) { nPage--; cargarNiveles(); } };
 $("nn").onclick = () => { if (nPage < nPages - 1) { nPage++; cargarNiveles(); } };
 
@@ -347,12 +396,12 @@ document.addEventListener("click", async (e) => {
   const d = b.dataset;
   try {
     if (d.star) { await api("/api/admin/levels/" + d.star + "/promising", "POST", { value: d.v === "1" }); cargarNiveles(); }
-    else if (d.del && confirm("¿Borrar el nivel " + d.del + "? No se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
+    else if (d.del && await confirmar("¿Borrar el nivel " + d.del + "?\\nNo se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
     else if (d.clr) { await api("/api/admin/reports/" + d.clr, "DELETE"); cargarReportes(); }
-    else if (d.ban && confirm((d.v === "1" ? "¿Bloquear a " : "¿Desbloquear a ") + d.ban + "?")) { await api("/api/admin/users/" + d.ban + "/ban", "POST", { value: d.v === "1" }); cargarUsuarios(); }
-    else if (d.adm && confirm((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) { await api("/api/admin/users/" + d.adm + "/admin", "POST", { value: d.v === "1" }); cargarUsuarios(); }
-    else if (d.ver) { $("nq").value = d.ver; $("nf").value = ""; nPage = 0; mostrar("niveles"); }
-  } catch (err) { alert("Error: " + err.message); }
+    else if (d.ban && await confirmar((d.v === "1" ? "¿Bloquear a " : "¿Desbloquear a ") + d.ban + "?")) { await api("/api/admin/users/" + d.ban + "/ban", "POST", { value: d.v === "1" }); cargarUsuarios(); }
+    else if (d.adm && await confirmar((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) { await api("/api/admin/users/" + d.adm + "/admin", "POST", { value: d.v === "1" }); cargarUsuarios(); }
+    else if (d.ver) { $("nq").value = d.ver; ponerFiltro(0); nPage = 0; mostrar("niveles"); }
+  } catch (err) { confirmar("Error: " + err.message, true); }
 });
 
 // Estrellitas de la cabecera
@@ -373,7 +422,7 @@ function ponerEsquinas() {
   Object.assign(esq.style, { display: "block", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
 }
 document.addEventListener("mouseover", (e) => {
-  const t = e.target.closest(".btn, .tab:not(.on), .sprbtn, .stat, .ficha, .persona, input, select");
+  const t = e.target.closest(".btn, .tab:not(.on), .sprbtn, .flecha:not(:disabled), .stat, .ficha, .persona, input, select");
   if (t !== esqSobre) { esqSobre = t; ponerEsquinas(); }
 });
 addEventListener("scroll", ponerEsquinas, true);
