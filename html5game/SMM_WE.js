@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796488526"]
+		jsFiles:["tph_web_import.js?v=1796489518"]
 ,		initfuncs:[]
 }
 ],
@@ -725318,7 +725318,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796488526", "SMM_WE_texture_1.png?v=1796488526", "SMM_WE_texture_2.png?v=1796488526", "SMM_WE_texture_3.png?v=1796488526", "SMM_WE_texture_4.png?v=1796488526", "SMM_WE_texture_5.png?v=1796488526", "SMM_WE_texture_6.png?v=1796488526", "SMM_WE_texture_7.png?v=1796488526", "SMM_WE_texture_8.png?v=1796488526", "SMM_WE_texture_9.png?v=1796488526", "SMM_WE_texture_10.png?v=1796488526", "SMM_WE_texture_11.png?v=1796488526", "SMM_WE_texture_12.png?v=1796488526", "SMM_WE_texture_13.png?v=1796488526", "SMM_WE_texture_14.png?v=1796488526", "SMM_WE_texture_15.png?v=1796488526", "SMM_WE_texture_16.png?v=1796488526"],
+	Textures: ["SMM_WE_texture_0.png?v=1796489518", "SMM_WE_texture_1.png?v=1796489518", "SMM_WE_texture_2.png?v=1796489518", "SMM_WE_texture_3.png?v=1796489518", "SMM_WE_texture_4.png?v=1796489518", "SMM_WE_texture_5.png?v=1796489518", "SMM_WE_texture_6.png?v=1796489518", "SMM_WE_texture_7.png?v=1796489518", "SMM_WE_texture_8.png?v=1796489518", "SMM_WE_texture_9.png?v=1796489518", "SMM_WE_texture_10.png?v=1796489518", "SMM_WE_texture_11.png?v=1796489518", "SMM_WE_texture_12.png?v=1796489518", "SMM_WE_texture_13.png?v=1796489518", "SMM_WE_texture_14.png?v=1796489518", "SMM_WE_texture_15.png?v=1796489518", "SMM_WE_texture_16.png?v=1796489518"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725407,7 +725407,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796488525
+		tm : 1796489517
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -815486,7 +815486,10 @@ _inst.gmltexto=yyfplus(__yy_gml_errCheck(gml_out),__yy_gml_errCheck(gml_linea));
 // if (codigo_hover && mouse_check_button_pressed(mb_left)) 
 // { 
 //     audio_play_sound(snd_select_guardabot, 0, false) 
-//     url_open_ext(CODIGO_FUENTE_URL, "_blank") 
+//     if IS_WEB
+//         web_open_url(CODIGO_FUENTE_URL)   // se abre al soltar el clic, para que no lo bloqueen como ventana emergente
+//     else
+//         url_open(CODIGO_FUENTE_URL) 
 // } 
 // // Desplazamiento: rueda, flechas o arrastrando la barra 
 // scroll += (mouse_wheel_down() - mouse_wheel_up()) * 16 
@@ -815516,7 +815519,8 @@ return;
 _inst.gmlcodigo_hover=(yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(gmlwx),6)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(yyfplus(__yy_gml_errCheck(gmlwx),6),__yy_gml_errCheck(string_width( _inst.gmltxt_codigo )))))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),4)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),17))));
 if ( (yyGetBool(_inst.gmlcodigo_hover)) && (yyGetBool(mouse_check_button_pressed( 1 )))) {{
 audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
-url_open_ext( "https://github.com/ActerMario/SMMWE-web", "_blank" );
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {web_open_url( "https://github.com/ActerMario/SMMWE-web" );}
+ else {url_open( "https://github.com/ActerMario/SMMWE-web" );};
 }
 ;}
 ;
@@ -843901,7 +843905,7 @@ _inst.sprite_index=YYASSET_REF(0x010010D3);
 //     exit 
 // // En web, url_open sustituiría la página del juego: abrir en otra pestaña 
 // if IS_WEB 
-//     url_open_ext(link, "_blank") 
+//     web_open_url(link) 
 // else 
 //     url_open(link) 
 //  
@@ -843912,7 +843916,7 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000002A3) ))) {return;}
 ;
-if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {url_open_ext( _inst.gmllink, "_blank" );}
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {web_open_url( _inst.gmllink );}
  else {url_open( _inst.gmllink );};
 }
 
@@ -884887,7 +884891,7 @@ _inst.gmlyes=1;
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // // En web, url_open sustituiría la página del juego: abrir en otra pestaña 
 // if IS_WEB 
-//     url_open_ext(link, "_blank") 
+//     web_open_url(link) 
 // else 
 //     url_open(link) 
 // window_set_fullscreen(false) 
@@ -884896,7 +884900,7 @@ function gml_Object_obj_create_account_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {url_open_ext( _inst.gmllink, "_blank" );}
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {web_open_url( _inst.gmllink );}
  else {url_open( _inst.gmllink );};
 window_set_fullscreen( false );
 }
