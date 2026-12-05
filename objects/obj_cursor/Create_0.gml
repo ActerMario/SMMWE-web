@@ -1,4 +1,4 @@
-if (os_type == os_android)
+if (os_type == os_android || obj_persistent.modo_android == 1)
     visible = false	
 switch global.jugador
 {

@@ -1,4 +1,10 @@
 s = (filter + 1)
+// En la web el juego se ajusta al navegador: los botones van a la escala real de la página
+if IS_WEB
+{
+    s = window_get_width() / global.gw
+    vk_ancho = window_get_width()
+}
 if (global.sm4j_style == 1)
 {
 	/*

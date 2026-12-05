@@ -1,4 +1,4 @@
-if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0 && os_type != os_android && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1))
+if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0 && os_type != os_android && obj_persistent.modo_android == 0 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1))
 {
     if (global.cursor == 0 && global.editor_activity == 1)
     {

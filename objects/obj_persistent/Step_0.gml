@@ -1,5 +1,14 @@
 if IS_WEB
+{
     web_fit_window()
+    // Si cambia el tamaño de la página (girar el móvil...), se vuelven a colocar los botones táctiles
+    if (modo_android == 1 && vk_ancho != window_get_width() && (vk_movimientos == 1 || vk_saltos == 1))
+    {
+        var _mov = vk_movimientos, _sal = vk_saltos
+        if (_mov == 1) { event_user(4); event_user(2) }
+        if (_sal == 1) { event_user(5); event_user(3) }
+    }
+}
 if (global.pp == 0)
 {
 	if global.controller == 1{
