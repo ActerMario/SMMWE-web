@@ -188,3 +188,38 @@ function web_open_url(url) {
 	__smmwe_enlace = String(url);
 	return 1;
 }
+
+// ---------------------------------------------------------------------------------------------
+// file_exists sin tirones. En HTML5, si un archivo no está en el localStorage, GameMaker pregunta al
+// servidor con una petición SÍNCRONA si es un archivo incluido en el juego. Hay pantallas que lo
+// comprueban en cada fotograma (p. ej. "¿ya has descargado este nivel?"), y eso congelaba el juego
+// a cada paso. Aquí se recuerda la respuesta del servidor para cada ruta; lo guardado en el
+// localStorage se sigue mirando siempre, así que un archivo recién guardado se detecta al momento.
+(function () {
+	var original = window.file_exists;
+	if (typeof original !== "function") return;
+	var servidor = {};
+	function enLocalStorage(ruta) {
+		try {
+			for (var i = 0; i < localStorage.length; i++) {
+				var k = localStorage.key(i);
+				if (k.length >= ruta.length && k.substring(k.length - ruta.length) === ruta) {
+					var antes = k.charAt(k.length - ruta.length - 1);
+					if (antes === "." || antes === "/" || k.length === ruta.length) return true;
+				}
+			}
+		} catch (e) { }
+		return false;
+	}
+	window.file_exists = function (ruta) {
+		var r = String(ruta);
+		if (Object.prototype.hasOwnProperty.call(servidor, r)) {
+			if (servidor[r]) return true;
+			return enLocalStorage(r);
+		}
+		var existe = original.apply(this, arguments);
+		if (!existe) servidor[r] = false;       // no está ni guardado ni en el servidor: no volver a preguntar
+		else if (!enLocalStorage(r)) servidor[r] = true;   // archivo incluido en el juego
+		return existe;
+	};
+})();

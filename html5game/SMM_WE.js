@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796499040"]
+		jsFiles:["tph_web_import.js?v=1796499204"]
 ,		initfuncs:[]
 }
 ],
@@ -725479,7 +725479,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796499040", "SMM_WE_texture_1.png?v=1796499040", "SMM_WE_texture_2.png?v=1796499040", "SMM_WE_texture_3.png?v=1796499040", "SMM_WE_texture_4.png?v=1796499040", "SMM_WE_texture_5.png?v=1796499040", "SMM_WE_texture_6.png?v=1796499040", "SMM_WE_texture_7.png?v=1796499040", "SMM_WE_texture_8.png?v=1796499040", "SMM_WE_texture_9.png?v=1796499040", "SMM_WE_texture_10.png?v=1796499040", "SMM_WE_texture_11.png?v=1796499040", "SMM_WE_texture_12.png?v=1796499040", "SMM_WE_texture_13.png?v=1796499040", "SMM_WE_texture_14.png?v=1796499040", "SMM_WE_texture_15.png?v=1796499040", "SMM_WE_texture_16.png?v=1796499040"],
+	Textures: ["SMM_WE_texture_0.png?v=1796499204", "SMM_WE_texture_1.png?v=1796499204", "SMM_WE_texture_2.png?v=1796499204", "SMM_WE_texture_3.png?v=1796499204", "SMM_WE_texture_4.png?v=1796499204", "SMM_WE_texture_5.png?v=1796499204", "SMM_WE_texture_6.png?v=1796499204", "SMM_WE_texture_7.png?v=1796499204", "SMM_WE_texture_8.png?v=1796499204", "SMM_WE_texture_9.png?v=1796499204", "SMM_WE_texture_10.png?v=1796499204", "SMM_WE_texture_11.png?v=1796499204", "SMM_WE_texture_12.png?v=1796499204", "SMM_WE_texture_13.png?v=1796499204", "SMM_WE_texture_14.png?v=1796499204", "SMM_WE_texture_15.png?v=1796499204", "SMM_WE_texture_16.png?v=1796499204"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725568,7 +725568,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796499039
+		tm : 1796499203
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
