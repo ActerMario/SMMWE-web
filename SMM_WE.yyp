@@ -3319,6 +3319,8 @@
     {"id":{"name":"spr_mario_fire_yoshi_goal","path":"sprites/spr_mario_fire_yoshi_goal/spr_mario_fire_yoshi_goal.yy",},},
     {"id":{"name":"spr_mario_fire_yoshi","path":"sprites/spr_mario_fire_yoshi/spr_mario_fire_yoshi.yy",},},
     {"id":{"name":"spr_mario_intro2","path":"sprites/spr_mario_intro2/spr_mario_intro2.yy",},},
+    {"id":{"name":"spr_gorro_navidad","path":"sprites/spr_gorro_navidad/spr_gorro_navidad.yy",},},
+    {"id":{"name":"spr_mario_intro_navidad","path":"sprites/spr_mario_intro_navidad/spr_mario_intro_navidad.yy",},},
     {"id":{"name":"spr_mario_lives","path":"sprites/spr_mario_lives/spr_mario_lives.yy",},},
     {"id":{"name":"spr_mario_pballon_idle","path":"sprites/spr_mario_pballon_idle/spr_mario_pballon_idle.yy",},},
     {"id":{"name":"spr_mario_pballon","path":"sprites/spr_mario_pballon/spr_mario_pballon.yy",},},

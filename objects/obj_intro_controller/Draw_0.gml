@@ -8,6 +8,9 @@ if (date == 1)
     draw_set_alpha(1)
 }
 draw_sprite(spr_letters_super, 0, (x + 96), (y + 36))
+// En diciembre, gorro de Papá Noel sobre la "S" de SUPER
+if (current_month == 12)
+    draw_sprite(spr_gorro_navidad, 0, (x + 89), (y + 27))
 draw_sprite(spr_letters, 0, (x + 96), (y + 57))
 draw_sprite(spr_letters, 1, (x + 119), (y + 57))
 draw_sprite(spr_letters, 2, (x + 138), (y + 57))

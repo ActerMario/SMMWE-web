@@ -15,5 +15,5 @@ switch (os_get_language())
 // un sprite de cada una en una superficie que no se ve, para que ya estén cargadas.
 precarga = [bg_lg, spr_letters, spr_letters_super, spr_letters_white, spr_we, spr_btn_invite, spr_btn_online,
             spr_social, spr_social_hover, spr_cursor_inv, spr_settings_button_about, spr_settings_minibutton,
-            spr_nm_buttons_hover, spr_calendar, spr_mario_intro2, spr_SMB_shell_b]
+            spr_nm_buttons_hover, spr_calendar, spr_mario_intro2, spr_SMB_shell_b, spr_mario_intro_navidad, spr_gorro_navidad]
 precarga_sup = -1
