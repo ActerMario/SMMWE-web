@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796501566"]
+		jsFiles:["tph_web_import.js?v=1796502970"]
 ,		initfuncs:[]
 }
 ],
@@ -689422,6 +689422,7 @@ momentsKeystore: [
 		{			pName: "obj_lp",  spriteIndex: 939,  visible: true,  parent: 484,  CreateEvent: gml_Object_obj_lp_Create_0,
  StepNormalEvent: gml_Object_obj_lp_Step_0,
  LeftButtonPressed: gml_Object_obj_lp_Mouse_4,
+ WebUserInteractionEvent: gml_Object_obj_lp_Other_63,
  DrawEvent: gml_Object_obj_lp_Draw_0,
  TriggerEvents: [  ],
  CollisionEvents: [  ]
@@ -725479,7 +725480,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796501566", "SMM_WE_texture_1.png?v=1796501566", "SMM_WE_texture_2.png?v=1796501566", "SMM_WE_texture_3.png?v=1796501566", "SMM_WE_texture_4.png?v=1796501566", "SMM_WE_texture_5.png?v=1796501566", "SMM_WE_texture_6.png?v=1796501566", "SMM_WE_texture_7.png?v=1796501566", "SMM_WE_texture_8.png?v=1796501566", "SMM_WE_texture_9.png?v=1796501566", "SMM_WE_texture_10.png?v=1796501566", "SMM_WE_texture_11.png?v=1796501566", "SMM_WE_texture_12.png?v=1796501566", "SMM_WE_texture_13.png?v=1796501566", "SMM_WE_texture_14.png?v=1796501566", "SMM_WE_texture_15.png?v=1796501566", "SMM_WE_texture_16.png?v=1796501566"],
+	Textures: ["SMM_WE_texture_0.png?v=1796502970", "SMM_WE_texture_1.png?v=1796502970", "SMM_WE_texture_2.png?v=1796502970", "SMM_WE_texture_3.png?v=1796502970", "SMM_WE_texture_4.png?v=1796502970", "SMM_WE_texture_5.png?v=1796502970", "SMM_WE_texture_6.png?v=1796502970", "SMM_WE_texture_7.png?v=1796502970", "SMM_WE_texture_8.png?v=1796502970", "SMM_WE_texture_9.png?v=1796502970", "SMM_WE_texture_10.png?v=1796502970", "SMM_WE_texture_11.png?v=1796502970", "SMM_WE_texture_12.png?v=1796502970", "SMM_WE_texture_13.png?v=1796502970", "SMM_WE_texture_14.png?v=1796502970", "SMM_WE_texture_15.png?v=1796502970", "SMM_WE_texture_16.png?v=1796502970"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725568,7 +725569,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796501565
+		tm : 1796502969
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -801322,6 +801323,16 @@ return gml_wrapper;
 // 	var _bh = browser_height
 // 	if (_bw <= 0 || _bh <= 0)
 // 		return;
+// 	// En el móvil, al abrir el teclado (cuadros de texto) o al mostrarse/ocultarse la barra de
+// 	// direcciones solo cambia el alto de la página: el juego se encogía y se veía cortado. Solo se
+// 	// vuelve a ajustar si cambia el ancho (girar el móvil) o si es la primera vez.
+// 	if (instance_exists(obj_persistent) && obj_persistent.modo_android == 1)
+// 	{
+// 		static _ultimo_ancho = -1
+// 		if (_bw == _ultimo_ancho && window_get_width() > 0)
+// 			return;
+// 		_ultimo_ancho = _bw
+// 	}
 // 	var _s = min(_bw / global.gw, _bh / global.gh)
 // 	var _w = floor(global.gw * _s)
 // 	var _h = floor(global.gh * _s)
@@ -801487,9 +801498,21 @@ if ( (yyGetBool(yyfequal(string_pos( "Compatibility_Background_", gml_nombre ),1
 
 function gml_Script_web_fit_window( _inst, _other){ 
 {
+if (!global.gml_Script_web_fit_window_prototype_yy_staticInitialiser) {
+global.gml_Script_web_fit_window_prototype_yy_staticInitialiser = true;
+gml_Script_web_fit_window.prototype.gml_ultimo_ancho = (-1);
+}
+;
 var gml_bw = g_pBuiltIn.get_browser_width();
 var gml_bh = g_pBuiltIn.get_browser_height();
 if ( (yyGetBool(yyflessequal(gml_bw,0))) || (yyGetBool(yyflessequal(gml_bh,0)))) {return ;}
+;
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x0000024E) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)))) {{
+if ( (yyGetBool(yyfequal(gml_bw,gml_Script_web_fit_window.prototype.gml_ultimo_ancho))) && (yyGetBool(yyfgreater(window_get_width(  ),0)))) {return ;}
+;
+gml_Script_web_fit_window.prototype.gml_ultimo_ancho=gml_bw;
+}
+;}
 ;
 var gml_s = min( yyfdivide(__yy_gml_errCheck(gml_bw),__yy_gml_errCheck(global.gmlgw)), yyfdivide(__yy_gml_errCheck(gml_bh),__yy_gml_errCheck(global.gmlgh)) );
 var gml_w = floor( yyftime(__yy_gml_errCheck(global.gmlgw),__yy_gml_errCheck(gml_s)) );
@@ -947850,7 +947873,7 @@ draw_set_valign( 0 );
 // keyboard_string = "" 
 // image_speed = 0 
 // image_index = 0 
-//  
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_iname_Create_0( _inst, _other )
 {
@@ -947862,6 +947885,7 @@ _inst.gmlnew_texto="";
 g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -947948,20 +947972,20 @@ if ( yyGetBool(keyboard_check( 13 ))) {_inst.gmlwrite=0;}
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async("Nombre", texto) 
+//     peticion = get_string_async("Nombre", new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_iname_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( "Nombre", _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( "Nombre", _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -947979,7 +948003,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_iname_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 var gmltext_temp = ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -948037,7 +948061,9 @@ draw_text( yyfplus(__yy_gml_errCheck(_inst.x),20), yyfplus(__yy_gml_errCheck(_in
 // keyboard_string = "" 
 // image_speed = 0 
 // wrap = 0 
-// c_title = make_colour_rgb(89, 15, 16)
+// c_title = make_colour_rgb(89, 15, 16) 
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
+// 
 function gml_Object_obj_input_desc_Create_0( _inst, _other )
 {
 _inst.gmlcan_write=1;
@@ -948050,6 +948076,7 @@ g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.gmlwrap=0;
 _inst.gmlc_title=1052505;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -948147,18 +948174,18 @@ global.gmldesc=_inst.gmlnew_texto;
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(189), texto)
+//     peticion = get_string_async(scr_language(189), new_texto)   // el cuadro empieza con lo ya escrito
 function gml_Object_obj_input_desc_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 189 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 189 ), _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -948176,7 +948203,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_input_desc_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 _inst.gmltext_temp=ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -948217,7 +948244,7 @@ draw_text( yyfplus(__yy_gml_errCheck(_inst.x),320), yyfplus(__yy_gml_errCheck(_i
 // keyboard_string = "" 
 // image_speed = 0 
 // c_title = make_colour_rgb(89, 15, 16) 
-//  
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_input_rename_Create_0( _inst, _other )
 {
@@ -948229,6 +948256,7 @@ _inst.gmlnew_texto="";
 g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.gmlc_title=1052505;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -948279,20 +948307,20 @@ _inst.gmlnew_texto=gmlbuff;
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(87), texto) 
+//     peticion = get_string_async(scr_language(87), new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_input_rename_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 87 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 87 ), _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -948310,7 +948338,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_input_rename_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 _inst.gmltext_temp=ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -948362,6 +948390,7 @@ draw_text( yyfplus(__yy_gml_errCheck(_inst.x),16), yyfplus(__yy_gml_errCheck(_in
 // +            buff = string_replace_all(buff, "|", "") 
 // +            buff = string_replace_all(buff, "?", "") 
 // +            buff = string_replace_all(buff, "*", "")*/ 
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_input_Create_0( _inst, _other )
 {
@@ -948374,6 +948403,7 @@ g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.gmlactive=0;
 _inst.gmlc_title=1052505;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -948461,19 +948491,19 @@ _inst.gmlnew_texto=string_replace_all( _inst.gmlnew_texto, gmlbanned_chars[__yy_
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(88), texto) 
+//     peticion = get_string_async(scr_language(88), new_texto)   // el cuadro empieza con lo ya escrito 
 // 
 function gml_Object_obj_input_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 88 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 88 ), _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -948492,7 +948522,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_input_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 _inst.gmltext_temp=ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -976732,6 +976762,7 @@ gml_Script_scr_anim_hover( _inst , _other , yyfminus(__yy_gml_errCheck(yyfplus(_
 //  
 //  
 // ancho_completo = 0   // 1: recuadro largo (sin la flecha al lado), en el modo crear cuenta 
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_lp_Create_0( _inst, _other )
 {
@@ -976747,6 +976778,7 @@ _inst.gmlpress=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(0)]=5;
 _inst.gmlancho_completo=0;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -976824,14 +976856,51 @@ if ( yyGetBool(keyboard_check( 13 ))) {_inst.gmlwrite=0;}
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(101), texto) 
+//     peticion = get_string_async(scr_language(101), new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_lp_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 101 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 101 ), _inst.gmlnew_texto );}
+;
+}
+
+// #####################################################################################################
+// var i_d = ds_map_find_value(async_load, "id") 
+// if (i_d == peticion) 
+// { 
+//     if ds_map_find_value(async_load, "status") 
+//     { 
+//         if (ds_map_find_value(async_load, "result") != "") 
+//         { 
+//             var text_temp = ds_map_find_value(async_load, "result") 
+//             var buff = string_replace_all(text_temp, "#", "") 
+//             new_texto = buff 
+//         } 
+//     } 
+// } 
+//  
+//  
+// 
+function gml_Object_obj_lp_Other_63( _inst, _other )
+{
+var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
+if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
+if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
+var gmltext_temp = ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
+var gmlbuff = string_replace_all( gmltext_temp, "#", "" );
+_inst.gmlnew_texto=gmlbuff;
+}
+;}
+;
+}
+;}
+;
+}
+;}
 ;
 }
 
@@ -976910,8 +976979,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {_inst.
 // image_index = 0 
 // press = 0 
 // alarm[0] = 5 
-//  
-//  
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_lun_Create_0( _inst, _other )
 {
@@ -976927,6 +976995,7 @@ _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
 _inst.gmlpress=0;
 _inst.alarm[__yy_gml_array_check_index_set(0)]=5;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -977037,20 +977106,20 @@ if ( yyGetBool(keyboard_check( 13 ))) {_inst.gmlwrite=0;}
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(100), texto) 
+//     peticion = get_string_async(scr_language(100), new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_lun_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 100 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 100 ), _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -977068,7 +977137,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_lun_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 var gmltext_temp = ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -1030688,10 +1030757,11 @@ _inst.gmlvk_movimientos=0;
 //     event_user(5) 
 // vk_pausa = 0 
 // s = (filter + 1) 
-// // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
+// // Los toques de los botones virtuales se miden en coordenadas de la interfaz (GUI), no en 
+// // píxeles de la página: en la web la ventana cambia de tamaño pero la GUI no 
 // if IS_WEB 
 // { 
-//     s = window_get_width() / global.gw 
+//     s = display_get_gui_width() / global.gw 
 //     vk_ancho = window_get_width() 
 // } 
 // if (global.sm4j_style == 1) 
@@ -1030733,7 +1030803,7 @@ if ( yyfequal(_inst.gmlvk_saltos,1)) {event_user( _inst , _other , 5 );}
 _inst.gmlvk_pausa=0;
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
 if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
-_inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
+_inst.gmls=yyfdivide(__yy_gml_errCheck(display_get_gui_width(  )),__yy_gml_errCheck(global.gmlgw));
 _inst.gmlvk_ancho=window_get_width(  );
 }
 ;}
@@ -1030774,10 +1030844,11 @@ _inst.gmlvk_saltos=1;
 // if (vk_movimientos == 1) 
 //     event_user(4) 
 // s = (filter + 1) 
-// // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
+// // Los toques de los botones virtuales se miden en coordenadas de la interfaz (GUI), no en 
+// // píxeles de la página: en la web la ventana cambia de tamaño pero la GUI no 
 // if IS_WEB 
 // { 
-//     s = window_get_width() / global.gw 
+//     s = display_get_gui_width() / global.gw 
 //     vk_ancho = window_get_width() 
 // } 
 // if (global.sm4j_style == 1) 
@@ -1030803,7 +1030874,7 @@ if ( yyfequal(_inst.gmlvk_movimientos,1)) {event_user( _inst , _other , 4 );}
 ;
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
 if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
-_inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
+_inst.gmls=yyfdivide(__yy_gml_errCheck(display_get_gui_width(  )),__yy_gml_errCheck(global.gmlgw));
 _inst.gmlvk_ancho=window_get_width(  );
 }
 ;}
@@ -1050457,8 +1050528,7 @@ draw_set_halign( 0 );
 // image_speed = 0 
 // image_index = 0 
 // c_title = make_colour_rgb(89, 15, 16) 
-//  
-//  
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_rename_input_Create_0( _inst, _other )
 {
@@ -1050477,6 +1050547,7 @@ g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
 _inst.gmlc_title=1052505;
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -1050552,20 +1050623,20 @@ g_pBuiltIn.keyboard_string=_inst.gmlnew_texto;
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async(scr_language(88), texto) 
+//     peticion = get_string_async(scr_language(88), new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_rename_input_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( gml_Script_scr_language( _inst , _other , 88 ), _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( gml_Script_scr_language( _inst , _other , 88 ), _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -1050583,7 +1050654,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_rename_input_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 _inst.gmltext_temp=ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
@@ -1050633,7 +1050704,7 @@ draw_text( yyfplus(__yy_gml_errCheck(_inst.x),16), yyfplus(__yy_gml_errCheck(_in
 // keyboard_string = "" 
 // image_speed = 0 
 // image_index = 0 
-//  
+// peticion = -1   // id del cuadro de texto del móvil (get_string_async) 
 // 
 function gml_Object_obj_rename_Create_0( _inst, _other )
 {
@@ -1050645,6 +1050716,7 @@ _inst.gmlnew_texto="";
 g_pBuiltIn.keyboard_string="";
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
+_inst.gmlpeticion=(-1);
 }
 
 // #####################################################################################################
@@ -1050731,20 +1050803,20 @@ if ( yyGetBool(keyboard_check( 13 ))) {_inst.gmlwrite=0;}
 // #####################################################################################################
 // if (menu_tapa(depth)) exit   // hay un menú abierto delante 
 // if (obj_persistent.modo_android == 1) 
-//     texto = get_string_async("Renombrar el nivel", texto) 
+//     peticion = get_string_async("Renombrar el nivel", new_texto)   // el cuadro empieza con lo ya escrito 
 //  
 // 
 function gml_Object_obj_rename_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmltexto=get_string_async( "Renombrar el nivel", _inst.gmltexto );}
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {_inst.gmlpeticion=get_string_async( "Renombrar el nivel", _inst.gmlnew_texto );}
 ;
 }
 
 // #####################################################################################################
 // var i_d = ds_map_find_value(async_load, "id") 
-// if (i_d == texto) 
+// if (i_d == peticion) 
 // { 
 //     if ds_map_find_value(async_load, "status") 
 //     { 
@@ -1050762,7 +1050834,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)) {
 function gml_Object_obj_rename_Other_63( _inst, _other )
 {
 var gmli_d = ds_map_find_value( g_pBuiltIn.get_async_load(), "id" );
-if ( yyfequal(gmli_d,_inst.gmltexto)) {{
+if ( yyfequal(gmli_d,_inst.gmlpeticion)) {{
 if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
 if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ),"")) {{
 var gmltext_temp = ds_map_find_value( g_pBuiltIn.get_async_load(), "result" );
