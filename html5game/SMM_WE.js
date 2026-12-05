@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796499565"]
+		jsFiles:["tph_web_import.js?v=1796501566"]
 ,		initfuncs:[]
 }
 ],
@@ -725479,7 +725479,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796499565", "SMM_WE_texture_1.png?v=1796499565", "SMM_WE_texture_2.png?v=1796499565", "SMM_WE_texture_3.png?v=1796499565", "SMM_WE_texture_4.png?v=1796499565", "SMM_WE_texture_5.png?v=1796499565", "SMM_WE_texture_6.png?v=1796499565", "SMM_WE_texture_7.png?v=1796499565", "SMM_WE_texture_8.png?v=1796499565", "SMM_WE_texture_9.png?v=1796499565", "SMM_WE_texture_10.png?v=1796499565", "SMM_WE_texture_11.png?v=1796499565", "SMM_WE_texture_12.png?v=1796499565", "SMM_WE_texture_13.png?v=1796499565", "SMM_WE_texture_14.png?v=1796499565", "SMM_WE_texture_15.png?v=1796499565", "SMM_WE_texture_16.png?v=1796499565"],
+	Textures: ["SMM_WE_texture_0.png?v=1796501566", "SMM_WE_texture_1.png?v=1796501566", "SMM_WE_texture_2.png?v=1796501566", "SMM_WE_texture_3.png?v=1796501566", "SMM_WE_texture_4.png?v=1796501566", "SMM_WE_texture_5.png?v=1796501566", "SMM_WE_texture_6.png?v=1796501566", "SMM_WE_texture_7.png?v=1796501566", "SMM_WE_texture_8.png?v=1796501566", "SMM_WE_texture_9.png?v=1796501566", "SMM_WE_texture_10.png?v=1796501566", "SMM_WE_texture_11.png?v=1796501566", "SMM_WE_texture_12.png?v=1796501566", "SMM_WE_texture_13.png?v=1796501566", "SMM_WE_texture_14.png?v=1796501566", "SMM_WE_texture_15.png?v=1796501566", "SMM_WE_texture_16.png?v=1796501566"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725568,7 +725568,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796499564
+		tm : 1796501565
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -1029510,6 +1029510,7 @@ _inst.image_speed=0.5;
 // global.controller = 1 
 // vk_movimientos = 0 
 // vk_saltos = 0 
+// vk_pausa = 0    // el botón de pausa táctil está puesto 
 // vk_ancho = 0   // ancho de la ventana con el que se colocaron los botones táctiles (web) 
 // // En la web, desde un móvil o tableta también se usan los controles táctiles (como en la APK) 
 // if (os_type == os_android || (IS_WEB && web_es_tactil() == 1)){ 
@@ -1029701,6 +1029702,7 @@ global.gmlcondiciones_count=0;
 global.gmlcontroller=1;
 _inst.gmlvk_movimientos=0;
 _inst.gmlvk_saltos=0;
+_inst.gmlvk_pausa=0;
 _inst.gmlvk_ancho=0;
 if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) || (yyGetBool((yyGetBool(yyfnotequal(g_pBuiltIn.get_os_browser(),(-1)))) && (yyGetBool(yyfequal(web_es_tactil(  ),1)))))) {{
 _inst.gmlmodo_android=1;
@@ -1030160,6 +1030162,25 @@ display_set_sleep_margin( _inst.gmlsleep_tm );
 //         if (_sal == 1) { event_user(5); event_user(3) } 
 //     } 
 // } 
+// // Los botones táctiles solo se ven mientras se juega (como en la APK): fuera de un nivel, editando, 
+// // en el menú de pausa o con los controles táctiles desactivados se quitan 
+// if (modo_android == 1 && (vk_movimientos == 1 || vk_saltos == 1)) 
+// { 
+//     var _jugando = (global.controles_tactiles == 1 && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0 
+//         && (room == rm_title || room == rm_editor || room == rm_guardabot_play) && !instance_exists(obj_menu_pausa)) 
+//     if (!_jugando) 
+//     { 
+//         event_user(4) 
+//         event_user(5) 
+//     } 
+// } 
+// // En la pantalla de inicio se puede mover a Mario: si al llegar no se pusieron los botones, se ponen 
+// else if (modo_android == 1 && global.controles_tactiles == 1 && room == rm_title && instance_exists(obj_mario) 
+//     && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0 && !instance_exists(obj_menu_pausa)) 
+// { 
+//     event_user(2) 
+//     event_user(3) 
+// } 
 // if (global.pp == 0) 
 // { 
 // 	if global.controller == 1{ 
@@ -1030321,6 +1030342,22 @@ event_user( _inst , _other , 3 );
 }
 ;}
 ;
+if ( (yyGetBool(yyfequal(_inst.gmlmodo_android,1))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlvk_movimientos,1))) || (yyGetBool(yyfequal(_inst.gmlvk_saltos,1)))))) {{
+var gml_jugando = (yyGetBool(yyfequal(global.gmlcontroles_tactiles,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) && (yyGetBool((yyGetBool(yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002)))) || (yyGetBool(yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009)))) || (yyGetBool(yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000008)))))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F7) ))));
+if ( !yyGetBool(gml_jugando)) {{
+event_user( _inst , _other , 4 );
+event_user( _inst , _other , 5 );
+}
+;}
+;
+}
+;}
+ else {if ( (yyGetBool(yyfequal(_inst.gmlmodo_android,1))) && (yyGetBool(yyfequal(global.gmlcontroles_tactiles,1))) && (yyGetBool(yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002)))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001ED) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F7) ))))) {{
+event_user( _inst , _other , 2 );
+event_user( _inst , _other , 3 );
+}
+;}
+;};
 if ( yyfequal(global.gmlpp,0)) {{
 if ( yyfequal(global.gmlcontroller,1)) {{
 var gmlgp_count = 0 ; for (; yyfless(gmlgp_count,5) ; gmlgp_count=yyfplus(gmlgp_count,1)) {{
@@ -1030581,27 +1030618,35 @@ _inst.alarm[__yy_gml_array_check_index_set(7)]=60;
 // with obj_sm4j_jump 
 // 	instance_destroy() 
 // /**/ 
+// if (vk_saltos == 0) 
+//     exit 
 // virtual_key_delete(mobile_keys[4]) 
 // virtual_key_delete(mobile_keys[5]) 
 // virtual_key_delete(mobile_keys[6]) 
-// if (room != rm_editor) 
+// if (vk_pausa == 1) 
 //     virtual_key_delete(mobile_keys[7]) 
+// vk_pausa = 0 
 // virtual_key_delete(mobile_keys[8]) 
 // vk_saltos = 0 
 //  
 // 
 function gml_Object_obj_persistent_Other_15( _inst, _other )
 {
+if ( yyfequal(_inst.gmlvk_saltos,0)) {return;}
+;
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(4, _inst.gmlmobile_keys)] );
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(5, _inst.gmlmobile_keys)] );
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(6, _inst.gmlmobile_keys)] );
-if ( yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009))) {virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(7, _inst.gmlmobile_keys)] );}
+if ( yyfequal(_inst.gmlvk_pausa,1)) {virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(7, _inst.gmlmobile_keys)] );}
 ;
+_inst.gmlvk_pausa=0;
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(8, _inst.gmlmobile_keys)] );
 _inst.gmlvk_saltos=0;
 }
 
 // #####################################################################################################
+// if (vk_movimientos == 0) 
+//     exit 
 // virtual_key_delete(mobile_keys[0]) 
 // virtual_key_delete(mobile_keys[1]) 
 // virtual_key_delete(mobile_keys[2]) 
@@ -1030621,6 +1030666,8 @@ _inst.gmlvk_saltos=0;
 // 
 function gml_Object_obj_persistent_Other_14( _inst, _other )
 {
+if ( yyfequal(_inst.gmlvk_movimientos,0)) {return;}
+;
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(0, _inst.gmlmobile_keys)] );
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(1, _inst.gmlmobile_keys)] );
 virtual_key_delete( _inst.gmlmobile_keys[__yy_gml_array_check_index(2, _inst.gmlmobile_keys)] );
@@ -1030636,6 +1030683,10 @@ _inst.gmlvk_movimientos=0;
 }
 
 // #####################################################################################################
+// // Si ya estaban puestos se quitan antes, para no dejar botones invisibles repetidos 
+// if (vk_saltos == 1) 
+//     event_user(5) 
+// vk_pausa = 0 
 // s = (filter + 1) 
 // // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
 // if IS_WEB 
@@ -1030651,8 +1030702,12 @@ _inst.gmlvk_movimientos=0;
 //     mobile_keys[4] = virtual_key_add((320 * s), (158 * s), (64 * s), (64 * s), global.saltar) 
 //     mobile_keys[5] = virtual_key_add((320 * s), (30 * s), (64 * s), (64 * s), global.saltar_spin) 
 //     mobile_keys[6] = virtual_key_add((256 * s), (158 * s), (64 * s), (64 * s), global.lanzar_agarrar) 
-//     if (room != rm_editor) 
+//     // La pausa no funciona ni en el editor ni en la pantalla de inicio 
+//     if (room != rm_editor && room != rm_title) 
+//     { 
 //         mobile_keys[7] = virtual_key_add((336 * s), (0 * s), (32 * s), (32 * s), 13) 
+//         vk_pausa = 1 
+//     } 
 //     mobile_keys[8] = virtual_key_add((320 * s), (94 * s), (64 * s), (64 * s), 17) 
 // } 
 // else 
@@ -1030660,8 +1030715,12 @@ _inst.gmlvk_movimientos=0;
 //     mobile_keys[4] = virtual_key_add((300 * s), (158 * s), (32 * s), (32 * s), global.saltar) 
 //     mobile_keys[5] = virtual_key_add((340 * s), (176 * s), (32 * s), (32 * s), global.saltar_spin) 
 //     mobile_keys[6] = virtual_key_add((337 * s), (35 * s), (36 * s), (51 * s), global.lanzar_agarrar) 
-//     if (room != rm_editor) 
+//     // La pausa no funciona ni en el editor ni en la pantalla de inicio 
+//     if (room != rm_editor && room != rm_title) 
+//     { 
 //         mobile_keys[7] = virtual_key_add((184 * s), (193 * s), (16 * s), (16 * s), 13) 
+//         vk_pausa = 1 
+//     } 
 //     mobile_keys[8] = virtual_key_add((318 * s), (118 * s), (32 * s), (32 * s), global.lanzar_agarrar) 
 // } 
 // vk_saltos = 1 
@@ -1030669,6 +1030728,9 @@ _inst.gmlvk_movimientos=0;
 // 
 function gml_Object_obj_persistent_Other_13( _inst, _other )
 {
+if ( yyfequal(_inst.gmlvk_saltos,1)) {event_user( _inst , _other , 5 );}
+;
+_inst.gmlvk_pausa=0;
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
 if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
 _inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
@@ -1030681,7 +1030743,11 @@ _inst.gmlmobile_keys = __yy_gml_array_check( _inst.gmlmobile_keys, 3504379110 );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(4)]=virtual_key_add( yyftime(320,__yy_gml_errCheck(_inst.gmls)), yyftime(158,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), global.gmlsaltar );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(5)]=virtual_key_add( yyftime(320,__yy_gml_errCheck(_inst.gmls)), yyftime(30,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), global.gmlsaltar_spin );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(6)]=virtual_key_add( yyftime(256,__yy_gml_errCheck(_inst.gmls)), yyftime(158,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), global.gmllanzar_agarrar );
-if ( yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009))) {_inst.gmlmobile_keys[__yy_gml_array_check_index_set(7)]=virtual_key_add( yyftime(336,__yy_gml_errCheck(_inst.gmls)), yyftime(0,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), 13 );}
+if ( (yyGetBool(yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009)))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002))))) {{
+_inst.gmlmobile_keys[__yy_gml_array_check_index_set(7)]=virtual_key_add( yyftime(336,__yy_gml_errCheck(_inst.gmls)), yyftime(0,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), 13 );
+_inst.gmlvk_pausa=1;
+}
+;}
 ;
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(8)]=virtual_key_add( yyftime(320,__yy_gml_errCheck(_inst.gmls)), yyftime(94,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), 17 );
 }
@@ -1030691,7 +1030757,11 @@ _inst.gmlmobile_keys = __yy_gml_array_check( _inst.gmlmobile_keys, 3504379110 );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(4)]=virtual_key_add( yyftime(300,__yy_gml_errCheck(_inst.gmls)), yyftime(158,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), global.gmlsaltar );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(5)]=virtual_key_add( yyftime(340,__yy_gml_errCheck(_inst.gmls)), yyftime(176,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), global.gmlsaltar_spin );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(6)]=virtual_key_add( yyftime(337,__yy_gml_errCheck(_inst.gmls)), yyftime(35,__yy_gml_errCheck(_inst.gmls)), yyftime(36,__yy_gml_errCheck(_inst.gmls)), yyftime(51,__yy_gml_errCheck(_inst.gmls)), global.gmllanzar_agarrar );
-if ( yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009))) {_inst.gmlmobile_keys[__yy_gml_array_check_index_set(7)]=virtual_key_add( yyftime(184,__yy_gml_errCheck(_inst.gmls)), yyftime(193,__yy_gml_errCheck(_inst.gmls)), yyftime(16,__yy_gml_errCheck(_inst.gmls)), yyftime(16,__yy_gml_errCheck(_inst.gmls)), 13 );}
+if ( (yyGetBool(yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009)))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002))))) {{
+_inst.gmlmobile_keys[__yy_gml_array_check_index_set(7)]=virtual_key_add( yyftime(184,__yy_gml_errCheck(_inst.gmls)), yyftime(193,__yy_gml_errCheck(_inst.gmls)), yyftime(16,__yy_gml_errCheck(_inst.gmls)), yyftime(16,__yy_gml_errCheck(_inst.gmls)), 13 );
+_inst.gmlvk_pausa=1;
+}
+;}
 ;
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(8)]=virtual_key_add( yyftime(318,__yy_gml_errCheck(_inst.gmls)), yyftime(118,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), global.gmllanzar_agarrar );
 }
@@ -1030700,6 +1030770,9 @@ _inst.gmlvk_saltos=1;
 }
 
 // #####################################################################################################
+// // Si ya estaban puestos se quitan antes, para no dejar botones invisibles repetidos 
+// if (vk_movimientos == 1) 
+//     event_user(4) 
 // s = (filter + 1) 
 // // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
 // if IS_WEB 
@@ -1030726,6 +1030799,8 @@ _inst.gmlvk_saltos=1;
 // 
 function gml_Object_obj_persistent_Other_12( _inst, _other )
 {
+if ( yyfequal(_inst.gmlvk_movimientos,1)) {event_user( _inst , _other , 4 );}
+;
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
 if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
 _inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
@@ -1031420,7 +1031495,7 @@ if ( yyfgreaterequal(g_pBuiltIn.fps,60)) {draw_text_colour( 2, 2, string_hash_to
 //             draw_sprite_ext(spr_key_br_sm4j, 1, (camera_get_view_x(view_get_camera(0)) + 320), (camera_get_view_y(view_get_camera(0)) + 94), 1, 1, 0, c_white, 0.2) 
 //         else 
 //             draw_sprite_ext(spr_key_br_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 320), (camera_get_view_y(view_get_camera(0)) + 94), 1, 1, 0, c_white, 0.2) 
-//         if (room != rm_editor) 
+//         if (vk_pausa == 1) 
 //             draw_sprite_ext(spr_key_p_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 336), camera_get_view_y(view_get_camera(0)), 1, 1, 0, c_white, 0.2) 
 //     } 
 //     else 
@@ -1031437,7 +1031512,7 @@ if ( yyfgreaterequal(g_pBuiltIn.fps,60)) {draw_text_colour( 2, 2, string_hash_to
 //             draw_sprite_ext(spr_nkey_b, 1, (camera_get_view_x(view_get_camera(0)) + 337), (camera_get_view_y(view_get_camera(0)) + 51), 1, 1, 0, c_white, 0.2) 
 //         else 
 //             draw_sprite_ext(spr_nkey_b, 0, (camera_get_view_x(view_get_camera(0)) + 337), (camera_get_view_y(view_get_camera(0)) + 51), 1, 1, 0, c_white, 0.2) 
-//         if (room != rm_editor) 
+//         if (vk_pausa == 1) 
 //             draw_sprite_ext(spr_nkey_pause, 0, (camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 193), 1, 1, 0, c_white, 0.2) 
 //     } 
 // } 
@@ -1031489,7 +1031564,7 @@ if ( (yyGetBool(keyboard_check( global.gmllanzar_agarrar ))) || (yyGetBool(yyfeq
  else {draw_sprite_ext( _inst , YYASSET_REF(0x01000383), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),256), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),158), 1, 1, 0, 16777215, 0.2 );};
 if ( yyfequal(global.gmlkey_br,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x0100037B), 1, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),320), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),94), 1, 1, 0, 16777215, 0.2 );}
  else {draw_sprite_ext( _inst , YYASSET_REF(0x0100037B), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),320), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),94), 1, 1, 0, 16777215, 0.2 );};
-if ( yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009))) {draw_sprite_ext( _inst , YYASSET_REF(0x0100037D), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),336), camera_get_view_y( view_get_camera( 0 ) ), 1, 1, 0, 16777215, 0.2 );}
+if ( yyfequal(_inst.gmlvk_pausa,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x0100037D), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),336), camera_get_view_y( view_get_camera( 0 ) ), 1, 1, 0, 16777215, 0.2 );}
 ;
 }
 ;}
@@ -1031500,7 +1031575,7 @@ if ( yyGetBool(keyboard_check( global.gmlsaltar_spin ))) {draw_sprite_ext( _inst
  else {draw_sprite_ext( _inst , YYASSET_REF(0x010004CE), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),340), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),182), 1, 1, 0, 16777215, 0.2 );};
 if ( yyGetBool(keyboard_check( global.gmllanzar_agarrar ))) {draw_sprite_ext( _inst , YYASSET_REF(0x010004CC), 1, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),337), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),51), 1, 1, 0, 16777215, 0.2 );}
  else {draw_sprite_ext( _inst , YYASSET_REF(0x010004CC), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),337), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),51), 1, 1, 0, 16777215, 0.2 );};
-if ( yyfnotequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009))) {draw_sprite_ext( _inst , YYASSET_REF(0x010004CD), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),184), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),193), 1, 1, 0, 16777215, 0.2 );}
+if ( yyfequal(_inst.gmlvk_pausa,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x010004CD), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),184), yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),193), 1, 1, 0, 16777215, 0.2 );}
 ;
 }
 ;};
