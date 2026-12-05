@@ -1,3 +1,7 @@
+// Si ya estaban puestos se quitan antes, para no dejar botones invisibles repetidos
+if (vk_saltos == 1)
+    event_user(5)
+vk_pausa = 0
 s = (filter + 1)
 // En la web el juego se ajusta al navegador: los botones van a la escala real de la página
 if IS_WEB
@@ -13,8 +17,12 @@ if (global.sm4j_style == 1)
     mobile_keys[4] = virtual_key_add((320 * s), (158 * s), (64 * s), (64 * s), global.saltar)
     mobile_keys[5] = virtual_key_add((320 * s), (30 * s), (64 * s), (64 * s), global.saltar_spin)
     mobile_keys[6] = virtual_key_add((256 * s), (158 * s), (64 * s), (64 * s), global.lanzar_agarrar)
-    if (room != rm_editor)
+    // La pausa no funciona ni en el editor ni en la pantalla de inicio
+    if (room != rm_editor && room != rm_title)
+    {
         mobile_keys[7] = virtual_key_add((336 * s), (0 * s), (32 * s), (32 * s), 13)
+        vk_pausa = 1
+    }
     mobile_keys[8] = virtual_key_add((320 * s), (94 * s), (64 * s), (64 * s), 17)
 }
 else
@@ -22,8 +30,12 @@ else
     mobile_keys[4] = virtual_key_add((300 * s), (158 * s), (32 * s), (32 * s), global.saltar)
     mobile_keys[5] = virtual_key_add((340 * s), (176 * s), (32 * s), (32 * s), global.saltar_spin)
     mobile_keys[6] = virtual_key_add((337 * s), (35 * s), (36 * s), (51 * s), global.lanzar_agarrar)
-    if (room != rm_editor)
+    // La pausa no funciona ni en el editor ni en la pantalla de inicio
+    if (room != rm_editor && room != rm_title)
+    {
         mobile_keys[7] = virtual_key_add((184 * s), (193 * s), (16 * s), (16 * s), 13)
+        vk_pausa = 1
+    }
     mobile_keys[8] = virtual_key_add((318 * s), (118 * s), (32 * s), (32 * s), global.lanzar_agarrar)
 }
 vk_saltos = 1

@@ -9,6 +9,25 @@ if IS_WEB
         if (_sal == 1) { event_user(5); event_user(3) }
     }
 }
+// Los botones táctiles solo se ven mientras se juega (como en la APK): fuera de un nivel, editando,
+// en el menú de pausa o con los controles táctiles desactivados se quitan
+if (modo_android == 1 && (vk_movimientos == 1 || vk_saltos == 1))
+{
+    var _jugando = (global.controles_tactiles == 1 && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0
+        && (room == rm_title || room == rm_editor || room == rm_guardabot_play) && !instance_exists(obj_menu_pausa))
+    if (!_jugando)
+    {
+        event_user(4)
+        event_user(5)
+    }
+}
+// En la pantalla de inicio se puede mover a Mario: si al llegar no se pusieron los botones, se ponen
+else if (modo_android == 1 && global.controles_tactiles == 1 && room == rm_title && instance_exists(obj_mario)
+    && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0 && !instance_exists(obj_menu_pausa))
+{
+    event_user(2)
+    event_user(3)
+}
 if (global.pp == 0)
 {
 	if global.controller == 1{

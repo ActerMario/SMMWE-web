@@ -78,6 +78,7 @@ global.condiciones_count = 0
 global.controller = 1
 vk_movimientos = 0
 vk_saltos = 0
+vk_pausa = 0    // el botón de pausa táctil está puesto
 vk_ancho = 0   // ancho de la ventana con el que se colocaron los botones táctiles (web)
 // En la web, desde un móvil o tableta también se usan los controles táctiles (como en la APK)
 if (os_type == os_android || (IS_WEB && web_es_tactil() == 1)){

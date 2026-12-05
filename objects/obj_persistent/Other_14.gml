@@ -1,3 +1,5 @@
+if (vk_movimientos == 0)
+    exit
 virtual_key_delete(mobile_keys[0])
 virtual_key_delete(mobile_keys[1])
 virtual_key_delete(mobile_keys[2])

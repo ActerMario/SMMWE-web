@@ -58,7 +58,7 @@ if (vk_saltos == 1)
             draw_sprite_ext(spr_key_br_sm4j, 1, (camera_get_view_x(view_get_camera(0)) + 320), (camera_get_view_y(view_get_camera(0)) + 94), 1, 1, 0, c_white, 0.2)
         else
             draw_sprite_ext(spr_key_br_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 320), (camera_get_view_y(view_get_camera(0)) + 94), 1, 1, 0, c_white, 0.2)
-        if (room != rm_editor)
+        if (vk_pausa == 1)
             draw_sprite_ext(spr_key_p_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 336), camera_get_view_y(view_get_camera(0)), 1, 1, 0, c_white, 0.2)
     }
     else
@@ -75,7 +75,7 @@ if (vk_saltos == 1)
             draw_sprite_ext(spr_nkey_b, 1, (camera_get_view_x(view_get_camera(0)) + 337), (camera_get_view_y(view_get_camera(0)) + 51), 1, 1, 0, c_white, 0.2)
         else
             draw_sprite_ext(spr_nkey_b, 0, (camera_get_view_x(view_get_camera(0)) + 337), (camera_get_view_y(view_get_camera(0)) + 51), 1, 1, 0, c_white, 0.2)
-        if (room != rm_editor)
+        if (vk_pausa == 1)
             draw_sprite_ext(spr_nkey_pause, 0, (camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 193), 1, 1, 0, c_white, 0.2)
     }
 }

@@ -1,3 +1,6 @@
+// Si ya estaban puestos se quitan antes, para no dejar botones invisibles repetidos
+if (vk_movimientos == 1)
+    event_user(4)
 s = (filter + 1)
 // En la web el juego se ajusta al navegador: los botones van a la escala real de la página
 if IS_WEB
