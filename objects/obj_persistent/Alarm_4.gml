@@ -29,6 +29,12 @@ else
     instance_create(0, 0, obj_login_control)
     instance_create(149, 138, obj_btn_invitado)
     instance_create(123, 138, obj_btn_iniciar)
+    // GitHub (código fuente de la versión web) antes de Facebook, Discord, YouTube y Twitter
+    with (instance_create(264, 185, obj_btn_social))
+    {
+        image_index = 4
+        link = CODIGO_FUENTE_URL
+    }
     instance_create(286, 185, obj_btn_social)
     with (instance_create(308, 185, obj_btn_social))
     {
