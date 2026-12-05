@@ -1,5 +1,5 @@
 var castle_index;
-if (obj_levelmanager.editor == 1)
+if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 {
     switch global.apariencia
     {
@@ -108,7 +108,7 @@ for (v = 0; v < size_y; v++)
         draw_sprite_ext(sprite_index, image_index, (x + (h * 16)), (y + (v * 16)), 1, 1, 0, c_white, 1)
     }
 }
-if (obj_levelmanager.editor == 1)
+if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 {
     if (draw_p == 1)
         draw_sprite_ext(spr_move_ground3_move, anim, x, y, 1, 1, 0, c_white, 1)

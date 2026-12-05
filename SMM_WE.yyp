@@ -2285,6 +2285,7 @@
     {"id":{"name":"snd_titlemusic_night","path":"sounds/snd_titlemusic_night/snd_titlemusic_night.yy",},},
     {"id":{"name":"snd_titlemusic_smw","path":"sounds/snd_titlemusic_smw/snd_titlemusic_smw.yy",},},
     {"id":{"name":"snd_titlemusic","path":"sounds/snd_titlemusic/snd_titlemusic.yy",},},
+    {"id":{"name":"snd_titlemusic_navidad","path":"sounds/snd_titlemusic_navidad/snd_titlemusic_navidad.yy",},},
     {"id":{"name":"snd_toad_voice","path":"sounds/snd_toad_voice/snd_toad_voice.yy",},},
     {"id":{"name":"snd_toadette_voice","path":"sounds/snd_toadette_voice/snd_toadette_voice.yy",},},
     {"id":{"name":"snd_trayectoria","path":"sounds/snd_trayectoria/snd_trayectoria.yy",},},

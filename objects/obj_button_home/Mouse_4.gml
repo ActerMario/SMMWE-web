@@ -7,6 +7,7 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
     audio_stop_sound(snd_titlemusic_modern)
     audio_stop_sound(snd_titlemusic_night)
 	audio_stop_sound(snd_titlemusic_smw)
+	audio_stop_sound(snd_titlemusic_navidad)
     audio_stop_sound(snd_super_experto)
     audio_stop_sound(snd_guardabot)
     audio_stop_sound(snd_music_mario_land)

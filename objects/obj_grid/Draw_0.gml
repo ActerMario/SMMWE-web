@@ -1,4 +1,4 @@
-if (obj_levelmanager.editor == 1)
+if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 {
     switch global.bg_level
     {

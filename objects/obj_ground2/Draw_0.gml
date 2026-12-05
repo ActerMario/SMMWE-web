@@ -33,7 +33,7 @@ switch global.apariencia
 }
 
 draw_sprite(arrow, arrow_image, (x + 16), (y - 48))
-if (obj_levelmanager.editor == 1)
+if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 {
     if (draw_p == 1)
         draw_sprite_ext(spr_move_lianas, anim, (x + 96), y, 1, 1, 0, c_white, 1)

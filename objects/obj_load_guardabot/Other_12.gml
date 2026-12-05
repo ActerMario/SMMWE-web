@@ -270,7 +270,10 @@ switch global.bg_level
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
 if (room == rm_title)
 {
-    if ((global.bg_level != "mountain") && (global.modo_noche == 1))
+    // En diciembre suena la música de Navidad del menú, como en SMM:WE 3.5.1
+    if (current_month == 12)
+        obj_levelmanager.levelmusic = snd_titlemusic_navidad
+    else if ((global.bg_level != "mountain") && (global.modo_noche == 1))
         obj_levelmanager.levelmusic = snd_titlemusic_night
     else if (global.apariencia == 3)
         obj_levelmanager.levelmusic = snd_titlemusic_modern

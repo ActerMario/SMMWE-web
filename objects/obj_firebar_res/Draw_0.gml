@@ -1,5 +1,5 @@
 var xExtra, yExtra, xExtra2, yExtra2;
-if (obj_levelmanager.editor == 0)
+if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0))
     exit
 if (drag == 1)
     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1)

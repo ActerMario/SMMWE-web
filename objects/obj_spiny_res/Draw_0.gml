@@ -1,4 +1,4 @@
-if (obj_levelmanager.editor == 0)
+if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0))
     exit
 if (drag == 1)
 {

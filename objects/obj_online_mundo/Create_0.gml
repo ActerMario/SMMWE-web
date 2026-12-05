@@ -211,6 +211,7 @@ audio_stop_sound(snd_titlemusic)
 audio_stop_sound(snd_titlemusic_modern)
 audio_stop_sound(snd_titlemusic_night)
 audio_stop_sound(snd_titlemusic_smw)
+audio_stop_sound(snd_titlemusic_navidad)
 if (!audio_is_playing(snd_super_experto))
     audio_play_sound(snd_super_experto, 99, true)
 

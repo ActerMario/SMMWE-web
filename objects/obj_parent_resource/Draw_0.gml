@@ -1,4 +1,4 @@
-if (obj_levelmanager.editor == 0 || outside_view())
+if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view())
     exit
 if (drag == 1)
     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1)
