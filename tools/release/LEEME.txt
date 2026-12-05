@@ -1,0 +1,24 @@
+﻿SMMWE Web - Super Mario Maker: World Engine en el navegador
+============================================================
+
+Cómo jugar
+----------
+1. Descomprime el .zip en una carpeta.
+2. Haz doble clic en "Iniciar servidor.bat".
+3. Se abrirá el juego en tu navegador (http://localhost:8765).
+4. No cierres la ventana negra mientras juegas. Para apagar el servidor, ciérrala.
+
+Abrir index.html con doble clic no funciona: el juego tiene que cargarse desde un servidor,
+que es lo que hace "Iniciar servidor.bat" (usa PowerShell, que ya viene con Windows).
+
+Si Windows muestra el aviso "Windows protegió su PC", pulsa "Más información" y "Ejecutar de todas formas".
+
+Tus niveles y ajustes se guardan en el navegador. Para no perderlos, juega siempre en el mismo
+navegador y no borres los datos de ese sitio.
+
+El online (Niveles Mundiales, Desafío de Mario Sin Fin, cuentas) necesita conexión a internet.
+
+Código fuente: https://github.com/ActerMario/SMMWE-web (licencia GNU AGPL 3.0)
+
+Esto es un fangame hecho por fans y para fans: no está respaldado por Nintendo. Todas las imágenes,
+músicas y recursos de Mario son propiedad de Nintendo. El proyecto es gratuito y siempre lo será.
