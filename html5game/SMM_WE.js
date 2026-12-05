@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796494020"]
+		jsFiles:["tph_web_import.js?v=1796499040"]
 ,		initfuncs:[]
 }
 ],
@@ -686237,6 +686237,7 @@ momentsKeystore: [
  CollisionEvents: [  ]
  },
 		{			pName: "obj_boomboom_b",  spriteIndex: 347,  visible: true,  parent: 98,  CreateEvent: gml_Object_obj_boomboom_b_Create_0,
+ DestroyEvent: gml_Object_obj_boomboom_b_Destroy_0,
  ObjAlarm3: gml_Object_obj_boomboom_b_Alarm_3,
  ObjAlarm4: gml_Object_obj_boomboom_b_Alarm_4,
  ObjAlarm9: gml_Object_obj_boomboom_b_Alarm_9,
@@ -686253,6 +686254,7 @@ momentsKeystore: [
  CollisionEvents: [  ]
  },
 		{			pName: "obj_boomboom",  spriteIndex: 358,  visible: true,  parent: 105,  CreateEvent: gml_Object_obj_boomboom_Create_0,
+ DestroyEvent: gml_Object_obj_boomboom_Destroy_0,
  ObjAlarm11: gml_Object_obj_boomboom_Alarm_11,
  ObjAlarm10: gml_Object_obj_boomboom_Alarm_10,
  ObjAlarm9: gml_Object_obj_boomboom_Alarm_9,
@@ -725477,7 +725479,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796494020", "SMM_WE_texture_1.png?v=1796494020", "SMM_WE_texture_2.png?v=1796494020", "SMM_WE_texture_3.png?v=1796494020", "SMM_WE_texture_4.png?v=1796494020", "SMM_WE_texture_5.png?v=1796494020", "SMM_WE_texture_6.png?v=1796494020", "SMM_WE_texture_7.png?v=1796494020", "SMM_WE_texture_8.png?v=1796494020", "SMM_WE_texture_9.png?v=1796494020", "SMM_WE_texture_10.png?v=1796494020", "SMM_WE_texture_11.png?v=1796494020", "SMM_WE_texture_12.png?v=1796494020", "SMM_WE_texture_13.png?v=1796494020", "SMM_WE_texture_14.png?v=1796494020", "SMM_WE_texture_15.png?v=1796494020", "SMM_WE_texture_16.png?v=1796494020"],
+	Textures: ["SMM_WE_texture_0.png?v=1796499040", "SMM_WE_texture_1.png?v=1796499040", "SMM_WE_texture_2.png?v=1796499040", "SMM_WE_texture_3.png?v=1796499040", "SMM_WE_texture_4.png?v=1796499040", "SMM_WE_texture_5.png?v=1796499040", "SMM_WE_texture_6.png?v=1796499040", "SMM_WE_texture_7.png?v=1796499040", "SMM_WE_texture_8.png?v=1796499040", "SMM_WE_texture_9.png?v=1796499040", "SMM_WE_texture_10.png?v=1796499040", "SMM_WE_texture_11.png?v=1796499040", "SMM_WE_texture_12.png?v=1796499040", "SMM_WE_texture_13.png?v=1796499040", "SMM_WE_texture_14.png?v=1796499040", "SMM_WE_texture_15.png?v=1796499040", "SMM_WE_texture_16.png?v=1796499040"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725566,7 +725568,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796494019
+		tm : 1796499039
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -830864,6 +830866,17 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=240;
 }
 
 // #####################################################################################################
+// /// @description Al desaparecer (derrotado), que no se quede sonando ningún paso
+// audio_stop_sound(snd_boomboom_step1)
+// audio_stop_sound(snd_boomboom_step2)
+// 
+function gml_Object_obj_boomboom_b_Destroy_0( _inst, _other )
+{
+audio_stop_sound( YYASSET_REF(0x02000016) );
+audio_stop_sound( YYASSET_REF(0x02000017) );
+}
+
+// #####################################################################################################
 // if (increment == 1) 
 // { 
 //     ready = 1 
@@ -831052,7 +831065,8 @@ _inst.alarm[__yy_gml_array_check_index_set(11)]=5;};
 //         } 
 // } 
 //  
-// if (global.apariencia == 2 && hspeed != 0 && vspeed == 0) 
+// // Pasos solo mientras anda: derrotado (o herido) ya no suenan
+// if (global.apariencia == 2 && hspeed != 0 && vspeed == 0 && sprite_index == s_boomboom && stomp != -1) 
 // { 
 //     switch increment 
 //     { 
@@ -831109,7 +831123,7 @@ if ( yyfless(abs( _inst.hspeed ),0.3)) {_inst.hspeed=0;}
 }
 }
 ;
-if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfnotequal(_inst.hspeed,0))) && (yyGetBool(yyfequal(_inst.vspeed,0)))) {{
+if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfnotequal(_inst.hspeed,0))) && (yyGetBool(yyfequal(_inst.vspeed,0))) && (yyGetBool(yyfequal(_inst.sprite_index,_inst.gmls_boomboom))) && (yyGetBool(yyfnotequal(_inst.gmlstomp,(-1))))) {{
 var ___sw2698___ = _inst.gmlincrement; 
 var ___swc2699___ = -1;
 if (yyCompareVal(___sw2698___,1,g_GMLMathEpsilon, false)==0) {
@@ -831475,6 +831489,17 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=240;
 }
 
 // #####################################################################################################
+// /// @description Al desaparecer (derrotado), que no se quede sonando ningún paso
+// audio_stop_sound(snd_boomboom_step1)
+// audio_stop_sound(snd_boomboom_step2)
+// 
+function gml_Object_obj_boomboom_Destroy_0( _inst, _other )
+{
+audio_stop_sound( YYASSET_REF(0x02000016) );
+audio_stop_sound( YYASSET_REF(0x02000017) );
+}
+
+// #####################################################################################################
 // if (hspeed != 0) 
 // { 
 //     image_speed = (0.2 * increment) 
@@ -831690,7 +831715,8 @@ event_user( _inst , _other , 7 );
 //         } 
 // } 
 //  
-// if (global.apariencia == 2 && hspeed != 0 && vspeed == 0) 
+// // Pasos solo mientras anda: derrotado (o herido) ya no suenan
+// if (global.apariencia == 2 && hspeed != 0 && vspeed == 0 && sprite_index == s_boomboom && stomp != -1) 
 // { 
 //     switch increment 
 //     { 
@@ -831747,7 +831773,7 @@ if ( yyfless(abs( _inst.hspeed ),0.15)) {_inst.hspeed=0;}
 }
 }
 ;
-if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfnotequal(_inst.hspeed,0))) && (yyGetBool(yyfequal(_inst.vspeed,0)))) {{
+if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfnotequal(_inst.hspeed,0))) && (yyGetBool(yyfequal(_inst.vspeed,0))) && (yyGetBool(yyfequal(_inst.sprite_index,_inst.gmls_boomboom))) && (yyGetBool(yyfnotequal(_inst.gmlstomp,(-1))))) {{
 var ___sw2714___ = _inst.gmlincrement; 
 var ___swc2715___ = -1;
 if (yyCompareVal(___sw2714___,1,g_GMLMathEpsilon, false)==0) {
@@ -1029540,7 +1029566,7 @@ _inst.image_speed=0.5;
 // global.levelmusic = snd_gameover 
 // global.drez = "2559F35097-2021" 
 // global.ctor = "2026 | SMMWE WEB" //  
-// global.ver = "V1.0.0" 
+// global.ver = "V1.0.3"   // versión de la web (la del último release) 
 // global.descver = "OpenWE | Build ver. 1.0.0 - 11012024" 
 // global.wdigits_SMB = font_add_sprite_ext(spr_SMB_numbers, "0123456789", 0, 0) 
 // global.wdigits_SMB3 = font_add_sprite_ext(spr_SMB3_numbers, "0123456789", 0, 0) 
@@ -1029726,7 +1029752,7 @@ global.gmlfont_google=font_add( "fontcjk.ttf", 12, 0, 0, 32, 128 );
 global.gmllevelmusic=YYASSET_REF(0x02000079);
 global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
-global.gmlver="V1.0.0";
+global.gmlver="V1.0.3";
 global.gmldescver="OpenWE | Build ver. 1.0.0 - 11012024";
 global.gmlwdigits_SMB=font_add_sprite_ext( YYASSET_REF(0x01000B7B), "0123456789", 0, 0 );
 global.gmlwdigits_SMB3=font_add_sprite_ext( YYASSET_REF(0x01000F20), "0123456789", 0, 0 );
@@ -1092176,6 +1092202,9 @@ _inst.gmlcont = (_inst.gmlcont instanceof Long ? _inst.gmlcont.add(1) : ++_inst.
 
 // #####################################################################################################
 // draw_sprite(spr_letters_super, dark, (camera_get_view_x(view_get_camera(0)) + 96), ((camera_get_view_y(view_get_camera(0)) + 36) + anim[11])) 
+// // En diciembre, gorro de Papá Noel sobre la "S" de SUPER (se mueve con la letra) 
+// if (current_month == 12) 
+//     draw_sprite(spr_gorro_navidad, 0, (camera_get_view_x(view_get_camera(0)) + 89), ((camera_get_view_y(view_get_camera(0)) + 27) + anim[11])) 
 // draw_sprite(sprite, 0, (camera_get_view_x(view_get_camera(0)) + 96), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[10])) 
 // draw_sprite(sprite, 1, (camera_get_view_x(view_get_camera(0)) + 119), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[9])) 
 // draw_sprite(sprite, 2, (camera_get_view_x(view_get_camera(0)) + 138), ((camera_get_view_y(view_get_camera(0)) + 57) + anim[8])) 
@@ -1092205,6 +1092234,8 @@ _inst.gmlcont = (_inst.gmlcont instanceof Long ? _inst.gmlcont.add(1) : ++_inst.
 function gml_Object_obj_title_controller_Draw_0( _inst, _other )
 {
 draw_sprite( _inst , YYASSET_REF(0x010003A6), _inst.gmldark, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),96), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),36)),__yy_gml_errCheck(_inst.gmlanim[__yy_gml_array_check_index(11, _inst.gmlanim)])) );
+if ( yyfequal(g_pBuiltIn.get_current_month(),12)) {draw_sprite( _inst , YYASSET_REF(0x01000450), 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),89), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),27)),__yy_gml_errCheck(_inst.gmlanim[__yy_gml_array_check_index(11, _inst.gmlanim)])) );}
+;
 draw_sprite( _inst , _inst.gmlsprite, 0, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),96), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),57)),__yy_gml_errCheck(_inst.gmlanim[__yy_gml_array_check_index(10, _inst.gmlanim)])) );
 draw_sprite( _inst , _inst.gmlsprite, 1, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),119), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),57)),__yy_gml_errCheck(_inst.gmlanim[__yy_gml_array_check_index(9, _inst.gmlanim)])) );
 draw_sprite( _inst , _inst.gmlsprite, 2, yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),138), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),57)),__yy_gml_errCheck(_inst.gmlanim[__yy_gml_array_check_index(8, _inst.gmlanim)])) );
