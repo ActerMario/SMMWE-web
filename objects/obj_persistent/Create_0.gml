@@ -137,7 +137,7 @@ else
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V1.0.3"   // versión de la web (la del último release)
+global.ver = "V1.0.4"   // versión de la web (la del último release)
 global.descver = "OpenWE | Build ver. 1.0.0 - 11012024"
 global.wdigits_SMB = font_add_sprite_ext(spr_SMB_numbers, "0123456789", 0, 0)
 global.wdigits_SMB3 = font_add_sprite_ext(spr_SMB3_numbers, "0123456789", 0, 0)
