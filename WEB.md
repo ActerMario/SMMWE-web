@@ -27,5 +27,5 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 ## Limitaciones conocidas
 
 - Los niveles viven en el navegador: borrar los datos del sitio los elimina (se pueden importar `.swe` desde Guardabot).
-- El online (Niveles Mundiales, Desafío de Mario Sin Fin, cuentas y panel `/admin`) está en `online-server/`.
+- El online (Niveles Mundiales, Desafío de Mario Sin Fin y cuentas) está en `online-server/`.
 - Textos en chino: solo están los caracteres que ya usa el juego.

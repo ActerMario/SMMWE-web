@@ -22,10 +22,6 @@ SMM:WE 3.5.1, con su propio servidor online.
   - Hay récords por dificultad.
 - **Cuentas** con usuario y contraseña. Tras 5 intentos fallidos de inicio de sesión hay que esperar
   5 minutos.
-- **Panel de administración** en `/admin`, con el mismo estilo pixelado del juego:
-  - Resumen del online.
-  - Gestión de niveles, con la estrella de Prometedor y la opción de borrarlos.
-  - Reportes y usuarios, con bloqueo y administradores.
 
 ## Estructura
 
@@ -101,16 +97,6 @@ Está en `online-server/` y funciona en el plan gratuito de Cloudflare.
    ```
 
 La dirección del servidor que usa el juego está en `scripts/scr_online/scr_online.gml` (`ONLINE_URL`).
-
-Para que una cuenta pueda entrar en el panel `/admin`, márcala como administradora una vez desde la base
-de datos. Después, desde el propio panel, ya puedes hacer administradoras a otras cuentas.
-
-```bash
-npx wrangler d1 execute smmwe --remote --command "UPDATE users SET is_admin = 1 WHERE username = 'TU_USUARIO'"
-```
-
-Para regenerar los sprites y la fuente del panel a partir de los del juego, usa
-`python tools/gen_admin_assets.py` (desde `online-server/`).
 
 ## Créditos
 
