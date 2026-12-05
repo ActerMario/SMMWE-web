@@ -31,6 +31,8 @@ body {
   image-rendering: pixelated; -webkit-font-smoothing: none; font-smooth: never; min-height: 100vh;
 }
 img, .spr { image-rendering: pixelated; }
+/* El cursor del juego (spr_cursor_* del personaje de la cuenta) en toda la página */
+*, *::before, *::after { cursor: var(--cursor, auto) !important; }
 .spr { display: inline-block; background-repeat: no-repeat; vertical-align: middle; flex: none; }
 /* Recorte de esquinas de un píxel, como los botones y fichas del juego */
 .px { clip-path: polygon(0 var(--e), var(--e) var(--e), var(--e) 0, calc(100% - var(--e)) 0, calc(100% - var(--e)) var(--e), 100% var(--e), 100% calc(100% - var(--e)), calc(100% - var(--e)) calc(100% - var(--e)), calc(100% - var(--e)) 100%, var(--e) 100%, var(--e) calc(100% - var(--e)), 0 calc(100% - var(--e))); }
@@ -232,7 +234,7 @@ async function api(path, method = "GET", body) {
 }
 
 function salir(motivo) {
-  token = ""; ponerIcono(false);
+  token = ""; ponerIcono(false); ponerCursor(0);
   ["tabs", "salir", "resumen", "niveles", "reportes", "usuarios"].forEach((i) => $(i).classList.add("hidden"));
   $("login").classList.remove("hidden"); $("quien").textContent = "";
   $("perfil").classList.add("hidden"); $("perfil-robot").classList.remove("hidden");
@@ -426,10 +428,16 @@ function ponerIcono(conSesion) {
 ponerIcono(false);
 
 // Cambia el personaje del perfil y del icono (con el rebote) si es distinto del que hay
+function ponerCursor(n) {
+  // Origen del sprite (4,4) dibujado en mouse - 1, al doble: la punta está en (10,10)
+  document.documentElement.style.setProperty("--cursor", "url(" + S.cursores[n] + ") 10 10, auto");
+}
+ponerCursor(0);
 function ponerPersonaje(n) {
   n = Math.max(0, Math.min(3, n | 0));
   if (n === personaje) return;
   personaje = n;
+  ponerCursor(n);
   $("perfil").style.backgroundPosition = (-n * 52) + "px 0, 0 0";
   $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
   ponerIcono(true);

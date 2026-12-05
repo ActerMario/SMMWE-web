@@ -29,6 +29,12 @@ for n in SPRITES:
     for i, im in enumerate(f): tira.paste(im, (i * w, 0))
     out[n] = {"w": w, "h": h, "n": len(f), "src": png64(tira)}
 
+# Cursores del juego (spr_cursor_*: fotograma 0, origen 4,4; se dibuja en mouse - 1) al doble, como PNG para CSS
+out["cursores"] = []
+for n in ["spr_cursor_mario", "spr_cursor_luigi", "spr_cursor_toad", "spr_cursor_toadette"]:
+    im = frames(n)[0]
+    out["cursores"].append(png64(im.resize((im.width * 2, im.height * 2), Image.NEAREST)))
+
 fuente = TTFont(f"{RAIZ}datafiles/fontcjk.ttf")
 op = subset.Options(); op.flavor = None; op.layout_features = []
 s = subset.Subsetter(op)
