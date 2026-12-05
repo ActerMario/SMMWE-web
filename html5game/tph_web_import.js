@@ -223,3 +223,13 @@ function web_open_url(url) {
 		return existe;
 	};
 })();
+
+// ---------------------------------------------------------------------------------------------
+// ¿Se está jugando en un móvil o tableta (pantalla táctil sin ratón)? Activa los controles táctiles.
+function web_es_tactil() {
+	try {
+		var tactil = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+		var grueso = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+		return (tactil && grueso) ? 1 : 0;
+	} catch (e) { return 0; }
+}

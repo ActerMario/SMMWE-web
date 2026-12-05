@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796499204"]
+		jsFiles:["tph_web_import.js?v=1796499565"]
 ,		initfuncs:[]
 }
 ],
@@ -725479,7 +725479,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796499204", "SMM_WE_texture_1.png?v=1796499204", "SMM_WE_texture_2.png?v=1796499204", "SMM_WE_texture_3.png?v=1796499204", "SMM_WE_texture_4.png?v=1796499204", "SMM_WE_texture_5.png?v=1796499204", "SMM_WE_texture_6.png?v=1796499204", "SMM_WE_texture_7.png?v=1796499204", "SMM_WE_texture_8.png?v=1796499204", "SMM_WE_texture_9.png?v=1796499204", "SMM_WE_texture_10.png?v=1796499204", "SMM_WE_texture_11.png?v=1796499204", "SMM_WE_texture_12.png?v=1796499204", "SMM_WE_texture_13.png?v=1796499204", "SMM_WE_texture_14.png?v=1796499204", "SMM_WE_texture_15.png?v=1796499204", "SMM_WE_texture_16.png?v=1796499204"],
+	Textures: ["SMM_WE_texture_0.png?v=1796499565", "SMM_WE_texture_1.png?v=1796499565", "SMM_WE_texture_2.png?v=1796499565", "SMM_WE_texture_3.png?v=1796499565", "SMM_WE_texture_4.png?v=1796499565", "SMM_WE_texture_5.png?v=1796499565", "SMM_WE_texture_6.png?v=1796499565", "SMM_WE_texture_7.png?v=1796499565", "SMM_WE_texture_8.png?v=1796499565", "SMM_WE_texture_9.png?v=1796499565", "SMM_WE_texture_10.png?v=1796499565", "SMM_WE_texture_11.png?v=1796499565", "SMM_WE_texture_12.png?v=1796499565", "SMM_WE_texture_13.png?v=1796499565", "SMM_WE_texture_14.png?v=1796499565", "SMM_WE_texture_15.png?v=1796499565", "SMM_WE_texture_16.png?v=1796499565"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725568,7 +725568,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796499203
+		tm : 1796499564
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -887887,7 +887887,7 @@ draw_sprite( _inst , _inst.gmlspr_SMB2_crystalorbplatform, _inst.gmlindex_soport
 }
 
 // #####################################################################################################
-// if (os_type == os_android) 
+// if (os_type == os_android || obj_persistent.modo_android == 1) 
 //     visible = false	 
 // switch global.jugador 
 // { 
@@ -887940,7 +887940,7 @@ draw_sprite( _inst , _inst.gmlspr_SMB2_crystalorbplatform, _inst.gmlindex_soport
 // 
 function gml_Object_obj_cursor_Create_0( _inst, _other )
 {
-if ( yyfequal(g_pBuiltIn.get_os_type(),4)) {_inst.visible=false;}
+if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1)))) {_inst.visible=false;}
 ;
 var ___sw3426___ = global.gmljugador; 
 var ___swc3427___ = -1;
@@ -888707,7 +888707,7 @@ if ( yyfequal(__yy__v4258.gmlcan_anim,0)) {__yy__v4258.gmlcan_anim2=1;}
 }
 
 // #####################################################################################################
-// if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0 && os_type != os_android && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1)) 
+// if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0 && os_type != os_android && obj_persistent.modo_android == 0 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1)) 
 // { 
 //     if (global.cursor == 0 && global.editor_activity == 1) 
 //     { 
@@ -888728,7 +888728,7 @@ if ( yyfequal(__yy__v4258.gmlcan_anim,0)) {__yy__v4258.gmlcan_anim2=1;}
 // 
 function gml_Object_obj_cursor_Mouse_51( _inst, _other )
 {
-if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000129) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlzoom,0))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1)))))) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000129) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlzoom,0))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,0))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1)))))) {{
 if ( (yyGetBool(yyfequal(global.gmlcursor,0))) && (yyGetBool(yyfequal(global.gmleditor_activity,1)))) {{
 _inst.gmlfast_clean=1;
 global.gmlcursor=2;
@@ -948813,12 +948813,12 @@ if ( yyfgreaterequal(_inst.gmlalpha,1)) {_inst.gmlalpha=1;}
 }
 
 // #####################################################################################################
-// if (os_type == os_android && omitir == 1) 
+// if ((os_type == os_android || obj_persistent.modo_android == 1) && omitir == 1) 
 //     alarm[1] = 1 
 // 
 function gml_Object_obj_intro_controller_Mouse_53( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(yyfequal(_inst.gmlomitir,1)))) {_inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
+if ( (yyGetBool((yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,1))))) && (yyGetBool(yyfequal(_inst.gmlomitir,1)))) {_inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(1)]=1;}
 ;
 }
@@ -1027364,7 +1027364,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (instance_exists(obj_levelmanager) && os_type != os_android && scr_insideview() && obj_editormanager.expand_open == 0 && obj_levelmanager.editor_sonidos == 0 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0) 
+// if (instance_exists(obj_levelmanager) && os_type != os_android && obj_persistent.modo_android == 0 && scr_insideview() && obj_editormanager.expand_open == 0 && obj_levelmanager.editor_sonidos == 0 && instance_exists(obj_editormanager) && obj_editormanager.zoom == 0) 
 // { 
 //     if (obj_levelmanager.editor == 1) 
 //     { 
@@ -1027376,7 +1027376,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_parent_resource_Mouse_1( _inst, _other )
 {
-if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(gml_Script_scr_insideview( _inst , _other  ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000129) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlzoom,0)))) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,0))) && (yyGetBool(gml_Script_scr_insideview( _inst , _other  ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000129) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlzoom,0)))) {{
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
 if ( yyfequal(global.gmlcursor,2)) {event_user( _inst , _other , 2 );}
 ;
@@ -1027941,7 +1027941,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (instance_exists(obj_levelmanager) && os_type != os_android && obj_levelmanager.editor_sonidos == 1 && obj_editormanager.expand_open == 0) 
+// if (instance_exists(obj_levelmanager) && os_type != os_android && obj_persistent.modo_android == 0 && obj_levelmanager.editor_sonidos == 1 && obj_editormanager.expand_open == 0) 
 // { 
 //     if (obj_levelmanager.editor == 1) 
 //     { 
@@ -1027952,7 +1027952,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_parent_sounds_Mouse_1( _inst, _other )
 {
-if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0)))) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfnotequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000024E)).gmlmodo_android,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0)))) {{
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
 if ( (yyGetBool(yyfequal(global.gmlcursor,2))) && (yyGetBool(yyfequal(global.gmleditor_activity,1)))) {event_user( _inst , _other , 2 );}
 ;
@@ -1029510,7 +1029510,9 @@ _inst.image_speed=0.5;
 // global.controller = 1 
 // vk_movimientos = 0 
 // vk_saltos = 0 
-// if (os_type == os_android){ 
+// vk_ancho = 0   // ancho de la ventana con el que se colocaron los botones táctiles (web) 
+// // En la web, desde un móvil o tableta también se usan los controles táctiles (como en la APK) 
+// if (os_type == os_android || (IS_WEB && web_es_tactil() == 1)){ 
 //     modo_android = 1 
 // 	sleep_tm = 4 
 // } 
@@ -1029699,7 +1029701,8 @@ global.gmlcondiciones_count=0;
 global.gmlcontroller=1;
 _inst.gmlvk_movimientos=0;
 _inst.gmlvk_saltos=0;
-if ( yyfequal(g_pBuiltIn.get_os_type(),4)) {{
+_inst.gmlvk_ancho=0;
+if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) || (yyGetBool((yyGetBool(yyfnotequal(g_pBuiltIn.get_os_browser(),(-1)))) && (yyGetBool(yyfequal(web_es_tactil(  ),1)))))) {{
 _inst.gmlmodo_android=1;
 _inst.gmlsleep_tm=4;
 }
@@ -1030147,7 +1030150,16 @@ display_set_sleep_margin( _inst.gmlsleep_tm );
 
 // #####################################################################################################
 // if IS_WEB 
+// { 
 //     web_fit_window() 
+//     // Si cambia el tamaño de la página (girar el móvil...), se vuelven a colocar los botones táctiles 
+//     if (modo_android == 1 && vk_ancho != window_get_width() && (vk_movimientos == 1 || vk_saltos == 1)) 
+//     { 
+//         var _mov = vk_movimientos, _sal = vk_saltos 
+//         if (_mov == 1) { event_user(4); event_user(2) } 
+//         if (_sal == 1) { event_user(5); event_user(3) } 
+//     } 
+// } 
 // if (global.pp == 0) 
 // { 
 // 	if global.controller == 1{ 
@@ -1030287,7 +1030299,27 @@ display_set_sleep_margin( _inst.gmlsleep_tm );
 // }
 function gml_Object_obj_persistent_Step_0( _inst, _other )
 {
-if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {gml_Script_web_fit_window( _inst , _other  );}
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
+gml_Script_web_fit_window( _inst , _other  );
+if ( (yyGetBool(yyfequal(_inst.gmlmodo_android,1))) && (yyGetBool(yyfnotequal(_inst.gmlvk_ancho,window_get_width(  )))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlvk_movimientos,1))) || (yyGetBool(yyfequal(_inst.gmlvk_saltos,1)))))) {{
+var gml_mov = _inst.gmlvk_movimientos, gml_sal = _inst.gmlvk_saltos;
+if ( yyfequal(gml_mov,1)) {{
+event_user( _inst , _other , 4 );
+event_user( _inst , _other , 2 );
+}
+;}
+;
+if ( yyfequal(gml_sal,1)) {{
+event_user( _inst , _other , 5 );
+event_user( _inst , _other , 3 );
+}
+;}
+;
+}
+;}
+;
+}
+;}
 ;
 if ( yyfequal(global.gmlpp,0)) {{
 if ( yyfequal(global.gmlcontroller,1)) {{
@@ -1030605,6 +1030637,12 @@ _inst.gmlvk_movimientos=0;
 
 // #####################################################################################################
 // s = (filter + 1) 
+// // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
+// if IS_WEB 
+// { 
+//     s = window_get_width() / global.gw 
+//     vk_ancho = window_get_width() 
+// } 
 // if (global.sm4j_style == 1) 
 // { 
 // 	/* 
@@ -1030632,6 +1030670,12 @@ _inst.gmlvk_movimientos=0;
 function gml_Object_obj_persistent_Other_13( _inst, _other )
 {
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
+_inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
+_inst.gmlvk_ancho=window_get_width(  );
+}
+;}
+;
 if ( yyfequal(global.gmlsm4j_style,1)) {{
 _inst.gmlmobile_keys = __yy_gml_array_check( _inst.gmlmobile_keys, 3504379110 );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(4)]=virtual_key_add( yyftime(320,__yy_gml_errCheck(_inst.gmls)), yyftime(158,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), global.gmlsaltar );
@@ -1030657,6 +1030701,12 @@ _inst.gmlvk_saltos=1;
 
 // #####################################################################################################
 // s = (filter + 1) 
+// // En la web el juego se ajusta al navegador: los botones van a la escala real de la página 
+// if IS_WEB 
+// { 
+//     s = window_get_width() / global.gw 
+//     vk_ancho = window_get_width() 
+// } 
 // if (global.sm4j_style == 1) 
 // { 
 //     mobile_keys[0] = virtual_key_add((32 * s), (80 * s), (32 * s), (64 * s), global.arriba) 
@@ -1030677,6 +1030727,12 @@ _inst.gmlvk_saltos=1;
 function gml_Object_obj_persistent_Other_12( _inst, _other )
 {
 _inst.gmls=yyfplus(__yy_gml_errCheck(_inst.gmlfilter),1);
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {{
+_inst.gmls=yyfdivide(__yy_gml_errCheck(window_get_width(  )),__yy_gml_errCheck(global.gmlgw));
+_inst.gmlvk_ancho=window_get_width(  );
+}
+;}
+;
 if ( yyfequal(global.gmlsm4j_style,1)) {{
 _inst.gmlmobile_keys = __yy_gml_array_check( _inst.gmlmobile_keys, 3504379110 );
 _inst.gmlmobile_keys[__yy_gml_array_check_index_set(0)]=virtual_key_add( yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(80,__yy_gml_errCheck(_inst.gmls)), yyftime(32,__yy_gml_errCheck(_inst.gmls)), yyftime(64,__yy_gml_errCheck(_inst.gmls)), global.gmlarriba );
