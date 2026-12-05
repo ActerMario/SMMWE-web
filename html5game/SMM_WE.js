@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796489518"]
+		jsFiles:["tph_web_import.js?v=1796493497"]
 ,		initfuncs:[]
 }
 ],
@@ -8356,6 +8356,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 106.68
+	    },
+	    {
+		pName: "snd_titlemusic_navidad",
+		kind: 1,
+		extension: "",
+		origName: "snd_titlemusic_navidad",
+		effects: 0,
+		volume: 0.6600000262260437,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 49.66
 	    },
 	    {
 		pName: "snd_toad_voice",
@@ -725318,7 +725330,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796489518", "SMM_WE_texture_1.png?v=1796489518", "SMM_WE_texture_2.png?v=1796489518", "SMM_WE_texture_3.png?v=1796489518", "SMM_WE_texture_4.png?v=1796489518", "SMM_WE_texture_5.png?v=1796489518", "SMM_WE_texture_6.png?v=1796489518", "SMM_WE_texture_7.png?v=1796489518", "SMM_WE_texture_8.png?v=1796489518", "SMM_WE_texture_9.png?v=1796489518", "SMM_WE_texture_10.png?v=1796489518", "SMM_WE_texture_11.png?v=1796489518", "SMM_WE_texture_12.png?v=1796489518", "SMM_WE_texture_13.png?v=1796489518", "SMM_WE_texture_14.png?v=1796489518", "SMM_WE_texture_15.png?v=1796489518", "SMM_WE_texture_16.png?v=1796489518"],
+	Textures: ["SMM_WE_texture_0.png?v=1796493497", "SMM_WE_texture_1.png?v=1796493497", "SMM_WE_texture_2.png?v=1796493497", "SMM_WE_texture_3.png?v=1796493497", "SMM_WE_texture_4.png?v=1796493497", "SMM_WE_texture_5.png?v=1796493497", "SMM_WE_texture_6.png?v=1796493497", "SMM_WE_texture_7.png?v=1796493497", "SMM_WE_texture_8.png?v=1796493497", "SMM_WE_texture_9.png?v=1796493497", "SMM_WE_texture_10.png?v=1796493497", "SMM_WE_texture_11.png?v=1796493497", "SMM_WE_texture_12.png?v=1796493497", "SMM_WE_texture_13.png?v=1796493497", "SMM_WE_texture_14.png?v=1796493497", "SMM_WE_texture_15.png?v=1796493497", "SMM_WE_texture_16.png?v=1796493497"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -725407,7 +725419,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796489517
+		tm : 1796493495
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -786799,7 +786811,7 @@ case 1: {
 return YYASSET_REF(0x0200029E);
 }
 case 2: {
-return YYASSET_REF(0x020002BF);
+return YYASSET_REF(0x020002C0);
 }
 case 3: {
 return YYASSET_REF(0x020001AF);
@@ -787555,7 +787567,7 @@ case 1: {
 return YYASSET_REF(0x02000294);
 }
 case 2: {
-return YYASSET_REF(0x020002BE);
+return YYASSET_REF(0x020002BF);
 }
 case 3: {
 return YYASSET_REF(0x02000294);
@@ -787618,7 +787630,7 @@ if ( yyfequal(global.gmlpowerup,(-29))) {return YYASSET_REF(0x02000080);}
 break;
 }
 case 2: {
-return YYASSET_REF(0x020002BE);
+return YYASSET_REF(0x020002BF);
 }
 case 3: {
 return YYASSET_REF(0x02000175);
@@ -799949,7 +799961,7 @@ for( var __yy__v1336 in __yy__v1335 ) {
 {
 if ( (yyGetBool(yyfequal(gml_u,""))) || (yyGetBool(yyfequal(gml_p,"")))) {{
 __yy__v1337.gmlmensaje=gml_Script_tr( __yy__v1337 , _inst , "Escribe usuario y contraseña", "Enter username and password", "Digite usuário e senha", "Inserisci utente e password", "请输入用户名和密码" );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 return;
 }
 ;}
@@ -806799,7 +806811,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -806814,7 +806826,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_arrow_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -813792,7 +813804,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -813823,7 +813835,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_big_pplant_b_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -814048,7 +814060,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -814079,7 +814091,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_big_pplant_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -814559,7 +814571,7 @@ __yy__v1882.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -814574,7 +814586,7 @@ __yy__v1882.gmlnumber=2.1;
 // 
 function gml_Object_obj_billbanzai_red_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -815232,7 +815244,7 @@ __yy__v1900.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -815247,7 +815259,7 @@ __yy__v1900.gmlnumber=2.1;
 // 
 function gml_Object_obj_billbanzai_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -815774,14 +815786,14 @@ audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
 ;}
  else {if ( yyfequal(_inst.gmlhover,4)) {{
 if ( yyfless(_inst.gmlmotivo,0)) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, _inst.gmltxt_elige );
 return;
 }
 ;}
 ;
 if ( !yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_tr( _inst , _other , "Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录" ) );
 return;
 }
@@ -815844,7 +815856,7 @@ instance_destroy( _inst  );
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -817836,7 +817848,7 @@ _inst.gmlfase=2;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 _inst.gmlerror_txt=gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror );
 _inst.gmlfase=3;
 }
@@ -818230,7 +818242,7 @@ event_user( __yy__v1939 , _inst , 7 );}
 room_goto( YYASSET_REF(0x03000002) );
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
 }
 
 // #####################################################################################################
@@ -819065,7 +819077,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -819080,7 +819092,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_block_hidden_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -819350,14 +819362,14 @@ instance_destroy( _inst  );
 
 // #####################################################################################################
 // draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, c_white, 1) 
-// if (sprout != -1 && obj_levelmanager.editor == 1) 
+// if (sprout != -1 && (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_marker_event, 0, x, y) 
 //  
 // 
 function gml_Object_obj_block_hidden_Draw_0( _inst, _other )
 {
 draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );
-if ( (yyGetBool(yyfnotequal(_inst.gmlsprout,(-1)))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000470), 0, _inst.x, _inst.y );}
+if ( (yyGetBool(yyfnotequal(_inst.gmlsprout,(-1)))) && (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))))) {draw_sprite( _inst , YYASSET_REF(0x01000470), 0, _inst.x, _inst.y );}
 ;
 }
 
@@ -821740,7 +821752,7 @@ __yy__v2089.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -821753,7 +821765,7 @@ __yy__v2089.gmlnumber=2.1;
 //     draw_sprite_ext(grid_selected, 0, x, y, 1, 1, 0, c_white, 1)
 function gml_Object_obj_block_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -827992,7 +828004,7 @@ __yy__v2311.gmlnumber=3;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -828014,7 +828026,7 @@ __yy__v2311.gmlnumber=3;
 // 
 function gml_Object_obj_bonybeetle_b_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16), 1, 1, 0, 16777215, 1 );}
@@ -828611,7 +828623,7 @@ __yy__v2323.gmlnumber=3;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -828633,7 +828645,7 @@ __yy__v2323.gmlnumber=3;
 // 
 function gml_Object_obj_bonybeetle_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16), 1, 1, 0, 16777215, 1 );}
@@ -829476,7 +829488,7 @@ _inst.gmlwings=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -829496,7 +829508,7 @@ _inst.gmlwings=0;
 // 
 function gml_Object_obj_boo_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -834567,7 +834579,7 @@ if ( (yyGetBool(yyfnotequal(_inst.gmlstomp,3))) && (yyGetBool(yyfnotequal(_inst.
 if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002AA), 0, false );}
  else {{
 audio_play_sound( YYASSET_REF(0x020002AB), 0, false );
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 }
 ;};
 {
@@ -834602,7 +834614,7 @@ event_user( _inst , _other , 1 );
 if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002AA), 0, false );}
  else {{
 audio_play_sound( YYASSET_REF(0x020002AB), 0, false );
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 }
 ;};
 if ( yyfless(_inst.vspeed,0)) {{
@@ -834710,8 +834722,8 @@ audio_play_sound( YYASSET_REF(0x0200029C), 0, false );
 break;
 }
 case 2: {
-audio_stop_sound( YYASSET_REF(0x020002BA) );
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002BB) );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 break;
 }
 case 3: {
@@ -843618,7 +843630,7 @@ var gml_datos = string_trim( string_delete( gml_r, 1, gml_salto ) );
 if ( yyfnotequal(string_pos( ".swe", string_lower( gml_nombre ) ),yyfminus(__yy_gml_errCheck(string_length( gml_nombre )),3))) {gml_nombre=yyfplus(gml_nombre,".swe");}
 ;
 if ( yyfless(string_length( gml_datos ),41)) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 103 ) );
 return;
 }
@@ -843627,7 +843639,7 @@ return;
 gml_Script_SaveStringToFile( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)), gml_datos );
 if ( yyfequal(gml_Script_LoadJSONFromFile( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)) ),0)) {{
 gml_Script_web_file_delete( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)) );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 103 ) );
 return;
 }
@@ -844488,7 +844500,7 @@ __yy__v2704.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -844519,7 +844531,7 @@ __yy__v2704.gmlnumber=2.1;
 // 
 function gml_Object_obj_bullebill_base_red_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -845971,7 +845983,7 @@ __yy__v2764.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -846002,7 +846014,7 @@ __yy__v2764.gmlnumber=2.1;
 // 
 function gml_Object_obj_bullebill_base_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -848577,8 +848589,8 @@ _inst.gmlc_button=16777215;
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002C0) );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C1) );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 }
 ;};
 }
@@ -849068,6 +849080,7 @@ _inst.gmleffect_hover=1;
 //     audio_stop_sound(snd_titlemusic_modern) 
 //     audio_stop_sound(snd_titlemusic_night) 
 // 	audio_stop_sound(snd_titlemusic_smw) 
+// 	audio_stop_sound(snd_titlemusic_navidad) 
 //     audio_stop_sound(snd_super_experto) 
 //     audio_stop_sound(snd_guardabot) 
 //     audio_stop_sound(snd_music_mario_land) 
@@ -849140,6 +849153,7 @@ audio_stop_sound( YYASSET_REF(0x020002B6) );
 audio_stop_sound( YYASSET_REF(0x020002B3) );
 audio_stop_sound( YYASSET_REF(0x020002B4) );
 audio_stop_sound( YYASSET_REF(0x020002B5) );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
 audio_stop_sound( YYASSET_REF(0x020002AC) );
 audio_stop_sound( YYASSET_REF(0x0200007D) );
 audio_stop_sound( YYASSET_REF(0x020000CB) );
@@ -849582,7 +849596,7 @@ function gml_Object_obj_button_notification_aceptar_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001B1)).gmlnew_texto,""))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001AF)).gmlnew_texto,"")))) {{
-if ( (yyGetBool(yyfequal(global.gmletiqueta1,(-1)))) && (yyGetBool(yyfequal(global.gmletiqueta2,(-1))))) {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmletiqueta1,(-1)))) && (yyGetBool(yyfequal(global.gmletiqueta2,(-1))))) {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x000001DA) ))) {{
 audio_play_sound( YYASSET_REF(0x02000005), 0, false );
 if ( yyGetBool(file_exists( yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001B1)).gmlnew_texto))),".swe") ))) {gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 93 ) );}
@@ -849606,12 +849620,12 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=12;
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001B1)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 94 ) );
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001AF)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 200 ) );
 }
 ;}
@@ -852779,7 +852793,7 @@ ___swc2925___ = 1;
 }
 switch( ___swc2925___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BC), 0, false );
 break;
 }
 case 1: {
@@ -852805,7 +852819,7 @@ ___swc2927___ = 1;
 }
 switch( ___swc2927___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BC), 0, false );
 break;
 }
 case 1: {
@@ -854368,7 +854382,7 @@ __yy__v3061.gmlnumber=3;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -854388,7 +854402,7 @@ __yy__v3061.gmlnumber=3;
 // 
 function gml_Object_obj_buzzybeetle_b_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -855893,7 +855907,7 @@ __yy__v3094.gmls_paracaidas=_inst.gmlparacaidas;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -855918,7 +855932,7 @@ __yy__v3094.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_buzzybeetle_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16), 1, 1, 0, 16777215, 1 );}
@@ -857294,8 +857308,8 @@ function gml_Object_obj_call_mario_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001E8) ))) && (yyGetBool(yyfequal(_inst.gmlpress,1)))) {{
-audio_stop_sound( YYASSET_REF(0x020002B9) );
-audio_play_sound( YYASSET_REF(0x020002B9), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002BA) );
+audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
 _inst.gmlcal_x=yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000000FF)).x),__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )));
 _inst.gmlcal_y=yyfminus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000000FF)).y),16)),__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )));
 {
@@ -857844,7 +857858,7 @@ __yy__v3145.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -857869,7 +857883,7 @@ __yy__v3145.gmlnumber=2.1;
 // 
 function gml_Object_obj_cannon_red_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -858597,7 +858611,7 @@ __yy__v3169.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -858622,7 +858636,7 @@ __yy__v3169.gmlnumber=2.1;
 // 
 function gml_Object_obj_cannon_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -863740,10 +863754,10 @@ instance_destroy( __yy__v3373  );}
 ;
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
 }
 
 // #####################################################################################################
@@ -864378,8 +864392,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x0000013D) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000013D)).gmlactive,0))) && (yyGetBool(yyfequal(_inst.gmldisabled,0)))) {{
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1))))) && (yyGetBool(yyfequal(_inst.gmlobj_draw,YYASSET_REF(0x000002D7)))) && (yyGetBool(yyfequal(instance_number( YYASSET_REF(0x00000254) ),5)))) {{
-audio_stop_sound( YYASSET_REF(0x020002C0) );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C1) );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) || (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor_sonidos,1))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000127) ))))))))) {{
@@ -864434,7 +864448,7 @@ _inst.gmlactive=0;
 ;};
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
 }
 
 // #####################################################################################################
@@ -868136,8 +868150,8 @@ function gml_Object_obj_charginchuck_Other_11( _inst, _other )
 audio_stop_sound( gml_Script_scr_snd_stomp( _inst , _other  ) );
 audio_play_sound( gml_Script_scr_snd_stomp( _inst , _other  ), 0, false );
 if ( yyfequal(global.gmlapariencia,2)) {{
-audio_stop_sound( YYASSET_REF(0x020002BA) );
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002BB) );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 }
 ;}
 ;
@@ -868516,7 +868530,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -868533,7 +868547,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_checkpoint_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -872214,7 +872228,7 @@ __yy__v3649.gmls_contorno_1=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -872255,7 +872269,7 @@ __yy__v3649.gmls_contorno_1=1;
 // 
 function gml_Object_obj_cinta_on_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),__yy_gml_errCheck(_inst.gmlxx))),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),__yy_gml_errCheck(_inst.gmlyy))),16) )),16), _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -872905,7 +872919,7 @@ __yy__v3673.gmls_contorno_1=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -872956,7 +872970,7 @@ __yy__v3673.gmls_contorno_1=0;
 // 
 function gml_Object_obj_cinta_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),__yy_gml_errCheck(_inst.gmlxx))),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),__yy_gml_errCheck(_inst.gmlyy))),16) )),16), _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -876964,7 +876978,7 @@ __yy__v3818.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -876981,7 +876995,7 @@ __yy__v3818.gmlnumber=2.1;
 // 
 function gml_Object_obj_clown_fire_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -877687,7 +877701,7 @@ __yy__v3854.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -877704,7 +877718,7 @@ __yy__v3854.gmlnumber=2.1;
 // 
 function gml_Object_obj_clown_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -878991,8 +879005,8 @@ if ( yyfgreater(_inst.vspeed,0)) {{
 if ( (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x000002D2), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x00000250), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x0000008F), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x0000022C), 1, 0 ))))) {{
 _inst.vspeed=(-0.5);
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020002C6) );
-audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C7) );
+audio_play_sound( YYASSET_REF(0x020002C7), 0, false );
 }
 ;}
 ;
@@ -884049,7 +884063,7 @@ break;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -884067,7 +884081,7 @@ break;
 // 
 function gml_Object_obj_cooligan_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -885306,7 +885320,7 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(global.gmleditor_activity,1))) && (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000105) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000129) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000129)).gmlzoom,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000105)).gmlcont_panel_creator,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000000E) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000023) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001EC) )))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000105)).gmlmove,0)))) {{
 if ( yyfequal(global.gmlplay_lock,0)) {event_user( _inst , _other , 2 );}
- else {audio_play_sound( YYASSET_REF(0x020002C0), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
 }
 ;}
 ;
@@ -893810,14 +893824,14 @@ break;
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_exit_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -894394,14 +894408,14 @@ _inst.SetImageIndexGML( global.gmlapariencia );
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_lock_exit_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -895612,14 +895626,14 @@ __yy__v4633.gmlnumber=7;
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_lock_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -896901,14 +896915,14 @@ __yy__v4726.gmlnumber=7;
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -897040,14 +897054,14 @@ break;
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_switch_exit_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -897870,14 +897884,14 @@ __yy__v4792.gmlnumber=7;
 
 // #####################################################################################################
 // event_inherited() 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 //     draw_sprite(spr_door_symbols, symbol, x_draw, y_draw) 
 //  
 // 
 function gml_Object_obj_door_switch_res_Draw_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {draw_sprite( _inst , YYASSET_REF(0x01000299), _inst.gmlsymbol, _inst.gmlx_draw, _inst.gmly_draw );}
 ;
 }
 
@@ -906068,8 +906082,8 @@ return;
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020002C5) );
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C6) );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 _inst.gmlcolour=0;
 _inst.gmlcolor=0;
 _inst.gmlready=0;
@@ -906145,8 +906159,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {var gmlyosh = YYASSET_REF(0x00000331);}
  else {if ( yyfequal(_inst.gmlcolor,2)) {gmlyosh=YYASSET_REF(0x0000032C);}
 ;};};
 gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),1), yyfplus(__yy_gml_errCheck(_inst.y),16), gmlyosh );
-audio_stop_sound( YYASSET_REF(0x020002C5) );
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C6) );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -916197,7 +916211,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 
 // #####################################################################################################
 // var xExtra, yExtra, xExtra2, yExtra2; 
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -916224,7 +916238,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 function gml_Object_obj_firebar_res_Draw_0( _inst, _other )
 {
 var gmlxExtra, gmlyExtra, gmlxExtra2, gmlyExtra2;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -928263,7 +928277,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 // { 
 //     if instance_exists(obj_ground3) 
 //         draw_sprite_ext(sprite_index, -1, (obj_goalgate.x + 8), (obj_goalgate.y + 9), 1, 1, 0, c_white, 1) 
@@ -928274,7 +928288,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_goalgate_tape_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000018A) ))) {draw_sprite_ext( _inst , _inst.sprite_index, (-1), yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x00000179)).x),8), yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x00000179)).y),9), 1, 1, 0, 16777215, 1 );}
 ;
 }
@@ -929404,7 +929418,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -929421,7 +929435,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_goomba_b_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -930039,7 +930053,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -930056,7 +930070,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_goombrat_b_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -930369,7 +930383,7 @@ _inst.gmlcolor=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 // { 
 //     switch global.bg_level 
 //     { 
@@ -930404,7 +930418,7 @@ _inst.gmlcolor=0;
 // 
 function gml_Object_obj_grid_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {{
 var ___sw3782___ = global.gmlbg_level; 
 var ___swc3783___ = -1;
 if (yyCompareVal(___sw3782___,"underground",g_GMLMathEpsilon, false)==0) {
@@ -931749,7 +931763,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 // } 
 //  
 // draw_sprite(arrow, arrow_image, (x + 16), (y - 48)) 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 // { 
 //     if (draw_p == 1) 
 //         draw_sprite_ext(spr_move_lianas, anim, (x + 96), y, 1, 1, 0, c_white, 1) 
@@ -931807,7 +931821,7 @@ break;
 }
 ;
 draw_sprite( _inst , gmlarrow, _inst.gmlarrow_image, yyfplus(__yy_gml_errCheck(_inst.x),16), yyfminus(__yy_gml_errCheck(_inst.y),48) );
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmldraw_p,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x010004A8), _inst.gmlanim, yyfplus(__yy_gml_errCheck(_inst.x),96), _inst.y, 1, 1, 0, 16777215, 1 );}
  else {draw_sprite_ext( _inst , YYASSET_REF(0x010004A8), 0, yyfplus(__yy_gml_errCheck(_inst.x),96), _inst.y, 1, 1, 0, 16777215, 1 );};
 }
@@ -932115,7 +932129,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 
 // #####################################################################################################
 // var castle_index; 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 // { 
 //     switch global.apariencia 
 //     { 
@@ -932224,7 +932238,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 //         draw_sprite_ext(sprite_index, image_index, (x + (h * 16)), (y + (v * 16)), 1, 1, 0, c_white, 1) 
 //     } 
 // } 
-// if (obj_levelmanager.editor == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)) 
 // { 
 //     if (draw_p == 1) 
 //         draw_sprite_ext(spr_move_ground3_move, anim, x, y, 1, 1, 0, c_white, 1) 
@@ -932235,7 +932249,7 @@ audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
 function gml_Object_obj_ground3_Draw_0( _inst, _other )
 {
 var gmlcastle_index;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {{
 var ___sw3794___ = global.gmlapariencia; 
 var ___swc3795___ = -1;
 if (yyCompareVal(___sw3794___,0,g_GMLMathEpsilon, false)==0) {
@@ -932344,7 +932358,7 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, yyfplus(__yy_gml
 };
 }
 };
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)) {{
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmldraw_p,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x010004A6), _inst.gmlanim, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {draw_sprite_ext( _inst , YYASSET_REF(0x010004A7), 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );};
 }
@@ -932948,7 +932962,7 @@ __yy__v7003.gmlnumber=3;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -932963,7 +932977,7 @@ __yy__v7003.gmlnumber=3;
 // 
 function gml_Object_obj_grrrol_b_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -933923,7 +933937,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -933938,7 +933952,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_grrrol_new_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -934823,7 +934837,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -934838,7 +934852,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_grrrol_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -938997,7 +939011,7 @@ for( var __yy__v7287 in __yy__v7286 ) {
  var __yy__v7288 = __yy__v7286[__yy__v7287];
 {
 if ( yyfless(__yy__v7288.gmlhardness,2)) {{
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 {
 var __yy__v7289 = GetWithArray(gml_Script_instance_create( __yy__v7288 , _inst , yyfdivide(__yy_gml_errCheck(round( yyfplus(__yy_gml_errCheck(__yy__v7288.bbox_left),__yy_gml_errCheck(__yy__v7288.bbox_right)) )),2), yyfminus(__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(round( yyfplus(__yy_gml_errCheck(__yy__v7288.bbox_top),__yy_gml_errCheck(__yy__v7288.bbox_bottom)) )),2)),8), YYASSET_REF(0x000002C9) ) );
 for( var __yy__v7290 in __yy__v7289 ) {
@@ -947439,7 +947453,7 @@ function gml_Object_obj_iname_control2_Other_11( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( _inst.gmlcampo_repetir ))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlcampo_repetir).gmlnew_texto,yyInst(_inst,_other,_inst.gmlcampo_clave).gmlnew_texto)))) {{
 _inst.gmlmensaje=gml_Script_tr( _inst , _other , "Las contraseñas no coinciden", "Passwords do not match", "As senhas não coincidem", "Le password non coincidono", "两次密码不一致" );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 return;
 }
 ;}
@@ -947560,7 +947574,7 @@ if ( yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000001))) {room_goto
 ;}
  else {{
 _inst.gmlmensaje=gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 }
 ;};
 }
@@ -957968,7 +957982,7 @@ __yy__v8005.gmlnumber=3;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // switch global.apariencia 
 // { 
@@ -958001,7 +958015,7 @@ __yy__v8005.gmlnumber=3;
 // 
 function gml_Object_obj_lakitu_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 var ___sw4058___ = global.gmlapariencia; 
 var ___swc4059___ = -1;
@@ -968628,7 +968642,10 @@ gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(yyInst(_i
 // obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic 
 // if (room == rm_title) 
 // { 
-//     if ((global.bg_level != "mountain") && (global.modo_noche == 1)) 
+//     // En diciembre suena la música de Navidad del menú, como en SMM:WE 3.5.1 
+//     if (current_month == 12) 
+//         obj_levelmanager.levelmusic = snd_titlemusic_navidad 
+//     else if ((global.bg_level != "mountain") && (global.modo_noche == 1)) 
 //         obj_levelmanager.levelmusic = snd_titlemusic_night 
 //     else if (global.apariencia == 3) 
 //         obj_levelmanager.levelmusic = snd_titlemusic_modern 
@@ -969091,10 +969108,11 @@ break;
 ;
 yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic_original=yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic;
 if ( yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002))) {{
-if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B4);}
+if ( yyfequal(g_pBuiltIn.get_current_month(),12)) {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B7);}
+ else {if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B4);}
  else {if ( yyfequal(global.gmlapariencia,3)) {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B3);}
  else {if ( yyfequal(global.gmlapariencia,2)) {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B5);}
- else {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B6);};};};
+ else {yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmllevelmusic=YYASSET_REF(0x020002B6);};};};};
 }
 ;}
 ;
@@ -972942,7 +972960,7 @@ gml_Script_scr_toast( _inst , _other , 0, yyfplus(__yy_gml_errCheck(gml_Script_t
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -973190,6 +973208,7 @@ draw_set_color( 16777215 );
 // audio_stop_sound(snd_titlemusic_modern) 
 // audio_stop_sound(snd_titlemusic_night) 
 // audio_stop_sound(snd_titlemusic_smw) 
+// audio_stop_sound(snd_titlemusic_navidad) 
 // if (!audio_is_playing(snd_super_experto)) 
 //     audio_play_sound(snd_super_experto, 99, true) 
 //  
@@ -973319,6 +973338,7 @@ audio_stop_sound( YYASSET_REF(0x020002B6) );
 audio_stop_sound( YYASSET_REF(0x020002B3) );
 audio_stop_sound( YYASSET_REF(0x020002B4) );
 audio_stop_sound( YYASSET_REF(0x020002B5) );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
 if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002AC) ))) {audio_play_sound( YYASSET_REF(0x020002AC), 99, true );}
 ;
 var gml_cual = yyInst(_inst,_other,_inst.gmltxt).gmlcualquiera;
@@ -973344,7 +973364,7 @@ gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _othe
 }
 ;}
 ;
-_inst.gmlpedir_clasif=__yy_method( _inst, gml_Script_anon_40_12586_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlpedir_clasif=__yy_method( _inst, gml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlform_scroll_max=155;
 if ( (yyGetBool(global.gmlsf_activo)) || (yyGetBool((yyGetBool(variable_global_exists( "sf_abrir" ))) && (yyGetBool(global.gmlsf_abrir))))) {{
 global.gmlsf_abrir=0;
@@ -973749,7 +973769,7 @@ _inst.gmlvalor=0;
 }
 }
 
-function gml_Script_anon_40_12586_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 _inst.gmlcargando=true;
 _inst.gmlmensaje="";
@@ -974768,7 +974788,7 @@ if ( yyfequal(_inst.gmlpantalla,"lista")) {__yyg_call_method(_inst.gmlpedir_list
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -974811,7 +974831,7 @@ _inst.gmlpantalla="detalle";
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -974836,7 +974856,7 @@ return;
 ;}
 ;
 _inst.gmlreintentos_datos=0;
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 return;
 }
@@ -999850,13 +999870,13 @@ if ( (yyGetBool(!yyGetBool(gml_libre))) || (yyGetBool(!yyGetBool(mouse_check_but
 ;
 if ( yyfnotequal(_inst.gmlvoto_hover,0)) {{
 if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(string_lower( string( global.gmlauthor ) ),string_lower( global.gmlonline_user ))))) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 return;
 }
 ;}
 ;
 if ( !yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_tr( _inst , _other , "Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录" ) );
 return;
 }
@@ -1005669,7 +1005689,7 @@ __yy__v9633.gmlnumber=7;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, size_y, 0, c_white, 1) 
@@ -1005718,7 +1005738,7 @@ __yy__v9633.gmlnumber=7;
 // 
 function gml_Object_obj_mushroom_platform_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.gmlsize_y, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.gmlsize_y, 0, 16777215, 1 );}
@@ -1010132,7 +1010152,7 @@ __yy__v9756.gmlnumber=7;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1010147,7 +1010167,7 @@ __yy__v9756.gmlnumber=7;
 // 
 function gml_Object_obj_noteblock_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1018421,7 +1018441,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1018436,7 +1018456,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_oneway_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1019661,7 +1019681,7 @@ audio_play_sound( YYASSET_REF(0x0200029A), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x020002BD), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
 break;
 }
 case 3: {
@@ -1027274,7 +1027294,7 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfeq
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1027291,7 +1027311,7 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfeq
 // 
 function gml_Object_obj_parent_resource_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1027899,7 +1027919,7 @@ break;
 case 1: {
 if ( !yyGetBool(_inst.gmlbloqueado)) {{
 _inst.SetImageIndexGML( 1 );
-audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BC), 0, false );
 _inst.gmlc_button=16777215;
 }
 ;}
@@ -1027988,7 +1028008,7 @@ if ( (yyGetBool(!yyGetBool(_inst.gmlbloqueado))) && (yyGetBool(yyfnotequal(globa
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002A3) )))) && (yyGetBool(yyfequal(_inst.gmlcanpress,1))) && (yyGetBool(yyfequal(_inst.gmltype,1))) && (yyGetBool(yyfequal(_inst.image_index,0)))) {{
 _inst.SetImageIndexGML( 1 );
 _inst.gmlc_button=16777215;
-audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BC), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=6;
 }
@@ -1033945,7 +1033965,7 @@ __yy__v10698.gmls_paracaidas=_inst.gmlparacaidas;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1033962,7 +1033982,7 @@ __yy__v10698.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_plant_fire_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1035532,7 +1035552,7 @@ __yy__v10746.gmls_contorno_1=_inst.gmlwings;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, 1, 0, c_white, 1) 
@@ -1035566,7 +1035586,7 @@ __yy__v10746.gmls_contorno_1=_inst.gmlwings;
 // 
 function gml_Object_obj_platform_blue_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
@@ -1036162,7 +1036182,7 @@ __yy__v10767.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, 1, 0, c_white, 1) 
@@ -1036196,7 +1036216,7 @@ __yy__v10767.gmlnumber=2.1;
 // 
 function gml_Object_obj_platform_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
@@ -1040948,7 +1040968,7 @@ _inst.gmly_m_yoshi=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 1 && global.player_trail == 1) 
+// if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1) && global.player_trail == 1) 
 // { 
 //     if (sprite_capa != spr_SMB_mario_small_idle && depth_cap == 0) 
 //         draw_sprite_ext(sprite_capa, index_capa, round(x), round(y), direct_capa, 1, 0, c_white, 0.5) 
@@ -1040971,7 +1040991,7 @@ _inst.gmly_m_yoshi=0;
 // 
 function gml_Object_obj_player_trail_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))) && (yyGetBool(yyfequal(global.gmlplayer_trail,1)))) {{
+if ( (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001CE) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,1))))) && (yyGetBool(yyfequal(global.gmlplayer_trail,1)))) {{
 if ( (yyGetBool(yyfnotequal(_inst.gmlsprite_capa,YYASSET_REF(0x01000B38)))) && (yyGetBool(yyfequal(_inst.gmldepth_cap,0)))) {draw_sprite_ext( _inst , _inst.gmlsprite_capa, _inst.gmlindex_capa, round( _inst.x ), round( _inst.y ), _inst.gmldirect_capa, 1, 0, 16777215, 0.5 );}
 ;
 if ( yyfequal(_inst.gmldrybones,1)) {{
@@ -1043232,7 +1043252,7 @@ _inst.gmlup=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1043264,7 +1043284,7 @@ _inst.gmlup=0;
 // 
 function gml_Object_obj_pokey_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1045905,7 +1045925,7 @@ __yy__v11087.gmls_paracaidas=_inst.gmlparacaidas;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1045936,7 +1045956,7 @@ __yy__v11087.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_pplant_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1046590,7 +1046610,7 @@ _inst.gmlwings=0;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 // 	exit 
 // if (drag == 1) 
 // { 
@@ -1046612,7 +1046632,7 @@ _inst.gmlwings=0;
 // 
 function gml_Object_obj_pswitch_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16), 1, 1, 0, 16777215, 1 );}
@@ -1047405,7 +1047425,7 @@ __yy__v11144.sprite_index=YYASSET_REF(0x010007E3);}
 ;
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002BD), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002BE), 0, false );};
 _inst.sprite_index=YYASSET_REF(0x01000914);
 _inst.SetImageIndexGML( global.gmlapariencia );
 _inst.image_speed=0;
@@ -1048528,7 +1048548,7 @@ __yy__v11174.gmltype=2;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, 1, 0, c_white, 1) 
@@ -1048557,7 +1048577,7 @@ __yy__v11174.gmltype=2;
 // 
 function gml_Object_obj_puente_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
@@ -1049097,7 +1049117,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1049112,7 +1049132,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_qblock_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1049476,7 +1049496,7 @@ __yy__v11225.image_xscale=_inst.gmlsize_x;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, 1, 0, c_white, 1) 
@@ -1049505,7 +1049525,7 @@ __yy__v11225.image_xscale=_inst.gmlsize_x;
 //     draw_sprite_ext(sprout, global.apariencia, drawX, y, 1, 1, 0, c_white, 1)
 function gml_Object_obj_rails_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, 1, 0, 16777215, 1 );}
@@ -1049889,7 +1049909,7 @@ room_restart(  );
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000288)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 94 ) );
 }
 ;}
@@ -1054755,9 +1054775,9 @@ if ( yyfequal(__yy__v11398.gmlactive,1)) {__yy__v11398.gmlactive=0;}
 _inst.gmlactive=1;
 audio_stop_sound( YYASSET_REF(0x020000A4) );
 audio_stop_sound( YYASSET_REF(0x020000A0) );
-audio_stop_sound( YYASSET_REF(0x020002B7) );
-audio_stop_sound( YYASSET_REF(0x0200009C) );
 audio_stop_sound( YYASSET_REF(0x020002B8) );
+audio_stop_sound( YYASSET_REF(0x0200009C) );
+audio_stop_sound( YYASSET_REF(0x020002B9) );
 var ___sw5026___ = _inst.gmlvalue; 
 var ___swc5027___ = -1;
 if (yyCompareVal(___sw5026___,0,g_GMLMathEpsilon, false)==0) {
@@ -1054785,12 +1054805,12 @@ break;
 }
 case 2: {
 yyInst(_inst,_other,YYASSET_REF(0x00000105)).gmlcursor=YYASSET_REF(0x01000281);
-audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B8), 0, false );
 break;
 }
 case 3: {
 yyInst(_inst,_other,YYASSET_REF(0x00000105)).gmlcursor=YYASSET_REF(0x01000282);
-audio_play_sound( choose( YYASSET_REF(0x0200009C), YYASSET_REF(0x020002B8) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x0200009C), YYASSET_REF(0x020002B9) ), 0, false );
 break;
 }
 }
@@ -1055478,7 +1055498,7 @@ __yy__v11419.gmlnumber=7;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, size_y, 0, c_white, 1) 
@@ -1055554,7 +1055574,7 @@ __yy__v11419.gmlnumber=7;
 // 
 function gml_Object_obj_semisolid_platform1_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.gmlsize_y, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.gmlsize_y, 0, 16777215, 1 );}
@@ -1064154,7 +1064174,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 // exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1064170,7 +1064190,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_skewer_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1077484,7 +1077504,7 @@ __yy__v12412.gmlnumber=2.1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1077499,7 +1077519,7 @@ __yy__v12412.gmlnumber=2.1;
 // 
 function gml_Object_obj_soplete_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1082832,7 +1082852,7 @@ __yy__v12664.gmls_paracaidas=_inst.gmlparacaidas;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 // { 
@@ -1082857,7 +1082877,7 @@ __yy__v12664.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_spiny_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {{
 if ( yyfequal(_inst.gmldrop_lock,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 1, yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),16) )),16), yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16), 1, 1, 0, 16777215, 1 );}
@@ -1088607,7 +1088627,7 @@ instance_destroy( _inst  );
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1088625,7 +1088645,7 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_thwomp_b_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1089847,7 +1089867,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1089865,7 +1089885,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_thwomp_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1092464,7 +1092484,7 @@ var gmlnewKey, gmli;
 if ( yyfequal(_inst.gmlready,1)) {{
 gmlnewKey=g_pBuiltIn.keyboard_key;
 if ( yyfequal(gmlnewKey,27)) {{
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 var ___sw5448___ = _inst.gmlkey; 
 var ___swc5449___ = -1;
 if (yyCompareVal(___sw5448___,0,g_GMLMathEpsilon, false)==0) {
@@ -1092958,19 +1092978,19 @@ yyInst(_inst,_other,YYASSET_REF(0x0000032C)).alarm = __yy_gml_array_check( yyIns
 yyInst(_inst,_other,YYASSET_REF(0x0000032C)).alarm[__yy_gml_array_check_index_set(1)]=5;
 if ( yyGetBool(_inst.gmlhunger)) {{
 if ( yyfnotequal(_inst.gmlpowerup,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000032C)).gmlpowerup=_inst.gmlpowerup;
 _inst.gmlpowerup=(-4);
 }
 ;}
  else {if ( yyfnotequal(_inst.gmlberry,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000032C)).gmlberry=_inst.gmlberry;
 _inst.gmlberry=(-4);
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000032C)).gmlmouthholder,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 audio_play_sound( YYASSET_REF(0x0200003B), 0, false );
 global.gmlcoins = (global.gmlcoins instanceof Long ? global.gmlcoins.add(1) : ++global.gmlcoins);
 }
@@ -1093919,19 +1093939,19 @@ yyInst(_inst,_other,YYASSET_REF(0x00000331)).alarm = __yy_gml_array_check( yyIns
 yyInst(_inst,_other,YYASSET_REF(0x00000331)).alarm[__yy_gml_array_check_index_set(1)]=5;
 if ( yyGetBool(_inst.gmlhunger)) {{
 if ( yyfnotequal(_inst.gmlpowerup,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x00000331)).gmlpowerup=_inst.gmlpowerup;
 _inst.gmlpowerup=(-4);
 }
 ;}
  else {if ( yyfnotequal(_inst.gmlberry,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x00000331)).gmlberry=_inst.gmlberry;
 _inst.gmlberry=(-4);
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000331)).gmlmouthholder,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
 audio_play_sound( YYASSET_REF(0x0200003B), 0, false );
 global.gmlcoins = (global.gmlcoins instanceof Long ? global.gmlcoins.add(1) : ++global.gmlcoins);
 }
@@ -1096553,7 +1096573,7 @@ __yy__v13214.gmlnumber=6;
 
 // #####################################################################################################
 // var xx, yy, i; 
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1096627,7 +1096647,7 @@ __yy__v13214.gmlnumber=6;
 function gml_Object_obj_tuberia_res_Draw_0( _inst, _other )
 {
 var gmlxx, gmlyy, gmli;
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1100928,7 +1100948,7 @@ __yy__v13571.image_yscale=_inst.gmlsize_y;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1) 
@@ -1100972,7 +1100992,7 @@ __yy__v13571.image_yscale=_inst.gmlsize_y;
 // 
 function gml_Object_obj_vine_res_Draw_0( _inst, _other )
 {
-if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)) {return;}
+if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0)))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
@@ -1101321,7 +1101341,7 @@ break;
 }
 
 // #####################################################################################################
-// if (obj_levelmanager.editor == 0 || outside_view()) 
+// if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0) || outside_view()) 
 //     exit 
 // if (drag == 1) 
 //     draw_sprite_ext(grid_selected, drop_lock, x, y, 1, 1, 0, c_white, 1) 
@@ -1101339,7 +1101359,7 @@ break;
 // 
 function gml_Object_obj_waddlewing_res_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
+if ( (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001CE) )))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001CE)).gmleditor,0))))) || (yyGetBool(gml_Script_outside_view( _inst , _other  )))) {return;}
 ;
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, 1, 1, 0, 16777215, 1 );}
@@ -1103716,8 +1103736,8 @@ __yy__v13706.gmlcan_anim2=1;}
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002C0) );
-audio_play_sound( YYASSET_REF(0x020002C0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C1) );
+audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
 }
 ;};
 }
@@ -1104800,8 +1104820,8 @@ __yy__v13730.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020002C5) );
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002C6) );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1105337,7 +1105357,7 @@ __yy__v13757.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1105406,7 +1105426,7 @@ __yy__v13763.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1105480,7 +1105500,7 @@ _inst.hspeed=yyftime(__yy_gml_errCheck(_inst.gmldirect),2);
 global.gmlyoshi=0;
 _inst.gmlmouthholder=(-4);
 _inst.gmlmouthsprite=(-4);
-audio_play_sound( YYASSET_REF(0x020002C2), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C3), 0, false );
 _inst.gmlready=0;
 _inst.gmlmodo_lava=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1105609,7 +1105629,7 @@ __yy__v13772.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1105872,7 +1105892,7 @@ _inst.gmls_yoshi_fm_jump=YYASSET_REF(0x01001259);
 function gml_Object_obj_yoshi2_Destroy_0( _inst, _other )
 {
 global.gmlyoshi=0;
-audio_stop_sound( YYASSET_REF(0x020002C3) );
+audio_stop_sound( YYASSET_REF(0x020002C4) );
 {
 var __yy__v13779 = GetWithArray(YYASSET_REF(0x0000030D) );
 for( var __yy__v13780 in __yy__v13779 ) {
@@ -1106263,7 +1106283,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001ED)).visible=false;
 yyInst(_inst,_other,YYASSET_REF(0x000001ED)).gmlholding=3;
 if ( (yyGetBool(keyboard_check_pressed( global.gmllanzar_agarrar ))) && (yyGetBool(yyfequal(_inst.gmllicking,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001ED)).gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlturning,0)))) {{
 if ( (yyGetBool(yyfequal(_inst.gmlmouthholder,(-4)))) && (yyGetBool(yyfnotequal(_inst.gmlcolor,1)))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002C3) ))) {audio_play_sound( YYASSET_REF(0x020002C3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002C4) ))) {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );}
 ;
 _inst.gmllicking=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1106921,7 +1106941,7 @@ instance_destroy( _inst  );
 function gml_Object_obj_yoshi2_Other_10( _inst, _other )
 {
 var gmlvall;
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001ED)).gmlisduck,1)) {{
 if ( yyfequal(_inst.gmlmouthholder,YYASSET_REF(0x0000026E))) {_inst.gmlmouthholder=YYASSET_REF(0x00000334);}
 ;
@@ -1107648,7 +1107668,7 @@ event_user( __yy__v13877 , _inst , 0 );}
 // 
 function gml_Object_obj_yoshifire_Collision_obj_boomboom( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x020002BA), 0, false );
+audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
 event_user( _inst , _other , 0 );
 }
 
@@ -1109038,7 +1109058,7 @@ JSON_game.ScriptNames = [
 "gml_Script____struct___24@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___25@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___26@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@12586@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@12628@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@2907@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@3064@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@3546@gml_Object_obj_online_mundo_Step_0", 
@@ -1109760,7 +1109780,7 @@ gml_Script____struct___23_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script____struct___24_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___25_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___26_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_12586_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_2907_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_3064_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_3546_40_gml_Object_obj_online_mundo_Step_0, 
@@ -1110481,7 +1110501,7 @@ const kgml_Script____struct___23_40_gml_Object_obj_online_mundo_Create_0 = 10070
 const kgml_Script____struct___24_40_gml_Object_obj_online_mundo_Create_0 = 100705;
 const kgml_Script____struct___25_40_gml_Object_obj_online_mundo_Create_0 = 100706;
 const kgml_Script____struct___26_40_gml_Object_obj_online_mundo_Create_0 = 100707;
-const kgml_Script_anon_40_12586_40_gml_Object_obj_online_mundo_Create_0 = 100708;
+const kgml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0 = 100708;
 const kgml_Script_anon_40_2907_40_gml_Object_obj_online_mundo_Step_0 = 100709;
 const kgml_Script_anon_40_3064_40_gml_Object_obj_online_mundo_Step_0 = 100710;
 const kgml_Script_anon_40_3546_40_gml_Object_obj_online_mundo_Step_0 = 100711;
