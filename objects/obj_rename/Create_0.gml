@@ -6,4 +6,4 @@ new_texto = ""
 keyboard_string = ""
 image_speed = 0
 image_index = 0
-
+peticion = -1   // id del cuadro de texto del móvil (get_string_async)

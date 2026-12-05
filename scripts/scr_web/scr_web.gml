@@ -117,6 +117,16 @@ function web_fit_window() {
 	var _bh = browser_height
 	if (_bw <= 0 || _bh <= 0)
 		return;
+	// En el móvil, al abrir el teclado (cuadros de texto) o al mostrarse/ocultarse la barra de
+	// direcciones solo cambia el alto de la página: el juego se encogía y se veía cortado. Solo se
+	// vuelve a ajustar si cambia el ancho (girar el móvil) o si es la primera vez.
+	if (instance_exists(obj_persistent) && obj_persistent.modo_android == 1)
+	{
+		static _ultimo_ancho = -1
+		if (_bw == _ultimo_ancho && window_get_width() > 0)
+			return;
+		_ultimo_ancho = _bw
+	}
 	var _s = min(_bw / global.gw, _bh / global.gh)
 	var _w = floor(global.gw * _s)
 	var _h = floor(global.gh * _s)

@@ -3,10 +3,11 @@ if (vk_saltos == 1)
     event_user(5)
 vk_pausa = 0
 s = (filter + 1)
-// En la web el juego se ajusta al navegador: los botones van a la escala real de la página
+// Los toques de los botones virtuales se miden en coordenadas de la interfaz (GUI), no en
+// píxeles de la página: en la web la ventana cambia de tamaño pero la GUI no
 if IS_WEB
 {
-    s = window_get_width() / global.gw
+    s = display_get_gui_width() / global.gw
     vk_ancho = window_get_width()
 }
 if (global.sm4j_style == 1)

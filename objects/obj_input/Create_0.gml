@@ -17,3 +17,4 @@ c_title = make_colour_rgb(89, 15, 16)
 +            buff = string_replace_all(buff, "|", "")
 +            buff = string_replace_all(buff, "?", "")
 +            buff = string_replace_all(buff, "*", "")*/
+peticion = -1   // id del cuadro de texto del móvil (get_string_async)

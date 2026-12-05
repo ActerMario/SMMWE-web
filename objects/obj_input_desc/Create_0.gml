@@ -8,3 +8,4 @@ keyboard_string = ""
 image_speed = 0
 wrap = 0
 c_title = make_colour_rgb(89, 15, 16)
+peticion = -1   // id del cuadro de texto del móvil (get_string_async)
