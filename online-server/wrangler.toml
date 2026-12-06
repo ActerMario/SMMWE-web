@@ -6,3 +6,7 @@ compatibility_date = "2026-10-01"
 binding = "DB"
 database_name = "smmwe"
 database_id = "c9489cfa-2764-4a04-9f59-6610b0da7048"
+
+# El worker se ejecuta cerca de la base de datos: cada consulta tarda menos (los niveles cargan antes)
+[placement]
+mode = "smart"

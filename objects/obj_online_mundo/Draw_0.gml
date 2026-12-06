@@ -248,7 +248,7 @@ if (pantalla == "busqueda")
         var fl = filtros[k]
         var sx = cx + fl.x, sy = cy + fl.y - sc
         var puede_izq = fl.valor > 0, puede_der = fl.valor < array_length(fl.opciones) - 1
-        draw_set_color(c_white); draw_text(sx, sy - 12, fl.titulo)   // un píxel separado del recuadro
+        draw_set_color(c_white); draw_text(sx, sy - 13, fl.titulo)   // separado del recuadro como en 3.5.1
         // spr_sid_button_arrow tiene el origen en el centro (8, 9)
         draw_sprite(spr_sid_button_arrow, puede_izq ? 1 : 0, sx + 8, sy + 9)
         draw_sprite(spr_sid_inputs2, 0, sx + 17, sy)
@@ -259,7 +259,7 @@ if (pantalla == "busqueda")
     }
     // ETIQUETAS
     draw_set_halign(fa_center); draw_set_color(c_white)
-    draw_text_transformed(cx + 192, cy + 246 - sc, scr_language(191), 1.5, 1.5, 0)
+    draw_text_transformed(cx + 192, cy + 242 - sc, scr_language(191), 1.5, 1.5, 0)
     for (var e = 0; e < 15; e++)
     {
         var ex = cx + [56, 150, 244][e mod 3], ey = cy + 264 + (e div 3) * 20 - sc
@@ -355,16 +355,18 @@ draw_sprite(spr_menu, 0, cx + 361, cy + 4)
 
 // --- Pestañas ---
 var nombres = [txt.prometedores, txt.populares, txt.novedades, txt.busqueda]
+// Mientras no se puede cambiar de pestaña (viendo un nivel, cargando o en la cuenta atrás) no se iluminan
+var _pest_bloq = (pantalla == "detalle" || cargando || (current_time < reintentar_t && array_length(niveles) == 0 && pantalla == "lista"))
 for (var p = 0; p < 4; p++)
 {
     var act = (pestana == p)
-    var hov_tab = (!act && dentro(mx, my, p * 86, 30, 85, 18) && !popup_id && !instance_exists(obj_edit_menu))
+    var hov_tab = (!act && !_pest_bloq && dentro(mx, my, p * 86, 30, 85, 18) && !popup_id && !instance_exists(obj_edit_menu))
     draw_sprite_ext(spr_nm_tabs, act ? 1 : 0, cx + p * 86, cy + 30, 1, 1, 0, hov_tab ? make_colour_rgb(205, 215, 215) : c_white, 1)
     draw_set_halign(fa_center); draw_set_valign(fa_middle)
     draw_set_color(act ? c_white : col_teal_txt)
     draw_text(cx + p * 86 + 42, cy + 39, nombres[p])
 }
-var hov_star = (pestana < 4 && dentro(mx, my, 344, 30, 40, 18) && !popup_id && !instance_exists(obj_edit_menu))
+var hov_star = (pestana < 4 && !_pest_bloq && dentro(mx, my, 344, 30, 40, 18) && !popup_id && !instance_exists(obj_edit_menu))
 draw_sprite_ext(spr_nm_tabs_small, (pestana >= 4) ? 1 : 0, cx + 344, cy + 30, 1, 1, 0, hov_star ? make_colour_rgb(205, 215, 215) : c_white, 1)
 draw_sprite(spr_nm_ministar, (pestana >= 4) ? 1 : 0, cx + 359, cy + 34)
 draw_set_halign(fa_left); draw_set_valign(fa_top)

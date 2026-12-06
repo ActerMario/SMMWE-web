@@ -189,7 +189,8 @@ if dentro(mx, my, 5, 185, 23, 23)
 }
 // Pestañas (como en 3.5.1, no se puede cambiar viendo un nivel, mientras carga ni durante la
 // cuenta atrás tras un error)
-var _pest_bloq = (pantalla == "detalle" || cargando || current_time < reintentar_t)
+// (la cuenta atrás solo cuenta si se está mostrando el error / "sin resultados", no con la lista cargada)
+var _pest_bloq = (pantalla == "detalle" || cargando || (current_time < reintentar_t && array_length(niveles) == 0 && pantalla == "lista"))
 if (_pest_bloq && (dentro(mx, my, 0, 30, 384, 18) || dentro(mx, my, 4, 5, 20, 20)))
     exit
 for (var t = 0; t < 4; t++)

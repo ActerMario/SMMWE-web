@@ -274,11 +274,14 @@ async function listLevels(request, url, env) {
 		: SORTS[sortKey];
 	const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
-	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM levels l JOIN users u ON u.id = l.user_id ${whereSql}`)
-		.bind(...args).first("n");
-	const { results } = await env.DB.prepare(
-		`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id ${whereSql} ORDER BY ${sort} LIMIT ? OFFSET ?`
-	).bind(...args, size, page * size).all();
+	// Las dos consultas van juntas en un solo viaje a la base de datos (antes eran dos y tardaba el doble)
+	const [cuenta, lista] = await env.DB.batch([
+		env.DB.prepare(`SELECT COUNT(*) AS n FROM levels l JOIN users u ON u.id = l.user_id ${whereSql}`).bind(...args),
+		env.DB.prepare(`SELECT ${LEVEL_COLUMNS} FROM levels l JOIN users u ON u.id = l.user_id ${whereSql} ORDER BY ${sort} LIMIT ? OFFSET ?`)
+			.bind(...args, size, page * size),
+	]);
+	const total = (cuenta.results[0] && cuenta.results[0].n) || 0;
+	const results = lista.results;
 
 	return json({ levels: results, total, page, pages: Math.max(1, Math.ceil(total / size)) });
 }
