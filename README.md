@@ -23,6 +23,22 @@ SMM:WE 3.5.1, con su propio servidor online.
 - **Cuentas** con usuario y contraseña. Tras 5 intentos fallidos de inicio de sesión hay que esperar
   5 minutos.
 
+## Jugar online desde el SMM:WE 3.5.1 original
+
+El servidor de la web también funciona con el **SMM:WE 3.5.1 de escritorio**. Las cuentas y los niveles
+son los mismos que en la web. Para conectarte:
+
+1. En el juego, ve a **Ajustes** y pasa a la **página 2** con la flecha de arriba.
+2. En **API IP Address**, pulsa **Manual** y luego **Set**.
+3. Escribe esta dirección y acepta:
+
+   ```
+   https://smmwe-online.smmwe-online.workers.dev/
+   ```
+
+La web también se puede conectar a servidores hechos para la 3.5.1, desde **Ajustes > página 2 > Manual >
+Set**. Si ese servidor pide un token, ponlo en la segunda ventana.
+
 ## Estructura
 
 | Carpeta | Contenido |
