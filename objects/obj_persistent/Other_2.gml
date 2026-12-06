@@ -89,6 +89,7 @@ else
     global.w_scale = 1
 }
 // Sesión del servidor online propio guardada en una partida anterior
+aj_api_cargar()
 online_load_session()
 online_apply_session()
 alarm[5] = 1

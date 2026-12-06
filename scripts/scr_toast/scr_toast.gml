@@ -12,6 +12,8 @@ function scr_toast(argument0, argument1) {
 	    toast.ancho = ancho
 	    toast.texto = texto
 	    toast.icon = argument0
+	    // Por delante de los Ajustes y de las ventanas (antes salía detrás del panel)
+	    toast.depth = -2000
 	    exit
 
 

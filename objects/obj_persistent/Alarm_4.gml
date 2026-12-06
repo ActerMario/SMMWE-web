@@ -57,7 +57,7 @@ else
     with (instance_create((camera_get_view_x(view_get_camera(0)) + 352), (camera_get_view_y(view_get_camera(0)) + 15), obj_settings_button))
     {
         image_index = 2
-        image_blend = make_color_rgb(150, 150, 150)
+        titulo = 1   // como en 3.5.1: gris con la llave blanca, blanco al pasar por encima
     }
 	}
 

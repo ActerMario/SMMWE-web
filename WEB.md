@@ -22,6 +22,8 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - **Fondos:** las capas `Compatibility_Background_*` se adelantan un paso sobre `Compatibility_Colour`, que en HTML5 las tapaba.
 - **Enlaces** externos se abren en otra pestaña.
 - Desactivado en web: Discord Rich Presence (NekoPresence), permisos de Android y `network_resolve`.
+- **Ajustes, página 2** (flecha de la cabecera, como en 3.5.1): texturas personalizadas (aún no funcionan en web), IP de la API (Auto./Manual, se guarda en `api.ini`) y Unlock FPS.
+- **Servidor compatible con el SMM:WE 3.5.1 original:** el worker de `online-server/` también entiende el protocolo del juego original (`online/user/login`, `stages/detailed_search`, `stage/upload`, `stage/<id>/...`). En el 3.5.1 de escritorio: Ajustes > página 2 > API IP Address > Manual > Set, y se pone `https://smmwe-online.smmwe-online.workers.dev/`. Las cuentas y los niveles son los mismos que en la web.
 - Menú de inicio: botón **Borrar datos** (papelera junto a las redes sociales) con confirmación; borra ajustes, progreso y niveles y reinicia.
 
 ## Limitaciones conocidas

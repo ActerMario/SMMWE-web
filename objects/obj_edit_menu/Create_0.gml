@@ -12,7 +12,9 @@ if (!instance_exists(obj_button_home))
         with (instance_create((camera_get_view_x(view_get_camera(0)) + 212), (camera_get_view_y(view_get_camera(0)) + _ys[_i]), obj_button_home))
         {
             image_index = _i
-            if ((_i == 0 && room == rm_editor) || (_i == 3 && room == rm_guardabot) || (_i == 2 && room == rm_course_world))
+            // En el Desafío Super Mario (dentro de Niveles Mundiales) se puede ir a Niveles Mundiales, pero no al Desafío
+            var _dsm = instance_exists(obj_sinfin)
+            if ((_i == 0 && room == rm_editor) || (_i == 3 && room == rm_guardabot) || (_i == 2 && room == rm_course_world && !_dsm) || (_i == 1 && _dsm))
             {
                 sprite_index = spr_buttons_plays_press
                 disabled = 1

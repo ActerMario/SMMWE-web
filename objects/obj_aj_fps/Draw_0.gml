@@ -1,0 +1,6 @@
+draw_self()
+draw_set_font(global.font_google)
+draw_set_color(make_colour_rgb(89, 15, 16))
+draw_text(x + 25, y + 1, scr_language((global.unlock_fps == 1) ? 30 : 31))
+if (effect_hover == 1)
+    aj_hover(x, y - 1)

@@ -6,8 +6,14 @@ for (var n = 0; n < array_length(nubes); n++)
     nubes[n][0] -= nubes[n][2]
     if (nubes[n][0] < -30) nubes[n][0] += 414
 }
-if (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_iname_control) || instance_exists(obj_ventana_verificar))
+// También el paso en que se cierra un menú: la X del menú amarillo está encima de su botón y ese
+// mismo clic lo volvía a abrir (no se podía cerrar)
+var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_iname_control) || instance_exists(obj_ventana_verificar))
+if (_bloqueo || bloqueado_antes)
+{
+    bloqueado_antes = _bloqueo
     exit
+}
 
 hover = ""
 if (pantalla == "menu")

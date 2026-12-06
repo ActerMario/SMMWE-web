@@ -1,4 +1,5 @@
 import { adminPage, adminRoute } from "./admin.js";
+import { isCompatPath, compatRoute } from "./compat.js";
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
 
@@ -504,6 +505,10 @@ async function route(request, env) {
 	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	if (path === "/admin") return adminPage();
+	// Protocolo del SMM:WE 3.5.1 original (para usar este servidor como "API IP Address" manual)
+	if (isCompatPath(path))
+		return compatRoute(request, url, path, env, { cleanText, toInt, now, hashPassword, safeEqual, createSession, randomHex, newLevelCode,
+			loginKey, registerLoginFail, LEVEL_COLUMNS, DIFICULTAD_SQL, MAX_LEVEL_BYTES });
 	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS });
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);

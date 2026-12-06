@@ -153,6 +153,9 @@ function menu_tapa(_d) {
 		return true;
 	if (instance_exists(obj_edit_menu) && _d > obj_edit_menu.depth)
 		return true;
+	// Ventana de confirmación (Sí / X) por delante
+	if (instance_exists(obj_ventana_verificar) && _d > obj_ventana_verificar.depth)
+		return true;
 	return false;
 }
 

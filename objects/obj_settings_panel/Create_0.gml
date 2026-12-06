@@ -171,4 +171,6 @@ if (obj_persistent.modo_android == 0)
 else
     instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 101), obj_button_settings_controls)
 instance_create((camera_get_view_x(view_get_camera(0)) + 263), (camera_get_view_y(view_get_camera(0)) + 186), obj_button_settings_close)
+if (!instance_exists(obj_aj_flecha))
+    instance_create_depth(camera_get_view_x(view_get_camera(0)) + 353, camera_get_view_y(view_get_camera(0)) + 5, depth - 1, obj_aj_flecha)
 

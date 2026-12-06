@@ -165,3 +165,13 @@ if (global.pp == 0)
     }
 }
 }
+// El giro de Boom Boom (bucle) se quedaba sonando si Boom Boom se desactivaba fuera de pantalla,
+// se transformaba o se cambiaba de sala sin pasar por su Destroy: solo suena si hay alguno girando
+if (audio_is_playing(snd_boomboom_ruleta) && !audio_is_paused(snd_boomboom_ruleta))
+{
+    var _gira = false
+    with (obj_NSMBU_boomboom) if (sprite_index == spr_NSMBU_boomboom_fly) _gira = true
+    with (obj_NSMBU_boomboom_b) if (sprite_index == spr_NSMBU_boomboom_fly_b) _gira = true
+    if (!_gira)
+        audio_stop_sound(snd_boomboom_ruleta)
+}

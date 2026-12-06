@@ -124,6 +124,7 @@ terminar = function() {
     pedir_record()
 }
 
+bloqueado_antes = false
 // Música del modo: snd_DSM_1..4, una por dificultad
 musica = -1
 parar_musica = function() {

@@ -9,6 +9,11 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
 	audio_stop_sound(snd_titlemusic_smw)
 	audio_stop_sound(snd_titlemusic_navidad)
     audio_stop_sound(snd_super_experto)
+    // Música del Desafío Super Mario
+    audio_stop_sound(snd_DSM_1)
+    audio_stop_sound(snd_DSM_2)
+    audio_stop_sound(snd_DSM_3)
+    audio_stop_sound(snd_DSM_4)
     audio_stop_sound(snd_guardabot)
     audio_stop_sound(snd_music_mario_land)
     audio_stop_sound(snd_SMB_master_sword)

@@ -24,6 +24,10 @@ with (obj_window_select)
     instance_destroy()
 with (obj_st_slider)
     instance_destroy()
+aj_pagina2_destruir()
+instance_destroy(obj_aj_flecha)
+if (global.keymod == 2)
+    global.keymod = 0
 if instance_exists(obj_button_home)
 {
     with (obj_button_home)

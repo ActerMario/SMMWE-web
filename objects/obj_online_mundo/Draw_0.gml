@@ -248,7 +248,7 @@ if (pantalla == "busqueda")
         var fl = filtros[k]
         var sx = cx + fl.x, sy = cy + fl.y - sc
         var puede_izq = fl.valor > 0, puede_der = fl.valor < array_length(fl.opciones) - 1
-        draw_set_color(c_white); draw_text(sx, sy - 11, fl.titulo)
+        draw_set_color(c_white); draw_text(sx, sy - 12, fl.titulo)   // un píxel separado del recuadro
         // spr_sid_button_arrow tiene el origen en el centro (8, 9)
         draw_sprite(spr_sid_button_arrow, puede_izq ? 1 : 0, sx + 8, sy + 9)
         draw_sprite(spr_sid_inputs2, 0, sx + 17, sy)

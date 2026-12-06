@@ -81,6 +81,8 @@ if (pantalla == "hub")
         fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
         exit
     }
+    // Juego Local: no está disponible (como en 3.5.1, suena que no se puede)
+    if dentro(mx, my, 54, 148, 128, 38) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
     if dentro(mx, my, 191, 148, 128, 38)
     {
         // Desafío de Mario Sin Fin (hace falta sesión para guardar el récord)
@@ -190,7 +192,7 @@ for (var t = 0; t < 4; t++)
 {
     if dentro(mx, my, t * 86, 30, 85, 18)
     {
-        audio_play_sound(snd_select_guardabot, 0, false)
+        // Como en 3.5.1, las pestañas no suenan al pulsarlas
         foco = ""
         cambiar_pestana(t)
         exit
@@ -198,7 +200,6 @@ for (var t = 0; t < 4; t++)
 }
 if dentro(mx, my, 344, 30, 40, 18)
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
     if online_logged_in() cambiar_pestana(4)
     exit
 }
