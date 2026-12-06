@@ -27,6 +27,12 @@ draw_text(vx + 29, vy + 93, etiqueta2)
 draw_sprite(spr_nm_icons, 4, vx + 16, vy + 116)
 var _mm = milis div 60000, _ss = (milis div 1000) mod 60, _ms = milis mod 1000
 draw_text(vx + 29, vy + 112, string_add_zeros(_mm, 2) + ":" + string_add_zeros(_ss, 2) + ":" + string_add_zeros(_ms, 3))
+// "1st Clear!" parpadeando (rojo, blanco, naranja) si eres el primero en superarlo
+if (primero)
+{
+    var _f = (current_time div 100) mod 3
+    draw_sprite(_f == 0 ? spr_1stclear_0 : (_f == 1 ? spr_1stclear_1 : spr_1stclear_2), 0, vx + 78, vy + 114)
+}
 draw_set_valign(fa_middle)
 // Votos (solo Niveles Mundiales); bloqueados sin sesión o si el nivel es tuyo
 if (global.nm_play != 0)

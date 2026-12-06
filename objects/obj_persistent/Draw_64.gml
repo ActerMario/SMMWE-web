@@ -11,7 +11,12 @@ if shock_enabled
     shader_set_uniform_f(uni_shock_refraction, var_shock_refraction)
     shader_set_uniform_f(uni_shock_width, var_shock_width)
 }
+// Con la ventana muy pequeña, al reducir sin suavizado se saltaban filas y columnas de píxeles y los
+// gráficos se veían deformados: en ese caso se reduce con interpolación
+var _suave = (window_get_width() > 0 && window_get_width() < global.gw * 1.5)
+if (_suave) gpu_set_texfilter(true)
 draw_surface_stretched(application_surface, 0, port_y, (global.gw * (filter + 1)), (global.gh * (filter + 1)))
+if (_suave) gpu_set_texfilter(false)
 shader_reset()
 gpu_set_blendenable(1)
 if (done < 1)

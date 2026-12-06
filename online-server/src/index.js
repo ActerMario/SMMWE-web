@@ -404,7 +404,11 @@ async function clearLevel(request, code, env) {
 		.bind(code, user.id, now()).run();
 	if (res.meta && res.meta.changes > 0)
 		await env.DB.prepare("UPDATE levels SET clears = clears + 1 WHERE code = ?").bind(code).run();
-	return json({ ok: true });
+	// "1st Clear!": tu superación acaba de entrar y es la única que hay
+	let first = false;
+	if (res.meta && res.meta.changes > 0)
+		first = (await env.DB.prepare("SELECT COUNT(*) AS n FROM level_clears WHERE code = ?").bind(code).first("n")) == 1;
+	return json({ ok: true, first });
 }
 
 // Siguiente nivel "al azar" para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;

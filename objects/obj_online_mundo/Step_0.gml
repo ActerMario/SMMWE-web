@@ -187,7 +187,11 @@ if dentro(mx, my, 5, 185, 23, 23)
     else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
     exit
 }
-// Pestañas
+// Pestañas (como en 3.5.1, no se puede cambiar viendo un nivel, mientras carga ni durante la
+// cuenta atrás tras un error)
+var _pest_bloq = (pantalla == "detalle" || cargando || current_time < reintentar_t)
+if (_pest_bloq && (dentro(mx, my, 0, 30, 384, 18) || dentro(mx, my, 4, 5, 20, 20)))
+    exit
 for (var t = 0; t < 4; t++)
 {
     if dentro(mx, my, t * 86, 30, 85, 18)
