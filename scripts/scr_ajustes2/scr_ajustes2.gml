@@ -10,6 +10,7 @@ function aj_api_cargar() {
 	ini_open(AJ_INI)
 	global.api_manual = ini_read_real("api", "manual", 0)
 	global.api_url_manual = ini_read_string("api", "url", "")
+	global.api_token = ini_read_string("api", "token", "")
 	ini_close()
 	if (!variable_global_exists("unlock_fps")) global.unlock_fps = 0
 }
@@ -18,7 +19,26 @@ function aj_api_guardar() {
 	ini_open(AJ_INI)
 	ini_write_real("api", "manual", global.api_manual)
 	ini_write_string("api", "url", global.api_url_manual)
+	ini_write_string("api", "token", global.api_token)
 	ini_close()
+}
+
+// Servidor hecho para el 3.5.1 que se usa a través del puente del worker ("" = el nuestro)
+function aj_api_externo() {
+	if (!variable_global_exists("api_manual") || global.api_manual != 1 || global.api_url_manual == "")
+		return ""
+	if (global.api_url_manual == ONLINE_URL + "/")
+		return ""
+	return global.api_url_manual
+}
+
+// Al cambiar de servidor la sesión de la otra cuenta ya no sirve
+function aj_api_cambiado(_antes) {
+	if (aj_api_externo() != _antes && online_logged_in())
+	{
+		online_clear_session()
+		scr_toast(0, tr("Sesión cerrada al cambiar de servidor", "Logged out after changing server", "Sessão encerrada ao mudar de servidor", "Disconnesso dopo il cambio di server", "更换服务器后已退出登录"))
+	}
 }
 
 // Deja la dirección como la escribe el SMM:WE original: con http(s):// y acabada en /

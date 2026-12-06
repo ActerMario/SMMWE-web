@@ -45,6 +45,14 @@ function online_request(_method, _path, _body) {
 	ds_map_add(_headers, "Content-Type", "application/json")
 	if online_logged_in()
 		ds_map_add(_headers, "Authorization", "Bearer " + global.online_token)
+	// API manual con un servidor hecho para el 3.5.1: el worker hace de puente
+	var _ext = aj_api_externo()
+	if (_ext != "")
+	{
+		ds_map_add(_headers, "X-Servidor", _ext)
+		if (variable_global_exists("api_token") && global.api_token != "")
+			ds_map_add(_headers, "X-Servidor-Token", global.api_token)
+	}
 	var _data = is_undefined(_body) ? "" : json_stringify(_body)
 	var _id = http_request(ONLINE_URL + _path, _method, _headers, _data)
 	ds_map_destroy(_headers)

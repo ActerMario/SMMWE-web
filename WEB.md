@@ -24,6 +24,7 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - Desactivado en web: Discord Rich Presence (NekoPresence), permisos de Android y `network_resolve`.
 - **Ajustes, página 2** (flecha de la cabecera, como en 3.5.1): texturas personalizadas (aún no funcionan en web), IP de la API (Auto./Manual, se guarda en `api.ini`) y Unlock FPS.
 - **Servidor compatible con el SMM:WE 3.5.1 original:** el worker de `online-server/` también entiende el protocolo del juego original (`online/user/login`, `stages/detailed_search`, `stage/upload`, `stage/<id>/...`). En el 3.5.1 de escritorio: Ajustes > página 2 > API IP Address > Manual > Set, y se pone `https://smmwe-online.smmwe-online.workers.dev/`. Las cuentas y los niveles son los mismos que en la web.
+- **Servidores hechos para el 3.5.1 desde la web:** en Ajustes > página 2 > Manual > Set se pone la dirección de ese servidor (y, si lo pide, un token que pone el propio jugador; la web no trae ninguno). Como esos servidores no tienen CORS, la web habla con el worker con la cabecera `X-Servidor` y el worker traduce cada petición al protocolo del 3.5.1 (`online-server/src/puente.js`). Al cambiar de servidor se cierra la sesión.
 - Menú de inicio: botón **Borrar datos** (papelera junto a las redes sociales) con confirmación; borra ajustes, progreso y niveles y reinicia.
 
 ## Limitaciones conocidas

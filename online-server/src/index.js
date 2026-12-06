@@ -1,5 +1,6 @@
 import { adminPage, adminRoute } from "./admin.js";
 import { isCompatPath, compatRoute } from "./compat.js";
+import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
 
@@ -12,7 +13,7 @@ const CODE_ALPHABET = "0123456789BCDFGHJKLMNPQRSTVWXY"; // sin vocales para evit
 const CORS = {
 	"Access-Control-Allow-Origin": "*",
 	"Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-	"Access-Control-Allow-Headers": "Content-Type, Authorization",
+	"Access-Control-Allow-Headers": "Content-Type, Authorization, X-Servidor, X-Servidor-Token",
 	"Access-Control-Max-Age": "86400",
 };
 
@@ -502,6 +503,14 @@ async function route(request, env) {
 
 	if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 	if (path === "" || path === "/api") return json({ name: "OpenWE online", ok: true });
+	// Puente hacia un servidor hecho para el SMM:WE 3.5.1 (API manual de la web)
+	if (path.startsWith("/api/")) {
+		const base = puenteServidor(request, url.origin);
+		if (base) {
+			const r = await puenteRoute(request, url, path, base);
+			return json(r.body, r.status);
+		}
+	}
 
 	if (path === "/api/register" && method === "POST") return register(request, env);
 	if (path === "/api/login" && method === "POST") return login(request, env);
@@ -540,6 +549,7 @@ export default {
 			return await route(request, env);
 		} catch (e) {
 			if (e instanceof HttpError) return json({ error: e.code }, e.status);
+			if (e instanceof PuenteError) return json({ error: e.code }, e.status);
 			console.error(e);
 			return json({ error: "error_interno" }, 500);
 		}
