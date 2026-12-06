@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796568605"]
+		jsFiles:["tph_web_import.js?v=1796569638"]
 ,		initfuncs:[]
 }
 ],
@@ -726224,7 +726224,7 @@ momentsKeystore: [
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2},
 		{ x:846, y:1304, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:2}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796568605", "SMM_WE_texture_1.png?v=1796568605", "SMM_WE_texture_2.png?v=1796568605", "SMM_WE_texture_3.png?v=1796568605", "SMM_WE_texture_4.png?v=1796568605", "SMM_WE_texture_5.png?v=1796568605", "SMM_WE_texture_6.png?v=1796568605", "SMM_WE_texture_7.png?v=1796568605", "SMM_WE_texture_8.png?v=1796568605", "SMM_WE_texture_9.png?v=1796568605", "SMM_WE_texture_10.png?v=1796568605", "SMM_WE_texture_11.png?v=1796568605", "SMM_WE_texture_12.png?v=1796568605", "SMM_WE_texture_13.png?v=1796568605", "SMM_WE_texture_14.png?v=1796568605", "SMM_WE_texture_15.png?v=1796568605", "SMM_WE_texture_16.png?v=1796568605"],
+	Textures: ["SMM_WE_texture_0.png?v=1796569638", "SMM_WE_texture_1.png?v=1796569638", "SMM_WE_texture_2.png?v=1796569638", "SMM_WE_texture_3.png?v=1796569638", "SMM_WE_texture_4.png?v=1796569638", "SMM_WE_texture_5.png?v=1796569638", "SMM_WE_texture_6.png?v=1796569638", "SMM_WE_texture_7.png?v=1796569638", "SMM_WE_texture_8.png?v=1796569638", "SMM_WE_texture_9.png?v=1796569638", "SMM_WE_texture_10.png?v=1796569638", "SMM_WE_texture_11.png?v=1796569638", "SMM_WE_texture_12.png?v=1796569638", "SMM_WE_texture_13.png?v=1796569638", "SMM_WE_texture_14.png?v=1796569638", "SMM_WE_texture_15.png?v=1796569638", "SMM_WE_texture_16.png?v=1796569638"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -726313,7 +726313,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796568604
+		tm : 1796569637
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -800036,86 +800036,108 @@ return;
 
 
 // #####################################################################################################
-// // Página 2 de Ajustes (como en SMM:WE 3.5.1): texturas, IP de la API y Unlock FPS.
-// 
-// #macro AJ_INI "api.ini"
-// 
-// function aj_vx() { return camera_get_view_x(view_get_camera(0)) }
-// function aj_vy() { return camera_get_view_y(view_get_camera(0)) }
-// 
-// // Lee de api.ini si la API está en manual y qué dirección usa
-// function aj_api_cargar() {
-// 	ini_open(AJ_INI)
-// 	global.api_manual = ini_read_real("api", "manual", 0)
-// 	global.api_url_manual = ini_read_string("api", "url", "")
-// 	ini_close()
-// 	if (!variable_global_exists("unlock_fps")) global.unlock_fps = 0
-// }
-// 
-// function aj_api_guardar() {
-// 	ini_open(AJ_INI)
-// 	ini_write_real("api", "manual", global.api_manual)
-// 	ini_write_string("api", "url", global.api_url_manual)
-// 	ini_close()
-// }
-// 
-// // Deja la dirección como la escribe el SMM:WE original: con http(s):// y acabada en /
-// function aj_api_normalizar(_u) {
-// 	_u = string_trim(_u)
-// 	if (_u == "") return ""
-// 	if (string_pos("://", _u) == 0) _u = "http://" + _u
-// 	if (string_char_at(_u, string_length(_u)) != "/") _u += "/"
-// 	return _u
-// }
-// 
-// function aj_pagina1_destruir() {
-// 	instance_destroy(obj_settings_custom)
-// 	instance_destroy(obj_button_settings_idioma)
-// 	instance_destroy(obj_button_settings_sombras)
-// 	instance_destroy(obj_selecting_player)
-// 	instance_destroy(obj_selecting_fps)
-// 	instance_destroy(obj_button_creditos)
-// 	instance_destroy(obj_vsync)
-// 	instance_destroy(obj_button_settings_estrella)
-// 	instance_destroy(obj_button_settings_controls)
-// 	instance_destroy(obj_button_settings_sm4j)
-// 	instance_destroy(obj_window_select)
-// 	instance_destroy(obj_st_slider)
-// }
-// 
-// function aj_pagina2_crear() {
-// 	global.keymod = 2
-// 	with (aj_crear(aj_vx() + 8, aj_vy() + 51, obj_aj_textura)) tipo = 0
-// 	with (aj_crear(aj_vx() + 86, aj_vy() + 51, obj_aj_textura)) tipo = 1
-// 	aj_crear(aj_vx() + 8, aj_vy() + 101, obj_aj_api)
-// 	if (global.api_manual == 1)
-// 		aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set)
-// 	aj_crear(aj_vx() + 8, aj_vy() + 142, obj_aj_fps)
-// }
-// 
-// function aj_pagina2_destruir() {
-// 	instance_destroy(obj_aj_textura)
-// 	instance_destroy(obj_aj_api)
-// 	instance_destroy(obj_aj_api_set)
-// 	instance_destroy(obj_aj_fps)
-// }
-// 
-// // Botón con hover del 3.5.1: esquinas animadas usando el tamaño de la máscara
-// function aj_hover(_x, _y) {
-// 	anim += 0.3
-// 	scr_anim_hover(_x, _y + 1, anim, 2)
-// }
-// 
-// // Los botones de Ajustes van delante del panel (profundidad -19, como los de la página 1)
-// function aj_crear(_x, _y, _obj) {
-// 	return instance_create_depth(_x, _y, -19, _obj)
-// }
+// // Página 2 de Ajustes (como en SMM:WE 3.5.1): texturas, IP de la API y Unlock FPS. 
+//  
+// #macro AJ_INI "api.ini" 
+//  
+// function aj_vx() { return camera_get_view_x(view_get_camera(0)) } 
+// function aj_vy() { return camera_get_view_y(view_get_camera(0)) } 
+//  
+// // Lee de api.ini si la API está en manual y qué dirección usa 
+// function aj_api_cargar() { 
+// 	ini_open(AJ_INI) 
+// 	global.api_manual = ini_read_real("api", "manual", 0) 
+// 	global.api_url_manual = ini_read_string("api", "url", "") 
+// 	global.api_token = ini_read_string("api", "token", "") 
+// 	ini_close() 
+// 	if (!variable_global_exists("unlock_fps")) global.unlock_fps = 0 
+// } 
+//  
+// function aj_api_guardar() { 
+// 	ini_open(AJ_INI) 
+// 	ini_write_real("api", "manual", global.api_manual) 
+// 	ini_write_string("api", "url", global.api_url_manual) 
+// 	ini_write_string("api", "token", global.api_token) 
+// 	ini_close() 
+// } 
+//  
+// // Servidor hecho para el 3.5.1 que se usa a través del puente del worker ("" = el nuestro) 
+// function aj_api_externo() { 
+// 	if (!variable_global_exists("api_manual") || global.api_manual != 1 || global.api_url_manual == "") 
+// 		return "" 
+// 	if (global.api_url_manual == ONLINE_URL + "/") 
+// 		return "" 
+// 	return global.api_url_manual 
+// } 
+//  
+// // Al cambiar de servidor la sesión de la otra cuenta ya no sirve 
+// function aj_api_cambiado(_antes) { 
+// 	if (aj_api_externo() != _antes && online_logged_in()) 
+// 	{ 
+// 		online_clear_session() 
+// 		scr_toast(0, tr("Sesión cerrada al cambiar de servidor", "Logged out after changing server", "Sessão encerrada ao mudar de servidor", "Disconnesso dopo il cambio di server", "更换服务器后已退出登录")) 
+// 	} 
+// } 
+//  
+// // Deja la dirección como la escribe el SMM:WE original: con http(s):// y acabada en / 
+// function aj_api_normalizar(_u) { 
+// 	_u = string_trim(_u) 
+// 	if (_u == "") return "" 
+// 	if (string_pos("://", _u) == 0) _u = "http://" + _u 
+// 	if (string_char_at(_u, string_length(_u)) != "/") _u += "/" 
+// 	return _u 
+// } 
+//  
+// function aj_pagina1_destruir() { 
+// 	instance_destroy(obj_settings_custom) 
+// 	instance_destroy(obj_button_settings_idioma) 
+// 	instance_destroy(obj_button_settings_sombras) 
+// 	instance_destroy(obj_selecting_player) 
+// 	instance_destroy(obj_selecting_fps) 
+// 	instance_destroy(obj_button_creditos) 
+// 	instance_destroy(obj_vsync) 
+// 	instance_destroy(obj_button_settings_estrella) 
+// 	instance_destroy(obj_button_settings_controls) 
+// 	instance_destroy(obj_button_settings_sm4j) 
+// 	instance_destroy(obj_window_select) 
+// 	instance_destroy(obj_st_slider) 
+// } 
+//  
+// function aj_pagina2_crear() { 
+// 	global.keymod = 2 
+// 	with (aj_crear(aj_vx() + 8, aj_vy() + 51, obj_aj_textura)) tipo = 0 
+// 	with (aj_crear(aj_vx() + 86, aj_vy() + 51, obj_aj_textura)) tipo = 1 
+// 	aj_crear(aj_vx() + 8, aj_vy() + 101, obj_aj_api) 
+// 	if (global.api_manual == 1) 
+// 		aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set) 
+// 	aj_crear(aj_vx() + 8, aj_vy() + 142, obj_aj_fps) 
+// } 
+//  
+// function aj_pagina2_destruir() { 
+// 	instance_destroy(obj_aj_textura) 
+// 	instance_destroy(obj_aj_api) 
+// 	instance_destroy(obj_aj_api_set) 
+// 	instance_destroy(obj_aj_fps) 
+// } 
+//  
+// // Botón con hover del 3.5.1: esquinas animadas usando el tamaño de la máscara 
+// function aj_hover(_x, _y) { 
+// 	anim += 0.3 
+// 	scr_anim_hover(_x, _y + 1, anim, 2) 
+// } 
+//  
+// // Los botones de Ajustes van delante del panel (profundidad -19, como los de la página 1) 
+// function aj_crear(_x, _y, _obj) { 
+// 	return instance_create_depth(_x, _y, -19, _obj) 
+// } 
 // 
 function gml_GlobalScript_scr_ajustes2( _inst, _other ){
 (_inst.gmlaj_vx = __yy_method( _inst, gml_Script_aj_vx));
 (_inst.gmlaj_vy = __yy_method( _inst, gml_Script_aj_vy));
 (_inst.gmlaj_api_cargar = __yy_method( _inst, gml_Script_aj_api_cargar));
 (_inst.gmlaj_api_guardar = __yy_method( _inst, gml_Script_aj_api_guardar));
+(_inst.gmlaj_api_externo = __yy_method( _inst, gml_Script_aj_api_externo));
+(_inst.gmlaj_api_cambiado = __yy_method( _inst, gml_Script_aj_api_cambiado));
 (_inst.gmlaj_api_normalizar = __yy_method( _inst, gml_Script_aj_api_normalizar));
 (_inst.gmlaj_pagina1_destruir = __yy_method( _inst, gml_Script_aj_pagina1_destruir));
 (_inst.gmlaj_pagina2_crear = __yy_method( _inst, gml_Script_aj_pagina2_crear));
@@ -800140,6 +800162,7 @@ function gml_Script_aj_api_cargar( _inst, _other){
 ini_open( "api.ini" );
 global.gmlapi_manual=ini_read_real( "api", "manual", 0 );
 global.gmlapi_url_manual=ini_read_string( "api", "url", "" );
+global.gmlapi_token=ini_read_string( "api", "token", "" );
 ini_close(  );
 if ( !yyGetBool(variable_global_exists( "unlock_fps" ))) {global.gmlunlock_fps=0;}
 ;
@@ -800151,7 +800174,29 @@ function gml_Script_aj_api_guardar( _inst, _other){
 ini_open( "api.ini" );
 ini_write_real( "api", "manual", global.gmlapi_manual );
 ini_write_string( "api", "url", global.gmlapi_url_manual );
+ini_write_string( "api", "token", global.gmlapi_token );
 ini_close(  );
+}
+}
+
+function gml_Script_aj_api_externo( _inst, _other){ 
+{
+if ( (yyGetBool(!yyGetBool(variable_global_exists( "api_manual" )))) || (yyGetBool(yyfnotequal(global.gmlapi_manual,1))) || (yyGetBool(yyfequal(global.gmlapi_url_manual,"")))) {return "";}
+;
+if ( yyfequal(global.gmlapi_url_manual,"https://smmwe-online.smmwe-online.workers.dev/")) {return "";}
+;
+return global.gmlapi_url_manual;
+}
+}
+
+function gml_Script_aj_api_cambiado( _inst, _other, argument0){ 
+{
+if ( (yyGetBool(yyfnotequal(gml_Script_aj_api_externo( _inst , _other  ),argument0))) && (yyGetBool(gml_Script_online_logged_in( _inst , _other  )))) {{
+gml_Script_online_clear_session( _inst , _other  );
+gml_Script_scr_toast( _inst , _other , 0, gml_Script_tr( _inst , _other , "Sesión cerrada al cambiar de servidor", "Logged out after changing server", "Sessão encerrada ao mudar de servidor", "Disconnesso dopo il cambio di server", "更换服务器后已退出登录" ) );
+}
+;}
+;
 }
 }
 
@@ -800371,6 +800416,14 @@ global.gmlcount_cull=1;
 // 	ds_map_add(_headers, "Content-Type", "application/json") 
 // 	if online_logged_in() 
 // 		ds_map_add(_headers, "Authorization", "Bearer " + global.online_token) 
+// 	// API manual con un servidor hecho para el 3.5.1: el worker hace de puente 
+// 	var _ext = aj_api_externo() 
+// 	if (_ext != "") 
+// 	{ 
+// 		ds_map_add(_headers, "X-Servidor", _ext) 
+// 		if (variable_global_exists("api_token") && global.api_token != "") 
+// 			ds_map_add(_headers, "X-Servidor-Token", global.api_token) 
+// 	} 
 // 	var _data = is_undefined(_body) ? "" : json_stringify(_body) 
 // 	var _id = http_request(ONLINE_URL + _path, _method, _headers, _data) 
 // 	ds_map_destroy(_headers) 
@@ -800404,7 +800457,7 @@ global.gmlcount_cull=1;
 // 		case "usuario_ocupado": return tr("Ese usuario ya existe", "That username is taken", "Esse usuário já existe", "Questo utente esiste già", "该用户名已被使用"); 
 // 		case "credenciales_incorrectas": return tr("Usuario o contraseña incorrectos", "Wrong username or password", "Usuário ou senha incorretos", "Utente o password errati", "用户名或密码错误"); 
 // 		case "sesion_invalida": case "sin_sesion": return tr("Inicia sesión otra vez", "Please log in again", "Inicie sessão novamente", "Accedi di nuovo", "请重新登录"); 
-// 		case "demasiados_intentos": return tr("Demasiados intentos. Espera 5 minutos", "Too many attempts. Wait 5 minutes", "Muitas tentativas. Espere 5 minutos", "Troppi tentativi. Attendi 5 minuti", "尝试次数过多，请等待5分钟");
+// 		case "demasiados_intentos": return tr("Demasiados intentos. Espera 5 minutos", "Too many attempts. Wait 5 minutes", "Muitas tentativas. Espere 5 minutos", "Troppi tentativi. Attendi 5 minuti", "尝试次数过多，请等待5分钟"); 
 // 		case "nivel_invalido": return tr("El nivel está dañado", "The level file is damaged", "O nível está danificado", "Il livello è danneggiato", "关卡文件已损坏"); 
 // 		case "nivel_demasiado_grande": return tr("El nivel es demasiado grande", "The level is too big", "O nível é grande demais", "Il livello è troppo grande", "关卡太大"); 
 // 		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试"); 
@@ -800625,21 +800678,21 @@ global.gmlcount_cull=1;
 // 	file_text_write_string(_f, string(_n)) 
 // 	file_text_close(_f) 
 // } 
-// // Nueva partida: se pierde el progreso de las demás dificultades (como avisa SMM:WE 3.5.1)
-// function sinfin_borrar_otras()
-// {
-// 	for (var _d = 0; _d < 4; _d++)
-// 		if (_d != global.sf_estrellas && file_exists(sinfin_archivo(_d)))
-// 			file_delete(sinfin_archivo(_d))
-// }
-// // ¿Hay alguna partida guardada, en cualquier dificultad?
-// function sinfin_hay_alguna()
-// {
-// 	for (var _d = 0; _d < 4; _d++)
-// 		if (file_exists(sinfin_archivo(_d)))
-// 			return true;
-// 	return false;
-// }
+// // Nueva partida: se pierde el progreso de las demás dificultades (como avisa SMM:WE 3.5.1) 
+// function sinfin_borrar_otras() 
+// { 
+// 	for (var _d = 0; _d < 4; _d++) 
+// 		if (_d != global.sf_estrellas && file_exists(sinfin_archivo(_d))) 
+// 			file_delete(sinfin_archivo(_d)) 
+// } 
+// // ¿Hay alguna partida guardada, en cualquier dificultad? 
+// function sinfin_hay_alguna() 
+// { 
+// 	for (var _d = 0; _d < 4; _d++) 
+// 		if (file_exists(sinfin_archivo(_d))) 
+// 			return true; 
+// 	return false; 
+// } 
 // // Cuántas partidas se han perdido en esta dificultad (cambia el nivel con el que se empieza) 
 // function sinfin_num_partida() 
 // { 
@@ -800783,6 +800836,14 @@ function gml_Script_online_request( _inst, _other, argument0, argument1, argumen
 var gml_headers = ds_map_create(  );
 ds_map_add( gml_headers, "Content-Type", "application/json" );
 if ( yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {ds_map_add( gml_headers, "Authorization", yyfplus("Bearer ",__yy_gml_errCheck(global.gmlonline_token)) );}
+;
+var gml_ext = gml_Script_aj_api_externo( _inst , _other  );
+if ( yyfnotequal(gml_ext,"")) {{
+ds_map_add( gml_headers, "X-Servidor", gml_ext );
+if ( (yyGetBool(variable_global_exists( "api_token" ))) && (yyGetBool(yyfnotequal(global.gmlapi_token,"")))) {ds_map_add( gml_headers, "X-Servidor-Token", global.gmlapi_token );}
+;
+}
+;}
 ;
 var gml_data = ( yyGetBool(is_undefined( argument2 )) ? "" : json_stringify( _inst , argument2 ));
 var gml_id = http_request( yyfplus("https://smmwe-online.smmwe-online.workers.dev",__yy_gml_errCheck(argument1)), argument0, gml_headers, gml_data );
@@ -1094395,6 +1094456,7 @@ if ( yyfequal(_inst.gmleffect_hover,1)) {gml_Script_aj_hover( _inst , _other , _
 // effect_hover = 0
 // anim = 0
 // peticion = -1
+// peticion_token = -1 
 // 
 function gml_Object_obj_aj_api_set_Create_0( _inst, _other )
 {
@@ -1094402,6 +1094464,7 @@ _inst.image_speed=0;
 _inst.gmleffect_hover=0;
 _inst.gmlanim=0;
 _inst.gmlpeticion=(-1);
+_inst.gmlpeticion_token=(-1);
 }
 
 // #####################################################################################################
@@ -1094450,25 +1094513,63 @@ _inst.gmleffect_hover=0;
 }
 
 // #####################################################################################################
-// if (async_load[? "id"] != peticion) exit
-// peticion = -1
-// if (async_load[? "status"])
-// {
-//     global.api_url_manual = aj_api_normalizar(string(async_load[? "result"]))
-//     aj_api_guardar()
-//     if (global.api_url_manual != "")
-//         scr_toast(0, "API: " + global.api_url_manual)
-// }
+// /// @description Dirección del servidor y, después, el token (opcional) que pida ese servidor 
+// if (async_load[? "id"] == peticion) 
+// { 
+//     peticion = -1 
+//     if (!async_load[? "status"]) 
+//         exit 
+//     var _antes = aj_api_externo() 
+//     global.api_url_manual = aj_api_normalizar(string(async_load[? "result"])) 
+//     aj_api_guardar() 
+//     aj_api_cambiado(_antes) 
+//     if (global.api_url_manual != "") 
+//     { 
+//         scr_toast(0, "API: " + global.api_url_manual) 
+//         // Solo para servidores de otros: si piden un token, lo pone el propio jugador 
+//         if (aj_api_externo() != "") 
+//             peticion_token = get_string_async("Token (opcional)", global.api_token) 
+//     } 
+//     exit 
+// } 
+// if (async_load[? "id"] == peticion_token) 
+// { 
+//     peticion_token = -1 
+//     if (async_load[? "status"]) 
+//     { 
+//         global.api_token = string_trim(string(async_load[? "result"])) 
+//         aj_api_guardar() 
+//     } 
+// } 
 // 
 function gml_Object_obj_aj_api_set_Other_63( _inst, _other )
 {
-if ( yyfnotequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "id" ),_inst.gmlpeticion)) {return;}
-;
+if ( yyfequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "id" ),_inst.gmlpeticion)) {{
 _inst.gmlpeticion=(-1);
-if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
+if ( !yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {return;}
+;
+var gml_antes = gml_Script_aj_api_externo( _inst , _other  );
 global.gmlapi_url_manual=gml_Script_aj_api_normalizar( _inst , _other , string( ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ) ) );
 gml_Script_aj_api_guardar( _inst , _other  );
-if ( yyfnotequal(global.gmlapi_url_manual,"")) {gml_Script_scr_toast( _inst , _other , 0, yyfplus("API: ",__yy_gml_errCheck(global.gmlapi_url_manual)) );}
+gml_Script_aj_api_cambiado( _inst , _other , gml_antes );
+if ( yyfnotequal(global.gmlapi_url_manual,"")) {{
+gml_Script_scr_toast( _inst , _other , 0, yyfplus("API: ",__yy_gml_errCheck(global.gmlapi_url_manual)) );
+if ( yyfnotequal(gml_Script_aj_api_externo( _inst , _other  ),"")) {_inst.gmlpeticion_token=get_string_async( "Token (opcional)", global.gmlapi_token );}
+;
+}
+;}
+;
+return;
+}
+;}
+;
+if ( yyfequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "id" ),_inst.gmlpeticion_token)) {{
+_inst.gmlpeticion_token=(-1);
+if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
+global.gmlapi_token=string_trim( string( ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ) ) );
+gml_Script_aj_api_guardar( _inst , _other  );
+}
+;}
 ;
 }
 ;}
@@ -1094513,18 +1094614,20 @@ _inst.gmlanim=0;
 }
 
 // #####################################################################################################
-// if (menu_tapa(depth)) exit   // hay un menú abierto delante
-// audio_stop_sound(snd_aceptar)
-// audio_play_sound(snd_aceptar, 0, false)
-// global.api_manual = 1 - global.api_manual
-// if (global.api_manual == 1)
-// {
-//     if (!instance_exists(obj_aj_api_set))
-//         aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set)
-// }
-// else
-//     instance_destroy(obj_aj_api_set)
-// aj_api_guardar()
+// if (menu_tapa(depth)) exit   // hay un menú abierto delante 
+// audio_stop_sound(snd_aceptar) 
+// audio_play_sound(snd_aceptar, 0, false) 
+// var _antes = aj_api_externo() 
+// global.api_manual = 1 - global.api_manual 
+// if (global.api_manual == 1) 
+// { 
+//     if (!instance_exists(obj_aj_api_set)) 
+//         aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set) 
+// } 
+// else 
+//     instance_destroy(obj_aj_api_set) 
+// aj_api_guardar() 
+// aj_api_cambiado(_antes) 
 // 
 function gml_Object_obj_aj_api_Mouse_4( _inst, _other )
 {
@@ -1094532,6 +1094635,7 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 audio_stop_sound( YYASSET_REF(0x02000005) );
 audio_play_sound( YYASSET_REF(0x02000005), 0, false );
+var gml_antes = gml_Script_aj_api_externo( _inst , _other  );
 global.gmlapi_manual=yyfminus(1,__yy_gml_errCheck(global.gmlapi_manual));
 if ( yyfequal(global.gmlapi_manual,1)) {{
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000030D) ))) {gml_Script_aj_crear( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script_aj_vx( _inst , _other  )),86), yyfplus(__yy_gml_errCheck(gml_Script_aj_vy( _inst , _other  )),101), YYASSET_REF(0x0000030D) );}
@@ -1094540,6 +1094644,7 @@ if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000030D) ))) {gml_Script_aj_crea
 ;}
  else {instance_destroy( _inst , YYASSET_REF(0x0000030D) );};
 gml_Script_aj_api_guardar( _inst , _other  );
+gml_Script_aj_api_cambiado( _inst , _other , gml_antes );
 }
 
 // #####################################################################################################
@@ -1110906,6 +1111011,8 @@ JSON_game.ScriptNames = [
 "gml_Script_aj_vy", 
 "gml_Script_aj_api_cargar", 
 "gml_Script_aj_api_guardar", 
+"gml_Script_aj_api_externo", 
+"gml_Script_aj_api_cambiado", 
 "gml_Script_aj_api_normalizar", 
 "gml_Script_aj_pagina1_destruir", 
 "gml_Script_aj_pagina2_crear", 
@@ -1111640,6 +1111747,8 @@ gml_Script_aj_vx,
 gml_Script_aj_vy, 
 gml_Script_aj_api_cargar, 
 gml_Script_aj_api_guardar, 
+gml_Script_aj_api_externo, 
+gml_Script_aj_api_cambiado, 
 gml_Script_aj_api_normalizar, 
 gml_Script_aj_pagina1_destruir, 
 gml_Script_aj_pagina2_crear, 
@@ -1112373,163 +1112482,165 @@ const kgml_Script_aj_vx = 100572;
 const kgml_Script_aj_vy = 100573;
 const kgml_Script_aj_api_cargar = 100574;
 const kgml_Script_aj_api_guardar = 100575;
-const kgml_Script_aj_api_normalizar = 100576;
-const kgml_Script_aj_pagina1_destruir = 100577;
-const kgml_Script_aj_pagina2_crear = 100578;
-const kgml_Script_aj_pagina2_destruir = 100579;
-const kgml_Script_aj_hover = 100580;
-const kgml_Script_aj_crear = 100581;
-const kgml_GlobalScript_scr_verify_pub = 100582;
-const kgml_Script_scr_verify_pub = 100583;
-const kgml_GlobalScript_scr_viewculling = 100584;
-const kgml_Script_scr_viewculling = 100585;
-const kgml_GlobalScript_scr_online = 100586;
-const kgml_Script_online_load_session = 100587;
-const kgml_Script_online_save_session = 100588;
-const kgml_Script_online_clear_session = 100589;
-const kgml_Script_online_logged_in = 100590;
-const kgml_Script_online_request = 100591;
-const kgml_Script_online_parse_response = 100592;
-const kgml_Script_online_error_text = 100593;
-const kgml_Script____struct___3_40_online_level_payload_40_scr_online = 100594;
-const kgml_Script_online_level_payload = 100595;
-const kgml_Script_online_theme_index = 100596;
-const kgml_Script_online_write_level = 100597;
-const kgml_Script____struct___4_40_online_send_credentials_40_scr_online = 100598;
-const kgml_Script_online_send_credentials = 100599;
-const kgml_Script_online_apply_session = 100600;
-const kgml_Script____struct___5_40_online_send_character_40_scr_online = 100601;
-const kgml_Script_online_send_character = 100602;
-const kgml_Script_online_login_success = 100603;
-const kgml_Script_online_remembered_login = 100604;
-const kgml_Script_online_logout = 100605;
-const kgml_Script_online_recordar_casilla = 100606;
-const kgml_Script_online_guardar_casilla = 100607;
-const kgml_Script_nivel_huella = 100608;
-const kgml_Script_niveles_completados_leer = 100609;
-const kgml_Script_nivel_marcar_completado = 100610;
-const kgml_Script_nivel_completado = 100611;
-const kgml_Script_sinfin_archivo = 100612;
-const kgml_Script____struct___9_40_sinfin_guardar_40_scr_online = 100613;
-const kgml_Script_sinfin_guardar = 100614;
-const kgml_Script_sinfin_game_over = 100615;
-const kgml_Script_sinfin_borrar_otras = 100616;
-const kgml_Script_sinfin_hay_alguna = 100617;
-const kgml_Script_sinfin_num_partida = 100618;
-const kgml_Script_online_theme_imagen = 100619;
-const kgml_Script_autores_archivo = 100620;
-const kgml_Script_autores_leer = 100621;
-const kgml_Script_autor_registrar = 100622;
-const kgml_Script_autor_es_propio = 100623;
-const kgml_GlobalScript_scr_swe_351 = 100624;
-const kgml_Script_swe_351_a_openwe = 100625;
-const kgml_Script_swe_351_es_mapa = 100626;
-const kgml_Script_swe_351_es_ds = 100627;
-const kgml_Script_swe_351_lista = 100628;
-const kgml_Script_swe_351_valor = 100629;
-const kgml_Script_swe_351_num = 100630;
-const kgml_Script_swe_351_txt = 100631;
-const kgml_Script_swe_351_objeto = 100632;
-const kgml_Script_swe_351_sprite = 100633;
-const kgml_Script_swe_351_lista_add = 100634;
-const kgml_Script_swe_351_area = 100635;
-const kgml_GlobalScript_scr_web = 100636;
-const kgml_Script_web_index_read = 100637;
-const kgml_Script_web_index_write = 100638;
-const kgml_Script_web_index_add = 100639;
-const kgml_Script_web_index_remove = 100640;
-const kgml_Script_web_index_list = 100641;
-const kgml_Script_web_file_delete = 100642;
-const kgml_Script_scr_borrar_datos = 100643;
-const kgml_Script_web_fix_background_layers = 100644;
-const kgml_Script_web_fit_window = 100645;
-const kgml_Script_tr = 100646;
-const kgml_Script_menu_tapa = 100647;
-const kgml_GlobalScript_screen_round = 100648;
-const kgml_Script_screen_round = 100649;
-const kgml_GlobalScript_set_keys = 100650;
-const kgml_Script_set_keys = 100651;
-const kgml_GlobalScript_sha1_string_utf8_hmac = 100652;
-const kgml_Script_sha1_string_utf8_hmac = 100653;
-const kgml_GlobalScript_string_add_zeros = 100654;
-const kgml_Script_string_add_zeros = 100655;
-const kgml_GlobalScript_string_make_width = 100656;
-const kgml_Script_string_make_width = 100657;
-const kgml_GlobalScript_string_split2 = 100658;
-const kgml_Script_string_split2 = 100659;
-const kgml_GlobalScript_tile_layer_find = 100660;
-const kgml_Script_tile_layer_find = 100661;
-const kgml_GlobalScript_turn_towards_direction = 100662;
-const kgml_Script_turn_towards_direction = 100663;
-const kgml_Script_anon_40_145_40_gml_Object_obj_nm_reportar_Step_0 = 100664;
-const kgml_Script____struct___10_40_gml_Object_obj_nm_reportar_Step_0 = 100665;
-const kgml_Script____struct___11_40_gml_Object_obj_sinfin_Create_0 = 100666;
-const kgml_Script_anon_40_2216_40_gml_Object_obj_sinfin_Create_0 = 100667;
-const kgml_Script_anon_40_2402_40_gml_Object_obj_sinfin_Create_0 = 100668;
-const kgml_Script_anon_40_2461_40_gml_Object_obj_sinfin_Create_0 = 100669;
-const kgml_Script_anon_40_2538_40_gml_Object_obj_sinfin_Create_0 = 100670;
-const kgml_Script_anon_40_2589_40_gml_Object_obj_sinfin_Create_0 = 100671;
-const kgml_Script_anon_40_3156_40_gml_Object_obj_sinfin_Create_0 = 100672;
-const kgml_Script_anon_40_3911_40_anon_40_3355_40_gml_Object_obj_sinfin_Create_0 = 100673;
-const kgml_Script_anon_40_3355_40_gml_Object_obj_sinfin_Create_0 = 100674;
-const kgml_Script_anon_40_4153_40_gml_Object_obj_sinfin_Create_0 = 100675;
-const kgml_Script____struct___14_40_anon_40_4394_40_gml_Object_obj_sinfin_Create_0 = 100676;
-const kgml_Script_anon_40_4394_40_gml_Object_obj_sinfin_Create_0 = 100677;
-const kgml_Script_anon_40_4647_40_gml_Object_obj_sinfin_Create_0 = 100678;
-const kgml_Script_anon_40_5194_40_gml_Object_obj_sinfin_Create_0 = 100679;
-const kgml_Script_anon_40_5488_40_gml_Object_obj_sinfin_Create_0 = 100680;
-const kgml_Script_anon_40_5640_40_gml_Object_obj_sinfin_Create_0 = 100681;
-const kgml_Script_anon_40_1904_40_gml_Object_obj_sinfin_Step_0 = 100682;
-const kgml_Script_anon_40_3065_40_gml_Object_obj_sinfin_Step_0 = 100683;
-const kgml_Script_anon_40_4850_40_gml_Object_obj_sinfin_Step_0 = 100684;
-const kgml_Script____struct___15_40_gml_Object_obj_superado_bg_Step_0 = 100685;
-const kgml_Script_anon_40_1322_40_gml_Object_obj_publicar_nivel_Create_0 = 100686;
-const kgml_Script_anon_40_242_40_gml_Object_obj_btn_import_Create_0 = 100687;
-const kgml_Script__prepare_40_gml_Object_obj_dcw_Create_0 = 100688;
-const kgml_Script__createURL_40_gml_Object_obj_dcw_Create_0 = 100689;
-const kgml_Script__log_40_gml_Object_obj_dcw_Create_0 = 100690;
-const kgml_Script__parse_data_40_gml_Object_obj_dcw_Create_0 = 100691;
-const kgml_Script_destroy_40_gml_Object_obj_dcw_Create_0 = 100692;
-const kgml_Script_change_urlID_40_gml_Object_obj_dcw_Create_0 = 100693;
-const kgml_Script_change_urlToken_40_gml_Object_obj_dcw_Create_0 = 100694;
-const kgml_Script_execute_40_gml_Object_obj_dcw_Create_0 = 100695;
-const kgml_Script____struct___16_40_gml_Object_obj_online_mundo_Create_0 = 100696;
-const kgml_Script_anon_40_4001_40_gml_Object_obj_online_mundo_Create_0 = 100697;
-const kgml_Script_anon_40_4126_40_gml_Object_obj_online_mundo_Create_0 = 100698;
-const kgml_Script_anon_40_4384_40_gml_Object_obj_online_mundo_Create_0 = 100699;
-const kgml_Script_anon_40_4860_40_gml_Object_obj_online_mundo_Create_0 = 100700;
-const kgml_Script_anon_40_5353_40_gml_Object_obj_online_mundo_Create_0 = 100701;
-const kgml_Script_anon_40_5661_40_gml_Object_obj_online_mundo_Create_0 = 100702;
-const kgml_Script_anon_40_5806_40_gml_Object_obj_online_mundo_Create_0 = 100703;
-const kgml_Script_anon_40_7625_40_gml_Object_obj_online_mundo_Create_0 = 100704;
-const kgml_Script_anon_40_7865_40_gml_Object_obj_online_mundo_Create_0 = 100705;
-const kgml_Script_anon_40_8281_40_gml_Object_obj_online_mundo_Create_0 = 100706;
-const kgml_Script_anon_40_8542_40_gml_Object_obj_online_mundo_Create_0 = 100707;
-const kgml_Script_anon_40_9100_40_gml_Object_obj_online_mundo_Create_0 = 100708;
-const kgml_Script____struct___17_40_gml_Object_obj_online_mundo_Create_0 = 100709;
-const kgml_Script____struct___18_40_gml_Object_obj_online_mundo_Create_0 = 100710;
-const kgml_Script____struct___19_40_gml_Object_obj_online_mundo_Create_0 = 100711;
-const kgml_Script____struct___20_40_gml_Object_obj_online_mundo_Create_0 = 100712;
-const kgml_Script____struct___21_40_gml_Object_obj_online_mundo_Create_0 = 100713;
-const kgml_Script____struct___22_40_gml_Object_obj_online_mundo_Create_0 = 100714;
-const kgml_Script____struct___23_40_gml_Object_obj_online_mundo_Create_0 = 100715;
-const kgml_Script____struct___24_40_gml_Object_obj_online_mundo_Create_0 = 100716;
-const kgml_Script____struct___25_40_gml_Object_obj_online_mundo_Create_0 = 100717;
-const kgml_Script____struct___26_40_gml_Object_obj_online_mundo_Create_0 = 100718;
-const kgml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0 = 100719;
-const kgml_Script_anon_40_2907_40_gml_Object_obj_online_mundo_Step_0 = 100720;
-const kgml_Script_anon_40_3064_40_gml_Object_obj_online_mundo_Step_0 = 100721;
-const kgml_Script_anon_40_3743_40_gml_Object_obj_online_mundo_Step_0 = 100722;
-const kgml_Script_anon_40_4039_40_gml_Object_obj_online_mundo_Step_0 = 100723;
-const kgml_Script_anon_40_5346_40_gml_Object_obj_online_mundo_Step_0 = 100724;
-const kgml_Script_anon_40_5867_40_gml_Object_obj_online_mundo_Step_0 = 100725;
-const kgml_Script_anon_40_7138_40_gml_Object_obj_online_mundo_Step_0 = 100726;
-const kgml_Script_anon_40_11957_40_gml_Object_obj_online_mundo_Step_0 = 100727;
-const kgml_Script_anon_40_297_40_gml_Object_obj_btn_borrar_datos_Create_0 = 100728;
-const kgml_Script_anon_40_238_40_gml_Object_obj_btn_borrar_datos_Step_1 = 100729;
-const kgml_Script_anon_40_268_40_gml_Object_obj_btn_borrar_datos_Draw_0 = 100730;
-const kgml_Script____struct___27_40_gml_Object_obj_menu_pausa_Step_0 = 100731;
-const kgml_Script_anon_40_1068_40_gml_Object_obj_aj_textura_Mouse_4 = 100732;
+const kgml_Script_aj_api_externo = 100576;
+const kgml_Script_aj_api_cambiado = 100577;
+const kgml_Script_aj_api_normalizar = 100578;
+const kgml_Script_aj_pagina1_destruir = 100579;
+const kgml_Script_aj_pagina2_crear = 100580;
+const kgml_Script_aj_pagina2_destruir = 100581;
+const kgml_Script_aj_hover = 100582;
+const kgml_Script_aj_crear = 100583;
+const kgml_GlobalScript_scr_verify_pub = 100584;
+const kgml_Script_scr_verify_pub = 100585;
+const kgml_GlobalScript_scr_viewculling = 100586;
+const kgml_Script_scr_viewculling = 100587;
+const kgml_GlobalScript_scr_online = 100588;
+const kgml_Script_online_load_session = 100589;
+const kgml_Script_online_save_session = 100590;
+const kgml_Script_online_clear_session = 100591;
+const kgml_Script_online_logged_in = 100592;
+const kgml_Script_online_request = 100593;
+const kgml_Script_online_parse_response = 100594;
+const kgml_Script_online_error_text = 100595;
+const kgml_Script____struct___3_40_online_level_payload_40_scr_online = 100596;
+const kgml_Script_online_level_payload = 100597;
+const kgml_Script_online_theme_index = 100598;
+const kgml_Script_online_write_level = 100599;
+const kgml_Script____struct___4_40_online_send_credentials_40_scr_online = 100600;
+const kgml_Script_online_send_credentials = 100601;
+const kgml_Script_online_apply_session = 100602;
+const kgml_Script____struct___5_40_online_send_character_40_scr_online = 100603;
+const kgml_Script_online_send_character = 100604;
+const kgml_Script_online_login_success = 100605;
+const kgml_Script_online_remembered_login = 100606;
+const kgml_Script_online_logout = 100607;
+const kgml_Script_online_recordar_casilla = 100608;
+const kgml_Script_online_guardar_casilla = 100609;
+const kgml_Script_nivel_huella = 100610;
+const kgml_Script_niveles_completados_leer = 100611;
+const kgml_Script_nivel_marcar_completado = 100612;
+const kgml_Script_nivel_completado = 100613;
+const kgml_Script_sinfin_archivo = 100614;
+const kgml_Script____struct___9_40_sinfin_guardar_40_scr_online = 100615;
+const kgml_Script_sinfin_guardar = 100616;
+const kgml_Script_sinfin_game_over = 100617;
+const kgml_Script_sinfin_borrar_otras = 100618;
+const kgml_Script_sinfin_hay_alguna = 100619;
+const kgml_Script_sinfin_num_partida = 100620;
+const kgml_Script_online_theme_imagen = 100621;
+const kgml_Script_autores_archivo = 100622;
+const kgml_Script_autores_leer = 100623;
+const kgml_Script_autor_registrar = 100624;
+const kgml_Script_autor_es_propio = 100625;
+const kgml_GlobalScript_scr_swe_351 = 100626;
+const kgml_Script_swe_351_a_openwe = 100627;
+const kgml_Script_swe_351_es_mapa = 100628;
+const kgml_Script_swe_351_es_ds = 100629;
+const kgml_Script_swe_351_lista = 100630;
+const kgml_Script_swe_351_valor = 100631;
+const kgml_Script_swe_351_num = 100632;
+const kgml_Script_swe_351_txt = 100633;
+const kgml_Script_swe_351_objeto = 100634;
+const kgml_Script_swe_351_sprite = 100635;
+const kgml_Script_swe_351_lista_add = 100636;
+const kgml_Script_swe_351_area = 100637;
+const kgml_GlobalScript_scr_web = 100638;
+const kgml_Script_web_index_read = 100639;
+const kgml_Script_web_index_write = 100640;
+const kgml_Script_web_index_add = 100641;
+const kgml_Script_web_index_remove = 100642;
+const kgml_Script_web_index_list = 100643;
+const kgml_Script_web_file_delete = 100644;
+const kgml_Script_scr_borrar_datos = 100645;
+const kgml_Script_web_fix_background_layers = 100646;
+const kgml_Script_web_fit_window = 100647;
+const kgml_Script_tr = 100648;
+const kgml_Script_menu_tapa = 100649;
+const kgml_GlobalScript_screen_round = 100650;
+const kgml_Script_screen_round = 100651;
+const kgml_GlobalScript_set_keys = 100652;
+const kgml_Script_set_keys = 100653;
+const kgml_GlobalScript_sha1_string_utf8_hmac = 100654;
+const kgml_Script_sha1_string_utf8_hmac = 100655;
+const kgml_GlobalScript_string_add_zeros = 100656;
+const kgml_Script_string_add_zeros = 100657;
+const kgml_GlobalScript_string_make_width = 100658;
+const kgml_Script_string_make_width = 100659;
+const kgml_GlobalScript_string_split2 = 100660;
+const kgml_Script_string_split2 = 100661;
+const kgml_GlobalScript_tile_layer_find = 100662;
+const kgml_Script_tile_layer_find = 100663;
+const kgml_GlobalScript_turn_towards_direction = 100664;
+const kgml_Script_turn_towards_direction = 100665;
+const kgml_Script_anon_40_145_40_gml_Object_obj_nm_reportar_Step_0 = 100666;
+const kgml_Script____struct___10_40_gml_Object_obj_nm_reportar_Step_0 = 100667;
+const kgml_Script____struct___11_40_gml_Object_obj_sinfin_Create_0 = 100668;
+const kgml_Script_anon_40_2216_40_gml_Object_obj_sinfin_Create_0 = 100669;
+const kgml_Script_anon_40_2402_40_gml_Object_obj_sinfin_Create_0 = 100670;
+const kgml_Script_anon_40_2461_40_gml_Object_obj_sinfin_Create_0 = 100671;
+const kgml_Script_anon_40_2538_40_gml_Object_obj_sinfin_Create_0 = 100672;
+const kgml_Script_anon_40_2589_40_gml_Object_obj_sinfin_Create_0 = 100673;
+const kgml_Script_anon_40_3156_40_gml_Object_obj_sinfin_Create_0 = 100674;
+const kgml_Script_anon_40_3911_40_anon_40_3355_40_gml_Object_obj_sinfin_Create_0 = 100675;
+const kgml_Script_anon_40_3355_40_gml_Object_obj_sinfin_Create_0 = 100676;
+const kgml_Script_anon_40_4153_40_gml_Object_obj_sinfin_Create_0 = 100677;
+const kgml_Script____struct___14_40_anon_40_4394_40_gml_Object_obj_sinfin_Create_0 = 100678;
+const kgml_Script_anon_40_4394_40_gml_Object_obj_sinfin_Create_0 = 100679;
+const kgml_Script_anon_40_4647_40_gml_Object_obj_sinfin_Create_0 = 100680;
+const kgml_Script_anon_40_5194_40_gml_Object_obj_sinfin_Create_0 = 100681;
+const kgml_Script_anon_40_5488_40_gml_Object_obj_sinfin_Create_0 = 100682;
+const kgml_Script_anon_40_5640_40_gml_Object_obj_sinfin_Create_0 = 100683;
+const kgml_Script_anon_40_1904_40_gml_Object_obj_sinfin_Step_0 = 100684;
+const kgml_Script_anon_40_3065_40_gml_Object_obj_sinfin_Step_0 = 100685;
+const kgml_Script_anon_40_4850_40_gml_Object_obj_sinfin_Step_0 = 100686;
+const kgml_Script____struct___15_40_gml_Object_obj_superado_bg_Step_0 = 100687;
+const kgml_Script_anon_40_1322_40_gml_Object_obj_publicar_nivel_Create_0 = 100688;
+const kgml_Script_anon_40_242_40_gml_Object_obj_btn_import_Create_0 = 100689;
+const kgml_Script__prepare_40_gml_Object_obj_dcw_Create_0 = 100690;
+const kgml_Script__createURL_40_gml_Object_obj_dcw_Create_0 = 100691;
+const kgml_Script__log_40_gml_Object_obj_dcw_Create_0 = 100692;
+const kgml_Script__parse_data_40_gml_Object_obj_dcw_Create_0 = 100693;
+const kgml_Script_destroy_40_gml_Object_obj_dcw_Create_0 = 100694;
+const kgml_Script_change_urlID_40_gml_Object_obj_dcw_Create_0 = 100695;
+const kgml_Script_change_urlToken_40_gml_Object_obj_dcw_Create_0 = 100696;
+const kgml_Script_execute_40_gml_Object_obj_dcw_Create_0 = 100697;
+const kgml_Script____struct___16_40_gml_Object_obj_online_mundo_Create_0 = 100698;
+const kgml_Script_anon_40_4001_40_gml_Object_obj_online_mundo_Create_0 = 100699;
+const kgml_Script_anon_40_4126_40_gml_Object_obj_online_mundo_Create_0 = 100700;
+const kgml_Script_anon_40_4384_40_gml_Object_obj_online_mundo_Create_0 = 100701;
+const kgml_Script_anon_40_4860_40_gml_Object_obj_online_mundo_Create_0 = 100702;
+const kgml_Script_anon_40_5353_40_gml_Object_obj_online_mundo_Create_0 = 100703;
+const kgml_Script_anon_40_5661_40_gml_Object_obj_online_mundo_Create_0 = 100704;
+const kgml_Script_anon_40_5806_40_gml_Object_obj_online_mundo_Create_0 = 100705;
+const kgml_Script_anon_40_7625_40_gml_Object_obj_online_mundo_Create_0 = 100706;
+const kgml_Script_anon_40_7865_40_gml_Object_obj_online_mundo_Create_0 = 100707;
+const kgml_Script_anon_40_8281_40_gml_Object_obj_online_mundo_Create_0 = 100708;
+const kgml_Script_anon_40_8542_40_gml_Object_obj_online_mundo_Create_0 = 100709;
+const kgml_Script_anon_40_9100_40_gml_Object_obj_online_mundo_Create_0 = 100710;
+const kgml_Script____struct___17_40_gml_Object_obj_online_mundo_Create_0 = 100711;
+const kgml_Script____struct___18_40_gml_Object_obj_online_mundo_Create_0 = 100712;
+const kgml_Script____struct___19_40_gml_Object_obj_online_mundo_Create_0 = 100713;
+const kgml_Script____struct___20_40_gml_Object_obj_online_mundo_Create_0 = 100714;
+const kgml_Script____struct___21_40_gml_Object_obj_online_mundo_Create_0 = 100715;
+const kgml_Script____struct___22_40_gml_Object_obj_online_mundo_Create_0 = 100716;
+const kgml_Script____struct___23_40_gml_Object_obj_online_mundo_Create_0 = 100717;
+const kgml_Script____struct___24_40_gml_Object_obj_online_mundo_Create_0 = 100718;
+const kgml_Script____struct___25_40_gml_Object_obj_online_mundo_Create_0 = 100719;
+const kgml_Script____struct___26_40_gml_Object_obj_online_mundo_Create_0 = 100720;
+const kgml_Script_anon_40_12628_40_gml_Object_obj_online_mundo_Create_0 = 100721;
+const kgml_Script_anon_40_2907_40_gml_Object_obj_online_mundo_Step_0 = 100722;
+const kgml_Script_anon_40_3064_40_gml_Object_obj_online_mundo_Step_0 = 100723;
+const kgml_Script_anon_40_3743_40_gml_Object_obj_online_mundo_Step_0 = 100724;
+const kgml_Script_anon_40_4039_40_gml_Object_obj_online_mundo_Step_0 = 100725;
+const kgml_Script_anon_40_5346_40_gml_Object_obj_online_mundo_Step_0 = 100726;
+const kgml_Script_anon_40_5867_40_gml_Object_obj_online_mundo_Step_0 = 100727;
+const kgml_Script_anon_40_7138_40_gml_Object_obj_online_mundo_Step_0 = 100728;
+const kgml_Script_anon_40_11957_40_gml_Object_obj_online_mundo_Step_0 = 100729;
+const kgml_Script_anon_40_297_40_gml_Object_obj_btn_borrar_datos_Create_0 = 100730;
+const kgml_Script_anon_40_238_40_gml_Object_obj_btn_borrar_datos_Step_1 = 100731;
+const kgml_Script_anon_40_268_40_gml_Object_obj_btn_borrar_datos_Draw_0 = 100732;
+const kgml_Script____struct___27_40_gml_Object_obj_menu_pausa_Step_0 = 100733;
+const kgml_Script_anon_40_1068_40_gml_Object_obj_aj_textura_Mouse_4 = 100734;
  var __yyg__SetImageIndexGML = function( frame ) { this.image_index = frame; }; 
 gml_Script____struct___3_40_online_level_payload_40_scr_online.__yyg__is_constructor = true;
 gml_Script____struct___3_40_online_level_payload_40_scr_online.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
