@@ -4,6 +4,8 @@
 // y errores con { error_type, message } (siempre con estado 200, como el servidor original).
 // Las cuentas y los niveles son los mismos que los de la web.
 
+import { sweA351, temaAApi, temaDeApi } from "./conv351.js";
+
 const TAGS = [
 	["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Tematico", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario"],
 	["Standard", "Puzzle-solving", "Speedrun", "Autoscroll", "Auto-Mario", "Short and Sweet", "Multiplayer Versus", "Themed", "Music", "Art", "Technical", "Shooter", "Boss battle", "Single player"],
@@ -78,7 +80,8 @@ export async function compatRoute(request, url, path, env, h) {
 		const code = decodeURIComponent(m[1]).toUpperCase().replace(/\.SWE$/, "");
 		const row = await env.DB.prepare("SELECT data, name FROM levels WHERE code = ?").bind(code).first();
 		if (!row) return err("029", "Level not found.");
-		return new Response(row.data, { headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
+		// Los niveles publicados desde la web están en formato OpenWE: el 3.5.1 solo carga el suyo
+		return new Response(await sweA351(row.data), { headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 	}
 
 	const form = await readForm(request);
@@ -137,7 +140,7 @@ export async function compatRoute(request, url, path, env, h) {
 		return {
 			name: l.name, likes: String(l.likes | 0), comments: "0", dislikes: String(l.boos | 0),
 			intentos: String(l.plays | 0), muertes: "0", victorias: String(l.clears | 0),
-			apariencia: String(l.style | 0), entorno: String(Math.min(12, l.theme | 0)),
+			apariencia: String(l.style | 0), entorno: String(temaAApi(l.theme)),
 			etiquetas: `${l.tag1 >= 0 ? tagName(l.tag1) : "---"},${l.tag2 >= 0 ? tagName(l.tag2) : "---"}`,
 			featured: l.promising ? "1" : "0",
 			user_data: { completed: clear ? "yes" : "no", liked: vote === 1 ? "0" : vote === -1 ? "1" : "3" },
@@ -185,7 +188,7 @@ export async function compatRoute(request, url, path, env, h) {
 		if (form.author) { where.push("u.username = ?"); args.push(h.cleanText(form.author, 20)); }
 		if (form.aparience !== undefined && form.aparience !== "") { where.push("l.style = ?"); args.push(h.toInt(form.aparience, 0)); }
 		if (form.entorno !== undefined && form.entorno !== "") {
-			const e = h.toInt(form.entorno, 0);
+			const e = temaDeApi(h.toInt(form.entorno, 0));
 			if (e === 12) where.push("l.theme IN (12, 13)"); else { where.push("l.theme = ?"); args.push(e); }
 		}
 		if (form.last) { where.push("l.created_at > ?"); args.push(h.now() - Math.min(366, h.toInt(String(form.last).replace(/d$/i, ""), 7)) * 86400); }
@@ -228,7 +231,7 @@ export async function compatRoute(request, url, path, env, h) {
 		const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM levels WHERE user_id = ? AND created_at > ?").bind(uid, h.now() - 3600).first("n");
 		if (recent >= 10) return err("025", "Demasiados niveles subidos. Espera un rato.");
 		const [t1, t2] = String(form.tags ?? "").split(",").map(tagIndex);
-		const theme = Math.max(0, Math.min(12, h.toInt(form.entorno, 0)));
+		const theme = temaDeApi(h.toInt(form.entorno, 0));
 		for (let i = 0; i < 5; i++) {
 			const code = h.newLevelCode();
 			try {

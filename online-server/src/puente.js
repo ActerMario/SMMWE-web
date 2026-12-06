@@ -6,6 +6,8 @@
 // El "token" del cliente solo se manda si el usuario lo ha puesto él mismo en Ajustes; no se incluye
 // ninguno de serie.
 
+import { temaAApi, temaDeApi } from "./conv351.js";
+
 const TAGS_ES = ["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Tematico", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario"];
 const TAGS = [
 	TAGS_ES,
@@ -68,7 +70,7 @@ function nivel(r) {
 		name: String(r.name ?? ""),
 		description: String(r.description ?? r.descripcion ?? ""),
 		style: int(r.apariencia),
-		theme: int(r.entorno),
+		theme: temaDeApi(int(r.entorno)),
 		tag1: t1 ?? -1,
 		tag2: t2 ?? -1,
 		plays: int(r.intentos),
@@ -178,7 +180,7 @@ export async function puenteRoute(request, url, path, base) {
 		if (q.get("q")) f.title = q.get("q");
 		if (q.get("author")) f.author = q.get("author");
 		if (q.get("style")) f.aparience = q.get("style");
-		if (q.get("theme")) f.entorno = q.get("theme");
+		if (q.get("theme")) f.entorno = temaAApi(int(q.get("theme")));
 		if (int(q.get("days")) > 0) f.last = int(q.get("days")) + "d";
 		if (q.get("popularity") === "most") f.sort = "popular";
 		if (q.get("popularity") === "least") f.sort = "notpopular";
@@ -221,7 +223,7 @@ export async function puenteRoute(request, url, path, base) {
 			name: String(body.name ?? "").slice(0, 32),
 			desc: String(body.description ?? "").slice(0, 120),
 			aparience: int(body.style),
-			entorno: int(body.theme),
+			entorno: temaAApi(int(body.theme)),
 			tags: `${t1 >= 0 && t1 < 14 ? TAGS_ES[t1] : "---"},${t2 >= 0 && t2 < 14 ? TAGS_ES[t2] : "---"}`,
 			swe: String(body.data ?? ""),
 		});
