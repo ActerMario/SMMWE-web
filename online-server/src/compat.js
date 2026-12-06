@@ -10,7 +10,7 @@ const TAGS = [
 	["Tradicional", "Puzzles", "Contra-relógio", "Avanço automático", "Automáticos", "Curto porém intenso", "Competitivo", "Temático", "Música", "Artístico", "Habilidade", "Disparos", "Contra chefes", "Sozinho"],
 	["Classico", "Rompicapi", "Corsa", "Scorrimento", "Automatico", "Corto ma bello", "Competizione", "Tematico", "Musica", "Artistico", "Tecnico", "Sparatutto", "Scontro col boss", "Un giocatore"],
 ];
-const ROWS_PERPAGE = 10;
+const ROWS_PERPAGE = 32;
 
 const CORS = {
 	"Access-Control-Allow-Origin": "*",
@@ -59,7 +59,7 @@ function fecha(ts) {
 }
 
 export function isCompatPath(path) {
-	return /^\/(online\/)?user\/login$|^\/dsm\/user\/create$|^\/stages?\/|^\/load_link\//.test(path);
+	return /^\/(online\/)?user\/login$|^\/dsm\/user\/create$|^\/stages?\/|^\/load_link\/|^\/showdata$|^\/setrecord$/.test(path);
 }
 
 export async function compatRoute(request, url, path, env, h) {
@@ -67,9 +67,15 @@ export async function compatRoute(request, url, path, env, h) {
 	const origin = url.origin;
 
 	// --- Archivo del nivel (GET, sin sesión): lo que el juego descarga desde "archivo" ---
-	let m = path.match(/^\/(?:stage\/([^/]+)\/file|load_link\/([^/]+))$/);
+	// load_link/<id>: el 3.5.1 recibe la dirección del archivo como texto JSON y luego la descarga
+	let m = path.match(/^\/load_link\/([^/]+)$/);
 	if (m) {
-		const code = decodeURIComponent(m[1] || m[2]).toUpperCase().replace(/\.SWE$/, "");
+		const code = decodeURIComponent(m[1]).toUpperCase().replace(/\.SWE$/, "");
+		return new Response(JSON.stringify(`${origin}/stage/${encodeURIComponent(code)}/file`), { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
+	}
+	m = path.match(/^\/stage\/([^/]+)\/file$/);
+	if (m) {
+		const code = decodeURIComponent(m[1]).toUpperCase().replace(/\.SWE$/, "");
 		const row = await env.DB.prepare("SELECT data, name FROM levels WHERE code = ?").bind(code).first();
 		if (!row) return err("029", "Level not found.");
 		return new Response(row.data, { headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
@@ -98,8 +104,8 @@ export async function compatRoute(request, url, path, env, h) {
 		const auth_code = await h.createSession(env, user.id);
 		const uploads = await env.DB.prepare("SELECT COUNT(*) AS n FROM levels WHERE user_id = ?").bind(user.id).first("n");
 		return out({
-			username: user.username, admin: !!user.is_admin, mod: !!user.is_admin, booster: false, goomba: true,
-			alias: user.username, id: String(user.id), uploads, mobile: false, auth_code,
+			alias: user.username, id: String(user.id), uploads, auth_code, mobile: false,
+			admin: !!user.is_admin, booster: false, mod: !!user.is_admin, username: user.username, goomba: true,
 		});
 	}
 
@@ -127,21 +133,46 @@ export async function compatRoute(request, url, path, env, h) {
 	const detalles = async (l) => {
 		const vote = await env.DB.prepare("SELECT vote FROM level_votes WHERE code = ? AND user_id = ?").bind(l.code, uid).first("vote");
 		const clear = await env.DB.prepare("SELECT 1 AS x FROM level_clears WHERE code = ? AND user_id = ?").bind(l.code, uid).first("x");
+		const desc = l.description || "Sin descripción";
 		return {
-			name: l.name, likes: l.likes | 0, dislikes: l.boos | 0, comments: 0,
-			intentos: l.plays | 0, muertes: 0, victorias: l.clears | 0,
-			apariencia: l.style | 0, entorno: Math.min(12, l.theme | 0),
-			etiquetas: `${tagName(l.tag1)},${tagName(l.tag2 >= 0 ? l.tag2 : l.tag1)}`,
-			featured: l.promising ? 1 : 0,
-			user_data: { completed: clear ? "yes" : "no", liked: vote === 1 ? "0" : vote === -1 ? "1" : "2" },
+			name: l.name, likes: String(l.likes | 0), comments: "0", dislikes: String(l.boos | 0),
+			intentos: String(l.plays | 0), muertes: "0", victorias: String(l.clears | 0),
+			apariencia: String(l.style | 0), entorno: String(Math.min(12, l.theme | 0)),
+			etiquetas: `${l.tag1 >= 0 ? tagName(l.tag1) : "---"},${l.tag2 >= 0 ? tagName(l.tag2) : "---"}`,
+			featured: l.promising ? "1" : "0",
+			user_data: { completed: clear ? "yes" : "no", liked: vote === 1 ? "0" : vote === -1 ? "1" : "3" },
 			record: { record: "no" },
 			date: fecha(l.created_at), author: l.author,
-			descripcion: l.description || "Sin descripción",
+			description: desc, descripcion: desc,
 			archivo: `${origin}/stage/${encodeURIComponent(l.code)}/file`,
 			id: l.code,
 		};
 	};
 	const COLS = h.LEVEL_COLUMNS + ", l.clears";
+
+	// --- Desafío Super Mario: récords por dificultad (showdata) y guardar récord (setrecord) ---
+	const DIFS = ["easy", "normal", "hard", "expert"];
+	if (path === "/showdata") {
+		const { results } = await env.DB.prepare("SELECT stars, best FROM endless_records WHERE user_id = ?").bind(uid).all();
+		const best = [0, 0, 0, 0];
+		for (const r of results) if (r.stars >= 1 && r.stars <= 4) best[r.stars - 1] = r.best | 0;
+		const o = { discord_id: String(uid) };
+		DIFS.forEach((d, i) => { o[`${d}_progress`] = 0; });
+		[10, 15, 20, 30].forEach((v, i) => { o[`${DIFS[i]}_lives`] = v; });
+		DIFS.forEach((d, i) => { o[`${d}_record`] = best[i]; });
+		o.is_banned = 0;
+		return out(o);
+	}
+	if (path === "/setrecord") {
+		const md = String(form.mode ?? "").toLowerCase();
+		let stars = DIFS.indexOf(md) + 1;
+		if (stars <= 0) stars = Math.max(1, Math.min(4, h.toInt(md, 0) + 1));
+		const record = Math.max(0, Math.min(100000, h.toInt(form.record, 0)));
+		await env.DB.prepare(
+			"INSERT INTO endless_records (user_id, stars, best, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, stars) DO UPDATE SET best = MAX(best, excluded.best), created_at = CASE WHEN excluded.best > best THEN excluded.created_at ELSE created_at END"
+		).bind(uid, stars, record, h.now()).run();
+		return out({ success: "Record updated", type: "record" });
+	}
 
 	// --- Búsqueda / listas de niveles ---
 	if (path === "/stages/detailed_search") {
@@ -160,6 +191,8 @@ export async function compatRoute(request, url, path, env, h) {
 		if (form.last) { where.push("l.created_at > ?"); args.push(h.now() - Math.min(366, h.toInt(String(form.last).replace(/d$/i, ""), 7)) * 86400); }
 		if (form.sort === "antiguos") order = "l.created_at ASC";
 		else if (form.sort === "popular") order = "(l.likes - l.boos) DESC, l.created_at DESC";
+		else if (form.sort === "notpopular") order = "(l.boos - l.likes) DESC, l.created_at DESC";
+		else if (form.sort === "random") order = "RANDOM()";
 		if (form.liked) where.push(`l.code IN (SELECT code FROM level_votes WHERE user_id = ${uid} AND vote = 1)`);
 		else if (form.disliked) where.push(`l.code IN (SELECT code FROM level_votes WHERE user_id = ${uid} AND vote = -1)`);
 		if (form.historial === "0") where.push(`l.code IN (SELECT code FROM level_clears WHERE user_id = ${uid})`);
@@ -175,14 +208,14 @@ export async function compatRoute(request, url, path, env, h) {
 		}
 		const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 		const page = Math.max(1, h.toInt(form.page, 1));
-		const per = Math.min(20, Math.max(1, h.toInt(form.rows_perpage, ROWS_PERPAGE)));
+		const per = Math.min(32, Math.max(1, h.toInt(form.rows_perpage, ROWS_PERPAGE)));
 		const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM levels l JOIN users u ON u.id = l.user_id ${whereSql}`).bind(...args).first("n");
 		const { results } = await env.DB.prepare(`SELECT ${COLS} FROM levels l JOIN users u ON u.id = l.user_id ${whereSql} ORDER BY ${order} LIMIT ? OFFSET ?`)
 			.bind(...args, per, (page - 1) * per).all();
 		if (!results.length) return err("029", "No se han encontrado niveles.");
 		const result = [];
 		for (const l of results) result.push(await detalles(l));
-		return out({ type: "detailed_search", num_rows: total, rows_perpage: per, pages: Math.max(1, Math.ceil(total / per)), result });
+		return out({ type: "detailed_search", num_rows: String(total), rows_perpage: String(per), pages: String(Math.max(1, Math.ceil(total / per))), result });
 	}
 
 	// --- Subir nivel ---
