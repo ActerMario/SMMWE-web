@@ -72,6 +72,21 @@ if (popup_id)
 if (pantalla == "hub")
 {
     if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
+    // Sonido al pasar el ratón por un botón (el mismo que los botones del menú del editor)
+    var _hh = ""
+    if (!popup_id && !instance_exists(obj_edit_menu))
+    {
+        if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
+        else if dentro(mx, my, 54, 49, 128, 38) _hh = "explorar"
+        else if dentro(mx, my, 191, 49, 128, 38) _hh = "clasif"
+        else if dentro(mx, my, 191, 148, 128, 38) _hh = "sinfin"
+    }
+    if (_hh != hub_hover && _hh != "")
+    {
+        audio_stop_sound(snd_panel_right_move)
+        audio_play_sound(snd_panel_right_move, 0, false)
+    }
+    hub_hover = _hh
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }

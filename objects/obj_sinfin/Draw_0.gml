@@ -57,6 +57,7 @@ if (pantalla == "menu")
         draw_sprite_ext(spr_DSM_button, _hb ? 1 : 0, cx + _bx, cy + 195, 0.5, 0.5, 0, c_white, 1)
         draw_set_color(_hb ? make_colour_rgb(253, 203, 0) : col_oscuro)
         draw_text(cx + _bx + 43, cy + 203, (_bot[b] == "nueva") ? txt.nueva : txt.continuar)
+        if (_hb) esquinas(cx + _bx, cy + 195, 87, 16)
     }
     // Cabecera como en Niveles Mundiales
     draw_sprite(spr_nm_bg, 0, cx, cy)
@@ -67,15 +68,19 @@ if (pantalla == "menu")
     draw_set_halign(fa_left); draw_set_color(c_white)
     draw_text(cx + 54, cy + 16, txt.titulo)
     draw_sprite(spr_menu, 0, cx + 361, cy + 4)
+    if (hover == "menu") esquinas(cx + 361, cy + 4, 21, 22)
     // Franja de pestañas (Fácil, Normal, Difícil, Experto)
     draw_sprite(spr_DSM_banner, d, cx, cy + 27)
     draw_set_halign(fa_center)
     for (var i = 0; i < 4; i++)
     {
         var _sel = (i == d), _hov = (hover == "d" + string(i))
-        draw_sprite((_sel || _hov) ? spr_DSM_buttons_hover : spr_DSM_buttons, d, cx + 13 + i * 91, cy + 29)
+        // Como obj_DSM_tabs del 3.5.1: la seleccionada usa spr_DSM_buttons_hover; al pasar el ratón
+        // por una que no lo está, se vuelve más transparente (se oscurece con la franja) y salen las esquinas
+        draw_sprite_ext(_sel ? spr_DSM_buttons_hover : spr_DSM_buttons, d, cx + 13 + i * 91, cy + 29, 1, 1, 0, c_white, (_hov && !_sel) ? 0.8 : 1)
         draw_set_color((d == 0) ? (_sel ? make_colour_rgb(30, 150, 130) : make_colour_rgb(40, 160, 140)) : c_white)
         draw_text(cx + 13 + i * 91 + 44, cy + 37, txt.dificultad[i])
+        if (_hov) esquinas(cx + 13 + i * 91, cy + 29, 89, 16)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top)
     exit

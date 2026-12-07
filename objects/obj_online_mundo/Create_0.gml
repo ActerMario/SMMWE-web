@@ -274,3 +274,5 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
     audio_stop_sound(snd_super_experto)
     instance_create_depth(0, 0, depth - 1, obj_sinfin)
 }
+
+hub_hover = ""   // botón del menú de Niveles Mundiales bajo el ratón (para el sonido)

@@ -174,3 +174,13 @@ if (pantalla == "mapa")
         guardar_partida()
     }
 }
+
+// Esquinas animadas al pasar el ratón (como scr_anim_hover del 3.5.1, igual que en Niveles Mundiales)
+anim_hover = 0
+esquinas = function(_x, _y, _w, _h) {
+    anim_hover += 0.3
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
+    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+}

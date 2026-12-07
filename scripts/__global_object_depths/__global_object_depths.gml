@@ -802,8 +802,8 @@ function __global_object_depths() {
 	global.__objectDepths[796] = 0; // obj_grrrol_b_res
 	global.__objectDepths[797] = 0; // obj_torpedolauncher_res
 	global.__objectDepths[798] = -2; // obj_torpedo_base
-	global.__objectDepths[799] = 5; // obj_torpedo_glove
-	global.__objectDepths[800] = 10; // obj_torpedo_ted
+	global.__objectDepths[799] = -4; // obj_torpedo_glove
+	global.__objectDepths[800] = -3; // obj_torpedo_ted
 
 	global.__objectNames[0] = "obj_lighting";
 	global.__objectNames[1] = "obj_rainmaker";
