@@ -233,3 +233,237 @@ function web_es_tactil() {
 		return (tactil && grueso) ? 1 : 0;
 	} catch (e) { return 0; }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Texturas personalizadas (como en SMM:WE 3.5.1): un .zip o varios PNG con nombres
+// "spr_nombre_StripN.png" (N = número de imágenes en tira horizontal). Se guardan en IndexedDB
+// para que sigan al recargar, y el juego las aplica con sprite_replace.
+var __tex_db = null, __tex_cola = [], __tex_estado = "", __tex_urls = [];
+
+function __tex_abrir(cb) {
+	if (__tex_db) { cb(__tex_db); return; }
+	try {
+		var p = indexedDB.open("smmwe_texturas", 1);
+		p.onupgradeneeded = function () { p.result.createObjectStore("archivos"); };
+		p.onsuccess = function () { __tex_db = p.result; cb(__tex_db); };
+		p.onerror = function () { cb(null); };
+	} catch (e) { cb(null); }
+}
+
+// Nombre de archivo -> {tipo, nombre, imagenes} o null si no sirve.
+// tipo "spr": spr_nombre_StripN.png; "snd": snd_nombre.ogg/.mp3 (música y sonidos); "ini": texture_config.ini
+function __tex_nombre(ruta) {
+	var n = String(ruta).split(/[\\/]/).pop();
+	var m = /^((?:spr|bg)_[A-Za-z0-9_]+?)_strip(\d+)\.png$/i.exec(n);
+	if (m) return { tipo: "spr", nombre: m[1], imagenes: parseInt(m[2], 10) };
+	m = /^(snd_[A-Za-z0-9_]+)\.(ogg|mp3)$/i.exec(n);
+	if (m) return { tipo: "snd", nombre: m[1], ext: m[2].toLowerCase() };
+	if (/^texture_config\.ini$/i.test(n)) return { tipo: "ini", nombre: "texture_config" };
+	return null;
+}
+
+// Si varias imágenes van al mismo sprite (p. ej. spr_x_Strip4.png y spr_x_Strip5.png),
+// se queda la de más fotogramas. lista: [{nombre, blob}]
+function __tex_unicos(lista) {
+	var mejor = {}, fuera = [];
+	lista.forEach(function (x) {
+		var t = __tex_nombre(x.nombre);
+		if (!t || t.tipo !== "spr") { fuera.push(x); return; }
+		var k = t.nombre.toLowerCase(), m = mejor[k];
+		if (!m || t.imagenes > m.t.imagenes) mejor[k] = { x: x, t: t };
+	});
+	return fuera.concat(Object.keys(mejor).map(function (k) { return mejor[k].x; }));
+}
+
+// Sonidos del pack: el motor descarga cada sonido con XMLHttpRequest ("html5game/snd_x.ogg");
+// si el pack trae ese sonido, se descarga el del pack.
+var __tex_sonidos = {};
+(function () {
+	var abrir = XMLHttpRequest.prototype.open;
+	XMLHttpRequest.prototype.open = function (metodo, url) {
+		try {
+			var m = /(snd_[A-Za-z0-9_]+)\.(ogg|mp3)(\?|$)/i.exec(String(url));
+			if (m && __tex_sonidos[m[1]]) arguments[1] = __tex_sonidos[m[1]];
+		} catch (e) {}
+		return abrir.apply(this, arguments);
+	};
+})();
+
+// texture_config.ini. [Texts] Clave="r,g,b" -> colores; el resto de secciones ([Hitbox], [obj_...])
+// se guardan como texto para que el juego las lea (scr_texturas).
+var __tex_colores = {}, __tex_ini = {}, __tex_ini_ver = 0;
+function __tex_leer_ini(texto) {
+	var sec = "";
+	texto.split(/\r?\n/).forEach(function (l) {
+		var s = /^\s*\[\s*([^\]]+?)\s*\]/.exec(l);
+		if (s) { sec = s[1].toLowerCase(); return; }
+		var m = /^\s*([A-Za-z0-9_]+)\s*=\s*"?\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*"?\s*(?:[;#].*)?$/.exec(l);
+		if (m && (sec === "texts" || sec === "")) __tex_colores[m[1]] = (+m[2] & 255) | ((+m[3] & 255) << 8) | ((+m[4] & 255) << 16);
+		var kv = /^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/.exec(l);
+		if (kv && sec) {
+			var v = kv[2].replace(/\s*[;#].*$/, "").replace(/^"(.*)"$/, "$1").trim();
+			(__tex_ini[sec] = __tex_ini[sec] || {})[kv[1].toLowerCase()] = v;
+		}
+	});
+	__tex_ini_ver++;
+}
+function web_texturas_color(clave) {
+	return Object.prototype.hasOwnProperty.call(__tex_colores, clave) ? __tex_colores[clave] : -1;
+}
+// Valor de texture_config.ini ("" si no está)
+function web_texturas_ini(seccion, clave) {
+	var s = __tex_ini[String(seccion).toLowerCase()];
+	var v = s && s[String(clave).toLowerCase()];
+	return v == null ? "" : String(v);
+}
+// Secciones de objetos (obj_...) separadas por saltos de línea
+function web_texturas_ini_objetos() {
+	return Object.keys(__tex_ini).filter(function (k) { return /^obj_/.test(k); }).join("\n");
+}
+// Cambia cada vez que se lee o se borra el ini
+function web_texturas_ini_version() { return __tex_ini_ver; }
+
+function __tex_encolar(ruta, blob) {
+	var t = __tex_nombre(ruta);
+	if (!t) return;
+	if (t.tipo === "ini") { blob.text().then(__tex_leer_ini); __tex_urls.push(""); return; }
+	if (t.tipo === "snd") {
+		var url = URL.createObjectURL(blob);
+		__tex_urls.push(url);
+		__tex_sonidos[t.nombre] = url;
+		return;
+	}
+	// Las imágenes van como "data:": el motor antepone "html5game/" a cualquier otra dirección (blob: incluida)
+	__tex_urls.push("");
+	var lector = new FileReader();
+	lector.onload = function () { __tex_cola.push(t.nombre + "\n" + t.imagenes + "\n" + lector.result); };
+	lector.readAsDataURL(blob);
+}
+
+// Al arrancar: carga las texturas guardadas
+__tex_abrir(function (db) {
+	if (!db) return;
+	try {
+		var tx = db.transaction("archivos", "readonly"), st = tx.objectStore("archivos");
+		var c = st.openCursor(), guardadas = [];
+		c.onsuccess = function () {
+			var cur = c.result;
+			if (!cur) {
+				__tex_unicos(guardadas).forEach(function (x) { __tex_encolar(x.nombre, x.blob); });
+				return;
+			}
+			guardadas.push({ nombre: cur.key, blob: cur.value });
+			cur.continue();
+		};
+	} catch (e) {}
+});
+
+// Lee un .zip (sin librerías: directorio central + DecompressionStream para "deflate")
+function __tex_zip(buf) {
+	var v = new DataView(buf), u8 = new Uint8Array(buf), fin = -1;
+	for (var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--)
+		if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+	if (fin < 0) return Promise.reject("zip");
+	var total = v.getUint16(fin + 10, true), pos = v.getUint32(fin + 16, true), tareas = [];
+	for (var k = 0; k < total; k++) {
+		if (v.getUint32(pos, true) !== 0x02014b50) break;
+		var metodo = v.getUint16(pos + 10, true), tam = v.getUint32(pos + 20, true);
+		var ln = v.getUint16(pos + 28, true), le = v.getUint16(pos + 30, true), lc = v.getUint16(pos + 32, true);
+		var local = v.getUint32(pos + 42, true);
+		var nombre = new TextDecoder().decode(u8.subarray(pos + 46, pos + 46 + ln));
+		pos += 46 + ln + le + lc;
+		if (!__tex_nombre(nombre)) continue;
+		var ini = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+		var datos = u8.slice(ini, ini + tam);
+		(function (nombre, metodo, datos) {
+			var p;
+			var tipo = /\.png$/i.test(nombre) ? "image/png" : /\.mp3$/i.test(nombre) ? "audio/mpeg" : /\.ogg$/i.test(nombre) ? "audio/ogg" : "text/plain";
+			if (metodo === 0) p = Promise.resolve(new Blob([datos], { type: tipo }));
+			else if (metodo === 8 && typeof DecompressionStream === "function")
+				p = new Response(new Blob([datos]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob()
+					.then(function (b) { return new Blob([b], { type: tipo }); });
+			else return;
+			tareas.push(p.then(function (b) { return { nombre: nombre, blob: b }; }, function () { return null; }));
+		})(nombre, metodo, datos);
+	}
+	return Promise.all(tareas);
+}
+
+// Abre el selector. web_texturas_estado(): "" esperando, "\u0001" cancelado, "ok N" o "error"
+function web_texturas_elegir() {
+	__tex_estado = "";
+	var entrada = document.createElement("input");
+	entrada.type = "file";
+	entrada.accept = ".zip,.png,.ogg,.mp3,.ini";
+	entrada.multiple = true;
+	entrada.style.display = "none";
+	entrada.onchange = function () {
+		var archivos = Array.prototype.slice.call(entrada.files || []);
+		if (!archivos.length) { __tex_estado = "\u0001"; return; }
+		__tex_estado = "\u0002";   // leyendo
+		var lista = archivos.map(function (a) {
+			if (/\.zip$/i.test(a.name)) return a.arrayBuffer().then(__tex_zip);
+			return Promise.resolve(__tex_nombre(a.name) ? [{ nombre: a.name, blob: a }] : []);
+		});
+		Promise.all(lista).then(function (grupos) {
+			var todo = __tex_unicos([].concat.apply([], grupos).filter(function (x) { return x; }));
+			if (!todo.length) { __tex_estado = "ok 0"; return; }
+			__tex_abrir(function (db) {
+				if (db) {
+					try {
+						var st = db.transaction("archivos", "readwrite").objectStore("archivos");
+						// Quita lo guardado antes para los mismos sprites con otro número de fotogramas
+					var nuevos = {}, claves = {};
+					todo.forEach(function (x) {
+						var t = __tex_nombre(x.nombre), k = x.nombre.split(/[\\/]/).pop();
+						claves[k] = 1;
+						if (t && t.tipo === "spr") nuevos[t.nombre.toLowerCase()] = 1;
+					});
+					var c0 = st.openCursor();
+					c0.onsuccess = function () {
+						var cur = c0.result;
+						if (!cur) {
+							todo.forEach(function (x) { st.put(x.blob, x.nombre.split(/[\\/]/).pop()); });
+							return;
+						}
+						var t = __tex_nombre(cur.key);
+						if (t && t.tipo === "spr" && nuevos[t.nombre.toLowerCase()] && !claves[cur.key]) cur.delete();
+						cur.continue();
+					};
+					} catch (e) {}
+				}
+				todo.forEach(function (x) { __tex_encolar(x.nombre, x.blob); });
+				__tex_estado = "ok " + todo.length;
+			});
+		}, function () { __tex_estado = "error"; });
+	};
+	window.addEventListener("focus", function alVolver() {
+		window.removeEventListener("focus", alVolver);
+		setTimeout(function () { if (__tex_estado === "" && !(entrada.files && entrada.files.length)) __tex_estado = "\u0001"; }, 1500);
+	});
+	document.body.appendChild(entrada);
+	entrada.click();
+	setTimeout(function () { entrada.remove(); }, 60000);
+	return 1;
+}
+
+function web_texturas_estado() {
+	var r = __tex_estado;
+	if (r !== "" && r !== "\u0002") __tex_estado = "";
+	return r === "\u0002" ? "" : r;
+}
+
+// Siguiente textura por aplicar: "nombre\nimagenes\nurl", o "" si no hay
+function web_texturas_siguiente() {
+	return __tex_cola.length ? __tex_cola.shift() : "";
+}
+
+// Borra las texturas guardadas. Devuelve cuántas había.
+function web_texturas_borrar() {
+	var n = __tex_urls.length;
+	__tex_cola = []; __tex_sonidos = {}; __tex_colores = {}; __tex_ini = {}; __tex_ini_ver++;
+	__tex_abrir(function (db) { if (db) try { db.transaction("archivos", "readwrite").objectStore("archivos").clear(); } catch (e) {} });
+	return n;
+}
+
+function web_recargar() { setTimeout(function () { location.reload(); }, 300); return 1; }
