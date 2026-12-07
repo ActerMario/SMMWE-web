@@ -13,7 +13,10 @@ if IS_WEB
 // en el menú de pausa o con los controles táctiles desactivados se quitan
 if (modo_android == 1 && (vk_movimientos == 1 || vk_saltos == 1))
 {
-    var _jugando = (global.controles_tactiles == 1 && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0
+    // Ojo: al coger un power-up o al morir el juego desactiva todas las instancias (también
+    // obj_levelmanager) durante la animación; eso no es dejar de jugar, así que no se quitan
+    var _jugando = (global.controles_tactiles == 1
+        && (!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0)
         && (room == rm_title || room == rm_editor || room == rm_guardabot_play) && !instance_exists(obj_menu_pausa))
     if (!_jugando)
     {
