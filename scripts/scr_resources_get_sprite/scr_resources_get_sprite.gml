@@ -14,6 +14,8 @@ function scr_resources_get_sprite(argument0)
             return spr_grid_selected_48x48;
         case obj_bumper_res:
             return spr_grid_selected_48x48;
+        case obj_torpedolauncher_res:
+            return spr_grid_selected_32x32;
         case obj_bullebill_base_res:
             return spr_grid_selected_16x32;
         case obj_billbanzai_res:

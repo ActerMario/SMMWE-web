@@ -199,6 +199,14 @@ function scr_edit_to_play() {
 	        event_user(3)
 	    }
 	}
+	if instance_exists(obj_torpedolauncher_res)
+	{
+	    with (obj_torpedolauncher_res)
+	    {
+	        visible = false
+	        event_user(3)
+	    }
+	}
 	if instance_exists(obj_bullebill_base_res)
 	{
 	    with (obj_bullebill_base_res)

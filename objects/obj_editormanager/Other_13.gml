@@ -7,6 +7,10 @@ if instance_exists(obj_physicsparent)
             instance_destroy()
     }
 }
+with (obj_torpedo_glove)
+    instance_destroy()
+with (obj_torpedo_base)
+    instance_destroy()
 with (obj_invincibility)
     instance_destroy()
 with (obj_powerupsprout)

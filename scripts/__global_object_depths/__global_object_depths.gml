@@ -800,6 +800,10 @@ function __global_object_depths() {
 	global.__objectDepths[794] = 0; // obj_DSM_control_game
 	global.__objectDepths[795] = 0; // obj_grrrol_new_res
 	global.__objectDepths[796] = 0; // obj_grrrol_b_res
+	global.__objectDepths[797] = 0; // obj_torpedolauncher_res
+	global.__objectDepths[798] = -2; // obj_torpedo_base
+	global.__objectDepths[799] = 5; // obj_torpedo_glove
+	global.__objectDepths[800] = 10; // obj_torpedo_ted
 
 	global.__objectNames[0] = "obj_lighting";
 	global.__objectNames[1] = "obj_rainmaker";
@@ -1596,6 +1600,10 @@ function __global_object_depths() {
 	global.__objectNames[794] = "obj_DSM_control_game";
 	global.__objectNames[795] = "obj_grrrol_new_res";
 	global.__objectNames[796] = "obj_grrrol_b_res";
+	global.__objectNames[797] = "obj_torpedolauncher_res";
+	global.__objectNames[798] = "obj_torpedo_base";
+	global.__objectNames[799] = "obj_torpedo_glove";
+	global.__objectNames[800] = "obj_torpedo_ted";
 
 	// create another array that has the correct entries
 	var len = array_length_1d(global.__objectDepths);

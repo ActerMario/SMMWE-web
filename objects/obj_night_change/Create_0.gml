@@ -18,6 +18,7 @@ img_buzzy = 35
 img_muncher = 100
 img_chomp = 141
 img_bullet = 5
+img_torpedo = 240
 img_cannon = 155
 img_angrysun = 131
 img_bulletbill = 5

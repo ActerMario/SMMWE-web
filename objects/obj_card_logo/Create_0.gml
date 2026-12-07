@@ -20,6 +20,7 @@ img_buzzy_shell = 87
 img_muncher = 100
 img_chomp = 141
 img_bulletbill = 5
+img_torpedo = 240
 img_cannon = 155
 img_pokey = 152
 

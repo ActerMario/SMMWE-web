@@ -22,6 +22,7 @@ img_bobomb = 25
 img_billbanzai = 2
 img_chomp = 141
 img_bullet = 5
+img_torpedo = 240
 img_cannon = 155
 img_mazo = 164
 img_pokey = 152
@@ -189,6 +190,7 @@ if (global.bg_level == "castle" || global.bg_level == "ghost" || global.bg_level
     img_chomp = 142
     img_bobomb = 26
     img_bullet = 6
+    img_torpedo = 244
     img_cannon = 156
     img_mazo = 165
 }

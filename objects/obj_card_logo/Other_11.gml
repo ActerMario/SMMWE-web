@@ -145,6 +145,7 @@ if (global.bg_level == "castle" || global.bg_level == "ghost" || global.bg_level
     img_muncher = 101
     img_chomp = 142
     img_bulletbill = 6
+    img_torpedo = 244
     img_cannon = 156
 }
 if (global.bg_level == "ghost" || global.bg_level == "underground" || (global.modo_noche == 1 && global.bg_level != "snow" && global.bg_level != "castle"))
@@ -205,6 +206,9 @@ with (obj_card_item)
             case obj_bullebill_base_res:
                 obj_draw_sonidos = other.img_bulletbill
                 break
+            case obj_torpedolauncher_res:
+                obj_draw_sonidos = other.img_torpedo
+                break
             case obj_cannon_res:
                 obj_draw_sonidos = other.img_cannon
                 break
@@ -262,6 +266,9 @@ with (obj_card_item)
                 break
             case obj_bullebill_base_res:
                 obj_draw = other.img_bulletbill
+                break
+            case obj_torpedolauncher_res:
+                obj_draw = other.img_torpedo
                 break
             case obj_cannon_res:
                 obj_draw = other.img_cannon

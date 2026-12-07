@@ -140,6 +140,7 @@ if (global.bg_level == "castle" || global.bg_level == "ghost" || global.bg_level
     img_muncher = 101
     img_chomp = 142
     img_bulletbill = 6
+    img_torpedo = 244
     img_cannon = 156
 }
 if (global.bg_level == "ghost" || global.bg_level == "underground" || (global.modo_noche == 1 && global.bg_level != "snow" && global.bg_level != "castle"))
@@ -183,6 +184,8 @@ if instance_exists(obj_card_item)
             obj_draw = other.img_1up
         else if (obj == obj_bullebill_base_res)
             obj_draw = other.img_bulletbill
+        else if (obj == obj_torpedolauncher_res)
+            obj_draw = other.img_torpedo
         else if (obj == obj_cannon_res)
             obj_draw = other.img_cannon
         else if (obj == obj_pokey_res)
