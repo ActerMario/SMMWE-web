@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":431,
   "bbox_left":0,
-  "bbox_right":418,
+  "bbox_right":411,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,18 +12,18 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"8d56fe36-bd60-4eb6-9f00-b6233c781a4c","name":"8d56fe36-bd60-4eb6-9f00-b6233c781a4c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"678f57a3-7394-428d-83e2-73346bf53073","name":"678f57a3-7394-428d-83e2-73346bf53073","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":432,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"4ca079d7-3dfb-4349-b73e-0cc644af0da3","blendMode":0,"displayName":"default","isLocked":false,"name":"4ca079d7-3dfb-4349-b73e-0cc644af0da3","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"e01f36ea-9255-439d-908f-8a3c860d7e6e","blendMode":0,"displayName":"default","isLocked":false,"name":"e01f36ea-9255-439d-908f-8a3c860d7e6e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"bg_NSMBU_airship_night_0",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"NSMBU",
     "path":"folders/Backgrounds/NSMBU.yy",
@@ -69,11 +69,14 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8d56fe36-bd60-4eb6-9f00-b6233c781a4c","path":"sprites/bg_NSMBU_airship_night_0/bg_NSMBU_airship_night_0.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a47c5735-26ca-4a02-a842-bcf47aac32ec","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"678f57a3-7394-428d-83e2-73346bf53073","path":"sprites/bg_NSMBU_airship_night_0/bg_NSMBU_airship_night_0.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"b3cbd403-d5e3-4cde-bd94-e1cf101f8393","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
-    "visibleRange":null,
+    "visibleRange":{
+      "x":0.0,
+      "y":0.0,
+    },
     "volume":1.0,
     "xorigin":0,
     "yorigin":0,
@@ -86,5 +89,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":419,
+  "width":412,
 }

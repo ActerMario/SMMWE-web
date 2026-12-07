@@ -420,5 +420,6 @@ else if instance_exists(obj_lava_water)
     with (obj_lava_water)
         instance_destroy()
 }
+scr_backgrounds()   // fondos NSMBU de la 3.5.1
 scr_create_bg_anim()
 

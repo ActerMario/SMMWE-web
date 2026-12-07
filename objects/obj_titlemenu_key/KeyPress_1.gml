@@ -87,7 +87,7 @@ if (ready == 1)
     sprite_delete(back)
 	for (i = 0; i < array_length(activos); i++)
 		instance_activate_object(activos[i])
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 1; i++)   // solo la capa 0; las demás son las bg1..bg15 nuevas
     {
         __background_set( e__BG.HSpeed, i, temp_h[i] )
         __background_set( e__BG.VSpeed, i, temp_v[i] )

@@ -1,0 +1,180 @@
+// Fondos NSMBU como en la 3.5.1 (sacado de scr_backgrounds y obj_levelmanager Other_21 del SMM_WE.exe).
+// La 3.5.1 usa 16 capas de sala (bg0..bg15). Aquí la capa 0 es la de compatibilidad
+// (Compatibility_Background_0, la que usa __background_set) y bg1..bg15 están en rm_editor,
+// rm_title y rm_guardabot_play.
+
+/// Capas de fondo: array de 16 ids de capa (-1 si la sala no la tiene)
+function scr_bg_capas() {
+	var _c = array_create(16, -1);
+	var _ls = layer_get_all();
+	for (var i = 0; i < array_length(_ls); i++)
+	{
+		var _n = layer_get_name(_ls[i]);
+		if (string_pos("Compatibility_Background_0", _n) == 1) { _c[0] = _ls[i]; break }
+	}
+	for (var i = 1; i < 16; i++)
+		_c[i] = layer_get_id("bg" + string(i));
+	return _c;
+}
+
+/// Sprites de cada capa para el tema actual en NSMBU (o -1 si no es NSMBU)
+function scr_bg_sprites_nsmbu() {
+	if (global.apariencia != 3) return -1;
+	var _noche = [bg_NSMBU_night_1, bg_NSMBU_night_2, bg_NSMBU_night_3, bg_NSMBU_night_4, bg_NSMBU_night_5];
+	var _n = global.modo_noche;
+	switch (global.bg_level)
+	{
+		case "ground":
+			return _n == 0 ? [bg_NSMBU_overworld_0, bg_NSMBU_overworld_1, bg_NSMBU_overworld_2, bg_NSMBU_overworld_3, bg_NSMBU_overworld_4, bg_NSMBU_overworld_5, bg_NSMBU_overworld_6, bg_NSMBU_overworld_7, bg_NSMBU_overworld_8] : _noche;
+		case "underground":
+			return _n == 0 ? [bg_NSMBU_underground, bg_NSMBU_underground1, bg_NSMBU_underground2, bg_NSMBU_underground3, bg_NSMBU_underground4, bg_NSMBU_underground5] : _noche;
+		case "castle":
+			return _n == 0 ? [bg_NSMBU_castle_1, bg_NSMBU_castle_2, bg_NSMBU_castle_3, bg_NSMBU_castle_4] : _noche;
+		case "underwater":
+			if (_n == 0)
+				return [bg_NSMBU_underwater_1, bg_NSMBU_underwater_2, bg_NSMBU_underwater_3, bg_NSMBU_underwater_4, bg_NSMBU_underwater_5, bg_NSMBU_underwater_6, bg_NSMBU_underwater_7, bg_NSMBU_underwater_8, bg_NSMBU_underwater_9, bg_NSMBU_underwater_10, bg_NSMBU_underwater_11, bg_NSMBU_underwater_12, bg_NSMBU_underwater_13, bg_NSMBU_underwater_14, bg_NSMBU_underwater_15, bg_NSMBU_underwater_16];
+			return [bg_NSMBU_underwater_1_night, bg_NSMBU_underwater_2_night, bg_NSMBU_underwater_3_night, bg_NSMBU_underwater_4_night, bg_NSMBU_underwater_5_night, bg_NSMBU_underwater_6_night, bg_NSMBU_underwater_7_night, bg_NSMBU_underwater_8_night, bg_NSMBU_underwater_9_night, bg_NSMBU_underwater_10_night, bg_NSMBU_underwater_11_night, bg_NSMBU_underwater_12_night, bg_NSMBU_underwater_13_night, bg_NSMBU_underwater_14_night, spr_empty, spr_empty];
+		case "ghost":
+			return _n == 0 ? [bg_NSMBU_ghost_house_1, bg_NSMBU_ghost_house_2] : [bg_NSMBU_ghost_night_1, bg_NSMBU_ghost_night_2];
+		case "airship":
+			if (_n == 0)
+				return [bg_NSMBU_sky_0, bg_NSMBU_sky_1, bg_NSMBU_sky_2, bg_NSMBU_sky_3, bg_NSMBU_sky_4, bg_NSMBU_sky_5, bg_NSMBU_sky_6];
+			return [bg_NSMBU_airship_night_0, bg_NSMBU_airship_night_1, bg_NSMBU_airship_night_2, bg_NSMBU_airship_night_3, bg_NSMBU_airship_night_4, bg_NSMBU_airship_night_5, bg_NSMBU_airship_night_6];
+		case "forest":
+			return _n == 0 ? [bg_NSMBU_forest_1, bg_NSMBU_forest_2, bg_NSMBU_forest_3, bg_NSMBU_forest_4, bg_NSMBU_forest_5, bg_NSMBU_forest_6, bg_NSMBU_forest_7, bg_NSMBU_forest_8, bg_NSMBU_forest_9, bg_NSMBU_forest_10, bg_NSMBU_forest_11, bg_NSMBU_forest_12] : _noche;
+		case "sky":
+			return _n == 0 ? [bg_NSMBU_sky_0, bg_NSMBU_sky_1, bg_NSMBU_sky_2, bg_NSMBU_sky_3, bg_NSMBU_sky_4, bg_NSMBU_sky_5, bg_NSMBU_sky_6] : _noche;
+		case "desert":
+			return _n == 0 ? [bg_NSMBU_desert_1, bg_NSMBU_desert_2, bg_NSMBU_desert_3, bg_NSMBU_desert_4, bg_NSMBU_desert_5, bg_NSMBU_desert_6, bg_NSMBU_desert_7, bg_NSMBU_desert_8, bg_NSMBU_desert_9, bg_NSMBU_desert_10, bg_NSMBU_desert_11, bg_NSMBU_desert_12, bg_NSMBU_desert_13, bg_NSMBU_desert_14, bg_NSMBU_desert_15] : _noche;
+		case "snow":
+			return _n == 0 ? [bg_NSMBU_snow_0, bg_NSMBU_snow_1, bg_NSMBU_snow_2, bg_NSMBU_snow_3, bg_NSMBU_snow_4, bg_NSMBU_snow_5, bg_NSMBU_snow_6] : _noche;
+		case "fall":
+			return _n == 0 ? [bg_NSMBU_autumn_1, bg_NSMBU_autumn_2, bg_NSMBU_autumn_3, bg_NSMBU_autumn_4] : _noche;
+		case "beach":
+			return _n == 0 ? [bg_NSMBU_beach_1, bg_NSMBU_beach_2, bg_NSMBU_beach_3, bg_NSMBU_beach_4, bg_NSMBU_beach_5, bg_NSMBU_beach_6, bg_NSMBU_beach_7, bg_NSMBU_beach_8, bg_NSMBU_beach_9, bg_NSMBU_beach_10] : _noche;
+		case "mountain":
+			if (_n == 0)
+				return [bg_NSMBU_mountain_0, bg_NSMBU_mountain_1, bg_NSMBU_mountain_2, bg_NSMBU_mountain_3, bg_NSMBU_mountain_4, bg_NSMBU_mountain_5, bg_NSMBU_mountain_6];
+			return [bg_NSMBU_volcano_0, bg_NSMBU_volcano_1, bg_NSMBU_volcano_2, bg_NSMBU_volcano_3, bg_NSMBU_volcano_4, bg_NSMBU_volcano_5, bg_NSMBU_volcano_6];
+	}
+	return -1;
+}
+
+/// Pone los sprites de las capas para el tema actual (llamar después del código viejo de fondos)
+function scr_backgrounds() {
+	var _c = scr_bg_capas();
+	// Capas viejas 1..7 que creaba __background_set: fuera
+	var _ls = layer_get_all();
+	for (var i = 0; i < array_length(_ls); i++)
+	{
+		var _nm = layer_get_name(_ls[i]);
+		if (string_pos("Compatibility_Background_", _nm) == 1 && string_pos("Compatibility_Background_0", _nm) != 1)
+			layer_set_visible(_ls[i], false);
+	}
+	for (var i = 1; i < 16; i++)
+		if (_c[i] != -1) { layer_set_visible(_c[i], false); layer_x(_c[i], 0); layer_y(_c[i], 0) }
+	if (_c[0] == -1) return;
+	var _b0 = layer_background_get_id(_c[0]);
+	var _s = scr_bg_sprites_nsmbu();
+	if (!is_array(_s))
+	{
+		// Otros estilos: solo la capa 0 (ya la ha puesto el código viejo con __background_set)
+		layer_y(_c[0], 0);
+		return;
+	}
+	for (var i = 0; i < array_length(_s) && i < 16; i++)
+	{
+		if (_c[i] == -1) continue;
+		var _b = (i == 0) ? _b0 : layer_background_get_id(_c[i]);
+		if (_b == -1) continue;
+		layer_background_sprite(_b, _s[i]);
+		layer_background_htiled(_b, true);
+		layer_background_vtiled(_b, true);
+		layer_background_visible(_b, true);
+		layer_background_index(_b, 0);
+		layer_background_speed(_b, 0);
+		if (i > 0) layer_set_visible(_c[i], true);
+	}
+	// Como en la 3.5.1: la capa 4 no se repite en horizontal en el desierto
+	if (_c[4] != -1 && layer_background_get_id(_c[4]) != -1)
+		layer_background_htiled(layer_background_get_id(_c[4]), global.bg_level != "desert");
+	scr_bg_paralaje();
+}
+
+/// Paralaje NSMBU (cada paso, desde obj_levelmanager Other_21). Devuelve false si no es NSMBU.
+function scr_bg_paralaje() {
+	if (global.apariencia != 3) return false;
+	var _c = scr_bg_capas();
+	if (_c[0] == -1) return true;
+	var _lv = global.bg_level, _n = global.modo_noche;
+	var _ed = instance_exists(obj_levelmanager) ? obj_levelmanager.editor : 1;
+	var _fx = [], _sx = [], _fy = [], _oy = [], _deriva = true;
+	if (_lv == "ground" && _n == 0)
+	{ _fx = [0.99, 0.98, 0.97, 0.95, 0.98, 0.97, 0.96, 0.93, 0.91, 0.89]; _sx = [0, 0, 0.4, 0.7]; _fy = [0.99, 0.98, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.91, 0.9] }
+	else if (_lv == "underground" && _n == 0)
+	{ _fx = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4]; _sx = [0, 0, 0, 1, 0, 1]; _fy = _fx; _oy = [0, 0, 0, -1, -1, -1] }
+	else if (_lv == "forest" && _n == 0)
+	{ _fx = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69, 0.64, 0.59, 0.54, 0.49, 0.44]; _fy = _fx; _deriva = false }
+	else if (_lv == "snow" && _n == 0)
+	{ _fx = [0.99, 0.94, 0.94, 0.89, 0.85, 0.77, 0.73]; _sx = [0, 1]; _fy = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69] }
+	else if (_lv == "underwater")
+	{ _fx = [0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87, 0.85, 0.83, 0.81, 0.79, 0.77, 0.75, 0.73, 0.71, 0.69]; _sx = [0, 0, 0, 0, 0, 0, 0, 4]; _fy = _fx }
+	else if (_lv == "desert" && _n == 0)
+	{ _fx = [0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87, 0.85, 0.83, 0.81, 0.79, 0.77, 0.75, 0.73, 0.71]; _sx = [0, 0, 3.6, 3.7]; _fy = _fx; _oy = [0, 0, 3.5, 3.5] }
+	else if (_lv == "beach" && _n == 0)
+	{ _fx = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69, 0.64, 0.59, 0.54]; _sx = [0, 1, 2, 3]; _fy = _fx }
+	else if (_lv == "sky" || _lv == "airship")
+	{ _fx = [0.99, 0.94, 0.89, 0.85, 0.81, 0.77, 0.73]; _sx = [0, 1, 2, 3, 4, 5, 6]; _fy = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69] }
+	else if (_lv == "mountain" && _n == 0)
+	{ _fx = [0.99, 0.94, 0.89, 0.85, 0.81, 0.77, 0.73]; _sx = [0, 1, 2, 3]; _fy = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69] }
+	else if (_lv == "mountain")
+	{ _fx = [0.99, 0.94, 0.89, 0.84, 0.79, 0.74, 0.69]; _fy = _fx; _deriva = false }
+	else if (_lv == "fall" && _n == 0)
+	{ _fx = [0.9, 0.7, 0.4, 0.3]; _fy = _fx; _deriva = false }
+	else if (_lv == "castle" && _n == 0)
+	{ _fx = [0.8, 0.7, 0.6, 0.5]; _sx = [1]; _fy = [0.9, 0.8, 0.7, 0.6] }
+	else if (_lv == "ghost")
+	{ _fx = [0.8, 0.7, 0.6]; _fy = [0.9, 0.8, 0.7]; _deriva = false }
+	else if (_n == 1)
+	{ _fx = [1, 1, 1, 1, 1]; _sx = [0, 0, -0.5, -1, -1.5]; _fy = [1, 1, 1, 1, 1]; _oy = [-0.15, 0, -0.5, -0.7, -0.7] }
+	if (!variable_global_exists("bg_spd")) global.bg_spd = 0;
+	if (_deriva && _ed == 0) global.bg_spd += 0.1;
+	var spd = global.bg_spd;
+
+	var _cx = camera_get_view_x(view_camera[0]);
+	var _cy = camera_get_view_y(view_camera[0]);
+	var _ch = camera_get_view_height(view_camera[0]);
+	// En el editor con el zoom alejado el fondo se queda quieto en vertical
+	var _sigue = !instance_exists(obj_editormanager) || obj_editormanager.zoom == 0;
+	for (var i = 0; i < array_length(_fx) && i < 16; i++)
+	{
+		if (_c[i] == -1) continue;
+		var _s = (i < array_length(_sx)) ? _sx[i] : 0;
+		layer_x(_c[i], _cx * _fx[i] - spd * _s);
+	}
+	for (var i = 0; i < array_length(_fy) && i < 16; i++)
+	{
+		if (_c[i] == -1) continue;
+		var _o = (i < array_length(_oy)) ? _oy[i] : 0;
+		var _y = _sigue ? (_cy * _fy[i] + _ch + _ch * (1 - _fy[i]) + spd * _o) : spd * _o;
+		layer_y(_c[i], _y);
+	}
+	// Capas animadas: solo se mueven jugando
+	if (_n == 0)
+	{
+		var _vel = (_ed == 1) ? 0 : 15;
+		var _anim = -1;
+		switch (_lv)
+		{
+			case "castle": _anim = [3]; break
+			case "snow": _anim = [1]; break
+			case "ground": _anim = [2, 3]; break
+			case "underwater": _anim = [7]; break
+		}
+		if (is_array(_anim))
+			for (var i = 0; i < array_length(_anim); i++)
+				if (_c[_anim[i]] != -1 && layer_background_get_id(_c[_anim[i]]) != -1)
+					layer_background_speed(layer_background_get_id(_c[_anim[i]]), _vel);
+	}
+	return true;
+}

@@ -332,5 +332,6 @@ switch bg_s
 }
 
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
+scr_backgrounds()   // fondos NSMBU de la 3.5.1
 scr_create_bg_anim()
 

@@ -430,12 +430,6 @@ if (global.levelguardabot != "")
                if (global.apariencia == 3)
 			   {
 				   if (global.modo_noche == 1){
-                    __background_set((11 << 0), 1, -0.1)
-                    __background_set((11 << 0), 2, -0.2)
-                    __background_set((11 << 0), 3, -0.3)
-                    __background_set((11 << 0), 4, -0.4)
-                    __background_set((11 << 0), 5, -0.5)
-                    __background_set((11 << 0), 7, -0.6)
 				   }
 					   
 			   }
@@ -448,12 +442,6 @@ if (global.levelguardabot != "")
                 case "sky":
                     if (global.apariencia == 3)
                     {
-                        __background_set((11 << 0), 1, -0.1)
-                        __background_set((11 << 0), 2, -0.2)
-                        __background_set((11 << 0), 3, -0.3)
-                        __background_set((11 << 0), 4, -0.4)
-                        __background_set((11 << 0), 5, -0.5)
-                        __background_set((11 << 0), 7, -0.6)
                     }
                     else if (global.modo_noche == 0)
                         __background_set((11 << 0), 0, -0.2)

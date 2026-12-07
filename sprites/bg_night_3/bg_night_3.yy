@@ -12,18 +12,18 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"9b2ee3c5-b4c5-4aad-af2b-ed34d0d58692","name":"9b2ee3c5-b4c5-4aad-af2b-ed34d0d58692","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"4887dab0-c08e-44a0-bf74-66846b0ebbe3","name":"4887dab0-c08e-44a0-bf74-66846b0ebbe3","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":432,
-  "HTile":true,
+  "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"01983b98-9ffa-4c7d-b568-8560272d8146","blendMode":0,"displayName":"default","isLocked":false,"name":"01983b98-9ffa-4c7d-b568-8560272d8146","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"3830592c-18ec-4f13-8d83-78cd1b60a389","blendMode":0,"displayName":"default","isLocked":false,"name":"3830592c-18ec-4f13-8d83-78cd1b60a389","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"bg_night_3",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"SMW",
     "path":"folders/Backgrounds/SMW.yy",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9b2ee3c5-b4c5-4aad-af2b-ed34d0d58692","path":"sprites/bg_night_3/bg_night_3.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"f5deca99-0b16-43aa-b526-c87469252048","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"4887dab0-c08e-44a0-bf74-66846b0ebbe3","path":"sprites/bg_night_3/bg_night_3.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"698111bf-b80b-4dfe-8773-411ca177e4e4","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":{
@@ -88,6 +88,6 @@
     "path":"texturegroups/Default",
   },
   "type":0,
-  "VTile":true,
+  "VTile":false,
   "width":512,
 }

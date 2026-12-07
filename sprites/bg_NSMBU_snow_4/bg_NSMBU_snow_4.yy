@@ -3,27 +3,27 @@
   "%Name":"bg_NSMBU_snow_4",
   "bboxMode":0,
   "bbox_bottom":431,
-  "bbox_left":1,
-  "bbox_right":402,
-  "bbox_top":324,
+  "bbox_left":81,
+  "bbox_right":697,
+  "bbox_top":300,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"5651de30-b361-4ea9-8080-e0377564eddb","name":"5651de30-b361-4ea9-8080-e0377564eddb","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"08c2887e-571d-4fc7-9d12-fd2529d99467","name":"08c2887e-571d-4fc7-9d12-fd2529d99467","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":432,
-  "HTile":true,
+  "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"c595687f-9076-4932-9e13-630622c47e05","blendMode":0,"displayName":"default","isLocked":false,"name":"c595687f-9076-4932-9e13-630622c47e05","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"dfcd200b-562d-4950-be96-a448674bd33b","blendMode":0,"displayName":"default","isLocked":false,"name":"dfcd200b-562d-4950-be96-a448674bd33b","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"bg_NSMBU_snow_4",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"NSMBU",
     "path":"folders/Backgrounds/NSMBU.yy",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5651de30-b361-4ea9-8080-e0377564eddb","path":"sprites/bg_NSMBU_snow_4/bg_NSMBU_snow_4.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"bcb792f1-2b09-4207-90fb-7ff5ef831d94","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"08c2887e-571d-4fc7-9d12-fd2529d99467","path":"sprites/bg_NSMBU_snow_4/bg_NSMBU_snow_4.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6997da34-954f-48d7-a869-237a7f5a79d4","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":{
@@ -88,6 +88,6 @@
     "path":"texturegroups/Default",
   },
   "type":0,
-  "VTile":true,
-  "width":435,
+  "VTile":false,
+  "width":776,
 }

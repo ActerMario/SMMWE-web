@@ -67,12 +67,6 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
                if (global.apariencia == 3)
 			   {
 				   if (global.modo_noche == 1){
-                    __background_set((11 << 0), 1, -0.1)
-                    __background_set((11 << 0), 2, -0.2)
-                    __background_set((11 << 0), 3, -0.3)
-                    __background_set((11 << 0), 4, -0.4)
-                    __background_set((11 << 0), 5, -0.5)
-                    __background_set((11 << 0), 7, -0.6)
 				   }   
 			   }
                 else if (global.apariencia != 3){
@@ -84,12 +78,6 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
             case "sky":
                 if (global.apariencia == 3)
                 {
-                    __background_set( e__BG.HSpeed, 1, -0.1 )
-                    __background_set( e__BG.HSpeed, 2, -0.2 )
-                    __background_set( e__BG.HSpeed, 3, -0.3 )
-                    __background_set( e__BG.HSpeed, 4, -0.4 )
-                    __background_set( e__BG.HSpeed, 5, -0.5 )
-                    __background_set( e__BG.HSpeed, 7, -0.6 )
                 }
                 else if (global.modo_noche == 0)
                     __background_set( e__BG.HSpeed, 0, -0.2 )
@@ -237,13 +225,6 @@ else
             instance_destroy()
     }
     __background_set((11 << 0), 0, c_black)
-    __background_set((11 << 0), 1, c_black)
-    __background_set((11 << 0), 2, c_black)
-    __background_set((11 << 0), 3, c_black)
-    __background_set((11 << 0), 4, c_black)
-    __background_set((11 << 0), 5, c_black)
-    __background_set((11 << 0), 6, c_black)
-	__background_set((11 << 0), 7, c_black)
     with (obj_cursor)
         event_user(4)
     alarm[5] = 10

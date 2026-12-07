@@ -3,27 +3,27 @@
   "%Name":"bg_NSMBU_underwater_4",
   "bboxMode":0,
   "bbox_bottom":431,
-  "bbox_left":64,
-  "bbox_right":659,
-  "bbox_top":348,
+  "bbox_left":10,
+  "bbox_right":580,
+  "bbox_top":276,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"e6555e87-0bac-41a9-b25a-60f60a731ac8","name":"e6555e87-0bac-41a9-b25a-60f60a731ac8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"d26d29dc-a2cd-4b9a-9cb6-e97345c65ee4","name":"d26d29dc-a2cd-4b9a-9cb6-e97345c65ee4","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":432,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"82f15a86-47d7-4a79-a4d9-7966157c7461","blendMode":0,"displayName":"default","isLocked":false,"name":"82f15a86-47d7-4a79-a4d9-7966157c7461","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"3bb8416e-f157-49bb-99ab-cc6f34cf941e","blendMode":0,"displayName":"default","isLocked":false,"name":"3bb8416e-f157-49bb-99ab-cc6f34cf941e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"bg_NSMBU_underwater_4",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"NSMBU",
     "path":"folders/Backgrounds/NSMBU.yy",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e6555e87-0bac-41a9-b25a-60f60a731ac8","path":"sprites/bg_NSMBU_underwater_4/bg_NSMBU_underwater_4.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"19874777-b7a9-48a9-835c-f4b7b44e0054","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d26d29dc-a2cd-4b9a-9cb6-e97345c65ee4","path":"sprites/bg_NSMBU_underwater_4/bg_NSMBU_underwater_4.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"5ddb9008-37e3-4dfd-9a7a-121635f88d21","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":{
@@ -89,5 +89,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":660,
+  "width":590,
 }

@@ -5,25 +5,25 @@
   "bbox_bottom":431,
   "bbox_left":0,
   "bbox_right":511,
-  "bbox_top":310,
+  "bbox_top":316,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"92c72431-590c-4293-a405-000dc55be72b","name":"92c72431-590c-4293-a405-000dc55be72b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"80684279-8da4-4dbf-8560-f77947b4dd5e","name":"80684279-8da4-4dbf-8560-f77947b4dd5e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":432,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"ba2bc2c2-5863-4328-a3ef-c6d94f4ef020","blendMode":0,"displayName":"default","isLocked":false,"name":"ba2bc2c2-5863-4328-a3ef-c6d94f4ef020","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"e1e91fd7-5097-4950-8816-30d403bf6366","blendMode":0,"displayName":"default","isLocked":false,"name":"e1e91fd7-5097-4950-8816-30d403bf6366","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"bg_NSMBU_airship_3",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"NSMBU",
     "path":"folders/Backgrounds/NSMBU.yy",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"92c72431-590c-4293-a405-000dc55be72b","path":"sprites/bg_NSMBU_airship_3/bg_NSMBU_airship_3.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"251aa9b8-fa13-4df8-90c5-d48257c9680a","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"80684279-8da4-4dbf-8560-f77947b4dd5e","path":"sprites/bg_NSMBU_airship_3/bg_NSMBU_airship_3.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"b5b611ba-f4e4-482e-9b13-776c74b5fe77","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":{
