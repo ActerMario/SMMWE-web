@@ -276,17 +276,39 @@ var __tex_sonidos = {};
 	};
 })();
 
-// Colores de texture_config.ini ([Texts] Clave="r,g,b") -> color de GameMaker
-var __tex_colores = {};
+// texture_config.ini. [Texts] Clave="r,g,b" -> colores; el resto de secciones ([Hitbox], [obj_...])
+// se guardan como texto para que el juego las lea (scr_texturas).
+var __tex_colores = {}, __tex_ini = {}, __tex_ini_ver = 0;
 function __tex_leer_ini(texto) {
+	var sec = "";
 	texto.split(/\r?\n/).forEach(function (l) {
-		var m = /^\s*([A-Za-z0-9_]+)\s*=\s*"?\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*"?/.exec(l);
-		if (m) __tex_colores[m[1]] = (+m[2] & 255) | ((+m[3] & 255) << 8) | ((+m[4] & 255) << 16);
+		var s = /^\s*\[\s*([^\]]+?)\s*\]/.exec(l);
+		if (s) { sec = s[1].toLowerCase(); return; }
+		var m = /^\s*([A-Za-z0-9_]+)\s*=\s*"?\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*"?\s*(?:[;#].*)?$/.exec(l);
+		if (m && (sec === "texts" || sec === "")) __tex_colores[m[1]] = (+m[2] & 255) | ((+m[3] & 255) << 8) | ((+m[4] & 255) << 16);
+		var kv = /^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/.exec(l);
+		if (kv && sec) {
+			var v = kv[2].replace(/\s*[;#].*$/, "").replace(/^"(.*)"$/, "$1").trim();
+			(__tex_ini[sec] = __tex_ini[sec] || {})[kv[1].toLowerCase()] = v;
+		}
 	});
+	__tex_ini_ver++;
 }
 function web_texturas_color(clave) {
 	return Object.prototype.hasOwnProperty.call(__tex_colores, clave) ? __tex_colores[clave] : -1;
 }
+// Valor de texture_config.ini ("" si no está)
+function web_texturas_ini(seccion, clave) {
+	var s = __tex_ini[String(seccion).toLowerCase()];
+	var v = s && s[String(clave).toLowerCase()];
+	return v == null ? "" : String(v);
+}
+// Secciones de objetos (obj_...) separadas por saltos de línea
+function web_texturas_ini_objetos() {
+	return Object.keys(__tex_ini).filter(function (k) { return /^obj_/.test(k); }).join("\n");
+}
+// Cambia cada vez que se lee o se borra el ini
+function web_texturas_ini_version() { return __tex_ini_ver; }
 
 function __tex_encolar(ruta, blob) {
 	var t = __tex_nombre(ruta);
@@ -406,7 +428,7 @@ function web_texturas_siguiente() {
 // Borra las texturas guardadas. Devuelve cuántas había.
 function web_texturas_borrar() {
 	var n = __tex_urls.length;
-	__tex_cola = []; __tex_sonidos = {}; __tex_colores = {};
+	__tex_cola = []; __tex_sonidos = {}; __tex_colores = {}; __tex_ini = {}; __tex_ini_ver++;
 	__tex_abrir(function (db) { if (db) try { db.transaction("archivos", "readwrite").objectStore("archivos").clear(); } catch (e) {} });
 	return n;
 }

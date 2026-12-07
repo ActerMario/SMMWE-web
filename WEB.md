@@ -22,7 +22,7 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - **Fondos:** las capas `Compatibility_Background_*` se adelantan un paso sobre `Compatibility_Colour`, que en HTML5 las tapaba.
 - **Enlaces** externos se abren en otra pestaña.
 - Desactivado en web: Discord Rich Presence (NekoPresence), permisos de Android y `network_resolve`.
-- **Ajustes, página 2** (flecha de la cabecera, como en 3.5.1): texturas personalizadas (aún no funcionan en web), IP de la API (Auto./Manual, se guarda en `api.ini`) y Unlock FPS.
+- **Ajustes, página 2** (flecha de la cabecera, como en 3.5.1): texturas personalizadas (ver abajo), IP de la API (Auto./Manual, se guarda en `api.ini`) y Unlock FPS.
 - **Servidor compatible con el SMM:WE 3.5.1 original:** el worker de `online-server/` también entiende el protocolo del juego original (`online/user/login`, `stages/detailed_search`, `stage/upload`, `stage/<id>/...`). En el 3.5.1 de escritorio: Ajustes > página 2 > API IP Address > Manual > Set, y se pone `https://smmwe-online.smmwe-online.workers.dev/`. Las cuentas y los niveles son los mismos que en la web.
 - **Servidores hechos para el 3.5.1 desde la web:** en Ajustes > página 2 > Manual > Set se pone la dirección de ese servidor (y, si lo pide, un token que pone el propio jugador; la web no trae ninguno). Como esos servidores no tienen CORS, la web habla con el worker con la cabecera `X-Servidor` y el worker traduce cada petición al protocolo del 3.5.1 (`online-server/src/puente.js`). Al cambiar de servidor se cierra la sesión.
 - Menú de inicio: botón **Borrar datos** (papelera junto a las redes sociales) con confirmación; borra ajustes, progreso y niveles y reinicia.
@@ -32,3 +32,27 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - Los niveles viven en el navegador: borrar los datos del sitio los elimina (se pueden importar `.swe` desde Guardabot).
 - El online (Niveles Mundiales, Desafío de Mario Sin Fin y cuentas) está en `online-server/`.
 - Textos en chino: solo están los caracteres que ya usa el juego.
+
+## Texturas personalizadas
+
+En Ajustes, página 2, se elige un `.zip` (o varios `.png`/`.ogg`/`.ini`) con el mismo formato que la 3.5.1: `spr_nombre_StripN.png`, `bg_nombre_stripN.png` y `snd_nombre.ogg`. Se guardan en el navegador y se cargan al abrir el juego.
+
+Por defecto, cada sprite conserva su hitbox original, aunque la imagen del pack tenga otro tamaño. El pack puede cambiarlo en `texture_config.ini`:
+
+```ini
+[Texts]
+SettingsMenuColor="89,15,16"   ; colores de texto (también OnlineLevelsColor, PanelCircleColor, MainMenuColorDeselected, MainMenuColorSelected)
+
+[Hitbox]
+spr_we=imagen                  ; la hitbox de la imagen nueva
+spr_social=0,0,15,15           ; hitbox a mano: izquierda,arriba,derecha,abajo (píxeles del sprite)
+
+[obj_settings_button]          ; cualquier objeto, por su nombre
+x=20                           ; posición fija en la pantalla
+y=40
+dx=10                          ; o mover desde donde aparece
+dy=-5
+visible=0                      ; ocultar (deja de pulsarse, salvo click=1)
+click=0                        ; que no se pueda pulsar
+caja=-5,-5,30,30               ; zona de clic respecto al origen del objeto
+```
