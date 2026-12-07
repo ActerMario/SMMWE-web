@@ -37,5 +37,5 @@ swimming = 0
 image_speed = 0
 image_index = 0
 
-// Delante del suelo (1), los bloques (-1), el lanzador (-2) y el cartel de inicio (10); detrás del guante (-4) y de Mario (-8)
+// Delante del suelo (1), los bloques (-1) y el cartel de inicio (10); detrás del guante (-4), la caja del lanzador (-5) y Mario (-8)
 depth = -3
