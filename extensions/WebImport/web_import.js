@@ -262,6 +262,19 @@ function __tex_nombre(ruta) {
 	return null;
 }
 
+// Si varias imágenes van al mismo sprite (p. ej. spr_x_Strip4.png y spr_x_Strip5.png),
+// se queda la de más fotogramas. lista: [{nombre, blob}]
+function __tex_unicos(lista) {
+	var mejor = {}, fuera = [];
+	lista.forEach(function (x) {
+		var t = __tex_nombre(x.nombre);
+		if (!t || t.tipo !== "spr") { fuera.push(x); return; }
+		var k = t.nombre.toLowerCase(), m = mejor[k];
+		if (!m || t.imagenes > m.t.imagenes) mejor[k] = { x: x, t: t };
+	});
+	return fuera.concat(Object.keys(mejor).map(function (k) { return mejor[k].x; }));
+}
+
 // Sonidos del pack: el motor descarga cada sonido con XMLHttpRequest ("html5game/snd_x.ogg");
 // si el pack trae ese sonido, se descarga el del pack.
 var __tex_sonidos = {};
@@ -332,11 +345,14 @@ __tex_abrir(function (db) {
 	if (!db) return;
 	try {
 		var tx = db.transaction("archivos", "readonly"), st = tx.objectStore("archivos");
-		var c = st.openCursor();
+		var c = st.openCursor(), guardadas = [];
 		c.onsuccess = function () {
 			var cur = c.result;
-			if (!cur) return;
-			__tex_encolar(cur.key, cur.value);
+			if (!cur) {
+				__tex_unicos(guardadas).forEach(function (x) { __tex_encolar(x.nombre, x.blob); });
+				return;
+			}
+			guardadas.push({ nombre: cur.key, blob: cur.value });
 			cur.continue();
 		};
 	} catch (e) {}
@@ -390,13 +406,30 @@ function web_texturas_elegir() {
 			return Promise.resolve(__tex_nombre(a.name) ? [{ nombre: a.name, blob: a }] : []);
 		});
 		Promise.all(lista).then(function (grupos) {
-			var todo = [].concat.apply([], grupos).filter(function (x) { return x; });
+			var todo = __tex_unicos([].concat.apply([], grupos).filter(function (x) { return x; }));
 			if (!todo.length) { __tex_estado = "ok 0"; return; }
 			__tex_abrir(function (db) {
 				if (db) {
 					try {
 						var st = db.transaction("archivos", "readwrite").objectStore("archivos");
-						todo.forEach(function (x) { st.put(x.blob, x.nombre.split(/[\\/]/).pop()); });
+						// Quita lo guardado antes para los mismos sprites con otro número de fotogramas
+					var nuevos = {}, claves = {};
+					todo.forEach(function (x) {
+						var t = __tex_nombre(x.nombre), k = x.nombre.split(/[\\/]/).pop();
+						claves[k] = 1;
+						if (t && t.tipo === "spr") nuevos[t.nombre.toLowerCase()] = 1;
+					});
+					var c0 = st.openCursor();
+					c0.onsuccess = function () {
+						var cur = c0.result;
+						if (!cur) {
+							todo.forEach(function (x) { st.put(x.blob, x.nombre.split(/[\\/]/).pop()); });
+							return;
+						}
+						var t = __tex_nombre(cur.key);
+						if (t && t.tipo === "spr" && nuevos[t.nombre.toLowerCase()] && !claves[cur.key]) cur.delete();
+						cur.continue();
+					};
 					} catch (e) {}
 				}
 				todo.forEach(function (x) { __tex_encolar(x.nombre, x.blob); });

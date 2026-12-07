@@ -37,14 +37,14 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 
 En Ajustes, página 2, se elige un `.zip` (o varios `.png`/`.ogg`/`.ini`) con el mismo formato que la 3.5.1: `spr_nombre_StripN.png`, `bg_nombre_stripN.png` y `snd_nombre.ogg`. Se guardan en el navegador y se cargan al abrir el juego.
 
-Por defecto, cada sprite conserva su hitbox original, aunque la imagen del pack tenga otro tamaño. El pack puede cambiarlo en `texture_config.ini`:
+Por defecto, si la imagen del pack mide lo mismo que la original, el sprite conserva su hitbox original. Si mide distinto, en botones y demás interfaz la zona de clic sigue al dibujo de cada fotograma (un fotograma vacío no se pulsa), y en el resto se usa la caja de la imagen nueva. Si dos imágenes van al mismo sprite (`_Strip4` y `_Strip5`), se usa la de más fotogramas. El pack puede cambiarlo en `texture_config.ini`:
 
 ```ini
 [Texts]
 SettingsMenuColor="89,15,16"   ; colores de texto (también OnlineLevelsColor, PanelCircleColor, MainMenuColorDeselected, MainMenuColorSelected)
 
 [Hitbox]
-spr_we=imagen                  ; la hitbox de la imagen nueva
+spr_we=imagen                  ; la caja de la imagen nueva (también: original, dibujo)
 spr_social=0,0,15,15           ; hitbox a mano: izquierda,arriba,derecha,abajo (píxeles del sprite)
 
 [obj_settings_button]          ; cualquier objeto, por su nombre

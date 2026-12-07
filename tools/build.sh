@@ -9,6 +9,7 @@ RUNTIME="C:/ProgramData/GameMakerStudio2-LTS2026/Cache/runtimes/runtime-2026.0.0
 USUARIO="C:/Users/localuser/AppData/Roaming/GameMakerStudio2-LTS2026/actermario_5137807"
 TMP="${SMMWE_BUILD_TMP:-D:/Temp/smmwe-build}"
 mkdir -p "$TMP"
+python -I "$PROY/tools/gen_tex_interfaz.py"
 "$RUNTIME/bin/igor/windows/x64/Igor.exe" ${IGOR_EXTRA:-} -j=8 --project="$PROY/SMM_WE.yyp" --user="$USUARIO" \
   --runtimePath="$RUNTIME" --runtime=VM --cache="$TMP/gmcache" --temp="$TMP/gmtemp" \
   --of="${SMMWE_OUT:-$PROY/build/html5}/index.html" -- html5 folder > "$TMP/build.log" 2>&1
