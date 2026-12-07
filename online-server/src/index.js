@@ -1,6 +1,7 @@
 import { adminPage, adminRoute } from "./admin.js";
 import { isCompatPath, compatRoute } from "./compat.js";
 import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
+import { tieneBloqueo, leerBloqueos } from "./bloqueos.js";
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
 
@@ -89,11 +90,16 @@ async function currentUser(request, env) {
 	const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
 	if (!token) throw new HttpError(401, "sin_sesion");
 	const row = await env.DB.prepare(
-		"SELECT u.id, u.username, u.is_admin, u.banned, u.character FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+		"SELECT u.id, u.username, u.is_admin, u.banned, u.character, u.blocks FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
 	).bind(token).first();
 	if (!row) throw new HttpError(401, "sesion_invalida");
 	if (row.banned) throw new HttpError(403, "cuenta_bloqueada");
 	return row;
+}
+
+// Cosas del juego que un administrador ha bloqueado a esta cuenta (bloqueos.js)
+function exigir(user, clave) {
+	if (user && tieneBloqueo(user, clave)) throw new HttpError(403, "bloqueado_" + clave);
 }
 
 async function createSession(env, userId) {
@@ -299,6 +305,7 @@ async function downloadLevel(request, code, env) {
 	// "plays" cuenta jugadores distintos (con sesión iniciada), no partidas: cada usuario suma una sola vez
 	let user = null;
 	try { user = await currentUser(request, env); } catch (e) { user = null; }
+	exigir(user, "jugar");
 	// Solo cuenta al jugarlo (?play=1), no al descargarlo
 	if (user && new URL(request.url).searchParams.get("play") === "1") {
 		const res = await env.DB.prepare("INSERT OR IGNORE INTO level_players (code, user_id, created_at) VALUES (?, ?, ?)")
@@ -316,6 +323,7 @@ async function downloadLevel(request, code, env) {
 // Voto ¡Genial! (1) / ¡Así no! (-1) / quitar voto (0). Un voto por jugador; se puede cambiar.
 async function voteLevel(request, code, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "votar");
 	const body = await readJson(request);
 	const vote = Math.max(-1, Math.min(1, toInt(body.vote, 0)));
 	const owner = await env.DB.prepare("SELECT user_id FROM levels WHERE code = ?").bind(code).first("user_id");
@@ -339,6 +347,7 @@ async function voteLevel(request, code, env) {
 // Un reporte por jugador y nivel (si repite, se actualiza el motivo).
 async function reportLevel(request, code, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "reportar");
 	const body = await readJson(request);
 	const reason = toInt(body.reason, -1);
 	if (reason < 0 || reason > 3) throw new HttpError(400, "motivo_invalido");
@@ -352,6 +361,7 @@ async function reportLevel(request, code, env) {
 
 async function publishLevel(request, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "publicar");
 	const body = await readJson(request);
 	const name = cleanText(body.name, 32);
 	const data = String(body.data ?? "");
@@ -384,6 +394,7 @@ async function publishLevel(request, env) {
 
 async function deleteLevel(request, code, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "borrar_propios");
 	const res = await env.DB.prepare("DELETE FROM levels WHERE code = ? AND user_id = ?").bind(code, user.id).run();
 	if (!res.meta.changes) throw new HttpError(404, "nivel_no_encontrado");
 	return json({ ok: true });
@@ -402,6 +413,7 @@ const DIFICULTAD_SQL = [
 // Marca un nivel como superado por el usuario (una vez por usuario)
 async function clearLevel(request, code, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "records");
 	const exists = await env.DB.prepare("SELECT 1 AS x FROM levels WHERE code = ?").bind(code).first("x");
 	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
 	const res = await env.DB.prepare("INSERT OR IGNORE INTO level_clears (code, user_id, created_at) VALUES (?, ?, ?)")
@@ -427,7 +439,9 @@ function hashSemilla(texto) {
 }
 async function endlessNext(request, url, env) {
 	let uid = 0;
-	try { uid = Number((await currentUser(request, env)).id) | 0; } catch (e) { uid = 0; }
+	let yo = null;
+	try { yo = await currentUser(request, env); uid = Number(yo.id) | 0; } catch (e) { uid = 0; }
+	exigir(yo, "sinfin");
 	const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
 	const excl = String(url.searchParams.get("exclude") ?? "").split(",").map((c) => c.trim().toUpperCase())
 		.filter((c) => /^[0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/.test(c)).slice(0, 50);
@@ -463,6 +477,7 @@ async function endlessNext(request, url, env) {
 // Récord de Sin Fin (niveles superados) por dificultad: se guarda el mejor
 async function endlessRecord(request, url, env) {
 	const user = await currentUser(request, env);
+	exigir(user, "sinfin");
 	if (request.method === "GET") {
 		const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
 		const best = await env.DB.prepare("SELECT best FROM endless_records WHERE user_id = ? AND stars = ?")
@@ -518,7 +533,7 @@ async function route(request, env, ctx) {
 	if (path === "/api/register" && method === "POST") return register(request, env);
 	if (path === "/api/login" && method === "POST") return login(request, env);
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
-	if (path === "/api/me" && method === "GET") return json(await currentUser(request, env));
+	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	if (path === "/admin") return adminPage();
 	// Protocolo del SMM:WE 3.5.1 original (para usar este servidor como "API IP Address" manual)

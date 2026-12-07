@@ -94,3 +94,6 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   locked_until INTEGER NOT NULL DEFAULT 0,
   updated_at   INTEGER NOT NULL
 );
+
+-- Cosas bloqueadas a cada cuenta por un administrador (claves de src/bloqueos.js separadas por comas)
+ALTER TABLE users ADD COLUMN blocks TEXT NOT NULL DEFAULT '';

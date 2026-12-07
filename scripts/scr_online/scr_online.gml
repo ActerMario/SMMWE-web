@@ -93,6 +93,11 @@ function online_error_text(_code) {
 		case "nivel_no_encontrado": return tr("Ese nivel ya no existe", "That level no longer exists", "Esse nível não existe mais", "Questo livello non esiste più", "该关卡已不存在");
 		case "sin_conexion": return tr("No se pudo conectar con el servidor", "Could not reach the server", "Não foi possível conectar ao servidor", "Impossibile connettersi al server", "无法连接服务器");
 	}
+	// Algo que un administrador le ha bloqueado a esta cuenta (bloqueado_publicar, bloqueado_votar...)
+	if (string_pos("bloqueado_", string(_code)) == 1)
+		return tr("Un administrador te ha bloqueado esto", "An admin has blocked this for you", "Um administrador bloqueou isto para você", "Un amministratore ti ha bloccato questa funzione", "管理员已禁止你使用此功能")
+	if (_code == "cuenta_bloqueada")
+		return tr("Tu cuenta está bloqueada", "Your account is blocked", "Sua conta está bloqueada", "Il tuo account è bloccato", "你的账号已被封禁")
 	return (_es ? "Error: " : "Error: ") + string(_code)
 }
 

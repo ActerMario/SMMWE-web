@@ -1,6 +1,8 @@
 // Panel de administración del online: /admin (página) y /api/admin/* (API).
 // Se entra con una cuenta del juego que tenga users.is_admin = 1.
 
+import { BLOQUEOS_JUEGO, BLOQUEOS_ADMIN, leerBloqueos, guardarBloqueos, tieneBloqueo } from "./bloqueos.js";
+
 const PAGE = 25;
 // Cuentas que nadie puede bloquear ni quitar de administrador (el creador del port)
 const PROTEGIDAS = ["acter_mario"];
@@ -11,6 +13,11 @@ async function requireAdmin(request, env, h) {
 	const user = await h.currentUser(request, env);
 	if (!user.is_admin) throw new h.HttpError(403, "no_eres_admin");
 	return user;
+}
+
+// Acciones del panel que se le pueden bloquear a un administrador
+function exigir(admin, clave, h) {
+	if (tieneBloqueo(admin, clave)) throw new h.HttpError(403, "bloqueado_" + clave);
 }
 
 async function stats(env, h) {
@@ -69,13 +76,13 @@ async function users(url, env, h) {
 	const args = q ? [`%${q.replace(/[\\%_]/g, (m) => "\\" + m)}%`] : [];
 	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users u ${w}`).bind(...args).first("n");
 	const { results } = await env.DB.prepare(
-		`SELECT u.username, u.created_at, u.is_admin, u.banned,
+		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks,
 		 (SELECT COUNT(*) FROM levels l WHERE l.user_id = u.id) AS levels,
 		 (SELECT COUNT(*) FROM level_players p WHERE p.user_id = u.id) AS played,
 		 (SELECT MAX(created_at) FROM sessions s WHERE s.user_id = u.id) AS last_login
 		 FROM users u ${w} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`
 	).bind(...args, PAGE, page * PAGE).all();
-	for (const u of results) u.protegida = protegida(u.username) ? 1 : 0;
+	for (const u of results) { u.protegida = protegida(u.username) ? 1 : 0; u.blocks = leerBloqueos(u.blocks); }
 	return h.json({ users: results, total, page, pages: Math.max(1, Math.ceil(total / PAGE)) });
 }
 
@@ -89,24 +96,27 @@ async function deleteLevel(code, env, h) {
 
 export async function adminRoute(request, url, path, method, env, h) {
 	const admin = await requireAdmin(request, env, h);
+	const ex = (clave) => exigir(admin, clave, h);
 	if (path === "/api/admin/stats" && method === "GET") return stats(env, h);
-	if (path === "/api/admin/levels" && method === "GET") return levels(url, env, h);
-	if (path === "/api/admin/reports" && method === "GET") return reports(env, h);
-	if (path === "/api/admin/users" && method === "GET") return users(url, env, h);
+	if (path === "/api/admin/levels" && method === "GET") { ex("admin_niveles"); return levels(url, env, h); }
+	if (path === "/api/admin/reports" && method === "GET") { ex("admin_reportes"); return reports(env, h); }
+	if (path === "/api/admin/users" && method === "GET") { ex("admin_usuarios"); return users(url, env, h); }
 
 	let m = path.match(/^\/api\/admin\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/promising)?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();
 		if (m[2] && method === "POST") {
+			ex("admin_prometedores");
 			const body = await h.readJson(request);
 			const res = await env.DB.prepare("UPDATE levels SET promising = ? WHERE code = ?").bind(body.value ? 1 : 0, code).run();
 			if (!res.meta.changes) throw new h.HttpError(404, "nivel_no_encontrado");
 			return h.json({ ok: true, promising: body.value ? 1 : 0 });
 		}
-		if (!m[2] && method === "DELETE") return deleteLevel(code, env, h);
+		if (!m[2] && method === "DELETE") { ex("admin_borrar"); return deleteLevel(code, env, h); }
 	}
 	m = path.match(/^\/api\/admin\/reports\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})$/i);
 	if (m && method === "DELETE") {
+		ex("admin_reportes");
 		await env.DB.prepare("DELETE FROM level_reports WHERE code = ?").bind(m[1].toUpperCase()).run();
 		return h.json({ ok: true });
 	}
@@ -116,6 +126,7 @@ export async function adminRoute(request, url, path, method, env, h) {
 		const value = body.value ? 1 : 0;
 		if (m[1].toLowerCase() === admin.username.toLowerCase()) throw new h.HttpError(400, "no_a_ti_mismo");
 		if (protegida(m[1])) throw new h.HttpError(403, "cuenta_protegida");
+		ex(m[2] === "ban" ? "admin_bloquear" : "admin_hacer_admin");
 		const col = m[2] === "ban" ? "banned" : "is_admin";
 		const res = await env.DB.prepare(`UPDATE users SET ${col} = ? WHERE username = ?`).bind(value, m[1]).run();
 		if (!res.meta.changes) throw new h.HttpError(404, "usuario_no_encontrado");
@@ -123,6 +134,21 @@ export async function adminRoute(request, url, path, method, env, h) {
 		if (col === "banned" && value)
 			await env.DB.prepare("DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE username = ?)").bind(m[1]).run();
 		return h.json({ ok: true });
+	}
+	// Bloqueos de una cuenta: lo que no puede hacer en el juego y, si es administradora, en el panel
+	m = path.match(/^\/api\/admin\/users\/([A-Za-z0-9_]{3,20})\/blocks$/);
+	if (m && (method === "GET" || method === "POST")) {
+		ex("admin_bloqueos");
+		if (m[1].toLowerCase() === admin.username.toLowerCase()) throw new h.HttpError(400, "no_a_ti_mismo");
+		if (protegida(m[1])) throw new h.HttpError(403, "cuenta_protegida");
+		const u = await env.DB.prepare("SELECT username, is_admin, blocks FROM users WHERE username = ?").bind(m[1]).first();
+		if (!u) throw new h.HttpError(404, "usuario_no_encontrado");
+		if (method === "POST") {
+			const body = await h.readJson(request);
+			u.blocks = guardarBloqueos(body.blocks);
+			await env.DB.prepare("UPDATE users SET blocks = ? WHERE username = ?").bind(u.blocks, u.username).run();
+		}
+		return h.json({ username: u.username, is_admin: u.is_admin, blocks: leerBloqueos(u.blocks), juego: BLOQUEOS_JUEGO, admin: BLOQUEOS_ADMIN });
 	}
 	throw new h.HttpError(404, "ruta_no_encontrada");
 }

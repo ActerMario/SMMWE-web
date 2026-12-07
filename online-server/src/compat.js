@@ -6,6 +6,7 @@
 
 import { gaEvento } from "./ga.js";
 import { sweA351, temaAApi, temaDeApi } from "./conv351.js";
+import { tieneBloqueo } from "./bloqueos.js";
 
 const TAGS = [
 	["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Tematico", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario"],
@@ -131,10 +132,13 @@ export async function compatRoute(request, url, path, env, h) {
 
 	// --- El resto necesita sesión (auth_code) ---
 	const user = form.auth_code
-		? await env.DB.prepare("SELECT u.id, u.username, u.is_admin, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(String(form.auth_code)).first()
+		? await env.DB.prepare("SELECT u.id, u.username, u.is_admin, u.banned, u.blocks FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(String(form.auth_code)).first()
 		: null;
 	if (!user || user.banned) return err("005", "Acceso no autorizado.");
 	const uid = Number(user.id) | 0;
+	// Cosas bloqueadas a esta cuenta desde el panel (bloqueos.js)
+	const bloq = (clave) => tieneBloqueo(user, clave);
+	const NO = () => err("005", "Un administrador te ha bloqueado esto.");
 
 	const detalles = async (l) => {
 		const vote = await env.DB.prepare("SELECT vote FROM level_votes WHERE code = ? AND user_id = ?").bind(l.code, uid).first("vote");
@@ -170,6 +174,7 @@ export async function compatRoute(request, url, path, env, h) {
 		return out(o);
 	}
 	if (path === "/setrecord") {
+		if (bloq("sinfin")) return NO();
 		const md = String(form.mode ?? "").toLowerCase();
 		let stars = DIFS.indexOf(md) + 1;
 		if (stars <= 0) stars = Math.max(1, Math.min(4, h.toInt(md, 0) + 1));
@@ -226,6 +231,7 @@ export async function compatRoute(request, url, path, env, h) {
 
 	// --- Subir nivel ---
 	if (path === "/stage/upload") {
+		if (bloq("publicar")) return NO();
 		const swe = String(form.swe ?? "").trim();
 		const name = h.cleanText(form.name, 32);
 		if (!name) return err("010", "Nombre no válido.");
@@ -269,6 +275,7 @@ export async function compatRoute(request, url, path, env, h) {
 
 	if (!m[2]) return out({ type: "id", result: await detalles(l) });
 	if (m[3] === "likes" || m[3] === "dislikes") {
+		if (bloq("votar")) return NO();
 		if (l.user_id === uid) return err("005", "No puedes votar tus propios niveles.");
 		const v = m[3] === "likes" ? 1 : -1;
 		await env.DB.prepare("INSERT INTO level_votes (code, user_id, vote, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (code, user_id) DO UPDATE SET vote = excluded.vote")
@@ -277,11 +284,13 @@ export async function compatRoute(request, url, path, env, h) {
 		return ok(`Successfully updated ${m[3]}`);
 	}
 	if (m[3] === "intentos") {
+		if (bloq("jugar")) return NO();
 		const r = await env.DB.prepare("INSERT OR IGNORE INTO level_players (code, user_id, created_at) VALUES (?, ?, ?)").bind(code, uid, h.now()).run();
 		if (r.meta && r.meta.changes > 0) await env.DB.prepare("UPDATE levels SET plays = plays + 1 WHERE code = ?").bind(code).run();
 		return ok("Successfully updated plays");
 	}
 	if (m[3] === "victorias") {
+		if (bloq("records")) return NO();
 		const r = await env.DB.prepare("INSERT OR IGNORE INTO level_clears (code, user_id, created_at) VALUES (?, ?, ?)").bind(code, uid, h.now()).run();
 		if (r.meta && r.meta.changes > 0) await env.DB.prepare("UPDATE levels SET clears = clears + 1 WHERE code = ?").bind(code).run();
 		return ok("Successfully updated clears");
@@ -289,11 +298,13 @@ export async function compatRoute(request, url, path, env, h) {
 	if (m[3] === "muertes") return ok("Successfully updated deaths");
 	if (m[2] === "/delete") {
 		if (l.user_id !== uid && !user.is_admin) return err("005", "Acceso no autorizado.");
+		if (bloq(l.user_id === uid ? "borrar_propios" : "admin_borrar")) return NO();
 		await env.DB.prepare("DELETE FROM levels WHERE code = ?").bind(code).run();
 		return out({ success: "Successfully deleted level", type: "delete", id: code });
 	}
 	if (m[2] === "/switch/promising") {
 		if (!user.is_admin) return err("005", "Acceso no autorizado.");
+		if (bloq("admin_prometedores")) return NO();
 		await env.DB.prepare("UPDATE levels SET promising = 1 - promising WHERE code = ?").bind(code).run();
 		return ok("Successfully switched promising");
 	}

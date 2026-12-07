@@ -117,6 +117,17 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 #ventana .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
 #ventana .cerrar:hover { background: #3c3c3c; }
 #ventana .caja { animation: aparece .25s steps(4) both; }
+#bloqueos { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
+#bloqueos .caja { position: relative; width: 620px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto; padding: 40px 26px 24px; border-top: 18px solid var(--amarillo); animation: aparece .25s steps(4) both; }
+#bloqueos .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
+#bloqueos .cerrar:hover { background: #3c3c3c; }
+#bloqueos h2 { font: inherit; font-size: 28px; margin: 0 0 4px; }
+#bloqueos h3 { font: inherit; font-size: 22px; margin: 16px 0 6px; color: var(--granate); }
+#bloqueos .botones { display: flex; gap: 14px; justify-content: center; margin-top: 18px; }
+#bloqueos .botones .btn { min-width: 160px; }
+.opcion { display: flex; align-items: center; gap: 12px; font-size: 21px; padding: 6px 10px 4px; margin-bottom: 6px; cursor: pointer; background: var(--blanco); }
+.opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--granate); cursor: pointer; }
+.opcion.on { background: var(--granate); color: var(--blanco); }
 
 /* ===== Animaciones (como en Niveles Mundiales) ===== */
 /* Fondo de cabezas de Guardabot desplazándose en diagonal, como bg_nivelesmundiales en el juego */
@@ -190,6 +201,9 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
 <div id="esquinas"><i></i><i></i><i></i><i></i></div>
 <div id="fundido"></div>
 <div id="ventana" class="hidden"><div class="caja px"><button class="cerrar" id="vcerrar" title="Cerrar">×</button><div class="texto" id="vtexto"></div><div class="botones"><button class="btn px" id="vsi">Sí</button><button class="btn blanco px" id="vno">No</button></div></div></div>
+<div id="bloqueos" class="hidden"><div class="caja px"><button class="cerrar" id="bcerrar" title="Cerrar">×</button>
+  <h2 id="btitulo"></h2><div class="nota">Marca lo que esta cuenta no podrá hacer</div><div id="blista"></div>
+  <div class="botones"><button class="btn px" id="bguardar">Guardar</button><button class="btn blanco px" id="bcancelar">Cancelar</button></div></div></div>
 <main>
   <form id="login" class="caja px">
     <span class="spr" style="width:96px;height:96px;background-image:url(${A("spr_nm_robot")});background-size:100% 100%"></span>
@@ -229,6 +243,9 @@ const $ = (id) => document.getElementById(id);
 let token = "";
 try { sessionStorage.removeItem("admin_token"); } catch (e) {}
 let nPage = 0, nPages = 1, uPage = 0, uPages = 1;
+// Mi cuenta (con lo que tengo bloqueado en el panel)
+let yo = { username: "", blocks: [] };
+const puedo = (clave) => !(yo.blocks || []).includes(clave);
 // Orden de las imágenes de spr_nm_card_image según el tema guardado (igual que online_theme_imagen del juego)
 const TEMA_IMG = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13];
 const ETIQUETAS = ["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Temático", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario", "Link"];
@@ -246,8 +263,8 @@ const cargando = '<div class="cargando spr" style="background-image:url(' + S.sp
 async function api(path, method = "GET", body) {
   const r = await fetch(path, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body ? JSON.stringify(body) : undefined });
   const d = await r.json().catch(() => ({}));
-  if (r.status === 401 || (r.status === 403 && d.error !== "cuenta_protegida")) salir(d.error);
-  if (!r.ok) throw new Error(d.error || "error_" + r.status);
+  if (r.status === 401 || (r.status === 403 && (d.error === "no_eres_admin" || d.error === "cuenta_bloqueada"))) salir(d.error);
+  if (!r.ok) throw new Error(String(d.error || "").startsWith("bloqueado_") ? "No tienes permiso para esto" : d.error || "error_" + r.status);
   return d;
 }
 
@@ -265,6 +282,10 @@ async function entrar() {
     if (!me.is_admin) return salir("no_eres_admin");
     $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); $("salir").classList.remove("hidden");
     $("quien").textContent = me.username;
+    yo = me;
+    // Pestañas que me han bloqueado
+    [["niveles", "admin_niveles"], ["reportes", "admin_reportes"], ["usuarios", "admin_usuarios"]].forEach(([t, k]) =>
+      document.querySelector('.tab[data-t="' + t + '"]').classList.toggle("hidden", !puedo(k)));
     $("perfil").classList.remove("hidden"); $("perfil-robot").classList.add("hidden");
     personaje = -1; ponerPersonaje(me.character | 0);
     $("perfil").classList.remove("pop"); void $("perfil").offsetWidth; $("perfil").classList.add("pop");
@@ -313,9 +334,9 @@ function fichaNivel(l) {
       (l.reports ? '<span class="etiqueta">' + l.reports + ' reporte' + (l.reports > 1 ? 's' : '') + '</span>' : '') + '</div>' +
       '<div class="fila"><span>' + spr("spr_nm_icons", 3) + esc(etq) + '</span></div>' +
       '<div class="fila"><span class="code">' + esc(l.code) + '</span><span>por ' + esc(l.author) + '</span></div></div>' +
-    '<div class="acciones">' +
-      '<button class="sprbtn" title="' + (l.promising ? 'Quitar de prometedores' : 'Añadir a prometedores') + '" data-star="' + esc(l.code) + '" data-v="' + (l.promising ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_star.src + ');background-size:84px 42px;background-position:' + (l.promising ? -42 : 0) + 'px 0"></button>' +
-      '<button class="sprbtn" title="Borrar nivel" data-del="' + esc(l.code) + '" style="background-image:url(' + S.spr_nm_btn_delete.src + ');background-size:126px 42px"></button>' +
+    '<div class="acciones">' + (!puedo("admin_prometedores") ? '' :
+      '<button class="sprbtn" title="' + (l.promising ? 'Quitar de prometedores' : 'Añadir a prometedores') + '" data-star="' + esc(l.code) + '" data-v="' + (l.promising ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_star.src + ');background-size:84px 42px;background-position:' + (l.promising ? -42 : 0) + 'px 0"></button>') + (!puedo("admin_borrar") ? '' :
+      '<button class="sprbtn" title="Borrar nivel" data-del="' + esc(l.code) + '" style="background-image:url(' + S.spr_nm_btn_delete.src + ');background-size:126px 42px"></button>') +
     '</div></div>';
 }
 
@@ -368,7 +389,7 @@ async function cargarReportes() {
   $("rt").innerHTML = d.reports.map((r) => '<div class="persona px">' + spr("spr_nm_icons", 2, 3) +
     '<div class="nombre">' + (r.name ? esc(r.name) : '<span class="code">(nivel borrado)</span>') + '<div class="fila"><span class="code">' + esc(r.code) + '</span>' + (r.author ? '<span>por ' + esc(r.author) + '</span>' : '') + '</div></div>' +
     '<span class="etiqueta">' + esc(r.motivo) + '</span><span style="font-size:18px">' + esc(r.reporter) + '<br>' + fechaHora(r.created_at) + '</span>' +
-    '<button class="btn blanco px" data-clr="' + esc(r.code) + '">Descartar</button>' + (r.name ? '<button class="btn malo px" data-del="' + esc(r.code) + '">Borrar nivel</button>' : '') + '</div>').join("")
+    '<button class="btn blanco px" data-clr="' + esc(r.code) + '">Descartar</button>' + (r.name && puedo("admin_borrar") ? '<button class="btn malo px" data-del="' + esc(r.code) + '">Borrar nivel</button>' : '') + '</div>').join("")
     || '<div class="vacio">No hay reportes</div>';
 }
 
@@ -378,12 +399,14 @@ async function cargarUsuarios() {
   uPages = d.pages; $("upg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " usuarios";
   $("ut").innerHTML = d.users.map((u) => '<div class="persona px">' + spr("spr_nm_player", 0, 2, "background-color:#fff") +
     '<div class="nombre">' + esc(u.username) + ' ' + (u.banned ? '<span class="etiqueta">Bloqueado</span>' : u.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
+      (u.blocks && u.blocks.length ? ' <span class="etiqueta gris">' + u.blocks.length + ' bloqueo' + (u.blocks.length > 1 ? 's' : '') + '</span>' : '') +
       '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>Último acceso: ' + fechaHora(u.last_login) + '</span></div></div>' +
     '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
     '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
-    (u.protegida ? '<span class="etiqueta gris">Protegida</span>' :
-    '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' +
-    '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button>') + '</div>').join("")
+    (u.protegida ? '<span class="etiqueta gris">Protegida</span>' : u.username.toLowerCase() === yo.username.toLowerCase() ? '' :
+    (puedo("admin_bloqueos") ? '<button class="btn blanco px" data-blq="' + esc(u.username) + '">Bloqueos</button>' : '') +
+    (puedo("admin_hacer_admin") ? '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' : '') +
+    (puedo("admin_bloquear") ? '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button>' : '')) + '</div>').join("")
     || '<div class="vacio">No se encontraron usuarios</div>';
 }
 $("ub").onclick = () => { uPage = 0; cargarUsuarios(); };
@@ -399,10 +422,36 @@ document.addEventListener("click", async (e) => {
     else if (d.del && await confirmar("¿Borrar el nivel " + d.del + "?\\nNo se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
     else if (d.clr) { await api("/api/admin/reports/" + d.clr, "DELETE"); cargarReportes(); }
     else if (d.ban && await confirmar((d.v === "1" ? "¿Bloquear a " : "¿Desbloquear a ") + d.ban + "?")) { await api("/api/admin/users/" + d.ban + "/ban", "POST", { value: d.v === "1" }); cargarUsuarios(); }
-    else if (d.adm && await confirmar((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) { await api("/api/admin/users/" + d.adm + "/admin", "POST", { value: d.v === "1" }); cargarUsuarios(); }
+    else if (d.adm && await confirmar((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) {
+      await api("/api/admin/users/" + d.adm + "/admin", "POST", { value: d.v === "1" }); cargarUsuarios();
+      // Al hacerlo administrador se abren sus bloqueos, por si no debe poder hacerlo todo
+      if (d.v === "1" && puedo("admin_bloqueos")) abrirBloqueos(d.adm);
+    }
+    else if (d.blq) abrirBloqueos(d.blq);
     else if (d.ver) { $("nq").value = d.ver; ponerFiltro(0); nPage = 0; mostrar("niveles"); }
   } catch (err) { confirmar("Error: " + err.message, true); }
 });
+
+// Ventana de bloqueos de una cuenta: lo del juego siempre y, si es administradora, lo del panel
+async function abrirBloqueos(nombre) {
+  const d = await api("/api/admin/users/" + encodeURIComponent(nombre) + "/blocks");
+  const fila = ([k, t]) => '<label class="opcion' + (d.blocks.includes(k) ? ' on' : '') + '"><input type="checkbox" value="' + esc(k) + '"' + (d.blocks.includes(k) ? ' checked' : '') + '>' + esc(t) + '</label>';
+  $("btitulo").textContent = "Bloqueos de " + d.username;
+  $("blista").innerHTML = '<h3>En el juego</h3>' + d.juego.map(fila).join("") +
+    (d.is_admin ? '<h3>Como administrador</h3>' + d.admin.map(fila).join("") : '');
+  $("blista").querySelectorAll("input").forEach((i) => i.onchange = () => i.parentNode.classList.toggle("on", i.checked));
+  $("bloqueos").classList.remove("hidden");
+  const cerrar = () => $("bloqueos").classList.add("hidden");
+  $("bcerrar").onclick = $("bcancelar").onclick = cerrar;
+  $("bloqueos").onclick = (e) => { if (e.target === $("bloqueos")) cerrar(); };
+  $("bguardar").onclick = async () => {
+    // Si deja de ser administradora se guardan igual: vuelven a valer si se le da otra vez
+    const marcados = [...$("blista").querySelectorAll("input:checked")].map((i) => i.value);
+    const ocultos = d.is_admin ? [] : d.blocks.filter((k) => d.admin.some(([a]) => a === k));
+    try { await api("/api/admin/users/" + encodeURIComponent(d.username) + "/blocks", "POST", { blocks: marcados.concat(ocultos) }); cerrar(); cargarUsuarios(); }
+    catch (err) { confirmar("Error: " + err.message, true); }
+  };
+}
 
 // Estrellitas de la cabecera
 for (let i = 0; i < 7; i++) {
