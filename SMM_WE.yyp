@@ -428,6 +428,7 @@
     {"id":{"name":"obj_torpedo_ted","path":"objects/obj_torpedo_ted/obj_torpedo_ted.yy",},},
     {"id":{"name":"obj_torpedolauncher_res","path":"objects/obj_torpedolauncher_res/obj_torpedolauncher_res.yy",},},
     {"id":{"name":"scr_backgrounds","path":"scripts/scr_backgrounds/scr_backgrounds.yy",},},
+    {"id":{"name":"scr_texturas","path":"scripts/scr_texturas/scr_texturas.yy",},},
     {"id":{"name":"spr_button_change_torpedo","path":"sprites/spr_button_change_torpedo/spr_button_change_torpedo.yy",},},
     {"id":{"name":"spr_NSMBU_torpedo","path":"sprites/spr_NSMBU_torpedo/spr_NSMBU_torpedo.yy",},},
     {"id":{"name":"spr_NSMBU_torpedoglove","path":"sprites/spr_NSMBU_torpedoglove/spr_NSMBU_torpedoglove.yy",},},

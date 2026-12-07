@@ -3,7 +3,7 @@ online_load_session()
 online_apply_session()
 
 es = (global.idioma == 0)
-col_oscuro = make_colour_rgb(89, 15, 16)      // texto de tarjetas
+col_oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))      // texto de tarjetas
 col_gris = make_colour_rgb(160, 120, 110)     // etiquetas grises de la ficha
 col_teal = make_colour_rgb(0, 151, 132)       // fondo del explorador
 col_teal_txt = make_colour_rgb(0, 150, 130)   // texto de pestañas inactivas

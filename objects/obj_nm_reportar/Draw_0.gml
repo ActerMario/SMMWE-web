@@ -1,6 +1,6 @@
 var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
 var vw = camera_get_view_width(view_get_camera(0)), vh = camera_get_view_height(view_get_camera(0))
-var oscuro = make_colour_rgb(89, 15, 16), amarillo = make_colour_rgb(249, 195, 0), crema = make_colour_rgb(250, 226, 190)
+var oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16)), amarillo = make_colour_rgb(249, 195, 0), crema = make_colour_rgb(250, 226, 190)
 var x0 = vx + wx, y0 = vy + wy
 // Fondo oscurecido
 draw_set_alpha(0.5); draw_set_color(c_black)

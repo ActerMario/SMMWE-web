@@ -178,3 +178,23 @@ if (audio_is_playing(snd_boomboom_ruleta) && !audio_is_paused(snd_boomboom_rulet
     if (!_gira)
         audio_stop_sound(snd_boomboom_ruleta)
 }
+
+// Texturas personalizadas (como en la 3.5.1): se aplican las que estén guardadas o recién cargadas
+if (IS_WEB)
+{
+    scr_texturas_aplicar()
+    var _te = web_texturas_estado()
+    if (_te == "\u0001")
+    {
+    }
+    else if (_te == "error")
+        scr_toast(1, tr("No se pudieron leer las texturas", "Couldn't read the textures", "Não foi possível ler as texturas", "Impossibile leggere le texture", "无法读取材质"))
+    else if (string_copy(_te, 1, 3) == "ok ")
+    {
+        var _tn = real(string_delete(_te, 1, 3))
+        if (_tn == 0)
+            scr_toast(1, tr("No hay texturas en esos archivos (spr_nombre_StripN.png)", "No textures in those files (spr_name_StripN.png)", "Não há texturas nesses arquivos (spr_nome_StripN.png)", "Nessuna texture in quei file (spr_nome_StripN.png)", "这些文件中没有材质 (spr_名称_StripN.png)"))
+        else
+            scr_toast(0, tr("¡Texturas cargadas! (" + string(_tn) + ")", "Textures loaded! (" + string(_tn) + ")", "Texturas carregadas! (" + string(_tn) + ")", "Texture caricate! (" + string(_tn) + ")", "材质已加载！(" + string(_tn) + ")"))
+    }
+}

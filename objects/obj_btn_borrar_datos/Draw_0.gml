@@ -17,7 +17,7 @@ if (en_ajustes)
     // Mismo estilo que FPS / CRÉDITOS / VSYNC
     var ax = cx + abx, ay = cy + aby
     draw_sprite(spr_settings_minibutton, 0, ax, ay)
-    var c_icono = make_colour_rgb(89, 15, 16)
+    var c_icono = tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16))
     draw_set_color(c_icono)
     draw_rectangle(ax + 12, ay + 3, ax + 15, ay + 3, false)
     draw_rectangle(ax + 8, ay + 4, ax + 19, ay + 5, false)

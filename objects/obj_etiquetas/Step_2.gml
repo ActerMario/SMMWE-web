@@ -10,7 +10,7 @@ else if (disabled == 1)
 }
 else
 {
-    c_etiqueta = make_colour_rgb(89, 15, 16)
+    c_etiqueta = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))
     image_index = 0
 }
 

@@ -24,7 +24,7 @@ camino_y = 155
 mario_x = nodos_x[0]
 nubes = [[40, 6, 0.6], [110, 26, 0.5], [230, 16, 0.55], [330, 5, 0.6], [180, 40, 0.45]]   // x, y, velocidad (hacia la izquierda)
 
-col_oscuro = make_colour_rgb(89, 15, 16)
+col_oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))
 txt = {
     titulo: scr_language(111),
     dificultad: [tr("Fácil", "Easy", "Fácil", "Facile", "简单"), tr("Normal", "Normal", "Normal", "Normale", "普通"),

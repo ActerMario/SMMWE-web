@@ -1,5 +1,5 @@
 var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
-var oscuro = make_colour_rgb(89, 15, 16)
+var oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))
 draw_set_font(global.font_google)
 // Fondo como obj_superado_bg del original: pantalla en pequeño ampliada 9 veces, texto y franja
 if (fase == 0 && t < 52)

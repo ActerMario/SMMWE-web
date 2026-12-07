@@ -1,6 +1,6 @@
 image_speed = 0
 image_index = 0
-c_etiqueta = make_colour_rgb(89, 15, 16)
+c_etiqueta = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))
 index = 0
 idd = 0
 selected = 0

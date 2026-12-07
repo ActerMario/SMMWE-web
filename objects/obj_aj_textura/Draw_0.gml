@@ -4,7 +4,7 @@ var _spr = _pulsado ? spr_aj_import_delete_textures_2 : ((tipo == 0) ? spr_aj_im
 draw_sprite(_spr, 0, x, y)
 draw_set_font(global.font_google)
 draw_set_halign(fa_center)
-draw_set_color(_pulsado ? make_colour_rgb(253, 195, 3) : make_colour_rgb(89, 15, 16))
+draw_set_color(_pulsado ? make_colour_rgb(253, 195, 3) : tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16)))
 // Dos líneas a la altura del 3.5.1 (centros en y+7 e y+18)
 draw_text(x + 35, y - 1, (tipo == 0) ? "Import/Change" : "Delete")
 draw_text(x + 35, y + 10, "textures")

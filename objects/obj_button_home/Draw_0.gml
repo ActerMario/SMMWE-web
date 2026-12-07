@@ -21,9 +21,9 @@ switch (image_index)
 }
 
 if (sprite_index == spr_buttons_plays)
-    c_color = make_color_rgb(89, 15, 16);
+    c_color = tex_col("MainMenuColorDeselected", make_colour_rgb(89, 15, 16));
 else
-    c_color = make_color_rgb(253, 203, 0);
+    c_color = tex_col("MainMenuColorSelected", make_colour_rgb(253, 203, 0));
 
 if (room == rm_title)
 {

@@ -3,7 +3,7 @@ page = 0
 
 //image_speed = 0
 //page = 0
-//c_color = make_colour_rgb(89, 15, 16)
+//c_color = tex_col("PanelCircleColor", make_colour_rgb(89, 15, 16))
 //posy = 3
 //if page = 0
 //	image_index = 0

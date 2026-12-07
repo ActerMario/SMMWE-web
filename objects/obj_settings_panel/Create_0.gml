@@ -1,5 +1,5 @@
 image_speed = 0
-c_letters = make_colour_rgb(89, 15, 16)
+c_letters = tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16))
 idioma = global.idioma
 settings = scr_language(19)
 controls = scr_language(20)

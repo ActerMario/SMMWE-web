@@ -1,5 +1,5 @@
 var index = obj_panel_expand.header
-var c_color = make_colour_rgb(89, 15, 16)
+var c_color = tex_col("PanelCircleColor", make_colour_rgb(89, 15, 16))
 var posy = 3
 draw_sprite_ext(sprite_index,index,x,y,image_xscale,image_yscale,0,c_white,image_alpha);
 draw_set_font(global.font_google);
