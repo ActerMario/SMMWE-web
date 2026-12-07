@@ -97,3 +97,6 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 
 -- Cosas bloqueadas a cada cuenta por un administrador (claves de src/bloqueos.js separadas por comas)
 ALTER TABLE users ADD COLUMN blocks TEXT NOT NULL DEFAULT '';
+
+-- Última actividad (el panel /admin muestra quién está jugando ahora)
+ALTER TABLE users ADD COLUMN last_seen INTEGER NOT NULL DEFAULT 0;

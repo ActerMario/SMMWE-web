@@ -164,7 +164,7 @@ export async function puenteRoute(request, url, path, base) {
 		if (!o.auth_code || o.id === undefined) throw new PuenteError(400, "respuesta_invalida");
 		return ok({ token: crearSesion(o.id, o.auth_code), username: String(o.alias ?? o.username ?? alias) }, path === "/api/register" ? 201 : 200);
 	}
-	if (path === "/api/logout" || path === "/api/me/character") return ok({ ok: true });
+	if (path === "/api/logout" || path === "/api/me/character" || path === "/api/me/ping") return ok({ ok: true });
 	if (path === "/api/rankings") return ok({ entries: [] });
 
 	// --- Listas de niveles ---

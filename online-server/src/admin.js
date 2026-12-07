@@ -4,6 +4,8 @@
 import { BLOQUEOS_JUEGO, BLOQUEOS_ADMIN, leerBloqueos, guardarBloqueos, tieneBloqueo } from "./bloqueos.js";
 
 const PAGE = 25;
+// Se considera que está jugando si ha dado señales en los últimos 3 minutos (el juego avisa cada minuto)
+const EN_LINEA = 180;
 // Cuentas que nadie puede bloquear ni quitar de administrador (el creador del port)
 const PROTEGIDAS = ["acter_mario"];
 const protegida = (nombre) => PROTEGIDAS.includes(String(nombre).toLowerCase());
@@ -25,6 +27,7 @@ async function stats(env, h) {
 	const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).first("n");
 	return h.json({
 		usuarios: await q("SELECT COUNT(*) AS n FROM users"),
+		en_linea: await q("SELECT COUNT(*) AS n FROM users WHERE last_seen > ?", h.now() - EN_LINEA),
 		usuarios_semana: await q("SELECT COUNT(*) AS n FROM users WHERE created_at > ?", semana),
 		bloqueados: await q("SELECT COUNT(*) AS n FROM users WHERE banned = 1"),
 		niveles: await q("SELECT COUNT(*) AS n FROM levels"),
@@ -72,17 +75,20 @@ async function reports(env, h) {
 async function users(url, env, h) {
 	const page = Math.max(0, h.toInt(url.searchParams.get("page"), 0));
 	const q = h.cleanText(url.searchParams.get("q"), 20);
-	const w = q ? "WHERE u.username LIKE ?" : "";
-	const args = q ? [`%${q.replace(/[\\%_]/g, (m) => "\\" + m)}%`] : [];
+	const where = [], args = [];
+	if (q) { where.push("u.username LIKE ?"); args.push(`%${q.replace(/[\\%_]/g, (m) => "\\" + m)}%`); }
+	// Filtro "Jugando ahora"
+	if (url.searchParams.get("online") === "1") { where.push("u.last_seen > ?"); args.push(h.now() - EN_LINEA); }
+	const w = where.length ? "WHERE " + where.join(" AND ") : "";
 	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users u ${w}`).bind(...args).first("n");
 	const { results } = await env.DB.prepare(
-		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks,
+		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks, u.last_seen,
 		 (SELECT COUNT(*) FROM levels l WHERE l.user_id = u.id) AS levels,
 		 (SELECT COUNT(*) FROM level_players p WHERE p.user_id = u.id) AS played,
 		 (SELECT MAX(created_at) FROM sessions s WHERE s.user_id = u.id) AS last_login
 		 FROM users u ${w} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`
 	).bind(...args, PAGE, page * PAGE).all();
-	for (const u of results) { u.protegida = protegida(u.username) ? 1 : 0; u.blocks = leerBloqueos(u.blocks); }
+	for (const u of results) { u.protegida = protegida(u.username) ? 1 : 0; u.blocks = leerBloqueos(u.blocks); u.en_linea = h.now() - (u.last_seen | 0) < EN_LINEA ? 1 : 0; }
 	return h.json({ users: results, total, page, pages: Math.max(1, Math.ceil(total / PAGE)) });
 }
 

@@ -7,6 +7,7 @@
 import { gaEvento } from "./ga.js";
 import { sweA351, temaAApi, temaDeApi } from "./conv351.js";
 import { tieneBloqueo } from "./bloqueos.js";
+import { marcarActividad } from "./index.js";
 
 const TAGS = [
 	["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Tematico", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario"],
@@ -132,10 +133,11 @@ export async function compatRoute(request, url, path, env, h) {
 
 	// --- El resto necesita sesión (auth_code) ---
 	const user = form.auth_code
-		? await env.DB.prepare("SELECT u.id, u.username, u.is_admin, u.banned, u.blocks FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(String(form.auth_code)).first()
+		? await env.DB.prepare("SELECT u.id, u.username, u.is_admin, u.banned, u.blocks, u.last_seen FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?").bind(String(form.auth_code)).first()
 		: null;
 	if (!user || user.banned) return err("005", "Acceso no autorizado.");
 	const uid = Number(user.id) | 0;
+	await marcarActividad(env, user);
 	// Cosas bloqueadas a esta cuenta desde el panel (bloqueos.js)
 	const bloq = (clave) => tieneBloqueo(user, clave);
 	const NO = () => err("005", "Un administrador te ha bloqueado esto.");

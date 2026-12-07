@@ -128,6 +128,9 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 .opcion { display: flex; align-items: center; gap: 12px; font-size: 21px; padding: 6px 10px 4px; margin-bottom: 6px; cursor: pointer; background: var(--blanco); }
 .opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--granate); cursor: pointer; }
 .opcion.on { background: var(--granate); color: var(--blanco); }
+.punto { display: inline-block; width: 10px; height: 10px; background: #2ecc40; margin-right: 6px; animation: parpadeo 1.2s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity: .35; } }
+#uonline.on { background: var(--teal); color: var(--blanco); }
 
 /* ===== Animaciones (como en Niveles Mundiales) ===== */
 /* Fondo de cabezas de Guardabot desplazándose en diagonal, como bg_nivelesmundiales en el juego */
@@ -231,7 +234,7 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
   <section id="reportes" class="hidden"><div class="titulo">Reportes</div><div class="fichas" id="rt"></div></section>
 
   <section id="usuarios" class="hidden">
-    <div class="barra"><input id="uq" class="px" placeholder="Usuario"><button id="ub" class="btn px">Buscar</button></div>
+    <div class="barra"><input id="uq" class="px" placeholder="Usuario"><button id="uonline" class="btn blanco px">Jugando ahora</button><button id="ub" class="btn px">Buscar</button></div>
     <div class="fichas" id="ut"></div>
     <div class="paginas"><button id="up" class="btn px">◀</button><span id="upg"></span><button id="un" class="btn px">▶</button></div>
   </section>
@@ -317,7 +320,7 @@ async function cargarResumen() {
   $("stats").innerHTML = cargando;
   const s = await api("/api/admin/stats");
   // [dato, texto, icono de spr_nm_icons]
-  const items = [["usuarios", "Usuarios", 9], ["usuarios_semana", "Usuarios nuevos (7 días)", 9], ["sesiones_dia", "Inicios de sesión (24 h)", 4], ["bloqueados", "Cuentas bloqueadas", 10],
+  const items = [["en_linea", "Jugando ahora", 4], ["usuarios", "Usuarios", 9], ["usuarios_semana", "Usuarios nuevos (7 días)", 9], ["sesiones_dia", "Inicios de sesión (24 h)", 4], ["bloqueados", "Cuentas bloqueadas", 10],
     ["niveles", "Niveles publicados", 5], ["niveles_semana", "Niveles nuevos (7 días)", 5], ["prometedores", "Prometedores", 8], ["jugadas", "Jugadores en total", 1],
     ["jugadas_dia", "Jugadas (24 h)", 1], ["niveles_reportados", "Niveles reportados", 2], ["reportes", "Reportes", 2]];
   $("stats").innerHTML = items.map(([k, t, i]) => '<div class="stat px">' + spr("spr_nm_icons", i, 4) + '<div><b>' + (s[k] ?? 0) + '</b><span>' + t + '</span></div></div>').join("");
@@ -395,12 +398,13 @@ async function cargarReportes() {
 
 async function cargarUsuarios() {
   $("ut").innerHTML = cargando;
-  const d = await api("/api/admin/users?" + new URLSearchParams({ page: uPage, q: $("uq").value }));
+  const d = await api("/api/admin/users?" + new URLSearchParams({ page: uPage, q: $("uq").value, online: $("uonline").classList.contains("on") ? 1 : 0 }));
   uPages = d.pages; $("upg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " usuarios";
   $("ut").innerHTML = d.users.map((u) => '<div class="persona px">' + spr("spr_nm_player", 0, 2, "background-color:#fff") +
     '<div class="nombre">' + esc(u.username) + ' ' + (u.banned ? '<span class="etiqueta">Bloqueado</span>' : u.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
+      (u.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' : '') +
       (u.blocks && u.blocks.length ? ' <span class="etiqueta gris">' + u.blocks.length + ' bloqueo' + (u.blocks.length > 1 ? 's' : '') + '</span>' : '') +
-      '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>Último acceso: ' + fechaHora(u.last_login) + '</span></div></div>' +
+      '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>' + (u.en_linea ? 'Conectado ahora' : 'Visto por última vez: ' + fechaHora(u.last_seen || u.last_login)) + '</span></div></div>' +
     '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
     '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
     (u.protegida ? '<span class="etiqueta gris">Protegida</span>' : u.username.toLowerCase() === yo.username.toLowerCase() ? '' :
@@ -410,6 +414,7 @@ async function cargarUsuarios() {
     || '<div class="vacio">No se encontraron usuarios</div>';
 }
 $("ub").onclick = () => { uPage = 0; cargarUsuarios(); };
+$("uonline").onclick = () => { $("uonline").classList.toggle("on"); $("ub").click(); };
 $("uq").onkeydown = (e) => { if (e.key === "Enter") $("ub").click(); };
 $("up").onclick = () => { if (uPage > 0) { uPage--; cargarUsuarios(); } };
 $("un").onclick = () => { if (uPage < uPages - 1) { uPage++; cargarUsuarios(); } };

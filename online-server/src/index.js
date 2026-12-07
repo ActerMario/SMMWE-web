@@ -90,11 +90,21 @@ async function currentUser(request, env) {
 	const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
 	if (!token) throw new HttpError(401, "sin_sesion");
 	const row = await env.DB.prepare(
-		"SELECT u.id, u.username, u.is_admin, u.banned, u.character, u.blocks FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+		"SELECT u.id, u.username, u.is_admin, u.banned, u.character, u.blocks, u.last_seen FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
 	).bind(token).first();
 	if (!row) throw new HttpError(401, "sesion_invalida");
 	if (row.banned) throw new HttpError(403, "cuenta_bloqueada");
+	await marcarActividad(env, row);
 	return row;
+}
+
+// Última actividad de la cuenta (el panel /admin muestra quién está jugando ahora).
+// Solo se escribe si han pasado 30 s, para no tocar la base de datos en cada petición.
+export async function marcarActividad(env, user) {
+	const t = now();
+	if (t - (user.last_seen | 0) < 30) return;
+	user.last_seen = t;
+	await env.DB.prepare("UPDATE users SET last_seen = ? WHERE id = ?").bind(t, user.id).run();
 }
 
 // Cosas del juego que un administrador ha bloqueado a esta cuenta (bloqueos.js)
@@ -535,6 +545,8 @@ async function route(request, env, ctx) {
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
+	// El juego lo llama cada minuto mientras hay sesión: "sigo conectado"
+	if (path === "/api/me/ping" && method === "POST") { await currentUser(request, env); return json({ ok: true }); }
 	if (path === "/admin") return adminPage();
 	// Protocolo del SMM:WE 3.5.1 original (para usar este servidor como "API IP Address" manual)
 	if (isCompatPath(path))

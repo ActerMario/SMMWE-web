@@ -198,3 +198,10 @@ if (IS_WEB)
             scr_toast(0, tr("¡Texturas cargadas! (" + string(_tn) + ")", "Textures loaded! (" + string(_tn) + ")", "Texturas carregadas! (" + string(_tn) + ")", "Texture caricate! (" + string(_tn) + ")", "材质已加载！(" + string(_tn) + ")"))
     }
 }
+
+// "Sigo conectado": con sesión iniciada, cada minuto se avisa al servidor (el panel /admin muestra quién está jugando ahora)
+if (online_logged_in() && aj_api_externo() == "" && current_time - online_ping_t >= 60000)
+{
+    online_ping_t = current_time
+    online_request("POST", "/api/me/ping", undefined)
+}
