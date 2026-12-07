@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796675577"]
+		jsFiles:["tph_web_import.js?v=1796676221"]
 ,		initfuncs:[]
 }
 ],
@@ -735404,7 +735404,7 @@ momentsKeystore: [
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796675577", "SMM_WE_texture_1.png?v=1796675577", "SMM_WE_texture_2.png?v=1796675577", "SMM_WE_texture_3.png?v=1796675577", "SMM_WE_texture_4.png?v=1796675577", "SMM_WE_texture_5.png?v=1796675577", "SMM_WE_texture_6.png?v=1796675577", "SMM_WE_texture_7.png?v=1796675577", "SMM_WE_texture_8.png?v=1796675577", "SMM_WE_texture_9.png?v=1796675577", "SMM_WE_texture_10.png?v=1796675577", "SMM_WE_texture_11.png?v=1796675577", "SMM_WE_texture_12.png?v=1796675577", "SMM_WE_texture_13.png?v=1796675577", "SMM_WE_texture_14.png?v=1796675577", "SMM_WE_texture_15.png?v=1796675577", "SMM_WE_texture_16.png?v=1796675577", "SMM_WE_texture_17.png?v=1796675577", "SMM_WE_texture_18.png?v=1796675577", "SMM_WE_texture_19.png?v=1796675577"],
+	Textures: ["SMM_WE_texture_0.png?v=1796676221", "SMM_WE_texture_1.png?v=1796676221", "SMM_WE_texture_2.png?v=1796676221", "SMM_WE_texture_3.png?v=1796676221", "SMM_WE_texture_4.png?v=1796676221", "SMM_WE_texture_5.png?v=1796676221", "SMM_WE_texture_6.png?v=1796676221", "SMM_WE_texture_7.png?v=1796676221", "SMM_WE_texture_8.png?v=1796676221", "SMM_WE_texture_9.png?v=1796676221", "SMM_WE_texture_10.png?v=1796676221", "SMM_WE_texture_11.png?v=1796676221", "SMM_WE_texture_12.png?v=1796676221", "SMM_WE_texture_13.png?v=1796676221", "SMM_WE_texture_14.png?v=1796676221", "SMM_WE_texture_15.png?v=1796676221", "SMM_WE_texture_16.png?v=1796676221", "SMM_WE_texture_17.png?v=1796676221", "SMM_WE_texture_18.png?v=1796676221", "SMM_WE_texture_19.png?v=1796676221"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -735499,7 +735499,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796675576
+		tm : 1796676220
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -1041705,6 +1041705,7 @@ _inst.image_speed=0.5;
 // global.ctor = "2026 | SMMWE WEB" // 
 // global.ver = "V1.0.9"   // versión de la web (la del último release)
 // global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
+// online_ping_t = -60000   // último aviso de "sigo conectado" al servidor (Step_0) 
 // global.wdigits_SMB = font_add_sprite_ext(spr_SMB_numbers, "0123456789", 0, 0)
 // global.wdigits_SMB3 = font_add_sprite_ext(spr_SMB3_numbers, "0123456789", 0, 0)
 // global.wdigits = font_add_sprite_ext(spr_numbers, "0123456789", 0, 0)
@@ -1041893,6 +1041894,7 @@ global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
 global.gmlver="V1.0.9";
 global.gmldescver=yyfplus(yyfplus("Build ver. 3.5.1 Web ",__yy_gml_errCheck(global.gmlver))," - 07122026");
+_inst.gmlonline_ping_t=(-60000);
 global.gmlwdigits_SMB=font_add_sprite_ext( YYASSET_REF(0x01000BD6), "0123456789", 0, 0 );
 global.gmlwdigits_SMB3=font_add_sprite_ext( YYASSET_REF(0x01000F7B), "0123456789", 0, 0 );
 global.gmlwdigits=font_add_sprite_ext( YYASSET_REF(0x01000913), "0123456789", 0, 0 );
@@ -1042485,6 +1042487,13 @@ display_set_sleep_margin( _inst.gmlsleep_tm );
 //             scr_toast(0, tr("¡Texturas cargadas! (" + string(_tn) + ")", "Textures loaded! (" + string(_tn) + ")", "Texturas carregadas! (" + string(_tn) + ")", "Texture caricate! (" + string(_tn) + ")", "材质已加载！(" + string(_tn) + ")"))
 //     }
 // }
+//  
+// // "Sigo conectado": con sesión iniciada, cada minuto se avisa al servidor (el panel /admin muestra quién está jugando ahora) 
+// if (online_logged_in() && aj_api_externo() == "" && current_time - online_ping_t >= 60000) 
+// { 
+//     online_ping_t = current_time 
+//     online_request("POST", "/api/me/ping", undefined) 
+// } 
 // 
 function gml_Object_obj_persistent_Step_0( _inst, _other )
 {
@@ -1042698,6 +1042707,12 @@ if ( yyfequal(gml_tn,0)) {gml_Script_scr_toast( _inst , _other , 1, gml_Script_t
 }
 ;}
 ;};};
+}
+;}
+;
+if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(gml_Script_aj_api_externo( _inst , _other  ),""))) && (yyGetBool(yyfgreaterequal(yyfminus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),__yy_gml_errCheck(_inst.gmlonline_ping_t)),60000)))) {{
+_inst.gmlonline_ping_t=g_pBuiltIn.get_current_time();
+gml_Script_online_request( _inst , _other , "POST", "/api/me/ping", g_pBuiltIn.undefined );
 }
 ;}
 ;
