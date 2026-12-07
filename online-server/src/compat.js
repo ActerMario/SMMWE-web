@@ -4,6 +4,7 @@
 // y errores con { error_type, message } (siempre con estado 200, como el servidor original).
 // Las cuentas y los niveles son los mismos que los de la web.
 
+import { gaEvento } from "./ga.js";
 import { sweA351, temaAApi, temaDeApi } from "./conv351.js";
 
 const TAGS = [
@@ -105,6 +106,7 @@ export async function compatRoute(request, url, path, env, h) {
 		if (attempt) await env.DB.prepare("DELETE FROM login_attempts WHERE key = ?").bind(key).run();
 		if (user.banned) return err("005", "Cuenta bloqueada.");
 		const auth_code = await h.createSession(env, user.id);
+		gaEvento(env, h.ctx, user.id, "login", { method: "app_351" });
 		const uploads = await env.DB.prepare("SELECT COUNT(*) AS n FROM levels WHERE user_id = ?").bind(user.id).first("n");
 		return out({
 			alias: user.username, id: String(user.id), uploads, auth_code, mobile: false,
@@ -123,6 +125,7 @@ export async function compatRoute(request, url, path, env, h) {
 		const res = await env.DB.prepare("INSERT INTO users (username, pass_hash, salt, created_at) VALUES (?, ?, ?, ?)")
 			.bind(alias, await h.hashPassword(password, salt), salt, h.now()).run();
 		const auth_code = await h.createSession(env, res.meta.last_row_id);
+		gaEvento(env, h.ctx, res.meta.last_row_id, "sign_up", { method: "app_351" });
 		return out({ success: "User created", type: "user", username: alias, alias, id: String(res.meta.last_row_id), auth_code, goomba: true, uploads: 0, mobile: false });
 	}
 
@@ -238,6 +241,7 @@ export async function compatRoute(request, url, path, env, h) {
 				await env.DB.prepare(
 					"INSERT INTO levels (code, user_id, name, description, style, theme, tag1, tag2, data, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 				).bind(code, uid, name, h.cleanText(form.desc, 120), Math.max(0, Math.min(3, h.toInt(form.aparience, 0))), theme, t1 ?? -1, t2 ?? -1, swe, h.now(), -1).run();
+				gaEvento(env, h.ctx, uid, "publicar_nivel", { estilo: Math.max(0, Math.min(3, h.toInt(form.aparience, 0))) });
 				return out({ success: "Successfully uploaded level", type: "upload", id: code });
 			} catch (e) {
 				if (!String(e).includes("UNIQUE")) throw e;

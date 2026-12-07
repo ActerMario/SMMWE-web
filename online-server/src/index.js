@@ -499,7 +499,7 @@ async function rankings(url, env) {
 
 // --- Router ---
 
-async function route(request, env) {
+async function route(request, env, ctx) {
 	const url = new URL(request.url);
 	const path = url.pathname.replace(/\/+$/, "");
 	const method = request.method;
@@ -524,7 +524,7 @@ async function route(request, env) {
 	// Protocolo del SMM:WE 3.5.1 original (para usar este servidor como "API IP Address" manual)
 	if (isCompatPath(path))
 		return compatRoute(request, url, path, env, { cleanText, toInt, now, hashPassword, safeEqual, createSession, randomHex, newLevelCode,
-			loginKey, registerLoginFail, LEVEL_COLUMNS, DIFICULTAD_SQL, MAX_LEVEL_BYTES });
+			loginKey, registerLoginFail, LEVEL_COLUMNS, DIFICULTAD_SQL, MAX_LEVEL_BYTES, ctx });
 	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS });
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
@@ -547,9 +547,9 @@ async function route(request, env) {
 }
 
 export default {
-	async fetch(request, env) {
+	async fetch(request, env, ctx) {
 		try {
-			return await route(request, env);
+			return await route(request, env, ctx);
 		} catch (e) {
 			if (e instanceof HttpError) return json({ error: e.code }, e.status);
 			if (e instanceof PuenteError) return json({ error: e.code }, e.status);
