@@ -29,6 +29,14 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - **Servidores hechos para el 3.5.1 desde la web:** en Ajustes > página 2 > Manual > Set se pone la dirección de ese servidor (y, si lo pide, un token que pone el propio jugador; la web no trae ninguno). Como esos servidores no tienen CORS, la web habla con el worker con la cabecera `X-Servidor` y el worker traduce cada petición al protocolo del 3.5.1 (`online-server/src/puente.js`). Al cambiar de servidor se cierra la sesión.
 - Menú de inicio: botón **Borrar datos** (papelera junto a las redes sociales) con confirmación; borra ajustes, progreso y niveles y reinicia.
 
+## Multijugador (1.2.0, no existe en la 3.5.1)
+
+En Niveles Mundiales > Multijugador (`scripts/scr_multijugador`, `obj_mj_control`):
+
+- **Local:** hasta 4 jugadores en el mismo navegador, cada uno con su mando o con el teclado. Hay un `obj_mario` por jugador: `web_mj_instalar()` (`extensions/WebImport/web_import.js`) cambia cada `obj_mario.algo` por el Mario que toca, y los controles del juego se leen con `mj_k`/`mj_kp`/`mj_kr`. Si alguien se sale de la pantalla, se divide en dos.
+- **En red:** salas con código o partida rápida en el Durable Object de `online-server/src/salas.js`. Funciona por *lockstep*: cada navegador simula el nivel entero y solo se mandan los botones de cada fotograma (por WebRTC directo y, si no se puede, por el servidor). Todo lo que afecta a la partida tiene que ser igual en todos los navegadores: misma semilla, el reloj cuenta fotogramas y la cámara de la lógica es la misma para todos. Solo se mueve la cámara con la que se dibuja (Pre-Draw/Post-Draw), para que cada uno vea a su personaje. A los demás se les ve con un indicador en el borde.
+- Al empezar, hay cuenta atrás con una barrera que no se puede pasar. Si uno se va, su Mario desaparece en el mismo fotograma en todos los navegadores. La pausa en red no congela el juego (los demás siguen jugando) y mientras está abierta tus botones no cuentan.
+
 ## Limitaciones conocidas
 
 - Los niveles viven en el navegador: borrar los datos del sitio los elimina (se pueden importar `.swe` desde Guardabot).
