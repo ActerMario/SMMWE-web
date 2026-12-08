@@ -3,6 +3,7 @@ if (active == 0 && disabled == 0)
 {
     event_user(0)
     active = 1
-    obj_panel_circle.image_selected = image_index
+    if (instance_exists(obj_panel_circle))   // en móvil el panel puede haberse cerrado ya
+        obj_panel_circle.image_selected = image_index
 }
 

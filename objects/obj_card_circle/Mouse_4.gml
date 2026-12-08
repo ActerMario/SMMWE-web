@@ -102,7 +102,8 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
         {
             obj = other.obj
             obj_draw = other.image_index
-            if (obj_panel_circle.type == 0)
+            if (!instance_exists(obj_panel_circle)) {}
+            else if (obj_panel_circle.type == 0)
                 bg_color = 0
             else if (obj_panel_circle.type == 1)
                 bg_color = 1
