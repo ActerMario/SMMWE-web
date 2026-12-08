@@ -62,6 +62,142 @@ if (pantalla == "hub")
     exit
 }
 
+// ================= MULTIJUGADOR LOCAL: SALA =================
+if (pantalla == "mj_local")
+{
+    var _nj = mj_jugadores()
+    mj_cabecera(cx, cy, mx, my, mj.local_b, true, mj_cabezas())
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    draw_text(cx + 192, cy + 38, (_nj == 0) ? mj_txt.conecta : mj_txt.elige)
+    for (var k = 0; k < 4; k++)
+    {
+        var _s = mj_slots[k], _on = (_s.pad >= 0), _pj = _s.pj
+        var x0 = cx + 7 + k * 94, y0 = cy + 48
+        // Tarjeta: arriba blanca, abajo del color del personaje (gris si no hay mando)
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_caja(x0, y0, x0 + 87, y0 + 131, 2)
+        draw_set_colour(c_white)
+        mj_caja(x0, y0, x0 + 87, y0 + 90, 2)
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_px(x0, y0 + 88, x0 + 87, y0 + 92)
+        if (_on)
+        {
+            // Cara grande difuminada en la parte de color y nombre del personaje
+            draw_sprite_ext(spr_nm_player, _pj, x0 + 2, y0 + 91, 2, 2, 0, mj_cols_osc[_pj], 0.35)
+            draw_set_halign(fa_right); draw_set_valign(fa_bottom); draw_set_colour(mj_cols_osc[_pj])
+            draw_text(x0 + 85, y0 + 130, mj_nombres_pj[_pj])
+            // El personaje elegido, grande, con flechas a los lados para cambiarlo
+            var _big = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
+            draw_sprite_ext(_big, 0, x0 + 44, y0 + 14, 2, 2, 0, c_white, 1)
+            draw_set_colour(make_colour_rgb(190, 190, 190))
+            for (var r = 0; r < 4; r++)
+            {
+                mj_px(x0 + 7 + r, y0 + 44 - r, x0 + 7 + r, y0 + 44 + r)
+                mj_px(x0 + 80 - r, y0 + 44 - r, x0 + 80 - r, y0 + 44 + r)
+            }
+        }
+        else
+        {
+            draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(make_colour_rgb(140, 140, 140))
+            draw_text_ext(x0 + 44, y0 + 45, mj_txt.esperando, 12, 80)
+        }
+        // Etiqueta blanca con el número de jugador
+        draw_set_colour(c_white)
+        mj_caja(x0 + 4, y0 + 94, x0 + 83, y0 + 105, 2)
+        if (_on) draw_sprite_ext(spr_nm_player, _pj, x0 + 6, y0 + 95, 0.5, 0.5, 0, c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+        draw_text(x0 + 46, y0 + 100, mj_txt.jugador + " " + string(k + 1))
+    }
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 186)
+    if (_nj >= 2)
+    {
+        var _hs = dentro(mx, my, mj_start_x, mj_start_y, 40, 16) && !instance_exists(obj_edit_menu)
+        draw_sprite_ext(spr_DSM_exit, 0, cx + mj_start_x, cy + mj_start_y, 0.5, 0.5, 0, c_white, _hs ? 1 : 0.85)
+        // En lugar de la X, un triángulo de "jugar"
+        draw_set_colour(make_colour_rgb(92, 18, 24))
+        draw_circle(cx + mj_start_x + 8, cy + mj_start_y + 8, 5, false)
+        draw_set_colour(c_white)
+        draw_triangle(cx + mj_start_x + 6, cy + mj_start_y + 5, cx + mj_start_x + 6, cy + mj_start_y + 11, cx + mj_start_x + 11, cy + mj_start_y + 8, false)
+        draw_set_halign(fa_left); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+        draw_text(cx + mj_start_x + 16, cy + mj_start_y + 8, mj_txt.start)
+        if (_hs) esquinas(cx + mj_start_x, cy + mj_start_y, 40, 16)
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
+    exit
+}
+
+// ================= MULTIJUGADOR LOCAL: ELEGIR NIVEL =================
+if (pantalla == "mj_niveles")
+{
+    draw_set_colour(mj_naranja)
+    draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+    var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
+    for (var i = 0; i < array_length(_lista); i++)
+    {
+        var x0 = cx + card_x, y0 = cy + 60 + i * card_paso - mj_scroll
+        if (y0 > cy + 216 || y0 + 51 < cy + 56) continue
+        var _hc = dentro(mx, my, card_x, y0 - cy, 252, 51) && my > 56 && !instance_exists(obj_edit_menu)
+        draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, _hc ? 1.03 : 1, 1, 0, c_white, 1)
+        draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+        if (mj_tab == 0)
+        {
+            var n = _lista[i]
+            draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1)
+            draw_text(x0 + 31, y0 + 6, recortar(n.name, 190))
+            draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), x0 + 2, y0 + 13)
+            draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18)
+            draw_text(x0 + 95, y0 + 21, string(variable_struct_exists(n, "likes") ? n.likes : 0))
+            draw_sprite(spr_nm_icons, 1, x0 + 117, y0 + 18)
+            draw_text(x0 + 131, y0 + 21, string(n.plays))
+            draw_set_halign(fa_right)
+            draw_text(x0 + 245, y0 + 39, n.author)
+            draw_set_halign(fa_left)
+        }
+        else
+        {
+            var _nom = _lista[i]
+            if (string_pos(".swe", _nom) == string_length(_nom) - 3) _nom = string_copy(_nom, 1, string_length(_nom) - 4)
+            draw_text(x0 + 12, y0 + 25, recortar(_nom, 228))
+        }
+        draw_set_valign(fa_top)
+    }
+    var _tot = array_length(_lista) * card_paso
+    if (_tot > 150) barra(cx, cy, mj_scroll / max(1, _tot - 150), make_colour_rgb(255, 190, 90), make_colour_rgb(150, 60, 10))
+    var _av = (mj_tab == 0) ? (mj_cargando ? txt.cargando : ((mj_msg != "") ? mj_msg : ((array_length(mj_mundo) == 0) ? txt.vacio : ""))) : ((array_length(mj_locales) == 0) ? mj_txt.sin_locales : "")
+    if (mj_tab == 0 && mj_cargando)
+        draw_sprite_ext(spr_load_image, 1, cx + 192, cy + 115, 1, 1, -current_time * 0.36, c_white, 1)
+    if (_av != "")
+    {
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+        draw_text(cx + 192, cy + (mj_cargando ? 134 : 118), _av)
+    }
+    // Cabecera y pestañas encima de la lista
+    draw_set_colour(mj_naranja)
+    draw_rectangle(cx, cy + 28, cx + 384, cy + 56, false)
+    mj_cabecera(cx, cy, mx, my, mj_txt.niveles_t, false, mj_cabezas())
+    var _tl = [mj_txt.mundiales, mj_txt.guardabot]
+    for (var t = 0; t < 2; t++)
+    {
+        var _tx = 78 + t * 116
+        draw_sprite(spr_bt_parent, (mj_tab == t) ? 0 : 1, cx + _tx, cy + 31)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_set_colour((mj_tab == t) ? col_oscuro : c_white)
+        draw_text(cx + _tx + 56, cy + 42, _tl[t])
+        if (mj_tab != t && dentro(mx, my, _tx, 31, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _tx, cy + 31, 112, 22)
+    }
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 186)
+    if (current_time < mj_aviso_t)
+    {
+        draw_set_alpha(0.85); draw_set_colour(c_black)
+        draw_roundrect_ext(cx + 132, cy + 190, cx + 252, cy + 210, 6, 6, false)
+        draw_set_alpha(1); draw_set_colour(c_white)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_text(cx + 192, cy + 200, txt.pronto)
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
+    exit
+}
+
 // ================= MULTIJUGADOR =================
 if (pantalla == "multi" || pantalla == "red")
 {

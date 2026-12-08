@@ -3,6 +3,15 @@ var _id = async_load[? "id"]
 if (async_load[? "status"] == 1)
     exit
 
+if (_id == req_mj)
+{
+    req_mj = -1
+    mj_cargando = false
+    var r = online_parse_response()
+    if (r.ok) mj_mundo = r.levels
+    else mj_msg = online_error_text(r.error)
+    exit
+}
 if (_id == req_borrar)
 {
     req_borrar = -1

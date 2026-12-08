@@ -115,6 +115,73 @@ if (pantalla == "hub")
     exit
 }
 
+// --- Multijugador local: sala de espera de mandos ---
+if (pantalla == "mj_local")
+{
+    mj_sala_step()
+    var _nj = mj_jugadores()
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 186, 23, 23)))
+    {
+        audio_play_sound(snd_back, 0, false)
+        fundido(function() { pantalla = "multi"; mj_hover = "" })
+        exit
+    }
+    var _hh = ""
+    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
+    else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y, 40, 16)) _hh = "start"
+    if (_hh != mj_hover && _hh != "")
+    {
+        audio_stop_sound(snd_panel_right_move)
+        audio_play_sound(snd_panel_right_move, 0, false)
+    }
+    mj_hover = _hh
+    if (_nj >= 2 && ((clic && _hh == "start") || keyboard_check_pressed(vk_enter) || mj_start_mando()))
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        fundido(function() { mj_abrir_niveles() })
+        exit
+    }
+    if (clic && _hh == "menu") { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu) }
+    exit
+}
+
+// --- Multijugador local: elegir nivel ---
+if (pantalla == "mj_niveles")
+{
+    mj_sala_step()
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 186, 23, 23)))
+    {
+        audio_play_sound(snd_back, 0, false)
+        fundido(function() { pantalla = "mj_local"; mj_hover = "" })
+        exit
+    }
+    var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
+    var _max = max(0, array_length(_lista) * card_paso - 150)
+    var _rueda = mouse_wheel_down() - mouse_wheel_up()
+    if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
+    if (!clic) exit
+    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    for (var t = 0; t < 2; t++)
+        if (mj_tab != t && dentro(mx, my, 78 + t * 116, 31, 112, 22))
+        {
+            audio_play_sound(snd_select_guardabot, 0, false)
+            mj_tab = t
+            mj_scroll = 0
+            if (t == 0) mj_pedir_mundo() else mj_leer_locales()
+            exit
+        }
+    if (my > 56)
+        for (var i = 0; i < array_length(_lista); i++)
+            if dentro(mx, my, card_x, 60 + i * card_paso - mj_scroll, 252, 51)
+            {
+                // Todavía no se juega: falta la partida con varios jugadores
+                audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+                mj_aviso_t = current_time + 1500
+                exit
+            }
+    exit
+}
+
 // --- Multijugador (de momento solo el menú) ---
 if (pantalla == "multi" || pantalla == "red")
 {
@@ -142,6 +209,12 @@ if (pantalla == "multi" || pantalla == "red")
     {
         audio_play_sound(snd_aceptar, 0, false)
         fundido(function() { pantalla = "red" })
+        exit
+    }
+    if (_accion == "local")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        fundido(function() { pantalla = "mj_local"; mj_reset_sala(); mj_hover = "" })
         exit
     }
     if (_accion != "")

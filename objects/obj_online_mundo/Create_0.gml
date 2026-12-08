@@ -436,17 +436,172 @@ mj_bandera = function(_x, _suelo) {
 }
 
 // Fondo naranja y cabecera (perfil, icono, título y botón del menú)
-mj_cabecera = function(_cx, _cy, _mx, _my, _titulo) {
+mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []) {
     draw_sprite(spr_nm_bg, 0, _cx, _cy)
-    draw_set_colour(mj_naranja)
-    draw_rectangle(_cx, _cy + 28, _cx + 384, _cy + 216, false)
-    draw_sprite(spr_nm_profile, 0, _cx + 4, _cy + 5)
-    draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), _cx + 4, _cy + 5)
-    // Icono de red
-    mj_wifi(_cx + 43, _cy + 21, 15, c_white)
+    if (_fondo)
+    {
+        draw_set_colour(mj_naranja)
+        draw_rectangle(_cx, _cy + 28, _cx + 384, _cy + 216, false)
+    }
+    // Recuadro del perfil: con jugadores conectados se alarga a la derecha y, tras una rayita,
+    // salen las cabezas de sus personajes
+    var _n = array_length(_cabezas)
+    var _w = (_n > 0) ? 26 + _n * 19 : 20
+    var _px = _cx + 4, _py = _cy + 5
+    draw_sprite_part(spr_nm_profile, 0, 0, 0, 10, 20, _px, _py)
+    if (_w > 20) draw_sprite_part_ext(spr_nm_profile, 0, 10, 0, 1, 20, _px + 10, _py, _w - 20, 1, c_white, 1)
+    draw_sprite_part(spr_nm_profile, 0, 10, 0, 10, 20, _px + _w - 10, _py)
+    draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), _px, _py)
+    if (_n > 0)
+    {
+        draw_set_colour(make_colour_rgb(200, 200, 200))
+        draw_rectangle(_px + 22, _py + 4, _px + 22, _py + 15, false)
+        for (var i = 0; i < _n; i++)
+            draw_sprite(spr_nm_player, _cabezas[i], _px + 24 + i * 19, _py)
+    }
+    // Icono de red y título, a continuación del recuadro
+    var _ix = _px + _w + 15
+    mj_wifi(_ix, _cy + 21, 15, c_white)
     draw_set_colour(c_white); draw_set_valign(fa_middle)
-    draw_text(_cx + 56, _cy + 16, _titulo)
+    draw_text(_ix + 13, _cy + 16, _titulo)
     draw_set_valign(fa_top)
     draw_sprite(spr_menu, 0, _cx + 361, _cy + 4)
     if (dentro(_mx, _my, 361, 4, 21, 22) && !instance_exists(obj_edit_menu)) esquinas(_cx + 361, _cy + 4, 21, 22)
 }
+
+// ================= MULTIJUGADOR LOCAL: SALA Y ELECCIÓN DE NIVEL =================
+mj_cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
+mj_cols_osc = [make_colour_rgb(110, 10, 10), make_colour_rgb(8, 78, 12), make_colour_rgb(10, 30, 110), make_colour_rgb(125, 25, 75)]
+mj_nombres_pj = ["MARIO", "LUIGI", "TOAD", "TOADETTE"]
+mj_txt = {
+    jugador: tr("Jugador", "Player", "Jogador", "Giocatore", "玩家"),
+    esperando: tr("Esperando mando...", "Waiting for controller...", "Aguardando controle...", "In attesa del controller...", "等待手柄..."),
+    conecta: tr("Conecta un mando y pulsa un botón", "Connect a controller and press a button", "Conecte um controle e aperte um botão", "Collega un controller e premi un pulsante", "连接手柄并按任意键"),
+    elige: tr("Elegid personaje con las flechas del mando", "Choose your character with the D-pad", "Escolham o personagem com as setas do controle", "Scegliete il personaggio con le frecce del controller", "用手柄方向键选择角色"),
+    start: "Start",
+    niveles_t: tr("Elige un nivel", "Choose a course", "Escolha um nível", "Scegli un livello", "选择关卡"),
+    mundiales: tr("Niveles Mundiales", "Course World", "Níveis Mundiais", "Livelli Mondiali", "世界关卡"),
+    guardabot: tr("Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人"),
+    sin_locales: tr("No tienes niveles guardados", "You have no saved courses", "Você não tem níveis salvos", "Non hai livelli salvati", "你没有保存的关卡")
+}
+mj_slots = []
+mj_ejes = array_create(16, 0)
+mj_reset_sala = function() {
+    mj_slots = []
+    for (var k = 0; k < 4; k++) mj_slots[k] = { pad: -1, pj: k }
+}
+mj_reset_sala()
+
+mj_jugadores = function() {
+    var _n = 0
+    for (var k = 0; k < 4; k++) if (mj_slots[k].pad >= 0) _n++
+    return _n
+}
+
+// Cabezas de los personajes elegidos (para la cabecera)
+mj_cabezas = function() {
+    var _c = []
+    for (var k = 0; k < 4; k++) if (mj_slots[k].pad >= 0) array_push(_c, mj_slots[k].pj)
+    return _c
+}
+
+// Siguiente personaje que no tenga otro jugador, empezando por _desde y avanzando en _dir
+mj_pj_libre = function(_desde, _dir, _yo) {
+    var _p = _desde
+    repeat (4)
+    {
+        var _libre = true
+        for (var k = 0; k < 4; k++)
+            if (k != _yo && mj_slots[k].pad >= 0 && mj_slots[k].pj == _p) _libre = false
+        if (_libre) return _p
+        _p = (_p + _dir + 4) mod 4
+    }
+    return _desde
+}
+
+// Mandos: cada uno que se conecta ocupa el primer hueco libre; con las flechas (o el stick)
+// cambia de personaje
+mj_sala_step = function() {
+    for (var k = 0; k < 4; k++)
+        if (mj_slots[k].pad >= 0 && !gamepad_is_connected(mj_slots[k].pad))
+        {
+            mj_slots[k].pad = -1
+            audio_play_sound(snd_back, 0, false)
+        }
+    // Se recorren todos los huecos: en el navegador los mandos pueden no estar seguidos (0, 2...)
+    for (var g = 0; g < 16; g++)
+    {
+        if (!gamepad_is_connected(g)) continue
+        var _k = -1
+        for (var k = 0; k < 4; k++) if (mj_slots[k].pad == g) _k = k
+        if (_k < 0)
+        {
+            for (var k = 0; k < 4; k++) if (mj_slots[k].pad < 0) { _k = k; break }
+            if (_k < 0) continue
+            mj_slots[_k].pad = g
+            mj_slots[_k].pj = mj_pj_libre(mj_slots[_k].pj, 1, _k)
+            mj_ejes[g] = 0
+            audio_play_sound(snd_aceptar, 0, false)
+            continue
+        }
+        var _h = gamepad_button_check_pressed(g, gp_padr) - gamepad_button_check_pressed(g, gp_padl)
+        var _ax = gamepad_axis_value(g, gp_axislh)
+        var _est = (_ax > 0.5) - (_ax < -0.5)
+        if (_est != mj_ejes[g])
+        {
+            if (_est != 0 && _h == 0) _h = _est
+            mj_ejes[g] = _est
+        }
+        if (_h != 0)
+        {
+            mj_slots[_k].pj = mj_pj_libre((mj_slots[_k].pj + _h + 4) mod 4, _h, _k)
+            audio_stop_sound(snd_panel_right_move)
+            audio_play_sound(snd_panel_right_move, 0, false)
+        }
+    }
+}
+
+// Algún jugador conectado ha pulsado Start en su mando
+mj_start_mando = function() {
+    for (var k = 0; k < 4; k++)
+        if (mj_slots[k].pad >= 0 && gamepad_button_check_pressed(mj_slots[k].pad, gp_start)) return true
+    return false
+}
+
+// Elección de nivel: pestaña 0 Niveles Mundiales (populares del servidor), 1 Guardabot (guardados)
+mj_tab = 0
+mj_mundo = []
+mj_locales = []
+mj_scroll = 0
+mj_cargando = false
+mj_msg = ""
+req_mj = -1
+mj_pedir_mundo = function() {
+    mj_cargando = true
+    mj_msg = ""
+    mj_mundo = []
+    req_mj = online_request("GET", "/api/levels?page=0&size=20&sort=popular", undefined)
+}
+mj_leer_locales = function() {
+    mj_locales = []
+    var _l = ds_list_create()
+    if IS_WEB
+        web_index_list(global.directorio, _l)
+    else
+        for (var _f = file_find_first(global.directorio + "*.swe", 0); _f != ""; _f = file_find_next())
+            ds_list_add(_l, _f)
+    file_find_close()
+    for (var i = 0; i < ds_list_size(_l); i++)
+        if (_l[| i] != "_online_tmp.swe") array_push(mj_locales, _l[| i])
+    ds_list_destroy(_l)
+}
+mj_abrir_niveles = function() {
+    pantalla = "mj_niveles"
+    mj_scroll = 0
+    mj_leer_locales()
+    if (mj_tab == 0) mj_pedir_mundo()
+}
+
+// Botón Start (diseño del botón Salir de una partida del Desafío Sin Fin)
+mj_start_x = 330
+mj_start_y = 190
