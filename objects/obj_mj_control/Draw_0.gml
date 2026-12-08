@@ -7,8 +7,10 @@ with (obj_mario)
 {
 	if (!visible || !variable_instance_exists(id, "mj_j")) continue
 	var _pj = global.mj_jug[mj_j].pj
-	// Por encima del dibujo (la máscara es más baja que el sprite, sobre todo de grande)
-	var _ty = min(bbox_top, y - sprite_get_yoffset(sprite_index) * abs(image_yscale)) - 3
+	// Justo encima del píxel más alto del sprite (se dibuja en y + 1); la punta de la flecha queda
+	// a un píxel del dibujo
+	var _arriba = round(y) + 1 + (sprite_get_bbox_top(sprite_index) - sprite_get_yoffset(sprite_index)) * abs(image_yscale)
+	var _ty = _arriba - 6
 	draw_set_colour(c_black)
 	draw_text(x + 1, _ty + 1, "J" + string(mj_j + 1))
 	draw_set_colour(_cols[_pj])
