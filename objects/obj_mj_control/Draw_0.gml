@@ -1,3 +1,5 @@
+// Animación de muerte de los que reaparecen (como obj_deadmario, sin reiniciar el nivel)
+for (var i = 0; i < array_length(muertes); i++) draw_sprite(muertes[i].s, muertes[i].img, round(muertes[i].x), muertes[i].y)
 // Encima de cada Mario, el número de jugador con su color
 if (!global.mj_activo || instance_exists(obj_menu_pausa)) exit
 var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]

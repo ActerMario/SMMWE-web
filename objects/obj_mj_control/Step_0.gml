@@ -25,12 +25,11 @@ var _lider = noone, _mx = -100000
 with (obj_mario) if (x > _mx) { _mx = x; _lider = id }
 global.mj_lider = _lider
 if (_lider == noone) exit
+if (!instance_exists(obj_fallow_view)) instance_create_depth(_lider.x, _lider.y, 0, obj_fallow_view)
 
 // En la meta se quedan solo los que ya están (los demás no reaparecen)
 if (instance_exists(obj_player_goal_parent)) exit
 
-var _cx = camera_get_view_x(view_get_camera(0)), _cy = camera_get_view_y(view_get_camera(0))
-var _cw = camera_get_view_width(view_get_camera(0)), _ch = camera_get_view_height(view_get_camera(0))
 for (var j = 0; j < _n; j++)
 {
 	var _yo = noone
@@ -46,17 +45,6 @@ for (var j = 0; j < _n; j++)
 			_m.vspeed = 0
 			instance_create(_m.x, _m.y, obj_smoke)
 			with (_lider) mj_cargar()
-		}
-	}
-	else if (!split && _yo != _lider && _yo.visible)
-	{
-		// Si se queda muy atrás (fuera de la pantalla), va con el líder
-		if (_yo.x < _cx - 32 || _yo.x > _cx + _cw + 32 || _yo.y < _cy - 96)
-		{
-			_yo.x = _lider.x
-			_yo.y = _lider.y
-			_yo.hspeed = 0
-			_yo.vspeed = 0
 		}
 	}
 }

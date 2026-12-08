@@ -1,5 +1,17 @@
 // Pantalla dividida (después de que todos se muevan)
 if (!global.mj_activo) exit
+// Animación de muerte de los que reaparecen (se dibuja en Draw)
+if (!instance_exists(obj_menu_pausa))
+for (var i = array_length(muertes) - 1; i >= 0; i--)
+{
+	var _d = muertes[i]
+	_d.t++
+	if (_d.t == _d.espera) { _d.vy = _d.nsmbu ? -3.225 : -3.5; _d.vel = _d.nsmbu ? 0.5 : 0.15 }
+	if (_d.t > _d.espera) { _d.vy = min(_d.vy + (_d.nsmbu ? 0.15 : 0.2), 4); _d.y += _d.vy }
+	_d.img += _d.vel
+	if (_d.nsmbu && _d.img >= sprite_get_number(_d.s)) _d.img = sprite_get_number(_d.s) - 1
+	if (_d.y > room_height + 48 || _d.t > 240) array_delete(muertes, i, 1)
+}
 if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
 if (instance_exists(obj_player_goal_parent) || instance_number(obj_mario) < 2)
 {
@@ -9,7 +21,15 @@ if (instance_exists(obj_player_goal_parent) || instance_number(obj_mario) < 2)
 var _x1 = 1000000, _x2 = -1000000, _y1 = 1000000, _y2 = -1000000
 with (obj_mario) { _x1 = min(_x1, x); _x2 = max(_x2, x); _y1 = min(_y1, y); _y2 = max(_y2, y) }
 var _w = _x2 - _x1, _h = _y2 - _y1
-// Se divide cuando ya no caben bien en una pantalla y se junta cuando vuelven a estar cerca
-if (!split && (_w > 300 || _h > 170)) mj_split_poner()
-else if (split && _w < 200 && _h < 110) mj_split_quitar()
+// Se divide en cuanto alguno se sale de la pantalla y se junta cuando vuelven a caber todos
+if (!split)
+{
+	var _cam = view_get_camera(0)
+	var _cx = camera_get_view_x(_cam), _cy = camera_get_view_y(_cam)
+	var _cw = camera_get_view_width(_cam), _ch = camera_get_view_height(_cam)
+	var _fuera = false
+	with (obj_mario) if (visible && (x < _cx - 8 || x > _cx + _cw + 8 || y < _cy - 8 || y > _cy + _ch + 24)) _fuera = true
+	if (_fuera) mj_split_poner()
+}
+else if (_w < 384 - 128 && _h < 216 - 96) mj_split_quitar()
 if (split) mj_split_mover(false)

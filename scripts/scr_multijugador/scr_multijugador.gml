@@ -211,6 +211,14 @@ function mj_muerte() {
 	if (_vivos == 0) return false
 	if (instance_exists(obj_mj_control) && _yo != noone && variable_instance_exists(_yo, "mj_j"))
 		obj_mj_control.resp_t[_yo.mj_j] = current_time + 3000
+	// Animación y sonido de muerte (los dibuja obj_mj_control)
+	if (instance_exists(obj_mj_control))
+	{
+		var _n = (global.apariencia == 3)
+		array_push(obj_mj_control.muertes, { s: scr_mariodead(), x: x, y: y, vy: 0, t: 0, img: 0, vel: _n ? 1 : 0, espera: _n ? 40 : 30, nsmbu: _n })
+		if (_n) audio_play_sound(scr_NSMBU_snd_dead(global.dead_type), 0, false)
+		else audio_play_sound(scr_snd_dead(), 1, false)
+	}
 	global.dead_type = 0
 	return true
 }

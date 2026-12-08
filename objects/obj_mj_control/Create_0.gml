@@ -7,3 +7,4 @@ start_pulsado = false
 split = false
 split_cams = []      // cámaras de las vistas 1..3 (la 0 es la del juego)
 split_borde = [0, 0]
+muertes = []          // animaciones de muerte de los jugadores que reaparecen

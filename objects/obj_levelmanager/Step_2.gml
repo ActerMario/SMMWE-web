@@ -39,6 +39,9 @@ if (keyboard_check_pressed(vk_control) && obj_persistent.modo_android == 1)
 if (pmeter < 6 || editor == 1 || instance_exists(obj_player_goal_parent))
     audio_stop_sound(snd_pmeter)
 event_user(6)
+// Multijugador: la cámara sigue el punto medio entre los jugadores
+if (global.mj_activo && follow == obj_mario && instance_exists(obj_fallow_view))
+    follow = instance_find(obj_fallow_view, 0)
 if instance_exists(obj_autoscroll)
 {
     if (camlock == 1)
@@ -184,7 +187,9 @@ else
     instance_activate_object(obj_parent_save)
     instance_activate_object(obj_parent_sound_o)
 }
-if (barrier == 0 && instance_exists(obj_mario))
+// Multijugador: sin autoscroll pueden salirse de la pantalla (entonces se divide); con autoscroll se limita a todos
+if (barrier == 0 && instance_exists(obj_mario) && !(global.mj_activo && !instance_exists(obj_autoscroll)))
+with (global.mj_activo ? obj_mario : id)
 {
     if (obj_mario.x < (camera_get_view_x(view_get_camera(0)) + 5))
     {
@@ -202,6 +207,12 @@ if (barrier == 0 && instance_exists(obj_mario))
         if instance_exists(obj_slider)
             obj_slider.x = ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5)
     }
+}
+if (barrier == 0 && global.mj_activo && !instance_exists(obj_autoscroll))
+with (obj_mario)
+{
+    if (x < 5) { x = 5; if (hspeed < 0) hspeed = 0 }
+    else if (x > room_width - 5) { x = room_width - 5; if (hspeed > 0) hspeed = 0 }
 }
 if (barrier == 0 && instance_exists(obj_mario_pballon))
 {
