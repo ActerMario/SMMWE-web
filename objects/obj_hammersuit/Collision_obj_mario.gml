@@ -1,4 +1,7 @@
 mj_ctx_otro()
+// No coger power-ups mientras gira la transición editar/jugar (destruye la transformación y Mario se queda invisible)
+if (instance_exists(obj_creator_jugar_editar) && obj_creator_jugar_editar.alarm[0] != -1)
+    exit
 if (instance_exists(obj_mario_transform2) || instance_exists(obj_frozenmario))
     exit
 if (global.powerup == 0 && (collision_rectangle(other.bbox_left, (other.bbox_top - 16), other.bbox_right, other.bbox_top, obj_solid, 1, 0) || collision_rectangle(other.bbox_left, (other.bbox_top - 16), other.bbox_right, other.bbox_top, obj_physicssolid, 1, 0) || collision_rectangle(other.bbox_left, (other.bbox_top - 16), other.bbox_right, other.bbox_top, obj_bullebill_base, 1, 0) || collision_rectangle(other.bbox_left, (other.bbox_top - 16), other.bbox_right, other.bbox_top, obj_solidphy, 1, 0)))
