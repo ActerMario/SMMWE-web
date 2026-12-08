@@ -449,13 +449,13 @@ if (pantalla == "red_sala")
     if (red_cargando) texto_puntos(cx + 204, cy + 199, rt.cargando)
     else if (_s.host == _s.yo)
     {
-        var _bs = [[34, "publica", _s.publica ? rt.publica : rt.privada], [150, "modo", (_s.modo == "comp") ? mj.comp : mj.coop], [266, "elegir", rt.elegir]]
+        var _bs = [[34, "publica", _s.publica ? rt.privada : rt.publica], [150, "modo", (_s.modo == "comp") ? mj.comp : mj.coop], [266, "elegir", rt.elegir]]
         for (var i = 0; i < 3; i++)
         {
-            draw_sprite(spr_bt_parent, 0, cx + _bs[i][0], cy + 188)
+            draw_sprite(spr_bt_parent, 0, cx + _bs[i][0], cy + 186)
             draw_set_colour(col_oscuro)
-            draw_text(cx + _bs[i][0] + 56, cy + 199, _bs[i][2])
-            if (dentro(mx, my, _bs[i][0], 188, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _bs[i][0], cy + 188, 112, 22)
+            draw_text(cx + _bs[i][0] + 56, cy + 196, _bs[i][2])
+            if (dentro(mx, my, _bs[i][0], 186, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _bs[i][0], cy + 186, 112, 22)
         }
     }
     else texto_puntos(cx + 204, cy + 199, rt.esperando_host)

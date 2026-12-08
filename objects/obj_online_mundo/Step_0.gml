@@ -439,9 +439,9 @@ if (pantalla == "red_sala")
     }
     if (_s.host != _s.yo) exit
     var _hh = ""
-    if dentro(mx, my, 34, 188, 112, 22) _hh = "publica"
-    else if dentro(mx, my, 150, 188, 112, 22) _hh = "modo"
-    else if dentro(mx, my, 266, 188, 112, 22) _hh = "elegir"
+    if dentro(mx, my, 34, 186, 112, 22) _hh = "publica"
+    else if dentro(mx, my, 150, 186, 112, 22) _hh = "modo"
+    else if dentro(mx, my, 266, 186, 112, 22) _hh = "elegir"
     if (_hh != mj_hover && _hh != "") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
     mj_hover = _hh
     if (!clic) exit

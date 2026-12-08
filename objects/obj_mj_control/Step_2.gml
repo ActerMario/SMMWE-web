@@ -14,6 +14,12 @@ for (var i = array_length(muertes) - 1; i >= 0; i--)
 }
 if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
 if (instance_exists(obj_player_goal_parent) && global.mp_red) mp_fin_nivel()
+// En red no se divide: cada uno ve a su personaje y a los demás con un indicador en el borde
+if (global.mp_red)
+{
+	if (split) mj_split_quitar()
+	exit
+}
 if (instance_exists(obj_player_goal_parent) || instance_number(obj_mario) < 2)
 {
 	if (split) mj_split_quitar()

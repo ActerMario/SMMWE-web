@@ -351,6 +351,21 @@ function mj_activar_vistas() {
 		instance_activate_region(_x - 128, -96, _w + 256, room_height + 192, true)
 		instance_activate_region(_x - 32, _y - 32, _w + 64, _h + 64, true)
 	}
+	// En red cada uno ve a su personaje (la cámara de la lógica es la misma en todos): se activa la
+	// zona de cada jugador, igual en todos los navegadores
+	if (global.mp_red)
+		with (obj_mario)
+		{
+			instance_activate_region(x - 192 - 128, -96, 384 + 256, room_height + 192, true)
+			instance_activate_region(x - 192 - 32, y - 108 - 32, 384 + 64, 216 + 64, true)
+		}
+}
+
+// En red: el Mario del jugador de este navegador (noone si no está)
+function mp_mi_mario() {
+	var _r = noone
+	with (obj_mario) if (variable_instance_exists(id, "mj_j") && global.mj_jug[mj_j].pad == MJ_RED_LOCAL) _r = id
+	return _r
 }
 
 // ======================= MULTIJUGADOR EN RED =======================

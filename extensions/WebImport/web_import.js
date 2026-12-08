@@ -664,12 +664,19 @@ function __mp_ponerGate() {
 	window._JE3 = function (cb) {
 		// Con la pestaña oculta el navegador no llama a requestAnimationFrame y este jugador pararía a
 		// todos: en red se sigue con setTimeout (con música sonando apenas lo frena)
-		var prog = (__mp.activo && document.hidden)
-			? function (f) { return setTimeout(function () { f(performance.now()); }, 16); } : raf;
-		return prog(function (ts) {
+		// Y si la pestaña está tapada sin contar como oculta (otra pestaña delante, ventana minimizada
+		// en algunos navegadores) requestAnimationFrame tampoco llega: en red, lo que llegue antes
+		var hecho = false;
+		var paso = function (ts) {
+			if (hecho) return;
+			hecho = true;
 			if (__mp_listo()) cb(ts);
 			else window._JE3(cb);
-		});
+		};
+		if (__mp.activo && document.hidden) return setTimeout(function () { paso(performance.now()); }, 16);
+		var id = raf(paso);
+		if (__mp.activo) setTimeout(function () { paso(performance.now()); }, 30);
+		return id;
 	};
 	__mp.gate = true;
 }

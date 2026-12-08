@@ -50,3 +50,34 @@ draw_set_colour(c_black)
 draw_rectangle(_gw / 2 - 1, 0, _gw / 2 + 1, _gh, false)
 if (array_length(global.mj_jug) > 2) draw_rectangle(0, _gh / 2 - 1, _gw, _gh / 2 + 1, false)
 draw_set_colour(c_white)
+
+// En red: los jugadores que no salen en tu pantalla, en el borde con un círculo blanco con el borde de
+// su color, su cara y una flechita hacia donde están
+if (global.mp_red && !instance_exists(obj_mariostart))
+{
+	var _k = _gw / 384, _c0 = view_get_camera(0)
+	var _vx = vista_dib_x, _vy = vista_dib_y, _vw = camera_get_view_width(_c0), _vh = camera_get_view_height(_c0)
+	var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
+	with (obj_mario)
+	{
+		if (!visible || !variable_instance_exists(id, "mj_j") || global.mj_jug[mj_j].pad == MJ_RED_LOCAL) continue
+		var _px = x, _py = (bbox_top + bbox_bottom) / 2
+		if (_px >= _vx && _px <= _vx + _vw && _py >= _vy && _py <= _vy + _vh) continue
+		var _ix = clamp(_px, _vx + 18, _vx + _vw - 18), _iy = clamp(_py, _vy + 18, _vy + _vh - 18)
+		var _gx = (_ix - _vx) * _k, _gy = (_iy - _vy) * _k
+		var _dir = point_direction(_ix, _iy, _px, _py)
+		var _pj = clamp(global.mj_jug[mj_j].pj, 0, 3), _col = _cols[_pj]
+		// Flechita del color del personaje, por fuera del círculo
+		var _r = 13 * _k
+		draw_set_colour(_col)
+		draw_triangle(_gx + lengthdir_x(_r + 6 * _k, _dir), _gy + lengthdir_y(_r + 6 * _k, _dir),
+			_gx + lengthdir_x(_r, _dir + 28), _gy + lengthdir_y(_r, _dir + 28),
+			_gx + lengthdir_x(_r, _dir - 28), _gy + lengthdir_y(_r, _dir - 28), false)
+		// Círculo: borde de color y blanco dentro
+		draw_circle(_gx, _gy, 12 * _k, false)
+		draw_set_colour(c_white)
+		draw_circle(_gx, _gy, 10 * _k, false)
+		draw_sprite_ext(spr_nm_player, _pj, _gx - 8 * _k, _gy - 8 * _k, 0.8 * _k, 0.8 * _k, 0, c_white, 1)
+	}
+	draw_set_colour(c_white)
+}
