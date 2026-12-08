@@ -1,7 +1,7 @@
 // Animación de muerte de los que reaparecen (como obj_deadmario, sin reiniciar el nivel)
 for (var i = 0; i < array_length(muertes); i++) draw_sprite(muertes[i].s, muertes[i].img, round(muertes[i].x), muertes[i].y)
 // Encima de cada Mario, el número de jugador con su color
-if (!global.mj_activo || instance_exists(obj_menu_pausa)) exit
+if (!global.mj_activo || instance_exists(obj_menu_pausa) || instance_exists(obj_settings_panel)) exit
 var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
 // En red, durante la cuenta atrás: barrera de salida (rayas amarillas) delante de los jugadores
 var _t_cuenta = (global.mp_cuenta >= 0) ? web_mp_frame() - global.mp_cuenta : -1
@@ -50,3 +50,5 @@ with (obj_mario)
 	draw_triangle(x - 3, _ty + 1, x + 3, _ty + 1, x, _ty + 4, false)
 }
 draw_set_valign(fa_top); draw_set_halign(fa_left); draw_set_colour(c_white)
+// En red: menú de pausa (sin congelar el juego)
+mp_pausa_dibujar()

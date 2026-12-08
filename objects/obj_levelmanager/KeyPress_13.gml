@@ -1,8 +1,7 @@
 // En red la pausa pararía solo este navegador: en vez de eso, aviso para salir de la partida
 if (global.mp_red)
 {
-    if (global.mp_salir_t > current_time) mp_salir_partida()
-    else global.mp_salir_t = current_time + 4000
+    mp_pausa_alternar()
     exit
 }
 if (canpause == 1 && (!instance_exists(obj_player_goal_parent)))

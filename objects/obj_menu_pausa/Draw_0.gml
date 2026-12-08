@@ -15,7 +15,9 @@ if (global.nm_play != 0)
 else
     icon_pausa = 0
 if (global.dsm == 1) icon_pausa = 3   // castillo (Desafío de Mario Sin Fin)
-draw_sprite(spr_pausa_icons, icon_pausa, (camera_get_view_x(view_get_camera(0)) + 5), (camera_get_view_y(view_get_camera(0)) + 10))
+// Multijugador local: icono y título del modo
+if (global.mj_activo) mp_icono_mj(camera_get_view_x(view_get_camera(0)) + 6, camera_get_view_y(view_get_camera(0)) + 10)
+else draw_sprite(spr_pausa_icons, icon_pausa, (camera_get_view_x(view_get_camera(0)) + 5), (camera_get_view_y(view_get_camera(0)) + 10))
 draw_sprite(spr_pausa_icons, 2, (camera_get_view_x(view_get_camera(0)) + 14), (camera_get_view_y(view_get_camera(0)) + 65))
 draw_sprite(spr_pausaicons, 0, (camera_get_view_x(view_get_camera(0)) + 14), (camera_get_view_y(view_get_camera(0)) + 88))
 draw_sprite(spr_pausaicons, 1, (camera_get_view_x(view_get_camera(0)) + 14), (camera_get_view_y(view_get_camera(0)) + 103))
@@ -58,6 +60,7 @@ else
     tag2 = global.tag2_pub
 	record = "--"
 }
+if (global.mj_activo) title = mp_titulo_pausa()
 draw_text((camera_get_view_x(view_get_camera(0)) + 22), (camera_get_view_y(view_get_camera(0)) + 8), string_hash_to_newline(title))
 draw_text((camera_get_view_x(view_get_camera(0)) + 16), (camera_get_view_y(view_get_camera(0)) + 26), string_hash_to_newline(level))
 draw_text((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 45), string_hash_to_newline(author))

@@ -391,7 +391,7 @@ function mp_init() {
 	global.mp_pend = []          // mensajes esperando a que se abra la conexión
 	global.mp_semilla = 0
 	global.mp_yo = -1
-	global.mp_salir_t = 0        // aviso "¿Salir de la partida?" abierto
+	global.mp_pausa = 0          // menú de pausa en red abierto (fotogramas que lleva abierto)
 	global.mp_desync = 0
 	global.mp_cuenta = -1        // fotograma en que empieza la cuenta atrás (-1 = todavía no)
 }
@@ -467,7 +467,7 @@ function mp_empezar_partida(_jug, _semilla, _retraso) {
 	global.mp_semilla = _semilla
 	global.mp_red = true
 	global.mp_corriendo = false
-	global.mp_salir_t = 0
+	global.mp_pausa = 0
 	global.mp_desync = 0
 	global.mp_cuenta = -1
 	web_mp_empezar(global.mp_sala.yo, _slots, _retraso)
@@ -503,12 +503,13 @@ function mp_fin_nivel() {
 	global.mp_red = false
 	global.mp_corriendo = false
 	mp_enviar({ t: "fin" })
+	global.mp_pausa = 0
 }
 
 // Entrada de este paso en red (en vez de leer los mandos de los jugadores)
 function mp_actualizar_entrada() {
 	if (!global.mp_corriendo) exit
-	web_mp_local(mj_leer(MJ_RED_LOCAL))
+	web_mp_local(global.mp_pausa > 0 ? 0 : mj_leer(MJ_RED_LOCAL))   // en el menú de pausa no te mueves
 	var _f = web_mp_frame()
 	for (var j = 0; j < array_length(global.mj_jug); j++)
 	{
@@ -549,4 +550,194 @@ function mp_actualizar_entrada() {
 		global.mp_desync = web_mp_suma(_f, _s)
 	}
 	web_mp_avanzar()
+}
+
+// Menú de pausa en red: el mismo diseño que la pausa de Niveles Mundiales, pero sin congelar el juego
+// (los demás siguen jugando) y con "Salir" como único botón. Mientras está abierto tus botones no cuentan
+function mp_pausa_alternar() {
+	if (!global.mp_red) exit
+	if (instance_exists(obj_settings_panel) || instance_exists(obj_nm_reportar)) exit
+	if (global.mp_pausa > 0) mp_pausa_cerrar()
+	else if (!instance_exists(obj_player_goal_parent))
+	{
+		global.mp_pausa = 1
+		audio_play_sound(snd_pausa, 0, false)
+		with (obj_mj_control) { pausa_hover = 0; pausa_pulsado = 0; pausa_voto = 0; pausa_rep = 0; pausa_aj = 0 }
+		if (!instance_exists(obj_cursor))
+		{
+			var _cur = instance_create_depth(mouse_x, mouse_y, -16000, obj_cursor)
+			if (obj_persistent.modo_android != 0) _cur.visible = false
+		}
+	}
+}
+function mp_pausa_cerrar() {
+	global.mp_pausa = 0
+	audio_play_sound(snd_pausa, 0, false)
+	with (obj_cursor) instance_destroy()
+	with (obj_nm_reportar) instance_destroy()
+}
+// Botón Salir y demás (en coordenadas de la vista, 384x216)
+#macro MP_PAUSA_BX 255
+#macro MP_PAUSA_BY 105   // Continuar; debajo Volver a empezar (+26, en gris en red) y Salir (+52)
+function mp_pausa_paso() {
+	if (!global.mp_red || global.mp_pausa <= 0) { pausa_hover = 0; pausa_pulsado = 0; exit }
+	global.mp_pausa++
+	if (pausa_pulsado > 0) { pausa_pulsado -= 1; if (pausa_pulsado <= 0) { with (obj_cursor) instance_destroy(); mp_salir_partida() } exit }
+	var _libre = !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar)
+	var _s = display_get_gui_width() / 384
+	var _mx = device_mouse_x_to_gui(0) / _s, _my = device_mouse_y_to_gui(0) / _s
+	var _a = [pausa_hover, pausa_voto, pausa_rep, pausa_aj]
+	// 1 Continuar, 2 Volver a empezar (bloqueado: en red no se puede reiniciar solo para uno), 3 Salir
+	pausa_hover = 0
+	if (_libre && _mx >= MP_PAUSA_BX && _mx < MP_PAUSA_BX + sprite_get_width(spr_bt_parent))
+		for (var k = 0; k < 3; k++) if (k != 1 && _my >= MP_PAUSA_BY + k * 26 && _my < MP_PAUSA_BY + k * 26 + sprite_get_height(spr_bt_parent)) pausa_hover = k + 1
+	pausa_voto = 0
+	if (_libre) { if (point_distance(_mx, _my, 281, 71) < 27) pausa_voto = 1 else if (point_distance(_mx, _my, 341, 71) < 27) pausa_voto = -1 }
+	pausa_rep = _libre && (_mx >= 329 && _my >= 183 && _mx < 350 && _my < 204)
+	pausa_aj = _libre && (_mx >= 352 && _my >= 183 && _mx < 352 + sprite_get_width(spr_settings_button_about) && _my < 183 + sprite_get_height(spr_settings_button_about))
+	if ((pausa_hover != 0 && pausa_hover != _a[0]) || (pausa_voto != 0 && pausa_voto != _a[1]) || (pausa_rep && !_a[2])) { audio_stop_sound(snd_paloma_move); audio_play_sound(snd_paloma_move, 0, false) }
+	if (pausa_aj && !_a[3]) { audio_stop_sound(snd_menu_settings_button_move); audio_play_sound(snd_menu_settings_button_move, 0, false) }
+	if (!_libre || global.mp_pausa <= 15) exit
+	var _clic = mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)   // un clic rápido a veces deja solo uno de los dos
+	if (pausa_hover == 1 && _clic) { mp_pausa_cerrar(); exit }
+	if (pausa_hover == 3 && _clic)
+	{
+		audio_play_sound(snd_salir_del_nivel, 0, false)
+		pausa_pulsado = 6
+		exit
+	}
+	if (!_clic) exit
+	if (pausa_aj)
+	{
+		audio_stop_sound(snd_niveles_mundiales); audio_play_sound(snd_niveles_mundiales, 0, false)
+		var _c = view_get_camera(0)
+		instance_create(camera_get_view_x(_c), camera_get_view_y(_c), obj_settings_panel)
+		// Cambiar de personaje a mitad de partida desincronizaría a los demás: aquí no se puede
+		with (obj_selecting_player) instance_destroy()
+		exit
+	}
+	if (pausa_rep)
+	{
+		audio_play_sound(snd_abrir_menu, 0, false)
+		with (instance_create_depth(0, 0, depth - 50, obj_nm_reportar)) codigo = global.level_id
+		exit
+	}
+	if (pausa_voto != 0)
+	{
+		if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user)) { audio_play_sound(snd_wrong, 0, false); exit }
+		if (!online_logged_in())
+		{
+			audio_play_sound(snd_wrong, 0, false)
+			scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
+			exit
+		}
+		var _nuevo = (global.nm_voto == pausa_voto) ? 0 : pausa_voto
+		if (global.nm_voto == 1) global.number_like = max(0, real(global.number_like) - 1)
+		if (_nuevo == 1) global.number_like = real(global.number_like) + 1
+		global.nm_voto = _nuevo
+		audio_play_sound((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
+		pausa_req = online_request("POST", "/api/levels/" + string(global.level_id) + "/vote", { vote: _nuevo })
+	}
+}
+
+// Icono de la pausa para el multijugador: uno de los muñequitos del botón Multijugador de Niveles
+// Mundiales (spr_nm_buttons_big, imagen 2), en blanco
+function mp_icono_mj(_x, _y) {
+	var _f = ["...WWWW...", ".WWW..WWW.", ".W......W.", "W........W", "W..W..W..W", "W........W", ".W......W.", ".WW....WW.", "..WW..WW..", "...W..W...", "..WW..WW.."]
+	draw_set_colour(c_white)
+	for (var r = 0; r < array_length(_f); r++)
+		for (var c = 1; c <= 10; c++)
+			if (string_char_at(_f[r], c) == "W") draw_rectangle(_x + c - 1, _y + r, _x + c - 1, _y + r, false)
+}
+// Título de la pausa en multijugador
+function mp_titulo_pausa() {
+	return global.mp_red ? tr("Multijugador en red", "Online Multiplayer", "Multijogador online", "Multigiocatore online", "联机多人")
+		: tr("Multijugador local", "Local Multiplayer", "Multijogador local", "Multigiocatore locale", "本地多人")
+}
+
+// Dibujo del menú de pausa en red (Draw de obj_mj_control, que va por delante de todo)
+function mp_pausa_dibujar() {
+	if (!global.mp_red || global.mp_pausa <= 0 || instance_exists(obj_settings_panel)) exit
+	var _c = view_get_camera(0), cx = camera_get_view_x(_c), cy = camera_get_view_y(_c)
+	var x0 = cx + 239, y0 = cy
+	draw_sprite_stretched(spr_expand_bg, 1, cx, cy, 239, 216)
+	draw_sprite_stretched(spr_menu_pausa, 0, x0, y0, 145, 216)
+	draw_sprite(spr_pausa_text, global.idioma, cx + 260, cy + 9)
+	mp_icono_mj(cx + 6, cy + 10)
+	draw_sprite(spr_pausa_icons, 2, cx + 14, cy + 65)
+	draw_sprite(spr_pausaicons, 0, cx + 14, cy + 88)
+	draw_sprite(spr_pausaicons, 1, cx + 14, cy + 103)
+	draw_sprite(spr_pausaicons, 3, cx + 14, cy + 118)
+	draw_sprite(spr_pausaicons, 3, cx + 14, cy + 133)
+	draw_sprite(spr_pausaicons, 5, cx + 12, cy + 148)
+	draw_sprite(spr_user_icon, 0, cx + 14, cy + 46)
+	draw_sprite_stretched(spr_pausa_line, 0, cx + 7, cy + 22, 224, 1)
+	draw_sprite_stretched(spr_pausa_line, 0, cx + 7, cy + 60, 224, 1)
+	draw_sprite_stretched(spr_pausa_line, 0, cx + 7, cy + 80, 224, 1)
+	draw_set_font(global.font_google)
+	draw_set_colour(c_white)
+	draw_set_halign(fa_left); draw_set_valign(fa_top)
+	var _level = global.level_name
+	if (string_width(string_hash_to_newline(_level)) > 205) _level = string_copy(_level, 0, 40) + "..."
+	draw_text(cx + 22, cy + 8, string_hash_to_newline(mp_titulo_pausa()))
+	draw_text(cx + 16, cy + 26, string_hash_to_newline(_level))
+	draw_text(cx + 26, cy + 45, string_hash_to_newline(global.author))
+	draw_text(cx + 26, cy + 85, string_hash_to_newline(global.number_like))
+	draw_text(cx + 26, cy + 100, string_hash_to_newline(global.intentos))
+	draw_text(cx + 26, cy + 114, string_hash_to_newline(global.tag1_pub))
+	draw_text(cx + 26, cy + 129, string_hash_to_newline(global.tag2_pub))
+	var _record = global.record
+	if (string(_record) == "0") draw_text(cx + 26, cy + 145, "--")
+	else draw_text(x0 - 195 - round(string_width(string_hash_to_newline(_record)) / 2), cy + 145, string_hash_to_newline(_record))
+	var _cc = global.condiciones_count
+	var _cnd = [scr_language(46), scr_language(47), scr_language(48), scr_language(49)]
+	draw_text(cx + 26, cy + 63, (_cc != 0 && _cc < 4) ? string_hash_to_newline(_cnd[_cc]) : "--")
+	draw_sprite(spr_pausaicons, 7, cx + 12, cy + 194)
+	draw_text(cx + 26, cy + 192, string_hash_to_newline((is_string(global.my1) && global.my1 != "") ? global.my1 : "--"))
+	// Votos ¡Genial! / ¡Así No! (como en la pausa de Niveles Mundiales)
+	var _sesion = online_logged_in() && string_lower(string(global.author)) != string_lower(global.online_user)
+	var _txt = [scr_language(78), scr_language(79)]
+	for (var v = 0; v < 2; v++)
+	{
+		var _voto = (v == 0) ? 1 : -1
+		var _bx = cx + 281 + v * 60, _by = cy + 71
+		var _elegido = (global.nm_voto == _voto)
+		var _sc = (pausa_voto == _voto) ? 1.06 : 1
+		var _fondo = !_sesion ? 3 : (_elegido ? ((v == 0) ? 1 : 2) : 0)
+		draw_sprite_ext(spr_nm_likes_bg, _fondo, _bx, _by, _sc, _sc, 0, c_white, 1)
+		var _cor = !_sesion ? 2 : (_elegido ? 1 : 0)
+		draw_sprite_ext((v == 0) ? spr_nm_likes_heart : spr_nm_likes_brokenheart, _cor, _bx, _by - 7, _sc, _sc, 0, c_white, 1)
+		draw_set_halign(fa_center); draw_set_valign(fa_middle)
+		draw_set_colour(_elegido ? c_white : make_colour_rgb(89, 15, 16))
+		draw_text(_bx, _by + 10, _txt[v])
+		draw_set_halign(fa_left); draw_set_valign(fa_top)
+	}
+	// Botones (como obj_pausa_button): Continuar, Volver a empezar (en gris) y Salir
+	var _bw = sprite_get_width(spr_bt_parent), _bh = sprite_get_height(spr_bt_parent)
+	var _txb = [scr_language(152), scr_language(150), scr_language(161)]
+	var _gris = make_colour_rgb(128, 128, 128)
+	pausa_anim += 0.3
+	draw_set_halign(fa_center)
+	for (var k = 0; k < 3; k++)
+	{
+		var _bx = cx + MP_PAUSA_BX, _by = cy + MP_PAUSA_BY + k * 26
+		var _pul = (k == 2 && pausa_pulsado > 0)
+		draw_sprite_ext((k == 0) ? spr_bt_parent_white : spr_bt_parent, _pul ? 1 : 0, _bx, _by, 1, 1, 0, (k == 1) ? _gris : c_white, 1)
+		draw_set_colour((k == 1) ? _gris : (_pul ? c_white : make_colour_rgb(89, 15, 16)))
+		draw_text(_bx + _bw / 2, _by + 3, string_hash_to_newline(_txb[k]))
+		if (pausa_hover == k + 1) mp_pausa_esquinas(_bx, _by, _bw, _bh - 1)
+	}
+	draw_set_halign(fa_left)
+	// Reportar y ajustes
+	draw_sprite(spr_nm_button_report, 0, cx + 329, cy + 183)
+	if (pausa_rep) mp_pausa_esquinas(cx + 329, cy + 183, 21, 20)
+	draw_sprite(spr_settings_button_about, 2, cx + 352, cy + 183)
+	if (pausa_aj) mp_pausa_esquinas(cx + 352, cy + 183, sprite_get_width(spr_settings_button_about), sprite_get_height(spr_settings_button_about) - 2)
+	draw_set_colour(c_white)
+}
+function mp_pausa_esquinas(_x, _y, _w, _h) {
+	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x, _y, 1, 1, 0, c_white, 1)
+	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y, 1, 1, 270, c_white, 1)
+	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x, _y + _h, 1, 1, 90, c_white, 1)
+	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
 }

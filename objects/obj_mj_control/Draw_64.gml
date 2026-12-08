@@ -1,3 +1,4 @@
+if (instance_exists(obj_settings_panel) || (global.mp_red && global.mp_pausa > 0)) exit   // los ajustes (desde la pausa en red) van por encima
 var _gw = display_get_gui_width(), _gh = display_get_gui_height()
 // En red: cuenta atrás 3, 2, 1, ¡ADELANTE! en el centro de la pantalla
 if (global.mp_red && global.mp_cuenta >= 0)
@@ -26,23 +27,6 @@ if (global.mp_red && global.mp_cuenta >= 0)
 		}
 		draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
 	}
-}
-// En red: aviso para salir de la partida (en vez de la pausa)
-if (global.mp_red && global.mp_salir_t > current_time)
-{
-	var _tx = tr("¿Salir de la partida?", "Leave the match?", "Sair da partida?", "Uscire dalla partita?", "离开比赛？")
-	var _t2 = tr("Pulsa Enter (o Start) otra vez", "Press Enter (or Start) again", "Aperte Enter (ou Start) de novo", "Premi di nuovo Invio (o Start)", "再按一次 Enter（或 Start）")
-	draw_set_font(global.font_google)
-	draw_set_halign(fa_center); draw_set_valign(fa_middle)
-	var _s = _gw / 384
-	draw_set_alpha(0.75); draw_set_colour(c_black)
-	draw_rectangle(_gw / 2 - 110 * _s, _gh / 2 - 22 * _s, _gw / 2 + 110 * _s, _gh / 2 + 22 * _s, false)
-	draw_set_alpha(1); draw_set_colour(c_white)
-	draw_text_transformed(_gw / 2, _gh / 2 - 8 * _s, _tx, _s, _s, 0)
-	draw_set_colour(c_ltgray)
-	draw_text_transformed(_gw / 2, _gh / 2 + 9 * _s, _t2, _s * 0.8, _s * 0.8, 0)
-	draw_set_colour(c_white)
-	draw_set_halign(fa_left); draw_set_valign(fa_top)
 }
 // Rayas negras entre las vistas de la pantalla dividida
 // En red: los jugadores que no salen en tu pantalla, en el borde con un círculo blanco con el borde de

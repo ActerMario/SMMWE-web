@@ -3,6 +3,7 @@ persistent = true
 resp_t = array_create(4, 0)     // cuándo reaparece cada jugador muerto (0 = no está esperando)
 pend_inicio = true              // falta repartir los Marios al empezar el nivel
 start_pulsado = false
+pausa_hover = 0; pausa_pulsado = 0; pausa_bits = 0; pausa_anim = 0; pausa_voto = 0; pausa_rep = 0; pausa_aj = 0; pausa_req = -1
 // Pantalla dividida: cuando los jugadores se separan mucho, cada uno tiene su vista
 split = false
 split_cams = []      // cámaras de las vistas 1..3 (la 0 es la del juego)
