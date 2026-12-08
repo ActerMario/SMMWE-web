@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796676221"]
+		jsFiles:["tph_web_import.js?v=1796726521"]
 ,		initfuncs:[]
 }
 ],
@@ -735404,7 +735404,7 @@ momentsKeystore: [
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796676221", "SMM_WE_texture_1.png?v=1796676221", "SMM_WE_texture_2.png?v=1796676221", "SMM_WE_texture_3.png?v=1796676221", "SMM_WE_texture_4.png?v=1796676221", "SMM_WE_texture_5.png?v=1796676221", "SMM_WE_texture_6.png?v=1796676221", "SMM_WE_texture_7.png?v=1796676221", "SMM_WE_texture_8.png?v=1796676221", "SMM_WE_texture_9.png?v=1796676221", "SMM_WE_texture_10.png?v=1796676221", "SMM_WE_texture_11.png?v=1796676221", "SMM_WE_texture_12.png?v=1796676221", "SMM_WE_texture_13.png?v=1796676221", "SMM_WE_texture_14.png?v=1796676221", "SMM_WE_texture_15.png?v=1796676221", "SMM_WE_texture_16.png?v=1796676221", "SMM_WE_texture_17.png?v=1796676221", "SMM_WE_texture_18.png?v=1796676221", "SMM_WE_texture_19.png?v=1796676221"],
+	Textures: ["SMM_WE_texture_0.png?v=1796726521", "SMM_WE_texture_1.png?v=1796726521", "SMM_WE_texture_2.png?v=1796726521", "SMM_WE_texture_3.png?v=1796726521", "SMM_WE_texture_4.png?v=1796726521", "SMM_WE_texture_5.png?v=1796726521", "SMM_WE_texture_6.png?v=1796726521", "SMM_WE_texture_7.png?v=1796726521", "SMM_WE_texture_8.png?v=1796726521", "SMM_WE_texture_9.png?v=1796726521", "SMM_WE_texture_10.png?v=1796726521", "SMM_WE_texture_11.png?v=1796726521", "SMM_WE_texture_12.png?v=1796726521", "SMM_WE_texture_13.png?v=1796726521", "SMM_WE_texture_14.png?v=1796726521", "SMM_WE_texture_15.png?v=1796726521", "SMM_WE_texture_16.png?v=1796726521", "SMM_WE_texture_17.png?v=1796726521", "SMM_WE_texture_18.png?v=1796726521", "SMM_WE_texture_19.png?v=1796726521"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -735499,7 +735499,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796676220
+		tm : 1796726519
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -875829,7 +875829,8 @@ _inst.gmlactive=0;
 // { 
 //     event_user(0) 
 //     active = 1 
-//     obj_panel_circle.image_selected = image_index 
+//     if (instance_exists(obj_panel_circle))   // en móvil el panel puede haberse cerrado ya 
+//         obj_panel_circle.image_selected = image_index 
 // } 
 //  
 // 
@@ -875840,7 +875841,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 if ( (yyGetBool(yyfequal(_inst.gmlactive,0))) && (yyGetBool(yyfequal(_inst.gmldisabled,0)))) {{
 event_user( _inst , _other , 0 );
 _inst.gmlactive=1;
-yyInst(_inst,_other,YYASSET_REF(0x0000023B)).gmlimage_selected=_inst.image_index;
+if ( yyGetBool(instance_exists( YYASSET_REF(0x0000023B) ))) {yyInst(_inst,_other,YYASSET_REF(0x0000023B)).gmlimage_selected=_inst.image_index;}
+;
 }
 ;}
 ;
@@ -875951,7 +875953,8 @@ yyInst(_inst,_other,YYASSET_REF(0x0000023B)).gmlimage_selected=_inst.image_index
 //         { 
 //             obj = other.obj 
 //             obj_draw = other.image_index 
-//             if (obj_panel_circle.type == 0) 
+//             if (!instance_exists(obj_panel_circle)) {} 
+//             else if (obj_panel_circle.type == 0) 
 //                 bg_color = 0 
 //             else if (obj_panel_circle.type == 1) 
 //                 bg_color = 1 
@@ -876193,11 +876196,14 @@ for( var __yy__v3407 in __yy__v3406 ) {
 {
 __yy__v3408.gmlobj=_inst.gmlobj;
 __yy__v3408.gmlobj_draw=_inst.image_index;
-if ( yyfequal(yyInst(__yy__v3408,_inst,YYASSET_REF(0x0000023B)).gmltype,0)) {__yy__v3408.gmlbg_color=0;}
+if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000023B) ))) {{
+}
+;}
+ else {if ( yyfequal(yyInst(__yy__v3408,_inst,YYASSET_REF(0x0000023B)).gmltype,0)) {__yy__v3408.gmlbg_color=0;}
  else {if ( yyfequal(yyInst(__yy__v3408,_inst,YYASSET_REF(0x0000023B)).gmltype,1)) {__yy__v3408.gmlbg_color=1;}
  else {if ( yyfequal(yyInst(__yy__v3408,_inst,YYASSET_REF(0x0000023B)).gmltype,2)) {__yy__v3408.gmlbg_color=2;}
  else {if ( yyfequal(yyInst(__yy__v3408,_inst,YYASSET_REF(0x0000023B)).gmltype,3)) {__yy__v3408.gmlbg_color=3;}
-;};};};
+;};};};};
 if ( (yyGetBool(yyfequal(_inst.gmlobj,YYASSET_REF(0x00000258)))) && (yyGetBool(yyfequal(instance_number( YYASSET_REF(0x00000258) ),5)))) {{
 }
 ;}
@@ -876306,7 +876312,7 @@ if ( yyfequal(_inst.gmlvalue,0)) {audio_play_sound( YYASSET_REF(0x0200002B), 0, 
 }
 
 // #####################################################################################################
-// if (active == 1 && disabled == 0) 
+// if (active == 1 && disabled == 0 && instance_exists(obj_panel_circle)) 
 //     draw_sprite(draw_hover, value, obj_panel_circle.x, obj_panel_circle.y) 
 // draw_self() 
 // if (disabled == 1) 
@@ -876315,7 +876321,7 @@ if ( yyfequal(_inst.gmlvalue,0)) {audio_play_sound( YYASSET_REF(0x0200002B), 0, 
 // 
 function gml_Object_obj_card_circle_Draw_0( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(_inst.gmlactive,1))) && (yyGetBool(yyfequal(_inst.gmldisabled,0)))) {draw_sprite( _inst , _inst.gmldraw_hover, _inst.gmlvalue, yyInst(_inst,_other,YYASSET_REF(0x0000023B)).x, yyInst(_inst,_other,YYASSET_REF(0x0000023B)).y );}
+if ( (yyGetBool(yyfequal(_inst.gmlactive,1))) && (yyGetBool(yyfequal(_inst.gmldisabled,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x0000023B) )))) {draw_sprite( _inst , _inst.gmldraw_hover, _inst.gmlvalue, yyInst(_inst,_other,YYASSET_REF(0x0000023B)).x, yyInst(_inst,_other,YYASSET_REF(0x0000023B)).y );}
 ;
 draw_self( _inst  );
 if ( yyfequal(_inst.gmldisabled,1)) {draw_sprite( _inst , YYASSET_REF(0x0100023A), 0, _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),6) );}
@@ -1036824,7 +1036830,8 @@ __yy__v10418.gmlanim=0.6;
 //     instance_destroy() 
 // with (obj_btn_header_4) 
 //     instance_destroy() 
-// obj_editormanager.panel_circle = obj_panel_circle.posicion 
+// if (instance_exists(obj_panel_circle)) 
+//     obj_editormanager.panel_circle = obj_panel_circle.posicion 
 // with (obj_panel_circle) 
 //     instance_destroy() 
 // obj_expand.active = 0 
@@ -1036888,7 +1036895,8 @@ for( var __yy__v10438 in __yy__v10437 ) {
 instance_destroy( __yy__v10439  );}
 }
 ;
-yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlpanel_circle=yyInst(_inst,_other,YYASSET_REF(0x0000023B)).gmlposicion;
+if ( yyGetBool(instance_exists( YYASSET_REF(0x0000023B) ))) {yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlpanel_circle=yyInst(_inst,_other,YYASSET_REF(0x0000023B)).gmlposicion;}
+;
 {
 var __yy__v10440 = GetWithArray(YYASSET_REF(0x0000023B) );
 for( var __yy__v10441 in __yy__v10440 ) {
