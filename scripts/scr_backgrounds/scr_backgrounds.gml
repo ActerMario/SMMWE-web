@@ -103,6 +103,7 @@ function scr_backgrounds() {
 
 /// Paralaje NSMBU (cada paso, desde obj_levelmanager Other_21). Devuelve false si no es NSMBU.
 function scr_bg_paralaje() {
+	global.lfx_on = false;
 	if (global.apariencia != 3) return false;
 	var _c = scr_bg_capas();
 	if (_c[0] == -1) return true;
@@ -176,5 +177,74 @@ function scr_bg_paralaje() {
 				if (_c[_anim[i]] != -1 && layer_background_get_id(_c[_anim[i]]) != -1)
 					layer_background_speed(layer_background_get_id(_c[_anim[i]]), _vel);
 	}
+	// Distorsión "lfx" de la 3.5.1 (obj_levelmanager Other_21): agua, castillo y desierto de día
+	// y volcán de noche, solo si el efecto de estrella (ajustes) está activado
+	if (!variable_global_exists("bg_spd2")) global.bg_spd2 = 0;
+	global.bg_spd2 += 0.1;
+	var _d = -1;
+	if (_lv == "underwater") _d = [0.02, 0.05, 2.5];
+	else if (_lv == "desert" && _n == 0) _d = [0, 0.008, 2];
+	else if (_lv == "castle" && _n == 0) _d = [0.015, 0.08, 2];
+	else if (_lv == "mountain" && _n == 1) _d = [0.01, 0.12, 2];
+	global.lfx_on = is_array(_d) && global.effect_star == 1;
+	if (global.lfx_on)
+	{
+		global.lfx_ox = global.bg_spd2 * _d[0];
+		global.lfx_oy = global.bg_spd2 * _d[1];
+		global.lfx_amt = _d[2];
+		scr_lfx_capas();
+	}
 	return true;
+}
+
+/// Crea (una vez por sala) las dos capas que encierran los fondos para distorsionarlos:
+/// la primera, por detrás de todo, empieza a dibujar en una superficie; la segunda, delante
+/// de bg15 y detrás de las instancias (como la capa lfx de profundidad 400), la dibuja con sh_lfx
+function scr_lfx_capas() {
+	if (layer_get_id("lfx_ini") == -1)
+	{
+		var _l = layer_create(2147483600, "lfx_ini");
+		layer_script_begin(_l, scr_lfx_begin);
+	}
+	if (layer_get_id("lfx_fin") == -1)
+	{
+		var _l = layer_create(9000, "lfx_fin");
+		layer_script_begin(_l, scr_lfx_end);
+	}
+}
+
+function scr_lfx_begin() {
+	if (event_type != ev_draw || event_number != 0) return;
+	global.lfx_drawing = false;
+	if (!global.lfx_on) return;
+	var _w = surface_get_width(application_surface), _h = surface_get_height(application_surface);
+	if (!variable_global_exists("lfx_surf") || !surface_exists(global.lfx_surf)
+		|| surface_get_width(global.lfx_surf) != _w || surface_get_height(global.lfx_surf) != _h)
+	{
+		if (variable_global_exists("lfx_surf") && surface_exists(global.lfx_surf)) surface_free(global.lfx_surf);
+		global.lfx_surf = surface_create(_w, _h);
+	}
+	surface_set_target(global.lfx_surf);
+	draw_clear_alpha(c_black, 0);
+	camera_apply(view_camera[0]);
+	global.lfx_drawing = true;
+}
+
+function scr_lfx_end() {
+	if (event_type != ev_draw || event_number != 0) return;
+	if (!variable_global_exists("lfx_drawing") || !global.lfx_drawing) return;
+	global.lfx_drawing = false;
+	surface_reset_target();
+	camera_apply(view_camera[0]);
+	var _s = global.lfx_surf;
+	shader_set(sh_lfx);
+	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_dim"), surface_get_width(_s), surface_get_height(_s));
+	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_off"), global.lfx_ox, global.lfx_oy);
+	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_amt"), global.lfx_amt);
+	var _uv = sprite_get_uvs(ef_warp, 0);
+	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_uvs"), _uv[0], _uv[1], _uv[2], _uv[3]);
+	texture_set_stage(shader_get_sampler_index(sh_lfx, "u_warp"), sprite_get_texture(ef_warp, 0));
+	var _cam = view_camera[0];
+	draw_surface_stretched(_s, camera_get_view_x(_cam), camera_get_view_y(_cam), camera_get_view_width(_cam), camera_get_view_height(_cam));
+	shader_reset();
 }
