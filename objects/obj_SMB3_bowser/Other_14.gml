@@ -43,7 +43,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
             {
                 if (obj_mario.state < 2)
                 {
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                     {
                         if (!instance_exists(obj_shake_mario))
                             instance_create(x, (y + 5), obj_shake_mario)

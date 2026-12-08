@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Set Cap sprite
 turning = 0
 caped = 0

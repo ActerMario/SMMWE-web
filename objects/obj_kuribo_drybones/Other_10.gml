@@ -15,7 +15,7 @@ with (instance_create(x, y, obj_shell_drybones))
 }
 if (global.powerup != -82)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         visible = true
 }
 instance_destroy()

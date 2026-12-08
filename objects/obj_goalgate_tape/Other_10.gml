@@ -73,7 +73,7 @@ if instance_exists(obj_mario)
             alarm[1] = 1
         }
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         with (instance_create(x, y, obj_player_goal_smw))
         {

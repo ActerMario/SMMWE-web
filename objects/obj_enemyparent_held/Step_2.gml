@@ -57,12 +57,12 @@ if (held == 1)
             }
             shake = 0
             alarm[0] = -1
-            if (keyboard_check(global.abajo) && obj_mario.state < 2 && object_index == obj_shell_drybones)
+            if (mj_k(global.abajo) && obj_mario.state < 2 && object_index == obj_shell_drybones)
             {
                 event_user(1)
                 obj_mario.isduckhold = 0
             }
-            else if (keyboard_check(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_shell_empty)
+            else if (mj_k(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_shell_empty)
             {
                 audio_stop_sound(snd_helmet_add)
                 audio_play_sound(snd_helmet_add, 0, false)
@@ -72,7 +72,7 @@ if (held == 1)
                 obj_mario.isduckhold = 0
                 instance_destroy()
             }
-            else if (keyboard_check(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_spiny_empty)
+            else if (mj_k(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_spiny_empty)
             {
                 audio_stop_sound(snd_helmet_spiny_add)
                 audio_play_sound(snd_helmet_spiny_add, 0, false)
@@ -84,7 +84,7 @@ if (held == 1)
                 obj_mario.isduckhold = 0
                 instance_destroy()
             }
-            else if (keyboard_check(global.abajo) && obj_mario.vspeed == 0 && global.apariencia == 2)
+            else if (mj_k(global.abajo) && obj_mario.vspeed == 0 && global.apariencia == 2)
                 y = (obj_mario.y + 16)
         }
         if ((obj_mario.y + 4) < (__view_get((1 << 0), 0) - 20))
@@ -100,9 +100,9 @@ if (held == 1)
             y = (obj_mario.y + 4)
         else
             y = (obj_mario.y + 12)
-        if keyboard_check(global.lanzar_agarrar)
+        if mj_k(global.lanzar_agarrar)
         {
-            if (keyboard_check(global.abajo) && obj_mario.state < 2 && obj_mario.stompstyle == 0 && global.apariencia != 3 && (object_index == obj_spiny_empty || object_index == obj_shell_empty))
+            if (mj_k(global.abajo) && obj_mario.state < 2 && obj_mario.stompstyle == 0 && global.apariencia != 3 && (object_index == obj_spiny_empty || object_index == obj_shell_empty))
                 obj_mario.holding = 0
             else
                 obj_mario.holding = 2

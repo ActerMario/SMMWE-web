@@ -36,7 +36,7 @@ if (collision_rectangle(bbox_left, (bbox_top - 3), bbox_right, bbox_top, obj_mar
         sprite = spr_NSMBU_bouncycloud_b
         index = 0
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         event_user(15)
         groundpount = 0
@@ -49,7 +49,7 @@ if (collision_rectangle(bbox_left, (bbox_top - 3), bbox_right, bbox_top, obj_mar
         alarm[0] = 4
         state = 2
         helice_fly = 0
-        if keyboard_check(global.saltar)
+        if mj_k(global.saltar)
             jumpnow = 1
         else
             jumpnow = 2

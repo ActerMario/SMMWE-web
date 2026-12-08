@@ -1,12 +1,12 @@
 if held
 {
-    if ((!keyboard_check(global.lanzar_agarrar)) && ready == 1 && cloud == 0)
+    if ((!mj_k(global.lanzar_agarrar)) && ready == 1 && cloud == 0)
     {
         if instance_exists(obj_mario)
         {
             audio_play_sound(snd_SMB2_throw, 0, false)
             ystart = y
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 holding = 0
                 event_user(7)

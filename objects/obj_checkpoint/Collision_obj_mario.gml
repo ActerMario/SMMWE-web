@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if ((sprite_index == spr_flag_bowser || sprite_index == spr_SMB3_checkpoint_bowser || sprite_index == spr_SMB_checkpoint_bowser || sprite_index == spr_NSMBU_checkpoint) && (!audio_is_playing(scr_snd_getcheckpoint())))
 {
     switch global.apariencia

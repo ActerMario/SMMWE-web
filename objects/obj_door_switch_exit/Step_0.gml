@@ -2,7 +2,7 @@ if (!audio_is_playing(scr_snd_switchsong()))
     sprite_index = s_door_switch_outline
 else if (sprite_index != s_door_switch_close)
     sprite_index = s_door_switch
-if (keyboard_check(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16) && sprite_index == s_door_switch)
+if (mj_k(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16) && sprite_index == s_door_switch)
 {
     if instance_exists(obj_levelmanager)
     {
@@ -20,7 +20,7 @@ if (keyboard_check(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 
         helmet = obj_mario.helmet
         holding = obj_mario.holding
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
     if instance_exists(obj_autoscroll)
     {

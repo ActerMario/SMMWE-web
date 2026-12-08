@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if ((!instance_exists(obj_frozenmario)) && (!instance_exists(obj_invincibility)) && other.invincible == 0)
 {
     audio_stop_sound(snd_NSMBU_snowball_freeze)

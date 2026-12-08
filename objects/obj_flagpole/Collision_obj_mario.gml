@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if ((global.condiciones == 0) || ((global.condiciones == 1) && ((global.condiciones_clear == 1) && (check == 1))))
 {
     if ((other.x > x) && (other.hspeed < 0))

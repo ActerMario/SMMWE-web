@@ -1,4 +1,4 @@
-if (keyboard_check(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
+if (mj_k(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
 {
     if instance_exists(obj_levelmanager)
     {
@@ -17,7 +17,7 @@ if (keyboard_check(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 
         holding = obj_mario.holding
     }
     obj_mario.visible = false
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
     if instance_exists(obj_autoscroll)
     {

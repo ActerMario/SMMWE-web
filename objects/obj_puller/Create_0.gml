@@ -7,7 +7,7 @@ enemy = 0
 held = 0
 cloud = 0
 obj = obj_galoomba
-with (obj_mario)
+with (mj_cual(true)) repeat (mj_cargar())
 {
     hspeed = 0
     vspeed = 0

@@ -11,20 +11,20 @@ if surface_exists(surf)
     {
         if instance_exists(obj_invincibility)
         {
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 draw_circle((x - camera_get_view_x(view_get_camera(0))), ((y + 16) - camera_get_view_y(view_get_camera(0))), 216, 0)
             draw_set_colour(c_white)
             draw_set_alpha(1)
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 draw_circle((x - camera_get_view_x(view_get_camera(0))), ((y + 16) - camera_get_view_y(view_get_camera(0))), 200, 0)
         }
         else
         {
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 draw_circle((x - camera_get_view_x(view_get_camera(0))), ((y + 16) - camera_get_view_y(view_get_camera(0))), 62, 0)
             draw_set_colour(c_white)
             draw_set_alpha(1)
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 draw_circle((x - camera_get_view_x(view_get_camera(0))), ((y + 16) - camera_get_view_y(view_get_camera(0))), 54, 0)
         }
     }

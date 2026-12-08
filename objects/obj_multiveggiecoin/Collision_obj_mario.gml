@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (vspeed >= 0)
 {
     audio_play_sound(snd_coin, 0, false)

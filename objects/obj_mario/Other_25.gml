@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Reset some variables
 modo_vuelo = 0
 stompstyle = 0

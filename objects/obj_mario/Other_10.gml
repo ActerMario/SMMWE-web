@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Hurt Mario
 //If Mario is not invincible
 if (invincible == 0)

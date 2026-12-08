@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (!instance_exists(obj_invincibility))
 {
     with (other.id)

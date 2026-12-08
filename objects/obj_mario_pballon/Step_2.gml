@@ -18,7 +18,7 @@ if instance_exists(obj_mario)
 {
     if (speed == 0)
     {
-        if (keyboard_check(global.derecha) || keyboard_check(global.izquierda))
+        if (mj_k(global.derecha) || mj_k(global.izquierda))
             image_speed = 0.1
         else
         {

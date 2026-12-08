@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (!held)
 {
     if ((other.bbox_bottom < (yprevious + 6) || other.groundpount != 0) && (!collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, bbox_top, obj_solid, 1, 0)) && (!collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, bbox_top, obj_physicssolid, 1, 0)) && (!collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, bbox_top, obj_solidphy, 1, 0)) && (!collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, bbox_top, obj_bullebill_base, 1, 0)) && (!collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, bbox_top, obj_onewaygate_bottom, 1, 0)) && other.vspeed > 0 && ready == 0)
@@ -21,7 +22,7 @@ if (!held)
                 helice_fly = 0
                 disablecontrols = 0
             }
-            if keyboard_check(global.abajo)
+            if mj_k(global.abajo)
             {
                 if (global.apariencia == 1 || global.apariencia == 3)
                 {

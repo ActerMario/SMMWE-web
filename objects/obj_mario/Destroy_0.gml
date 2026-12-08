@@ -1,3 +1,4 @@
+mj_cargar()
 event_user(14)
 if instance_exists(obj_shake_mario)
 {

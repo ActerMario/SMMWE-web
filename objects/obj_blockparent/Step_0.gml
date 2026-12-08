@@ -5,7 +5,7 @@ if instance_exists(obj_mario)
     if (col_mario && global.powerup == -77 && global.yoshi == 0 && obj_mario.can_break_block == 1 && object_index != obj_onoffblock && object_index != obj_noteblock)
     {
         alarm[2] = 1
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             jumpnow = 2
             state = 2

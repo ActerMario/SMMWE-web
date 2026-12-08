@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (global.condiciones == 0 || (global.condiciones == 1 && global.condiciones_clear == 1))
 {
     with (instance_create(other.x, other.y, obj_player_goal_smb3))
@@ -32,6 +33,6 @@ if (global.condiciones == 0 || (global.condiciones == 1 && global.condiciones_cl
     global.checkpoint = -4
     ready = 1
     event_user(2)
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
 }

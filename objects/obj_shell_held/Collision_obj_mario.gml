@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (bbox_bottom < ((other.bbox_top - other.vspeed) + 5) && vspeed > 0 && global.apariencia != 3 && other.helmet == 0 && (sprite_index == spr_shell_buzzy_empty || sprite_index == spr_SMB3_shell_empty || sprite_index == spr_SMB3_shell_empty_night || sprite_index == spr_SMB_shell_empty || sprite_index == spr_SMB_shell_empty_night))
 {
     audio_play_sound(snd_helmet_add, 0, false)

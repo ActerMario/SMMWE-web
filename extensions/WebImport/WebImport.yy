@@ -17,6 +17,8 @@
   "extensionVersion":"1.0.0",
   "files":[
     {"$GMExtensionFile":"v1","%Name":"web_import.js","constants":[],"copyToTargets":32,"filename":"web_import.js","final":"","functions":[
+        {"$GMExtensionFunction":"","%Name":"web_mj_instalar","argCount":1,"args":[2,],"documentation":"","externalName":"web_mj_instalar","help":"web_mj_instalar(obj)","hidden":false,"kind":5,"name":"web_mj_instalar","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
+        {"$GMExtensionFunction":"","%Name":"web_mj_activo","argCount":1,"args":[2,],"documentation":"","externalName":"web_mj_activo","help":"web_mj_activo(v)","hidden":false,"kind":5,"name":"web_mj_activo","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"web_import_start","argCount":0,"args":[],"documentation":"","externalName":"web_import_start","help":"web_import_start()","hidden":false,"kind":5,"name":"web_import_start","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"web_open_url","argCount":1,"args":[1,],"documentation":"","externalName":"web_open_url","help":"web_open_url(url)","hidden":false,"kind":5,"name":"web_open_url","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"web_texturas_elegir","argCount":0,"args":[],"documentation":"","externalName":"web_texturas_elegir","help":"web_texturas_elegir()","hidden":false,"kind":5,"name":"web_texturas_elegir","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},

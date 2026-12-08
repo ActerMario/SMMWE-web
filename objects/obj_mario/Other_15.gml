@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Mario's wall climbing + wall jumping step event
 //If Mario reaches the floor
 if collision_rectangle(bbox_left,bbox_bottom+1,bbox_right,bbox_bottom+1.5,obj_solidtop,0,0)

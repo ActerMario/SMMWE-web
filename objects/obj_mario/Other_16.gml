@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Give Mario temporary invincibility
 
 //If Mario is not star invincible

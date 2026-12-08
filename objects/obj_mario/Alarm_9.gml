@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Create Mario's underwater bubble effect
 alarm[9] = (45 + random_range(-15, 15))
 if (isswim == 1)

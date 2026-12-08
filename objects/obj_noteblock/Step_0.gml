@@ -30,7 +30,7 @@ if (ready == 0)
         ready = 1
         ready2 = 1
         vspeed = 2
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             hspeed = 0
             event_user(15)

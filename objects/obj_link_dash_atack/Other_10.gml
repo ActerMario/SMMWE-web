@@ -5,7 +5,7 @@ if instance_exists(obj_mario)
     if (obj_mario.hspeed > 0 && (collision_rectangle((bbox_right - 4), bbox_top, (bbox_right - 3), bbox_bottom, obj_solid, 0, 0) || collision_rectangle((bbox_right - 4), bbox_top, (bbox_right - 3), bbox_bottom, obj_physicssolid, 0, 0) || collision_rectangle((bbox_right - 4), bbox_top, (bbox_right - 3), bbox_bottom, obj_bullebill_base, 0, 0) || (oneway_left && oneway_left.object_index != obj_shield_left)))
     {
         audio_play_sound(snd_SMB3_thwomp_original, 0, false)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             hspeed = -2
             dash_atack = 0
@@ -15,7 +15,7 @@ if instance_exists(obj_mario)
     else if (obj_mario.hspeed < 0 && (collision_rectangle((bbox_left + 3), bbox_top, (bbox_left + 4), bbox_bottom, obj_solid, 0, 0) || collision_rectangle((bbox_left + 3), bbox_top, (bbox_left + 4), bbox_bottom, obj_physicssolid, 0, 0) || collision_rectangle((bbox_left + 3), bbox_top, (bbox_left + 4), bbox_bottom, obj_bullebill_base, 0, 0) || (oneway_right && oneway_right.object_index != obj_shield_right)))
     {
         audio_play_sound(snd_SMB3_thwomp_original, 0, false)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             hspeed = 2
             dash_atack = 0

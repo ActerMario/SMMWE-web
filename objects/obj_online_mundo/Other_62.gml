@@ -95,6 +95,7 @@ else if (_id == req_datos)
             exit
         }
         reintentos_datos = 0
+        mj_pend_jug = undefined
         audio_play_sound(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
         exit
@@ -120,6 +121,8 @@ else if (_id == req_datos)
         global.tag2_pub = nombre_etiqueta(sel.tag2)
         global.record = "0"
         global.style_course = sel.style
+        // Multijugador local: empieza la partida con los jugadores de la sala
+        if (!is_undefined(mj_pend_jug)) { mj_empezar(mj_pend_jug); mj_pend_jug = undefined }
         room_goto(rm_guardabot_play)
     }
     else

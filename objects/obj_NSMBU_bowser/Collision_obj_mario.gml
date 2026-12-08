@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if instance_exists(obj_invincibility)
     exit
 if (global.yoshi > 0 && other.bbox_bottom < ((bbox_top - vspeed) + 5))

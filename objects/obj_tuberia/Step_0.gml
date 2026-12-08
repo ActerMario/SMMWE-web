@@ -1,6 +1,6 @@
 if (instance_exists(obj_mario) && warp > 0)
 {
-    if (direct_t == 0 && keyboard_check(global.abajo) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_solid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_physicssolid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_bullebill_base, 0, 0)))
+    if (direct_t == 0 && mj_k(global.abajo) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_solid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_physicssolid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_bullebill_base, 0, 0)))
     {
         player = collision_rectangle((x + 13), (y - 4), (x + 19), (y - 4), obj_mario, 0, 0)
         if player
@@ -17,11 +17,11 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 35
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
         }
     }
-    else if (direct_t == 1 && keyboard_check(global.izquierda) && (obj_mario.state < 2 || global.powerup == -82) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_solid, 0, 0)) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_physicssolid, 0, 0)) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_bullebill_base, 0, 0)))
+    else if (direct_t == 1 && mj_k(global.izquierda) && (obj_mario.state < 2 || global.powerup == -82) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_solid, 0, 0)) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_physicssolid, 0, 0)) && (!collision_rectangle((bbox_right + 8), (y + 8), (bbox_right + 8), (y + 24), obj_bullebill_base, 0, 0)))
     {
         player = collision_rectangle((bbox_right + 2), (y + 28), (bbox_right + 2), (y + 32), obj_mario, 0, 0)
         if (player && obj_mario.y <= (y + 8))
@@ -37,11 +37,11 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 45
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
         }
     }
-    else if (direct_t == 2 && keyboard_check(global.arriba) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_solid, 0, 0)) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_physicssolid, 0, 0)) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_bullebill_base, 0, 0)))
+    else if (direct_t == 2 && mj_k(global.arriba) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_solid, 0, 0)) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_physicssolid, 0, 0)) && (!collision_rectangle((x + 8), (bbox_bottom + 8), (x + 24), (bbox_bottom + 8), obj_bullebill_base, 0, 0)))
     {
         player = collision_rectangle((x + 13), (bbox_bottom + 2), (x + 19), (bbox_bottom + 2), obj_mario, 0, 0)
         if player
@@ -58,11 +58,11 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 35
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
         }
     }
-    else if (direct_t == 3 && keyboard_check(global.derecha) && (obj_mario.state < 2 || global.powerup == -82) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_solid, 0, 0)) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_physicssolid, 0, 0)) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_bullebill_base, 0, 0)))
+    else if (direct_t == 3 && mj_k(global.derecha) && (obj_mario.state < 2 || global.powerup == -82) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_solid, 0, 0)) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_physicssolid, 0, 0)) && (!collision_rectangle((x - 8), (y + 8), (x - 8), (y + 24), obj_bullebill_base, 0, 0)))
     {
         player = collision_rectangle((x - 2), (y + 28), (x - 2), (y + 32), obj_mario, 0, 0)
         if (player && obj_mario.y <= (y + 8))
@@ -78,7 +78,7 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 45
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
         }
     }

@@ -73,7 +73,7 @@ if (((hspeed < 0 && collision_rectangle(((bbox_left - 1) + hspeed), (bbox_top + 
         fisica = 1
         vspeed = -1
         hspeed = (-hspeed)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             hspeed = 1
     }
     else if (hspeed < 0 && shield_right)
@@ -83,7 +83,7 @@ if (((hspeed < 0 && collision_rectangle(((bbox_left - 1) + hspeed), (bbox_top + 
         fisica = 1
         vspeed = -1
         hspeed = (-hspeed)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             hspeed = -1
     }
     else

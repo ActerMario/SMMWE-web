@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (cankill == 1)
 {
     if ((sprite_index == spr_beachkoopa || sprite_index == spr_beachkoopa_red || sprite_index == spr_beachkoopa_b || sprite_index == spr_beachkoopa_red_b) && other.bbox_bottom >= ((bbox_top - vspeed) + 6))

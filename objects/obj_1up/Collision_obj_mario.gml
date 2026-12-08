@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (instance_exists(obj_mario_transform2) || instance_exists(obj_frozenmario))
     exit
 if (rotten == 1)

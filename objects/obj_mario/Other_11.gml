@@ -1,7 +1,8 @@
+mj_cargar()
 /// @description Make Mario bounce off of something
 if (state != 3)
 {
-    if (keyboard_check(global.saltar) || keyboard_check(global.saltar_spin))
+    if (mj_k(global.saltar) || mj_k(global.saltar_spin))
         jumpnow = 1
     else
         jumpnow = 2

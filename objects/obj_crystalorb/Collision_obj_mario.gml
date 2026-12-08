@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if ((global.condiciones == 0) || ((global.condiciones == 1) && ((global.condiciones_clear == 1) && (show == 1))))
 {
     with (instance_create(other.x, other.y, obj_player_goal_smb2))
@@ -31,7 +32,7 @@ if ((global.condiciones == 0) || ((global.condiciones == 1) && ((global.condicio
         with (obj_hawmask)
             alarm[0] = 15
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
     instance_create(x, y, obj_smoke)
     show = 0

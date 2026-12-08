@@ -7,7 +7,7 @@ with (obj_claw)
         ready = 1
         alarm[0] = 40
         hold = 0
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             inclown = 0
     }
 }

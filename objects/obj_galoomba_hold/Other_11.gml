@@ -1,6 +1,6 @@
 if (obj_mario.stompstyle == 1)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         event_user(1)
     instance_create((((bbox_left + bbox_right) / 2) - 8), y, obj_spinsmoke)
     if (key == 1)

@@ -24,7 +24,7 @@ if place_meeting(x, y, obj_skewertrunk)
 if (ready == 0 && global.powerup != 0 && global.yoshi == 0 && instance_exists(obj_mario) && obj_mario.stompstyle == 1 && global.apariencia == 2 && obj_mario.vspeed > 0 && place_meeting(x, (y - (obj_mario.vspeed * 2.5)), obj_mario))
 {
     audio_play_sound(snd_break, 0, false)
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         event_user(1)
     instance_destroy()
     with (instance_create((x + 8), (y + 8), obj_shard))

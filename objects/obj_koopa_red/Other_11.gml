@@ -1,6 +1,6 @@
 if (wings == 0)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         event_user(1)
     switch global.apariencia
     {

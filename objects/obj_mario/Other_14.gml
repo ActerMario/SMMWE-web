@@ -1,10 +1,11 @@
+mj_cargar()
 /// @description Mario's climbing step event
 if (disablecontrols == 0)
 {
     if (global.apariencia == 0)
     {
         jumpnow = 0
-        if keyboard_check_pressed(global.derecha)
+        if mj_kp(global.derecha)
         {
             var liana_right = collision_point((x + 16), (y + 18), obj_climb, 0, 0)
             if (direct == -1 && liana_right && (!(collision_point((x + 16), (y + 18), obj_solid, 0, 0))) && (!(collision_point((x + 16), (y + 18), obj_physicssolid, 0, 0))) && (!(collision_point((x + 16), (y + 18), obj_solidphy, 0, 0))) && (!(collision_point((x + 16), (y + 18), obj_bullebill_base, 0, 0))) && (!(collision_point((x + 16), (y + 18), obj_onewaygate_left, 0, 0))))
@@ -15,7 +16,7 @@ if (disablecontrols == 0)
             else
                 direct = -1
         }
-        else if keyboard_check_pressed(global.izquierda)
+        else if mj_kp(global.izquierda)
         {
             var liana_left = collision_point((x - 16), (y + 18), obj_climb, 0, 0)
             if (direct == 1 && liana_left && (!(collision_point((x - 16), (y + 18), obj_solid, 0, 0))) && (!(collision_point((x - 16), (y + 18), obj_physicssolid, 0, 0))) && (!(collision_point((x - 16), (y + 18), obj_solidphy, 0, 0))) && (!(collision_point((x - 16), (y + 18), obj_bullebill_base, 0, 0))) && (!(collision_point((x - 16), (y + 18), obj_onewaygate_right, 0, 0))))
@@ -26,18 +27,18 @@ if (disablecontrols == 0)
             else
                 direct = 1
         }
-        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)))
+        if (mj_k(global.arriba) && (!mj_k(global.abajo)))
         {
             if (!(collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_top, obj_climb, 0, 0)))
                 vspeed = 0
-            else if keyboard_check(global.lanzar_agarrar)
+            else if mj_k(global.lanzar_agarrar)
                 vspeed = -1.5
             else
                 vspeed = -1
         }
-        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)))
+        else if (mj_k(global.abajo) && (!mj_k(global.arriba)))
         {
-            if keyboard_check(global.lanzar_agarrar)
+            if mj_k(global.lanzar_agarrar)
                 vspeed = 1.5
             else
                 vspeed = 1
@@ -49,7 +50,7 @@ if (disablecontrols == 0)
         }
         else
             vspeed = 0
-        if (keyboard_check_pressed(global.saltar) || keyboard_check_pressed(global.saltar_spin))
+        if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
         {
             audio_play_sound(scr_jump(), 0, false)
             state = 2
@@ -69,10 +70,10 @@ if (disablecontrols == 0)
     }
     else
     {
-        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)))
+        if (mj_k(global.derecha) && (!mj_k(global.izquierda)))
         {
             hspeed += 0.15
-            if keyboard_check(global.lanzar_agarrar)
+            if mj_k(global.lanzar_agarrar)
             {
                 if (hspeed > 1.5)
                     hspeed = 1.5
@@ -81,10 +82,10 @@ if (disablecontrols == 0)
                 hspeed = 1
             direct = 1
         }
-        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)))
+        else if (mj_k(global.izquierda) && (!mj_k(global.derecha)))
         {
             hspeed += -0.15
-            if keyboard_check(global.lanzar_agarrar)
+            if mj_k(global.lanzar_agarrar)
             {
                 if (hspeed < -1.5)
                     hspeed = -1.5
@@ -95,7 +96,7 @@ if (disablecontrols == 0)
         }
         else
             hspeed = 0
-        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)))
+        if (mj_k(global.arriba) && (!mj_k(global.abajo)))
         {
             if (!(collision_rectangle(bbox_left, (bbox_top - 1), bbox_right, (bbox_top - 1), obj_solid, 0, 0)))
             {
@@ -104,7 +105,7 @@ if (disablecontrols == 0)
                 else
                 {
                     vspeed += -0.15
-                    if keyboard_check(global.lanzar_agarrar)
+                    if mj_k(global.lanzar_agarrar)
                     {
                         if (vspeed < -1.5)
                             vspeed = -1.5
@@ -114,10 +115,10 @@ if (disablecontrols == 0)
                 }
             }
         }
-        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)))
+        else if (mj_k(global.abajo) && (!mj_k(global.arriba)))
         {
             vspeed += 0.15
-            if keyboard_check(global.lanzar_agarrar)
+            if mj_k(global.lanzar_agarrar)
             {
                 if (vspeed > 1.5)
                     vspeed = 1.5
@@ -132,7 +133,7 @@ if (disablecontrols == 0)
         }
         else
             vspeed = 0
-        if (keyboard_check_pressed(global.saltar) || keyboard_check_pressed(global.saltar_spin))
+        if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
         {
             if (isswim == 1)
                 vspeed = -1.8

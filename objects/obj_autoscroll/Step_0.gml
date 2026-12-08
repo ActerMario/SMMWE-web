@@ -13,7 +13,7 @@ if (instance_exists(obj_mario) && instance_exists(obj_levelmanager) && obj_level
         if (wallright && candie == 1)
         {
             instance_create(obj_mario.x, obj_mario.y, obj_deadmario)
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
             exit
         }
@@ -29,7 +29,7 @@ if (instance_exists(obj_mario) && instance_exists(obj_levelmanager) && obj_level
         if (wallleft && candie == 1)
         {
             instance_create(obj_mario.x, obj_mario.y, obj_deadmario)
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 instance_destroy()
             exit
         }
@@ -43,7 +43,7 @@ if (instance_exists(obj_mario) && instance_exists(obj_levelmanager) && obj_level
     if (obj_mario.y > (camera_get_view_y(view_get_camera(0)) + 248) && candie == 1)
     {
         instance_create(obj_mario.x, obj_mario.y, obj_deadmario)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             instance_destroy()
         exit
     }

@@ -4,7 +4,7 @@ event_user(downwards)
 if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_mario))
 {
     ready2 = 0
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         audio_stop_sound(other.sound_block)
         audio_play_sound(other.sound_block, 0, false)
@@ -12,9 +12,9 @@ if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_
         y--
         state = 2
         helice_fly = 0
-        if keyboard_check(global.saltar)
+        if mj_k(global.saltar)
             jumpnow = 1
-        else if (keyboard_check(global.saltar_spin) && holding == 0 && global.apariencia > 1)
+        else if (mj_k(global.saltar_spin) && holding == 0 && global.apariencia > 1)
         {
             if (global.apariencia == 3)
             {

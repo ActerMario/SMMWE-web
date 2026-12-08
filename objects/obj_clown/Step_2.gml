@@ -3,7 +3,7 @@ if (inmario == 1)
     if instance_exists(obj_mario)
     {
         v_duck_small = (obj_mario.y + 12)
-        if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)) && global.apariencia == 2)
+        if (mj_k(global.abajo) && (!mj_k(global.arriba)) && global.apariencia == 2)
         {
             if (obj_mario.holding == 2)
             {

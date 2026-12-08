@@ -1,3 +1,4 @@
+mj_cargar()
 if (global.powerup != 3)
     exit
 if (sprite_index == scr_mario_cap_fly())

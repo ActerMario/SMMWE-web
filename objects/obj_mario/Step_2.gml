@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Handles Mario's sprites
 if (global.pp == 0)
 {
@@ -68,7 +69,7 @@ if (global.pp == 0)
         if (holding == 0)
         {
 			//Skid when moving and facing in opposite directions
-            if (state < 2 && pmeter > 5 && global.powerup != -29 && ((direct == 1 && hspeed < 0 && keyboard_check(global.derecha)) || (direct == -1 && hspeed > 0 && keyboard_check(global.izquierda))))
+            if (state < 2 && pmeter > 5 && global.powerup != -29 && ((direct == 1 && hspeed < 0 && mj_k(global.derecha)) || (direct == -1 && hspeed > 0 && mj_k(global.izquierda))))
             {
                 sprite_index = scr_marioskid()
                 image_speed = 0
@@ -182,7 +183,7 @@ if (global.pp == 0)
                         if (global.key_br == 1)
                             image_speed = (0.1 + (0.1 * global.key_br))
                         else
-                            image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                            image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                     }
                     else
                     {
@@ -254,7 +255,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                         }
                         else if (swimtype == 1)
@@ -265,7 +266,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                             else
                             {
@@ -281,7 +282,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                             else
                             {
@@ -530,7 +531,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                         }
                         else if (swimtype == 1)
@@ -541,7 +542,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                             else
                             {
@@ -557,7 +558,7 @@ if (global.pp == 0)
                                 if (global.key_br == 1)
                                     image_speed = (0.1 + (0.1 * global.key_br))
                                 else
-                                    image_speed = (0.1 + (0.1 * keyboard_check(global.lanzar_agarrar)))
+                                    image_speed = (0.1 + (0.1 * mj_k(global.lanzar_agarrar)))
                             }
                             else
                             {
@@ -705,9 +706,9 @@ if (global.pp == 0)
 
         if (sprite_index != spr_SMB_link_shield)
         {
-            if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && disablecontrols == 0 && (global.apariencia != 0 || (global.apariencia == 0 && vspeed == 0) || (global.powerup == -80)))
+            if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && disablecontrols == 0 && (global.apariencia != 0 || (global.apariencia == 0 && vspeed == 0) || (global.powerup == -80)))
                 direct = 1
-            else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && disablecontrols == 0 && (global.apariencia != 0 || (global.apariencia == 0 && vspeed == 0) || (global.powerup == -80)))
+            else if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && disablecontrols == 0 && (global.apariencia != 0 || (global.apariencia == 0 && vspeed == 0) || (global.powerup == -80)))
                 direct = -1
         }
         if (global.powerup == -39)

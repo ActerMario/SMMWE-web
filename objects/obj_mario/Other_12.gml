@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Mario's default step event
 col_enemigos = collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_enemyparent, 0, 0)
 if (gravity == 0 && (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom - 1), obj_solidtop, 0, 0) || (collision_rectangle(bbox_left,bbox_bottom+1,bbox_right,bbox_bottom+1.5,obj_slopeparent,1,0)) || collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_physicssolid, 0, 0) || (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_lava_water_drybones, 0, 0) && (instance_exists(obj_kuribo_drybones) || (global.powerup == -29 && obj_mario.pmeter > 5 && obj_mario.holding == 2)) || ((col_enemigos && ((global.powerup == -80) && ((col_enemigos.stomp != 1) && ((col_enemigos.stomp != 2) && (col_enemigos.stomp != 5)))))))))
@@ -38,7 +39,7 @@ else if (vspeed > 4)
     vspeed = 4
 if (global.powerup == -80 && state == 0)
 {
-    if keyboard_check(global.abajo)
+    if mj_k(global.abajo)
     {
         if (jump_loaded < 60)
             jump_loaded++
@@ -93,7 +94,7 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
         }
     }
 }
-if (keyboard_check(global.lanzar_agarrar) || global.key_br == 1)
+if (mj_k(global.lanzar_agarrar) || global.key_br == 1)
 {
     if ((global.powerup == -29 && holding == 0) || arrow > 0)
         hspeedmax = (1.3 + abs((1 * instance_number(obj_invincibility))))
@@ -104,7 +105,7 @@ else if ((global.powerup == -29 && holding == 0) || arrow > 0)
     hspeedmax = (1 + abs((1 * instance_number(obj_invincibility))))
 else
     hspeedmax = (1.3 + abs((1 * instance_number(obj_invincibility))))
-if (keyboard_check_pressed(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 && (sprite_index != spr_SMB_link_shield || global.yoshi > 0))
+if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 && (sprite_index != spr_SMB_link_shield || global.yoshi > 0))
 {
     if (abs(hspeed) > 2.8)
     {
@@ -154,7 +155,7 @@ if (keyboard_check_pressed(global.saltar) && disablecontrols == 0 && jumpnow == 
     s_hen = 1
     state = 2
 }
-if ((keyboard_check_pressed(global.saltar_spin) && global.apariencia == 2 && disablecontrols == 0 && holding == 0 && isduck == 0 && jumpnow == 0 && state < 2) || (keyboard_check_pressed(global.saltar_spin) && (global.apariencia == 2 || global.apariencia == 3) && disablecontrols == 0 && holding == 3 && isduck == 0 && global.yoshi > 0 && vspeed == 0 && jumpnow == 0 && state < 2))
+if ((mj_kp(global.saltar_spin) && global.apariencia == 2 && disablecontrols == 0 && holding == 0 && isduck == 0 && jumpnow == 0 && state < 2) || (mj_kp(global.saltar_spin) && (global.apariencia == 2 || global.apariencia == 3) && disablecontrols == 0 && holding == 3 && isduck == 0 && global.yoshi > 0 && vspeed == 0 && jumpnow == 0 && state < 2))
 {
     image_index = 0
     if (abs(hspeed) > 2.8)
@@ -208,7 +209,7 @@ if ((keyboard_check_pressed(global.saltar_spin) && global.apariencia == 2 && dis
         }
     }
 }
-else if ((keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && holding == 2 && jumpnow == 0 && state < 2) || (keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0 && vspeed != 0 && global.apariencia == 2 && state == 2) || (keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0 && global.apariencia != 2) || (keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && jumpnow == 0 && state < 2 && global.apariencia != 2 && global.powerup != -85))
+else if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 2 && jumpnow == 0 && state < 2) || (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0 && vspeed != 0 && global.apariencia == 2 && state == 2) || (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0 && global.apariencia != 2) || (mj_kp(global.saltar_spin) && disablecontrols == 0 && jumpnow == 0 && state < 2 && global.apariencia != 2 && global.powerup != -85))
 {
     if (abs(hspeed) > 2.8)
     {
@@ -270,7 +271,7 @@ else if ((keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && 
         }
     }
 }
-if ((keyboard_check_released(global.saltar) && jumpnow == 1) || (keyboard_check_released(global.saltar_spin) && jumpnow == 1))
+if ((mj_kr(global.saltar) && jumpnow == 1) || (mj_kr(global.saltar_spin) && jumpnow == 1))
     jumpnow = 2
 if (isduck == 1 && state != 2)
 {
@@ -295,7 +296,7 @@ if (isduck == 1 && state != 2)
 }
 else
 {
-    if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && disablecontrols == 0 && modo_vuelo == 0 && dash_atack == 0)
+    if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && disablecontrols == 0 && modo_vuelo == 0 && dash_atack == 0)
     {
         if (holding == 2 && direct != 1 && stompstyle == 0 && global.apariencia == 2)
         {
@@ -322,7 +323,7 @@ else
             direct = 1
         direct_turn = 1
     }
-    else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && disablecontrols == 0 && modo_vuelo == 0 && dash_atack == 0)
+    else if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && disablecontrols == 0 && modo_vuelo == 0 && dash_atack == 0)
     {
         if (holding == 2 && direct != -1 && stompstyle == 0 && global.apariencia == 2)
         {
@@ -429,7 +430,7 @@ if (state == 2 || statedelay > 0)
         gravity = 0.1
     if (global.powerup == 3)
     {
-        if ((keyboard_check(global.saltar) && sprite_index != spr_mario_cap_fly_decender && sprite_index != spr_luigi_cap_fly_decender && sprite_index != spr_toad_cap_fly_decender && sprite_index != spr_toadette_cap_fly_decender && vspeed > 0) || (keyboard_check(global.saltar_spin) && sprite_index != spr_mario_cap_fly_decender && sprite_index != spr_luigi_cap_fly_decender && sprite_index != spr_toad_cap_fly_decender && sprite_index != spr_toadette_cap_fly_decender && place_free(x, (y + 1)) && vspeed > 0))
+        if ((mj_k(global.saltar) && sprite_index != spr_mario_cap_fly_decender && sprite_index != spr_luigi_cap_fly_decender && sprite_index != spr_toad_cap_fly_decender && sprite_index != spr_toadette_cap_fly_decender && vspeed > 0) || (mj_k(global.saltar_spin) && sprite_index != spr_mario_cap_fly_decender && sprite_index != spr_luigi_cap_fly_decender && sprite_index != spr_toad_cap_fly_decender && sprite_index != spr_toadette_cap_fly_decender && place_free(x, (y + 1)) && vspeed > 0))
         {
             gravity /= 2
             if (vspeed > 1)
@@ -440,7 +441,7 @@ if (state == 2 || statedelay > 0)
 if (global.apariencia == 0)
 {
     var climb1 = collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_climb, 0, 0)
-    if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && isduck == 0 && dash_atack == 0 && down_atack == 0 && arrow == 0 && holding == 0 && global.yoshi == 0 && (keyboard_check(global.arriba) || (keyboard_check(global.abajo) && state == 2)) && disablecontrols == 0)
+    if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && isduck == 0 && dash_atack == 0 && down_atack == 0 && arrow == 0 && holding == 0 && global.yoshi == 0 && (mj_k(global.arriba) || (mj_k(global.abajo) && state == 2)) && disablecontrols == 0)
     {
         event_user(15)
         if (hspeed > 0)
@@ -458,7 +459,7 @@ if (global.apariencia == 0)
 else
 {
     climb1 = collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_climb, 0, 0)
-    if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (keyboard_check(global.arriba) || (keyboard_check(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
+    if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (mj_k(global.arriba) || (mj_k(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
     {
         event_user(15)
         state = 3
@@ -468,7 +469,7 @@ else
     }
 }
 /*
-if (keyboard_check_pressed(global.abajo) && disablecontrols == 0 && holding == 0 && global.apariencia != 0)
+if (mj_kp(global.abajo) && disablecontrols == 0 && holding == 0 && global.apariencia != 0)
 {
     if ((global.powerup == -37 || global.powerup == -38) && state == 1)
     {
@@ -502,9 +503,9 @@ else
     disablegrav = 0
 if (global.powerup == -85)
 {
-    if keyboard_check(global.lanzar_agarrar)
+    if mj_k(global.lanzar_agarrar)
     {
-        if (keyboard_check_pressed(global.abajo) && disablecontrols == 0 && holding == 0 && global.yoshi == 0 && inclown == 0 && state == 0 && arrow == 0 && down_atack == 0 && dash_atack == 0)
+        if (mj_kp(global.abajo) && disablecontrols == 0 && holding == 0 && global.yoshi == 0 && inclown == 0 && state == 0 && arrow == 0 && down_atack == 0 && dash_atack == 0)
             dash_atack = 1
     }
     if (dash_atack == 1)
@@ -542,7 +543,7 @@ if (global.powerup == -85)
         else
             hspeed += (0.25 * direct)
     }
-    if (keyboard_check_pressed(global.abajo) && disablecontrols == 0 && (!(place_meeting(x, y, obj_bortice))) && isduck == 0 && holding == 0 && global.yoshi == 0 && inclown == 0 && state == 2 && down_atack == 0 && dash_atack == 0 && arrow == 0)
+    if (mj_kp(global.abajo) && disablecontrols == 0 && (!(place_meeting(x, y, obj_bortice))) && isduck == 0 && holding == 0 && global.yoshi == 0 && inclown == 0 && state == 2 && down_atack == 0 && dash_atack == 0 && arrow == 0)
     {
         image_index = 0
         down_atack = 1
@@ -553,7 +554,7 @@ if (global.powerup == -85)
         if (!instance_exists(obj_link_dash_atack))
             instance_create(x, y, obj_link_down_atack)
     }
-    if (keyboard_check_pressed(global.arriba) && disablecontrols == 2 && state == 2 && down_atack != 0)
+    if (mj_kp(global.arriba) && disablecontrols == 2 && state == 2 && down_atack != 0)
     {
         down_atack = 0
         down_cont = 0
@@ -569,35 +570,35 @@ if (global.powerup == -85)
             vspeed = 1.5
         }
     }
-    if keyboard_check(global.lanzar_agarrar)
+    if mj_k(global.lanzar_agarrar)
     {
-        if (keyboard_check_pressed(global.arriba) && (!instance_exists(obj_link_bomb)) && (!(place_meeting(x, y, obj_door))) && (!(place_meeting(x, y, obj_door_exit))) && (!(place_meeting(x, y, obj_door_switch))) && (!(place_meeting(x, y, obj_door_switch_exit))) && (!(place_meeting(x, y, obj_door_lock))) && (!(place_meeting(x, y, obj_door_lock_exit))) && disablecontrols == 0 && isduck == 0 && state < 3 && holding == 0 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
+        if (mj_kp(global.arriba) && (!instance_exists(obj_link_bomb)) && (!(place_meeting(x, y, obj_door))) && (!(place_meeting(x, y, obj_door_exit))) && (!(place_meeting(x, y, obj_door_switch))) && (!(place_meeting(x, y, obj_door_switch_exit))) && (!(place_meeting(x, y, obj_door_lock))) && (!(place_meeting(x, y, obj_door_lock_exit))) && disablecontrols == 0 && isduck == 0 && state < 3 && holding == 0 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
         {
             audio_play_sound(snd_SMB_link_pull, 0, false)
             holding = 2
             instance_create(x, (y + 1), obj_link_bomb)
         }
     }
-    if (keyboard_check(global.saltar_spin) && instance_number(obj_link_arrow) < 2 && disablecontrols == 0 && isduck == 0 && holding == 0 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
+    if (mj_k(global.saltar_spin) && instance_number(obj_link_arrow) < 2 && disablecontrols == 0 && isduck == 0 && holding == 0 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
     {
         arrow = 2
         instance_create(x, y, obj_link_arrow_anim)
     }
     if (arrow > 0 && arrow_ready == 1)
     {
-        if (keyboard_check_pressed(global.arriba) && (!keyboard_check(global.abajo)))
+        if (mj_kp(global.arriba) && (!mj_k(global.abajo)))
         {
             if (arrow > 1)
                 arrow--
         }
-        else if (keyboard_check_pressed(global.abajo) && (!keyboard_check(global.arriba)))
+        else if (mj_kp(global.abajo) && (!mj_k(global.arriba)))
         {
             if (arrow < 3)
                 arrow++
         }
     }
 }
-if (arrow > 0 && (keyboard_check_released(global.saltar_spin) || state > 2 || global.powerup != -85))
+if (arrow > 0 && (mj_kr(global.saltar_spin) || state > 2 || global.powerup != -85))
 {
     if (arrow_ready == 1)
     {
@@ -623,7 +624,7 @@ if (arrow > 0 && (keyboard_check_released(global.saltar_spin) || state > 2 || gl
     arrow = 0
     arrow_ready = 0
 }
-if (dash_atack > 0 && (keyboard_check_released(global.lanzar_agarrar) || state > 2 || global.powerup != -85))
+if (dash_atack > 0 && (mj_kr(global.lanzar_agarrar) || state > 2 || global.powerup != -85))
 {
     dash_atack = 0
     dash_cont = 0
@@ -632,7 +633,7 @@ if (global.apariencia == 0 && global.powerup != -85 && holding != 0)
     holding = 0
 if (state == 2 && isduck == 0 && disablecontrols == 0)
 {
-    if (keyboard_check(global.saltar) && (!keyboard_check(global.saltar_spin)) && global.powerup == 3 && pmeter > 5 && stompstyle == 0 && canfly == 0)
+    if (mj_k(global.saltar) && (!mj_k(global.saltar_spin)) && global.powerup == 3 && pmeter > 5 && stompstyle == 0 && canfly == 0)
     {
         vspeed = -3.5
         fly_cap += 2
@@ -646,7 +647,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
                 pmeter = 0
                 alarm[7] = 15
             }
-            if (keyboard_check(global.lanzar_agarrar) && holding == 0)
+            if (mj_k(global.lanzar_agarrar) && holding == 0)
             {
                 modo_vuelo = 1
                 vspeed = 0.4
@@ -654,7 +655,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
         }
         jumpnow = 1
     }
-    if (keyboard_check_released(global.saltar) && global.powerup == 3 && pmeter > 5 && canfly == 0)
+    if (mj_kr(global.saltar) && global.powerup == 3 && pmeter > 5 && canfly == 0)
     {
         with (obj_levelmanager)
         {
@@ -664,7 +665,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
         canfly = 1
         jumpnow = 2
         fly_cap = 0
-        if (keyboard_check(global.lanzar_agarrar) && holding == 0)
+        if (mj_k(global.lanzar_agarrar) && holding == 0)
             modo_vuelo = 1
     }
     if (vspeed < 0 && collision_rectangle((bbox_left - 3), bbox_top, (bbox_right + 3), bbox_top, obj_solid, 1, 0) && global.powerup == 3 && pmeter > 5 && canfly == 0 && stompstyle == 0)
@@ -677,14 +678,14 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
         canfly = 1
         jumpnow = 2
         fly_cap = 0
-        if (keyboard_check(global.lanzar_agarrar) && holding == 0)
+        if (mj_k(global.lanzar_agarrar) && holding == 0)
             modo_vuelo = 1
     }
-    if (keyboard_check_released(global.lanzar_agarrar) && global.powerup == 3 && modo_vuelo == 1 && canfly == 1)
+    if (mj_kr(global.lanzar_agarrar) && global.powerup == 3 && modo_vuelo == 1 && canfly == 1)
         modo_vuelo = 0
-    if (keyboard_check(global.lanzar_agarrar) && global.powerup == 3 && modo_vuelo == 1 && canfly == 1)
+    if (mj_k(global.lanzar_agarrar) && global.powerup == 3 && modo_vuelo == 1 && canfly == 1)
     {
-        if ((keyboard_check_pressed(global.izquierda) && direct == 1) || (keyboard_check_pressed(global.derecha) && direct == -1))
+        if ((mj_kp(global.izquierda) && direct == 1) || (mj_kp(global.derecha) && direct == -1))
         {
             vspeed = 3
             if (sprite_index == spr_mario_cap_fly || sprite_index == spr_luigi_cap_fly || sprite_index == spr_toad_cap_fly || sprite_index == spr_toadette_cap_fly)
@@ -697,7 +698,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
                 }
             }
         }
-        if ((keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && direct == 1) || (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && direct == -1))
+        if ((mj_k(global.derecha) && (!mj_k(global.izquierda)) && direct == 1) || (mj_k(global.izquierda) && (!mj_k(global.derecha)) && direct == -1))
         {
             if (sprite_index == spr_mario_cap_fly || sprite_index == spr_luigi_cap_fly || sprite_index == spr_toad_cap_fly || sprite_index == spr_toadette_cap_fly)
             {
@@ -709,7 +710,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
                 }
             }
         }
-        if ((keyboard_check_released(global.derecha) && direct == 1) || (keyboard_check_released(global.izquierda) && direct == -1))
+        if ((mj_kr(global.derecha) && direct == 1) || (mj_kr(global.izquierda) && direct == -1))
         {
             if (sprite_index == spr_mario_cap_fly_decender || sprite_index == spr_luigi_cap_fly_decender || sprite_index == spr_toad_cap_fly_decender || sprite_index == spr_toadette_cap_fly_decender)
             {
@@ -729,7 +730,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
             }
         }
     }
-    if (keyboard_check(global.saltar_spin) && (!keyboard_check(global.saltar)) && global.powerup == 3 && pmeter > 5 && canfly == 0)
+    if (mj_k(global.saltar_spin) && (!mj_k(global.saltar)) && global.powerup == 3 && pmeter > 5 && canfly == 0)
     {
         vspeed = -3.5
         fly_cap += 2
@@ -741,12 +742,12 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
         }
         jumpnow = 1
     }
-    if (keyboard_check_released(global.saltar_spin) && global.powerup == 3 && pmeter > 5 && canfly == 1)
+    if (mj_kr(global.saltar_spin) && global.powerup == 3 && pmeter > 5 && canfly == 1)
     {
         jumpnow = 2
         fly_cap = 0
     }
-    else if (keyboard_check_released(global.saltar_spin) && global.powerup == 3 && pmeter > 5 && canfly == 0)
+    else if (mj_kr(global.saltar_spin) && global.powerup == 3 && pmeter > 5 && canfly == 0)
     {
         canfly = 1
         jumpnow = 2
@@ -755,7 +756,7 @@ if (state == 2 && isduck == 0 && disablecontrols == 0)
 }
 if (state == 2 && stompstyle == 0 && disablecontrols == 0 && (global.yoshi == 0 || global.yoshi == 2))
 {
-    if (global.powerup == -39 && keyboard_check_pressed(global.saltar) && jumpnow != 1 && wiggle < 12 && sprite_index != scr_mariojumpstar())
+    if (global.powerup == -39 && mj_kp(global.saltar) && jumpnow != 1 && wiggle < 12 && sprite_index != scr_mariojumpstar())
     {
         if (!audio_is_playing(snd_atack_leaf))
             audio_play_sound(snd_atack_leaf, 0, false)

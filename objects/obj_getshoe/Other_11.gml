@@ -8,7 +8,7 @@ if (obj_mario.holding == 0 && obj_mario.visible == true)
         instance_create(obj_mario.x, obj_mario.y, obj_kuriboshoe2)
     else
         instance_create(obj_mario.x, obj_mario.y, obj_kuriboshoe)
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         dash_atack = 0
         dash_cont = 0

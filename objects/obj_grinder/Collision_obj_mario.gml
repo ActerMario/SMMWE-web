@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (global.yoshi > 0 && (other.y + 16) < (y - 12))
 {
     if (effect_helmet == 0)

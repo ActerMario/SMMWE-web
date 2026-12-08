@@ -1,6 +1,6 @@
-if keyboard_check_pressed(global.saltar) and !keyboard_check_released(global.saltar)
+if mj_kp(global.saltar) and !mj_kr(global.saltar)
 	jump = 1
-else if keyboard_check_released(global.saltar)
+else if mj_kr(global.saltar)
 	jump = 0
 #region Yoshi Logic
 if instance_exists(obj_frozenmario)
@@ -13,7 +13,7 @@ if instance_exists(obj_mario)
     y = (obj_mario.y + 16)
     obj_mario.visible = false
     obj_mario.holding = 3
-    if (keyboard_check_pressed(global.lanzar_agarrar) && licking == 0 && obj_mario.disablecontrols == 0 && turning == 0)
+    if (mj_kp(global.lanzar_agarrar) && licking == 0 && obj_mario.disablecontrols == 0 && turning == 0)
     {
         if (mouthholder == noone && color != 1)
         {
@@ -50,7 +50,7 @@ if instance_exists(obj_mario)
             if (fluttertime < 120) {
             
                 //Make the player ascend
-                with (obj_mario) {
+                with (mj_cual(true)) repeat (mj_cargar()) {
 					gravity = 0 
 				
 	                    //Increment vertical movement

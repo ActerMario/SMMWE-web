@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (ready == 0)
 {
     if (global.keys < instance_number(obj_door_lock))

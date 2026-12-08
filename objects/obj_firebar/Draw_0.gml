@@ -7,7 +7,7 @@ for (i = 0; i < fireballs; i++)
     draw_sprite_ext(spr_firebar, global.apariencia, (x + xExtra), (y + yExtra), 1, 1, spin_angle, c_white, 1)
     if (instance_exists(obj_mario) && (!instance_exists(obj_invincibility)) && (position_meeting(((x - 4) + xExtra), ((y - 4) + yExtra), obj_mario) || position_meeting(((x + 4) + xExtra), ((y + 4) + yExtra), obj_mario)))
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             event_user(0)
     }
 }

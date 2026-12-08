@@ -9,7 +9,7 @@ if (held == 1)
         y = (obj_mario.y + 1)
         shake = 0
         alarm[0] = -1
-        if (keyboard_check(global.lanzar_agarrar) && global.powerup == -85)
+        if (mj_k(global.lanzar_agarrar) && global.powerup == -85)
         {
             obj_mario.holding = 2
             direct = 1

@@ -18,7 +18,7 @@ if (hardness < 2 && stomp != -1)
         else
             event_user(0)
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         vspeed = (-((4 - (2.5 * isswim))))
         event_user(1)

@@ -9,7 +9,7 @@ if (sprite_index == spr_SMB_shell_empty_spiny || sprite_index == spr_SMB3_shell_
     }
     else
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             event_user(0)
     }
 }

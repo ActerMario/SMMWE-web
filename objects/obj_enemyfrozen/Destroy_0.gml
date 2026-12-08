@@ -5,7 +5,7 @@ if (mytop != obj_lighting && instance_exists(mytop))
 }
 if (held == 1)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         holding = 0
         isduckhold = 0

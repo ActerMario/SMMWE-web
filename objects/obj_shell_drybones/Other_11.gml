@@ -5,7 +5,7 @@ if (obj_mario.visible == true)
     obj_mario.holding = 3
     audio_play_sound(snd_shell_drybones_in, 0, false)
     instance_create(obj_mario.x, obj_mario.y, obj_kuribo_drybones)
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         dash_atack = 0
         dash_cont = 0

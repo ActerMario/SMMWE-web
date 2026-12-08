@@ -6,7 +6,7 @@ if (instance_exists(obj_mario) && held == 0 && ready2 == 1)
         ready2 = 2
         if (global.apariencia == 3)
         {
-            if (keyboard_check(global.saltar) || keyboard_check(global.saltar_spin))
+            if (mj_k(global.saltar) || mj_k(global.saltar_spin))
                 audio_play_sound(snd_NSMBU_spring_high, 0, false)
             else
             {
@@ -19,7 +19,7 @@ if (instance_exists(obj_mario) && held == 0 && ready2 == 1)
             audio_stop_sound(scr_snd_spring())
             audio_play_sound(scr_snd_spring(), 0, false)
         }
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             if (disablecontrols == 0)
             {

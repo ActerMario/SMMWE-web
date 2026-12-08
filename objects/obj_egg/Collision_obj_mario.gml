@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (global.apariencia > 1)
 {
     if (bbox_bottom < ((other.bbox_top - other.vspeed) + 5) && vspeed >= 0 && (wings == 1 || paracaidas == 1))

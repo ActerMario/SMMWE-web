@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (kickme == 1)
 {
     if (held == 0)
@@ -33,7 +34,7 @@ if (kickme == 1)
                 audio_play_sound(scr_snd_kick(), 0, false)
                 with (instance_create(x, y, obj_smoke))
                     sprite_index = spr_spinthump
-                with (obj_mario)
+                with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (holding == 0 && global.apariencia != 0 && global.apariencia != 3)
                         event_user(7)

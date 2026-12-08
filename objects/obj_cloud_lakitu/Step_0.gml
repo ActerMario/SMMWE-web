@@ -5,7 +5,7 @@ if (inmario == 1)
         inmario = 2
         hspeed = 0
         alarm[2] = 40
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             inclown = 0
     }
     depth = -11
@@ -23,7 +23,7 @@ if (inmario == 1)
     }
     if instance_exists(obj_mario)
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             vspeed = 0
             hspeed = 0
@@ -36,7 +36,7 @@ if (inmario == 1)
         obj_mario.x = x
         obj_mario.y = (y - 24)
         obj_mario.direct = direct
-        if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)))
+        if (mj_k(global.izquierda) && (!mj_k(global.derecha)))
         {
             hspeed -= 0.1
             if (hspeed < -1.5)
@@ -44,7 +44,7 @@ if (inmario == 1)
             gravity = 0
             direct = -1
         }
-        else if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)))
+        else if (mj_k(global.derecha) && (!mj_k(global.izquierda)))
         {
             hspeed += 0.1
             if (hspeed > 1.5)
@@ -61,13 +61,13 @@ if (inmario == 1)
             if (abs(hspeed) < 0.1)
                 hspeed = 0
         }
-        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)))
+        if (mj_k(global.arriba) && (!mj_k(global.abajo)))
         {
             vspeed -= 0.1
             if (vspeed < -1.5)
                 vspeed = -1.5
         }
-        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)))
+        else if (mj_k(global.abajo) && (!mj_k(global.arriba)))
         {
             vspeed += 0.1
             if (vspeed > 1.5)
@@ -82,13 +82,13 @@ if (inmario == 1)
             if (abs(vspeed) < 0.1)
                 vspeed = 0
         }
-        if (keyboard_check_pressed(global.saltar) || (keyboard_check_pressed(global.saltar_spin) && global.apariencia < 2))
+        if (mj_kp(global.saltar) || (mj_kp(global.saltar_spin) && global.apariencia < 2))
         {
             inmario = 2
             hspeed = 0
             ystart = y
             alarm[2] = 10
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 if (isswim == 1)
                     vspeed = -2
@@ -100,13 +100,13 @@ if (inmario == 1)
                 inclown = 0
             }
         }
-        else if (keyboard_check_pressed(global.saltar_spin) && global.apariencia > 1)
+        else if (mj_kp(global.saltar_spin) && global.apariencia > 1)
         {
             inmario = 2
             hspeed = 0
             ystart = y
             alarm[2] = 10
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 if (isswim == 1)
                     vspeed = -2

@@ -1,3 +1,4 @@
+mj_cargar()
 audio_play_sound(snd_thwomp_original, 0, false)
 if instance_exists(obj_levelmanager)
 {

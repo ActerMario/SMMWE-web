@@ -34,7 +34,7 @@ if (rot == 1)
 }
 else
     rotacion = rot_angle
-if (keyboard_check_pressed(global.arriba) && global.keys == 0 && lock == 1 && get == 0 && place_meeting(x, y, obj_mario) && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
+if (mj_kp(global.arriba) && global.keys == 0 && lock == 1 && get == 0 && place_meeting(x, y, obj_mario) && obj_mario.state < 2 && obj_mario.inclown == 0 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
 {
     rot = 1
     if (global.apariencia == 3)
@@ -45,7 +45,7 @@ if (keyboard_check_pressed(global.arriba) && global.keys == 0 && lock == 1 && ge
     else if (!audio_is_playing(snd_oneway))
         audio_play_sound(snd_oneway, 0, false)
 }
-else if (keyboard_check(global.arriba) && global.keys > 0 && lock == 1 && get == 0 && place_meeting(x, y, obj_mario) && obj_mario.state != 2 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
+else if (mj_k(global.arriba) && global.keys > 0 && lock == 1 && get == 0 && place_meeting(x, y, obj_mario) && obj_mario.state != 2 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
 {
     if instance_exists(obj_levelmanager)
     {
@@ -143,7 +143,7 @@ else if (keyboard_check(global.arriba) && global.keys > 0 && lock == 1 && get ==
         holding = obj_mario.holding
     }
     obj_mario.visible = false
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
     if instance_exists(obj_autoscroll)
     {
@@ -151,7 +151,7 @@ else if (keyboard_check(global.arriba) && global.keys > 0 && lock == 1 && get ==
             hspeed = 0
     }
 }
-else if (keyboard_check(global.arriba) && lock == 0 && get == 0 && instance_exists(obj_mario) && place_meeting(x, y, obj_mario) && obj_mario.state != 2 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16) && sprite_index == s_doorlock_unlock)
+else if (mj_k(global.arriba) && lock == 0 && get == 0 && instance_exists(obj_mario) && place_meeting(x, y, obj_mario) && obj_mario.state != 2 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16) && sprite_index == s_doorlock_unlock)
 {
     if instance_exists(obj_levelmanager)
     {
@@ -170,7 +170,7 @@ else if (keyboard_check(global.arriba) && lock == 0 && get == 0 && instance_exis
         holding = obj_mario.holding
     }
     obj_mario.visible = false
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         instance_destroy()
     if instance_exists(obj_autoscroll)
     {

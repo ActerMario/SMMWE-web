@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (sprite_index == spr_coin || sprite_index == spr_SMB3_coin || sprite_index == spr_SMB3_coin_night || sprite_index == spr_SMB3_coin_dark || sprite_index == spr_SMB_coin || sprite_index == spr_SMB_coin_night || sprite_index == spr_SMB_coin_dark || sprite_index == spr_NSMBU_coin)
 {
     audio_stop_sound(scr_snd_coin())

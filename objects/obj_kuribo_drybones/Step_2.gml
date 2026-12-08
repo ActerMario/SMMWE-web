@@ -17,7 +17,7 @@ if instance_exists(obj_mario)
     else if (obj_mario.state == 2 && global.powerup != -39 && global.apariencia != 0)
     {
         m_sprite = scr_mario_drybones_jump()
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             if ((place_free(x, (y + 1)) && vspeed > 0) || collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))
                 other.m_subimagen = 1
@@ -49,7 +49,7 @@ if instance_exists(obj_mario)
     else if (global.powerup == -39)
     {
         m_sprite = scr_mario_drybones_jump()
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             if (wiggle == 0)
             {
@@ -129,7 +129,7 @@ if instance_exists(obj_mario)
     }
     obj_mario.visible = false
     obj_mario.holding = 3
-    if (keyboard_check_pressed(global.abajo) && obj_mario.vspeed == 0 && obj_mario.state < 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown_fire, 0, 0))) && invincible == 0 && (!(collision_rectangle(bbox_left, (bbox_bottom + 8), bbox_right, (bbox_bottom + vspeed), obj_lava_water_drybones, 0, 0))) && instance_exists(obj_mario))
+    if (mj_kp(global.abajo) && obj_mario.vspeed == 0 && obj_mario.state < 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown_fire, 0, 0))) && invincible == 0 && (!(collision_rectangle(bbox_left, (bbox_bottom + 8), bbox_right, (bbox_bottom + vspeed), obj_lava_water_drybones, 0, 0))) && instance_exists(obj_mario))
     {
         audio_play_sound(scr_snd_break(), 0, false)
         obj_mario.invincible = 1
@@ -164,13 +164,13 @@ if instance_exists(obj_mario)
             invincible = 1
         }
     }
-    if (obj_mario.state == 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_spring, 0, 0))) && keyboard_check_pressed(global.abajo))
+    if (obj_mario.state == 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_spring, 0, 0))) && mj_kp(global.abajo))
     {
         audio_play_sound(snd_shell_drybones_down, 0, false)
         gran_golpe = 1
         obj_mario.vspeed = 2
     }
-    if (obj_mario.state == 2 && keyboard_check_pressed(global.arriba) && gran_golpe == 1)
+    if (obj_mario.state == 2 && mj_kp(global.arriba) && gran_golpe == 1)
     {
         gran_golpe = 0
         obj_mario.vspeed = -0.2

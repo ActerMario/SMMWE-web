@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (held == 0)
 {
     if (object_index == obj_bobomb_hold)

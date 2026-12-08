@@ -40,7 +40,7 @@ else if (other.object_index == obj_thwomp || other.object_index == obj_grrrol)
     {
         if (obj_mario.x < other.x && obj_mario.hspeed > 0)
         {
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 hspeed = -2
                 dash_atack = 0
@@ -49,7 +49,7 @@ else if (other.object_index == obj_thwomp || other.object_index == obj_grrrol)
         }
         else if (obj_mario.x > other.x && obj_mario.hspeed < 0)
         {
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 hspeed = 2
                 dash_atack = 0

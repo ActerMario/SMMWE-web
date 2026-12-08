@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Handles powerup specific projectiles, tail spinning, and statue morphing
 if (disablecontrols == 0 && (holding == 0 || (holding == 3 && global.yoshi == 2)) && skidnow == 0 && walljump == 0 && stompstyle == 0)
 {

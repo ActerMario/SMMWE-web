@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Finish Mario's kicking animation
 if (global.apariencia != 3)
     iamkicking = 0

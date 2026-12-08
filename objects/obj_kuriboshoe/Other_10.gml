@@ -15,6 +15,6 @@ with (instance_create(x, y, obj_getshoe))
     while collision_rectangle(bbox_left, (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_physicssolid, 1, 0)
         x++
 }
-with (obj_mario)
+with (mj_cual(true)) repeat (mj_cargar())
     visible = true
 instance_destroy()

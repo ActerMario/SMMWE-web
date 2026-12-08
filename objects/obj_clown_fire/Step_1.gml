@@ -1,6 +1,6 @@
 if (carga == 1)
     anim_fire_charge += 0.15
-if (inmario == 1 && carga == 0 && keyboard_check(global.lanzar_agarrar))
+if (inmario == 1 && carga == 0 && mj_k(global.lanzar_agarrar))
 {
     if (global.apariencia == 3)
         audio_play_sound(snd_NSMBU_clown_charge_start, 0, false)
@@ -14,7 +14,7 @@ if (inmario == 1)
     {
         if instance_exists(obj_mario)
         {
-            if keyboard_check(global.lanzar_agarrar)
+            if mj_k(global.lanzar_agarrar)
             {
                 if (global.apariencia == 3 && (!audio_is_playing(snd_NSMBU_clown_charge_start)) && (!audio_is_playing(snd_NSMBU_clown_charge_end)))
                     audio_play_sound(snd_NSMBU_clown_charge_end, 1, true)

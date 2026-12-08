@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Create Mario's skid smoke
 if (skidnow == 1 && global.apariencia != 0)
 {

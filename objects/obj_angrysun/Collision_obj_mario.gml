@@ -1,3 +1,4 @@
+mj_ctx_otro()
 var a, b;
 if (happy == 1 && ready == 2)
 {

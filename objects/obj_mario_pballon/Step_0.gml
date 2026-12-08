@@ -1,7 +1,7 @@
 var left, right, up, down, diff;
 if (instance_exists(obj_mario) && (collision_rectangle((bbox_left - 2), (bbox_top - 1), (bbox_right + 1), (bbox_bottom + 1), obj_muncher, 0, 0) || collision_rectangle((bbox_left - 2), (bbox_top - 1), (bbox_right + 1), (bbox_bottom + 1), obj_pinchos, 0, 0)))
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         event_user(0)
 }
 if (instance_exists(obj_mario) && global.powerup == -82)
@@ -45,14 +45,14 @@ else
     audio_stop_sound(snd_pballon_c)
 if instance_exists(obj_mario)
 {
-    if (keyboard_check(global.saltar) || keyboard_check(global.lanzar_agarrar))
+    if (mj_k(global.saltar) || mj_k(global.lanzar_agarrar))
         ready = 2
     else
         ready = 0
-    left = keyboard_check(global.izquierda)
-    right = keyboard_check(global.derecha)
-    up = keyboard_check(global.arriba)
-    down = keyboard_check(global.abajo)
+    left = mj_k(global.izquierda)
+    right = mj_k(global.derecha)
+    up = mj_k(global.arriba)
+    down = mj_k(global.abajo)
 }
 else if instance_exists(obj_player_goal_parent)
 {

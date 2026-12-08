@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Make Mario's alpha blink
 if (!instance_exists(obj_mario_transform2))
 {

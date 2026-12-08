@@ -3,7 +3,7 @@ global.bg_level = entorno[irandom_range(0, 11)]
 global.modo_noche = irandom_range(0, 1)
 if (global.apariencia == 3)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         instance_create(x, y, obj_marioU)
         instance_destroy()

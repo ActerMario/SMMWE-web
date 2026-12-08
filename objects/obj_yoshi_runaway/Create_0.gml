@@ -5,7 +5,7 @@ image_speed = 0.3
 if instance_exists(obj_mario)
 {
     direct = obj_mario.direct
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         vspeed = -4
         visible = true

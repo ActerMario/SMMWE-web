@@ -1,3 +1,4 @@
+mj_ctx_otro()
 var spd;
 if (hold == 0 && (ready == 0 || ready == 3) && other.inclown == 0 && global.powerup != -82 && (!(place_meeting(x, y, obj_solid))) && (!(place_meeting(x, y, obj_physicssolid))) && (!(place_meeting(x, y, obj_bullebill_base))) && (!(place_meeting(x, y, obj_bumper))))
 {

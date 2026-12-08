@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (global.apariencia == 3 
 and global.effect_star == 1)
 	event_user(2)

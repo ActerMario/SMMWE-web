@@ -17,11 +17,11 @@ if instance_exists(obj_mario)
                 {
                     alarm[2] = 1
                     spd_temp = (obj_mario.vspeed + 0.5)
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                         vspeed = 0
                     with (other.id)
                         alarm[0] = 2
-                    if (!keyboard_check(global.abajo))
+                    if (!mj_k(global.abajo))
                     {
                         with (obj_groundpount)
                             instance_destroy()
@@ -35,7 +35,7 @@ if instance_exists(obj_mario)
             }
             else if (object_index == obj_block_multicoin)
             {
-                if (!keyboard_check(global.abajo))
+                if (!mj_k(global.abajo))
                 {
                     with (obj_groundpount)
                         instance_destroy()

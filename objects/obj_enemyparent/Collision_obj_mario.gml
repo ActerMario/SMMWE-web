@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
 {
     if (sprite_index == spr_shell_buzzy_empty || sprite_index == spr_shell_spiny_empty || sprite_index == spr_SMB3_shell_empty || sprite_index == spr_SMB3_shell_empty_night || sprite_index == spr_SMB3_shell_spiny_empty || sprite_index == spr_SMB_shell_empty || sprite_index == spr_SMB_shell_empty_spiny)
@@ -173,7 +174,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
                 {
                     if (global.apariencia == 3)
                     {
-                        if (keyboard_check(global.saltar) || keyboard_check(global.saltar_spin))
+                        if (mj_k(global.saltar) || mj_k(global.saltar_spin))
                             scr_NSMBU_musicalscale_rebote(other, id, 1)
                         else
                             scr_NSMBU_musicalscale_minirebote(other, id, 1)

@@ -1,4 +1,4 @@
-with (obj_mario)
+with (mj_cual(true)) repeat (mj_cargar())
 {
     invincible = 0
     disablecontrols = 0

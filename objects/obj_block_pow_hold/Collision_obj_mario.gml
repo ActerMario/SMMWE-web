@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (held == 0 && inmune == 0 && bouncy == 1)
 {
     if (hspeed > 0 && (other.bbox_left + (bbox_right / 2)) < (bbox_left + (bbox_right / 2)))

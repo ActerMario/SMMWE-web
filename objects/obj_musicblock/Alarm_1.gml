@@ -8,7 +8,7 @@ if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_
         sprite_index = spr_mininotes
         image_speed = 0.5
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         with (other.id)
         {
@@ -19,9 +19,9 @@ if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_
         y--
         state = 2
         helice_fly = 0
-        if keyboard_check(global.saltar)
+        if mj_k(global.saltar)
             jumpnow = 1
-        else if (keyboard_check(global.saltar_spin) && holding == 0 && global.apariencia > 1)
+        else if (mj_k(global.saltar_spin) && holding == 0 && global.apariencia > 1)
         {
             if (global.apariencia == 3)
                 audio_play_sound(snd_NSMBU_spinjump, 0, false)

@@ -1,3 +1,5 @@
+mj_cargar()
+if (mj_congelado()) exit
 /// @description Handles Mario's physics and movements
 if (global.pp == 0)
 {
@@ -324,7 +326,7 @@ if (global.pp == 0)
     {
         if (state != 2 && disablecontrols == 0)
         {
-            if (keyboard_check(global.abajo) && (holding == 0 || holding == 3) && noisy == 0 && down_atack == 0 && dash_atack == 0 && arrow == 0)
+            if (mj_k(global.abajo) && (holding == 0 || holding == 3) && noisy == 0 && down_atack == 0 && dash_atack == 0 && arrow == 0)
             {
                 isduck = 1
                 if (global.powerup == -85 && global.yoshi == 0 && (!instance_exists(obj_shield_right)) && (!instance_exists(obj_shield_left)))
@@ -337,32 +339,32 @@ if (global.pp == 0)
                         instance_create(x, y, obj_shield_left)
                 }
             }
-            else if (keyboard_check(global.abajo) && holding == 2 && noisy == 0 && global.apariencia == 2)
+            else if (mj_k(global.abajo) && holding == 2 && noisy == 0 && global.apariencia == 2)
             {
                 isduck = 1
                 isduckhold = 1
             }
-			else if (keyboard_check(global.abajo) && ((holding == 1) && ((noisy == 0) && (global.powerup == -80))))
+			else if (mj_k(global.abajo) && ((holding == 1) && ((noisy == 0) && (global.powerup == -80))))
             {
                 isduck = 1
                 isduckhold = 1
             }
-			else if (keyboard_check(global.abajo) && (((holding == 0) || (holding == 3)) && ((noisy == 0) && ((global.apariencia == 2) || (global.powerup == -80)))))
+			else if (mj_k(global.abajo) && (((holding == 0) || (holding == 3)) && ((noisy == 0) && ((global.apariencia == 2) || (global.powerup == -80)))))
                 isduck = 1
-            else if ((!keyboard_check(global.abajo)) && (collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_solid, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_physicssolid, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_bullebill_base, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 16), bbox_right, bbox_top, obj_onewaygate_bottom, 1, 0)) && global.powerup != 0 && global.powerup != -85 && isduck == 1)
+            else if ((!mj_k(global.abajo)) && (collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_solid, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_physicssolid, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_bullebill_base, 1, 0) || collision_rectangle(bbox_left, (bbox_top - 16), bbox_right, bbox_top, obj_onewaygate_bottom, 1, 0)) && global.powerup != 0 && global.powerup != -85 && isduck == 1)
                 isduck = 1
             else
             {
                 isduck = 0
                 isduckhold = 0
             }
-            if (keyboard_check(global.arriba) && holding < 3 && noisy == 0 && global.apariencia == 2)
+            if (mj_k(global.arriba) && holding < 3 && noisy == 0 && global.apariencia == 2)
             {
                 isup = 1
                 if (holding == 2)
                     isuphold = 1
             }
-            else if (!keyboard_check(global.arriba))
+            else if (!mj_k(global.arriba))
             {
                 isup = 0
                 isuphold = 0
@@ -370,7 +372,7 @@ if (global.pp == 0)
         }
         else if (state == 2 && disablecontrols == 0)
         {
-            if ((!keyboard_check(global.abajo)) && isduck == 1 && (!(collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_solid, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_bullebill_base, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 12), bbox_right, bbox_top, obj_solidphy, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 16), bbox_right, bbox_top, obj_onewaygate_bottom, 1, 0))) && vspeed > 0)
+            if ((!mj_k(global.abajo)) && isduck == 1 && (!(collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_solid, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_bullebill_base, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 12), bbox_right, bbox_top, obj_solidphy, 1, 0))) && (!(collision_rectangle(bbox_left, (bbox_top - 16), bbox_right, bbox_top, obj_onewaygate_bottom, 1, 0))) && vspeed > 0)
             {
                 isduck = 0
                 isduckhold = 0
@@ -378,7 +380,7 @@ if (global.pp == 0)
             else if (isduck == 1 && holding == 2 && noisy == 0 && global.apariencia == 2)
                 isduckhold = 1
         }
-        if (keyboard_check_pressed(global.lanzar_agarrar) && instance_exists(obj_levelmanager) && obj_levelmanager.barrier == 0)
+        if (mj_kp(global.lanzar_agarrar) && instance_exists(obj_levelmanager) && obj_levelmanager.barrier == 0)
             alarm[10] = 1
     }
     else

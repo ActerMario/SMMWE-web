@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && (global.yoshi > 0 || other.stompstyle == 1))
 {
     with (other.id)

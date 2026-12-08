@@ -2,7 +2,7 @@ audio_stop_sound(snd_SMB_link_charge2)
 audio_play_sound(snd_SMB_link_charge2, 0, false)
 if (!instance_exists(obj_mario_transform2))
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         arrow_ready = other.ready_arrow
         visible = true

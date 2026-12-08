@@ -1,4 +1,4 @@
-if (other.bbox_bottom < ((bbox_top - vvelocidad) + 5) && other.vspeed >= 0 && (!keyboard_check(global.lanzar_agarrar)) && other.inmune == 0)
+if (other.bbox_bottom < ((bbox_top - vvelocidad) + 5) && other.vspeed >= 0 && (!mj_k(global.lanzar_agarrar)) && other.inmune == 0)
 {
     audio_stop_sound(snd_helmet_spiny)
     audio_play_sound(snd_helmet_spiny, 0, false)

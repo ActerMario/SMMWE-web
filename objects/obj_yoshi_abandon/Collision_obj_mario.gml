@@ -1,7 +1,8 @@
+mj_ctx_otro()
 var yosh;
 if (other.state == 2 && other.holding == 0 && other.vspeed > 0 && other.visible == true && global.powerup != -82 && other.bbox_bottom < ((bbox_top - vspeed) + 5))
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         x = other.x
         y = (other.y - 16)

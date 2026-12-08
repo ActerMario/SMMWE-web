@@ -2,7 +2,7 @@ if instance_exists(obj_mario)
 {
     if (obj_mario.state == 1)
     {
-        if (state == 0 && (keyboard_check(global.izquierda) || keyboard_check(global.derecha)))
+        if (state == 0 && (mj_k(global.izquierda) || mj_k(global.derecha)))
         {
             state = 1
             if (vspeed == 0)

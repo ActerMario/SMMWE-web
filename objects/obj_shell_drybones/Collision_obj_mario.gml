@@ -1,8 +1,9 @@
+mj_ctx_otro()
 if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)) && other.groundpount == 0)
 {
     if (held == 0)
     {
-        if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && other.vspeed > 0 && global.yoshi == 0 && other.state == 2 && other.holding == 0 && ((!keyboard_check(global.lanzar_agarrar)) || global.apariencia == 0))
+        if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && other.vspeed > 0 && global.yoshi == 0 && other.state == 2 && other.holding == 0 && ((!mj_k(global.lanzar_agarrar)) || global.apariencia == 0))
             event_user(1)
         else if (scr_canhold() && (!inwall))
         {
@@ -29,7 +30,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)) && other
             {
                 if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && other.vspeed > 0)
                 {
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                         event_user(1)
                     event_user(0)
                 }
@@ -58,7 +59,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)) && other
                     with (instance_create(x, y, obj_smoke))
                         sprite_index = spr_spinthump
                 }
-                with (obj_mario)
+                with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (holding == 0 && global.apariencia != 0 && global.apariencia != 3)
                         event_user(7)

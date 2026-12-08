@@ -3,7 +3,7 @@ if (hold == 2)
 {
     if (global.powerup == -82)
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             inclown = 0
         hold = 0
         raedy = 1
@@ -11,7 +11,7 @@ if (hold == 2)
     }
     if instance_exists(obj_mario)
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             vspeed = 0
             hspeed = 0
@@ -31,19 +31,19 @@ if (hold == 2)
         }
         else
             obj_mario.y = (y - 9)
-        if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && (!(collision_rectangle((obj_mario.bbox_left - 1), (obj_mario.bbox_top + 1), obj_mario.bbox_left, (obj_mario.bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle((obj_mario.bbox_left - 1), (obj_mario.bbox_top + 1), obj_mario.bbox_left, (obj_mario.bbox_bottom - 4), obj_bumper, 0, 0))))
+        if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && (!(collision_rectangle((obj_mario.bbox_left - 1), (obj_mario.bbox_top + 1), obj_mario.bbox_left, (obj_mario.bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle((obj_mario.bbox_left - 1), (obj_mario.bbox_top + 1), obj_mario.bbox_left, (obj_mario.bbox_bottom - 4), obj_bumper, 0, 0))))
         {
             knopen_xspeed[segmenten] -= 0.05
             if (knopen_xspeed[segmenten] < -3)
                 knopen_xspeed[segmenten] = -3
         }
-        else if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && (!(collision_rectangle(obj_mario.bbox_right, (obj_mario.bbox_top + 1), (obj_mario.bbox_right + 1), (obj_mario.bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle(obj_mario.bbox_right, (obj_mario.bbox_top + 1), (obj_mario.bbox_right + 1), (obj_mario.bbox_bottom - 4), obj_bumper, 0, 0))))
+        else if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && (!(collision_rectangle(obj_mario.bbox_right, (obj_mario.bbox_top + 1), (obj_mario.bbox_right + 1), (obj_mario.bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle(obj_mario.bbox_right, (obj_mario.bbox_top + 1), (obj_mario.bbox_right + 1), (obj_mario.bbox_bottom - 4), obj_bumper, 0, 0))))
         {
             knopen_xspeed[segmenten] += 0.05
             if (knopen_xspeed[segmenten] > 3)
                 knopen_xspeed[segmenten] = 3
         }
-        if (keyboard_check_pressed(global.saltar) && (!keyboard_check_pressed(global.saltar_spin)))
+        if (mj_kp(global.saltar) && (!mj_kp(global.saltar_spin)))
         {
             event_user(1)
             ready = 1
@@ -91,7 +91,7 @@ if (hold == 2)
                 obj_mario.vspeed = -4.25
             obj_mario.hspeed = knopen_xspeed[segmenten]
             audio_play_sound(scr_jump(), 0, false)
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 jumpnow = 1
                 s_hen = 1
@@ -100,7 +100,7 @@ if (hold == 2)
                 gp_limit = 8
             }
         }
-        if (keyboard_check_pressed(global.saltar_spin) && (!keyboard_check_pressed(global.saltar)) && global.apariencia > 1 && obj_mario.holding == 0 && global.yoshi == 0)
+        if (mj_kp(global.saltar_spin) && (!mj_kp(global.saltar)) && global.apariencia > 1 && obj_mario.holding == 0 && global.yoshi == 0)
         {
             event_user(1)
             ready = 1
@@ -127,7 +127,7 @@ if (hold == 2)
             else
                 obj_mario.vspeed = -3.3
             obj_mario.hspeed = knopen_xspeed[segmenten]
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 jumpnow = 1
                 s_hen = 1
@@ -140,14 +140,14 @@ if (hold == 2)
                 alarm[7] = 10
             }
         }
-        if keyboard_check_pressed(global.abajo)
+        if mj_kp(global.abajo)
         {
             event_user(1)
             ready = 1
             alarm[0] = 40
             hold = 0
             obj_mario.hspeed = knopen_xspeed[segmenten]
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 inclown = 0
         }
         m = obj_mario
@@ -161,7 +161,7 @@ if (hold == 2)
             alarm[0] = 60
             hold = 0
             obj_mario.hspeed = knopen_xspeed[segmenten]
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 inclown = 0
         }
     }

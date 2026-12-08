@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (inmario == 0 && other.inclown == 0 && ((!instance_exists(obj_kuribo_drybones)) || (instance_exists(obj_kuribo_drybones) && obj_kuribo_drybones.gran_golpe == 0)))
 {
     if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && other.vspeed > 0 && other.state == 2 && global.powerup != -82)

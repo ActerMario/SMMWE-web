@@ -44,7 +44,7 @@ else if (isduck == 0)
         firing = 0
     if (holding == 0)
     {
-        if (state < 2 && isswim == 0 && pmeter > 5 && ((direct == 1 && hspeed < 0 && keyboard_check(global.derecha)) || (direct == -1 && hspeed > 0 && keyboard_check(global.izquierda))))
+        if (state < 2 && isswim == 0 && pmeter > 5 && ((direct == 1 && hspeed < 0 && mj_k(global.derecha)) || (direct == -1 && hspeed > 0 && mj_k(global.izquierda))))
         {
             sprite_index = scr_NSMBU_skid()
             image_speed = 0
@@ -59,7 +59,7 @@ else if (isduck == 0)
                 audio_play_sound(scr_snd_skid(), 1, true)
             }
         }
-        else if (skidnow == 1 && state < 2 && direct == 1 && hspeed > 0 && keyboard_check(global.derecha))
+        else if (skidnow == 1 && state < 2 && direct == 1 && hspeed > 0 && mj_k(global.derecha))
         {
             if (sprite_index != scr_NSMBU_skid_right() && (!instance_exists(obj_mario_transform2)))
             {
@@ -82,7 +82,7 @@ else if (isduck == 0)
                 skidnow = 0
             }
         }
-        else if (skidnow == 1 && state < 2 && direct == -1 && hspeed < 0 && keyboard_check(global.izquierda))
+        else if (skidnow == 1 && state < 2 && direct == -1 && hspeed < 0 && mj_k(global.izquierda))
         {
             if (sprite_index != scr_NSMBU_skid_left() && (!instance_exists(obj_mario_transform2)))
             {
@@ -131,7 +131,7 @@ else if (isduck == 0)
             {
                 if (groundpount > 6)
                 {
-                    if keyboard_check(global.abajo)
+                    if mj_k(global.abajo)
                     {
                         sprite_index = scr_NSMBU_crouch_idle()
                         image_index = 0
@@ -201,7 +201,7 @@ else if (isduck == 0)
                     }
                     if (!instance_exists(obj_groundpount))
                     {
-                        if keyboard_check(global.abajo)
+                        if mj_k(global.abajo)
                             groundpount += 0.3
                         else
                             groundpount++
@@ -513,7 +513,7 @@ else if (isduck == 0)
                                 image_speed -= 0.05
                             else
                                 image_speed = 0.5
-                            if (keyboard_check(global.saltar) && image_index > 7 && image_index < 8)
+                            if (mj_k(global.saltar) && image_index > 7 && image_index < 8)
                             {
                                 new_swim = 1
                                 audio_play_sound(snd_NSMBU_swim2, 1, true)
@@ -881,7 +881,7 @@ else if (isduck == 0)
 			}
             else if (inclown == 0 && vspeed > 0 || collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))
             {
-                if (global.powerup == -43 && keyboard_check(global.saltar) && holding == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
+                if (global.powerup == -43 && mj_k(global.saltar) && holding == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
                 {
                     switch sprite_index
                     {
@@ -1090,7 +1090,7 @@ else if (isduck == 0)
                 sprite_index = scr_NSMBU_swim_hold()
                 image_speed = 0.5
             }
-            else if (global.powerup == -43 && keyboard_check(global.saltar) && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
+            else if (global.powerup == -43 && mj_k(global.saltar) && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
             {
                 if (sprite_index == spr_NSMBU_mario_arcon_flyhold)
                     image_speed = 0.5
@@ -1250,7 +1250,7 @@ else if (isduck == 0)
             }
             else
             {
-                if keyboard_check(global.lanzar_agarrar)
+                if mj_k(global.lanzar_agarrar)
                     image_speed = 0.6
                 else
                     image_speed = 0.5
@@ -1408,9 +1408,9 @@ else if (isduck == 1)
             image_index = 0
             crouch_temp = 1
         }
-        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && disablecontrols == 0)
+        if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && disablecontrols == 0)
             direct = 1
-        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && disablecontrols == 0)
+        else if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && disablecontrols == 0)
             direct = -1
     }
 }

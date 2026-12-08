@@ -467,3 +467,39 @@ function web_texturas_borrar() {
 }
 
 function web_recargar() { setTimeout(function () { location.reload(); }, 300); return 1; }
+
+// ---- Multijugador local ----
+// El código del juego usa "obj_mario.algo", que en HTML5 pasa por yyInst(self, other, obj_mario) y da
+// el primer Mario. Con varios jugadores se cambia por el Mario del contexto, que decide el script GML
+// mj_cual (scr_multijugador).
+var __mj_obj = -1, __mj_on = false, __mj_orig = null, __mj_dentro = false;
+function __mj_es_inst(v) { return v !== null && typeof v === "object" && typeof v.x === "number"; }
+function web_mj_instalar(obj) {
+	__mj_obj = obj;
+	if (typeof yyInst !== "function" || yyInst.__mj === true) return 1;
+	__mj_orig = yyInst;
+	var envuelta = function (a, b, c) {
+		if (__mj_on && !__mj_dentro && typeof gml_Script_mj_cual === "function") {
+			var n = -1;
+			if (typeof c === "number") n = c;
+			else if (c !== null && typeof c === "object" && !__mj_es_inst(c)) { try { n = yyGetInt32(c); } catch (e) { n = -1; } }
+			if (n === __mj_obj) {
+				var r = null;
+				__mj_dentro = true;
+				try { r = gml_Script_mj_cual(a, b, false); } catch (e) { r = null; } finally { __mj_dentro = false; }
+				if (__mj_es_inst(r)) return r;
+				if (r !== null && r !== undefined) {
+					try {
+						var rn = (typeof r === "number") ? r : yyGetInt32(r);
+						if (rn >= 100000) { var i = __mj_orig(a, b, r); if (__mj_es_inst(i)) return i; }
+					} catch (e) { }
+				}
+			}
+		}
+		return __mj_orig(a, b, c);
+	};
+	envuelta.__mj = true;
+	yyInst = envuelta;
+	return 1;
+}
+function web_mj_activo(v) { __mj_on = (v >= 0.5); return 1; }

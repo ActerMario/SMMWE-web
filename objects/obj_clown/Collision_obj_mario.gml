@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (inenemy == 1)
 {
     audio_stop_sound(snd_stomp)

@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (instance_exists(obj_mario_transform2) || instance_exists(obj_frozenmario))
     exit
 with (instance_create((x - 8), y, obj_score))

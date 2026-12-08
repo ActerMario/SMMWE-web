@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description It's a me, Mario!
 sprite_index = scr_marioidle()
 pmeter = 0

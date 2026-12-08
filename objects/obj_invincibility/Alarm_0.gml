@@ -3,7 +3,7 @@ with (obj_levelmanager)
     alarm[0] = 1
 
 //Give Mario temporary invincibility + disable flashing effects
-with (obj_mario)
+with (mj_cual(true)) repeat (mj_cargar())
 {
     isflashing = 0
     invincible = 1

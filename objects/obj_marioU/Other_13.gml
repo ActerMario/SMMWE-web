@@ -33,7 +33,7 @@ if (global.powerup == -38)
         hspeedmax -= 0.005
     else
         hspeedmax = 1
-    if (keyboard_check_pressed(global.saltar) && disablecontrols == 0)
+    if (mj_kp(global.saltar) && disablecontrols == 0)
     {
         switch swimtype
         {
@@ -62,13 +62,13 @@ if (global.powerup == -38)
         new_swim = 0
         hspeedmax = 2
     }
-    if (keyboard_check(global.izquierda) && isduck == 0 && (!keyboard_check(global.derecha)))
+    if (mj_k(global.izquierda) && isduck == 0 && (!mj_k(global.derecha)))
     {
         hspeed += -0.2
         direct = -1
         swimtype = 0
     }
-    else if (keyboard_check(global.derecha) && isduck == 0 && (!keyboard_check(global.izquierda)))
+    else if (mj_k(global.derecha) && isduck == 0 && (!mj_k(global.izquierda)))
     {
         hspeed += 0.2
         direct = 1
@@ -83,12 +83,12 @@ if (global.powerup == -38)
         if (abs(hspeed) < 0.04)
             hspeed = 0
     }
-    if keyboard_check(global.arriba)
+    if mj_k(global.arriba)
     {
         vspeed += -0.2
         swimtype = 1
     }
-    else if keyboard_check(global.abajo)
+    else if mj_k(global.abajo)
     {
         swimtype = 2
         if collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0)
@@ -105,7 +105,7 @@ if (global.powerup == -38)
         if (abs(vspeed) < 0.04)
             vspeed = 0
     }
-    if (keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
+    if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
     {
         vspeed = -2
         audio_play_sound(scr_swim(), 0, false)
@@ -141,7 +141,7 @@ else
             vspeed = 1
         if (vspeed < -1.5)
             vspeed = -1.5
-        if (keyboard_check_pressed(global.saltar) && disablecontrols == 0)
+        if (mj_kp(global.saltar) && disablecontrols == 0)
         {
             if (state < 2)
                 vspeed = -1
@@ -160,13 +160,13 @@ else
             isduckhold = 0
             new_swim = 0
         }
-        if (keyboard_check_released(global.saltar) && new_swim == 1)
+        if (mj_kr(global.saltar) && new_swim == 1)
         {
             new_swim = 0
             sprite_index = scr_NSMBU_swim()
             image_index = 8
         }
-        if (keyboard_check_pressed(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
+        if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
         {
             vspeed = -1
             audio_stop_sound(scr_swim())
@@ -188,12 +188,12 @@ else
                     event_user(0)
             }
         }
-        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && disablecontrols == 0 && (isduck == 0 || state == 2))
+        if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && disablecontrols == 0 && (isduck == 0 || state == 2))
         {
             hspeed += 0.05
             direct = 1
         }
-        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && disablecontrols == 0 && (isduck == 0 || state == 2))
+        else if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && disablecontrols == 0 && (isduck == 0 || state == 2))
         {
             hspeed -= 0.05
             direct = -1
@@ -215,19 +215,19 @@ else
             vspeed = -1
         if (vspeed > 1)
             vspeed = 1
-        if (keyboard_check_pressed(global.abajo) && disablecontrols == 0)
+        if (mj_kp(global.abajo) && disablecontrols == 0)
         {
             audio_stop_sound(scr_swim())
             audio_play_sound(scr_swim(), 0, false)
         }
-        if (keyboard_check(global.abajo) && disablecontrols == 0)
+        if (mj_k(global.abajo) && disablecontrols == 0)
             vspeed = 1
-        if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && disablecontrols == 0 && (isduck == 0 || state == 2))
+        if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && disablecontrols == 0 && (isduck == 0 || state == 2))
         {
             hspeed += 0.05
             direct = 1
         }
-        else if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && disablecontrols == 0 && (isduck == 0 || state == 2))
+        else if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && disablecontrols == 0 && (isduck == 0 || state == 2))
         {
             hspeed -= 0.05
             direct = -1
@@ -266,7 +266,7 @@ else
     }
 }
 var climb1 = collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_climb, 0, 0)
-if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (keyboard_check(global.arriba) || (keyboard_check(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
+if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (mj_k(global.arriba) || (mj_k(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
 {
     audio_stop_sound(snd_NSMBU_get_vine)
     audio_play_sound(snd_NSMBU_get_vine, 0, false)
@@ -288,7 +288,7 @@ if (instance_exists(obj_lava_water) && ((global.bg_level == "forest" && global.m
     {
         if (global.apariencia != 0 && vspeed > 0)
             instance_create(x, (obj_lava_water.y - 26), obj_splash_agua)
-        if keyboard_check(global.saltar)
+        if mj_k(global.saltar)
         {
             vspeed = -4.125
             jumpnow = 1

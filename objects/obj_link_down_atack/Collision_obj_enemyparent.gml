@@ -40,7 +40,7 @@ else if (other.object_index == obj_thwomp || other.object_index == obj_grrrol)
     audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
     with (instance_create(x, (y + 34), obj_smoke))
         sprite_index = spr_boltspark
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         vspeed = (-((4 - (2.5 * isswim))))
         event_user(1)

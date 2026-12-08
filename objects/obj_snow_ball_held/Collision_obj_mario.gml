@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (inmune == 0)
 {
     if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && other.stompstyle == 0 && global.yoshi == 0)

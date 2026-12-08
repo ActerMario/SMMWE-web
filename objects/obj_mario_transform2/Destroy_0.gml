@@ -23,7 +23,7 @@ if instance_exists(obj_levelmanager)
 }
 if instance_exists(obj_mario)
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         invincible = 0
         helice_fly = 0

@@ -291,9 +291,9 @@ if (global.condiciones == 1 && editor == 0)
 
     }
 }
-if (instance_number(obj_mario) > 1)
+if (instance_number(obj_mario) > 1 && !global.mj_activo)   // en multijugador hay uno por jugador
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         instance_destroy()
         exit

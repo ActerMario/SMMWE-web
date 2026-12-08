@@ -1,10 +1,10 @@
 audio_play_sound(snd_SMB_link_throw, 0, false)
-with (obj_mario)
+with (mj_cual(true)) repeat (mj_cargar())
     event_user(7)
 bouncy = 1
 if (collision_rectangle(bbox_left, bbox_top, bbox_right, (bbox_bottom - 8), obj_solid, 0, 0) || collision_rectangle(bbox_left, bbox_top, bbox_right, (bbox_bottom - 8), obj_bullebill_base, 0, 0) || collision_rectangle(bbox_left, bbox_top, bbox_right, (bbox_bottom - 8), obj_physicssolid, 0, 0))
     y += 16
-if keyboard_check(global.abajo)
+if mj_k(global.abajo)
 {
     if (collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_solid, 0, 0) || collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_bullebill_base, 0, 0) || collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_physicssolid, 0, 0))
     {

@@ -1,4 +1,4 @@
-if keyboard_check(global.abajo)
+if mj_k(global.abajo)
 {
     if (cont_invincible >= 50)
     {

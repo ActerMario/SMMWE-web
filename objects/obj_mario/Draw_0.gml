@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Draws Mario
 //Draw Mario
 

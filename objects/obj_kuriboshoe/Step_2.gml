@@ -45,7 +45,7 @@ if instance_exists(obj_mario)
     obj_mario.holding = 3
     if (sprite_index == spr_SMB_kuriboshoe2 || sprite_index == spr_kuriboshoe2)
     {
-        if (obj_mario.state == 2 && keyboard_check_pressed(global.abajo))
+        if (obj_mario.state == 2 && mj_kp(global.abajo))
         {
             gran_golpe = 1
             obj_mario.vspeed = 3
@@ -112,7 +112,7 @@ if instance_exists(obj_mario)
             }
             if (flying == 1)
             {
-                with (obj_mario)
+                with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (!(collision_rectangle(bbox_left, (bbox_top - 3), bbox_right, bbox_top, obj_solid, 1, 0)))
                         vspeed = -2

@@ -18,7 +18,7 @@ if (hardness < 2 && stomp != -1)
         else
             event_user(0)
     }
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         hspeed = (-((2 * direct)))
         dash_atack = 0

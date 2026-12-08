@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
 {
     if (held == 0)
@@ -78,7 +79,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                     }
                     else
                     {
-                        with (obj_mario)
+                        with (mj_cual(true)) repeat (mj_cargar())
                             event_user(1)
                         if (global.apariencia == 3)
                             scr_NSMBU_spinstomp(other, id, 1)
@@ -120,7 +121,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
             {
                 if (other.bbox_bottom < ((bbox_top - vspeed) + 5) && object_index == obj_spiny_empty && instance_exists(obj_mario))
                 {
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                         event_user(0)
                 }
                 else
@@ -131,7 +132,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                         with (instance_create(x, y, obj_smoke))
                             sprite_index = spr_spinthump
                     }
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                     {
                         if (holding == 0 && global.apariencia != 0 && global.apariencia != 3)
                             event_user(7)

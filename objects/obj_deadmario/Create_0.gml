@@ -1,3 +1,5 @@
+// Multijugador: si quedan otros Marios vivos no se reinicia el nivel (el jugador reaparece)
+if (mj_muerte()) { instance_destroy(id, false); exit }
 sprite_index = scr_mariodead()
 image_speed = 0
 dead_lava = 0

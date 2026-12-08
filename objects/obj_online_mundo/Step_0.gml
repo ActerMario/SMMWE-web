@@ -181,9 +181,33 @@ if (pantalla == "mj_niveles")
         for (var i = 0; i < array_length(_lista); i++)
             if dentro(mx, my, card_x, 56 + i * card_paso - mj_scroll, 252, 51)
             {
-                // Todavía no se juega: falta la partida con varios jugadores
-                audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
-                mj_aviso_t = current_time + 1500
+                if (req_datos != -1) exit
+                var _jug = []
+                for (var k = 0; k < 4; k++)
+                    if (mj_slots[k].pad >= 0) array_push(_jug, { pad: mj_slots[k].pad, pj: mj_slots[k].pj })
+                if (array_length(_jug) < 2)
+                {
+                    audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+                    exit
+                }
+                audio_play_sound(snd_aceptar, 0, false)
+                if (mj_tab == 0)
+                {
+                    // Nivel mundial: se descarga como al pulsar Jugar y empieza al llegar (Other_62)
+                    sel = _lista[i]
+                    mj_pend_jug = _jug
+                    accion_datos = "jugar"
+                    reintentos_datos = 0
+                    req_datos = online_request("GET", "/api/levels/" + sel.code + "/data?play=1", undefined)
+                }
+                else
+                {
+                    mj_empezar(_jug)
+                    global.nm_play = 0
+                    global.levelguardabot = _lista[i]
+                    global.level_g = 1
+                    room_goto(rm_guardabot_play)
+                }
                 exit
             }
     exit
@@ -480,6 +504,7 @@ if (pantalla == "detalle" && is_struct(sel))
     if (req_datos == -1 && dentro(mx, my, dx + 167, dy + 139, 81, 22))
     {
         audio_play_sound(snd_aceptar, 0, false)
+        mj_pend_jug = undefined
         accion_datos = "jugar"
         req_datos = online_request("GET", "/api/levels/" + sel.code + "/data?play=1", undefined)
         exit

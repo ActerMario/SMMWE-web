@@ -117,7 +117,7 @@ else if (gravity == 0)
         {
             if (obj_mario.state < 2)
             {
-                with (obj_mario)
+                with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (global.apariencia == 3)
                         audio_play_sound(snd_NSMBU_stun, 0, false)

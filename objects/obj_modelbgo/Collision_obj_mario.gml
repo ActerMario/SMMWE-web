@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (object_index != obj_modelbgo_dec && place_meeting(x, y, other) && image_index != 39 && image_index != 42)
 {
     with (other.id)

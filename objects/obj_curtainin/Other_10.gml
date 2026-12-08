@@ -9,7 +9,7 @@ if (scale > 300)
 {
     if instance_exists(obj_mario)
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             disablecontrols = 0
     }
     instance_destroy()

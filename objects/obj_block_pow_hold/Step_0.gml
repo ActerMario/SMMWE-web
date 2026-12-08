@@ -8,7 +8,7 @@ if instance_exists(obj_mario)
     {
         explode = 1
         event_user(6)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             jumpnow = 2
             state = 2
@@ -35,7 +35,7 @@ if (collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, (bbox_top + 6), o
     obj_mario.y = ceil((bbox_top - (31 - vspeed)))
     obj_mario.gravity = 0
     obj_mario.vspeed = 0
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
         event_user(15)
 }
 col_estalactita = collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_icicle, 1, 0)

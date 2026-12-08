@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (ready == 0)
 {
     if (global.apariencia < 2)
@@ -13,7 +14,7 @@ if ((other.y + 16) < (y - 12))
 {
     with (other.id)
         event_user(1)
-    if (keyboard_check(global.saltar) || keyboard_check(global.saltar_spin))
+    if (mj_k(global.saltar) || mj_k(global.saltar_spin))
     {
         if (global.apariencia < 2)
         {

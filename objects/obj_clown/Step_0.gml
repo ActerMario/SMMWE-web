@@ -5,7 +5,7 @@ if (inmario == 1)
         inmario = 2
         hspeed = 0
         alarm[1] = 40
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             inclown = 0
     }
     depth = -12
@@ -25,7 +25,7 @@ if (inmario == 1)
     }
     if instance_exists(obj_mario)
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             vspeed = 0
             hspeed = 0
@@ -38,7 +38,7 @@ if (inmario == 1)
         obj_mario.x = x
         obj_mario.y = (y - 38)
         obj_mario.direct = direct
-        if (keyboard_check(global.izquierda) && (!keyboard_check(global.derecha)) && enablecontrol == 1 && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_bumper, 0, 0))))
+        if (mj_k(global.izquierda) && (!mj_k(global.derecha)) && enablecontrol == 1 && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_bumper, 0, 0))))
         {
             hspeed -= 0.05
             if (hspeed < -1)
@@ -46,7 +46,7 @@ if (inmario == 1)
             gravity = 0
             direct = -1
         }
-        else if (keyboard_check(global.derecha) && (!keyboard_check(global.izquierda)) && enablecontrol == 1 && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_bumper, 0, 0))))
+        else if (mj_k(global.derecha) && (!mj_k(global.izquierda)) && enablecontrol == 1 && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_solid, 0, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_bumper, 0, 0))))
         {
             hspeed += 0.05
             if (hspeed > 1)
@@ -63,24 +63,24 @@ if (inmario == 1)
             if (abs(hspeed) < 0.05)
                 hspeed = 0
         }
-        if (keyboard_check(global.arriba) && (!keyboard_check(global.abajo)) && enablecontrol == 1)
+        if (mj_k(global.arriba) && (!mj_k(global.abajo)) && enablecontrol == 1)
         {
             vspeed -= 0.05
             if (vspeed < -1)
                 vspeed = -1
         }
-        else if (keyboard_check(global.abajo) && (!keyboard_check(global.arriba)) && enablecontrol == 1 && gravity != 0 && vspeed != 0)
+        else if (mj_k(global.abajo) && (!mj_k(global.arriba)) && enablecontrol == 1 && gravity != 0 && vspeed != 0)
         {
             vspeed += 0.05
             if (vspeed > 1)
                 vspeed = 1
         }
-        if (keyboard_check_pressed(global.saltar) || (keyboard_check_pressed(global.saltar_spin) && global.apariencia != 2))
+        if (mj_kp(global.saltar) || (mj_kp(global.saltar_spin) && global.apariencia != 2))
         {
             inmario = 2
             hspeed = 0
             alarm[1] = 40
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 if (global.bg_level == "underwater" || (global.modo_noche == 1 && global.bg_level == "sky") || (instance_exists(obj_lava_water) && (y + 16) > obj_lava_water.y && global.bg_level == "forest" && global.modo_noche == 0))
                     vspeed = -2
@@ -94,12 +94,12 @@ if (inmario == 1)
                 gp_limit = 8
             }
         }
-        else if (keyboard_check_pressed(global.saltar_spin) && (global.apariencia == 2 || global.apariencia == 3))
+        else if (mj_kp(global.saltar_spin) && (global.apariencia == 2 || global.apariencia == 3))
         {
             inmario = 2
             hspeed = 0
             alarm[1] = 40
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
             {
                 if (global.bg_level == "underwater" || (global.modo_noche == 1 && global.bg_level == "sky") || (instance_exists(obj_lava_water) && (y + 16) > obj_lava_water.y && global.bg_level == "forest" && global.modo_noche == 0))
                     vspeed = -2
@@ -116,9 +116,9 @@ if (inmario == 1)
                 inclown = 0
             }
         }
-        if (global.powerup == -85 && (!instance_exists(obj_link_bomb)) && object_index != obj_clown_fire && keyboard_check(global.lanzar_agarrar))
+        if (global.powerup == -85 && (!instance_exists(obj_link_bomb)) && object_index != obj_clown_fire && mj_k(global.lanzar_agarrar))
         {
-            if keyboard_check_pressed(global.abajo)
+            if mj_kp(global.abajo)
             {
                 audio_play_sound(snd_SMB_link_throw, 0, false)
                 sprite_index = s_clown_link

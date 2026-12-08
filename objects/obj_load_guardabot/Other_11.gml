@@ -314,7 +314,7 @@ if (global.levelguardabot != "")
             if (global.apariencia == 3)
             {
                 mario_u = obj_marioU
-                with (obj_mario)
+                with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (object_index != obj_marioU)
                     {

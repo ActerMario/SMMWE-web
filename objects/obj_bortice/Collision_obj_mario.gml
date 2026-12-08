@@ -1,3 +1,4 @@
+mj_ctx_otro()
 with (other.id)
 {
     stompstyle = 0
@@ -24,7 +25,7 @@ else if (salto == 0)
             other.vspeed = -2.2
     }
 }
-if ((keyboard_check_pressed(global.saltar) || keyboard_check_pressed(global.saltar_spin)) && other.y <= (y - 84))
+if ((mj_kp(global.saltar) || mj_kp(global.saltar_spin)) && other.y <= (y - 84))
 {
     salto = 1
     with (other.id)

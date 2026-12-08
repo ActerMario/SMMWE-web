@@ -1,4 +1,4 @@
-if (instance_exists(obj_mario) && keyboard_check(global.abajo))
+if (instance_exists(obj_mario) && mj_k(global.abajo))
 {
     obj_mario.hspeed = hspeed
     obj_mario.direct = direct
@@ -23,10 +23,10 @@ if (type == 0)
 }
 else
 {
-    if (keyboard_check_pressed(global.saltar) && obj_mario.state < 2)
+    if (mj_kp(global.saltar) && obj_mario.state < 2)
     {
         audio_play_sound(snd_jump, 0, false)
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
         {
             vspeed = -3
             state = 2
@@ -72,7 +72,7 @@ if ((hspeed > 0 && collision_rectangle(bbox_right, (bbox_top + 4), ((bbox_right 
     else
         instance_destroy()
 }
-if keyboard_check_pressed(global.saltar) && (obj_mario.jumpnow == 0)
+if mj_kp(global.saltar) && (obj_mario.jumpnow == 0)
 {
 	audio_play_sound(scr_jump(), 0, false)
 	with obj_mario {

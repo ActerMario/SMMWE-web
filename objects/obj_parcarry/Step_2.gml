@@ -30,7 +30,7 @@ if held
             if ((global.bg_level == "underwater") || (((global.bg_level == "castle") && (global.modo_noche == 1)) || (instance_exists(obj_lava_water) && ((y >= (obj_lava_water.y + 16)) && ((global.bg_level == "forest") && (global.modo_noche == 0))))))
             {
                 obj_mario.vspeed = -1
-                if (keyboard_check(global.abajo) && (!collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_top, obj_bumper, 1, 0)))
+                if (mj_k(global.abajo) && (!collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_top, obj_bumper, 1, 0)))
                 {
                     obj_mario.vspeed = 0.5
                     if (vspeed > 0.5)

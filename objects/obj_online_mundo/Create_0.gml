@@ -496,6 +496,7 @@ mj_txt = {
 }
 mj_slots = []
 mj_ejes = array_create(16, 0)
+mj_pend_jug = undefined   // jugadores de la partida que empieza cuando llegue el nivel mundial
 mj_reset_sala = function() {
     mj_slots = []
     for (var k = 0; k < 4; k++) mj_slots[k] = { pad: -1, pj: k }
@@ -533,7 +534,6 @@ mj_pj_libre = function(_desde, _dir, _yo) {
 
 // Mandos: cada uno que se conecta ocupa el primer hueco libre; con las flechas (o el stick)
 // cambia de personaje
-#macro MJ_TECLADO 99
 mj_sala_step = function() {
     // Teclado: con cualquier tecla entra en el primer hueco libre (Jugador 1 si está libre,
     // si no el 2, etc.) y cambia de personaje con izquierda/derecha

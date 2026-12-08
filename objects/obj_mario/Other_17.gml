@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Make Mario kick something
 
 //Mario is now kicking

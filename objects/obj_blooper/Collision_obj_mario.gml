@@ -1,3 +1,4 @@
+mj_ctx_otro()
 if (global.bg_level == "underwater")
 {
     with (other.id)

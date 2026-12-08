@@ -28,7 +28,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
             {
                 if (obj_mario.state < 2)
                 {
-                    with (obj_mario)
+                    with (mj_cual(true)) repeat (mj_cargar())
                     {
                         if (global.apariencia == 3)
                             audio_play_sound(snd_NSMBU_stun, 0, false)

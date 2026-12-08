@@ -66,7 +66,7 @@ if instance_exists(obj_mario)
     if (obj_mario.link_transform == 0)
         obj_mario.image_speed = 0
     obj_mario.visible = false
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         disablecontrols = 1
         invincible = 1

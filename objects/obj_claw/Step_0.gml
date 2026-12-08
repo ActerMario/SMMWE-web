@@ -150,7 +150,7 @@ x = knopen_x[segmenten]
 y = knopen_y[segmenten]
 if (hold == 2 && instance_exists(obj_mario))
 {
-    with (obj_mario)
+    with (mj_cual(true)) repeat (mj_cargar())
     {
         vspeed = 0
         hspeed = 0
@@ -215,7 +215,7 @@ if (hold == 2 && instance_exists(obj_mario))
             ready = 1
             alarm[0] = 40
             hold = 0
-            with (obj_mario)
+            with (mj_cual(true)) repeat (mj_cargar())
                 inclown = 0
         }
     }

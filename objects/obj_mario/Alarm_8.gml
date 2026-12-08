@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Create Mario's second spin jump projectile
 if (holding == 0)
 {

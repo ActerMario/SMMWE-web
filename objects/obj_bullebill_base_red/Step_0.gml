@@ -20,12 +20,12 @@ if (instance_exists(obj_mario) && place_meeting(x, y, obj_mario) && (obj_mario.y
 {
     if (obj_mario.x > (x + 8))
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             x++
     }
     else
     {
-        with (obj_mario)
+        with (mj_cual(true)) repeat (mj_cargar())
             x--
     }
 }
