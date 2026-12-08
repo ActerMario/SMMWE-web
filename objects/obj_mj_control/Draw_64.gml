@@ -45,12 +45,6 @@ if (global.mp_red && global.mp_salir_t > current_time)
 	draw_set_halign(fa_left); draw_set_valign(fa_top)
 }
 // Rayas negras entre las vistas de la pantalla dividida
-if (!split) exit
-draw_set_colour(c_black)
-draw_rectangle(_gw / 2 - 1, 0, _gw / 2 + 1, _gh, false)
-if (array_length(global.mj_jug) > 2) draw_rectangle(0, _gh / 2 - 1, _gw, _gh / 2 + 1, false)
-draw_set_colour(c_white)
-
 // En red: los jugadores que no salen en tu pantalla, en el borde con un círculo blanco con el borde de
 // su color, su cara y una flechita hacia donde están
 if (global.mp_red && !instance_exists(obj_mariostart))
@@ -81,3 +75,8 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 	}
 	draw_set_colour(c_white)
 }
+if (!split) exit
+draw_set_colour(c_black)
+draw_rectangle(_gw / 2 - 1, 0, _gw / 2 + 1, _gh, false)
+if (array_length(global.mj_jug) > 2) draw_rectangle(0, _gh / 2 - 1, _gw, _gh / 2 + 1, false)
+draw_set_colour(c_white)

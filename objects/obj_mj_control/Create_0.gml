@@ -9,7 +9,7 @@ split_cams = []      // cámaras de las vistas 1..3 (la 0 es la del juego)
 split_borde = [0, 0]
 muertes = []          // animaciones de muerte de los jugadores que reaparecen
 // En red: al dibujar, la cámara se desplaza hasta tu personaje y luego vuelve (la lógica no lo nota)
-vista_off_x = 0
+vista_off_x = -1
 vista_off_y = 0
 vista_cambiada = false
 vista_x = 0

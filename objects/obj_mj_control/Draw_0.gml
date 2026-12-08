@@ -11,7 +11,8 @@ if (global.mp_red && _t_cuenta < MP_CUENTA && instance_exists(obj_mario))
 	with (obj_mario) if (visible) { _bx = max(_bx, bbox_right); _by1 = min(_by1, bbox_top); _by2 = max(_by2, bbox_bottom) }
 	if (_bx > -100000)
 	{
-		_bx += 6
+		// Fija desde que empieza la cuenta atrás (antes, delante del que va más adelantado)
+		_bx = (global.mp_cuenta >= 0) ? global.mp_barrera : _bx + 6
 		var _ty = _by1 - 20, _cx0 = camera_get_view_x(view_get_camera(0))
 		draw_set_colour(make_colour_rgb(255, 214, 0))
 		for (var _dx = _bx - 4; _dx > _cx0 - 8; _dx -= 10) draw_rectangle(_dx - 5, _ty, _dx, _ty + 1, false)

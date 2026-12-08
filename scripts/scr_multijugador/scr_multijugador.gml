@@ -380,6 +380,7 @@ function mp_mi_mario() {
 #macro MP_CUENTA 180      // fotogramas de la cuenta atrás (3, 2, 1) antes de poder moverse
 
 function mp_init() {
+	global.mp_barrera = 0
 	global.mp_red = false        // jugando un nivel en red ahora mismo
 	global.mp_corriendo = false  // ya se cuentan fotogramas (desde que empieza el nivel)
 	global.mp_sala = undefined   // última información de la sala (del servidor)
@@ -530,8 +531,15 @@ function mp_actualizar_entrada() {
 		global.mj_in[j].c = _b
 	}
 	// Cuenta atrás al empezar (cuando acaba la presentación): hasta entonces nadie se mueve
-	if (global.mp_cuenta < 0 && instance_exists(obj_mario) && !instance_exists(obj_mariostart)) global.mp_cuenta = _f
-	if (global.mp_cuenta < 0 || _f < global.mp_cuenta + MP_CUENTA)
+	// (durante la cuenta atrás uno se puede mover, pero no pasar la barrera: obj_mj_control)
+	if (global.mp_cuenta < 0 && instance_exists(obj_mario) && !instance_exists(obj_mariostart))
+	{
+		global.mp_cuenta = _f
+		var _bx = -100000
+		with (obj_mario) _bx = max(_bx, bbox_right)
+		global.mp_barrera = _bx + 6
+	}
+	if (global.mp_cuenta < 0)
 		for (var j = 0; j < array_length(global.mj_jug); j++) global.mj_in[j].c = 0
 	// Cada segundo se compara una "suma" del estado con los demás para detectar desincronizaciones
 	if (_f mod 60 == 0)

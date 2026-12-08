@@ -14,6 +14,13 @@ for (var i = array_length(muertes) - 1; i >= 0; i--)
 }
 if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
 if (instance_exists(obj_player_goal_parent) && global.mp_red) mp_fin_nivel()
+// En red, durante la cuenta atrás nadie pasa de la barrera de salida
+if (global.mp_red && global.mp_cuenta >= 0 && web_mp_frame() < global.mp_cuenta + MP_CUENTA)
+	with (obj_mario) if (bbox_right > global.mp_barrera)
+	{
+		x -= bbox_right - global.mp_barrera
+		if (hspeed > 0) hspeed = 0
+	}
 // En red no se divide: cada uno ve a su personaje y a los demás con un indicador en el borde
 if (global.mp_red)
 {
