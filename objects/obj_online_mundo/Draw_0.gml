@@ -168,7 +168,7 @@ if (pantalla == "mj_niveles")
         for (var byy = -48; byy < 264; byy += 48)
             draw_sprite_ext(bg_leaderboards, 0, cx + bxx + dlx, cy + byy + dly, 1, 1, 0, c_white, 0.5)
     // Lista de niveles (por debajo de la cabecera y las pestañas)
-    var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
+    var _lista = mj_lista()
     if (array_length(mj_hov_n) != array_length(_lista)) mj_hov_n = array_create(array_length(_lista), 0)
     for (var i = 0; i < array_length(_lista); i++)
     {
@@ -242,25 +242,28 @@ if (pantalla == "mj_niveles")
         _fy++
     }
 
-    // Barra de abajo, semitransparente: debajo se vuelve a pintar el fondo (recortado a la barra)
-    // para que no se vean las tarjetas que pasan por detrás
-    draw_set_colour(mj_naranja)
-    draw_rectangle(cx, cy + 188, cx + 384, cy + 216, false)
-    var _bw = sprite_get_width(bg_leaderboards), _bh = sprite_get_height(bg_leaderboards)
-    for (var bxx = -32; bxx < 416; bxx += 32)
-        for (var byy = -48; byy < 264; byy += 48)
-        {
-            var _ty = cy + byy + dly, _corte = max(0, cy + 188 - _ty)
-            if (_corte < _bh)
-                draw_sprite_part_ext(bg_leaderboards, 0, 0, _corte, _bw, _bh - _corte, cx + bxx + dlx, _ty + _corte, 1, 1, c_white, 0.5)
-        }
+    // Barra de abajo semitransparente: se ven las tarjetas que pasan por detrás
     draw_set_colour(mj_marron)
-    draw_set_alpha(0.75)
+    draw_set_alpha(0.6)
     draw_rectangle(cx, cy + 188, cx + 384, cy + 216, false)
     draw_set_alpha(1)
     draw_sprite(spr_back_button_white, 0, cx + 5, cy + 190)
+    // Buscador
+    draw_sprite(spr_sid_inputs, 0, cx + 34, cy + 193)
+    draw_set_halign(fa_left); draw_set_valign(fa_middle)
+    var _cur = (foco == "mj_busca" && (current_time div 500) mod 2 == 0) ? "|" : ""
+    if (mj_busca == "" && foco != "mj_busca")
+    {
+        draw_set_colour(make_colour_rgb(150, 150, 150))
+        draw_text(cx + 38, cy + 201, mj_txt.buscar)
+    }
+    else
+    {
+        draw_set_colour(c_black)
+        draw_text(cx + 38, cy + 201, recortar(mj_busca, 132) + _cur)
+    }
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
-    draw_text(cx + 193, cy + 200, (obj_persistent.modo_android == 1) ? mj_txt.ayuda_nivel_pan : mj_txt.ayuda_nivel)
+    draw_text(cx + 282, cy + 201, (obj_persistent.modo_android == 1) ? mj_txt.ayuda_nivel_pan : mj_txt.ayuda_nivel)
 
     // Cabecera y pestañas encima de la lista: franja marrón con la pestaña elegida unida al fondo
     mj_cabecera(cx, cy, mx, my, mj_txt.niveles_t, false, mj_cabezas())

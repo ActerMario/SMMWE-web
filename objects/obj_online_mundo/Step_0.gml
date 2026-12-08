@@ -46,6 +46,7 @@ if (foco != "")
     keyboard_string = _t
     if (foco == "nombre") f_nombre = _t
     else if (foco == "creador") f_creador = _t
+    else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
     else id_texto = string_upper(_t)
 }
 
@@ -152,13 +153,26 @@ if (pantalla == "mj_local")
 if (pantalla == "mj_niveles")
 {
     mj_sala_step()
+    // Buscador: Escape o Enter dejan de escribir; en los mundiales se busca al dejar de escribir
+    if (foco == "mj_busca" && (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(vk_enter)))
+    {
+        foco = ""
+        if (mj_tab == 0 && mj_busca != mj_busca_env) mj_pedir_mundo()
+        exit
+    }
+    if (mj_tab == 0 && mj_busca != mj_busca_env && current_time - mj_busca_t > 700) mj_pedir_mundo()
+    if (clic)
+    {
+        if dentro(mx, my, 34, 193, 146, 18) { foco = "mj_busca"; keyboard_string = mj_busca; exit }
+        foco = ""
+    }
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 190, 23, 23)))
     {
         audio_play_sound(snd_back, 0, false)
         fundido(function() { pantalla = "mj_local"; mj_hover = "" })
         exit
     }
-    var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
+    var _lista = mj_lista()
     var _max = max(0, array_length(_lista) * card_paso - 132)
     var _rueda = mouse_wheel_down() - mouse_wheel_up()
     if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)

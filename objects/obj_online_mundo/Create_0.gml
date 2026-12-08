@@ -486,6 +486,7 @@ mj_txt = {
     mundiales: tr("Niveles Mundiales", "Course World", "Níveis Mundiais", "Livelli Mondiali", "世界关卡"),
     guardabot: tr("Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人"),
     nivel_guardado: tr("Nivel guardado", "Saved course", "Nível salvo", "Livello salvato", "已保存的关卡"),
+    buscar: tr("Buscar nivel...", "Search course...", "Procurar nível...", "Cerca livello...", "搜索关卡..."),
     ayuda_nivel: tr("Elige el nivel con el ratón", "Choose the course with the mouse", "Escolha o nível com o mouse", "Scegli il livello con il mouse", "用鼠标选择关卡"),
     // En el móvil la pantalla táctil hace de teclado
     pantalla: tr("Pantalla", "Screen", "Tela", "Schermo", "屏幕"),
@@ -541,7 +542,7 @@ mj_sala_step = function() {
     for (var k = 0; k < 4; k++) if (mj_slots[k].pad == MJ_TECLADO) _kb = k
     if (_kb < 0)
     {
-        if (keyboard_check_pressed(vk_anykey) && !keyboard_check_pressed(vk_escape) && !keyboard_check_pressed(vk_enter))
+        if (foco == "" && keyboard_check_pressed(vk_anykey) && !keyboard_check_pressed(vk_escape) && !keyboard_check_pressed(vk_enter))
         {
             for (var k = 0; k < 4; k++) if (mj_slots[k].pad < 0) { _kb = k; break }
             if (_kb >= 0)
@@ -583,7 +584,7 @@ mj_sala_step = function() {
     }
     else if (_kb >= 0)
     {
-        var _hk = (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
+        var _hk = (foco != "") ? 0 : (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
         if (_hk != 0)
         {
             mj_slots[_kb].pj = mj_pj_libre((mj_slots[_kb].pj + _hk + 4) mod 4, _hk, _kb)
@@ -641,6 +642,18 @@ mj_start_mando = function() {
 mj_tab = 0
 mj_mundo = []
 mj_locales = []
+mj_busca = ""         // buscador de la elección de nivel
+mj_busca_t = 0        // cuándo se escribió por última vez (se busca al dejar de escribir)
+mj_busca_env = ""     // lo último que se buscó en el servidor
+// Lista que se enseña: los mundiales ya vienen buscados del servidor; los de Guardabot se filtran aquí
+mj_lista = function() {
+    if (mj_tab == 0) return mj_mundo
+    if (mj_busca == "") return mj_locales
+    var _r = [], _b = string_lower(mj_busca)
+    for (var i = 0; i < array_length(mj_locales); i++)
+        if (string_pos(_b, string_lower(mj_locales[i])) > 0) array_push(_r, mj_locales[i])
+    return _r
+}
 mj_scroll = 0
 mj_hov_n = []
 mj_cargando = false
@@ -650,7 +663,8 @@ mj_pedir_mundo = function() {
     mj_cargando = true
     mj_msg = ""
     mj_mundo = []
-    req_mj = online_request("GET", "/api/levels?page=0&size=20&sort=popular", undefined)
+    mj_busca_env = mj_busca
+    req_mj = online_request("GET", "/api/levels?page=0&size=20&sort=popular" + ((mj_busca != "") ? "&q=" + url_enc(mj_busca) : ""), undefined)
 }
 mj_leer_locales = function() {
     mj_locales = []

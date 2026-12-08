@@ -7,7 +7,8 @@ with (obj_mario)
 {
 	if (!visible || !variable_instance_exists(id, "mj_j")) continue
 	var _pj = global.mj_jug[mj_j].pj
-	var _ty = bbox_top - 4
+	// Por encima del dibujo (la máscara es más baja que el sprite, sobre todo de grande)
+	var _ty = min(bbox_top, y - sprite_get_yoffset(sprite_index) * abs(image_yscale)) - 3
 	draw_set_colour(c_black)
 	draw_text(x + 1, _ty + 1, "J" + string(mj_j + 1))
 	draw_set_colour(_cols[_pj])
