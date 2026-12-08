@@ -79,6 +79,7 @@ if (pantalla == "hub")
         if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
         else if dentro(mx, my, 54, 49, 128, 38) _hh = "explorar"
         else if dentro(mx, my, 191, 49, 128, 38) _hh = "clasif"
+        else if dentro(mx, my, 54, 148, 128, 38) _hh = "multi"
         else if dentro(mx, my, 191, 148, 128, 38) _hh = "sinfin"
     }
     if (_hh != hub_hover && _hh != "")
@@ -96,8 +97,8 @@ if (pantalla == "hub")
         fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
         exit
     }
-    // Juego Local: no está disponible (como en 3.5.1, suena que no se puede)
-    if dentro(mx, my, 54, 148, 128, 38) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
+    // Multijugador (1.2.0; en 3.5.1 aquí estaba Juego Local, sin usar)
+    if dentro(mx, my, 54, 148, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
     if dentro(mx, my, 191, 148, 128, 38)
     {
         // Desafío de Mario Sin Fin (hace falta sesión para guardar el récord)
@@ -110,6 +111,44 @@ if (pantalla == "hub")
         audio_play_sound(snd_aceptar, 0, false)
         fundido(function() { pantalla = "sinfin"; instance_create_depth(0, 0, depth - 1, obj_sinfin) })
         exit
+    }
+    exit
+}
+
+// --- Multijugador (de momento solo el menú) ---
+if (pantalla == "multi" || pantalla == "red")
+{
+    var _atras = keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23))
+    if (_atras)
+    {
+        audio_play_sound(snd_back, 0, false)
+        if (pantalla == "red") fundido(function() { pantalla = "multi" })
+        else fundido(function() { pantalla = "hub" })
+        exit
+    }
+    var _bs = mj_botones(), _hh = "", _accion = ""
+    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
+    for (var i = 0; i < array_length(_bs); i++)
+        if dentro(mx, my, _bs[i][0], _bs[i][1], 112, 22) { _hh = _bs[i][2]; _accion = _bs[i][2] }
+    if (_hh != mj_hover && _hh != "")
+    {
+        audio_stop_sound(snd_panel_right_move)
+        audio_play_sound(snd_panel_right_move, 0, false)
+    }
+    mj_hover = _hh
+    if (!clic) exit
+    if (_hh == "menu") { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if (_accion == "red")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        fundido(function() { pantalla = "red" })
+        exit
+    }
+    if (_accion != "")
+    {
+        // Todavía no funciona
+        audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+        mj_aviso_t = current_time + 1500
     }
     exit
 }

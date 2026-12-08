@@ -45,20 +45,118 @@ if (pantalla == "hub")
     if (dentro(mx, my, 361, 4, 21, 22) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 361, cy + 4, 21, 22)
 
     var bx = [54, 191, 54, 191], by = [49, 49, 148, 148]   // medidas sobre 3.5.1
-    var lab = [txt.explorar, txt.clasificaciones, txt.local, txt.sinfin]
+    var lab = [txt.explorar, txt.clasificaciones, mj.titulo, txt.sinfin]
     for (var i = 0; i < 4; i++)
     {
-        var col = (i == 2) ? make_colour_rgb(140, 140, 140) : c_white
-        var hov = (i != 2 && dentro(mx, my, bx[i], by[i], 128, 38) && !instance_exists(obj_edit_menu))
+        var col = c_white
+        var hov = (dentro(mx, my, bx[i], by[i], 128, 38) && !instance_exists(obj_edit_menu))
         draw_sprite_ext(spr_nm_buttons_big, i, cx + bx[i], cy + by[i], 0.5, 0.5, 0, col, 1)
         if (hov) esquinas(cx + bx[i], cy + by[i], 128, 38)
         draw_set_halign(fa_center); draw_set_valign(fa_middle)
-        draw_set_color((i == 2) ? make_colour_rgb(150, 120, 80) : c_white)
+        draw_set_color(c_white)
         draw_text(cx + bx[i] + 64, cy + by[i] + 28, lab[i])
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top)
     draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 108)
     draw_set_color(c_white)
+    exit
+}
+
+// ================= MULTIJUGADOR =================
+if (pantalla == "multi" || pantalla == "red")
+{
+    var _red = (pantalla == "red")
+    mj_cabecera(cx, cy, mx, my, _red ? mj.red_titulo : mj.titulo)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    draw_text(cx + 120, cy + 43, _red ? mj.mundial : mj.local_t)
+    draw_text(cx + 264, cy + 43, _red ? mj.amigos : mj.red_t)
+    var _salto = abs(sin(t * 4)) * 4
+    if (!_red)
+    {
+        // Local: un ordenador con los cuatro jugadores alrededor
+        mj_monitor(cx + 120, cy + 70, 44, 30)
+        mj_pj(2, cx + 70, cy + 110, "idle", 1)
+        mj_pj(0, cx + 86, cy + 110 - _salto, "jump", 1)
+        mj_pj(1, cx + 154, cy + 110, "idle", -1)
+        mj_pj(3, cx + 170, cy + 110, "idle", -1)
+        draw_set_colour(mj_marron)
+        draw_rectangle(cx + 60, cy + 110, cx + 180, cy + 111, false)
+        // En red: varios ordenadores conectados
+        mj_wifi(cx + 264, cy + 76, 22, mj_marron)
+        var _px = [222, 250, 278, 306]
+        for (var i = 0; i < 4; i++)
+        {
+            mj_puntos(cx + 264, cy + 80, cx + _px[i], cy + 104)
+            mj_monitor(cx + _px[i], cy + 104, 22, 14)
+        }
+        for (var i = 0; i < 4; i++)
+            mj_pj(i, cx + _px[i], cy + 140, "idle", (i < 2) ? 1 : -1)
+    }
+    else
+    {
+        // Cooperativo: los cuatro juntos alrededor de la meta
+        mj_bandera(cx + 120, cy + 90)
+        mj_pj(2, cx + 90, cy + 90, "idle", 1)
+        mj_pj(0, cx + 106, cy + 90 - _salto, "jump", 1)
+        mj_pj(1, cx + 136, cy + 90, "idle", -1)
+        mj_pj(3, cx + 152, cy + 90, "idle", -1)
+        // Competitivo: carrera hacia la meta
+        mj_bandera(cx + 152, cy + 159)
+        mj_pj(3, cx + 84, cy + 159, "walk", 1)
+        mj_pj(2, cx + 107, cy + 145 - _salto, "jump", 1)
+        mj_pj(1, cx + 121, cy + 159, "walk", 1)
+        mj_pj(0, cx + 134, cy + 159, "walk", 1)
+        // Salas con amigos: un ordenador que reparte a otros tres
+        mj_wifi(cx + 264, cy + 60, 14, mj_marron)
+        mj_monitor(cx + 264, cy + 63, 32, 18)
+        var _sx = [232, 264, 296]
+        for (var i = 0; i < 3; i++)
+        {
+            mj_puntos(cx + 264, cy + 86, cx + _sx[i], cy + 137)
+            mj_monitor(cx + _sx[i], cy + 137, 22, 12)
+        }
+    }
+    // Botones amarillos
+    var _bs = mj_botones()
+    for (var i = 0; i < array_length(_bs); i++)
+    {
+        var _b = _bs[i]
+        draw_sprite(spr_bt_parent, 0, cx + _b[0], cy + _b[1])
+        var _tx = cx + _b[0] + 56
+        if (_b[2] == "coop" || _b[2] == "comp")
+        {
+            // Icono a la izquierda del texto, como en la referencia
+            var _ix = cx + _b[0] + 13, _iy = cy + _b[1] + 11
+            draw_set_colour(mj_marron)
+            if (_b[2] == "coop")
+            {
+                for (var p = 0; p < 5; p++)
+                    draw_circle(_ix + lengthdir_x(3, 90 + p * 72), _iy + lengthdir_y(3, 90 + p * 72), 2.5, false)
+                draw_set_colour(make_colour_rgb(255, 200, 0))
+                draw_circle(_ix, _iy, 1.5, false)
+            }
+            else
+                for (var p = 0; p < 3; p++)
+                {
+                    draw_line_width(_ix - 5 + p * 4, _iy - 4, _ix - 1 + p * 4, _iy, 2)
+                    draw_line_width(_ix - 1 + p * 4, _iy, _ix - 5 + p * 4, _iy + 4, 2)
+                }
+            _tx += 7
+        }
+        draw_set_colour(col_oscuro)
+        draw_text(_tx, cy + _b[1] + 11, _b[3])
+        if (dentro(mx, my, _b[0], _b[1], 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _b[0], cy + _b[1], 112, 22)
+    }
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+    // Aviso de que todavía no funciona
+    if (current_time < mj_aviso_t)
+    {
+        draw_set_alpha(0.85); draw_set_colour(c_black)
+        draw_roundrect_ext(cx + 132, cy + 190, cx + 252, cy + 210, 6, 6, false)
+        draw_set_alpha(1); draw_set_colour(c_white)
+        draw_text(cx + 192, cy + 200, txt.pronto)
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit
 }
 

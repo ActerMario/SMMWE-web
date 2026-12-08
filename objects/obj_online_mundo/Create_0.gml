@@ -276,3 +276,102 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
 }
 
 hub_hover = ""   // botón del menú de Niveles Mundiales bajo el ratón (para el sonido)
+
+// ================= MENÚ MULTIJUGADOR (1.2.0) =================
+// De momento solo el diseño: los botones de juego todavía no hacen nada ("Próximamente")
+mj = {
+    titulo: tr("Multijugador", "Multiplayer", "Multijogador", "Multigiocatore", "多人游戏"),
+    local_t: tr("Local", "Local", "Local", "Locale", "本地"),
+    red_t: tr("En red", "Online", "Online", "Online", "联机"),
+    local_b: tr("Multijugador local", "Local Multiplayer", "Multijogador local", "Multigiocatore locale", "本地多人"),
+    red_b: tr("Multijugador en red", "Online Multiplayer", "Multijogador online", "Multigiocatore online", "联机多人"),
+    red_titulo: tr("Juego en red", "Network Play", "Jogo em rede", "Gioco in rete", "网络游戏"),
+    mundial: tr("Juego mundial", "Global Play", "Jogo global", "Gioco globale", "全球游戏"),
+    amigos: tr("Con amigos", "With Friends", "Com amigos", "Con amici", "与好友"),
+    coop: tr("Cooperativo", "Co-op", "Cooperativo", "Cooperativa", "合作"),
+    comp: tr("Competitivo", "Versus", "Competitivo", "Sfida", "对战"),
+    crear: tr("Crear sala", "Make a Room", "Criar sala", "Crea stanza", "创建房间"),
+    buscar: tr("Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间")
+}
+mj_hover = ""
+mj_aviso_t = 0                                  // hasta cuándo se ve el aviso "Próximamente"
+mj_naranja = make_colour_rgb(222, 124, 0)
+mj_marron = make_colour_rgb(92, 34, 18)
+mj_pantalla_c = make_colour_rgb(150, 205, 255)
+
+// Botones amarillos de cada pantalla: [x, y, acción, texto]
+mj_botones = function() {
+    if (pantalla == "multi")
+        return [[64, 150, "local", mj.local_b], [208, 150, "red", mj.red_b]]
+    return [[64, 93, "coop", mj.coop], [64, 162, "comp", mj.comp], [208, 93, "crear", mj.crear], [208, 162, "buscar", mj.buscar]]
+}
+
+// Arco grueso (para el símbolo de red)
+mj_arco = function(_x, _y, _r, _g, _a1, _a2) {
+    draw_primitive_begin(pr_trianglestrip)
+    for (var i = 0; i <= 12; i++)
+    {
+        var _a = lerp(_a1, _a2, i / 12)
+        draw_vertex(_x + lengthdir_x(_r, _a), _y + lengthdir_y(_r, _a))
+        draw_vertex(_x + lengthdir_x(_r + _g, _a), _y + lengthdir_y(_r + _g, _a))
+    }
+    draw_primitive_end()
+}
+
+// Símbolo de red: punto y dos ondas; (_x, _y) es el punto de abajo
+mj_wifi = function(_x, _y, _s, _c) {
+    draw_set_colour(_c)
+    draw_circle(_x, _y, max(1, _s * 0.13), false)
+    mj_arco(_x, _y, _s * 0.38, _s * 0.17, 45, 135)
+    mj_arco(_x, _y, _s * 0.72, _s * 0.17, 45, 135)
+}
+
+// Monitor de ordenador: marco oscuro, pantalla azul clara y pie
+mj_monitor = function(_x, _y, _w, _h) {
+    draw_set_colour(mj_marron)
+    draw_roundrect_ext(_x - _w / 2, _y, _x + _w / 2, _y + _h, 4, 4, false)
+    draw_rectangle(_x - max(1, _w * 0.08), _y + _h, _x + max(1, _w * 0.08), _y + _h + max(2, _h * 0.18), false)
+    draw_rectangle(_x - _w * 0.25, _y + _h + max(2, _h * 0.18), _x + _w * 0.25, _y + _h + max(3, _h * 0.26), false)
+    draw_set_colour(mj_pantalla_c)
+    draw_rectangle(_x - _w / 2 + 2, _y + 2, _x + _w / 2 - 2, _y + _h - 2, false)
+}
+
+// Línea discontinua
+mj_puntos = function(_x1, _y1, _x2, _y2) {
+    draw_set_colour(mj_marron)
+    var _l = point_distance(_x1, _y1, _x2, _y2), _d = point_direction(_x1, _y1, _x2, _y2)
+    for (var i = 0; i < _l; i += 4)
+    {
+        var _e = min(i + 2, _l)
+        draw_line(_x1 + lengthdir_x(i, _d), _y1 + lengthdir_y(i, _d), _x1 + lengthdir_x(_e, _d), _y1 + lengthdir_y(_e, _d))
+    }
+}
+
+// Personaje pequeño (0 Mario, 1 Luigi, 2 Toad, 3 Toadette) con los pies en (_x, _suelo)
+mj_pj = function(_n, _x, _suelo, _accion, _dir) {
+    var _nombres = ["mario", "luigi", "toad", "toadette"]
+    var _spr = asset_get_index("spr_" + _nombres[_n] + "_small_" + _accion)
+    if (_spr < 0) return
+    var _img = (_accion == "walk") ? floor(current_time / 120) : 0
+    draw_sprite_ext(_spr, _img, _x, _suelo - 16, 0.5 * _dir, 0.5, 0, c_white, 1)
+}
+
+// Bandera de meta pequeña con el mástil en (_x) y la base en (_suelo)
+mj_bandera = function(_x, _suelo) {
+    draw_sprite(spr_flag_mario, floor(current_time / 150), _x + 8, _suelo - 16)
+}
+
+// Fondo naranja y cabecera (perfil, icono, título y botón del menú)
+mj_cabecera = function(_cx, _cy, _mx, _my, _titulo) {
+    draw_sprite(spr_nm_bg, 0, _cx, _cy)
+    draw_set_colour(mj_naranja)
+    draw_rectangle(_cx, _cy + 28, _cx + 384, _cy + 216, false)
+    draw_sprite(spr_nm_profile, 0, _cx + 4, _cy + 5)
+    draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), _cx + 4, _cy + 5)
+    mj_wifi(_cx + 43, _cy + 22, 16, c_white)
+    draw_set_colour(c_white); draw_set_valign(fa_middle)
+    draw_text(_cx + 56, _cy + 16, _titulo)
+    draw_set_valign(fa_top)
+    draw_sprite(spr_menu, 0, _cx + 361, _cy + 4)
+    if (dentro(_mx, _my, 361, 4, 21, 22) && !instance_exists(obj_edit_menu)) esquinas(_cx + 361, _cy + 4, 21, 22)
+}
