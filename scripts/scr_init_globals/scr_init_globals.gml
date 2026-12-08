@@ -152,4 +152,5 @@ function scr_init_globals() {
 	global.desc = ""
 	for (i = 0; i < 16; i++)
 	    global.inventory[i] = 0
+	global.selected_card = -1   // carta elegida de la barra (3.5.1: cartas temblando)
 }

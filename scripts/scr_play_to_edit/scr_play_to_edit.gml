@@ -518,4 +518,5 @@ function scr_play_to_edit() {
 
 
 
+	global.selected_card = -1
 }

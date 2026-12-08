@@ -46,3 +46,19 @@ if (active == 0)
     sprite_index = spr_card_item
 else
     sprite_index = spr_card_item_selected
+// 3.5.1: vaivén de la barra (cada carta suma el giro a las 12, como en el original)
+if (shake_cards == 1 && shaking_timer > 4)
+{
+    shaking_timer--
+    with (obj_card_item) image_angle += 0.05
+}
+else if (shake_cards == 1)
+{
+    shaking_timer--
+    with (obj_card_item) image_angle -= 0.05
+}
+if (shake_cards == 1 && shaking_timer == 0)
+{
+    shake_cards = 0
+    with (obj_card_item) image_angle = 0
+}

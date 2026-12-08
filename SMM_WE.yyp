@@ -431,6 +431,7 @@
     {"id":{"name":"scr_texturas","path":"scripts/scr_texturas/scr_texturas.yy",},},
     {"id":{"name":"snd_goal_disabled","path":"sounds/snd_goal_disabled/snd_goal_disabled.yy",},},
     {"id":{"name":"snd_goal_enabled","path":"sounds/snd_goal_enabled/snd_goal_enabled.yy",},},
+    {"id":{"name":"snd_shaking_cards","path":"sounds/snd_shaking_cards/snd_shaking_cards.yy",},},
     {"id":{"name":"spr_button_change_torpedo","path":"sprites/spr_button_change_torpedo/spr_button_change_torpedo.yy",},},
     {"id":{"name":"spr_cond_icons_coins","path":"sprites/spr_cond_icons_coins/spr_cond_icons_coins.yy",},},
     {"id":{"name":"spr_NSMBU_torpedo","path":"sprites/spr_NSMBU_torpedo/spr_NSMBU_torpedo.yy",},},

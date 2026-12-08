@@ -30,6 +30,7 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
     }
     if (obj != id_card_0.obj && obj != id_card_1.obj && obj != id_card_2.obj && obj != id_card_3.obj && obj != id_card_4.obj && obj != id_card_5.obj && obj != id_card_6.obj && obj != id_card_7.obj && obj != id_card_8.obj && obj != id_card_9.obj && obj != id_card_10.obj && obj != id_card_11.obj)
     {
+        global.selected_card = -1
         with (id_card_0)
         {
             obj = other.id_card_1.obj

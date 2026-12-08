@@ -38,3 +38,8 @@ if (instance_exists(obj_levelmanager) && instance_exists(obj_erase) && obj_erase
 }
 else
     audio_play_sound(snd_wrong, 0, false)
+// 3.5.1: recuerda qué carta se eligió; al colocar el primer bloque pasa al hueco 11 y tiemblan
+if (value < 11 && disabled != 1)
+    global.selected_card = value
+else
+    global.selected_card = -1
