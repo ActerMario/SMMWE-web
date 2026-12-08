@@ -4,6 +4,9 @@ else
     visible = false
 x = ((camera_get_view_x(view_get_camera(0)) + 29) - obj_cursor.anim_left)
 y = (camera_get_view_y(view_get_camera(0)) + 65)
+// Si deja de poder usarse (cambio de tema o de noche) se quita el resaltado
+if (!(global.bg_level == "forest" || global.bg_level == "beach" || global.bg_level == "castle" || (global.bg_level == "mountain" && global.modo_noche == 1)))
+    effect_hover = 0
 if (effect_hover == 1)
 {
     switch global.bg_level

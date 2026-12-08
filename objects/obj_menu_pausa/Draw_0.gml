@@ -73,12 +73,11 @@ if cond_cont != 0
 	draw_text((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 63), string_hash_to_newline(textcnd[cond_cont]))
 else
 	draw_text((camera_get_view_x(view_get_camera(0)) + 26), (camera_get_view_y(view_get_camera(0)) + 63), string_hash_to_newline("--"))	
-// Abajo a la izquierda (como en 3.5.1): triángulo y quién tiene el récord. En el Guardabot sale el
-// autor; en Niveles Mundiales aún no se guardan récords, así que "--"
+// Abajo a la izquierda (como en 3.5.1): triángulo y el nombre de quien está jugando
 var _px = camera_get_view_x(view_get_camera(0)), _py = camera_get_view_y(view_get_camera(0))
 draw_set_color(c_white)
-draw_triangle(_px + 18, _py + 196, _px + 18, _py + 203, _px + 21, _py + 199, false)
-draw_text(_px + 26, _py + 192, string_hash_to_newline((global.nm_play != 0) ? "--" : string(global.user_gb)))
+draw_sprite(spr_pausaicons, 7, _px + 12, _py + 194)
+draw_text(_px + 26, _py + 192, string_hash_to_newline((is_string(global.my1) && global.my1 != "") ? global.my1 : "--"))
 
 // --- Pausa de Niveles Mundiales: votos y botón de reportar ---
 if (pausa_nm)

@@ -32,6 +32,7 @@ bg_color = 0
 sun_disabled = 0
 obj_creation = 0
 effect_hover = 0
+shaking_timer = 0
 etop = 0
 anim = 0
 obj_sonidos = 0

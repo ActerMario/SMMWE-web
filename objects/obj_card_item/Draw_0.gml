@@ -5,7 +5,8 @@ draw_sprite(sprite_card, obj_draw, (camera_get_view_x(view_get_camera(0)) + x_po
 draw_sprite(s_card_top, bg_color, (camera_get_view_x(view_get_camera(0)) + x_pos), ((camera_get_view_y(view_get_camera(0)) - etop) - obj_cursor.anim_top))
 if (disabled == 1)
     draw_sprite(spr_card_disabled, 0, (camera_get_view_x(view_get_camera(0)) + x_pos), (camera_get_view_y(view_get_camera(0)) - obj_cursor.anim_top))
-if (effect_hover == 1 && disabled == 0)
+// En la 3.5.1 las esquinas solo salen con las cartas temblando (modo de reordenar la barra)
+if (effect_hover == 1 && disabled == 0 && shaking_timer)
 {
     anim += 0.3
     draw_sprite_ext(spr_nm_buttons_hover, anim, (camera_get_view_x(view_get_camera(0)) + x_pos), (((camera_get_view_y(view_get_camera(0)) - etop) - obj_cursor.anim_top) + 6), 1, 1, 0, c_white, 1)

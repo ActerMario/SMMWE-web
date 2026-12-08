@@ -1,2 +1,1 @@
-instance_destroy()
-
+ready = 2

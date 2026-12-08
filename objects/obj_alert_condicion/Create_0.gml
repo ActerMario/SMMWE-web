@@ -8,4 +8,10 @@ texto[3] = scr_language(49)
 alarm[0] = 180
 start = 0
 lose = 0
-
+position = 57
+ready = 0
+alpha = 0
+nosound = 0
+nochance = 0
+alarm[1] = 1
+alarm[2] = 15
