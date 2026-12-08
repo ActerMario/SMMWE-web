@@ -169,6 +169,7 @@ if (global.instance_deactivate == 1)
             instance_deactivate_object(obj_modelbgo)
 			instance_deactivate_object(obj_parent_sound_o)
             instance_activate_region((camera_get_view_x(view_get_camera(0)) - 32), (camera_get_view_y(view_get_camera(0)) - 32), ((camera_get_view_width(view_get_camera(0)) + 32) + 32), ((camera_get_view_height(view_get_camera(0)) + 32) + 32), true)
+            mj_activar_vistas()   // multijugador con pantalla dividida
             loop_m = 2
         }
         loop_m--

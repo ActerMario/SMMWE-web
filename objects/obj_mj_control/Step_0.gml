@@ -48,7 +48,7 @@ for (var j = 0; j < _n; j++)
 			with (_lider) mj_cargar()
 		}
 	}
-	else if (_yo != _lider && _yo.visible)
+	else if (!split && _yo != _lider && _yo.visible)
 	{
 		// Si se queda muy atrás (fuera de la pantalla), va con el líder
 		if (_yo.x < _cx - 32 || _yo.x > _cx + _cw + 32 || _yo.y < _cy - 96)

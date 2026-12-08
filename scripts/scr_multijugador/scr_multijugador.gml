@@ -238,3 +238,91 @@ function mj_terminar() {
 	global.jugador = global.mj_jugador_orig
 	global.mj_dueno = noone
 }
+
+// ---------- Pantalla dividida (se llaman desde obj_mj_control) ----------
+// 2 jugadores: izquierda y derecha a tamaño normal. 3 o 4: cuatro cuadros con la vista entera a la
+// mitad de tamaño (el juego dibuja a 2x por dentro, así que se ve nítido).
+function mj_split_tam() {
+	return (array_length(global.mj_jug) > 2) ? [384, 216] : [192, 216]
+}
+
+function mj_split_poner() {
+	split = true
+	var _np = array_length(global.mj_jug), _cuad = (_np > 2), _t = mj_split_tam()
+	var _c0 = view_get_camera(0)
+	split_borde = [camera_get_view_border_x(_c0), camera_get_view_border_y(_c0)]
+	camera_set_view_target(_c0, noone)
+	split_cams = []
+	for (var i = 0; i < _np; i++)
+	{
+		var _cam = _c0
+		if (i > 0)
+		{
+			_cam = camera_create_view(camera_get_view_x(_c0), camera_get_view_y(_c0), _t[0], _t[1], 0, noone, -1, -1, 0, 0)
+			split_cams[i] = _cam
+			view_set_camera(i, _cam)
+			view_set_visible(i, true)
+		}
+		camera_set_view_size(_cam, _t[0], _t[1])
+		if (!_cuad)
+		{
+			view_set_xport(i, i * 384); view_set_yport(i, 0)
+			view_set_wport(i, 384); view_set_hport(i, 432)
+		}
+		else
+		{
+			view_set_xport(i, (i mod 2) * 384); view_set_yport(i, (i div 2) * 216)
+			view_set_wport(i, 384); view_set_hport(i, 216)
+		}
+	}
+	mj_split_mover(true)
+}
+
+function mj_split_quitar() {
+	split = false
+	for (var i = 1; i < 4; i++)
+	{
+		view_set_visible(i, false)
+		if (i < array_length(split_cams) && split_cams[i] != undefined && split_cams[i] >= 0)
+			camera_destroy(split_cams[i])
+	}
+	split_cams = []
+	var _c0 = view_get_camera(0)
+	camera_set_view_size(_c0, 384, 216)
+	view_set_xport(0, 0); view_set_yport(0, 0)
+	view_set_wport(0, 768); view_set_hport(0, 432)
+	camera_set_view_border(_c0, split_borde[0], split_borde[1])
+	if (instance_exists(obj_levelmanager)) camera_set_view_target(_c0, obj_levelmanager)
+}
+
+// Cada vista sigue a su jugador (si está muerto, al que va delante)
+function mj_split_mover(_directo) {
+	var _t = mj_split_tam()
+	for (var i = 0; i < array_length(global.mj_jug); i++)
+	{
+		var _cam = (i == 0) ? view_get_camera(0) : split_cams[i]
+		var _m = noone
+		with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == i) _m = id
+		if (_m == noone) _m = global.mj_lider
+		if (!instance_exists(_m)) continue
+		var _tx = clamp(_m.x - _t[0] / 2, 0, max(0, room_width - _t[0]))
+		var _ty = clamp(_m.y - _t[1] / 2 - 16, 0, max(0, room_height - _t[1]))
+		var _vx = camera_get_view_x(_cam), _vy = camera_get_view_y(_cam)
+		if (!_directo) { _tx = _vx + (_tx - _vx) * 0.25; _ty = _vy + (_ty - _vy) * 0.25 }
+		camera_set_view_pos(_cam, round(_tx), round(_ty))
+	}
+}
+
+// El nivel solo activa los objetos cerca de la vista 0: con la pantalla dividida, también cerca de
+// las demás (si no, el otro jugador se caería por el suelo desactivado)
+function mj_activar_vistas() {
+	if (!global.mj_activo) return
+	for (var i = 1; i < 4; i++)
+	{
+		if (!view_get_visible(i)) continue
+		var _c = view_get_camera(i)
+		var _x = camera_get_view_x(_c), _y = camera_get_view_y(_c), _w = camera_get_view_width(_c), _h = camera_get_view_height(_c)
+		instance_activate_region(_x - 128, -96, _w + 256, room_height + 192, true)
+		instance_activate_region(_x - 32, _y - 32, _w + 64, _h + 64, true)
+	}
+}
