@@ -68,7 +68,7 @@ if (pantalla == "mj_local")
     var _nj = mj_jugadores()
     mj_cabecera(cx, cy, mx, my, mj.local_b, true, mj_cabezas())
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
-    draw_text(cx + 192, cy + 38, (_nj == 0) ? mj_txt.conecta : mj_txt.elige)
+    draw_text(cx + 192, cy + 37, (_nj == 0) ? ((obj_persistent.modo_android == 1) ? mj_txt.conecta_pan : mj_txt.conecta) : mj_txt.elige)
     for (var k = 0; k < 4; k++)
     {
         var _s = mj_slots[k], _on = (_s.pad >= 0), _pj = _s.pj
@@ -85,10 +85,10 @@ if (pantalla == "mj_local")
             // Cara grande difuminada en la parte de color y nombre del personaje
             draw_sprite_ext(spr_nm_player, _pj, x0 + 2, y0 + 91, 2, 2, 0, mj_cols_osc[_pj], 0.35)
             draw_set_halign(fa_right); draw_set_valign(fa_bottom); draw_set_colour(mj_cols_osc[_pj])
-            draw_text(x0 + 85, y0 + 130, mj_nombres_pj[_pj])
+            draw_text(x0 + 85, y0 + 128, mj_nombres_pj[_pj])
             // Con qué juega: teclado o mando
             draw_set_halign(fa_center); draw_set_valign(fa_top); draw_set_colour(make_colour_rgb(150, 150, 150))
-            draw_text(x0 + 44, y0 + 3, (_s.pad == MJ_TECLADO) ? mj_txt.teclado : mj_txt.mando)
+            draw_text(x0 + 44, y0 + 2, (_s.pad == MJ_TECLADO) ? ((obj_persistent.modo_android == 1) ? mj_txt.pantalla : mj_txt.teclado) : mj_txt.mando)
             // El personaje elegido, grande, con flechas a los lados para cambiarlo
             var _big = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
             draw_sprite_ext(_big, 0, x0 + 44, y0 + 18, 2, 2, 0, c_white, 1)
@@ -102,28 +102,37 @@ if (pantalla == "mj_local")
         else
         {
             draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(make_colour_rgb(140, 140, 140))
-            draw_text_ext(x0 + 44, y0 + 45, mj_txt.esperando, 12, 80)
+            // "Esperando mando o teclado" mientras nadie use el teclado; puntos animados . .. ...
+            var _tec_libre = true
+            for (var q = 0; q < 4; q++) if (mj_slots[q].pad == MJ_TECLADO) _tec_libre = false
+            var _pts = string_copy("...", 1, 1 + (current_time div 400) mod 3)
+            draw_text_ext(x0 + 44, y0 + 43, (_tec_libre ? ((obj_persistent.modo_android == 1) ? mj_txt.esperando_pan : mj_txt.esperando_tec) : mj_txt.esperando) + _pts, 12, 80)
         }
         // Etiqueta blanca con el número de jugador
         draw_set_colour(c_white)
         mj_caja(x0 + 4, y0 + 94, x0 + 83, y0 + 105, 2)
         if (_on) draw_sprite_ext(spr_nm_player, _pj, x0 + 6, y0 + 95, 0.5, 0.5, 0, c_white, 1)
         draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
-        draw_text(x0 + 46, y0 + 100, mj_txt.jugador + " " + string(k + 1))
+        draw_text(x0 + 46, y0 + 98, mj_txt.jugador + " " + string(k + 1))
     }
     draw_sprite(spr_back_button_white, 0, cx + 5, cy + 186)
     if (_nj >= 2)
     {
-        var _hs = dentro(mx, my, mj_start_x, mj_start_y, 40, 16) && !instance_exists(obj_edit_menu)
-        draw_sprite_ext(spr_DSM_exit, 0, cx + mj_start_x, cy + mj_start_y, 0.5, 0.5, 0, c_white, _hs ? 1 : 0.85)
-        // En lugar de la X, un triángulo de "jugar"
-        draw_set_colour(make_colour_rgb(92, 18, 24))
-        draw_circle(cx + mj_start_x + 8, cy + mj_start_y + 8, 5, false)
+        var _hs = dentro(mx, my, mj_start_x, mj_start_y, 44, 16) && !instance_exists(obj_edit_menu)
+        var _bx = cx + mj_start_x, _by = cy + mj_start_y
+        // Botón pixelado: borde marrón, relleno crema, círculo naranja con el triángulo de "jugar"
+        draw_set_colour(mj_marron)
+        mj_caja(_bx, _by, _bx + 43, _by + 15, 4)
+        draw_set_colour(_hs ? c_white : make_colour_rgb(255, 236, 190))
+        mj_caja(_bx + 1, _by + 1, _bx + 42, _by + 14, 3)
+        draw_set_colour(mj_naranja)
+        mj_caja(_bx + 3, _by + 3, _bx + 12, _by + 12, 3)
         draw_set_colour(c_white)
-        draw_triangle(cx + mj_start_x + 6, cy + mj_start_y + 5, cx + mj_start_x + 6, cy + mj_start_y + 11, cx + mj_start_x + 11, cy + mj_start_y + 8, false)
-        draw_set_halign(fa_left); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
-        draw_text(cx + mj_start_x + 16, cy + mj_start_y + 8, mj_txt.start)
-        if (_hs) esquinas(cx + mj_start_x, cy + mj_start_y, 40, 16)
+        for (var i = 0; i < 3; i++)
+            mj_px(_bx + 6 + i, _by + 5 + i, _bx + 6 + i, _by + 10 - i)
+        draw_set_halign(fa_left); draw_set_valign(fa_middle); draw_set_colour(mj_marron)
+        draw_text(_bx + 16, _by + 7, mj_txt.start)
+        if (_hs) esquinas(_bx, _by, 44, 16)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit
@@ -132,12 +141,13 @@ if (pantalla == "mj_local")
 // ================= MULTIJUGADOR LOCAL: ELEGIR NIVEL =================
 if (pantalla == "mj_niveles")
 {
-    // Fondo naranja con los dibujitos de Clasificaciones en blanco suave (quieto)
+    // Fondo naranja con los dibujitos de Clasificaciones, moviéndose en diagonal como allí
     draw_set_colour(mj_naranja)
     draw_rectangle(cx, cy, cx + 384, cy + 216, false)
-    for (var bxx = 0; bxx < 384; bxx += 32)
-        for (var byy = 24; byy < 216; byy += 48)
-            draw_sprite_ext(bg_leaderboards, 0, cx + bxx, cy + byy, 1, 1, 0, c_white, 0.5)
+    var dlx = 32 - ((current_time / 35) mod 32), dly = 48 - ((current_time / 35) mod 48)
+    for (var bxx = -32; bxx < 416; bxx += 32)
+        for (var byy = -48; byy < 264; byy += 48)
+            draw_sprite_ext(bg_leaderboards, 0, cx + bxx + dlx, cy + byy + dly, 1, 1, 0, c_white, 0.5)
     // Lista de niveles (por debajo de la cabecera y las pestañas)
     var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
     if (array_length(mj_hov_n) != array_length(_lista)) mj_hov_n = array_create(array_length(_lista), 0)
@@ -209,17 +219,16 @@ if (pantalla == "mj_niveles")
         mj_caja(cx + 4, _jy, cx + 56, _jy + 22, 2)
         draw_sprite(spr_nm_player, _pj, cx + 6, _jy + 1)
         draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
-        draw_text(cx + 41, _jy + 11, "J" + string(k + 1))
+        draw_text(cx + 41, _jy + 9, "J" + string(k + 1))
         _fy++
     }
 
     // Barra de abajo: volver y la ayuda
-    draw_set_alpha(0.35); draw_set_colour(mj_marron)
+    draw_set_colour(mj_marron)
     draw_rectangle(cx, cy + 188, cx + 384, cy + 216, false)
-    draw_set_alpha(1)
     draw_sprite(spr_back_button_white, 0, cx + 5, cy + 190)
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
-    draw_text(cx + 193, cy + 202, mj_txt.ayuda_nivel)
+    draw_text(cx + 193, cy + 200, (obj_persistent.modo_android == 1) ? mj_txt.ayuda_nivel_pan : mj_txt.ayuda_nivel)
 
     // Cabecera y pestañas encima de la lista: franja marrón con la pestaña elegida unida al fondo
     mj_cabecera(cx, cy, mx, my, mj_txt.niveles_t, false, mj_cabezas())
@@ -236,7 +245,7 @@ if (pantalla == "mj_niveles")
         mj_px(_tx, cy + 33, _tx + 117, cy + (_act ? 50 : 48))
         draw_set_halign(fa_center); draw_set_valign(fa_middle)
         draw_set_colour(_act ? c_white : make_colour_rgb(235, 190, 150))
-        draw_text(_tx + 59, cy + 40, _tl[t])
+        draw_text(_tx + 59, cy + 38, _tl[t])
     }
     if (current_time < mj_aviso_t)
     {
@@ -263,11 +272,11 @@ if (pantalla == "multi" || pantalla == "red")
         // Local: un ordenador con los cuatro jugadores delante
         mj_monitor(cx + 120, cy + 62, 50, 32)
         draw_set_colour(mj_marron)
-        draw_rectangle(cx + 78, cy + 128, cx + 162, cy + 129, false)
-        mj_pj(2, cx + 90, cy + 128, "idle", 1)
-        mj_pj(0, cx + 108, cy + 128, "jump", 1)
-        mj_pj(1, cx + 132, cy + 128, "idle", -1)
-        mj_pj(3, cx + 150, cy + 128, "idle", -1)
+        draw_rectangle(cx + 74, cy + 128, cx + 166, cy + 129, false)
+        mj_pj(2, cx + 86, cy + 128, "idle", 1)
+        mj_pj(0, cx + 106, cy + 128, "jump", 1)
+        mj_pj(1, cx + 134, cy + 128, "idle", -1)
+        mj_pj(3, cx + 154, cy + 128, "idle", -1)
         // En red: una consola que conecta con otras tres
         mj_wifi(cx + 264, cy + 65, 14, mj_marron)
         mj_consola(cx + 264, cy + 68, 32, 16)
@@ -282,17 +291,17 @@ if (pantalla == "multi" || pantalla == "red")
     {
         // Cooperativo: los cuatro juntos alrededor de la meta
         mj_bandera(cx + 119, cy + 89)
-        mj_pj(2, cx + 90, cy + 84, "idle", 1)
-        mj_pj(0, cx + 105, cy + 81, "jump", 1)
-        mj_pj(1, cx + 134, cy + 84, "idle", -1)
-        mj_pj(3, cx + 149, cy + 84, "idle", -1)
+        mj_pj(2, cx + 86, cy + 81, "jump", 1)
+        mj_pj(0, cx + 103, cy + 75, "jump", 1)
+        mj_pj(1, cx + 136, cy + 75, "jump", -1)
+        mj_pj(3, cx + 154, cy + 81, "jump", -1)
         // Competitivo: carrera hacia la meta
-        mj_bandera(cx + 151, cy + 158)
-        mj_pj(3, cx + 82, cy + 157, "walk", 1)
-        draw_sprite_ext(spr_SMB_shell, 0, cx + 98, cy + 145, 0.75, 0.75, 0, c_white, 1)
-        mj_pj(2, cx + 108, cy + 137, "jump", 1)
-        mj_pj(1, cx + 122, cy + 157, "walk", 1)
-        mj_pj(0, cx + 135, cy + 157, "walk", 1)
+        mj_bandera(cx + 160, cy + 158)
+        mj_pj(3, cx + 70, cy + 157, "walk", 1)
+        draw_sprite_ext(spr_SMB_shell, 0, cx + 87, cy + 141, 1, 1, 0, c_white, 1)
+        mj_pj(2, cx + 106, cy + 135, "jump", 1)
+        mj_pj(1, cx + 124, cy + 157, "walk", 1)
+        mj_pj(0, cx + 142, cy + 157, "walk", 1)
         // Con amigos: una consola que reparte a otras tres
         mj_wifi(cx + 264, cy + 64, 12, mj_marron)
         mj_consola(cx + 264, cy + 67, 26, 13)

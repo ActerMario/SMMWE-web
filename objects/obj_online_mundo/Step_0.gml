@@ -131,7 +131,7 @@ if (pantalla == "mj_local")
     }
     var _hh = ""
     if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
-    else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y, 40, 16)) _hh = "start"
+    else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y, 44, 16)) _hh = "start"
     if (_hh != mj_hover && _hh != "")
     {
         audio_stop_sound(snd_panel_right_move)
@@ -162,6 +162,10 @@ if (pantalla == "mj_niveles")
     var _max = max(0, array_length(_lista) * card_paso - 132)
     var _rueda = mouse_wheel_down() - mouse_wheel_up()
     if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
+    // Barra de desplazamiento: se arrastra la barrita o se pulsa en el carril
+    if (_max > 0 && clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
+    if (!mouse_check_button(mb_left)) arrastrando_barra = false
+    if (arrastrando_barra) { mj_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     for (var t = 0; t < 2; t++)

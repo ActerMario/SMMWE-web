@@ -421,7 +421,7 @@ mj_pj = function(_n, _x, _suelo, _accion, _dir) {
     if (_accion == "jump") _spr = [spr_SMB_mario_small_jump, spr_SMB_luigi_small_jump, spr_SMB_toad_small_jump, spr_SMB_toadette_small_jump][_n]
     else if (_accion == "walk") _spr = [spr_SMB_mario_small_walk, spr_SMB_luigi_small_walk, spr_SMB_toad_small_walk, spr_SMB_toadette_small_walk][_n]
     else _spr = [spr_SMB_mario_small_idle, spr_SMB_luigi_small_idle, spr_SMB_toad_small_idle, spr_SMB_toadette_small_idle][_n]
-    draw_sprite_ext(_spr, 0, _x, _suelo - 24, 0.75 * _dir, 0.75, 0, c_white, 1)   // a 3/4, como en la referencia
+    draw_sprite_ext(_spr, 0, round(_x), round(_suelo) - 32, _dir, 1, 0, c_white, 1)   // escala entera: a 3/4 los píxeles salían deformes
 }
 
 // Bandera de meta: mástil gris con bola amarilla, base y bandera roja de SMB; (_x) es el mástil
@@ -462,7 +462,7 @@ mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []
     // Icono de red y título, a continuación del recuadro
     var _ix = _px + _w + 15
     mj_wifi(_ix, _cy + 21, 15, c_white)
-    draw_set_colour(c_white); draw_set_valign(fa_middle)
+    draw_set_colour(c_white); draw_set_halign(fa_left); draw_set_valign(fa_middle)
     draw_text(_ix + 13, _cy + 16, _titulo)
     draw_set_valign(fa_top)
     draw_sprite(spr_menu, 0, _cx + 361, _cy + 4)
@@ -475,7 +475,8 @@ mj_cols_osc = [make_colour_rgb(110, 10, 10), make_colour_rgb(8, 78, 12), make_co
 mj_nombres_pj = ["MARIO", "LUIGI", "TOAD", "TOADETTE"]
 mj_txt = {
     jugador: tr("Jugador", "Player", "Jogador", "Giocatore", "玩家"),
-    esperando: tr("Esperando mando...", "Waiting for controller...", "Aguardando controle...", "In attesa del controller...", "等待手柄..."),
+    esperando: tr("Esperando mando", "Waiting for controller", "Aguardando controle", "In attesa del controller", "等待手柄"),
+    esperando_tec: tr("Esperando mando o teclado", "Waiting for controller or keyboard", "Aguardando controle ou teclado", "In attesa di controller o tastiera", "等待手柄或键盘"),
     conecta: tr("Pulsa un botón del mando o una tecla", "Press a controller button or a key", "Aperte um botão do controle ou uma tecla", "Premi un pulsante del controller o un tasto", "按手柄按钮或键盘按键"),
     elige: tr("Elegid personaje con las flechas", "Choose your character with the arrows", "Escolham o personagem com as setas", "Scegliete il personaggio con le frecce", "用方向键选择角色"),
     teclado: tr("Teclado", "Keyboard", "Teclado", "Tastiera", "键盘"),
@@ -486,6 +487,11 @@ mj_txt = {
     guardabot: tr("Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人"),
     nivel_guardado: tr("Nivel guardado", "Saved course", "Nível salvo", "Livello salvato", "已保存的关卡"),
     ayuda_nivel: tr("Elige el nivel con el ratón", "Choose the course with the mouse", "Escolha o nível com o mouse", "Scegli il livello con il mouse", "用鼠标选择关卡"),
+    // En el móvil la pantalla táctil hace de teclado
+    pantalla: tr("Pantalla", "Screen", "Tela", "Schermo", "屏幕"),
+    esperando_pan: tr("Esperando mando o pantalla", "Waiting for controller or screen", "Aguardando controle ou tela", "In attesa di controller o schermo", "等待手柄或屏幕"),
+    conecta_pan: tr("Pulsa un botón del mando o toca una tarjeta", "Press a controller button or tap a card", "Aperte um botão do controle ou toque num cartão", "Premi un pulsante del controller o tocca una scheda", "按手柄按钮或点击卡片"),
+    ayuda_nivel_pan: tr("Toca el nivel para jugarlo", "Tap a course to play it", "Toque no nível para jogar", "Tocca un livello per giocarlo", "点击关卡开始游戏"),
     sin_locales: tr("No tienes niveles guardados", "You have no saved courses", "Você não tem níveis salvos", "Non hai livelli salvati", "你没有保存的关卡")
 }
 mj_slots = []
@@ -493,6 +499,8 @@ mj_ejes = array_create(16, 0)
 mj_reset_sala = function() {
     mj_slots = []
     for (var k = 0; k < 4; k++) mj_slots[k] = { pad: -1, pj: k }
+    // Los mandos que ya estaban conectados entran al llegar a la sala sin volver a sonar
+    mj_entrada_t = current_time + 600
 }
 mj_reset_sala()
 
@@ -544,7 +552,36 @@ mj_sala_step = function() {
             }
         }
     }
-    else
+    // Táctil/ratón: en el móvil se entra tocando una tarjeta libre; las flechas de la tarjeta del
+    // jugador de teclado/pantalla cambian de personaje
+    var _tq = -1, _tdir = 0
+    if (pantalla == "mj_local" && mouse_check_button_pressed(mb_left) && !instance_exists(obj_edit_menu))
+    {
+        var _mx = mouse_x - camera_get_view_x(view_get_camera(0)), _my = mouse_y - camera_get_view_y(view_get_camera(0))
+        for (var k = 0; k < 4; k++)
+        {
+            var _x0 = 7 + k * 94
+            if (_mx >= _x0 && _mx <= _x0 + 87 && _my >= 48 && _my <= 179)
+            {
+                _tq = k
+                if (_my >= 30 + 48 && _my <= 66 + 48) _tdir = (_mx < _x0 + 22) ? -1 : ((_mx > _x0 + 65) ? 1 : 0)
+            }
+        }
+    }
+    if (_kb < 0 && _tq >= 0 && obj_persistent.modo_android == 1 && mj_slots[_tq].pad < 0)
+    {
+        for (var k = 0; k < 4; k++) if (mj_slots[k].pad < 0) { _kb = k; break }
+        mj_slots[_kb].pad = MJ_TECLADO
+        mj_slots[_kb].pj = mj_pj_libre(mj_slots[_kb].pj, 1, _kb)
+        audio_play_sound(snd_aceptar, 0, false)
+    }
+    else if (_kb >= 0 && _tq == _kb && _tdir != 0)
+    {
+        mj_slots[_kb].pj = mj_pj_libre((mj_slots[_kb].pj + _tdir + 4) mod 4, _tdir, _kb)
+        audio_stop_sound(snd_panel_right_move)
+        audio_play_sound(snd_panel_right_move, 0, false)
+    }
+    else if (_kb >= 0)
     {
         var _hk = (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
         if (_hk != 0)
@@ -573,7 +610,7 @@ mj_sala_step = function() {
             mj_slots[_k].pad = g
             mj_slots[_k].pj = mj_pj_libre(mj_slots[_k].pj, 1, _k)
             mj_ejes[g] = 0
-            audio_play_sound(snd_aceptar, 0, false)
+            if (current_time > mj_entrada_t) audio_play_sound(snd_aceptar, 0, false)
             continue
         }
         var _h = gamepad_button_check_pressed(g, gp_padr) - gamepad_button_check_pressed(g, gp_padl)
