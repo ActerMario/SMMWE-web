@@ -86,14 +86,17 @@ if (pantalla == "mj_local")
             draw_sprite_ext(spr_nm_player, _pj, x0 + 2, y0 + 91, 2, 2, 0, mj_cols_osc[_pj], 0.35)
             draw_set_halign(fa_right); draw_set_valign(fa_bottom); draw_set_colour(mj_cols_osc[_pj])
             draw_text(x0 + 85, y0 + 130, mj_nombres_pj[_pj])
+            // Con qué juega: teclado o mando
+            draw_set_halign(fa_center); draw_set_valign(fa_top); draw_set_colour(make_colour_rgb(150, 150, 150))
+            draw_text(x0 + 44, y0 + 3, (_s.pad == MJ_TECLADO) ? mj_txt.teclado : mj_txt.mando)
             // El personaje elegido, grande, con flechas a los lados para cambiarlo
             var _big = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
-            draw_sprite_ext(_big, 0, x0 + 44, y0 + 14, 2, 2, 0, c_white, 1)
+            draw_sprite_ext(_big, 0, x0 + 44, y0 + 18, 2, 2, 0, c_white, 1)
             draw_set_colour(make_colour_rgb(190, 190, 190))
             for (var r = 0; r < 4; r++)
             {
-                mj_px(x0 + 7 + r, y0 + 44 - r, x0 + 7 + r, y0 + 44 + r)
-                mj_px(x0 + 80 - r, y0 + 44 - r, x0 + 80 - r, y0 + 44 + r)
+                mj_px(x0 + 7 + r, y0 + 48 - r, x0 + 7 + r, y0 + 48 + r)
+                mj_px(x0 + 80 - r, y0 + 48 - r, x0 + 80 - r, y0 + 48 + r)
             }
         }
         else
@@ -129,15 +132,26 @@ if (pantalla == "mj_local")
 // ================= MULTIJUGADOR LOCAL: ELEGIR NIVEL =================
 if (pantalla == "mj_niveles")
 {
+    // Fondo naranja con los dibujitos de Clasificaciones en blanco suave (quieto)
     draw_set_colour(mj_naranja)
     draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+    for (var bxx = 0; bxx < 384; bxx += 32)
+        for (var byy = 24; byy < 216; byy += 48)
+            draw_sprite_ext(bg_leaderboards, 0, cx + bxx, cy + byy, 1, 1, 0, c_white, 0.5)
+    // Lista de niveles (por debajo de la cabecera y las pestañas)
     var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
+    if (array_length(mj_hov_n) != array_length(_lista)) mj_hov_n = array_create(array_length(_lista), 0)
     for (var i = 0; i < array_length(_lista); i++)
     {
-        var x0 = cx + card_x, y0 = cy + 60 + i * card_paso - mj_scroll
-        if (y0 > cy + 216 || y0 + 51 < cy + 56) continue
-        var _hc = dentro(mx, my, card_x, y0 - cy, 252, 51) && my > 56 && !instance_exists(obj_edit_menu)
-        draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, _hc ? 1.03 : 1, 1, 0, c_white, 1)
+        var x0 = cx + card_x, y0 = cy + 56 + i * card_paso - mj_scroll
+        var _hc = dentro(mx, my, card_x, y0 - cy, 252, 51) && my > 50 && my < 186 && !instance_exists(obj_edit_menu)
+        mj_hov_n[i] = lerp(mj_hov_n[i], _hc ? 1 : 0, 0.25)
+        if (y0 > cy + 190 || y0 + 51 < cy + 50) continue
+        // Sombra y tarjeta (se ensancha al pasar el ratón, como en Explorar)
+        draw_set_alpha(0.25); draw_set_colour(c_black)
+        draw_roundrect_ext(x0 + 2, y0 + 3, x0 + 254, y0 + 53, 6, 6, false)
+        draw_set_alpha(1)
+        draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, 1 + 0.03 * mj_hov_n[i], 1, 0, c_white, 1)
         draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
         if (mj_tab == 0)
         {
@@ -149,50 +163,88 @@ if (pantalla == "mj_niveles")
             draw_text(x0 + 95, y0 + 21, string(variable_struct_exists(n, "likes") ? n.likes : 0))
             draw_sprite(spr_nm_icons, 1, x0 + 117, y0 + 18)
             draw_text(x0 + 131, y0 + 21, string(n.plays))
+            draw_sprite(spr_nm_icons, 3, x0 + 83, y0 + 37)
+            draw_text(x0 + 95, y0 + 39, nombre_etiqueta(n.tag1))
             draw_set_halign(fa_right)
             draw_text(x0 + 245, y0 + 39, n.author)
             draw_set_halign(fa_left)
         }
         else
         {
+            // Nivel del Guardabot: nombre arriba, imagen genérica y etiqueta "Guardabot"
             var _nom = _lista[i]
             if (string_pos(".swe", _nom) == string_length(_nom) - 3) _nom = string_copy(_nom, 1, string_length(_nom) - 4)
-            draw_text(x0 + 12, y0 + 25, recortar(_nom, 228))
+            draw_text(x0 + 6, y0 + 6, recortar(_nom, 236))
+            draw_sprite(spr_nm_card_image, 0, x0 + 2, y0 + 13)
+            draw_set_colour(make_colour_rgb(88, 86, 132))
+            mj_caja(x0 + 81, y0 + 16, x0 + 81 + string_width(mj_txt.guardabot) + 9, y0 + 27, 2)
+            draw_set_colour(c_white)
+            draw_text(x0 + 86, y0 + 22, mj_txt.guardabot)
+            draw_set_colour(col_oscuro)
+            draw_text(x0 + 81, y0 + 39, mj_txt.nivel_guardado)
         }
         draw_set_valign(fa_top)
+        if (_hc) esquinas(x0 - 4, y0, 260, 51)
     }
     var _tot = array_length(_lista) * card_paso
-    if (_tot > 150) barra(cx, cy, mj_scroll / max(1, _tot - 150), make_colour_rgb(255, 190, 90), make_colour_rgb(150, 60, 10))
+    if (_tot > 132) barra(cx, cy, mj_scroll / max(1, _tot - 132), make_colour_rgb(255, 190, 90), make_colour_rgb(150, 60, 10))
     var _av = (mj_tab == 0) ? (mj_cargando ? txt.cargando : ((mj_msg != "") ? mj_msg : ((array_length(mj_mundo) == 0) ? txt.vacio : ""))) : ((array_length(mj_locales) == 0) ? mj_txt.sin_locales : "")
     if (mj_tab == 0 && mj_cargando)
-        draw_sprite_ext(spr_load_image, 1, cx + 192, cy + 115, 1, 1, -current_time * 0.36, c_white, 1)
+        draw_sprite_ext(spr_load_image, 1, cx + 193, cy + 110, 1, 1, -current_time * 0.36, c_white, 1)
     if (_av != "")
     {
         draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
-        draw_text(cx + 192, cy + (mj_cargando ? 134 : 118), _av)
+        draw_text(cx + 193, cy + (mj_cargando ? 129 : 112), _av)
     }
-    // Cabecera y pestañas encima de la lista
-    draw_set_colour(mj_naranja)
-    draw_rectangle(cx, cy + 28, cx + 384, cy + 56, false)
+
+    // Jugadores a la izquierda: su color, su cabeza y J1..J4
+    var _fy = 0
+    for (var k = 0; k < 4; k++)
+    {
+        if (mj_slots[k].pad < 0) continue
+        var _pj = mj_slots[k].pj, _jy = cy + 58 + _fy * 28
+        draw_set_colour(mj_cols_osc[_pj])
+        mj_caja(cx + 5, _jy + 1, cx + 57, _jy + 24, 2)
+        draw_set_colour(mj_cols[_pj])
+        mj_caja(cx + 4, _jy, cx + 56, _jy + 22, 2)
+        draw_sprite(spr_nm_player, _pj, cx + 6, _jy + 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+        draw_text(cx + 41, _jy + 11, "J" + string(k + 1))
+        _fy++
+    }
+
+    // Barra de abajo: volver y la ayuda
+    draw_set_alpha(0.35); draw_set_colour(mj_marron)
+    draw_rectangle(cx, cy + 188, cx + 384, cy + 216, false)
+    draw_set_alpha(1)
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 190)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    draw_text(cx + 193, cy + 202, mj_txt.ayuda_nivel)
+
+    // Cabecera y pestañas encima de la lista: franja marrón con la pestaña elegida unida al fondo
     mj_cabecera(cx, cy, mx, my, mj_txt.niveles_t, false, mj_cabezas())
+    draw_set_colour(mj_marron)
+    draw_rectangle(cx, cy + 28, cx + 384, cy + 49, false)
     var _tl = [mj_txt.mundiales, mj_txt.guardabot]
     for (var t = 0; t < 2; t++)
     {
-        var _tx = 78 + t * 116
-        draw_sprite(spr_bt_parent, (mj_tab == t) ? 0 : 1, cx + _tx, cy + 31)
+        var _tx = cx + 72 + t * 124, _act = (mj_tab == t)
+        var _ht = (!_act && dentro(mx, my, 72 + t * 124, 31, 118, 18) && !instance_exists(obj_edit_menu))
+        draw_set_colour(_act ? mj_naranja : (_ht ? make_colour_rgb(150, 70, 30) : make_colour_rgb(120, 50, 22)))
+        mj_px(_tx + 2, cy + 31, _tx + 115, cy + 31)
+        mj_px(_tx + 1, cy + 32, _tx + 116, cy + 32)
+        mj_px(_tx, cy + 33, _tx + 117, cy + (_act ? 50 : 48))
         draw_set_halign(fa_center); draw_set_valign(fa_middle)
-        draw_set_colour((mj_tab == t) ? col_oscuro : c_white)
-        draw_text(cx + _tx + 56, cy + 42, _tl[t])
-        if (mj_tab != t && dentro(mx, my, _tx, 31, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _tx, cy + 31, 112, 22)
+        draw_set_colour(_act ? c_white : make_colour_rgb(235, 190, 150))
+        draw_text(_tx + 59, cy + 40, _tl[t])
     }
-    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 186)
     if (current_time < mj_aviso_t)
     {
         draw_set_alpha(0.85); draw_set_colour(c_black)
-        draw_roundrect_ext(cx + 132, cy + 190, cx + 252, cy + 210, 6, 6, false)
+        draw_roundrect_ext(cx + 132, cy + 160, cx + 252, cy + 180, 6, 6, false)
         draw_set_alpha(1); draw_set_colour(c_white)
         draw_set_halign(fa_center); draw_set_valign(fa_middle)
-        draw_text(cx + 192, cy + 200, txt.pronto)
+        draw_text(cx + 192, cy + 170, txt.pronto)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit

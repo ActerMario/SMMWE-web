@@ -1,3 +1,6 @@
+// En la sala de Multijugador local los mandos no se convierten en teclas (obj_persistent):
+// así el teclado y cada mando son jugadores distintos
+global.mj_sala = (pantalla == "mj_local" || pantalla == "mj_niveles")
 // El menú principal (botón amarillo) bloquea esta pantalla mientras está abierto, y también el
 // paso en que se cierra: su botón de cerrar está encima del amarillo y ese clic lo volvería a abrir
 // Durante el fundido no se puede tocar nada; cuando la pantalla ya está negra se cambia de
@@ -149,20 +152,20 @@ if (pantalla == "mj_local")
 if (pantalla == "mj_niveles")
 {
     mj_sala_step()
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 186, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 190, 23, 23)))
     {
         audio_play_sound(snd_back, 0, false)
         fundido(function() { pantalla = "mj_local"; mj_hover = "" })
         exit
     }
     var _lista = (mj_tab == 0) ? mj_mundo : mj_locales
-    var _max = max(0, array_length(_lista) * card_paso - 150)
+    var _max = max(0, array_length(_lista) * card_paso - 132)
     var _rueda = mouse_wheel_down() - mouse_wheel_up()
     if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     for (var t = 0; t < 2; t++)
-        if (mj_tab != t && dentro(mx, my, 78 + t * 116, 31, 112, 22))
+        if (mj_tab != t && dentro(mx, my, 72 + t * 124, 31, 118, 18))
         {
             audio_play_sound(snd_select_guardabot, 0, false)
             mj_tab = t
@@ -170,9 +173,9 @@ if (pantalla == "mj_niveles")
             if (t == 0) mj_pedir_mundo() else mj_leer_locales()
             exit
         }
-    if (my > 56)
+    if (my > 50 && my < 188)
         for (var i = 0; i < array_length(_lista); i++)
-            if dentro(mx, my, card_x, 60 + i * card_paso - mj_scroll, 252, 51)
+            if dentro(mx, my, card_x, 56 + i * card_paso - mj_scroll, 252, 51)
             {
                 // Todavía no se juega: falta la partida con varios jugadores
                 audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)

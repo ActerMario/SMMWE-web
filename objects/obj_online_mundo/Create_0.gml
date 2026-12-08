@@ -476,12 +476,16 @@ mj_nombres_pj = ["MARIO", "LUIGI", "TOAD", "TOADETTE"]
 mj_txt = {
     jugador: tr("Jugador", "Player", "Jogador", "Giocatore", "玩家"),
     esperando: tr("Esperando mando...", "Waiting for controller...", "Aguardando controle...", "In attesa del controller...", "等待手柄..."),
-    conecta: tr("Conecta un mando y pulsa un botón", "Connect a controller and press a button", "Conecte um controle e aperte um botão", "Collega un controller e premi un pulsante", "连接手柄并按任意键"),
-    elige: tr("Elegid personaje con las flechas del mando", "Choose your character with the D-pad", "Escolham o personagem com as setas do controle", "Scegliete il personaggio con le frecce del controller", "用手柄方向键选择角色"),
+    conecta: tr("Pulsa un botón del mando o una tecla", "Press a controller button or a key", "Aperte um botão do controle ou uma tecla", "Premi un pulsante del controller o un tasto", "按手柄按钮或键盘按键"),
+    elige: tr("Elegid personaje con las flechas", "Choose your character with the arrows", "Escolham o personagem com as setas", "Scegliete il personaggio con le frecce", "用方向键选择角色"),
+    teclado: tr("Teclado", "Keyboard", "Teclado", "Tastiera", "键盘"),
+    mando: tr("Mando", "Controller", "Controle", "Controller", "手柄"),
     start: "Start",
     niveles_t: tr("Elige un nivel", "Choose a course", "Escolha um nível", "Scegli un livello", "选择关卡"),
     mundiales: tr("Niveles Mundiales", "Course World", "Níveis Mundiais", "Livelli Mondiali", "世界关卡"),
     guardabot: tr("Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人"),
+    nivel_guardado: tr("Nivel guardado", "Saved course", "Nível salvo", "Livello salvato", "已保存的关卡"),
+    ayuda_nivel: tr("Elige el nivel con el ratón", "Choose the course with the mouse", "Escolha o nível com o mouse", "Scegli il livello con il mouse", "用鼠标选择关卡"),
     sin_locales: tr("No tienes niveles guardados", "You have no saved courses", "Você não tem níveis salvos", "Non hai livelli salvati", "你没有保存的关卡")
 }
 mj_slots = []
@@ -521,9 +525,37 @@ mj_pj_libre = function(_desde, _dir, _yo) {
 
 // Mandos: cada uno que se conecta ocupa el primer hueco libre; con las flechas (o el stick)
 // cambia de personaje
+#macro MJ_TECLADO 99
 mj_sala_step = function() {
+    // Teclado: con cualquier tecla entra en el primer hueco libre (Jugador 1 si está libre,
+    // si no el 2, etc.) y cambia de personaje con izquierda/derecha
+    var _kb = -1
+    for (var k = 0; k < 4; k++) if (mj_slots[k].pad == MJ_TECLADO) _kb = k
+    if (_kb < 0)
+    {
+        if (keyboard_check_pressed(vk_anykey) && !keyboard_check_pressed(vk_escape) && !keyboard_check_pressed(vk_enter))
+        {
+            for (var k = 0; k < 4; k++) if (mj_slots[k].pad < 0) { _kb = k; break }
+            if (_kb >= 0)
+            {
+                mj_slots[_kb].pad = MJ_TECLADO
+                mj_slots[_kb].pj = mj_pj_libre(mj_slots[_kb].pj, 1, _kb)
+                audio_play_sound(snd_aceptar, 0, false)
+            }
+        }
+    }
+    else
+    {
+        var _hk = (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
+        if (_hk != 0)
+        {
+            mj_slots[_kb].pj = mj_pj_libre((mj_slots[_kb].pj + _hk + 4) mod 4, _hk, _kb)
+            audio_stop_sound(snd_panel_right_move)
+            audio_play_sound(snd_panel_right_move, 0, false)
+        }
+    }
     for (var k = 0; k < 4; k++)
-        if (mj_slots[k].pad >= 0 && !gamepad_is_connected(mj_slots[k].pad))
+        if (mj_slots[k].pad >= 0 && mj_slots[k].pad != MJ_TECLADO && !gamepad_is_connected(mj_slots[k].pad))
         {
             mj_slots[k].pad = -1
             audio_play_sound(snd_back, 0, false)
@@ -564,7 +596,7 @@ mj_sala_step = function() {
 // Algún jugador conectado ha pulsado Start en su mando
 mj_start_mando = function() {
     for (var k = 0; k < 4; k++)
-        if (mj_slots[k].pad >= 0 && gamepad_button_check_pressed(mj_slots[k].pad, gp_start)) return true
+        if (mj_slots[k].pad >= 0 && mj_slots[k].pad != MJ_TECLADO && gamepad_button_check_pressed(mj_slots[k].pad, gp_start)) return true
     return false
 }
 
@@ -573,6 +605,7 @@ mj_tab = 0
 mj_mundo = []
 mj_locales = []
 mj_scroll = 0
+mj_hov_n = []
 mj_cargando = false
 mj_msg = ""
 req_mj = -1

@@ -33,7 +33,7 @@ else if (modo_android == 1 && global.controles_tactiles == 1 && room == rm_title
 }
 if (global.pp == 0)
 {
-	if global.controller == 1{
+	if (global.controller == 1 && !global.mj_sala){
     for (var gp_count = 0; gp_count < 5; gp_count += 1)
     {
         if gamepad_is_connected(gp_count)
