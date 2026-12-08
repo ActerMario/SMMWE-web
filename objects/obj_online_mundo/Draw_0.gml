@@ -429,8 +429,14 @@ if (pantalla == "red_sala")
         else
         {
             draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(make_colour_rgb(140, 140, 140))
-            draw_text(x0 + 44, y0 + 43, rt.esperando)
-            draw_text(x0 + 44, y0 + 55, _pts)
+            // En dos renglones (la primera palabra arriba) y los puntos sin mover el texto
+            var _sp = string_pos(" ", rt.esperando)
+            var _l1 = (_sp > 0) ? string_copy(rt.esperando, 1, _sp - 1) : rt.esperando
+            var _l2 = (_sp > 0) ? string_delete(rt.esperando, 1, _sp) : ""
+            draw_text(x0 + 44, y0 + 43, _l1)
+            draw_set_halign(fa_left)
+            draw_text(x0 + 44 - string_width(_l2 + "...") div 2, y0 + 55, _l2 + _pts)
+            draw_set_halign(fa_center)
         }
         // Etiqueta blanca con el nombre del jugador
         draw_set_colour(c_white)
