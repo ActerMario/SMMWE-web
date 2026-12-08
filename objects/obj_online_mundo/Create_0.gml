@@ -286,7 +286,7 @@ mj = {
     local_b: tr("Multijugador local", "Local Multiplayer", "Multijogador local", "Multigiocatore locale", "本地多人"),
     red_b: tr("Multijugador en red", "Online Multiplayer", "Multijogador online", "Multigiocatore online", "联机多人"),
     red_titulo: tr("Juego en red", "Network Play", "Jogo em rede", "Gioco in rete", "网络游戏"),
-    mundial: tr("Juego mundial", "Global Play", "Jogo global", "Gioco globale", "全球游戏"),
+    mundial: tr("Partida rápida", "Quick Match", "Partida rápida", "Partita rapida", "快速匹配"),
     amigos: tr("Con amigos", "With Friends", "Com amigos", "Con amici", "与好友"),
     coop: tr("Cooperativo", "Co-op", "Cooperativo", "Cooperativa", "合作"),
     comp: tr("Competitivo", "Versus", "Competitivo", "Sfida", "对战"),

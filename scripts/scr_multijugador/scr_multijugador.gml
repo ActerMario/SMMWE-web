@@ -34,28 +34,32 @@ function mj_bit(_k) {
 	return 0
 }
 
+// Ojo: nada de | ni & aquí. En HTML5 los operadores de bits devuelven enteros de 64 bits (objetos)
+// y las comparaciones con ellos fallan a ratos: los mandos dejaban de responder. Se usa aritmética.
+function mj_tiene(_c, _b) { return (floor(real(_c) / _b) mod 2) == 1 }
+
 function mj_leer(_pad) {
 	var b = 0
 	if (_pad == MJ_TECLADO)
 	{
-		if (keyboard_check(global.derecha)) b |= 1
-		if (keyboard_check(global.izquierda)) b |= 2
-		if (keyboard_check(global.arriba)) b |= 4
-		if (keyboard_check(global.abajo)) b |= 8
-		if (keyboard_check(global.saltar)) b |= 16
-		if (keyboard_check(global.saltar_spin)) b |= 32
-		if (keyboard_check(global.lanzar_agarrar)) b |= 64
+		if (keyboard_check(global.derecha)) b += 1
+		if (keyboard_check(global.izquierda)) b += 2
+		if (keyboard_check(global.arriba)) b += 4
+		if (keyboard_check(global.abajo)) b += 8
+		if (keyboard_check(global.saltar)) b += 16
+		if (keyboard_check(global.saltar_spin)) b += 32
+		if (keyboard_check(global.lanzar_agarrar)) b += 64
 	}
 	else if (gamepad_is_connected(_pad))
 	{
 		var _ax = gamepad_axis_value(_pad, gp_axislh), _ay = gamepad_axis_value(_pad, gp_axislv)
-		if (gamepad_button_check(_pad, gp_padr) || _ax > 0.5) b |= 1
-		if (gamepad_button_check(_pad, gp_padl) || _ax < -0.5) b |= 2
-		if (gamepad_button_check(_pad, gp_padu) || _ay < -0.5) b |= 4
-		if (gamepad_button_check(_pad, gp_padd) || _ay > 0.5) b |= 8
-		if (gamepad_button_check(_pad, gp_face1) || gamepad_button_check(_pad, gp_face2)) b |= 16
-		if (gamepad_button_check(_pad, gp_shoulderl) || gamepad_button_check(_pad, gp_shoulderr) || gamepad_button_check(_pad, gp_shoulderlb) || gamepad_button_check(_pad, gp_shoulderrb)) b |= 32
-		if (gamepad_button_check(_pad, gp_face3) || gamepad_button_check(_pad, gp_face4)) b |= 64
+		if (gamepad_button_check(_pad, gp_padr) || _ax > 0.5) b += 1
+		if (gamepad_button_check(_pad, gp_padl) || _ax < -0.5) b += 2
+		if (gamepad_button_check(_pad, gp_padu) || _ay < -0.5) b += 4
+		if (gamepad_button_check(_pad, gp_padd) || _ay > 0.5) b += 8
+		if (gamepad_button_check(_pad, gp_face1) || gamepad_button_check(_pad, gp_face2)) b += 16
+		if (gamepad_button_check(_pad, gp_shoulderl) || gamepad_button_check(_pad, gp_shoulderr) || gamepad_button_check(_pad, gp_shoulderlb) || gamepad_button_check(_pad, gp_shoulderrb)) b += 32
+		if (gamepad_button_check(_pad, gp_face3) || gamepad_button_check(_pad, gp_face4)) b += 64
 	}
 	return b
 }
@@ -83,7 +87,7 @@ function mj_k(_k) {
 	if (_b == 0) return keyboard_check(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
-	return (global.mj_in[_j].c & _b) != 0
+	return mj_tiene(global.mj_in[_j].c, _b)
 }
 function mj_kp(_k) {
 	if (!global.mj_activo) return keyboard_check_pressed(_k)
@@ -91,7 +95,7 @@ function mj_kp(_k) {
 	if (_b == 0) return keyboard_check_pressed(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
-	return ((global.mj_in[_j].c & _b) != 0) && ((global.mj_in[_j].p & _b) == 0)
+	return mj_tiene(global.mj_in[_j].c, _b) && !mj_tiene(global.mj_in[_j].p, _b)
 }
 function mj_kr(_k) {
 	if (!global.mj_activo) return keyboard_check_released(_k)
@@ -99,7 +103,7 @@ function mj_kr(_k) {
 	if (_b == 0) return keyboard_check_released(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
-	return ((global.mj_in[_j].c & _b) == 0) && ((global.mj_in[_j].p & _b) != 0)
+	return !mj_tiene(global.mj_in[_j].c, _b) && mj_tiene(global.mj_in[_j].p, _b)
 }
 
 // ---------- Qué Mario toca ----------
