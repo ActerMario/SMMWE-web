@@ -318,22 +318,89 @@ mj_arco = function(_x, _y, _r, _g, _a1, _a2) {
     draw_primitive_end()
 }
 
-// Símbolo de red: punto y dos ondas; (_x, _y) es el punto de abajo
+// Símbolo de red dibujado píxel a píxel (con curvas salía deforme a este tamaño);
+// (_x, _y) es el centro de la base del punto; _s >= 13 usa el grande
+mj_wifi_g = [
+    "....#######....",
+    "..###########..",
+    ".###.......###.",
+    "##...#####...##",
+    "....#######....",
+    "...###...###...",
+    "...............",
+    "......###......",
+    "......###......"]
+mj_wifi_p = [
+    "..#######..",
+    ".##.....##.",
+    "##..###..##",
+    "...#####...",
+    "..##...##..",
+    "...........",
+    "....###....",
+    "....###...."]
 mj_wifi = function(_x, _y, _s, _c) {
+    var _p = (_s >= 13) ? mj_wifi_g : mj_wifi_p
+    var _h = array_length(_p), _w = string_length(_p[0])
+    var _x0 = round(_x - _w / 2), _y0 = round(_y - _h)
     draw_set_colour(_c)
-    draw_circle(_x, _y, max(1, _s * 0.13), false)
-    mj_arco(_x, _y, _s * 0.38, _s * 0.17, 45, 135)
-    mj_arco(_x, _y, _s * 0.72, _s * 0.17, 45, 135)
+    for (var j = 0; j < _h; j++)
+        for (var i = 0; i < _w; i++)
+            if (string_char_at(_p[j], i + 1) == "#")
+                draw_rectangle(_x0 + i, _y0 + j, _x0 + i, _y0 + j, false)   // el rectángulo relleno ya incluye el último píxel
 }
 
-// Monitor de ordenador: marco oscuro, pantalla azul clara y pie
+// Rectángulo relleno en píxeles enteros (para que los dibujos salgan pixelados)
+mj_px = function(_x1, _y1, _x2, _y2) {
+    draw_rectangle(round(_x1), round(_y1), round(_x2), round(_y2), false)
+}
+
+// Rectángulo con las esquinas recortadas en escalón (_r píxeles)
+mj_caja = function(_x1, _y1, _x2, _y2, _r) {
+    for (var k = 0; k < _r; k++)
+        mj_px(_x1 + _r - k, _y1 + k, _x2 - _r + k, _y1 + k)
+    mj_px(_x1, _y1 + _r, _x2, _y2 - _r)
+    for (var k = 0; k < _r; k++)
+        mj_px(_x1 + k + 1, _y2 - _r + 1 + k, _x2 - k - 1, _y2 - _r + 1 + k)
+}
+
+// Monitor de ordenador pixelado: marco oscuro, pantalla azul con brillo y pie
 mj_monitor = function(_x, _y, _w, _h) {
+    _x = round(_x); _y = round(_y)
+    var _x1 = _x - _w div 2, _x2 = _x1 + _w - 1, _y2 = _y + _h - 1
     draw_set_colour(mj_marron)
-    draw_roundrect_ext(_x - _w / 2, _y, _x + _w / 2, _y + _h, 4, 4, false)
-    draw_rectangle(_x - max(1, _w * 0.08), _y + _h, _x + max(1, _w * 0.08), _y + _h + max(2, _h * 0.18), false)
-    draw_rectangle(_x - _w * 0.25, _y + _h + max(2, _h * 0.18), _x + _w * 0.25, _y + _h + max(3, _h * 0.26), false)
+    mj_caja(_x1, _y, _x2, _y2, 1)
+    mj_px(_x - 2, _y2 + 1, _x + 1, _y2 + 4)
+    mj_px(_x - 10, _y2 + 5, _x + 9, _y2 + 6)
+    mj_cristal(_x1 + 2, _y + 2, _x2 - 2, _y2 - 2)
+}
+
+// Consola portátil pixelada: cuerpo oscuro con los extremos redondeados en escalón,
+// pantalla azul con brillo y dos botoncitos
+mj_consola = function(_x, _y, _w, _h) {
+    _x = round(_x); _y = round(_y)
+    var _x1 = _x - _w div 2, _x2 = _x1 + _w - 1, _y2 = _y + _h - 1
+    draw_set_colour(make_colour_rgb(60, 60, 70))
+    mj_caja(_x1, _y, _x2, _y2, 2)
+    var _m = round(_w * 0.2)
+    mj_cristal(_x1 + _m, _y + 2, _x2 - _m, _y2 - 2)
+    draw_set_colour(make_colour_rgb(150, 150, 160))
+    mj_px(_x1 + _m div 2 - 1, _y + _h div 3, _x1 + _m div 2, _y + _h div 3 + 1)
+    mj_px(_x2 - _m div 2, _y2 - _h div 3 - 1, _x2 - _m div 2 + 1, _y2 - _h div 3)
+}
+
+// Pantalla azul con una franja de brillo en diagonal, en escalones de píxel
+mj_cristal = function(_x1, _y1, _x2, _y2) {
     draw_set_colour(mj_pantalla_c)
-    draw_rectangle(_x - _w / 2 + 2, _y + 2, _x + _w / 2 - 2, _y + _h - 2, false)
+    mj_px(_x1, _y1, _x2, _y2)
+    var _w = _x2 - _x1, _h = _y2 - _y1
+    draw_set_colour(make_colour_rgb(205, 232, 255))
+    var _gr = max(1, round(_w * 0.12))
+    for (var j = 0; j <= _h; j++)
+    {
+        var _bx = _x1 + round(_w * 0.62 - j * _w * 0.3 / max(1, _h))
+        mj_px(_bx, _y1 + j, min(_x2, _bx + _gr - 1), _y1 + j)
+    }
 }
 
 // Línea discontinua
@@ -347,18 +414,25 @@ mj_puntos = function(_x1, _y1, _x2, _y2) {
     }
 }
 
-// Personaje pequeño (0 Mario, 1 Luigi, 2 Toad, 3 Toadette) con los pies en (_x, _suelo)
+// Personaje pequeño de SMB (0 Mario, 1 Luigi, 2 Toad, 3 Toadette) con los pies en (_x, _suelo); sin animar
 mj_pj = function(_n, _x, _suelo, _accion, _dir) {
-    var _nombres = ["mario", "luigi", "toad", "toadette"]
-    var _spr = asset_get_index("spr_" + _nombres[_n] + "_small_" + _accion)
-    if (_spr < 0) return
-    var _img = (_accion == "walk") ? floor(current_time / 120) : 0
-    draw_sprite_ext(_spr, _img, _x, _suelo - 16, 0.5 * _dir, 0.5, 0, c_white, 1)
+    // Referencias directas: si se buscan por nombre, la exportación HTML5 los quita por no usarse
+    var _spr
+    if (_accion == "jump") _spr = [spr_SMB_mario_small_jump, spr_SMB_luigi_small_jump, spr_SMB_toad_small_jump, spr_SMB_toadette_small_jump][_n]
+    else if (_accion == "walk") _spr = [spr_SMB_mario_small_walk, spr_SMB_luigi_small_walk, spr_SMB_toad_small_walk, spr_SMB_toadette_small_walk][_n]
+    else _spr = [spr_SMB_mario_small_idle, spr_SMB_luigi_small_idle, spr_SMB_toad_small_idle, spr_SMB_toadette_small_idle][_n]
+    draw_sprite_ext(_spr, 0, _x, _suelo - 24, 0.75 * _dir, 0.75, 0, c_white, 1)   // a 3/4, como en la referencia
 }
 
-// Bandera de meta pequeña con el mástil en (_x) y la base en (_suelo)
+// Bandera de meta: mástil gris con bola amarilla, base y bandera roja de SMB; (_x) es el mástil
 mj_bandera = function(_x, _suelo) {
-    draw_sprite(spr_flag_mario, floor(current_time / 150), _x + 8, _suelo - 16)
+    var _gris = make_colour_rgb(120, 120, 130)
+    draw_set_colour(_gris)
+    draw_rectangle(_x, _suelo - 34, _x + 1, _suelo - 2, false)
+    draw_roundrect_ext(_x - 4, _suelo - 3, _x + 5, _suelo, 2, 2, false)
+    draw_set_colour(make_colour_rgb(255, 200, 0))
+    draw_circle(_x + 0.5, _suelo - 36, 2, false)
+    draw_sprite_ext(spr_SMB_flags, 1, _x + 18, _suelo - 33, -1, 1, 0, c_white, 1)
 }
 
 // Fondo naranja y cabecera (perfil, icono, título y botón del menú)
@@ -368,7 +442,8 @@ mj_cabecera = function(_cx, _cy, _mx, _my, _titulo) {
     draw_rectangle(_cx, _cy + 28, _cx + 384, _cy + 216, false)
     draw_sprite(spr_nm_profile, 0, _cx + 4, _cy + 5)
     draw_sprite(spr_nm_player, clamp(global.jugador, 0, 3), _cx + 4, _cy + 5)
-    mj_wifi(_cx + 43, _cy + 22, 16, c_white)
+    // Icono de red
+    mj_wifi(_cx + 43, _cy + 21, 15, c_white)
     draw_set_colour(c_white); draw_set_valign(fa_middle)
     draw_text(_cx + 56, _cy + 16, _titulo)
     draw_set_valign(fa_top)

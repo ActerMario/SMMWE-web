@@ -70,50 +70,49 @@ if (pantalla == "multi" || pantalla == "red")
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
     draw_text(cx + 120, cy + 43, _red ? mj.mundial : mj.local_t)
     draw_text(cx + 264, cy + 43, _red ? mj.amigos : mj.red_t)
-    var _salto = abs(sin(t * 4)) * 4
     if (!_red)
     {
-        // Local: un ordenador con los cuatro jugadores alrededor
-        mj_monitor(cx + 120, cy + 70, 44, 30)
-        mj_pj(2, cx + 70, cy + 110, "idle", 1)
-        mj_pj(0, cx + 86, cy + 110 - _salto, "jump", 1)
-        mj_pj(1, cx + 154, cy + 110, "idle", -1)
-        mj_pj(3, cx + 170, cy + 110, "idle", -1)
+        // Local: un ordenador con los cuatro jugadores delante
+        mj_monitor(cx + 120, cy + 62, 50, 32)
         draw_set_colour(mj_marron)
-        draw_rectangle(cx + 60, cy + 110, cx + 180, cy + 111, false)
-        // En red: varios ordenadores conectados
-        mj_wifi(cx + 264, cy + 76, 22, mj_marron)
-        var _px = [222, 250, 278, 306]
-        for (var i = 0; i < 4; i++)
+        draw_rectangle(cx + 78, cy + 128, cx + 162, cy + 129, false)
+        mj_pj(2, cx + 90, cy + 128, "idle", 1)
+        mj_pj(0, cx + 108, cy + 128, "jump", 1)
+        mj_pj(1, cx + 132, cy + 128, "idle", -1)
+        mj_pj(3, cx + 150, cy + 128, "idle", -1)
+        // En red: una consola que conecta con otras tres
+        mj_wifi(cx + 264, cy + 65, 14, mj_marron)
+        mj_consola(cx + 264, cy + 68, 32, 16)
+        var _sx = [228, 264, 300]
+        for (var i = 0; i < 3; i++)
         {
-            mj_puntos(cx + 264, cy + 80, cx + _px[i], cy + 104)
-            mj_monitor(cx + _px[i], cy + 104, 22, 14)
+            mj_puntos(cx + 264, cy + 86, cx + _sx[i], cy + 122)
+            mj_consola(cx + _sx[i], cy + 122, 26, 13)
         }
-        for (var i = 0; i < 4; i++)
-            mj_pj(i, cx + _px[i], cy + 140, "idle", (i < 2) ? 1 : -1)
     }
     else
     {
         // Cooperativo: los cuatro juntos alrededor de la meta
-        mj_bandera(cx + 120, cy + 90)
-        mj_pj(2, cx + 90, cy + 90, "idle", 1)
-        mj_pj(0, cx + 106, cy + 90 - _salto, "jump", 1)
-        mj_pj(1, cx + 136, cy + 90, "idle", -1)
-        mj_pj(3, cx + 152, cy + 90, "idle", -1)
+        mj_bandera(cx + 119, cy + 89)
+        mj_pj(2, cx + 90, cy + 84, "idle", 1)
+        mj_pj(0, cx + 105, cy + 81, "jump", 1)
+        mj_pj(1, cx + 134, cy + 84, "idle", -1)
+        mj_pj(3, cx + 149, cy + 84, "idle", -1)
         // Competitivo: carrera hacia la meta
-        mj_bandera(cx + 152, cy + 159)
-        mj_pj(3, cx + 84, cy + 159, "walk", 1)
-        mj_pj(2, cx + 107, cy + 145 - _salto, "jump", 1)
-        mj_pj(1, cx + 121, cy + 159, "walk", 1)
-        mj_pj(0, cx + 134, cy + 159, "walk", 1)
-        // Salas con amigos: un ordenador que reparte a otros tres
-        mj_wifi(cx + 264, cy + 60, 14, mj_marron)
-        mj_monitor(cx + 264, cy + 63, 32, 18)
+        mj_bandera(cx + 151, cy + 158)
+        mj_pj(3, cx + 82, cy + 157, "walk", 1)
+        draw_sprite_ext(spr_SMB_shell, 0, cx + 98, cy + 145, 0.75, 0.75, 0, c_white, 1)
+        mj_pj(2, cx + 108, cy + 137, "jump", 1)
+        mj_pj(1, cx + 122, cy + 157, "walk", 1)
+        mj_pj(0, cx + 135, cy + 157, "walk", 1)
+        // Con amigos: una consola que reparte a otras tres
+        mj_wifi(cx + 264, cy + 64, 12, mj_marron)
+        mj_consola(cx + 264, cy + 67, 26, 13)
         var _sx = [232, 264, 296]
         for (var i = 0; i < 3; i++)
         {
-            mj_puntos(cx + 264, cy + 86, cx + _sx[i], cy + 137)
-            mj_monitor(cx + _sx[i], cy + 137, 22, 12)
+            mj_puntos(cx + 264, cy + 80, cx + _sx[i], cy + 139)
+            mj_consola(cx + _sx[i], cy + 139, 23, 11)
         }
     }
     // Botones amarillos
@@ -130,16 +129,24 @@ if (pantalla == "multi" || pantalla == "red")
             draw_set_colour(mj_marron)
             if (_b[2] == "coop")
             {
-                for (var p = 0; p < 5; p++)
-                    draw_circle(_ix + lengthdir_x(3, 90 + p * 72), _iy + lengthdir_y(3, 90 + p * 72), 2.5, false)
-                draw_set_colour(make_colour_rgb(255, 200, 0))
-                draw_circle(_ix, _iy, 1.5, false)
+                // Flor de cuatro pétalos con el centro claro
+                for (var p = 0; p < 4; p++)
+                    draw_circle(_ix + lengthdir_x(3.4, 45 + p * 90), _iy + lengthdir_y(3.4, 45 + p * 90), 2.3, false)
+                draw_set_colour(make_colour_rgb(235, 120, 40))
+                draw_circle(_ix, _iy, 1.4, false)
             }
             else
                 for (var p = 0; p < 3; p++)
                 {
-                    draw_line_width(_ix - 5 + p * 4, _iy - 4, _ix - 1 + p * 4, _iy, 2)
-                    draw_line_width(_ix - 1 + p * 4, _iy, _ix - 5 + p * 4, _iy + 4, 2)
+                    var _fx = _ix - 6 + p * 4
+                    draw_primitive_begin(pr_trianglestrip)
+                    draw_vertex(_fx, _iy - 5); draw_vertex(_fx + 3, _iy - 5)
+                    draw_vertex(_fx + 4, _iy); draw_vertex(_fx + 7, _iy)
+                    draw_primitive_end()
+                    draw_primitive_begin(pr_trianglestrip)
+                    draw_vertex(_fx + 4, _iy); draw_vertex(_fx + 7, _iy)
+                    draw_vertex(_fx, _iy + 5); draw_vertex(_fx + 3, _iy + 5)
+                    draw_primitive_end()
                 }
             _tx += 7
         }
