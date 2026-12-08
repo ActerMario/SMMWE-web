@@ -467,3 +467,294 @@ function web_texturas_borrar() {
 }
 
 function web_recargar() { setTimeout(function () { location.reload(); }, 300); return 1; }
+
+// ---- Multijugador local ----
+// El código del juego usa "obj_mario.algo", que en HTML5 pasa por yyInst(self, other, obj_mario) y da
+// el primer Mario. Con varios jugadores se cambia por el Mario del contexto, que decide el script GML
+// mj_cual (scr_multijugador).
+var __mj_obj = -1, __mj_on = false, __mj_orig = null, __mj_dentro = false;
+function __mj_es_inst(v) { return v !== null && typeof v === "object" && typeof v.x === "number"; }
+function web_mj_instalar(obj) {
+	__mj_obj = obj;
+	if (typeof yyInst !== "function" || yyInst.__mj === true) return 1;
+	__mj_orig = yyInst;
+	var envuelta = function (a, b, c) {
+		if (__mj_on && !__mj_dentro && typeof gml_Script_mj_cual === "function") {
+			var n = -1;
+			if (typeof c === "number") n = c;
+			else if (c !== null && typeof c === "object" && !__mj_es_inst(c)) { try { n = yyGetInt32(c); } catch (e) { n = -1; } }
+			if (n === __mj_obj) {
+				var r = null;
+				__mj_dentro = true;
+				try { r = gml_Script_mj_cual(a, b, false); } catch (e) { r = null; } finally { __mj_dentro = false; }
+				if (__mj_es_inst(r)) return r;
+				if (r !== null && r !== undefined) {
+					try {
+						var rn = (typeof r === "number") ? r : yyGetInt32(r);
+						if (rn >= 100000) { var i = __mj_orig(a, b, r); if (__mj_es_inst(i)) return i; }
+					} catch (e) { }
+				}
+			}
+		}
+		return __mj_orig(a, b, c);
+	};
+	envuelta.__mj = true;
+	yyInst = envuelta;
+	return 1;
+}
+function web_mj_activo(v) { __mj_on = (v >= 0.5); return 1; }
+
+// ======================= MULTIJUGADOR EN RED (1.2.0) =======================
+// Conexión con el servidor de salas (online-server/src/salas.js) y "lockstep": cada navegador
+// simula el nivel entero con los botones de todos. Aquí se guardan los botones de cada fotograma,
+// se mandan a los demás (directamente por WebRTC; si no se puede, por el servidor) y se para el
+// bucle del juego mientras falten los botones de alguien para el fotograma que toca.
+var __mp = {
+	ws: null, estado: 0, cola: [], url: "",
+	yo: -1, peers: {},            // slot -> {pc, dc, abierto, rtt}
+	activo: false, esperaGo: false, slots: [], retraso: 4,
+	f: 0, buf: {}, fuera: {}, parado: 0, sumas: {}, desync: 0,
+	rttServ: 0, gate: false, tiempoOrig: null
+};
+var __MP_ICE = [{ urls: "stun:stun.cloudflare.com:3478" }, { urls: "stun:stun.l.google.com:19302" }];
+
+function __mp_txServidor(m) {
+	if (__mp.ws && __mp.ws.readyState === 1) __mp.ws.send(typeof m === "string" ? m : JSON.stringify(m));
+}
+
+function web_mp_conectar(url) {
+	try { if (__mp.ws) __mp.ws.close(); } catch (e) { }
+	// Para probar con el servidor local (wrangler dev): window.MP_URL = "ws://127.0.0.1:8799/api/mp"
+	__mp.url = window.MP_URL || String(url); __mp.estado = 1; __mp.cola = [];
+	var ws;
+	try { ws = new WebSocket(__mp.url); } catch (e) { __mp.estado = 0; return 0; }
+	__mp.ws = ws;
+	ws.onopen = function () { if (__mp.ws === ws) __mp.estado = 2; };
+	ws.onclose = function () {
+		if (__mp.ws !== ws) return;
+		__mp.estado = 0; __mp.cola.push('{"t":"desconectado"}');
+		__mp_cerrarPeers();
+	};
+	ws.onmessage = function (e) { if (__mp.ws === ws) __mp_deServidor(e.data); };
+	clearInterval(__mp.pingT);
+	__mp.pingT = setInterval(function () {
+		__mp_txServidor({ t: "ping", c: performance.now() });
+		for (var s in __mp.peers) { var p = __mp.peers[s]; if (p.abierto) try { p.dc.send('{"t":"p","c":' + performance.now() + '}'); } catch (e) { } }
+	}, 1000);
+	return 1;
+}
+function web_mp_estado() { return __mp.estado; }
+function web_mp_enviar(txt) { __mp_txServidor(String(txt)); return 1; }
+function web_mp_recibir() { return __mp.cola.length ? __mp.cola.shift() : ""; }
+function web_mp_cerrar() {
+	web_mp_terminar(); __mp_cerrarPeers();
+	try { if (__mp.ws) __mp.ws.close(); } catch (e) { }
+	__mp.ws = null; __mp.estado = 0; __mp.cola = []; clearInterval(__mp.pingT);
+	return 1;
+}
+// Retraso de los controles (en fotogramas) según el ping: el anfitrión lo manda al empezar
+function web_mp_retraso() {
+	var rtt = 0, directos = 0;
+	for (var s in __mp.peers) if (__mp.peers[s].abierto) { directos++; rtt = Math.max(rtt, __mp.peers[s].rtt || 0); }
+	var total = 0; for (var s2 in __mp.peers) total++;
+	if (directos < total) rtt = Math.max(rtt, __mp.rttServ * 2);   // por el servidor: ida y vuelta doble
+	return Math.max(3, Math.min(10, Math.ceil(rtt / 2 / 16.7) + 2));
+}
+function web_mp_ping() {
+	var rtt = __mp.rttServ || 0;
+	for (var s in __mp.peers) if (__mp.peers[s].abierto) rtt = Math.max(rtt, __mp.peers[s].rtt || 0);
+	return Math.round(rtt);
+}
+function web_mp_directos() { var n = 0; for (var s in __mp.peers) if (__mp.peers[s].abierto) n++; return n; }
+
+function __mp_deServidor(txt) {
+	var m; try { m = JSON.parse(txt); } catch (e) { return; }
+	switch (m.t) {
+		case "pong": __mp.rttServ = performance.now() - m.c; return;
+		case "in": __mp_guardar(m); return;
+		case "senal": __mp_senal(m.de, m.d); return;
+		case "go": __mp.esperaGo = false; break;
+		case "sale": __mp.fuera[m.s !== undefined ? m.s : m.slot] = m.f; break;
+		case "sala": __mp.yo = m.yo; __mp_peersSala(m.jugadores); break;
+	}
+	__mp.cola.push(txt);
+}
+
+// ---------- WebRTC: una conexión directa con cada jugador de la sala ----------
+function __mp_cerrarPeers() {
+	for (var s in __mp.peers) { try { __mp.peers[s].pc.close(); } catch (e) { } }
+	__mp.peers = {};
+}
+function __mp_peersSala(jug) {
+	var hay = {};
+	for (var i = 0; i < jug.length; i++) if (jug[i] && i !== __mp.yo) hay[i] = 1;
+	for (var s in __mp.peers) if (!hay[s]) { try { __mp.peers[s].pc.close(); } catch (e) { } delete __mp.peers[s]; }
+	for (var s2 in hay) if (!__mp.peers[s2]) __mp_nuevoPeer(+s2, __mp.yo < +s2);
+}
+function __mp_nuevoPeer(slot, llamo) {
+	if (typeof RTCPeerConnection === "undefined") return;
+	var pc = new RTCPeerConnection({ iceServers: __MP_ICE });
+	var p = { pc: pc, dc: null, abierto: false, rtt: 0 };
+	__mp.peers[slot] = p;
+	pc.onicecandidate = function (e) { if (e.candidate) __mp_txServidor({ t: "senal", a: slot, d: { c: e.candidate } }); };
+	var usarDc = function (dc) {
+		p.dc = dc;
+		dc.onopen = function () { p.abierto = true; };
+		dc.onclose = function () { p.abierto = false; };
+		dc.onmessage = function (e) {
+			var m; try { m = JSON.parse(e.data); } catch (er) { return; }
+			if (m.t === "in") { m.s = slot; __mp_guardar(m); }
+			else if (m.t === "p") { try { dc.send('{"t":"q","c":' + m.c + '}'); } catch (er) { } }
+			else if (m.t === "q") p.rtt = performance.now() - m.c;
+			else if (m.t === "suma") __mp_compararSuma(slot, m.f, m.v);
+		};
+	};
+	if (llamo) {
+		// Sin reenvíos ni orden: cada paquete lleva los últimos fotogramas, así que perder uno no importa
+		usarDc(pc.createDataChannel("in", { ordered: false, maxRetransmits: 0 }));
+		pc.createOffer().then(function (o) { return pc.setLocalDescription(o); })
+			.then(function () { __mp_txServidor({ t: "senal", a: slot, d: { sdp: pc.localDescription } }); })
+			.catch(function () { });
+	} else pc.ondatachannel = function (e) { usarDc(e.channel); };
+}
+function __mp_senal(de, d) {
+	if (!d) return;
+	var p = __mp.peers[de];
+	if (!p) { if (d.sdp && d.sdp.type === "offer") { __mp_nuevoPeer(de, false); p = __mp.peers[de]; } if (!p) return; }
+	var pc = p.pc;
+	if (d.sdp) {
+		pc.setRemoteDescription(d.sdp).then(function () {
+			if (d.sdp.type === "offer")
+				return pc.createAnswer().then(function (a) { return pc.setLocalDescription(a); })
+					.then(function () { __mp_txServidor({ t: "senal", a: de, d: { sdp: pc.localDescription } }); });
+		}).catch(function () { });
+	} else if (d.c) pc.addIceCandidate(d.c).catch(function () { });
+}
+
+// ---------- Lockstep ----------
+function __mp_guardar(m) {
+	var s = m.s; if (s === undefined || !m.b) return;
+	var b = __mp.buf[s] || (__mp.buf[s] = {});
+	var f0 = m.f - (m.b.length - 1);
+	for (var k = 0; k < m.b.length; k++) { var f = f0 + k; if (f >= __mp.f && b[f] === undefined) b[f] = m.b[k]; }
+}
+function __mp_tiene(s, f) {
+	if (__mp.fuera[s] !== undefined && f > __mp.fuera[s]) return true;
+	return __mp.buf[s] && __mp.buf[s][f] !== undefined;
+}
+function __mp_listo() {
+	if (!__mp.activo) return true;
+	if (__mp.esperaGo) return false;
+	for (var i = 0; i < __mp.slots.length; i++) if (!__mp_tiene(__mp.slots[i], __mp.f)) {
+		// Uno que se ha ido y cuyos últimos botones no llegaron: se rellenan con "nada pulsado"
+		// TODOS los que falten hasta que se fue (antes se esperaban 3 s por cada fotograma: tirón enorme)
+		var s = __mp.slots[i];
+		if (__mp.fuera[s] !== undefined && __mp.parado && performance.now() - __mp.parado > 1500) {
+			var bs = __mp.buf[s] || (__mp.buf[s] = {});
+			for (var ff = __mp.f; ff <= __mp.fuera[s]; ff++) if (bs[ff] === undefined) bs[ff] = 0;
+			bs[__mp.f] = bs[__mp.f] || 0;
+			continue;
+		}
+		if (!__mp.parado) __mp.parado = performance.now();
+		return false;
+	}
+	__mp.parado = 0;
+	return true;
+}
+// Para el bucle del motor (window._JE3 lanza cada paso del juego) mientras falten botones
+function __mp_ponerGate() {
+	if (__mp.gate || typeof window._JE3 !== "function") return;
+	var raf = window._JE3;
+	window._JE3 = function (cb) {
+		// Con la pestaña oculta el navegador no llama a requestAnimationFrame y este jugador pararía a
+		// todos: en red se sigue con setTimeout (con música sonando apenas lo frena)
+		// Y si la pestaña está tapada sin contar como oculta (otra pestaña delante, ventana minimizada
+		// en algunos navegadores) requestAnimationFrame tampoco llega: en red, lo que llegue antes
+		var hecho = false;
+		var paso = function (ts) {
+			if (hecho) return;
+			hecho = true;
+			if (__mp_listo()) cb(ts);
+			else window._JE3(cb);
+		};
+		if (__mp.activo && document.hidden) return setTimeout(function () { paso(performance.now()); }, 16);
+		var id = raf(paso);
+		if (__mp.activo) setTimeout(function () { paso(performance.now()); }, 30);
+		return id;
+	};
+	__mp.gate = true;
+}
+// El reloj del juego (current_time) pasa a contar fotogramas: igual en todos los navegadores
+function __mp_ponerReloj() {
+	if (__mp.tiempoOrig || typeof g_pBuiltIn === "undefined") return;
+	__mp.tiempoOrig = g_pBuiltIn.get_current_time;
+	g_pBuiltIn.get_current_time = function () {
+		return __mp.activo ? 1000000 + Math.floor(__mp.f * 1000 / 60) : __mp.tiempoOrig.apply(this, arguments);
+	};
+}
+
+// yo: mi slot; slots: "0,1,3"; retraso: fotogramas de retraso de los controles
+function web_mp_empezar(yo, slots, retraso) {
+	__mp.yo = yo | 0;
+	__mp.slots = String(slots).split(",").filter(function (x) { return x !== ""; }).map(Number);
+	__mp.retraso = Math.max(2, retraso | 0);
+	__mp.f = 0; __mp.buf = {}; __mp.fuera = {}; __mp.sumas = {}; __mp.desync = 0; __mp.parado = 0;
+	// Los primeros fotogramas (antes de que llegue nada) son "nada pulsado" para todos
+	for (var i = 0; i < __mp.slots.length; i++) {
+		var b = __mp.buf[__mp.slots[i]] = {};
+		for (var f = 0; f < __mp.retraso; f++) b[f] = 0;
+	}
+	// Hasta que empiece el nivel (web_mp_esperar_go) no se para nada: el fotograma no avanza
+	__mp.activo = true; __mp.esperaGo = false;
+	__mp_ponerGate(); __mp_ponerReloj();
+	return 1;
+}
+// Al reiniciar el nivel (todos muertos) se vuelve a esperar a que todos estén listos
+function web_mp_esperar_go() { __mp.esperaGo = true; return 1; }
+function web_mp_terminar() { __mp.activo = false; __mp.esperaGo = false; return 1; }
+function web_mp_activo() { return __mp.activo ? 1 : 0; }
+function web_mp_frame() { return __mp.f; }
+function web_mp_avanzar() {
+	__mp.f++;
+	var lim = __mp.f - 240;
+	for (var s in __mp.buf) for (var f in __mp.buf[s]) if (+f < lim) delete __mp.buf[s][f];
+	return __mp.f;
+}
+// Botones de este navegador: cuentan para el fotograma actual + retraso
+function web_mp_local(bits) {
+	var s = __mp.yo, f = __mp.f + __mp.retraso;
+	var b = __mp.buf[s] || (__mp.buf[s] = {});
+	b[f] = bits | 0;
+	var lista = [];
+	for (var k = f - 7; k <= f; k++) lista.push(b[k] !== undefined ? b[k] : 0);
+	var txt = JSON.stringify({ t: "in", f: f, b: lista });
+	var todos = true;
+	for (var p in __mp.peers) {
+		var pe = __mp.peers[p];
+		if (pe.abierto) { try { pe.dc.send(txt); } catch (e) { todos = false; } } else todos = false;
+	}
+	if (!todos) __mp_txServidor(txt);
+	else if (f % 30 === 0) __mp_txServidor({ t: "ult", f: f });
+	return 1;
+}
+// Botones del jugador "slot" en el fotograma f (-1 = ese jugador se ha ido)
+function web_mp_bits(slot, f) {
+	if (__mp.fuera[slot] !== undefined && f > __mp.fuera[slot]) return -1;
+	var b = __mp.buf[slot];
+	return (b && b[f] !== undefined) ? b[f] : 0;
+}
+// Comprobación de desincronización: cada navegador manda una suma del estado cada cierto tiempo
+function web_mp_suma(f, v) {
+	(__mp.sumas[f] || (__mp.sumas[f] = {}))[__mp.yo] = v;
+	var txt = JSON.stringify({ t: "suma", f: f, v: v });
+	for (var p in __mp.peers) if (__mp.peers[p].abierto) try { __mp.peers[p].dc.send(txt); } catch (e) { }
+	__mp_compararSuma(__mp.yo, f, v);
+	return __mp.desync;
+}
+function __mp_compararSuma(s, f, v) {
+	var o = __mp.sumas[f] || (__mp.sumas[f] = {});
+	o[s] = v;
+	var mia = o[__mp.yo];
+	if (mia === undefined) return;
+	for (var k in o) if (o[k] !== mia) { __mp.desync++; console.warn("[mp] desincronizado en el fotograma " + f, JSON.stringify(o)); delete __mp.sumas[f]; return; }
+}
