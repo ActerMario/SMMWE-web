@@ -20,6 +20,8 @@ jwebserver -p 8766 -b 127.0.0.1 -d build/html5
 - **Guardado:** niveles y ajustes van al `localStorage` del navegador (carpeta virtual `Niveles/`). Como `file_find_*` no existe en HTML5, Guardabot usa un índice (`levels_index.txt`).
 - **Pantalla:** el lienzo se ajusta a la ventana manteniendo 16:9 (`web_fit_window`) y se oculta el cursor del sistema.
 - **Fondos:** las capas `Compatibility_Background_*` se adelantan un paso sobre `Compatibility_Colour`, que en HTML5 las tapaba.
+- **Distorsión de los fondos NSMBU** (agua, castillo, desierto y volcán): en la 3.5.1 es la capa de efectos `lfx` con `_filter_distort`. En web la hace el shader `sh_lfx` con la textura `ef_warp`: dos capas creadas por código (`scr_lfx_capas`) dibujan los fondos en una superficie y la pintan distorsionada. Solo con el efecto de estrella activado, como en la 3.5.1.
+- **Sonidos** (`tools/fix_audio_stream.py`): los sonidos cortos se guardan descodificados en caché, y si un sonido se para mientras aún se descarga, ya no se mete en el canal de otro ni lo corta al acabar.
 - **Enlaces** externos se abren en otra pestaña.
 - Desactivado en web: Discord Rich Presence (NekoPresence), permisos de Android y `network_resolve`.
 - **Ajustes, página 2** (flecha de la cabecera, como en 3.5.1): texturas personalizadas (ver abajo), IP de la API (Auto./Manual, se guarda en `api.ini`) y Unlock FPS.

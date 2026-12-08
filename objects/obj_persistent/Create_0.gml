@@ -137,7 +137,7 @@ else
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V1.0.9"   // versión de la web (la del último release)
+global.ver = "V1.1.0"   // versión de la web (la del último release)
 global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_t = -60000   // último aviso de "sigo conectado" al servidor (Step_0)
 global.wdigits_SMB = font_add_sprite_ext(spr_SMB_numbers, "0123456789", 0, 0)
