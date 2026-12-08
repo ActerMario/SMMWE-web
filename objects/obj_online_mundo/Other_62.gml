@@ -96,6 +96,8 @@ else if (_id == req_datos)
         }
         reintentos_datos = 0
         mj_pend_jug = undefined
+        // En red: si no se puede descargar el nivel, se sale de la sala (los demás no se quedan esperando)
+        if (!is_undefined(mj_pend_red)) { mj_pend_red = undefined; red_cargando = false; mp_enviar({ t: "salir" }); global.mp_sala = undefined; pantalla = "red" }
         audio_play_sound(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
         exit
@@ -123,6 +125,8 @@ else if (_id == req_datos)
         global.style_course = sel.style
         // Multijugador local: empieza la partida con los jugadores de la sala
         if (!is_undefined(mj_pend_jug)) { mj_empezar(mj_pend_jug); mj_pend_jug = undefined }
+        // Multijugador en red: con los jugadores de la sala, la semilla y el retraso del servidor
+        if (!is_undefined(mj_pend_red)) { var _e = mj_pend_red; mj_pend_red = undefined; red_cargando = false; mp_empezar_partida(mp_jugadores(), _e.semilla, _e.retraso) }
         room_goto(rm_guardabot_play)
     }
     else

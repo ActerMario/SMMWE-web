@@ -143,7 +143,7 @@ function tex_leer_objetos() {
 	global.tex_obj = []
 	var _lista = web_texturas_ini_objetos()
 	if (_lista == "")
-		return
+		exit
 	var _secs = string_split(_lista, "\n")
 	for (var i = 0; i < array_length(_secs); i++)
 	{
@@ -179,7 +179,7 @@ function tex_leer_objetos() {
 // Fin del paso: se aplica a las instancias de los objetos del ini
 function scr_texturas_objetos() {
 	if (!variable_global_exists("tex_obj") || array_length(global.tex_obj) == 0)
-		return
+		exit
 	var _cx = camera_get_view_x(view_camera[0]), _cy = camera_get_view_y(view_camera[0])
 	var _ver = global.tex_ini_ver
 	for (var i = 0; i < array_length(global.tex_obj); i++)

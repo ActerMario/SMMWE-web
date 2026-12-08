@@ -1,6 +1,29 @@
 // En la sala de Multijugador local los mandos no se convierten en teclas (obj_persistent):
 // así el teclado y cada mando son jugadores distintos
-global.mj_sala = (pantalla == "mj_local" || pantalla == "mj_niveles")
+global.mj_sala = ((pantalla == "mj_local" || pantalla == "mj_niveles") && !mj_red_niv)
+// Multijugador en red: el anfitrión ha empezado un nivel; todos lo descargan y empiezan (Other_62)
+if (!is_undefined(global.mp_empezar) && req_datos == -1)
+{
+    var _e = global.mp_empezar
+    global.mp_empezar = undefined
+    if (!is_undefined(global.mp_sala))
+    {
+        sel = is_struct(_e.info) ? _e.info : { name: "", author: "", likes: 0, plays: 0, tag1: 0, tag2: 0, style: 0 }
+        sel.code = _e.nivel
+        mj_pend_red = _e
+        red_cargando = true
+        accion_datos = "jugar"
+        reintentos_datos = 0
+        req_datos = online_request("GET", "/api/levels/" + _e.nivel + "/data?play=1", undefined)
+    }
+}
+if (global.mp_error != "")
+{
+    audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+    scr_toast(1, red_error_txt(global.mp_error))
+    global.mp_error = ""
+    if (is_undefined(global.mp_sala) && (pantalla == "red_sala" || pantalla == "red_busca")) pantalla = "red"
+}
 // El menú principal (botón amarillo) bloquea esta pantalla mientras está abierto, y también el
 // paso en que se cierra: su botón de cerrar está encima del amarillo y ese clic lo volvería a abrir
 // Durante el fundido no se puede tocar nada; cuando la pantalla ya está negra se cambia de
@@ -47,6 +70,7 @@ if (foco != "")
     if (foco == "nombre") f_nombre = _t
     else if (foco == "creador") f_creador = _t
     else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
+    else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
     else id_texto = string_upper(_t)
 }
 
@@ -152,7 +176,7 @@ if (pantalla == "mj_local")
 // --- Multijugador local: elegir nivel ---
 if (pantalla == "mj_niveles")
 {
-    mj_sala_step()
+    if (!mj_red_niv) mj_sala_step()
     // Buscador: Escape o Enter dejan de escribir; en los mundiales se busca al dejar de escribir
     if (foco == "mj_busca" && (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(vk_enter)))
     {
@@ -169,7 +193,8 @@ if (pantalla == "mj_niveles")
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 190, 23, 23)))
     {
         audio_play_sound(snd_back, 0, false)
-        fundido(function() { pantalla = "mj_local"; mj_hover = "" })
+        if (mj_red_niv) { mj_red_niv = false; fundido(function() { pantalla = "red_sala"; mj_hover = "" }) }
+        else fundido(function() { pantalla = "mj_local"; mj_hover = "" })
         exit
     }
     var _lista = mj_lista()
@@ -185,6 +210,8 @@ if (pantalla == "mj_niveles")
     for (var t = 0; t < 2; t++)
         if (mj_tab != t && dentro(mx, my, 72 + t * 124, 31, 118, 18))
         {
+            // En red solo valen los Niveles Mundiales (los de Guardabot solo los tiene este navegador)
+            if (mj_red_niv) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
             audio_play_sound(snd_select_guardabot, 0, false)
             mj_tab = t
             mj_scroll = 0
@@ -196,6 +223,17 @@ if (pantalla == "mj_niveles")
             if dentro(mx, my, card_x, 56 + i * card_paso - mj_scroll, 252, 51)
             {
                 if (req_datos != -1) exit
+                if (mj_red_niv)
+                {
+                    // El anfitrión elige: el servidor avisa a todos y cada uno lo descarga
+                    audio_play_sound(snd_aceptar, 0, false)
+                    var _info = _lista[i]
+                    mp_enviar({ t: "empezar", nivel: _info.code, retraso: web_mp_retraso(),
+                        info: { code: _info.code, name: _info.name, author: _info.author, likes: _info.likes, plays: _info.plays, tag1: _info.tag1, tag2: _info.tag2, style: _info.style } })
+                    mj_red_niv = false
+                    pantalla = "red_sala"
+                    exit
+                }
                 var _jug = []
                 for (var k = 0; k < 4; k++)
                     if (mj_slots[k].pad >= 0) array_push(_jug, { pad: mj_slots[k].pad, pj: mj_slots[k].pj })
@@ -262,11 +300,162 @@ if (pantalla == "multi" || pantalla == "red")
         fundido(function() { pantalla = "mj_local"; mj_reset_sala(); mj_hover = "" })
         exit
     }
-    if (_accion != "")
+    if (_accion == "coop" || _accion == "comp")
     {
-        // Todavía no funciona
-        audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
-        mj_aviso_t = current_time + 1500
+        // Partida rápida: el servidor te mete en una sala pública que esté esperando (o crea una)
+        audio_play_sound(snd_aceptar, 0, false)
+        global.mp_sala = undefined
+        mp_enviar({ t: "rapida", modo: _accion })
+        red_busca_modo = _accion
+        red_busca_t = 0
+        mj_busca = ""
+        mj_pedir_mundo()
+        fundido(function() { pantalla = "red_busca"; mj_hover = "" })
+        exit
+    }
+    if (_accion == "crear")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        global.mp_sala = undefined
+        mp_enviar({ t: "crear", publica: false, modo: "coop" })
+        fundido(function() { pantalla = "red_sala"; mj_hover = "" })
+        exit
+    }
+    if (_accion == "buscar")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        global.mp_lista = []
+        red_lista_t = 0
+        red_codigo = ""
+        mp_conectar()
+        fundido(function() { pantalla = "red_buscar"; mj_hover = "" })
+        exit
+    }
+    exit
+}
+
+// --- Multijugador en red: buscar sala (públicas o por código) ---
+if (pantalla == "red_buscar")
+{
+    if (current_time > red_lista_t) { red_lista_t = current_time + 3000; mp_enviar({ t: "lista" }) }
+    if (foco == "red_codigo" && keyboard_check_pressed(vk_escape)) { foco = ""; exit }
+    var _unir = (foco == "red_codigo" && keyboard_check_pressed(vk_enter))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    {
+        audio_play_sound(snd_back, 0, false)
+        foco = ""
+        mp_desconectar()
+        fundido(function() { pantalla = "red"; mj_hover = "" })
+        exit
+    }
+    var _l = is_array(global.mp_lista) ? global.mp_lista : []
+    var _hh = ""
+    if dentro(mx, my, 251, 118, 112, 22) _hh = "unir"
+    for (var i = 0; i < min(6, array_length(_l)); i++) if dentro(mx, my, 14, 50 + i * 23, 220, 20) _hh = "s" + string(i)
+    if (_hh != mj_hover && _hh != "") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+    mj_hover = _hh
+    if (clic)
+    {
+        if dentro(mx, my, 234, 92, 146, 18) { foco = "red_codigo"; keyboard_string = red_codigo; exit }
+        foco = ""
+        if (_hh == "unir") _unir = true
+        else if (_hh != "")
+        {
+            var _s = _l[real(string_delete(_hh, 1, 1))]
+            audio_play_sound(snd_aceptar, 0, false)
+            global.mp_sala = undefined
+            mp_enviar({ t: "unir", codigo: _s.codigo })
+            fundido(function() { pantalla = "red_sala"; mj_hover = "" })
+            exit
+        }
+    }
+    if (_unir)
+    {
+        if (string_length(red_codigo) != 4) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
+        foco = ""
+        audio_play_sound(snd_aceptar, 0, false)
+        global.mp_sala = undefined
+        mp_enviar({ t: "unir", codigo: red_codigo })
+        fundido(function() { pantalla = "red_sala"; mj_hover = "" })
+    }
+    exit
+}
+
+// --- Partida rápida: buscando jugadores; el anfitrión empieza solo con un nivel popular al azar ---
+if (pantalla == "red_busca")
+{
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    {
+        audio_play_sound(snd_back, 0, false)
+        mp_enviar({ t: "salir" })
+        mp_desconectar()
+        red_cargando = false
+        fundido(function() { pantalla = "red"; mj_hover = "" })
+        exit
+    }
+    var _s = global.mp_sala
+    if (is_undefined(_s) || red_cargando || _s.estado != "espera") exit
+    var _n = 0
+    for (var k = 0; k < array_length(_s.jugadores); k++) if (is_struct(_s.jugadores[k])) _n++
+    if (_n < 2) { red_busca_t = 0; exit }
+    if (red_busca_t == 0) red_busca_t = current_time
+    if (_s.host != _s.yo) exit
+    // Se espera un poco a que entren más (con la sala llena se empieza ya)
+    if (_n < 4 && current_time < red_busca_t + 10000) exit
+    if (array_length(mj_mundo) == 0)
+    {
+        if (!mj_cargando && req_mj == -1) mj_pedir_mundo()
+        exit
+    }
+    var _info = mj_mundo[irandom(array_length(mj_mundo) - 1)]
+    mp_enviar({ t: "empezar", nivel: _info.code, retraso: web_mp_retraso(),
+        info: { code: _info.code, name: _info.name, author: _info.author, likes: _info.likes, plays: _info.plays, tag1: _info.tag1, tag2: _info.tag2, style: _info.style } })
+    red_busca_t = current_time + 100000   // no se vuelve a mandar mientras llega la respuesta
+    exit
+}
+
+// --- Multijugador en red: la sala (jugadores, y el anfitrión elige el nivel) ---
+if (pantalla == "red_sala")
+{
+    var _s = global.mp_sala
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    {
+        audio_play_sound(snd_back, 0, false)
+        mp_enviar({ t: "salir" })
+        mp_desconectar()
+        red_cargando = false
+        fundido(function() { pantalla = "red"; mj_hover = "" })
+        exit
+    }
+    if (is_undefined(_s) || red_cargando) exit
+    // Cambiar de personaje con izquierda/derecha (teclado o mando)
+    var _h = (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
+    for (var g = 0; g < 16; g++) if (gamepad_is_connected(g)) _h += gamepad_button_check_pressed(g, gp_padr) - gamepad_button_check_pressed(g, gp_padl)
+    if (_h != 0)
+    {
+        global.jugador = (global.jugador + sign(_h) + 4) mod 4
+        mp_enviar({ t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador })
+        audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false)
+    }
+    if (_s.host != _s.yo) exit
+    var _hh = ""
+    if dentro(mx, my, 34, 188, 112, 22) _hh = "publica"
+    else if dentro(mx, my, 150, 188, 112, 22) _hh = "modo"
+    else if dentro(mx, my, 266, 188, 112, 22) _hh = "elegir"
+    if (_hh != mj_hover && _hh != "") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+    mj_hover = _hh
+    if (!clic) exit
+    if (_hh == "publica") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", publica: !_s.publica }) }
+    else if (_hh == "modo") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : "coop" }) }
+    else if (_hh == "elegir")
+    {
+        var _n = 0
+        for (var k = 0; k < array_length(_s.jugadores); k++) if (is_struct(_s.jugadores[k])) _n++
+        if (_n < 2) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); scr_toast(1, rt.faltan); exit }
+        audio_play_sound(snd_aceptar, 0, false)
+        mj_red_niv = true
+        mj_tab = 0
+        fundido(function() { mj_abrir_niveles() })
     }
     exit
 }

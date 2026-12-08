@@ -7,9 +7,17 @@ if (global.apariencia == 3)
     var posyy = 124
 else
     var posyy = 100
-instance_create((camera_get_view_x(view_get_camera(0)) + pos), (camera_get_view_y(view_get_camera(0)) + posyy), obj_mariostart_m)
+// En red solo sale tu personaje (se crea uno en todos los navegadores: así no cambia nada del nivel)
+if (global.mj_activo && global.mp_red)
+{
+    for (var j = 0; j < array_length(global.mj_jug); j++) if (global.mj_jug[j].pad == MJ_RED_LOCAL) global.jugador = global.mj_jug[j].pj
+    instance_create((camera_get_view_x(view_get_camera(0)) + pos), (camera_get_view_y(view_get_camera(0)) + posyy), obj_mariostart_m)
+    global.jugador = global.mj_jug[0].pj
+}
+else
+    instance_create((camera_get_view_x(view_get_camera(0)) + pos), (camera_get_view_y(view_get_camera(0)) + posyy), obj_mariostart_m)
 // Multijugador local: en la presentación salen todos los jugadores, cada uno con su personaje
-if (global.mj_activo && array_length(global.mj_jug) > 1)
+if (global.mj_activo && !global.mp_red && array_length(global.mj_jug) > 1)
 {
     var _n = array_length(global.mj_jug), _sep = (global.apariencia == 3) ? 30 : 36
     var _x0 = camera_get_view_x(view_get_camera(0)) + pos - (_n - 1) * _sep / 2

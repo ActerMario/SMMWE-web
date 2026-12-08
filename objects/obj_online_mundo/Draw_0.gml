@@ -294,6 +294,170 @@ if (pantalla == "mj_niveles")
     exit
 }
 
+// ================= MULTIJUGADOR EN RED =================
+if (pantalla == "red_buscar")
+{
+    mj_cabecera(cx, cy, mx, my, rt.buscar_t)
+    var _l = is_array(global.mp_lista) ? global.mp_lista : []
+    var _pts = string_copy("...", 1, 1 + (current_time div 400) mod 3)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    if (web_mp_estado() != 2) draw_text(cx + 124, cy + 110, rt.conectando + _pts)
+    else if (array_length(_l) == 0) draw_text(cx + 124, cy + 110, rt.sin_salas)
+    for (var i = 0; i < min(6, array_length(_l)); i++)
+    {
+        var _e = _l[i], x0 = cx + 14, y0 = cy + 50 + i * 23
+        draw_set_colour(c_white)
+        mj_caja(x0, y0, x0 + 220, y0 + 20, 2)
+        draw_set_valign(fa_middle); draw_set_halign(fa_left); draw_set_colour(col_oscuro)
+        draw_text(x0 + 6, y0 + 10, _e.codigo)
+        draw_text(x0 + 44, y0 + 10, recortar(_e.host, 84))
+        draw_set_colour(mj_naranja)
+        draw_text(x0 + 134, y0 + 10, (_e.modo == "comp") ? mj.comp : mj.coop)
+        draw_set_halign(fa_right); draw_set_colour(col_oscuro)
+        draw_text(x0 + 215, y0 + 10, string(_e.n) + "/" + string(_e.max))
+        if (dentro(mx, my, 14, 50 + i * 23, 220, 20) && !instance_exists(obj_edit_menu)) esquinas(x0, y0, 220, 20)
+    }
+    // Unirse por código
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    draw_text(cx + 307, cy + 80, rt.codigo)
+    draw_sprite(spr_sid_inputs, 0, cx + 234, cy + 92)
+    draw_set_halign(fa_left)
+    var _cur = (foco == "red_codigo" && (current_time div 500) mod 2 == 0) ? "|" : ""
+    if (red_codigo == "" && foco != "red_codigo") { draw_set_colour(make_colour_rgb(150, 150, 150)); draw_text(cx + 238, cy + 100, "ABCD") }
+    else { draw_set_colour(c_black); draw_text(cx + 238, cy + 100, red_codigo + _cur) }
+    draw_sprite(spr_bt_parent, 0, cx + 251, cy + 118)
+    draw_set_halign(fa_center); draw_set_colour(col_oscuro)
+    draw_text(cx + 307, cy + 129, rt.unirse)
+    if (dentro(mx, my, 251, 118, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + 251, cy + 118, 112, 22)
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
+    exit
+}
+// Partida rápida: buscando jugadores (fondo naranja, círculo que gira con el personaje corriendo)
+if (pantalla == "red_busca")
+{
+    var _s = global.mp_sala
+    var _pts = string_copy("...", 1, 1 + (current_time div 400) mod 3)
+    mj_cabecera(cx, cy, mx, my, mj.red_titulo)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    var _n = 0
+    if (!is_undefined(_s)) for (var k = 0; k < array_length(_s.jugadores); k++) if (is_struct(_s.jugadores[k])) _n++
+    if (red_cargando || (!is_undefined(_s) && _s.estado != "espera"))
+        texto_puntos(cx + 192, cy + 62, rt.encontrados)
+    else
+    {
+        draw_text(cx + 192, cy + 52, (red_busca_modo == "comp") ? rt.busca_comp : rt.busca_coop)
+        texto_puntos(cx + 192, cy + 68, rt.espera)
+    }
+    // Círculo: un arco de 3/4 que gira; el personaje corre en la punta
+    var _ox = cx + 192, _oy = cy + 125, _r = 18, _a0 = -(current_time * 0.3) mod 360
+    draw_set_colour(c_white)
+    for (var a = 0; a < 270; a += 10)
+    {
+        var _a1 = _a0 + a, _a2 = _a0 + a + 10
+        draw_line_width(_ox + lengthdir_x(_r, _a1), _oy + lengthdir_y(_r, _a1), _ox + lengthdir_x(_r, _a2), _oy + lengthdir_y(_r, _a2), 2)
+    }
+    var _pj = clamp(global.jugador, 0, 3)
+    var _spr = [spr_SMB_mario_small_walk, spr_SMB_luigi_small_walk, spr_SMB_toad_small_walk, spr_SMB_toadette_small_walk][_pj]
+    // Corre por encima del aro en la punta que va delante (el sprite tiene el origen arriba y mide 32)
+    var _ap = _a0, _px = _ox + lengthdir_x(_r + 1, _ap), _py = _oy + lengthdir_y(_r + 1, _ap)
+    draw_sprite_ext(_spr, (current_time div 80) mod max(1, sprite_get_number(_spr)), _px + lengthdir_x(29, _ap), _py + lengthdir_y(29, _ap), 1, 1, _ap - 90, c_white, 1)
+    // Calidad de la conexión: barras de señal y aviso si va lenta
+    var _ping = web_mp_ping()
+    var _barras = (_ping <= 0) ? 4 : ((_ping < 90) ? 4 : ((_ping < 160) ? 3 : ((_ping < 260) ? 2 : 1)))
+    for (var b = 0; b < 4; b++)
+    {
+        draw_set_alpha((b < _barras) ? 1 : 0.35)
+        draw_set_colour(c_white)
+        draw_rectangle(cx + 318 + b * 4, cy + 207 - (b + 1) * 3, cx + 320 + b * 4, cy + 207, false)
+    }
+    draw_set_alpha(1)
+    if (_barras <= 2)
+    {
+        draw_set_alpha(0.25); draw_set_colour(c_black)
+        draw_roundrect_ext(cx + 112, cy + 180, cx + 312, cy + 208, 6, 6, false)
+        draw_triangle(cx + 312, cy + 199, cx + 312, cy + 206, cx + 317, cy + 207, false)
+        draw_set_alpha(1); draw_set_colour(c_white)
+        draw_text_transformed(cx + 212, cy + 194, rt.lenta, 0.6, 0.6, 0)
+    }
+    // Jugadores en la sala
+    draw_set_colour(make_colour_rgb(40, 22, 0))
+    draw_roundrect_ext(cx + 338, cy + 189, cx + 380, cy + 209, 6, 6, false)
+    draw_set_colour(c_white)
+    draw_text(cx + 359, cy + 199, string(max(1, _n)) + "/4")
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    exit
+}
+if (pantalla == "red_sala")
+{
+    var _s = global.mp_sala
+    var _pts = string_copy("...", 1, 1 + (current_time div 400) mod 3)
+    mj_cabecera(cx, cy, mx, my, is_undefined(_s) ? mj.red_titulo : rt.sala + " " + _s.codigo)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    if (is_undefined(_s))
+    {
+        texto_puntos(cx + 192, cy + 110, (web_mp_estado() == 2) ? rt.buscando : rt.conectando)
+        draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+        exit
+    }
+    draw_text(cx + 192, cy + 37, (_s.publica ? rt.publica : rt.privada) + "  -  " + ((_s.modo == "comp") ? mj.comp : mj.coop) + "  -  " + rt.cambiar)
+    for (var k = 0; k < 4; k++)
+    {
+        var _j = (k < array_length(_s.jugadores)) ? _s.jugadores[k] : undefined
+        var _on = is_struct(_j), _pj = _on ? clamp(_j.pj, 0, 3) : 0
+        var x0 = cx + 7 + k * 94, y0 = cy + 48
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_caja(x0, y0, x0 + 87, y0 + 131, 2)
+        draw_set_colour(c_white)
+        mj_caja(x0, y0, x0 + 87, y0 + 90, 2)
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_px(x0, y0 + 88, x0 + 87, y0 + 92)
+        if (_on)
+        {
+            draw_sprite_ext(spr_nm_player, _pj, x0 + 2, y0 + 91, 2, 2, 0, mj_cols_osc[_pj], 0.35)
+            draw_set_halign(fa_right); draw_set_valign(fa_bottom); draw_set_colour(mj_cols_osc[_pj])
+            draw_text(x0 + 85, y0 + 128, mj_nombres_pj[_pj])
+            draw_set_halign(fa_center); draw_set_valign(fa_top); draw_set_colour(make_colour_rgb(150, 150, 150))
+            var _et = (k == _s.host) ? rt.anfitrion : ""
+            if (k == _s.yo) _et = (_et == "") ? rt.tu : _et + " - " + rt.tu
+            draw_text(x0 + 44, y0 + 2, _et)
+            var _big = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
+            draw_sprite_ext(_big, 0, x0 + 44, y0 + 18, 2, 2, 0, c_white, 1)
+        }
+        else
+        {
+            draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(make_colour_rgb(140, 140, 140))
+            draw_text(x0 + 44, y0 + 43, rt.esperando)
+            draw_text(x0 + 44, y0 + 55, _pts)
+        }
+        // Etiqueta blanca con el nombre del jugador
+        draw_set_colour(c_white)
+        mj_caja(x0 + 4, y0 + 94, x0 + 83, y0 + 105, 2)
+        if (_on) draw_sprite_ext(spr_nm_player, _pj, x0 + 6, y0 + 95, 0.5, 0.5, 0, c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+        draw_text(x0 + 46, y0 + 98, _on ? recortar(_j.nombre, 62) : mj_txt.jugador + " " + string(k + 1))
+    }
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    if (red_cargando) texto_puntos(cx + 204, cy + 199, rt.cargando)
+    else if (_s.host == _s.yo)
+    {
+        var _bs = [[34, "publica", _s.publica ? rt.publica : rt.privada], [150, "modo", (_s.modo == "comp") ? mj.comp : mj.coop], [266, "elegir", rt.elegir]]
+        for (var i = 0; i < 3; i++)
+        {
+            draw_sprite(spr_bt_parent, 0, cx + _bs[i][0], cy + 188)
+            draw_set_colour(col_oscuro)
+            draw_text(cx + _bs[i][0] + 56, cy + 199, _bs[i][2])
+            if (dentro(mx, my, _bs[i][0], 188, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _bs[i][0], cy + 188, 112, 22)
+        }
+    }
+    else texto_puntos(cx + 204, cy + 199, rt.esperando_host)
+    draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
+    exit
+}
+
 // ================= MULTIJUGADOR =================
 if (pantalla == "multi" || pantalla == "red")
 {
@@ -325,7 +489,7 @@ if (pantalla == "multi" || pantalla == "red")
     else
     {
         // Cooperativo: los cuatro juntos alrededor de la meta
-        mj_bandera(cx + 119, cy + 89)
+        mj_bandera(cx + 115, cy + 89)
         mj_pj(2, cx + 90, cy + 82, "jump", 1)
         mj_pj(0, cx + 105, cy + 78, "jump", 1)
         mj_pj(1, cx + 134, cy + 78, "jump", -1)

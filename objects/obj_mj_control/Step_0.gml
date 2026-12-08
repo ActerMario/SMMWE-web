@@ -14,10 +14,13 @@ if (pend_inicio)
 	global.mj_dueno = _p1
 	for (var j = 1; j < _n; j++)
 	{
+		if (mj_fuera(j)) continue
 		var _m = mj_crear_jugador(j, _p1.x - 12 * j, _p1.y)
 		_m.image_xscale = _p1.image_xscale
 	}
 	with (_p1) mj_cargar()
+	// En red, si el jugador 1 ya se fue de la partida su Mario no sale
+	if (mj_fuera(0) && instance_number(obj_mario) > 1) with (_p1) instance_destroy()
 }
 
 // Líder: el que va más a la derecha (lo sigue la cámara)
@@ -34,7 +37,7 @@ for (var j = 0; j < _n; j++)
 {
 	var _yo = noone
 	with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == j) _yo = id
-	if (_yo == noone)
+	if (_yo == noone && !mj_fuera(j))
 	{
 		// Muerto (o sin crear): reaparece encima del líder al cabo de un rato
 		if (resp_t[j] == 0) resp_t[j] = current_time + 3000

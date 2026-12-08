@@ -103,7 +103,7 @@ if instance_exists(obj_mario)
     }
     else if (global.ycolor == 3)
     {
-        if (keyboard_check(vk_shift) && obj_mario.isswim == 0)
+        if ((!global.mp_red && keyboard_check(vk_shift)) && obj_mario.isswim == 0)
         {
             if (flying == 0 && obj_mario.vspeed > 0)
             {

@@ -436,6 +436,15 @@ mj_bandera = function(_x, _suelo) {
 }
 
 // Fondo naranja y cabecera (perfil, icono, título y botón del menú)
+// Texto centrado con puntos suspensivos que van saliendo: el texto se queda quieto y solo cambian los puntos
+texto_puntos = function(_x, _y, _t) {
+    var _p = string_copy("...", 1, 1 + (current_time div 400) mod 3)
+    draw_set_halign(fa_center)
+    draw_text(_x, _y, _t)
+    draw_set_halign(fa_left)
+    draw_text(_x + ceil(string_width(_t) / 2), _y, _p)
+    draw_set_halign(fa_center)
+}
 mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []) {
     draw_sprite(spr_nm_bg, 0, _cx, _cy)
     if (_fondo)
@@ -689,3 +698,61 @@ mj_abrir_niveles = function() {
 // Botón Start (diseño del botón Salir de una partida del Desafío Sin Fin)
 mj_start_x = 330
 mj_start_y = 190
+
+// ================= MULTIJUGADOR EN RED =================
+// Partida rápida (Cooperativo / Competitivo) y Con amigos (Crear sala con código, Buscar sala:
+// públicas o por código). La conexión y los mensajes están en scr_multijugador (mp_*).
+rt = {
+    buscar_t: tr("Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间"),
+    sala: tr("Sala", "Room", "Sala", "Stanza", "房间"),
+    codigo: tr("Código de sala", "Room code", "Código da sala", "Codice stanza", "房间代码"),
+    unirse: tr("Unirse", "Join", "Entrar", "Entra", "加入"),
+    elegir: tr("Elegir nivel", "Choose level", "Escolher nível", "Scegli livello", "选择关卡"),
+    publica: tr("Pública", "Public", "Pública", "Pubblica", "公开"),
+    privada: tr("Privada", "Private", "Privada", "Privata", "私密"),
+    conectando: tr("Conectando", "Connecting", "Conectando", "Connessione", "连接中"),
+    buscando: tr("Buscando jugadores", "Looking for players", "Procurando jogadores", "Ricerca giocatori", "正在寻找玩家"),
+    esperando: tr("Esperando jugadores", "Waiting for players", "Esperando jogadores", "In attesa di giocatori", "等待玩家"),
+    esperando_host: tr("Esperando a que el anfitrión elija nivel", "Waiting for the host to choose a level", "Esperando o anfitrião escolher o nível", "In attesa che l'host scelga il livello", "等待房主选择关卡"),
+    cargando: tr("Cargando nivel", "Loading level", "Carregando nível", "Caricamento livello", "正在加载关卡"),
+    sin_salas: tr("No hay salas públicas. ¡Crea una!", "No public rooms. Make one!", "Não há salas públicas. Crie uma!", "Nessuna stanza pubblica. Creane una!", "没有公开房间，创建一个吧！"),
+    anfitrion: tr("Anfitrión", "Host", "Anfitrião", "Host", "房主"),
+    tu: tr("Tú", "You", "Você", "Tu", "你"),
+    faltan: tr("Hacen falta 2 jugadores", "You need 2 players", "São precisos 2 jogadores", "Servono 2 giocatori", "需要 2 名玩家"),
+    busca_coop: tr("Buscando jugadores para el modo cooperativo.", "Looking for players for co-op mode.", "Procurando jogadores para o modo cooperativo.", "Ricerca giocatori per la modalità cooperativa.", "正在寻找合作模式的玩家。"),
+    busca_comp: tr("Buscando jugadores para el modo competitivo.", "Looking for players for versus mode.", "Procurando jogadores para o modo competitivo.", "Ricerca giocatori per la modalità competitiva.", "正在寻找对战模式的玩家。"),
+    espera: tr("Espera un momento", "Please wait", "Espere um momento", "Attendi un momento", "请稍候"),
+    encontrados: tr("¡Jugadores encontrados! Cargando nivel", "Players found! Loading level", "Jogadores encontrados! Carregando nível", "Giocatori trovati! Caricamento livello", "已找到玩家！正在加载关卡"),
+    lenta: tr("La conexión a internet no es lo suficientemente rápida\ny podrían producirse dificultades durante la partida.", "Your internet connection is not fast enough\nand there may be problems during the game.", "A conexão à internet não é rápida o suficiente\ne podem ocorrer problemas durante a partida.", "La connessione a internet non è abbastanza veloce\ne potrebbero esserci problemi durante la partita.", "网络连接速度不够快，\n游戏中可能会出现问题。"),
+    cambiar: tr("Izquierda/derecha: cambiar personaje", "Left/right: change character", "Esquerda/direita: trocar personagem", "Sinistra/destra: cambia personaggio", "左/右：更换角色"),
+}
+red_error_txt = function(_e) {
+    switch (_e)
+    {
+        case "sala_llena": return tr("La sala está llena", "The room is full", "A sala está cheia", "La stanza è piena", "房间已满")
+        case "sala_jugando": return tr("Esa sala ya está jugando", "That room is already playing", "Essa sala já está jogando", "Quella stanza sta già giocando", "该房间正在游戏中")
+        case "sala_no_existe": return tr("No existe ninguna sala con ese código", "There is no room with that code", "Não existe sala com esse código", "Nessuna stanza con quel codice", "没有该代码的房间")
+        case "faltan_jugadores": return rt.faltan
+        case "desconectado": return tr("Se ha perdido la conexión", "Connection lost", "A conexão caiu", "Connessione persa", "连接已断开")
+    }
+    return _e
+}
+red_codigo = ""        // código escrito en Buscar sala
+red_busca_modo = "coop"// partida rápida: modo que se busca
+red_busca_t = 0        // cuándo hubo por primera vez 2 jugadores (el anfitrión empieza al rato)
+red_lista_t = 0        // cuándo se vuelve a pedir la lista de salas públicas
+red_cargando = false   // descargando el nivel que ha elegido el anfitrión
+mj_pend_red = undefined// mensaje "empezar" del nivel que se está descargando
+mj_red_niv = false     // la elección de nivel es para la sala en red
+// Al volver de un nivel en red se vuelve a la sala
+if (!is_undefined(global.mp_sala))
+{
+    // Volviendo de un nivel en red: a la sala, o a buscar otra vez si era partida rápida
+    if (variable_struct_exists(global.mp_sala, "rapida") && global.mp_sala.rapida)
+    {
+        pantalla = "red_busca"
+        red_busca_modo = global.mp_sala.modo
+        mj_pedir_mundo()
+    }
+    else pantalla = "red_sala"
+}

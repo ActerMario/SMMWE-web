@@ -2,6 +2,8 @@ import { adminPage, adminRoute } from "./admin.js";
 import { isCompatPath, compatRoute } from "./compat.js";
 import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
 import { tieneBloqueo, leerBloqueos } from "./bloqueos.js";
+import { Salas } from "./salas.js";
+export { Salas };
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
 
@@ -540,6 +542,11 @@ async function route(request, env, ctx) {
 		}
 	}
 
+	// Multijugador en red: WebSocket con el Durable Object de las salas
+	if (path === "/api/mp") {
+		if (!env.SALAS) throw new HttpError(503, "multijugador_no_disponible");
+		return env.SALAS.get(env.SALAS.idFromName("global")).fetch(request);
+	}
 	if (path === "/api/register" && method === "POST") return register(request, env);
 	if (path === "/api/login" && method === "POST") return login(request, env);
 	if (path === "/api/logout" && method === "POST") return logout(request, env);

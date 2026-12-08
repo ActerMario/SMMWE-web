@@ -1,4 +1,11 @@
 web_fix_background_layers()
+// Multijugador: si el controlador se perdió al cambiar de sala (la pausa o el fundido lo desactivan),
+// se acaba aquí; si no, el modo multijugador se quedaría puesto fuera del nivel
+if (global.mj_activo && room != rm_guardabot_play && !instance_exists(obj_mj_control))
+{
+    if (global.mp_red) mp_fin_nivel()
+    mj_terminar()
+}
 // Online: crear la pantalla de niveles mundiales y volver a ella al acabar un nivel descargado
 if (room == rm_course_world)
 {

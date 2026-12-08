@@ -20,6 +20,7 @@ function mj_init() {
 	global.mj_ctx = noone     // último Mario con el que ha pasado algo (para objetos que crea)
 	global.mj_lider = noone   // el que va más adelantado: lo sigue la cámara
 	global.mj_jugador_orig = 0
+	mp_init()
 }
 
 // ---------- Controles ----------
@@ -50,7 +51,14 @@ function mj_leer(_pad) {
 		if (keyboard_check(global.saltar_spin)) b += 32
 		if (keyboard_check(global.lanzar_agarrar)) b += 64
 	}
-	else if (gamepad_is_connected(_pad))
+	else if (_pad == MJ_RED_LOCAL)
+	{
+		var _k = mj_leer(MJ_TECLADO)
+		var _g = 0
+		for (var g = 0; g < 16; g++) if (gamepad_is_connected(g)) { _g = mj_leer(g); if (_g != 0) break }
+		for (var _bit = 1; _bit <= 64; _bit *= 2) if (mj_tiene(_k, _bit) || mj_tiene(_g, _bit)) b += _bit
+	}
+	else if (_pad >= 0 && gamepad_is_connected(_pad))
 	{
 		var _ax = gamepad_axis_value(_pad, gp_axislh), _ay = gamepad_axis_value(_pad, gp_axislv)
 		if (gamepad_button_check(_pad, gp_padr) || _ax > 0.5) b += 1
@@ -65,6 +73,7 @@ function mj_leer(_pad) {
 }
 
 function mj_actualizar_entrada() {
+	if (global.mp_red) exit   // en red lo hace obj_persistent (Begin Step)
 	for (var j = 0; j < array_length(global.mj_jug); j++)
 	{
 		global.mj_in[j].p = global.mj_in[j].c
@@ -186,6 +195,11 @@ function mj_congelado() {
 	return false
 }
 
+// En red: el jugador _j se ha ido de la partida (su Mario ya no reaparece)
+function mj_fuera(_j) {
+	return variable_struct_exists(global.mj_jug[_j], "fuera") && global.mj_jug[_j].fuera
+}
+
 // Crea el Mario del jugador _j (pequeño y sin nada) en (_x, _y)
 function mj_crear_jugador(_j, _x, _y) {
 	if (instance_exists(global.mj_dueno) && global.mj_dueno.object_index == obj_mario && variable_instance_exists(global.mj_dueno, "mj_j"))
@@ -244,7 +258,7 @@ function mj_empezar(_jugadores) {
 }
 
 function mj_terminar() {
-	if (!global.mj_activo) return
+	if (!global.mj_activo) exit
 	global.mj_activo = false
 	web_mj_activo(0)
 	global.jugador = global.mj_jugador_orig
@@ -328,7 +342,7 @@ function mj_split_mover(_directo) {
 // El nivel solo activa los objetos cerca de la vista 0: con la pantalla dividida, también cerca de
 // las demás (si no, el otro jugador se caería por el suelo desactivado)
 function mj_activar_vistas() {
-	if (!global.mj_activo) return
+	if (!global.mj_activo) exit
 	for (var i = 1; i < 4; i++)
 	{
 		if (!view_get_visible(i)) continue
@@ -337,4 +351,179 @@ function mj_activar_vistas() {
 		instance_activate_region(_x - 128, -96, _w + 256, room_height + 192, true)
 		instance_activate_region(_x - 32, _y - 32, _w + 64, _h + 64, true)
 	}
+}
+
+// ======================= MULTIJUGADOR EN RED =======================
+// Lockstep: cada navegador simula el nivel entero con los botones de todos (web_import.js guarda
+// los botones de cada fotograma y para el juego mientras falten los de alguien). Así lo que pasa
+// en el nivel (enemigos, bloques...) es igual en todas las pantallas.
+// Por eso, mientras se juega en red, nada puede depender de cosas locales: la pausa no para el
+// juego (sale un aviso para salir), la presentación no se puede saltar y el reloj (current_time)
+// cuenta fotogramas.
+#macro MJ_RED -1          // pad de un jugador de otro navegador
+#macro MJ_RED_LOCAL 98    // pad del jugador de este navegador: teclado o cualquier mando
+#macro MP_CUENTA 180      // fotogramas de la cuenta atrás (3, 2, 1) antes de poder moverse
+
+function mp_init() {
+	global.mp_red = false        // jugando un nivel en red ahora mismo
+	global.mp_corriendo = false  // ya se cuentan fotogramas (desde que empieza el nivel)
+	global.mp_sala = undefined   // última información de la sala (del servidor)
+	global.mp_lista = []         // salas públicas
+	global.mp_lista_t = 0
+	global.mp_error = ""         // último error del servidor (para el aviso)
+	global.mp_empezar = undefined// el anfitrión ha empezado un nivel (lo recoge obj_online_mundo)
+	global.mp_pend = []          // mensajes esperando a que se abra la conexión
+	global.mp_semilla = 0
+	global.mp_yo = -1
+	global.mp_salir_t = 0        // aviso "¿Salir de la partida?" abierto
+	global.mp_desync = 0
+	global.mp_cuenta = -1        // fotograma en que empieza la cuenta atrás (-1 = todavía no)
+}
+
+function mp_url() { return string_replace(ONLINE_URL, "https://", "wss://") + "/api/mp" }
+
+function mp_conectar() {
+	if (web_mp_estado() == 0)
+	{
+		web_mp_conectar(mp_url())
+		var _yo = { t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador }
+		if online_logged_in() _yo.token = global.online_token
+		global.mp_pend = [_yo]
+	}
+}
+
+function mp_enviar(_m) {
+	if (web_mp_estado() == 2) web_mp_enviar(json_stringify(_m))
+	else { mp_conectar(); array_push(global.mp_pend, _m) }
+}
+
+function mp_desconectar() {
+	web_mp_cerrar()
+	global.mp_sala = undefined
+	global.mp_pend = []
+	global.mp_empezar = undefined
+}
+
+// Lo llama obj_persistent en cada paso: lee lo que manda el servidor
+function mp_procesar() {
+	if (web_mp_estado() == 2 && array_length(global.mp_pend) > 0)
+	{
+		for (var i = 0; i < array_length(global.mp_pend); i++) web_mp_enviar(json_stringify(global.mp_pend[i]))
+		global.mp_pend = []
+	}
+	repeat (50)
+	{
+		var _t = web_mp_recibir()
+		if (_t == "") break
+		var _m
+		try { _m = json_parse(_t) } catch (_e) { continue }
+		if (!is_struct(_m) || !variable_struct_exists(_m, "t")) continue
+		switch (_m.t)
+		{
+			case "sala": global.mp_sala = _m; global.mp_yo = _m.yo; break
+			case "lista": global.mp_lista = _m.salas; break
+			case "error": global.mp_error = _m.e; break
+			case "empezar": global.mp_empezar = _m; break
+			case "desconectado":
+				if (!is_undefined(global.mp_sala)) global.mp_error = "desconectado"
+				global.mp_sala = undefined
+				if (global.mp_red) mp_salir_partida()
+				break
+		}
+	}
+}
+
+// Jugadores de la sala para mj_empezar (en orden de slot): el de este navegador con MJ_RED_LOCAL
+function mp_jugadores() {
+	var _r = []
+	if (is_undefined(global.mp_sala)) return _r
+	var _j = global.mp_sala.jugadores
+	for (var s = 0; s < array_length(_j); s++)
+		if (!is_undefined(_j[s]) && is_struct(_j[s]))
+			array_push(_r, { pad: (s == global.mp_sala.yo) ? MJ_RED_LOCAL : MJ_RED, pj: _j[s].pj, slot: s, nombre: _j[s].nombre })
+	return _r
+}
+
+// Empieza la partida en red (antes del room_goto del nivel)
+function mp_empezar_partida(_jug, _semilla, _retraso) {
+	var _slots = ""
+	for (var i = 0; i < array_length(_jug); i++) _slots += string(_jug[i].slot) + ","
+	global.mp_semilla = _semilla
+	global.mp_red = true
+	global.mp_corriendo = false
+	global.mp_salir_t = 0
+	global.mp_desync = 0
+	global.mp_cuenta = -1
+	web_mp_empezar(global.mp_sala.yo, _slots, _retraso)
+	mj_empezar(_jug)
+}
+
+// Al empezar el nivel (Room Start): avisar de que ya está cargado y esperar a los demás
+function mp_nivel_listo() {
+	if (!global.mp_red || global.mp_corriendo) exit
+	global.mp_corriendo = true
+	web_mp_esperar_go()
+	mp_enviar({ t: "listo" })
+}
+
+// Salir de la partida (el aviso de la pausa, o se ha cortado la conexión)
+function mp_salir_partida() {
+	if (!global.mp_red) exit
+	web_mp_terminar()
+	global.mp_red = false
+	global.mp_corriendo = false
+	if (web_mp_estado() == 2) mp_enviar({ t: "salir" })
+	global.mp_sala = undefined
+	global.nm_play = 1
+	global.online_return = 0
+	audio_stop_all()
+	room_goto(rm_course_world)
+}
+
+// Fin del nivel (meta): desde aquí cada uno sigue por su cuenta (pantalla de nivel superado)
+function mp_fin_nivel() {
+	if (!global.mp_red) exit
+	web_mp_terminar()
+	global.mp_red = false
+	global.mp_corriendo = false
+	mp_enviar({ t: "fin" })
+}
+
+// Entrada de este paso en red (en vez de leer los mandos de los jugadores)
+function mp_actualizar_entrada() {
+	if (!global.mp_corriendo) exit
+	web_mp_local(mj_leer(MJ_RED_LOCAL))
+	var _f = web_mp_frame()
+	for (var j = 0; j < array_length(global.mj_jug); j++)
+	{
+		global.mj_in[j].p = global.mj_in[j].c
+		var _b = web_mp_bits(global.mj_jug[j].slot, _f)
+		if (_b < 0)
+		{
+			// Se ha ido: su Mario desaparece (en el mismo fotograma en todos los navegadores)
+			_b = 0
+			if (!variable_struct_exists(global.mj_jug[j], "fuera") || !global.mj_jug[j].fuera)
+			{
+				global.mj_jug[j].fuera = true
+				with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == j)
+				{
+					instance_create(x, y, obj_smoke)
+					instance_destroy()
+				}
+			}
+		}
+		global.mj_in[j].c = _b
+	}
+	// Cuenta atrás al empezar (cuando acaba la presentación): hasta entonces nadie se mueve
+	if (global.mp_cuenta < 0 && instance_exists(obj_mario) && !instance_exists(obj_mariostart)) global.mp_cuenta = _f
+	if (global.mp_cuenta < 0 || _f < global.mp_cuenta + MP_CUENTA)
+		for (var j = 0; j < array_length(global.mj_jug); j++) global.mj_in[j].c = 0
+	// Cada segundo se compara una "suma" del estado con los demás para detectar desincronizaciones
+	if (_f mod 60 == 0)
+	{
+		var _s = instance_count
+		with (obj_mario) _s += floor(x) * 3 + floor(y) * 7
+		global.mp_desync = web_mp_suma(_f, _s)
+	}
+	web_mp_avanzar()
 }
