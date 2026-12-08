@@ -566,6 +566,7 @@ function mp_pausa_alternar() {
 		if (!instance_exists(obj_cursor))
 		{
 			var _cur = instance_create_depth(mouse_x, mouse_y, -16000, obj_cursor)
+			_cur.depth = -16000   // su Create le pone -15000, lo mismo que el menú: tiene que ir por encima
 			if (obj_persistent.modo_android != 0) _cur.visible = false
 		}
 	}
