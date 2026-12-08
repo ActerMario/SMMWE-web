@@ -58,20 +58,24 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 		var _px = x, _py = (bbox_top + bbox_bottom) / 2
 		if (_px >= _vx && _px <= _vx + _vw && _py >= _vy && _py <= _vy + _vh) continue
 		var _ix = clamp(_px, _vx + 18, _vx + _vw - 18), _iy = clamp(_py, _vy + 18, _vy + _vh - 18)
-		var _gx = (_ix - _vx) * _k, _gy = (_iy - _vy) * _k
+		var _gx = round((_ix - _vx) * _k), _gy = round((_iy - _vy) * _k)
 		var _dir = point_direction(_ix, _iy, _px, _py)
 		var _pj = clamp(global.mj_jug[mj_j].pj, 0, 3), _col = _cols[_pj]
 		// Flechita del color del personaje, por fuera del círculo
-		var _r = 13 * _k
+		// (la base va por dentro del borde, así la flecha sale pegada al círculo)
+		var _r = 11 * _k
 		draw_set_colour(_col)
-		draw_triangle(_gx + lengthdir_x(_r + 6 * _k, _dir), _gy + lengthdir_y(_r + 6 * _k, _dir),
-			_gx + lengthdir_x(_r, _dir + 28), _gy + lengthdir_y(_r, _dir + 28),
-			_gx + lengthdir_x(_r, _dir - 28), _gy + lengthdir_y(_r, _dir - 28), false)
+		draw_triangle(_gx + lengthdir_x(19 * _k, _dir), _gy + lengthdir_y(19 * _k, _dir),
+			_gx + lengthdir_x(_r, _dir + 38), _gy + lengthdir_y(_r, _dir + 38),
+			_gx + lengthdir_x(_r, _dir - 38), _gy + lengthdir_y(_r, _dir - 38), false)
 		// Círculo: borde de color y blanco dentro
+
 		draw_circle(_gx, _gy, 12 * _k, false)
 		draw_set_colour(c_white)
 		draw_circle(_gx, _gy, 10 * _k, false)
-		draw_sprite_ext(spr_nm_player, _pj, _gx - 8 * _k, _gy - 8 * _k, 0.8 * _k, 0.8 * _k, 0, c_white, 1)
+		// La cara no ocupa toda la imagen (20x20): se centra por lo que se ve de cada personaje
+		var _cc = [[10, 10.5], [10, 10.5], [10, 10], [10, 10]][_pj], _fs = 0.8 * _k
+		draw_sprite_ext(spr_nm_player, _pj, round(_gx - _cc[0] * _fs), round(_gy - _cc[1] * _fs), _fs, _fs, 0, c_white, 1)
 	}
 	draw_set_colour(c_white)
 }

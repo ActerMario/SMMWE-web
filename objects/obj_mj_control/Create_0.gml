@@ -17,3 +17,5 @@ vista_y = 0
 vista_obj = noone
 vista_dib_x = 0       // dónde está la cámara que se ve (para los indicadores de la interfaz)
 vista_dib_y = 0
+inicio_x = 0         // dónde empieza el nivel (en red se reaparece ahí)
+inicio_y = 0

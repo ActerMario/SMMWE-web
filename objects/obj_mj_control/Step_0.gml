@@ -12,6 +12,8 @@ if (pend_inicio)
 	mj_guardar_en(_p1)
 	_p1.mj_jugador = global.mj_jug[0].pj
 	global.mj_dueno = _p1
+	inicio_x = _p1.x
+	inicio_y = _p1.y
 	for (var j = 1; j < _n; j++)
 	{
 		if (mj_fuera(j)) continue
@@ -44,7 +46,8 @@ for (var j = 0; j < _n; j++)
 		if (current_time >= resp_t[j] && !instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2))
 		{
 			resp_t[j] = 0
-			var _m = mj_crear_jugador(j, _lider.x, _lider.y - 24)
+			// En red se vuelve al inicio del nivel, como jugando solo; en local, encima del líder
+			var _m = global.mp_red ? mj_crear_jugador(j, inicio_x - 12 * j, inicio_y) : mj_crear_jugador(j, _lider.x, _lider.y - 24)
 			_m.vspeed = 0
 			instance_create(_m.x, _m.y, obj_smoke)
 			with (_lider) mj_cargar()

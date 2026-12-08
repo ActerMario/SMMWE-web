@@ -647,9 +647,13 @@ function __mp_listo() {
 	if (__mp.esperaGo) return false;
 	for (var i = 0; i < __mp.slots.length; i++) if (!__mp_tiene(__mp.slots[i], __mp.f)) {
 		// Uno que se ha ido y cuyos últimos botones no llegaron: se rellenan con "nada pulsado"
+		// TODOS los que falten hasta que se fue (antes se esperaban 3 s por cada fotograma: tirón enorme)
 		var s = __mp.slots[i];
-		if (__mp.fuera[s] !== undefined && __mp.parado && performance.now() - __mp.parado > 3000) {
-			(__mp.buf[s] || (__mp.buf[s] = {}))[__mp.f] = 0; continue;
+		if (__mp.fuera[s] !== undefined && __mp.parado && performance.now() - __mp.parado > 1500) {
+			var bs = __mp.buf[s] || (__mp.buf[s] = {});
+			for (var ff = __mp.f; ff <= __mp.fuera[s]; ff++) if (bs[ff] === undefined) bs[ff] = 0;
+			bs[__mp.f] = bs[__mp.f] || 0;
+			continue;
 		}
 		if (!__mp.parado) __mp.parado = performance.now();
 		return false;

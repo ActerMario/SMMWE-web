@@ -380,7 +380,7 @@ function mp_mi_mario() {
 #macro MP_CUENTA 180      // fotogramas de la cuenta atrás (3, 2, 1) antes de poder moverse
 
 function mp_init() {
-	global.mp_barrera = 0
+	global.mp_barrera = 0; global.mp_techo = -100000; global.mp_suelo = 0
 	global.mp_red = false        // jugando un nivel en red ahora mismo
 	global.mp_corriendo = false  // ya se cuentan fotogramas (desde que empieza el nivel)
 	global.mp_sala = undefined   // última información de la sala (del servidor)
@@ -537,7 +537,7 @@ function mp_actualizar_entrada() {
 		global.mp_cuenta = _f
 		var _bx = -100000
 		with (obj_mario) _bx = max(_bx, bbox_right)
-		global.mp_barrera = _bx + 6
+		global.mp_barrera = _bx + 6; var _by = 100000; with (obj_mario) _by = min(_by, bbox_top); global.mp_techo = _by - 20; var _bb = -100000; with (obj_mario) _bb = max(_bb, bbox_bottom); global.mp_suelo = _bb
 	}
 	if (global.mp_cuenta < 0)
 		for (var j = 0; j < array_length(global.mj_jug); j++) global.mj_in[j].c = 0

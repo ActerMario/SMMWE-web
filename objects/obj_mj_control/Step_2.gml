@@ -16,10 +16,22 @@ if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
 if (instance_exists(obj_player_goal_parent) && global.mp_red) mp_fin_nivel()
 // En red, durante la cuenta atrás nadie pasa de la barrera de salida
 if (global.mp_red && global.mp_cuenta >= 0 && web_mp_frame() < global.mp_cuenta + MP_CUENTA)
-	with (obj_mario) if (bbox_right > global.mp_barrera)
+	with (obj_mario)
 	{
-		x -= bbox_right - global.mp_barrera
-		if (hspeed > 0) hspeed = 0
+		// Borde derecho de lo que se ve (el sprite de salto es más ancho que la máscara)
+		var _xo = sprite_get_xoffset(sprite_index)
+		var _e1 = x + (sprite_get_bbox_left(sprite_index) - _xo) * image_xscale
+		var _e2 = x + (sprite_get_bbox_right(sprite_index) + 1 - _xo) * image_xscale
+		// Techo de la barrera: no se puede saltar por encima
+		var _arr = y + (sprite_get_bbox_top(sprite_index) - sprite_get_yoffset(sprite_index)) * abs(image_yscale)
+		var _top = min(bbox_top, _arr)
+		if (_top < global.mp_techo + 2) { y += global.mp_techo + 2 - _top; if (vspeed < 0) vspeed = 0 }
+		var _der = max(bbox_right, _e1, _e2)
+		if (_der > global.mp_barrera)
+		{
+			x -= _der - global.mp_barrera
+			if (hspeed > 0) hspeed = 0
+		}
 	}
 // En red no se divide: cada uno ve a su personaje y a los demás con un indicador en el borde
 if (global.mp_red)

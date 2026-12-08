@@ -6,11 +6,13 @@ vista_dib_x = camera_get_view_x(_c)
 vista_dib_y = camera_get_view_y(_c)
 if (!global.mp_red || split || instance_exists(obj_autoscroll) || !instance_exists(obj_fallow_view)) { vista_off_x = -1; exit }
 var _yo = mp_mi_mario()
-if (_yo == noone) { vista_off_x = -1; exit }
+// Muerto (esperando a reaparecer): la cámara se queda donde estaba, no se va con los demás
+var _muerto = (_yo == noone)
+if (_muerto && vista_off_x < 0) exit
 var _w = camera_get_view_width(_c), _h = camera_get_view_height(_c)
 // Horizontal: centrada en ti; vertical: la regla del nivel desplazada hasta tu altura
-var _tx = clamp(_yo.x - _w / 2, 0, max(0, room_width - _w))
-var _ty = clamp(vista_dib_y + (_yo.y - obj_fallow_view.y), 0, max(0, room_height - _h))
+var _tx = _muerto ? vista_off_x : clamp(_yo.x - _w / 2, 0, max(0, room_width - _w))
+var _ty = _muerto ? vista_off_y : clamp(vista_dib_y + (_yo.y - obj_fallow_view.y), 0, max(0, room_height - _h))
 if (vista_off_x < 0) { vista_off_x = _tx; vista_off_y = _ty }   // vista_off_* = dónde se dibuja
 else
 {

@@ -13,10 +13,12 @@ if (global.mp_red && _t_cuenta < MP_CUENTA && instance_exists(obj_mario))
 	{
 		// Fija desde que empieza la cuenta atrás (antes, delante del que va más adelantado)
 		_bx = (global.mp_cuenta >= 0) ? global.mp_barrera : _bx + 6
-		var _ty = _by1 - 20, _cx0 = camera_get_view_x(view_get_camera(0))
+		// Fija desde que empieza la cuenta atrás: raya de arriba (techo) y raya vertical delante
+		var _ty = (global.mp_cuenta >= 0) ? global.mp_techo : _by1 - 20, _cx0 = camera_get_view_x(view_get_camera(0))
 		draw_set_colour(make_colour_rgb(255, 214, 0))
 		for (var _dx = _bx - 4; _dx > _cx0 - 8; _dx -= 10) draw_rectangle(_dx - 5, _ty, _dx, _ty + 1, false)
-		for (var _dy = _ty; _dy < _by2; _dy += 10) draw_rectangle(_bx - 1, _dy, _bx, _dy + 5, false)
+		var _yb = (global.mp_cuenta >= 0) ? global.mp_suelo : _by2
+		for (var _dy = _ty; _dy < _yb; _dy += 10) draw_rectangle(_bx, _dy, _bx + 1, _dy + 5, false)
 	}
 }
 draw_set_font(global.font_google)
