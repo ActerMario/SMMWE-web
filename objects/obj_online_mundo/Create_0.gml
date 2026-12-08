@@ -421,7 +421,7 @@ mj_pj = function(_n, _x, _suelo, _accion, _dir) {
     if (_accion == "jump") _spr = [spr_SMB_mario_small_jump, spr_SMB_luigi_small_jump, spr_SMB_toad_small_jump, spr_SMB_toadette_small_jump][_n]
     else if (_accion == "walk") _spr = [spr_SMB_mario_small_walk, spr_SMB_luigi_small_walk, spr_SMB_toad_small_walk, spr_SMB_toadette_small_walk][_n]
     else _spr = [spr_SMB_mario_small_idle, spr_SMB_luigi_small_idle, spr_SMB_toad_small_idle, spr_SMB_toadette_small_idle][_n]
-    draw_sprite_ext(_spr, 0, round(_x), round(_suelo) - 32, _dir, 1, 0, c_white, 1)   // escala entera: a 3/4 los píxeles salían deformes
+    draw_sprite_ext(_spr, 0, _x, _suelo - 24, 0.75 * _dir, 0.75, 0, c_white, 1)   // a 3/4, como en la referencia
 }
 
 // Bandera de meta: mástil gris con bola amarilla, base y bandera roja de SMB; (_x) es el mástil
