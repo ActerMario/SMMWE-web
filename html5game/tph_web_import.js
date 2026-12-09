@@ -758,3 +758,45 @@ function __mp_compararSuma(s, f, v) {
 	if (mia === undefined) return;
 	for (var k in o) if (o[k] !== mia) { __mp.desync++; console.warn("[mp] desincronizado en el fotograma " + f, JSON.stringify(o)); delete __mp.sumas[f]; return; }
 }
+
+// HMAC-SHA1 (en hexadecimal) de dos textos en UTF-8. Sustituye a buffer_sha1 del motor HTML5, que con
+// niveles grandes da un resultado equivocado o revienta la pila ("Maximum call stack size exceeded")
+// y deja el juego congelado al cargar el nivel.
+function __sha1_bytes(m) {
+	var n = m.length, total = ((n + 8) >> 6) + 1, w = new Int32Array(total * 16);
+	for (var i = 0; i < n; i++) w[i >> 2] |= m[i] << (24 - (i & 3) * 8);
+	w[n >> 2] |= 0x80 << (24 - (n & 3) * 8);
+	w[total * 16 - 1] = n * 8;
+	w[total * 16 - 2] = Math.floor(n / 0x20000000);
+	var h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+	var x = new Int32Array(80);
+	for (var b = 0; b < w.length; b += 16) {
+		for (var t = 0; t < 16; t++) x[t] = w[b + t];
+		for (t = 16; t < 80; t++) { var v = x[t - 3] ^ x[t - 8] ^ x[t - 14] ^ x[t - 16]; x[t] = (v << 1) | (v >>> 31); }
+		var a = h0, bb = h1, c = h2, d = h3, e = h4;
+		for (t = 0; t < 80; t++) {
+			var f, k;
+			if (t < 20) { f = (bb & c) | (~bb & d); k = 0x5A827999; }
+			else if (t < 40) { f = bb ^ c ^ d; k = 0x6ED9EBA1; }
+			else if (t < 60) { f = (bb & c) | (bb & d) | (c & d); k = 0x8F1BBCDC; }
+			else { f = bb ^ c ^ d; k = 0xCA62C1D6; }
+			var tmp = (((a << 5) | (a >>> 27)) + f + e + k + x[t]) | 0;
+			e = d; d = c; c = (bb << 30) | (bb >>> 2); bb = a; a = tmp;
+		}
+		h0 = (h0 + a) | 0; h1 = (h1 + bb) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+	}
+	var out = new Uint8Array(20), hs = [h0, h1, h2, h3, h4];
+	for (i = 0; i < 20; i++) out[i] = (hs[i >> 2] >>> (24 - (i & 3) * 8)) & 255;
+	return out;
+}
+function web_hmac_sha1(clave, texto) {
+	var enc = new TextEncoder(), k = enc.encode(String(clave)), m = enc.encode(String(texto));
+	if (k.length > 64) k = __sha1_bytes(k);
+	var ki = new Uint8Array(64 + m.length), ko = new Uint8Array(84);
+	for (var i = 0; i < 64; i++) { var kb = i < k.length ? k[i] : 0; ki[i] = kb ^ 0x36; ko[i] = kb ^ 0x5c; }
+	ki.set(m, 64);
+	ko.set(__sha1_bytes(ki), 64);
+	var r = __sha1_bytes(ko), s = "";
+	for (i = 0; i < 20; i++) s += (r[i] < 16 ? "0" : "") + r[i].toString(16);
+	return s;
+}

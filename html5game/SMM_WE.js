@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1796759124"]
+		jsFiles:["tph_web_import.js?v=1796836689"]
 ,		initfuncs:[]
 }
 ],
@@ -735644,7 +735644,7 @@ momentsKeystore: [
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:2045, y:1317, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1796759124", "SMM_WE_texture_1.png?v=1796759124", "SMM_WE_texture_2.png?v=1796759124", "SMM_WE_texture_3.png?v=1796759124", "SMM_WE_texture_4.png?v=1796759124", "SMM_WE_texture_5.png?v=1796759124", "SMM_WE_texture_6.png?v=1796759124", "SMM_WE_texture_7.png?v=1796759124", "SMM_WE_texture_8.png?v=1796759124", "SMM_WE_texture_9.png?v=1796759124", "SMM_WE_texture_10.png?v=1796759124", "SMM_WE_texture_11.png?v=1796759124", "SMM_WE_texture_12.png?v=1796759124", "SMM_WE_texture_13.png?v=1796759124", "SMM_WE_texture_14.png?v=1796759124", "SMM_WE_texture_15.png?v=1796759124", "SMM_WE_texture_16.png?v=1796759124", "SMM_WE_texture_17.png?v=1796759124", "SMM_WE_texture_18.png?v=1796759124", "SMM_WE_texture_19.png?v=1796759124", "SMM_WE_texture_20.png?v=1796759124"],
+	Textures: ["SMM_WE_texture_0.png?v=1796836689", "SMM_WE_texture_1.png?v=1796836689", "SMM_WE_texture_2.png?v=1796836689", "SMM_WE_texture_3.png?v=1796836689", "SMM_WE_texture_4.png?v=1796836689", "SMM_WE_texture_5.png?v=1796836689", "SMM_WE_texture_6.png?v=1796836689", "SMM_WE_texture_7.png?v=1796836689", "SMM_WE_texture_8.png?v=1796836689", "SMM_WE_texture_9.png?v=1796836689", "SMM_WE_texture_10.png?v=1796836689", "SMM_WE_texture_11.png?v=1796836689", "SMM_WE_texture_12.png?v=1796836689", "SMM_WE_texture_13.png?v=1796836689", "SMM_WE_texture_14.png?v=1796836689", "SMM_WE_texture_15.png?v=1796836689", "SMM_WE_texture_16.png?v=1796836689", "SMM_WE_texture_17.png?v=1796836689", "SMM_WE_texture_18.png?v=1796836689", "SMM_WE_texture_19.png?v=1796836689", "SMM_WE_texture_20.png?v=1796836689"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -735741,7 +735741,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1796759123
+		tm : 1796836688
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -815357,6 +815357,10 @@ yyInst(_inst,_other,_inst.gmlID).gmlkeyDefault=$$args[__yy_gml_array_check_index
 
 // #####################################################################################################
 // function sha1_string_utf8_hmac(argument0, argument1) { 
+// 	// En la web, buffer_sha1 falla con niveles grandes (resultado malo o "Maximum call stack size 
+// 	// exceeded", que congelaba el juego al cargar el nivel): se usa el HMAC de la extensión WebImport 
+// 	if (IS_WEB) 
+// 		return web_hmac_sha1(argument0, argument1); 
 // 	var _key, _message, _block_size, _hash_size, _inner_size, _outer_size, _key_buffer, _inner_buffer, _outer_buffer, _sha1_key, _i, _key_byte, _sha1_inner, _result; 
 // 	_key = argument0 
 // 	_message = argument1 
@@ -815402,6 +815406,8 @@ function gml_GlobalScript_sha1_string_utf8_hmac( _inst, _other , argument0, argu
 }
 function gml_Script_sha1_string_utf8_hmac( _inst, _other, argument0, argument1){ 
 {
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {return web_hmac_sha1( argument0, argument1 );}
+;
 var gml_key, gml_message, gml_block_size, gml_hash_size, gml_inner_size, gml_outer_size, gml_key_buffer, gml_inner_buffer, gml_outer_buffer, gml_sha1_key, gml_i, gml_key_byte, gml_sha1_inner, gml_result;
 gml_key=argument0;
 gml_message=argument1;
