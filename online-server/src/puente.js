@@ -127,16 +127,30 @@ export async function puenteRoute(request, url, path, base) {
 			f.set("auth_code", ses.auth);
 		}
 		for (const [k, v] of Object.entries(campos)) if (v !== undefined && v !== null) f.set(k, String(v));
+		// Las redirecciones (p. ej. de http a https) se siguen a mano: fetch las convierte en GET
+		// y el servidor se queda sin el formulario (y dice que falta el token)
 		let res;
-		try {
-			res = await fetch(base + ruta, {
-				method: "POST",
-				headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "GameMaker HTTP" },
-				body: f.toString(),
-				signal: AbortSignal.timeout(TIMEOUT_MS),
-			});
-		} catch {
-			throw new PuenteError(502, "sin_conexion");
+		let destino = base + ruta;
+		const fin = Date.now() + TIMEOUT_MS;
+		for (let saltos = 0; ; saltos++) {
+			try {
+				res = await fetch(destino, {
+					method: "POST",
+					headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "GameMaker HTTP" },
+					body: f.toString(),
+					redirect: "manual",
+					signal: AbortSignal.timeout(Math.max(1000, fin - Date.now())),
+				});
+			} catch {
+				throw new PuenteError(502, "sin_conexion");
+			}
+			const loc = res.headers.get("Location");
+			if (![301, 302, 303, 307, 308].includes(res.status) || !loc) break;
+			if (saltos >= 3) throw new PuenteError(502, "demasiadas_redirecciones");
+			let sig;
+			try { sig = new URL(loc, destino); } catch { throw new PuenteError(502, "servidor_invalido"); }
+			if ((sig.protocol !== "http:" && sig.protocol !== "https:") || sig.username || sig.password) throw new PuenteError(502, "servidor_invalido");
+			destino = sig.href;
 		}
 		const t = await leerTexto(res);
 		let o;
