@@ -1,4 +1,8 @@
 function sha1_string_utf8_hmac(argument0, argument1) {
+	// En la web, buffer_sha1 falla con niveles grandes (resultado malo o "Maximum call stack size
+	// exceeded", que congelaba el juego al cargar el nivel): se usa el HMAC de la extensión WebImport
+	if (IS_WEB)
+		return web_hmac_sha1(argument0, argument1);
 	var _key, _message, _block_size, _hash_size, _inner_size, _outer_size, _key_buffer, _inner_buffer, _outer_buffer, _sha1_key, _i, _key_byte, _sha1_inner, _result;
 	_key = argument0
 	_message = argument1
