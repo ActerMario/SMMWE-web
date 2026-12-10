@@ -1,3 +1,4 @@
+mj_cargar_mio()   // multijugador: las globales (power-up...) son las de su Mario
 if instance_exists(obj_mario)
 {
     with (mj_cual(true)) repeat (mj_cargar())

@@ -12,6 +12,11 @@ if (!is_undefined(global.mp_empezar) && req_datos == -1)
         sel.code = _e.nivel
         mj_pend_red = _e
         red_cargando = true
+        // Antes de empezar se presentan los jugadores durante 5 segundos
+        red_presenta_jug = global.mp_sala.jugadores
+        red_presenta_t = current_time
+        red_datos_pend = undefined
+        pantalla = "red_presenta"
         accion_datos = "jugar"
         reintentos_datos = 0
         req_datos = online_request("GET", "/api/levels/" + _e.nivel + "/data?play=1", undefined)
@@ -394,23 +399,53 @@ if (pantalla == "red_busca")
         exit
     }
     var _s = global.mp_sala
-    if (is_undefined(_s) || red_cargando || _s.estado != "espera") exit
+    if (is_undefined(_s) || red_cargando || _s.estado != "espera") { red_cuenta_t = 0; red_quiere = false; exit }
     var _n = 0
     for (var k = 0; k < array_length(_s.jugadores); k++) if (is_struct(_s.jugadores[k])) _n++
-    if (_n < 2) { red_busca_t = 0; exit }
-    if (red_busca_t == 0) red_busca_t = current_time
-    if (_s.host != _s.yo) exit
-    // Se espera un poco a que entren más (con la sala llena se empieza ya)
-    if (_n < 4 && current_time < red_busca_t + 10000) exit
+    // Si entra o sale alguien se vuelve a esperar 5 segundos
+    if (_n != red_busca_n) { red_busca_n = _n; red_busca_t = current_time; red_cuenta_t = 0 }
+    if (_n < 2) { red_quiere = false; exit }
+    var _quieto = (current_time >= red_busca_t + 5000)
+    var _empezar = red_quiere
+    if (_n >= 4)
+    {
+        // Sala llena: cuenta atrás de 5 segundos y empieza el anfitrión
+        if (_quieto && red_cuenta_t == 0) red_cuenta_t = current_time
+        if (red_cuenta_t > 0 && current_time >= red_cuenta_t + 5000 && _s.host == _s.yo) _empezar = true
+    }
+    else if (_quieto)
+    {
+        // Con 2 o 3: botón "Jugar" encima de 2/4 (lo puede pulsar cualquiera)
+        var _hj = dentro(mx, my, RED_JUGAR_X, RED_JUGAR_Y, 44, 16) && !instance_exists(obj_edit_menu)
+        if (_hj && mj_hover != "jugar") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+        mj_hover = _hj ? "jugar" : ""
+        if (_hj && clic) { audio_play_sound(snd_aceptar, 0, false); _empezar = true }
+    }
+    if (!_empezar) exit
     if (array_length(mj_mundo) == 0)
     {
+        red_quiere = true
         if (!mj_cargando && req_mj == -1) mj_pedir_mundo()
         exit
     }
+    red_quiere = false
     var _info = mj_mundo[irandom(array_length(mj_mundo) - 1)]
     mp_enviar({ t: "empezar", nivel: _info.code, retraso: web_mp_retraso(),
         info: { code: _info.code, name: _info.name, author: _info.author, likes: _info.likes, plays: _info.plays, tag1: _info.tag1, tag2: _info.tag2, style: _info.style } })
     red_busca_t = current_time + 100000   // no se vuelve a mandar mientras llega la respuesta
+    red_cuenta_t = 0
+    exit
+}
+
+// --- Multijugador en red: presentación de los jugadores (5 s) mientras se descarga el nivel ---
+if (pantalla == "red_presenta")
+{
+    if (!is_undefined(red_datos_pend) && current_time >= red_presenta_t + RED_PRESENTA_MS)
+    {
+        var _r = red_datos_pend
+        red_datos_pend = undefined
+        usar_datos(_r)
+    }
     exit
 }
 
@@ -431,6 +466,13 @@ if (pantalla == "red_sala")
     // Cambiar de personaje con izquierda/derecha (teclado o mando)
     var _h = (keyboard_check_pressed(vk_right) || keyboard_check_pressed(global.derecha)) - (keyboard_check_pressed(vk_left) || keyboard_check_pressed(global.izquierda))
     for (var g = 0; g < 16; g++) if (gamepad_is_connected(g)) _h += gamepad_button_check_pressed(g, gp_padr) - gamepad_button_check_pressed(g, gp_padl)
+    // ...o pulsando las flechas de tu tarjeta
+    if (clic && variable_struct_exists(_s, "yo") && _s.yo >= 0)
+    {
+        var _fx = 7 + _s.yo * 94
+        if (dentro(mx, my, _fx + 2, 86, 14, 22)) _h--
+        if (dentro(mx, my, _fx + 72, 86, 14, 22)) _h++
+    }
     if (_h != 0)
     {
         global.jugador = (global.jugador + sign(_h) + 4) mod 4

@@ -21,7 +21,8 @@ else
 }
 vista_x = vista_dib_x
 vista_y = vista_dib_y
-vista_obj = camera_get_view_target(_c)
+var _tg = camera_get_view_target(_c)
+if (_tg != noone) vista_obj = _tg   // (si se quedó en noone, la cámara no volvería a moverse)
 vista_dib_x = round(vista_off_x)
 vista_dib_y = round(vista_off_y)
 camera_set_view_target(_c, noone)

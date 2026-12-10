@@ -364,6 +364,23 @@ mj_caja = function(_x1, _y1, _x2, _y2, _r) {
         mj_px(_x1 + k + 1, _y2 - _r + 1 + k, _x2 - k - 1, _y2 - _r + 1 + k)
 }
 
+// Botón "Jugar" pixelado (multijugador local y partida rápida); _hs: el ratón está encima
+mj_boton_jugar = function(_bx, _by, _hs) {
+    // Botón pixelado: borde marrón, relleno crema, círculo naranja con el triángulo de "jugar"
+    draw_set_colour(mj_marron)
+    mj_caja(_bx, _by, _bx + 43, _by + 15, 4)
+    draw_set_colour(_hs ? c_white : make_colour_rgb(255, 236, 190))
+    mj_caja(_bx + 1, _by + 1, _bx + 42, _by + 14, 3)
+    draw_set_colour(mj_naranja)
+    mj_caja(_bx + 3, _by + 3, _bx + 12, _by + 12, 3)
+    draw_set_colour(c_white)
+    for (var i = 0; i < 3; i++)
+        mj_px(_bx + 6 + i, _by + 5 + i, _bx + 6 + i, _by + 10 - i)
+    draw_set_halign(fa_left); draw_set_valign(fa_middle); draw_set_colour(mj_marron)
+    draw_text(_bx + 16, _by + 7, mj_txt.start)
+    if (_hs) esquinas(_bx, _by, 44, 16)
+}
+
 // Monitor de ordenador pixelado: marco oscuro, pantalla azul con brillo y pie
 mj_monitor = function(_x, _y, _w, _h) {
     _x = round(_x); _y = round(_y)
@@ -743,6 +760,49 @@ red_busca_t = 0        // cuándo hubo por primera vez 2 jugadores (el anfitrió
 red_lista_t = 0        // cuándo se vuelve a pedir la lista de salas públicas
 red_cargando = false   // descargando el nivel que ha elegido el anfitrión
 mj_pend_red = undefined// mensaje "empezar" del nivel que se está descargando
+
+// Usa el nivel descargado: jugarlo (también en multijugador) o guardarlo en Descargas
+usar_datos = function(r)
+{
+if (!IS_WEB && !directory_exists(global.directorio))
+    directory_create(global.directorio)
+if (accion_datos == "jugar")
+{
+    online_write_level(global.directorio + ONLINE_TMP_LEVEL, r.data)
+    global.levelguardabot = ONLINE_TMP_LEVEL
+    global.level_g = 1
+    global.online_return = 1
+    // Modo Niveles Mundiales de OpenWE: obj_mariostart muestra la presentación y la pausa los datos
+    global.nm_play = 1
+    global.level_name = sel.name
+    global.author = sel.author
+    global.level_id = sel.code
+    global.number_like = variable_struct_exists(sel, "likes") ? sel.likes : 0
+    global.nm_voto = variable_struct_exists(r, "vote") ? r.vote : 0   // 1 ¡Genial!, -1 ¡Así no!, 0 sin votar
+    global.intentos = string(sel.plays)
+    global.tag1_pub = nombre_etiqueta(sel.tag1)
+    global.tag2_pub = nombre_etiqueta(sel.tag2)
+    global.record = "0"
+    global.style_course = sel.style
+    // Multijugador local: empieza la partida con los jugadores de la sala
+    if (!is_undefined(mj_pend_jug)) { mj_empezar(mj_pend_jug); mj_pend_jug = undefined }
+    // Multijugador en red: con los jugadores de la sala, la semilla y el retraso del servidor
+    if (!is_undefined(mj_pend_red)) { var _e = mj_pend_red; mj_pend_red = undefined; red_cargando = false; mp_empezar_partida(mp_jugadores(), _e.semilla, _e.retraso) }
+    room_goto(rm_guardabot_play)
+}
+else
+{
+    SaveStringToFile(ruta_descarga(sel), r.data)
+    audio_play_sound(snd_1up, 0, false)
+    scr_toast(0, txt.descargado)
+}
+}
+red_presenta_t = 0      // multijugador en red: cuándo empezó la presentación de los jugadores (0 = no hay)
+red_datos_pend = undefined // nivel ya descargado que espera a que acabe la presentación
+red_busca_n = 0         // partida rápida: cuántos jugadores había la última vez (para ver si cambia)
+red_cuenta_t = 0        // partida rápida con 4: cuándo empezó la cuenta atrás (0 = no hay)
+red_quiere = false      // partida rápida: alguien ha pulsado Jugar y se espera a la lista de niveles
+red_presenta_jug = []   // jugadores que se presentan antes de empezar
 mj_red_niv = false     // la elección de nivel es para la sala en red
 // Al volver de un nivel en red se vuelve a la sala
 if (!is_undefined(global.mp_sala))

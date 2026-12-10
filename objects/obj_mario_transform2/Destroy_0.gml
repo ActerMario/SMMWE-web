@@ -1,3 +1,4 @@
+mj_cargar_mio()   // multijugador: las globales (power-up...) son las de su Mario
 if (ready == 1)
     sprite_delete(back)
 ready = 0

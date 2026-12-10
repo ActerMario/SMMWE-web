@@ -158,9 +158,21 @@ function mj_cual(_todos = false) {
 	}
 }
 
+// Para los que acompañan a un Mario (la transformación del power-up...): pone en las globales las
+// de SU Mario. Si no, el power-up se lo lleva (o lo muestra) el Mario que se cargó el último
+function mj_cargar_mio() {
+	if (!global.mj_activo) return 1
+	if (!variable_instance_exists(id, "mj_mio") || !instance_exists(mj_mio)) mj_cual(true)
+	if (variable_instance_exists(id, "mj_mio") && instance_exists(mj_mio)) with (mj_mio) mj_cargar()
+	return 1
+}
+
 // En los eventos de colisión con obj_mario de otros objetos: recuerda con qué Mario ha sido
 function mj_ctx_otro() {
-	if (global.mj_activo) global.mj_ctx = other.id
+	if (!global.mj_activo) exit
+	global.mj_ctx = other.id
+	// Y sus variables (power-up, Yoshi...): el objeto las mira y las cambia para ese Mario
+	try { if (instance_exists(other) && other.object_index == obj_mario) with (other) mj_cargar() } catch (_e) { }
 }
 
 // ---------- Variables de cada jugador ----------
@@ -246,7 +258,8 @@ function mj_empezar(_jugadores) {
 	global.mj_jug = _jugadores
 	global.mj_in = []
 	for (var j = 0; j < array_length(_jugadores); j++) global.mj_in[j] = { c: 0, p: 0 }
-	global.mj_jugador_orig = global.jugador
+	// Solo si no había ya una partida (si no, al acabar te quedabas con el personaje de otro)
+	if (!global.mj_activo) global.mj_jugador_orig = global.jugador
 	global.jugador = _jugadores[0].pj
 	global.mj_dueno = noone
 	global.mj_ctx = noone
@@ -377,6 +390,9 @@ function mp_mi_mario() {
 // cuenta fotogramas.
 #macro MJ_RED -1          // pad de un jugador de otro navegador
 #macro MJ_RED_LOCAL 98    // pad del jugador de este navegador: teclado o cualquier mando
+#macro RED_PRESENTA_MS 5000 // presentación de los jugadores antes de un nivel en red
+#macro RED_JUGAR_X 337     // partida rápida: botón Jugar, encima del recuadro 2/4
+#macro RED_JUGAR_Y 170
 #macro MP_CUENTA 180      // fotogramas de la cuenta atrás (3, 2, 1) antes de poder moverse
 
 function mp_init() {
@@ -394,6 +410,7 @@ function mp_init() {
 	global.mp_pausa = 0          // menú de pausa en red abierto (fotogramas que lleva abierto)
 	global.mp_desync = 0
 	global.mp_cuenta = -1        // fotograma en que empieza la cuenta atrás (-1 = todavía no)
+	global.mp_chat = []          // últimos mensajes del chat {n, pj, x, t}
 }
 
 function mp_url() { return string_replace(ONLINE_URL, "https://", "wss://") + "/api/mp" }
@@ -440,6 +457,10 @@ function mp_procesar() {
 			case "lista": global.mp_lista = _m.salas; break
 			case "error": global.mp_error = _m.e; break
 			case "empezar": global.mp_empezar = _m; break
+			case "chat":
+				array_push(global.mp_chat, { n: string(_m.n), pj: clamp(real(_m.pj), 0, 3), txt: string(_m.x), t: get_timer() / 1000 })
+				if (array_length(global.mp_chat) > 6) array_delete(global.mp_chat, 0, 1)
+				break
 			case "desconectado":
 				if (!is_undefined(global.mp_sala)) global.mp_error = "desconectado"
 				global.mp_sala = undefined

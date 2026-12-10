@@ -222,7 +222,9 @@ export class Salas {
 				return;
 			// El anfitrión empieza un nivel: todos lo descargan y avisan con "listo"
 			case "empezar": {
-				if (!sala || sala.jugadores[sala.host] !== yo || sala.estado !== "espera") return;
+				// En partida rápida puede empezar cualquiera (botón Jugar con 2 o 3); si no, el anfitrión
+				if (!sala || sala.estado !== "espera") return;
+				if (sala.jugadores[sala.host] !== yo && !(sala.rapida && sala.jugadores.includes(yo))) return;
 				if (sala.jugadores.filter(Boolean).length < 2) return this.enviar(yo, { t: "error", e: "faltan_jugadores" });
 				sala.estado = "cargando";
 				sala.listos.clear();
@@ -259,6 +261,16 @@ export class Salas {
 				const a = sala.jugadores[Number(m.a) | 0];
 				if (!a || a === yo) return;
 				this.enviar(a, { t: "senal", de: sala.jugadores.indexOf(yo), d: m.d });
+				return;
+			}
+			// Chat de la sala (en la partida, con la T): como mucho uno cada segundo y 80 letras
+			case "chat": {
+				if (!sala) return;
+				const x = limpiar(m.x, 80).trim();
+				const ahora = Date.now();
+				if (!x || ahora - (yo.chatT || 0) < 1000) return;
+				yo.chatT = ahora;
+				this.aSala(sala, { t: "chat", s: sala.jugadores.indexOf(yo), n: yo.nombre, pj: yo.pj, x });
 				return;
 			}
 			case "ping":

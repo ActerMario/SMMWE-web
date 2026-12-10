@@ -63,6 +63,30 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 	}
 	draw_set_colour(c_white)
 }
+// Chat (en red): los últimos mensajes abajo a la izquierda; cada uno se va a los 10 segundos
+if (global.mp_red && array_length(global.mp_chat) > 0)
+{
+	var _k = _gw / 384, _ahora = get_timer() / 1000, _ly = _gh - 8 * _k
+	var _ccol = [make_colour_rgb(255, 90, 90), make_colour_rgb(80, 220, 90), make_colour_rgb(110, 160, 255), make_colour_rgb(255, 130, 200)]
+	draw_set_font(global.font_google)
+	draw_set_halign(fa_left); draw_set_valign(fa_bottom)
+	for (var i = array_length(global.mp_chat) - 1; i >= 0; i--)
+	{
+		var _m = global.mp_chat[i], _edad = _ahora - _m.t
+		if (_edad > 10000) continue
+		var _al = clamp((10000 - _edad) / 1000, 0, 1)
+		var _nom = _m.n + ": ", _wn = string_width(_nom) * _k * 0.75, _wt = string_width(_m.txt) * _k * 0.75
+		draw_set_alpha(0.55 * _al); draw_set_colour(c_black)
+		draw_rectangle(4 * _k, _ly - 10 * _k, 8 * _k + _wn + _wt, _ly + 1 * _k, false)
+		draw_set_alpha(_al)
+		draw_set_colour(_ccol[_m.pj])
+		draw_text_transformed(6 * _k, _ly, _nom, _k * 0.75, _k * 0.75, 0)
+		draw_set_colour(c_white)
+		draw_text_transformed(6 * _k + _wn, _ly, _m.txt, _k * 0.75, _k * 0.75, 0)
+		_ly -= 12 * _k
+	}
+	draw_set_alpha(1); draw_set_colour(c_white); draw_set_valign(fa_top)
+}
 if (!split) exit
 draw_set_colour(c_black)
 draw_rectangle(_gw / 2 - 1, 0, _gw / 2 + 1, _gh, false)

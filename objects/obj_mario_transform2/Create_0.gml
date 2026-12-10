@@ -1,3 +1,4 @@
+mj_cargar_mio()   // multijugador: las globales (power-up...) son las de su Mario
 powerup_actual = 0
 powerup_nuevo = 0
 sprite_powerup = 0

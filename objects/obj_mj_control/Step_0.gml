@@ -29,7 +29,18 @@ if (pend_inicio)
 var _lider = noone, _mx = -100000
 with (obj_mario) if (x > _mx) { _mx = x; _lider = id }
 global.mj_lider = _lider
-if (_lider == noone) exit
+if (_lider == noone)
+{
+	// Nadie vivo y nada que vaya a reiniciar el nivel (p. ej. se murieron todos a la vez): se reinicia
+	// como al morir jugando solo; si no, la partida se quedaba colgada sin nadie
+	if (!instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2) && !instance_exists(obj_player_goal_parent))
+	{
+		sin_nadie++
+		if (sin_nadie > 30) { sin_nadie = 0; instance_create(inicio_x, inicio_y, obj_deadmario) }
+	}
+	exit
+}
+sin_nadie = 0
 if (!instance_exists(obj_fallow_view)) instance_create_depth(_lider.x, _lider.y, 0, obj_fallow_view)
 
 // En la meta se quedan solo los que ya están (los demás no reaparecen)

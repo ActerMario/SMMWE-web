@@ -138,20 +138,7 @@ if (pantalla == "mj_local")
     if (_nj >= 2)
     {
         var _hs = dentro(mx, my, mj_start_x, mj_start_y, 44, 16) && !instance_exists(obj_edit_menu)
-        var _bx = cx + mj_start_x, _by = cy + mj_start_y
-        // Botón pixelado: borde marrón, relleno crema, círculo naranja con el triángulo de "jugar"
-        draw_set_colour(mj_marron)
-        mj_caja(_bx, _by, _bx + 43, _by + 15, 4)
-        draw_set_colour(_hs ? c_white : make_colour_rgb(255, 236, 190))
-        mj_caja(_bx + 1, _by + 1, _bx + 42, _by + 14, 3)
-        draw_set_colour(mj_naranja)
-        mj_caja(_bx + 3, _by + 3, _bx + 12, _by + 12, 3)
-        draw_set_colour(c_white)
-        for (var i = 0; i < 3; i++)
-            mj_px(_bx + 6 + i, _by + 5 + i, _bx + 6 + i, _by + 10 - i)
-        draw_set_halign(fa_left); draw_set_valign(fa_middle); draw_set_colour(mj_marron)
-        draw_text(_bx + 16, _by + 7, mj_txt.start)
-        if (_hs) esquinas(_bx, _by, 44, 16)
+        mj_boton_jugar(cx + mj_start_x, cy + mj_start_y, _hs)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit
@@ -362,6 +349,16 @@ if (pantalla == "red_busca")
     // Corre por encima del aro en la punta que va delante (el sprite tiene el origen arriba y mide 32)
     var _ap = _a0, _px = _ox + lengthdir_x(_r + 1, _ap), _py = _oy + lengthdir_y(_r + 1, _ap)
     draw_sprite_ext(_spr, (current_time div 80) mod max(1, sprite_get_number(_spr)), _px + lengthdir_x(29, _ap), _py + lengthdir_y(29, _ap), 1, 1, _ap - 90, c_white, 1)
+    // Sala llena: cuenta atrás de 5 segundos dentro del aro
+    if (red_cuenta_t > 0 && !red_cargando)
+    {
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+        draw_text_transformed(_ox, _oy, string(max(1, 5 - (current_time - red_cuenta_t) div 1000)), 2, 2, 0)
+    }
+    // Con 2 o 3 jugadores, 5 segundos sin cambios: botón "Jugar" encima de 2/4
+    if (!red_cargando && !is_undefined(_s) && _s.estado == "espera" && _n >= 2 && _n < 4 && current_time >= red_busca_t + 5000)
+        mj_boton_jugar(cx + RED_JUGAR_X, cy + RED_JUGAR_Y, dentro(mx, my, RED_JUGAR_X, RED_JUGAR_Y, 44, 16) && !instance_exists(obj_edit_menu))
+    draw_set_halign(fa_center); draw_set_valign(fa_middle)
     // Calidad de la conexión: barras de señal y aviso si va lenta
     var _ping = web_mp_ping()
     var _barras = (_ping <= 0) ? 4 : ((_ping < 90) ? 4 : ((_ping < 160) ? 3 : ((_ping < 260) ? 2 : 1)))
@@ -387,6 +384,51 @@ if (pantalla == "red_busca")
     draw_text(cx + 359, cy + 199, string(max(1, _n)) + "/4")
     draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
     draw_set_halign(fa_left); draw_set_valign(fa_top)
+    exit
+}
+// Multijugador en red: presentación de los jugadores que participan (5 s, con el diseño del local)
+if (pantalla == "red_presenta")
+{
+    mj_cabecera(cx, cy, mx, my, mj.red_titulo)
+    draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+    draw_text(cx + 192, cy + 37, is_struct(sel) ? sel.name : "")
+    var _yo = (!is_undefined(global.mp_sala) && variable_struct_exists(global.mp_sala, "yo")) ? global.mp_sala.yo : -1
+    for (var k = 0; k < 4; k++)
+    {
+        var _j = (k < array_length(red_presenta_jug)) ? red_presenta_jug[k] : undefined
+        var _on = is_struct(_j), _pj = _on ? clamp(_j.pj, 0, 3) : 0
+        var x0 = cx + 7 + k * 94, y0 = cy + 48
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_caja(x0, y0, x0 + 87, y0 + 131, 2)
+        draw_set_colour(c_white)
+        mj_caja(x0, y0, x0 + 87, y0 + 90, 2)
+        draw_set_colour(_on ? mj_cols[_pj] : make_colour_rgb(175, 175, 175))
+        mj_px(x0, y0 + 88, x0 + 87, y0 + 92)
+        if (_on) draw_sprite_ext(spr_nm_player, _pj, x0 + 2, y0 + 91, 2, 2, 0, mj_cols_osc[_pj], 0.35)
+        draw_set_colour(c_white)
+        mj_caja(x0 + 4, y0 + 94, x0 + 83, y0 + 105, 2)
+        if (!_on) continue
+        draw_set_halign(fa_right); draw_set_valign(fa_bottom); draw_set_colour(mj_cols_osc[_pj])
+        draw_text(x0 + 85, y0 + 128, mj_nombres_pj[_pj])
+        if (k == _yo)
+        {
+            draw_set_halign(fa_center); draw_set_valign(fa_top); draw_set_colour(make_colour_rgb(150, 150, 150))
+            draw_text(x0 + 44, y0 + 2, rt.tu)
+        }
+        // El personaje corriendo
+        var _corre = [spr_SMB_mario_big_walk, spr_SMB_luigi_big_walk, spr_SMB_toad_big_walk, spr_SMB_toadette_big_walk][_pj]
+        draw_sprite_ext(_corre, (current_time div 60) mod max(1, sprite_get_number(_corre)), x0 + 44, y0 + 18, 2, 2, 0, c_white, 1)
+        draw_sprite_ext(spr_nm_player, _pj, x0 + 6, y0 + 95, 0.5, 0.5, 0, c_white, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+        draw_text(x0 + 46, y0 + 98, string_copy(_j.nombre, 1, 12))
+    }
+    // Si el nivel tarda más que la presentación
+    if (current_time >= red_presenta_t + RED_PRESENTA_MS)
+    {
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(c_white)
+        texto_puntos(cx + 192, cy + 196, rt.encontrados)
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit
 }
 if (pantalla == "red_sala")
@@ -425,6 +467,16 @@ if (pantalla == "red_sala")
             draw_text(x0 + 44, y0 + 2, _et)
             var _big = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
             draw_sprite_ext(_big, 0, x0 + 44, y0 + 18, 2, 2, 0, c_white, 1)
+            // En tu tarjeta, flechas a los lados para cambiar de personaje (como en el local)
+            if (k == _s.yo)
+            {
+                draw_set_colour(make_colour_rgb(190, 190, 190))
+                for (var r = 0; r < 4; r++)
+                {
+                    mj_px(x0 + 7 + r, y0 + 48 - r, x0 + 7 + r, y0 + 48 + r)
+                    mj_px(x0 + 80 - r, y0 + 48 - r, x0 + 80 - r, y0 + 48 + r)
+                }
+            }
         }
         else
         {
@@ -449,7 +501,7 @@ if (pantalla == "red_sala")
     if (red_cargando) texto_puntos(cx + 204, cy + 199, rt.cargando)
     else if (_s.host == _s.yo)
     {
-        var _bs = [[34, "publica", _s.publica ? rt.privada : rt.publica], [150, "modo", (_s.modo == "comp") ? mj.comp : mj.coop], [266, "elegir", rt.elegir]]
+        var _bs = [[34, "publica", _s.publica ? rt.privada : rt.publica], [150, "modo", (_s.modo == "comp") ? mj.coop : mj.comp], [266, "elegir", rt.elegir]]
         for (var i = 0; i < 3; i++)
         {
             draw_sprite(spr_bt_parent, 0, cx + _bs[i][0], cy + 186)

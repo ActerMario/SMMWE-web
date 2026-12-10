@@ -1,3 +1,4 @@
+mj_cargar_mio()   // multijugador: las globales (power-up...) son las de su Mario
 if instance_exists(obj_physicsparent)
 {
     with (obj_physicsparent)

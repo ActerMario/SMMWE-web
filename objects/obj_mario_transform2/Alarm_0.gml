@@ -1,3 +1,4 @@
+mj_cargar_mio()   // multijugador: las globales (power-up...) son las de su Mario
 if (instance_exists(obj_creator_jugar_editar) && obj_creator_jugar_editar.alarm[0] != -1 && obj_creator_jugar_editar.alarm[7] != -1)
 {
     instance_destroy()
@@ -22,6 +23,8 @@ instance_activate_object(obj_yoshi2)
 instance_activate_object(obj_smoke_cap)
 instance_activate_object(obj_autoscroll)
 instance_activate_object(obj_rainmaker)
+// Multijugador: el controlador sigue activo (cámara de cada jugador, controles, red)
+if (global.mj_activo) { instance_activate_object(obj_mj_control); instance_activate_object(obj_fallow_view) }
 if (global.yoshi == 0)
 {
     if instance_exists(obj_mario)
