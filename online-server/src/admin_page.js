@@ -203,7 +203,7 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
 </nav>
 <div id="esquinas"><i></i><i></i><i></i><i></i></div>
 <div id="fundido"></div>
-<div id="ventana" class="hidden"><div class="caja px"><button class="cerrar" id="vcerrar" title="Cerrar">×</button><div class="texto" id="vtexto"></div><div class="botones"><button class="btn px" id="vsi">Sí</button><button class="btn blanco px" id="vno">No</button></div></div></div>
+<div id="ventana" class="hidden"><div class="caja px"><button class="cerrar" id="vcerrar" title="Cerrar">×</button><div class="texto" id="vtexto"></div><input id="ventrada" class="px hidden" maxlength="120" style="width:100%;box-sizing:border-box;margin:4px 0 12px"><div class="botones"><button class="btn px" id="vsi">Sí</button><button class="btn blanco px" id="vno">No</button></div></div></div>
 <div id="bloqueos" class="hidden"><div class="caja px"><button class="cerrar" id="bcerrar" title="Cerrar">×</button>
   <h2 id="btitulo"></h2><div class="nota">Marca lo que esta cuenta no podrá hacer</div><div id="blista"></div>
   <div class="botones"><button class="btn px" id="bguardar">Guardar</button><button class="btn blanco px" id="bcancelar">Cancelar</button></div></div></div>
@@ -353,21 +353,44 @@ $("nb").onclick = () => { nPage = 0; cargarNiveles(); };
 $("nq").onkeydown = (e) => { if (e.key === "Enter") $("nb").click(); };
 // Ventana de confirmación del juego en vez de confirm()/alert() del navegador.
 // Devuelve una promesa con true si se pulsa Sí; con soloAviso sale un único botón "Vale".
-function confirmar(texto, soloAviso) {
+// Como confirmar, pero pidiendo un texto: devuelve lo escrito (o null si se cancela)
+async function pedirTexto(texto, ayuda) {
+  $("ventrada").value = ""; $("ventrada").placeholder = ayuda || ""; $("ventrada").classList.remove("hidden");
+  setTimeout(() => $("ventrada").focus(), 0);
+  const ok = await confirmar(texto, false, "Enviar");
+  $("ventrada").classList.add("hidden");
+  const t = $("ventrada").value.trim();
+  return ok && t ? t : null;
+}
+// En qué menú del juego está (lo que manda el juego: "sala/pantalla")
+const MENUS = { rm_title: "Título", rm_course_world: "Niveles mundiales", rm_editor: "Editor", rm_guardabot_play: "Jugando un nivel",
+  rm_guardabot: "Guardabot", rm_credito: "Créditos", rm_gameover: "Game over", rm_intro: "Cargando", rm_logo: "Cargando" };
+const SUBMENUS = { lista: "explorando niveles", busqueda: "buscando niveles", detalle: "viendo un nivel", clasif: "clasificaciones",
+  sinfin: "Mario sin fin", multi: "multijugador", mj_local: "multijugador local", mj_niveles: "multijugador local",
+  red: "multijugador en red", red_buscar: "buscando salas", red_busca: "partida rápida", red_sala: "en una sala",
+  red_presenta: "empezando partida", mj: "multijugador local", prueba: "probando su nivel" };
+function menuTxt(m) {
+  if (!m) return "";
+  const [sala, sub] = String(m).split("/");
+  const a = MENUS[sala] || sala, b = sub ? (SUBMENUS[sub] || "") : "";
+  return b ? a + " · " + b : a;
+}
+function confirmar(texto, soloAviso, textoSi) {
   return new Promise((resolver) => {
     $("vtexto").textContent = texto;
-    $("vsi").textContent = soloAviso ? "Vale" : "Sí";
+    $("vsi").textContent = textoSi || (soloAviso ? "Vale" : "Sí");
+    $("vno").textContent = textoSi ? "Cancelar" : "No";
     $("vno").classList.toggle("hidden", !!soloAviso);
     $("ventana").classList.remove("hidden");
     const caja = $("ventana").querySelector(".caja");
     caja.style.animation = "none"; void caja.offsetWidth; caja.style.animation = "";
     const fin = (v) => { $("ventana").classList.add("hidden"); removeEventListener("keydown", tecla); resolver(v); };
-    const tecla = (e) => { if (e.key === "Escape") fin(false); else if (e.key === "Enter") fin(true); };
+    const tecla = (e) => { if (e.key === "Escape") fin(false); else if (e.key === "Enter") { e.preventDefault(); fin(true); } };
     addEventListener("keydown", tecla);
     $("vsi").onclick = () => fin(true);
     $("vno").onclick = $("vcerrar").onclick = () => fin(false);
     $("ventana").onclick = (e) => { if (e.target === $("ventana")) fin(false); };
-    $("vsi").focus();
+    if ($("ventrada").classList.contains("hidden")) $("vsi").focus();
   });
 }
 
@@ -402,11 +425,12 @@ async function cargarUsuarios() {
   uPages = d.pages; $("upg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " usuarios";
   $("ut").innerHTML = d.users.map((u) => '<div class="persona px">' + spr("spr_nm_player", 0, 2, "background-color:#fff") +
     '<div class="nombre">' + esc(u.username) + ' ' + (u.banned ? '<span class="etiqueta">Bloqueado</span>' : u.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
-      (u.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' : '') +
+      (u.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' + (u.menu ? ' <span class="etiqueta gris">' + esc(menuTxt(u.menu)) + '</span>' : '') : '') +
       (u.blocks && u.blocks.length ? ' <span class="etiqueta gris">' + u.blocks.length + ' bloqueo' + (u.blocks.length > 1 ? 's' : '') + '</span>' : '') +
       '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>' + (u.en_linea ? 'Conectado ahora' : 'Visto por última vez: ' + fechaHora(u.last_seen || u.last_login)) + '</span></div></div>' +
     '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
     '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
+    (puedo("admin_mensajes") && u.username.toLowerCase() !== yo.username.toLowerCase() ? '<button class="btn blanco px" data-msg="' + esc(u.username) + '">Mensaje</button>' : '') +
     (u.protegida ? '<span class="etiqueta gris">Protegida</span>' : u.username.toLowerCase() === yo.username.toLowerCase() ? '' :
     (puedo("admin_bloqueos") ? '<button class="btn blanco px" data-blq="' + esc(u.username) + '">Bloqueos</button>' : '') +
     (puedo("admin_hacer_admin") ? '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' : '') +
@@ -433,6 +457,10 @@ document.addEventListener("click", async (e) => {
       if (d.v === "1" && puedo("admin_bloqueos")) abrirBloqueos(d.adm);
     }
     else if (d.blq) abrirBloqueos(d.blq);
+    else if (d.msg) {
+      const t = await pedirTexto("Mensaje para " + d.msg + " (le sale arriba en la pantalla del juego, con tu nombre)", "Escribe el mensaje");
+      if (t) { await api("/api/admin/users/" + d.msg + "/message", "POST", { texto: t }); confirmar("Enviado. Le llegará en unos segundos si está jugando (si no, al volver a entrar).", true); }
+    }
     else if (d.ver) { $("nq").value = d.ver; ponerFiltro(0); nPage = 0; mostrar("niveles"); }
   } catch (err) { confirmar("Error: " + err.message, true); }
 });

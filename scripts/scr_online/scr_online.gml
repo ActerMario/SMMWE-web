@@ -40,6 +40,18 @@ function online_logged_in() {
 }
 
 // Lanza una petición HTTP al servidor. _body es un struct (o undefined). Devuelve el id de la petición.
+// En qué menú está el jugador (para el panel /admin): "sala/pantalla"
+function online_menu() {
+	var _s = ""
+	if (room == rm_course_world && instance_exists(obj_online_mundo)) _s = obj_online_mundo.pantalla
+	else if (room == rm_guardabot_play)
+	{
+		if (global.mp_red) _s = "red"
+		else if (global.mj_activo) _s = "mj"
+	}
+	return (_s == "") ? room_get_name(room) : room_get_name(room) + "/" + _s
+}
+
 function online_request(_method, _path, _body) {
 	var _headers = ds_map_create()
 	ds_map_add(_headers, "Content-Type", "application/json")

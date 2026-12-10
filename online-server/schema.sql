@@ -100,3 +100,17 @@ ALTER TABLE users ADD COLUMN blocks TEXT NOT NULL DEFAULT '';
 
 -- Última actividad (el panel /admin muestra quién está jugando ahora)
 ALTER TABLE users ADD COLUMN last_seen INTEGER NOT NULL DEFAULT 0;
+
+-- En qué menú del juego está cada cuenta (lo manda el juego con el aviso de "sigo conectado")
+ALTER TABLE users ADD COLUMN menu TEXT NOT NULL DEFAULT '';
+
+-- Mensajes de un administrador a una cuenta: le salen arriba en la pantalla al recibir el aviso
+CREATE TABLE IF NOT EXISTS admin_mensajes (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  de         TEXT NOT NULL,
+  texto      TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  entregado  INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_admin_mensajes_user ON admin_mensajes (user_id, entregado);

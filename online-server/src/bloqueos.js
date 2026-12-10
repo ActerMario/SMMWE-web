@@ -20,6 +20,7 @@ export const BLOQUEOS_ADMIN = [
 	["admin_bloquear", "Bloquear y desbloquear cuentas"],
 	["admin_hacer_admin", "Dar y quitar administrador"],
 	["admin_bloqueos", "Cambiar bloqueos de otros"],
+	["admin_mensajes", "Enviar mensajes a cuentas"],
 ];
 
 const VALIDAS = new Set([...BLOQUEOS_JUEGO, ...BLOQUEOS_ADMIN].map(([k]) => k));

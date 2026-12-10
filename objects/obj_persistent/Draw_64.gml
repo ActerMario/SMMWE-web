@@ -42,3 +42,31 @@ if global.showfps && room != rm_logo && room != rm_intro && room != rm_credito
         draw_text_colour(2, 2, string_hash_to_newline((string(fps) + " FPS")), c_red, c_red, c_red, c_red, 1)
 		
 }
+
+// Mensaje de un administrador (panel /admin): arriba en el centro, con quién lo manda, 8 segundos cada uno
+if (array_length(admin_msgs) > 0)
+{
+    var _ahora = get_timer() / 1000
+    if (admin_msg_t == 0) admin_msg_t = _ahora
+    var _edad = _ahora - admin_msg_t
+    if (_edad > 8000) { array_delete(admin_msgs, 0, 1); admin_msg_t = 0 }
+    else
+    {
+        var _gw = display_get_gui_width(), _k = _gw / 384, _m = admin_msgs[0]
+        var _al = min(1, _edad / 200, (8000 - _edad) / 400)
+        var _y = 6 * _k * min(1, _edad / 200)
+        draw_set_font(global.font_google)
+        var _t1 = tr("Mensaje de ", "Message from ", "Mensagem de ", "Messaggio da ", "消息来自 ") + _m.de, _t2 = _m.texto
+        var _ancho = max(string_width(_t1), string_width(_t2)) * _k + 16 * _k
+        _ancho = min(_ancho, _gw - 8 * _k)
+        draw_set_alpha(0.88 * _al); draw_set_colour(make_colour_rgb(40, 48, 60))
+        draw_roundrect_ext(_gw / 2 - _ancho / 2, _y, _gw / 2 + _ancho / 2, _y + 26 * _k, 8 * _k, 8 * _k, false)
+        draw_set_alpha(_al)
+        draw_set_halign(fa_center); draw_set_valign(fa_top)
+        draw_set_colour(make_colour_rgb(255, 214, 0))
+        draw_text_transformed(_gw / 2, _y + 2 * _k, _t1, _k, _k, 0)
+        draw_set_colour(c_white)
+        draw_text_ext_transformed(_gw / 2, _y + 13 * _k, _t2, -1, (_ancho - 8 * _k) / _k, _k, _k, 0)
+        draw_set_alpha(1); draw_set_halign(fa_left)
+    }
+}

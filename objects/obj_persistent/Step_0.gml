@@ -200,9 +200,10 @@ if (IS_WEB)
     }
 }
 
-// "Sigo conectado": con sesión iniciada, cada minuto se avisa al servidor (el panel /admin muestra quién está jugando ahora)
-if (online_logged_in() && aj_api_externo() == "" && current_time - online_ping_t >= 60000)
+// "Sigo conectado": con sesión iniciada, cada 15 s se avisa al servidor de en qué menú estás (el panel
+// /admin lo muestra) y el servidor devuelve los mensajes de los administradores (Other_62)
+if (online_logged_in() && aj_api_externo() == "" && get_timer() / 1000 - online_ping_t >= 15000)
 {
-    online_ping_t = current_time
-    online_request("POST", "/api/me/ping", undefined)
+    online_ping_t = get_timer() / 1000
+    online_ping_id = online_request("POST", "/api/me/ping", { menu: online_menu() })
 }

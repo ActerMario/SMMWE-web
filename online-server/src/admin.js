@@ -82,7 +82,7 @@ async function users(url, env, h) {
 	const w = where.length ? "WHERE " + where.join(" AND ") : "";
 	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users u ${w}`).bind(...args).first("n");
 	const { results } = await env.DB.prepare(
-		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks, u.last_seen,
+		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks, u.last_seen, u.menu,
 		 (SELECT COUNT(*) FROM levels l WHERE l.user_id = u.id) AS levels,
 		 (SELECT COUNT(*) FROM level_players p WHERE p.user_id = u.id) AS played,
 		 (SELECT MAX(created_at) FROM sessions s WHERE s.user_id = u.id) AS last_login
@@ -139,6 +139,22 @@ export async function adminRoute(request, url, path, method, env, h) {
 		// Bloquear cierra todas sus sesiones
 		if (col === "banned" && value)
 			await env.DB.prepare("DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE username = ?)").bind(m[1]).run();
+		return h.json({ ok: true });
+	}
+	// Mensaje a una cuenta: le sale arriba en la pantalla del juego (con quién lo manda)
+	m = path.match(/^\/api\/admin\/users\/([A-Za-z0-9_]{3,20})\/message$/);
+	if (m && method === "POST") {
+		ex("admin_mensajes");
+		const body = await h.readJson(request);
+		const texto = h.cleanText(body.texto, 120);
+		if (!texto) throw new h.HttpError(400, "mensaje_vacio");
+		const u = await env.DB.prepare("SELECT id FROM users WHERE username = ?").bind(m[1]).first();
+		if (!u) throw new h.HttpError(404, "usuario_no_encontrado");
+		// Como mucho 5 sin ver por cuenta (si no, se le llenaría la pantalla)
+		const pend = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_mensajes WHERE user_id = ? AND entregado = 0").bind(u.id).first("n");
+		if (pend >= 5) throw new h.HttpError(429, "demasiados_mensajes");
+		await env.DB.prepare("INSERT INTO admin_mensajes (user_id, de, texto, created_at) VALUES (?, ?, ?, ?)")
+			.bind(u.id, admin.username, texto, h.now()).run();
 		return h.json({ ok: true });
 	}
 	// Bloqueos de una cuenta: lo que no puede hacer en el juego y, si es administradora, en el panel

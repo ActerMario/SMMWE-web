@@ -109,6 +109,28 @@ export async function marcarActividad(env, user) {
 	await env.DB.prepare("UPDATE users SET last_seen = ? WHERE id = ?").bind(t, user.id).run();
 }
 
+// "Sigo conectado" (cada 15 s): guarda en qué menú está y le devuelve los mensajes de los
+// administradores que aún no ha visto
+async function ping(request, env) {
+	const yo = await currentUser(request, env);
+	let mensajes = [];
+	try {
+		let menu = "";
+		try { const b = await request.json(); menu = cleanText(b && b.menu, 40); } catch { }
+		if (menu) await env.DB.prepare("UPDATE users SET menu = ? WHERE id = ? AND menu != ?").bind(menu, yo.id, menu).run();
+		const { results } = await env.DB.prepare(
+			"SELECT id, de, texto FROM admin_mensajes WHERE user_id = ? AND entregado = 0 ORDER BY id LIMIT 5").bind(yo.id).all();
+		if (results.length)
+			await env.DB.prepare(`UPDATE admin_mensajes SET entregado = 1 WHERE id IN (${results.map(() => "?").join(",")})`)
+				.bind(...results.map((r) => r.id)).run();
+		mensajes = results.map((r) => ({ de: r.de, texto: r.texto }));
+	} catch (e) {
+		// Sin las tablas nuevas (falta aplicar schema.sql) el aviso sigue funcionando
+		console.error("ping", e);
+	}
+	return json({ ok: true, mensajes });
+}
+
 // Cosas del juego que un administrador ha bloqueado a esta cuenta (bloqueos.js)
 function exigir(user, clave) {
 	if (user && tieneBloqueo(user, clave)) throw new HttpError(403, "bloqueado_" + clave);
@@ -553,7 +575,7 @@ async function route(request, env, ctx) {
 	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	// El juego lo llama cada minuto mientras hay sesión: "sigo conectado"
-	if (path === "/api/me/ping" && method === "POST") { await currentUser(request, env); return json({ ok: true }); }
+	if (path === "/api/me/ping" && method === "POST") return ping(request, env);
 	if (path === "/admin") return adminPage();
 	// Protocolo del SMM:WE 3.5.1 original (para usar este servidor como "API IP Address" manual)
 	if (isCompatPath(path))
