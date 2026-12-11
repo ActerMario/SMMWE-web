@@ -1,11 +1,12 @@
-instance_destroy()
-type = 0
-size_x = 3
-size_y = 3
-sprite = 0
-index = 0
-drawX = 0
-railLength = size_x; // Assuming size_x represents the length of the rail
-railSprite = sprite; // Replace sprite with the actual sprite you want to use for the rail
-pathIndex = path_add(); // create a new path
-
+// Casilla de raíl en la partida (scr_rieles)
+sprite_index = -1
+mask_index = -1
+depth = 8
+riel_registrar(riel_mapa(true))
+// La primera que se crea mueve todo lo que va en raíles
+if (!variable_global_exists("riel_jefe") || !instance_exists(global.riel_jefe))
+{
+    global.riel_jefe = id
+    global.riel_cosas = []
+}
+riel_listo = false

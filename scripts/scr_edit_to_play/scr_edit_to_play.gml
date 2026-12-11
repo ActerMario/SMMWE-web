@@ -161,8 +161,6 @@ function scr_edit_to_play() {
 	    with (obj_rails_res)
 	    {
 	        visible = false
-			if sprout != 0 
-				scr_sprite_make_object_rieles(drawX,y,sprout)
 	        event_user(3)
 
 	    }

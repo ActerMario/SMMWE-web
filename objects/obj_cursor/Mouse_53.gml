@@ -19,7 +19,7 @@ or obj_levelmanager.editor_sonidos == 1))
 		and obj_levelmanager.editor_sonidos == 0)) 
 		and (!(place_meeting(x, y, obj_arrow_lock))) and obj_creation_preview.place == 0 
 		and (obj_cursor.dont_move == 0 or obj_cursor.dont_move == 2) 
-		and global.select_resource != obj_ground 
+		and global.select_resource != obj_ground and global.select_resource != obj_rails_res 
 		and global.select_resource != obj_slopes
 		and global.select_resource != obj_block_res 
 		and global.select_resource != obj_rock_res 

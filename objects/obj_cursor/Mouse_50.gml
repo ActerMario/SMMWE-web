@@ -1,3 +1,10 @@
+// Raíles: se pintan arrastrando (scr_rieles)
+if (global.select_resource == obj_rails_res)
+{
+    if (riel_puede_pintar())
+        riel_pintar()
+    exit
+}
 if (room == rm_editor 
 && scr_insideview() 
 && instance_exists(obj_levelmanager) 

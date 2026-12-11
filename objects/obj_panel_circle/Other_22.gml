@@ -66,5 +66,4 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 144), (camera_get
     image_index = 173
     mask_index = spr_circle_mask7_7
     value = 6
-	disabled = 1
 }
