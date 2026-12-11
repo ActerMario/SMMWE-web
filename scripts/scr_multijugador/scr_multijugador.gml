@@ -469,7 +469,13 @@ function mp_procesar() {
 			case "ed": if (global.ed_red && is_struct(_m.d)) array_push(global.ed_cola, _m.d); break
 			case "cur":
 				var _s = real(_m.s)
-				if (_s >= 0 && _s < 4) global.ed_cur[_s] = { x: real(_m.x), y: real(_m.y), t: get_timer() / 1000 }
+				if (_s >= 0 && _s < 4)
+				{
+					var _c = variable_struct_exists(_m, "c") ? real(_m.c) : 0
+					var _v = global.ed_cur[_s]
+					if (is_undefined(_v)) global.ed_cur[_s] = { x: real(_m.x), y: real(_m.y), dx: real(_m.x), dy: real(_m.y), c: _c, t: get_timer() / 1000 }
+					else { _v.x = real(_m.x); _v.y = real(_m.y); _v.c = _c; _v.t = get_timer() / 1000 }
+				}
 				break
 			case "desconectado":
 				if (!is_undefined(global.mp_sala)) global.mp_error = "desconectado"

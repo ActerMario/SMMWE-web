@@ -314,9 +314,9 @@ export class Salas {
 			case "cur": {
 				if (!sala || sala.estado !== "editando") return;
 				const ahora = Date.now();
-				if (ahora - (yo.curT || 0) < 80) return;
+				if (ahora - (yo.curT || 0) < 40) return;
 				yo.curT = ahora;
-				this.aSala(sala, { t: "cur", s: sala.jugadores.indexOf(yo), x: Number(m.x) | 0, y: Number(m.y) | 0 }, yo);
+				this.aSala(sala, { t: "cur", s: sala.jugadores.indexOf(yo), x: Number(m.x) | 0, y: Number(m.y) | 0, c: Number(m.c) ? 1 : 0 }, yo);
 				return;
 			}
 			case "ping":

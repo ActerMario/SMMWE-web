@@ -22,6 +22,7 @@ function ed_init() {
 	global.ed_cur_t = 0
 	global.ed_cur_x = 0
 	global.ed_cur_y = 0
+	global.ed_cur_c = 0
 	global.ed_dentro = false   // ya ha llegado al editor (al salir de él se deja la sala)
 }
 
@@ -346,6 +347,7 @@ function ed_crear(_a) {
 // Aplica los cambios de otro jugador: {s: [datos en texto...], b: [claves...]}
 function ed_aplicar(_d) {
 	ed_activar()
+	var _suelo = [] // sitios donde ha cambiado el suelo: luego se ajustan las piezas de alrededor
 	if (variable_struct_exists(_d, "b") && is_array(_d.b))
 		for (var i = 0; i < array_length(_d.b); i++)
 		{
@@ -353,6 +355,7 @@ function ed_aplicar(_d) {
 			if (!is_undefined(global.ed_base)) variable_struct_remove(global.ed_base, _k)
 			var _p = string_split(_k, "|")
 			if (array_length(_p) < 4) continue
+			if (_p[0] == "S") array_push(_suelo, [real(_p[2]), real(_p[3])])
 			var _i = ed_buscar(_p)
 			if (_i != noone) with (_i) instance_destroy()
 		}
@@ -363,6 +366,7 @@ function ed_aplicar(_d) {
 			try { _a = json_parse(_v) } catch (_e) { continue }
 			if (!is_array(_a) || array_length(_a) < 4) continue
 			var _k = ed_clave(_a)
+			if (_a[0] == "S") array_push(_suelo, [real(_a[2]), real(_a[3])])
 			if (!is_undefined(global.ed_base)) variable_struct_set(global.ed_base, _k, _v)
 			var _i = ed_buscar(_a)
 			if (_i != noone)
@@ -373,6 +377,11 @@ function ed_aplicar(_d) {
 			}
 			ed_crear(_a)
 		}
+	// Autoajuste del suelo puesto o quitado y de sus vecinos (como al pintar en el editor)
+	if (array_length(_suelo) > 0)
+		with (obj_ground)
+			for (var i = 0; i < array_length(_suelo); i++)
+				if (abs(x - _suelo[i][0]) <= 16 && abs(y - _suelo[i][1]) <= 16) { event_user(5); break }
 }
 
 // Diferencias entre la foto anterior y la de ahora: {s, b} (undefined si no hay)
@@ -474,12 +483,13 @@ function ed_paso() {
 	if (!instance_exists(obj_levelmanager) || instance_exists(obj_load_level)) exit
 	// Probando el nivel: los cambios esperan a que se vuelva a editar
 	if (obj_levelmanager.editor != 1) exit
-	// Cursor (10 veces por segundo como mucho, solo si se mueve)
-	if (_ahora - global.ed_cur_t > 100 && (mouse_x != global.ed_cur_x || mouse_y != global.ed_cur_y))
+	// Cursor (20 veces por segundo como mucho, solo si se mueve o cambia la mano)
+	var _ci = instance_exists(obj_cursor) ? obj_cursor.i_index : 0
+	if (_ahora - global.ed_cur_t > 50 && (mouse_x != global.ed_cur_x || mouse_y != global.ed_cur_y || _ci != global.ed_cur_c))
 	{
 		global.ed_cur_t = _ahora
-		global.ed_cur_x = mouse_x; global.ed_cur_y = mouse_y
-		mp_enviar({ t: "cur", x: round(mouse_x), y: round(mouse_y) })
+		global.ed_cur_x = mouse_x; global.ed_cur_y = mouse_y; global.ed_cur_c = _ci
+		mp_enviar({ t: "cur", x: round(mouse_x), y: round(mouse_y), c: _ci })
 	}
 	if (is_undefined(global.ed_base)) global.ed_base = ed_foto()
 	// Cambios de los demás
@@ -530,16 +540,19 @@ function ed_dibujar_cursores() {
 		var _j = global.mp_sala.jugadores[s]
 		if (!is_struct(_j)) continue
 		var _al = clamp(1 - (_ahora - _p.t - 8000) / 2000, 0.25, 1) // quieto mucho rato: se ve más flojo
-		var _x = (_p.x - _cx) * _gw / _cw, _y = (_p.y - _cy) * _gh / _ch
+		// Se mueve suave hacia la última posición recibida (llegan unas 20 por segundo)
+		_p.dx += (_p.x - _p.dx) * 0.4; _p.dy += (_p.y - _p.dy) * 0.4
+		var _e = _gw / _cw
+		var _x = (_p.dx - _cx) * _e, _y = (_p.dy - _cy) * _gh / _ch
 		if (_x < -20 || _y < -20 || _x > _gw + 20 || _y > _gh + 20) continue
 		var _col = _cols[clamp(_j.pj, 0, 3)]
+		// El mismo cursor del editor que ve ese jugador (el de su personaje, mano abierta o cerrada)
+		var _spr = [spr_cursor_mario, spr_cursor_luigi, spr_cursor_toad, spr_cursor_toadette][clamp(_j.pj, 0, 3)]
+		draw_sprite_ext(_spr, _p.c, _x - _e, _y - _e, _e, _e, 0, c_white, _al)
 		draw_set_alpha(_al)
-		draw_set_colour(c_black)
-		draw_triangle(_x - 1, _y - 1, _x - 1, _y + 13 * _k / 1.5, _x + 9 * _k / 1.5, _y + 9 * _k / 1.5, false)
 		draw_set_colour(_col)
-		draw_triangle(_x, _y, _x, _y + 11 * _k / 1.5, _x + 7 * _k / 1.5, _y + 7 * _k / 1.5, false)
 		var _n = string(_j.nombre), _w = string_width(_n) * _k * 0.75 + 6 * _k
-		var _bx = _x + 6 * _k, _by = _y + 8 * _k
+		var _bx = _x + 10 * _e, _by = _y + 14 * _e
 		draw_roundrect_ext(_bx, _by, _bx + _w, _by + 11 * _k, 4 * _k, 4 * _k, false)
 		draw_set_colour(c_white); draw_set_halign(fa_left); draw_set_valign(fa_top)
 		draw_text_transformed(_bx + 3 * _k, _by + 1 * _k, _n, _k * 0.75, _k * 0.75, 0)
