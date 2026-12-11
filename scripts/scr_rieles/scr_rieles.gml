@@ -592,6 +592,10 @@ function editor_menu_abierto() {
 function riel_abrir_ventana(_cx, _cy) {
 	var _r = ds_map_find_value(riel_mapa(false), riel_clave(_cx, _cy))
 	if (is_undefined(_r) || !instance_exists(_r) || instance_exists(obj_ventana)) exit
+	// La ventana deja sin carta elegida: al cerrarla se vuelve a la de raíles (riel_ventana_cerrada)
+	global.riel_carta = noone
+	with (obj_card_item) if (active == 1) global.riel_carta = id
+	global.riel_volver = true
 	with (instance_create(_cx * 16 + 8, _cy * 16 + 9, obj_ventana))
 	{
 		sprite_index = spr_windows_4
@@ -613,4 +617,21 @@ function riel_ventana_botones() {
 		_b.image_index = _sel
 		_b.transform = _k + 1
 	}
+}
+
+// (desde el Destroy de obj_ventana) tras la ventana de barreras, sigue elegida la carta de raíles
+function riel_ventana_cerrada() {
+	if (!variable_global_exists("riel_volver") || !global.riel_volver) exit
+	global.riel_volver = false
+	global.select_resource = obj_rails_res
+	if (instance_exists(global.riel_carta))
+	{
+		with (obj_card_item) active = 0
+		global.riel_carta.active = 1
+	}
+}
+
+// ¿Este botón de ventana es de la ventana de barreras de un raíl?
+function riel_es_boton(_b) {
+	return (_b.id_object != obj_lighting && instance_exists(_b.id_object) && _b.id_object.object_index == obj_rails_res)
 }
