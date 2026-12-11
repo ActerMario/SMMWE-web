@@ -214,6 +214,28 @@ function riel_menu_boton(_cx, _cy, _k) {
 	return [_x0, _y0, _x0 + 19, _y0 + 19]
 }
 
+// Con la burbuja abierta, una pulsación es para ella: si cae en un color pone (o quita, si ya
+// estaba) esa barrera; en cualquier caso la cierra. Devuelve si había burbuja.
+function riel_menu_pulsar() {
+	if (!variable_global_exists("riel_menu") || !is_array(global.riel_menu)) return false
+	var _m = riel_mapa(false)
+	var _mc = global.riel_menu
+	global.riel_menu = undefined
+	global.riel_consumir = true
+	global.riel_pulsado = undefined
+	var _r = ds_map_find_value(_m, riel_clave(_mc[0], _mc[1]))
+	for (var _k = 0; _k < 4; _k++)
+	{
+		var _b = riel_menu_boton(_mc[0], _mc[1], _k)
+		if (mouse_x >= _b[0] && mouse_x <= _b[2] && mouse_y >= _b[1] && mouse_y <= _b[3] && !is_undefined(_r) && riel_hay(_m, _mc[0], _mc[1]))
+		{
+			_r.direct_t = (_r.direct_t == _k + 1) ? 0 : _k + 1
+			audio_play_sound(snd_colocar_item_bloque, 0, false)
+		}
+	}
+	return true
+}
+
 // Pone raíl en la casilla del ratón y en las que haya saltado desde la anterior (si mueves
 // rápido o en diagonal no quedan huecos). Pulsar un raíl sin arrastrar abre la burbuja de barreras.
 function riel_pintar() {
@@ -222,24 +244,7 @@ function riel_pintar() {
 	if (mouse_check_button_pressed(mb_left))
 	{
 		global.riel_consumir = false
-		if (variable_global_exists("riel_menu") && is_array(global.riel_menu))
-		{
-			// Con la burbuja abierta, la pulsación es para ella
-			var _mc = global.riel_menu
-			global.riel_menu = undefined
-			global.riel_consumir = true
-			var _r = ds_map_find_value(_m, riel_clave(_mc[0], _mc[1]))
-			for (var _k = 0; _k < 4; _k++)
-			{
-				var _b = riel_menu_boton(_mc[0], _mc[1], _k)
-				if (mouse_x >= _b[0] && mouse_x <= _b[2] && mouse_y >= _b[1] && mouse_y <= _b[3] && !is_undefined(_r) && riel_hay(_m, _mc[0], _mc[1]))
-				{
-					_r.direct_t = (_r.direct_t == _k + 1) ? 0 : _k + 1
-					audio_play_sound(snd_colocar_item_bloque, 0, false)
-				}
-			}
-			exit
-		}
+		if (riel_menu_pulsar()) exit
 		global.riel_pulsado = riel_hay(_m, _cx, _cy) ? [_cx, _cy] : undefined
 		global.riel_ult = [_cx, _cy]
 	}
@@ -349,6 +354,9 @@ function riel_dibujar_guia() {
 		global.riel_menu = undefined
 		exit
 	}
+	// Pulsación con la burbuja abierta que no ha llegado al pintado (p. ej. encima de la barra
+	// de arriba): también la atiende
+	if (mouse_check_button_pressed(mb_left)) riel_menu_pulsar()
 	// Soltar sin arrastrar encima de un raíl sin objeto: burbuja de barreras
 	if (mouse_check_button_released(mb_left) && variable_global_exists("riel_pulsado") && is_array(global.riel_pulsado))
 	{
@@ -381,6 +389,8 @@ function riel_dibujar_guia() {
 	if (!variable_global_exists("riel_ult") || !is_array(global.riel_ult)) exit
 	var _cx = global.riel_ult[0], _cy = global.riel_ult[1]
 	if (!riel_hay(_m, _cx, _cy) || is_array(global.riel_menu)) exit
+	// Los botones para seguir el raíl solo en un extremo (o en una casilla suelta)
+	if (array_length(riel_vecinos(_m, _cx, _cy)) > 1) exit
 	var _rojo = make_colour_rgb(120, 16, 24), _osc = make_colour_rgb(40, 0, 8), _amar = make_colour_rgb(248, 200, 32)
 	for (var _dy = -1; _dy <= 1; _dy++)
 		for (var _dx = -1; _dx <= 1; _dx++)
@@ -395,6 +405,8 @@ function riel_dibujar_guia() {
 			draw_rectangle_colour(_px - 3, _py - 3, _px + 2, _py + 2, _amar, _amar, _amar, _amar, false)
 			draw_rectangle_colour(_px - 1, _py - 1, _px, _py, _rojo, _rojo, _rojo, _rojo, false)
 		}
+	// Cuadrado azul del extremo elegido (no encima de una barrera)
+	if (riel_compuerta_en(_m, _cx, _cy) > 0) exit
 	var _az2 = make_colour_rgb(32, 120, 248), _px2 = _cx * 16 + 8, _py2 = _cy * 16 + 8
 	draw_rectangle_colour(_px2 - 6, _py2 - 6, _px2 + 5, _py2 + 5, _az2, _az2, _az2, _az2, true)
 	draw_rectangle_colour(_px2 - 5, _py2 - 5, _px2 + 4, _py2 + 4, _az2, _az2, _az2, _az2, true)

@@ -24,7 +24,7 @@ if (room == rm_editor
 		&& (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_resource)))) 
 		|| collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_sounds, 1, 1)) 
 		&& obj_creation_preview.place == 0 && (obj_cursor.dont_move == 0 
-		|| obj_cursor.dont_move == 2) && (!(place_meeting(x, y, obj_arrow_lock))) 
+		|| obj_cursor.dont_move == 2) && (!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_arrow_lock, 0, 1))) 
 		&& (global.select_resource == obj_ground 
 		|| global.select_resource == obj_block_res 
 		|| global.select_resource == obj_rock_res 
