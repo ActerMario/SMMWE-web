@@ -9,7 +9,9 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
 // ¿Hay suelo en la casilla de 16x16 con esquina (_px, _py)?
 function suelo_en(_px, _py, _obj) {
     if (collision_rectangle(_px + 1, _py + 1, _px + 14, _py + 14, _obj, false, true) != noone) return true
-    if (_obj == obj_ground)
+    // El suelo del inicio y de la meta llega por debajo del nivel: esa parte no cuenta (si no, el
+    // suelo de al lado pondría una esquina, como si el de abajo a un lado sí estuviera)
+    if (_obj == obj_ground && _py < room_height)
     {
         var _r = false
         with (obj_ground2) if (_px >= x && _px < x + size_x * 16 && _py >= y && _py < y + size_y * 16) { _r = true; break }
