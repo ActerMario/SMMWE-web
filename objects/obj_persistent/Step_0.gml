@@ -1,3 +1,4 @@
+estilo_3dw_sync()   // sprites de 3D World si toca
 if IS_WEB
 {
     mp_procesar()

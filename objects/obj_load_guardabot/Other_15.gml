@@ -1,4 +1,5 @@
 global.apariencia = irandom_range(0, 3)
+global.estilo_3dw = 0
 global.bg_level = entorno[irandom_range(0, 11)]
 global.modo_noche = irandom_range(0, 1)
 if (global.apariencia == 3)

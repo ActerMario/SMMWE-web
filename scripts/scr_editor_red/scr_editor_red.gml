@@ -59,6 +59,7 @@ function nivel_serializar() {
 	ds_map_add(_map2, "etiqueta1", global.etiqueta1_temp)
 	ds_map_add(_map2, "etiqueta2", global.etiqueta2_temp)
 	ds_map_add(_map2, "apariencia", global.apariencia)
+	ds_map_add(_map2, "estilo_3dw", global.estilo_3dw)
 	ds_map_add(_map2, "entorno", global.bg_level)
 	ds_map_add(_map2, "cronometro", obj_levelmanager.leveltime)
 	ds_map_add(_map2, "autoavance", global.autoavance)

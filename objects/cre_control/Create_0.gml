@@ -12,5 +12,6 @@ scr_init_globals()
 global.timer = 0
 global.powerup = 0
 global.apariencia = 2
+global.estilo_3dw = 0
 
 

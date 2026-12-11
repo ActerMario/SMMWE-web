@@ -35,6 +35,7 @@ if (global.levelguardabot != "")
         global.apariencia = ds_map_find_value(_map, "apariencia")
         if (global.apariencia > 3 || global.apariencia < 0)
             global.apariencia = choose(0, 1, 2, 3)
+        global.estilo_3dw = estilo_3dw_de(_map)
         global.bg_level = ds_map_find_value(_map, "entorno")
         if (global.bg_level != "ground" && global.bg_level != "underground" && global.bg_level != "castle" && global.bg_level != "underwater" && global.bg_level != "desert" && global.bg_level != "ghost" && global.bg_level != "airship" && global.bg_level != "sky" && global.bg_level != "forest" && global.bg_level != "snow" && global.bg_level != "beach" && global.bg_level != "fall" && global.bg_level != "mountain")
             global.bg_level = "ground"

@@ -145,6 +145,7 @@ function scr_init_globals() {
 	global.starcoin = -1
 	global.onoffblock = 0
 	global.onoffblock2 = 0   // interruptor verde/rosa
+	global.estilo_3dw = 0    // 1 = Super Mario 3D World (con apariencia 3), scr_estilo_3dw
 	global.pipetype = 0
 	global.cooldown = 0
 	global.minutos = 0

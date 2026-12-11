@@ -51,6 +51,7 @@ if file_exists((global.directorio + global.levelguardabot))
         scr_toast(1, scr_language(103))
         global.levelguardabot = ""
         global.apariencia = 2
+        global.estilo_3dw = 0
         global.condiciones = 0
         global.condiciones_type = 0
         global.condiciones_object = 0
@@ -62,6 +63,7 @@ if file_exists((global.directorio + global.levelguardabot))
     _list = ds_map_find_value(_wrapper, "AJUSTES")
     _map = ds_list_find_value(_list, 0)
     global.apariencia = ds_map_find_value(_map, "apariencia")
+    global.estilo_3dw = estilo_3dw_de(_map)
     global.etiqueta1_temp = ds_map_find_value(_map, "etiqueta1")
     global.etiqueta2_temp = ds_map_find_value(_map, "etiqueta2")
     index_stamp = global.etiqueta1_temp

@@ -1,5 +1,6 @@
 image_speed = 0
 apariencia = 0
+es3dw = 0        // 1 = carta de 3D World (apariencia 3 + global.estilo_3dw)
 anim = 0
 active = 0
 x_pos = 0

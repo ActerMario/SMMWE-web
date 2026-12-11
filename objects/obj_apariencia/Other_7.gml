@@ -30,4 +30,13 @@ if (sprite_index == spr_panel_apariencia_anim)
         x_pos = 116
         y_pos = 92
     }
+    // Super Mario 3D World (no existe en 3.5.1): NSMBU con los sprites del pack, en la parte de abajo
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 91), (camera_get_view_y(view_get_camera(0)) + 145), obj_card_logo))
+    {
+        apariencia = 3
+        es3dw = 1
+        image_index = 5
+        x_pos = 91
+        y_pos = 145
+    }
 }
