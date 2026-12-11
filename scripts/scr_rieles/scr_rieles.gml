@@ -91,14 +91,14 @@ function riel_dibujar(_m) {
 	// Barrera on/off: en el editor siempre entera; jugando, punteada si no está activa
 	var _c = riel_compuerta_de(id)
 	if (_c > 0)
-		riel_dibujar_compuerta(_c, _px + 8, _py + 8, (obj_levelmanager.editor == 1) || riel_compuerta_activa(_c))
+		riel_dibujar_compuerta(_c, _px + 8, _py + 8, (obj_levelmanager.editor == 1) || riel_compuerta_activa(_c), _v)
 }
 
 // ---------- Barreras on/off ----------
 // En la casilla: direct_t (editor) / compuerta (juego): 0 nada, 1 roja, 2 azul, 3 verde, 4 rosa.
 // Activa = su color es el del interruptor (rojo/azul: global.onoffblock 0/1; verde/rosa:
-// global.onoffblock2 0/1). Roja/azul activa no deja pasar (lo que llega da la vuelta);
-// verde/rosa activa atrapa lo que llega hasta que se desactive.
+// global.onoffblock2 0/1). Roja/azul es un desvío: activa manda lo que pasa por la salida de
+// arriba y desactivada por la de abajo. Verde/rosa activa atrapa lo que llega hasta que se desactive.
 
 function riel_compuerta_de(_i) {
 	if (!instance_exists(_i)) return 0
@@ -136,22 +136,58 @@ function riel_color(_c) {
 	return c_white
 }
 
-function riel_dibujar_compuerta(_c, _x, _y, _activa) {
+// Salidas hacia arriba (dy < 0) o hacia abajo (dy > 0) de una lista de vecinos
+function riel_filtrar_dy(_v, _signo) {
+	var _r = []
+	for (var _i = 0; _i < array_length(_v); _i++) if (sign(_v[_i][1]) == _signo) array_push(_r, _v[_i])
+	return _r
+}
+
+// Barrera: activa, bola de su color con aro blanco; desactivada, aro de su color hueco. En los
+// desvíos (roja/azul) unas flechas en esquina señalan las salidas de arriba y de abajo: la que
+// toca, brillante; la otra, apagada
+function riel_dibujar_compuerta(_c, _x, _y, _activa, _v) {
 	var _col = riel_color(_c)
+	var _cx = _x - 0.5, _cy = _y - 0.5
+	if (_c <= 2 && array_length(_v) > 0)
+	{
+		for (var _k = 0; _k < 2; _k++)
+		{
+			var _lista = riel_filtrar_dy(_v, (_k == 0) ? -1 : 1)
+			var _al = ((_k == 0) == _activa) ? 1 : 0.35
+			draw_set_alpha(_al)
+			for (var _i = 0; _i < array_length(_lista); _i++)
+			{
+				var _dx = _lista[_i][0], _dy = _lista[_i][1]
+				var _px = _cx + _dx * 13, _py = _cy + _dy * 13
+				if (_dx != 0)
+				{
+					// Esquina en L que apunta hacia fuera en diagonal
+					draw_line_width_colour(_px, _py, _px - _dx * 5, _py, 2, _col, _col)
+					draw_line_width_colour(_px, _py, _px, _py - _dy * 5, 2, _col, _col)
+				}
+				else
+				{
+					draw_line_width_colour(_px, _py, _px - 4, _py - _dy * 4, 2, _col, _col)
+					draw_line_width_colour(_px, _py, _px + 4, _py - _dy * 4, 2, _col, _col)
+				}
+			}
+			draw_set_alpha(1)
+		}
+	}
 	if (_activa)
 	{
-		draw_circle_colour(_x - 0.5, _y - 0.5, 6, c_black, c_black, false)
-		draw_circle_colour(_x - 0.5, _y - 0.5, 5, c_white, c_white, false)
-		draw_circle_colour(_x - 0.5, _y - 0.5, 3, _col, _col, false)
-		draw_rectangle_colour(_x - 2, _y - 2, _x - 2, _y - 2, c_white, c_white, c_white, c_white, false)
+		draw_circle_colour(_cx, _cy, 7, c_black, c_black, false)
+		draw_circle_colour(_cx, _cy, 6, c_white, c_white, false)
+		draw_circle_colour(_cx, _cy, 4.5, _col, _col, false)
+		draw_circle_colour(_cx - 1.5, _cy - 1.5, 1.2, c_white, c_white, false)
 	}
 	else
 	{
-		for (var _k = 0; _k < 8; _k++)
-		{
-			var _ax = _x - 0.5 + lengthdir_x(5, _k * 45), _ay = _y - 0.5 + lengthdir_y(5, _k * 45)
-			draw_rectangle_colour(_ax - 1, _ay - 1, _ax, _ay, _col, _col, _col, _col, false)
-		}
+		draw_circle_colour(_cx, _cy, 7, c_black, c_black, false)
+		draw_circle_colour(_cx, _cy, 6, _col, _col, false)
+		draw_circle_colour(_cx, _cy, 4, c_white, c_white, false)
+		draw_circle_colour(_cx, _cy, 2.2, _col, _col, false)
 	}
 }
 
@@ -243,7 +279,8 @@ function riel_arranque(_m, _cx, _cy, _rot) {
 	if (array_length(_v) == 0) return undefined
 	if (_rot > 0)
 	{
-		var _d = riel_dirs()[_rot - 1]
+		var _ds = riel_dirs()
+		var _d = _ds[_rot - 1]
 		for (var _i = 0; _i < array_length(_v); _i++)
 			if (_v[_i][0] == _d[0] && _v[_i][1] == _d[1]) return _d
 	}
@@ -270,19 +307,25 @@ function riel_flecha_paso() {
 		for (var _i = 0; _i < _n; _i++) if (_v[_i][0] == _a[0] && _v[_i][1] == _a[1]) _k = _i
 		var _sig = _v[(_k + 1) mod _n]
 		rotacion = riel_dir(_sig[0], _sig[1]) + 1
-		audio_play_sound(snd_drag, 0, false)
+		audio_play_sound(snd_change_arrow, 0, false)
 	}
 }
 
 function riel_dibujar_flecha(_x, _y, _d) {
-	var _osc = make_colour_rgb(40, 24, 0), _amar = make_colour_rgb(248, 200, 32)
-	draw_rectangle_colour(_x - 5, _y - 5, _x + 4, _y + 4, _osc, _osc, _osc, _osc, false)
-	draw_rectangle_colour(_x - 4, _y - 4, _x + 3, _y + 3, _amar, _amar, _amar, _amar, false)
-	var _a = point_direction(0, 0, _d[0], _d[1]), _cx = _x - 0.5, _cy = _y - 0.5
-	var _tx = _cx + lengthdir_x(3.5, _a), _ty = _cy + lengthdir_y(3.5, _a)
-	var _bx = _cx + lengthdir_x(0.5, _a), _by = _cy + lengthdir_y(0.5, _a)
-	draw_triangle_colour(_tx, _ty, _bx + lengthdir_x(3, _a + 90), _by + lengthdir_y(3, _a + 90), _bx + lengthdir_x(3, _a - 90), _by + lengthdir_y(3, _a - 90), _osc, _osc, _osc, false)
-	draw_line_width_colour(_cx - lengthdir_x(3.5, _a), _cy - lengthdir_y(3.5, _a), _bx, _by, 2, _osc, _osc)
+	// La flecha de cambiar dirección del editor (como las plataformas): 0 abajo, 1 derecha,
+	// 2 arriba, 3 izquierda; las diagonales, la de la derecha girada
+	if (_d[0] == 0 || _d[1] == 0)
+	{
+		var _f = 3
+		if (_d[1] > 0) _f = 0
+		else if (_d[0] > 0) _f = 1
+		else if (_d[1] < 0) _f = 2
+		draw_sprite(spr_change_direction, _f, _x - 9, _y - 9)
+		exit
+	}
+	var _a = point_direction(0, 0, _d[0], _d[1])
+	var _ox = 9 * dcos(_a) + 9 * dsin(_a), _oy = -9 * dsin(_a) + 9 * dcos(_a)
+	draw_sprite_ext(spr_change_direction, 1, _x - _ox, _y - _oy, 1, 1, _a, c_white, 1)
 }
 
 // (desde el Draw del cursor) lo que va por encima de los objetos: las flechas de lo que está en
@@ -326,7 +369,7 @@ function riel_dibujar_guia() {
 			var _b = riel_menu_boton(_mc[0], _mc[1], _k)
 			draw_set_colour((_act == _k + 1) ? make_colour_rgb(255, 230, 120) : c_white)
 			draw_roundrect_ext(_b[0] + 1, _b[1] + 1, _b[2] - 1, _b[3] - 1, 6, 6, false)
-			riel_dibujar_compuerta(_k + 1, _b[0] + 10, _b[1] + 10, true)
+			riel_dibujar_compuerta(_k + 1, _b[0] + 10, _b[1] + 10, true, [])
 		}
 		draw_set_colour(c_white)
 		draw_line_width_colour(_mc[0] * 16 + 8, _b0[3] + 4, _mc[0] * 16 + 8, _mc[1] * 16 + 4, 2, c_white, c_white)
@@ -395,18 +438,6 @@ function riel_elegir(_v, _dx, _dy) {
 	return _mejor
 }
 
-// Salidas de una casilla quitando las que tienen una barrera roja/azul activa
-function riel_salidas(_m, _cx, _cy) {
-	var _v = riel_vecinos(_m, _cx, _cy), _r = []
-	for (var _i = 0; _i < array_length(_v); _i++)
-	{
-		var _c = riel_compuerta_en(_m, _cx + _v[_i][0], _cy + _v[_i][1])
-		if ((_c == 1 || _c == 2) && riel_compuerta_activa(_c)) continue
-		array_push(_r, _v[_i])
-	}
-	return _r
-}
-
 // Al empezar la partida: engancha lo que esté encima de un raíl
 function riel_enganchar() {
 	var _m = riel_mapa(true)
@@ -441,7 +472,18 @@ function riel_enganchar() {
 
 // (en el contexto de lo que va en el raíl) elige la siguiente casilla desde rl_cx,rl_cy
 function riel_siguiente(_m) {
-	var _e = riel_elegir(riel_salidas(_m, rl_cx, rl_cy), rl_dx, rl_dy)
+	var _v = riel_vecinos(_m, rl_cx, rl_cy)
+	// Desvío rojo/azul: activo, por la salida de arriba; desactivado, por la de abajo
+	var _c = riel_compuerta_en(_m, rl_cx, rl_cy)
+	if (_c == 1 || _c == 2)
+	{
+		var _f = riel_filtrar_dy(_v, riel_compuerta_activa(_c) ? -1 : 1)
+		var _sin_vuelta = []
+		for (var _i = 0; _i < array_length(_f); _i++)
+			if (!(_f[_i][0] == -rl_dx && _f[_i][1] == -rl_dy)) array_push(_sin_vuelta, _f[_i])
+		if (array_length(_sin_vuelta) > 0) _v = _sin_vuelta
+	}
+	var _e = riel_elegir(_v, rl_dx, rl_dy)
 	if (is_undefined(_e)) { rl_nx = rl_cx; rl_ny = rl_cy; return false }
 	rl_nx = rl_cx + _e[0]; rl_ny = rl_cy + _e[1]
 	rl_dx = _e[0]; rl_dy = _e[1]
@@ -470,15 +512,6 @@ function riel_mover() {
 			}
 			else
 			{
-				// Si la casilla a la que va tiene una barrera roja/azul activa, le empuja de vuelta
-				var _c2 = riel_compuerta_en(_m, rl_nx, rl_ny)
-				if ((_c2 == 1 || _c2 == 2) && riel_compuerta_activa(_c2) && (rl_nx != rl_cx || rl_ny != rl_cy))
-				{
-					var _tx0 = rl_cx, _ty0 = rl_cy
-					rl_cx = rl_nx; rl_cy = rl_ny; rl_nx = _tx0; rl_ny = _ty0
-					rl_dx = -rl_dx; rl_dy = -rl_dy
-					rl_t = 1 - rl_t
-				}
 				var _len = (rl_nx != rl_cx && rl_ny != rl_cy) ? 22.627 : 16
 				if (rl_nx != rl_cx || rl_ny != rl_cy) rl_t += RIEL_VEL / _len
 				else if (!riel_siguiente(_m)) rl_t = 0
@@ -513,4 +546,20 @@ function riel_mover() {
 			vspeed = 0
 		}
 	}
+}
+
+// Sprite del bloque on/off: _verde 0 = rojo (ON) / azul (OFF), 1 = verde (ON) / rosa (OFF);
+// _estado = su interruptor (0 ON, 1 OFF)
+function onoff_sprite(_verde, _estado) {
+	var _k = (_verde ? 2 : 0) + (_estado ? 1 : 0)
+	switch (global.apariencia)
+	{
+		case 0:
+			switch (_k) { case 0: return spr_SMB_onoffblock_on; case 1: return spr_SMB_onoffblock_off; case 2: return spr_SMB_onoffblock_verde; default: return spr_SMB_onoffblock_rosa }
+		case 1:
+			switch (_k) { case 0: return spr_SMB3_onoffblock_on; case 1: return spr_SMB3_onoffblock_off; case 2: return spr_SMB3_onoffblock_verde; default: return spr_SMB3_onoffblock_rosa }
+		case 3:
+			switch (_k) { case 0: return spr_NSMBU_onoffblock_on; case 1: return spr_NSMBU_onoffblock_off; case 2: return spr_NSMBU_onoffblock_verde; default: return spr_NSMBU_onoffblock_rosa }
+	}
+	switch (_k) { case 0: return spr_onoffblock_on; case 1: return spr_onoffblock_off; case 2: return spr_onoffblock_verde; default: return spr_onoffblock_rosa }
 }

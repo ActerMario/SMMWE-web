@@ -1,42 +1,6 @@
 var col_estalactita, held, cap, cap2;
-if (global.onoffblock == 0)
-{
-    switch global.apariencia
-    {
-        case 0:
-            obj_onoffblock.sprite_index = spr_SMB_onoffblock_on
-            break
-        case 1:
-            obj_onoffblock.sprite_index = spr_SMB3_onoffblock_on
-            break
-        case 2:
-            obj_onoffblock.sprite_index = spr_onoffblock_on
-            break
-        case 3:
-            obj_onoffblock.sprite_index = spr_NSMBU_onoffblock_on
-            break
-    }
-
-}
-else
-{
-    switch global.apariencia
-    {
-        case 0:
-            obj_onoffblock.sprite_index = spr_SMB_onoffblock_off
-            break
-        case 1:
-            obj_onoffblock.sprite_index = spr_SMB3_onoffblock_off
-            break
-        case 2:
-            obj_onoffblock.sprite_index = spr_onoffblock_off
-            break
-        case 3:
-            obj_onoffblock.sprite_index = spr_NSMBU_onoffblock_off
-            break
-    }
-
-}
+// Sprite del estado de su interruptor (rojo/azul o verde/rosa)
+sprite_index = onoff_sprite(verde, verde ? global.onoffblock2 : global.onoffblock)
 col_estalactita = collision_rectangle(bbox_left, (bbox_top - 6), bbox_right, bbox_top, obj_icicle, 1, 0)
 if (col_estalactita && col_estalactita.vspeed > 0)
 {

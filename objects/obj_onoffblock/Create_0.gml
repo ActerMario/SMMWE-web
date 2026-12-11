@@ -1,19 +1,5 @@
-switch global.apariencia
-{
-    case 0:
-        sprite_index = spr_SMB_onoffblock_on
-        break
-    case 1:
-        sprite_index = spr_SMB3_onoffblock_on
-        break
-    case 2:
-        sprite_index = spr_onoffblock_on
-        break
-    case 3:
-        sprite_index = spr_NSMBU_onoffblock_on
-        break
-}
-
+verde = 0          // 1 = interruptor verde/rosa (global.onoffblock2), lo pone scr_edit_to_play
+sprite_index = onoff_sprite(0, 0)
 image_speed = 0.09
 ready = 0
 downwards = 0

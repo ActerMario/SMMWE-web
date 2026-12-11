@@ -715,7 +715,12 @@ function scr_edit_to_play() {
 	    with (obj_onoffblock_res)
 	    {
 	        visible = false
-	        instance_create(x, y, obj_onoffblock)
+	        // (incluye obj_onoffblock2_res, el verde/rosa)
+	        with (instance_create(x, y, obj_onoffblock))
+	        {
+	            verde = (other.object_index == obj_onoffblock2_res)
+	            sprite_index = onoff_sprite(verde, 0)
+	        }
 	    }
 	}
 	if instance_exists(obj_onoffplatform_res)

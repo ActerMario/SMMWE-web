@@ -34,6 +34,7 @@ global.shallihold = 0
 global.pswitch = 0
 global.star = 0
 global.onoffblock = 0
+global.onoffblock2 = 0   // interruptor verde/rosa
 global.died = 0
 zoom = 0
 OW = camera_get_view_width(view_get_camera(0))

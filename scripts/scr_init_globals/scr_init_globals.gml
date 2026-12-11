@@ -144,6 +144,7 @@ function scr_init_globals() {
 	global.pswitch = 0
 	global.starcoin = -1
 	global.onoffblock = 0
+	global.onoffblock2 = 0   // interruptor verde/rosa
 	global.pipetype = 0
 	global.cooldown = 0
 	global.minutos = 0

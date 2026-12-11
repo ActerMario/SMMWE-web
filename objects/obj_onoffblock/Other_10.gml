@@ -16,50 +16,15 @@ switch global.apariencia
 
 if (enable == 0)
 {
-    if (global.onoffblock == 0)
-    {
-        global.onoffblock = 1
-        switch global.apariencia
-        {
-            case 0:
-                obj_onoffblock.sprite_index = spr_SMB_onoffblock_off
-                break
-            case 1:
-                obj_onoffblock.sprite_index = spr_SMB3_onoffblock_off
-                break
-            case 2:
-                obj_onoffblock.sprite_index = spr_onoffblock_off
-                break
-            case 3:
-                obj_onoffblock.sprite_index = spr_NSMBU_onoffblock_off
-                break
-        }
-
-    }
+    // Cambia su interruptor; el sprite lo pone cada bloque en su Step
+    if (verde == 1)
+        global.onoffblock2 = (global.onoffblock2 == 0) ? 1 : 0
     else
-    {
-        global.onoffblock = 0
-        switch global.apariencia
-        {
-            case 0:
-                obj_onoffblock.sprite_index = spr_SMB_onoffblock_on
-                break
-            case 1:
-                obj_onoffblock.sprite_index = spr_SMB3_onoffblock_on
-                break
-            case 2:
-                obj_onoffblock.sprite_index = spr_onoffblock_on
-                break
-            case 3:
-                obj_onoffblock.sprite_index = spr_NSMBU_onoffblock_on
-                break
-        }
-
-    }
+        global.onoffblock = (global.onoffblock == 0) ? 1 : 0
     with (obj_onoffblock)
     {
+        sprite_index = onoff_sprite(verde, verde ? global.onoffblock2 : global.onoffblock)
         enable = 1
         alarm[4] = 5
     }
 }
-
