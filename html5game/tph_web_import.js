@@ -475,7 +475,11 @@ function web_recargar() { setTimeout(function () { location.reload(); }, 300); r
 var __mj_obj = -1, __mj_on = false, __mj_orig = null, __mj_dentro = false;
 function __mj_es_inst(v) { return v !== null && typeof v === "object" && typeof v.x === "number"; }
 function web_mj_instalar(obj) {
-	__mj_obj = obj;
+	// Llega como referencia de recurso ({type, value}), no como número: si no se convierte, la
+	// comparación de abajo nunca coincide y "obj_mario.algo" siempre daba el primer Mario
+	var n = obj;
+	if (typeof n !== "number") { try { n = yyGetInt32(obj); } catch (e) { n = (obj && typeof obj.value === "number") ? obj.value : -1; } }
+	__mj_obj = n;
 	if (typeof yyInst !== "function" || yyInst.__mj === true) return 1;
 	__mj_orig = yyInst;
 	var envuelta = function (a, b, c) {
@@ -514,7 +518,8 @@ var __mp = {
 	yo: -1, peers: {},            // slot -> {pc, dc, abierto, rtt}
 	activo: false, esperaGo: false, slots: [], retraso: 4,
 	f: 0, buf: {}, fuera: {}, parado: 0, sumas: {}, desync: 0,
-	rttServ: 0, gate: false, tiempoOrig: null
+	rttServ: 0, gate: false, tiempoOrig: null,
+	ult: {}                       // slot -> último fotograma de botones recibido de ese jugador
 };
 var __MP_ICE = [{ urls: "stun:stun.cloudflare.com:3478" }, { urls: "stun:stun.l.google.com:19302" }];
 
@@ -635,6 +640,7 @@ function __mp_senal(de, d) {
 function __mp_guardar(m) {
 	var s = m.s; if (s === undefined || !m.b) return;
 	var b = __mp.buf[s] || (__mp.buf[s] = {});
+	if (__mp.ult[s] === undefined || m.f > __mp.ult[s]) __mp.ult[s] = m.f;
 	var f0 = m.f - (m.b.length - 1);
 	for (var k = 0; k < m.b.length; k++) { var f = f0 + k; if (f >= __mp.f && b[f] === undefined) b[f] = m.b[k]; }
 }
@@ -662,27 +668,85 @@ function __mp_listo() {
 	return true;
 }
 // Para el bucle del motor (window._JE3 lanza cada paso del juego) mientras falten botones
+var __mp_bucle = false, __mp_sig = null, __mp_worker = null, __mp_wcola = [];
 function __mp_ponerGate() {
 	if (__mp.gate || typeof window._JE3 !== "function") return;
 	var raf = window._JE3;
 	window._JE3 = function (cb) {
-		// Con la pestaña oculta el navegador no llama a requestAnimationFrame y este jugador pararía a
-		// todos: en red se sigue con setTimeout (con música sonando apenas lo frena)
+		// Dentro de __mp_correr: el siguiente paso lo lanza ese bucle
+		if (__mp_bucle) { __mp_sig = cb; return 0; }
+		// Con la pestaña oculta el navegador no llama a requestAnimationFrame (y frena setTimeout a una
+		// vez por segundo): en red se sigue con un temporizador de un Worker, que no se frena
 		// Y si la pestaña está tapada sin contar como oculta (otra pestaña delante, ventana minimizada
 		// en algunos navegadores) requestAnimationFrame tampoco llega: en red, lo que llegue antes
 		var hecho = false;
 		var paso = function (ts) {
 			if (hecho) return;
 			hecho = true;
-			if (__mp_listo()) cb(ts);
+			if (__mp_listo()) __mp_correr(cb, ts);
 			else window._JE3(cb);
 		};
-		if (__mp.activo && document.hidden) return setTimeout(function () { paso(performance.now()); }, 16);
+		if (__mp.activo && document.hidden) return __mp_tic(paso);
 		var id = raf(paso);
 		if (__mp.activo) setTimeout(function () { paso(performance.now()); }, 30);
 		return id;
 	};
 	__mp.gate = true;
+}
+function __mp_tic(fn) {
+	if (__mp_worker === null) {
+		try {
+			var url = URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},16)"], { type: "text/javascript" }));
+			__mp_worker = new Worker(url);
+			__mp_worker.onmessage = function () {
+				var q = __mp_wcola; __mp_wcola = [];
+				for (var i = 0; i < q.length; i++) q[i](performance.now());
+			};
+		} catch (e) { __mp_worker = false; }
+	}
+	if (!__mp_worker) return setTimeout(function () { fn(performance.now()); }, 16);
+	__mp_wcola.push(fn);
+	return 0;
+}
+// Cuántos fotogramas va este navegador por detrás del más adelantado de los demás (que le esperan)
+function __mp_atraso() {
+	var max = -1;
+	for (var i = 0; i < __mp.slots.length; i++) {
+		var s = __mp.slots[i];
+		if (s === __mp.yo || __mp.fuera[s] !== undefined || __mp.ult[s] === undefined) continue;
+		max = Math.max(max, __mp.ult[s] - __mp.retraso);
+	}
+	return max < 0 ? 0 : max - __mp.f;
+}
+// Un paso del juego. Si este navegador va por detrás (va lento y los demás le esperan), antes se dan
+// unos cuantos pasos sin dibujar hasta ponerse al día: así el que va lento no frena a los demás
+function __mp_correr(cb, ts) {
+	if (!__mp.activo || __mp.esperaGo || typeof _BE3 !== "number" || typeof draw_enable_drawevent !== "function") { cb(ts); return; }
+	var t0 = performance.now(), n = 0, c = cb, pend = null, oculto = document.hidden;
+	__mp_bucle = true;
+	try {
+		while (c) {
+			var atraso = __mp_atraso();
+			var mas = n < 12 && atraso > 1 && performance.now() - t0 < 30;
+			__mp_sig = null;
+			// Con la pestaña oculta no se dibuja nada (no se ve)
+			draw_enable_drawevent(!mas && !oculto);
+			// _BE3 = 0: el motor pide el siguiente paso ya, por aquí, en vez de con su propio setTimeout
+			// (que con la pestaña oculta el navegador frena a uno por segundo)
+			if (mas || oculto || atraso > 0) _BE3 = 0;
+			c(performance.now());
+			n++;
+			var sig = __mp_sig; __mp_sig = null;
+			c = null;
+			if (!sig) break;                                  // el motor lo programó por su cuenta
+			if (!mas || !__mp_listo()) { pend = sig; break; }
+			c = sig;
+		}
+	} finally {
+		draw_enable_drawevent(true);
+		__mp_bucle = false;
+	}
+	if (pend) window._JE3(pend);
 }
 // El reloj del juego (current_time) pasa a contar fotogramas: igual en todos los navegadores
 function __mp_ponerReloj() {
@@ -698,7 +762,7 @@ function web_mp_empezar(yo, slots, retraso) {
 	__mp.yo = yo | 0;
 	__mp.slots = String(slots).split(",").filter(function (x) { return x !== ""; }).map(Number);
 	__mp.retraso = Math.max(2, retraso | 0);
-	__mp.f = 0; __mp.buf = {}; __mp.fuera = {}; __mp.sumas = {}; __mp.desync = 0; __mp.parado = 0;
+	__mp.f = 0; __mp.buf = {}; __mp.fuera = {}; __mp.sumas = {}; __mp.desync = 0; __mp.parado = 0; __mp.ult = {};
 	// Los primeros fotogramas (antes de que llegue nada) son "nada pulsado" para todos
 	for (var i = 0; i < __mp.slots.length; i++) {
 		var b = __mp.buf[__mp.slots[i]] = {};
@@ -800,3 +864,45 @@ function web_hmac_sha1(clave, texto) {
 	for (i = 0; i < 20; i++) s += (r[i] < 16 ? "0" : "") + r[i].toString(16);
 	return s;
 }
+
+// ---- Chat del multijugador en red (tecla T) ----
+// Un cuadro de texto encima del juego; las teclas no le llegan al juego mientras se escribe
+var __chat_in = null, __chat_cola = [];
+function web_chat_abrir(ayuda) {
+	if (__chat_in) return 1;
+	var c = document.getElementById("canvas") || document.querySelector("canvas");
+	var r = c ? c.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+	var e = document.createElement("input");
+	e.type = "text"; e.maxLength = 80; e.placeholder = String(ayuda || ""); e.autocomplete = "off";
+	var alto = Math.max(22, Math.round(r.height * 0.06));
+	e.style.cssText = "position:fixed;z-index:1000;box-sizing:border-box;outline:none;border:2px solid #fff;" +
+		"border-radius:6px;background:rgba(20,24,32,.85);color:#fff;padding:0 8px;" +
+		"font:" + Math.round(alto * 0.5) + "px sans-serif;height:" + alto + "px;" +
+		"left:" + Math.round(r.left + r.width * 0.02) + "px;width:" + Math.round(r.width * 0.6) + "px;" +
+		"top:" + Math.round(r.top + r.height * 0.98 - alto) + "px";
+	var cerrar = function (enviar) {
+		if (!__chat_in) return;
+		var t = e.value.trim();
+		__chat_in = null;
+		if (enviar && t) __chat_cola.push(t);
+		e.remove();
+		if (c && c.focus) try { c.focus(); } catch (er) { }
+	};
+	var parar = function (ev) { ev.stopPropagation(); };
+	e.addEventListener("keydown", function (ev) {
+		ev.stopPropagation();
+		if (ev.key === "Enter") { ev.preventDefault(); cerrar(true); }
+		else if (ev.key === "Escape") { ev.preventDefault(); cerrar(false); }
+	});
+	e.addEventListener("keyup", parar);
+	e.addEventListener("keypress", parar);
+	e.addEventListener("blur", function () { setTimeout(function () { cerrar(false); }, 0); });
+	document.body.appendChild(e);
+	__chat_in = e;
+	// La T con la que se abre no se escribe
+	setTimeout(function () { if (__chat_in === e) { e.value = ""; e.focus(); } }, 0);
+	return 1;
+}
+function web_chat_abierto() { return __chat_in ? 1 : 0; }
+function web_chat_leer() { return __chat_cola.length ? __chat_cola.shift() : ""; }
+
