@@ -334,6 +334,8 @@ function riel_dibujar_flecha(_x, _y, _d) {
 // los raíles, y con la carta de raíles el extremo elegido, los botones para seguir y la burbuja
 function riel_dibujar_guia() {
 	if (!instance_exists(obj_levelmanager) || obj_levelmanager.editor != 1) exit
+	// Se dibuja desde el cursor (por encima de todo): con un menú o panel abierto, nada
+	if (editor_menu_abierto()) exit
 	var _m = riel_mapa(false)
 	with (obj_rails_res)
 	{
@@ -564,4 +566,11 @@ function onoff_sprite(_verde, _estado) {
 			switch (_k) { case 0: return spr_NSMBU_onoffblock_on; case 1: return spr_NSMBU_onoffblock_off; case 2: return spr_NSMBU_onoffblock_verde; default: return spr_NSMBU_onoffblock_rosa }
 	}
 	switch (_k) { case 0: return spr_onoffblock_on; case 1: return spr_onoffblock_off; case 2: return spr_onoffblock_verde; default: return spr_onoffblock_rosa }
+}
+
+// ¿Hay un menú o panel del editor abierto (la rueda de objetos, guardar, ajustes...)?
+function editor_menu_abierto() {
+	return (menu_tapa(-100000) || instance_exists(obj_panel_save_load) || instance_exists(obj_apariencia) || instance_exists(obj_bg_selection)
+		|| instance_exists(obj_time) || instance_exists(obj_autoavance) || instance_exists(obj_condiciones) || instance_exists(obj_alert_load)
+		|| instance_exists(obj_window_alert) || (instance_exists(obj_editormanager) && obj_editormanager.expand_open != 0))
 }
