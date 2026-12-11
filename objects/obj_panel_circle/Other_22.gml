@@ -29,10 +29,10 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 218), (camera_get
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 233), (camera_get_view_y(view_get_camera(0)) + 111), obj_card_circle))
 {
-    // Interruptor on/off verde/rosa (icono 245; la hoja de SMB2 no lo tiene: usa el del normal)
-    obj = obj_onoffblock2_res
-    image_index = (sprite_get_number(sprite_index) > 245) ? 245 : 15
+    obj = obj_ground
+    image_index = 171
     mask_index = spr_circle_mask7_3
+    disabled = 1
     value = 2
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 205), (camera_get_view_y(view_get_camera(0)) + 150), obj_card_circle))
