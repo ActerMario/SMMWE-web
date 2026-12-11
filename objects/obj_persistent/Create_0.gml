@@ -137,7 +137,7 @@ else
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V1.3.0"   // versión de la web (la del último release)
+global.ver = "V1.4.0"   // versión de la web (la del último release)
 global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
