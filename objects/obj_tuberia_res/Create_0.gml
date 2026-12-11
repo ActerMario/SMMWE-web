@@ -57,4 +57,4 @@ t_color = 0
 t_xscale = 1
 t_yscale = 1
 alarm[1] = 1
-
+enemigo = ""   // lo que lleva dentro (nombre del objeto del editor): scr_tuberia_enemigos

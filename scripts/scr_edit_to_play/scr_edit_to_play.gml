@@ -319,6 +319,7 @@ function scr_edit_to_play() {
 	                w_color = other.t_color
 	                w_xscale = other.t_xscale
 	                w_yscale = other.t_yscale
+	                enemigo = other.enemigo
 	                switch other.t_direct_t
 	                {
 	                    case 0:

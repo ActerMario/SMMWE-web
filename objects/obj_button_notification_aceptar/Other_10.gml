@@ -141,6 +141,8 @@ with (obj_parent_resource)
         ds_map_add(_map4, "t_color", t_color)
         ds_map_add(_map4, "t_xscale", t_xscale)
         ds_map_add(_map4, "t_yscale", t_yscale)
+        if (enemigo != "")
+            ds_map_add(_map4, "enemigo", enemigo)
     }
 }
 var _root_list5 = ds_list_create()

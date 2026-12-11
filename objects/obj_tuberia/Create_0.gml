@@ -55,4 +55,10 @@ w_xscale = 1
 w_yscale = 1
 w_posx = x
 w_posy = y
-
+enemigo = ""       // lo que va soltando (scr_tuberia_enemigos)
+sale = -1          // pasos que lleva saliendo el siguiente (-1: ninguno)
+tub_t = 0
+tub_primero = true
+fuera = []         // los que ha soltado
+tub_dir = -1       // hacia dónde mira el que sale
+tub_spr = -1       // sprite del que sale (el del estilo del nivel)

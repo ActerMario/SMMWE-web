@@ -158,6 +158,8 @@ function nivel_serializar() {
 	        ds_map_add(_map4, "t_color", t_color)
 	        ds_map_add(_map4, "t_xscale", t_xscale)
 	        ds_map_add(_map4, "t_yscale", t_yscale)
+	        if (enemigo != "")
+	            ds_map_add(_map4, "enemigo", enemigo)
 	    }
 	}
 	var _root_list5 = ds_list_create()
@@ -264,7 +266,7 @@ function ed_datos(_t) {
 		case "S": return [_t, _n, x, y, image_index]
 		case "D": return [_t, _n, x, y, sprite_get_name(sprite_index), image_index]
 		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley]
-		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale]
+		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo]
 		case "C": return [_t, _n, x, y, direct, d, u, l, r]
 		case "P": return [_t, _n, x, y, sprite_get_name(sprite_index), color, depth, size_x, size_y, direct_t, wings]
 		case "U": return [_t, _n, x, y, door_x, door_y]
@@ -333,6 +335,7 @@ function ed_crear(_a) {
 				size = _a[4]; rotacion = _a[5]; R = _a[5]; direct_t = _a[6]; s_scalex = _a[7]; color = _a[8]; plant = _a[9]
 				image_xscale = _a[10]; image_yscale = _a[11]; warp = _a[12]; t_x_pos = _a[13]; t_y_pos = _a[14]; t_size = _a[15]
 				t_rotacion = _a[16]; t_direct_t = _a[17]; t_s_scalex = _a[18]; t_color = _a[19]; t_xscale = _a[20]; t_yscale = _a[21]
+				if (array_length(_a) > 22) enemigo = _a[22]
 				break
 			case "C": direct = _a[4]; d = _a[5]; u = _a[6]; l = _a[7]; r = _a[8]; break
 			case "P":
@@ -523,14 +526,19 @@ function ed_paso() {
 	if (!is_undefined(_dif)) mp_enviar({ t: "ed", d: _dif })
 }
 
-// Cursores de los demás con su nombre (obj_persistent Draw GUI)
+// Cursores de los demás con su nombre: los dibuja obj_cursor (Draw) justo antes del tuyo, así quedan
+// por debajo de tu cursor; con un menú o un panel abierto no se ven (irían encima)
 function ed_dibujar_cursores() {
 	if (!global.ed_red || room != rm_editor || is_undefined(global.mp_sala)) exit
 	if (!instance_exists(obj_levelmanager) || obj_levelmanager.editor != 1) exit
+	if (menu_tapa(-100000) || instance_exists(obj_panel_save_load) || instance_exists(obj_apariencia) || instance_exists(obj_bg_selection)
+		|| instance_exists(obj_time) || instance_exists(obj_autoavance) || instance_exists(obj_condiciones) || instance_exists(obj_alert_load)
+		|| instance_exists(obj_window_alert) || (instance_exists(obj_editormanager) && obj_editormanager.expand_open != 0)) exit
 	var _c = view_get_camera(0)
 	var _cx = camera_get_view_x(_c), _cy = camera_get_view_y(_c), _cw = camera_get_view_width(_c), _ch = camera_get_view_height(_c)
-	var _gw = display_get_gui_width(), _gh = display_get_gui_height(), _k = _gw / 384
+	var _k = _cw / 384 // con zoom el cursor y el nombre se ven del mismo tamaño
 	var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
+	var _sprs = [spr_cursor_mario, spr_cursor_luigi, spr_cursor_toad, spr_cursor_toadette]
 	var _ahora = get_timer() / 1000
 	draw_set_font(global.font_google)
 	for (var s = 0; s < 4; s++)
@@ -542,20 +550,18 @@ function ed_dibujar_cursores() {
 		var _al = clamp(1 - (_ahora - _p.t - 8000) / 2000, 0.25, 1) // quieto mucho rato: se ve más flojo
 		// Se mueve suave hacia la última posición recibida (llegan unas 20 por segundo)
 		_p.dx += (_p.x - _p.dx) * 0.4; _p.dy += (_p.y - _p.dy) * 0.4
-		var _e = _gw / _cw
-		var _x = (_p.dx - _cx) * _e, _y = (_p.dy - _cy) * _gh / _ch
-		if (_x < -20 || _y < -20 || _x > _gw + 20 || _y > _gh + 20) continue
-		var _col = _cols[clamp(_j.pj, 0, 3)]
+		var _x = _p.dx, _y = _p.dy
+		if (_x < _cx - 20 || _y < _cy - 20 || _x > _cx + _cw + 20 || _y > _cy + _ch + 20) continue
+		var _pj = clamp(_j.pj, 0, 3)
 		// El mismo cursor del editor que ve ese jugador (el de su personaje, mano abierta o cerrada)
-		var _spr = [spr_cursor_mario, spr_cursor_luigi, spr_cursor_toad, spr_cursor_toadette][clamp(_j.pj, 0, 3)]
-		draw_sprite_ext(_spr, _p.c, _x - _e, _y - _e, _e, _e, 0, c_white, _al)
+		draw_sprite_ext(_sprs[_pj], _p.c, _x - _k, _y - _k, _k, _k, 0, c_white, _al)
 		draw_set_alpha(_al)
-		draw_set_colour(_col)
-		var _n = string(_j.nombre), _w = string_width(_n) * _k * 0.75 + 6 * _k
-		var _bx = _x + 10 * _e, _by = _y + 14 * _e
+		draw_set_colour(_cols[_pj])
+		var _n = string(_j.nombre), _w = (string_width(_n) * 0.75 + 6) * _k
+		var _bx = _x + 10 * _k, _by = _y + 14 * _k
 		draw_roundrect_ext(_bx, _by, _bx + _w, _by + 11 * _k, 4 * _k, 4 * _k, false)
 		draw_set_colour(c_white); draw_set_halign(fa_left); draw_set_valign(fa_top)
-		draw_text_transformed(_bx + 3 * _k, _by + 1 * _k, _n, _k * 0.75, _k * 0.75, 0)
+		draw_text_transformed(_bx + 3 * _k, _by + _k, _n, _k * 0.75, _k * 0.75, 0)
 		draw_set_alpha(1)
 	}
 }

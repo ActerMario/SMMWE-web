@@ -43,8 +43,6 @@ if global.showfps && room != rm_logo && room != rm_intro && room != rm_credito
 		
 }
 
-// Editor en red: cursores de los demás
-ed_dibujar_cursores()
 // Mensaje de un administrador (panel /admin): arriba en el centro, con quién lo manda, 8 segundos cada uno
 if (array_length(admin_msgs) > 0)
 {

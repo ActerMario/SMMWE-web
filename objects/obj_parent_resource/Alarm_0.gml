@@ -57,6 +57,13 @@ else
         image_speed = 0.25
     else
         image_speed = 0
+    // Soltado encima de una tubería: se mete dentro (scr_tuberia_enemigos)
+    if (drop_lock == 1 && tuberia_meter())
+    {
+        global.editor_lock = 0
+        global.resource_block = 0
+        exit
+    }
     if (drop_lock == 1)
     {
         audio_play_sound(snd_ground_bomb, 0, false)

@@ -1,3 +1,5 @@
+// El enemigo que está saliendo, por detrás de la tubería
+tuberia_dibujar_juego()
 switch direct_t
 {
     case 0:

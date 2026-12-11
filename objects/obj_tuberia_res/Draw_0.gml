@@ -68,4 +68,5 @@ if (drag == 0)
 }
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)
     draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
-
+// Enemigo u objeto metido dentro, asomando por la salida
+tuberia_dibujar_editor()

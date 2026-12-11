@@ -1678,6 +1678,7 @@
     {"id":{"name":"scr_swe_351","path":"scripts/scr_swe_351/scr_swe_351.yy",},},
     {"id":{"name":"scr_web","path":"scripts/scr_web/scr_web.yy",},},
     {"id":{"name":"scr_editor_red","path":"scripts/scr_editor_red/scr_editor_red.yy",},},
+    {"id":{"name":"scr_tuberia_enemigos","path":"scripts/scr_tuberia_enemigos/scr_tuberia_enemigos.yy",},},
     {"id":{"name":"scr_multijugador","path":"scripts/scr_multijugador/scr_multijugador.yy",},},
     {"id":{"name":"screen_round","path":"scripts/screen_round/screen_round.yy",},},
     {"id":{"name":"set_keys","path":"scripts/set_keys/set_keys.yy",},},

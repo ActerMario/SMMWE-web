@@ -83,4 +83,5 @@ if (instance_exists(obj_mario) && warp > 0)
         }
     }
 }
-
+// Tubería con enemigos dentro
+tuberia_paso()

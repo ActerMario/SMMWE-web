@@ -199,6 +199,8 @@ if (global.levelguardabot != "")
             o_objecto.plant = ds_map_find_value(_map4, "mask")
             o_objecto.image_xscale = ds_map_find_value(_map4, "xscale")
             o_objecto.image_yscale = ds_map_find_value(_map4, "yscale")
+            if ds_map_exists(_map4, "enemigo")
+                o_objecto.enemigo = ds_map_find_value(_map4, "enemigo")
             if ds_map_exists(_map4, "warp")
             {
                 o_objecto.warp = ds_map_find_value(_map4, "warp")
