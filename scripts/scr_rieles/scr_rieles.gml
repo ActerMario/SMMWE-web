@@ -363,7 +363,7 @@ function riel_dibujar_guia() {
 		var _p = global.riel_pulsado
 		global.riel_pulsado = undefined
 		if (_p[0] == floor(mouse_x / 16) && _p[1] == floor(mouse_y / 16) && riel_hay(_m, _p[0], _p[1]) && riel_objeto_en(_p[0], _p[1]) == noone)
-			global.riel_menu = _p
+			riel_abrir_ventana(_p[0], _p[1])
 	}
 	if (variable_global_exists("riel_menu") && is_array(global.riel_menu))
 	{
@@ -585,4 +585,32 @@ function editor_menu_abierto() {
 	return (menu_tapa(-100000) || instance_exists(obj_panel_save_load) || instance_exists(obj_apariencia) || instance_exists(obj_bg_selection)
 		|| instance_exists(obj_time) || instance_exists(obj_autoavance) || instance_exists(obj_condiciones) || instance_exists(obj_alert_load)
 		|| instance_exists(obj_window_alert) || (instance_exists(obj_editormanager) && obj_editormanager.expand_open != 0))
+}
+
+// Ventana de barreras del raíl: la misma ventana del juego que la de los objetos (obj_ventana),
+// con las cartas de los bloques on/off rojo, azul, verde y rosa. Pulsar la elegida la quita.
+function riel_abrir_ventana(_cx, _cy) {
+	var _r = ds_map_find_value(riel_mapa(false), riel_clave(_cx, _cy))
+	if (is_undefined(_r) || !instance_exists(_r) || instance_exists(obj_ventana)) exit
+	with (instance_create(_cx * 16 + 8, _cy * 16 + 9, obj_ventana))
+	{
+		sprite_index = spr_windows_4
+		id_object = _r
+		number = 15
+	}
+}
+
+// (desde el Step de obj_ventana, number 15) crea los cuatro botones
+function riel_ventana_botones() {
+	var _iconos = [13, 14, 235, 236]
+	for (var _k = 0; _k < 4; _k++)
+	{
+		var _ico = _iconos[_k]
+		var _sel = (instance_exists(id_object) && id_object.direct_t == _k + 1) ? 1 : 0
+		var _b = instance_create(x - 117 + _k * 25, y - 39, obj_window_button)
+		_b.id_object = id_object
+		_b.index_object = _ico
+		_b.image_index = _sel
+		_b.transform = _k + 1
+	}
 }

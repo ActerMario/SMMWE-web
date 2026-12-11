@@ -51,6 +51,9 @@ if (can_anim == 1)
 			case 14:
                 event_user(14)
                 break
+            case 15:
+                riel_ventana_botones()
+                break
             default:
                 event_user(0)
         }
