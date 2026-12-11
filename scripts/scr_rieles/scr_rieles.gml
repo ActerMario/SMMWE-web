@@ -405,11 +405,6 @@ function riel_dibujar_guia() {
 			draw_rectangle_colour(_px - 3, _py - 3, _px + 2, _py + 2, _amar, _amar, _amar, _amar, false)
 			draw_rectangle_colour(_px - 1, _py - 1, _px, _py, _rojo, _rojo, _rojo, _rojo, false)
 		}
-	// Cuadrado azul del extremo elegido (no encima de una barrera)
-	if (riel_compuerta_en(_m, _cx, _cy) > 0) exit
-	var _az2 = make_colour_rgb(32, 120, 248), _px2 = _cx * 16 + 8, _py2 = _cy * 16 + 8
-	draw_rectangle_colour(_px2 - 6, _py2 - 6, _px2 + 5, _py2 + 5, _az2, _az2, _az2, _az2, true)
-	draw_rectangle_colour(_px2 - 5, _py2 - 5, _px2 + 4, _py2 + 4, _az2, _az2, _az2, _az2, true)
 }
 
 // (en el contexto de la casilla del editor) la goma la borra; primero lo que haya encima
@@ -498,6 +493,14 @@ function riel_siguiente(_m) {
 		for (var _i = 0; _i < array_length(_f); _i++)
 			if (!(_f[_i][0] == -rl_dx && _f[_i][1] == -rl_dy)) array_push(_sin_vuelta, _f[_i])
 		if (array_length(_sin_vuelta) > 0) _v = _sin_vuelta
+		else if (riel_compuerta_activa(_c))
+		{
+			// Activa (rojo en ON, azul en OFF) sin salida hacia arriba: no deja pasar, da la vuelta
+			rl_dx = -rl_dx; rl_dy = -rl_dy
+			rl_nx = rl_cx + rl_dx; rl_ny = rl_cy + rl_dy
+			if (!riel_hay(_m, rl_nx, rl_ny)) { rl_nx = rl_cx; rl_ny = rl_cy; return false }
+			return true
+		}
 	}
 	var _e = riel_elegir(_v, rl_dx, rl_dy)
 	if (is_undefined(_e)) { rl_nx = rl_cx; rl_ny = rl_cy; return false }
