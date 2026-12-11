@@ -5,6 +5,7 @@
 // pueden poner bloques y enemigos encima. Un mapa "cx|cy" -> instancia dice dónde hay raíl.
 
 #macro RIEL_VEL 1          // píxeles por paso de lo que va en el raíl
+#macro RIEL_FLECHA 10      // tamaño en píxeles de la flecha de dirección en el editor
 
 function riel_clave(_cx, _cy) {
 	return string(_cx) + "|" + string(_cy)
@@ -312,20 +313,21 @@ function riel_flecha_paso() {
 }
 
 function riel_dibujar_flecha(_x, _y, _d) {
-	// La flecha de cambiar dirección del editor (como las plataformas): 0 abajo, 1 derecha,
-	// 2 arriba, 3 izquierda; las diagonales, la de la derecha girada
+	// La flecha de cambiar dirección del editor (como las plataformas), pequeña en el centro para
+	// que se vea el objeto: 0 abajo, 1 derecha, 2 arriba, 3 izquierda; diagonales, la derecha girada
+	var _e = RIEL_FLECHA / 18
+	var _a = 0, _f = 1
 	if (_d[0] == 0 || _d[1] == 0)
 	{
-		var _f = 3
+		_f = 3
 		if (_d[1] > 0) _f = 0
 		else if (_d[0] > 0) _f = 1
 		else if (_d[1] < 0) _f = 2
-		draw_sprite(spr_change_direction, _f, _x - 9, _y - 9)
-		exit
 	}
-	var _a = point_direction(0, 0, _d[0], _d[1])
-	var _ox = 9 * dcos(_a) + 9 * dsin(_a), _oy = -9 * dsin(_a) + 9 * dcos(_a)
-	draw_sprite_ext(spr_change_direction, 1, _x - _ox, _y - _oy, 1, 1, _a, c_white, 1)
+	else _a = point_direction(0, 0, _d[0], _d[1])
+	var _h = 9 * _e
+	var _ox = _h * dcos(_a) + _h * dsin(_a), _oy = -_h * dsin(_a) + _h * dcos(_a)
+	draw_sprite_ext(spr_change_direction, _f, _x - _ox, _y - _oy, _e, _e, _a, c_white, 1)
 }
 
 // (desde el Draw del cursor) lo que va por encima de los objetos: las flechas de lo que está en
