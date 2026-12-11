@@ -1,57 +1,78 @@
+// Pieza del suelo que toca en la casilla (_cx, _cy) según el suelo de alrededor. Antes solo miraba
+// las piezas del mismo objeto; ahora el suelo del inicio y el de la meta (obj_ground2/3) también
+// cuentan, así se unen con el que pones (y ellos usan esto en sus bordes)
 function scr_auto_tile() //gml_Script_scr_auto_tile
 {
-    var iw = sprite_width
-    var w_left = place_meeting((x - iw), y, object_index)
-    var w_right = place_meeting((x + iw), y, object_index)
-    var w_up = place_meeting(x, (y - iw), object_index)
-    var w_down = place_meeting(x, (y + iw), object_index)
-    var w_upleft = place_meeting((x - iw), (y - iw), object_index)
-    var w_downleft = place_meeting((x - iw), (y + iw), object_index)
-    var w_upright = place_meeting((x + iw), (y - iw), object_index)
-    var w_downright = place_meeting((x + iw), (y + iw), object_index)
-    vent1 = (!(place_meeting((x + (iw * 2)), y, object_index)))
-    vent2 = (!(place_meeting(x, (y - (iw * 2)), object_index)))
-    vent3 = (!(place_meeting(x, (y + (iw * 2)), object_index)))
-    vent4 = (!(place_meeting((x + (iw * 2)), (y + iw), object_index)))
-    borde1 = (!(place_meeting((x - (iw * 2)), y, object_index)))
-    borde2 = (!(place_meeting(x, (y + (iw * 2)), object_index)))
-    if ((x - iw) < 0)
+    return scr_auto_tile_en(x, y, object_index)
+}
+
+// ¿Hay suelo en la casilla de 16x16 con esquina (_px, _py)?
+function suelo_en(_px, _py, _obj) {
+    if (collision_rectangle(_px + 1, _py + 1, _px + 14, _py + 14, _obj, false, true) != noone) return true
+    if (_obj == obj_ground)
+    {
+        var _r = false
+        with (obj_ground2) if (_px >= x && _px < x + size_x * 16 && _py >= y && _py < y + size_y * 16) { _r = true; break }
+        if (!_r) with (obj_ground3) if (_px >= x && _px < x + size_x * 16 && _py >= y && _py < y + size_y * 16) { _r = true; break }
+        return _r
+    }
+    return false
+}
+
+function scr_auto_tile_en(_cx, _cy, _obj)
+{
+    var iw = 16
+    var w_left = suelo_en((_cx - iw), _cy, _obj)
+    var w_right = suelo_en((_cx + iw), _cy, _obj)
+    var w_up = suelo_en(_cx, (_cy - iw), _obj)
+    var w_down = suelo_en(_cx, (_cy + iw), _obj)
+    var w_upleft = suelo_en((_cx - iw), (_cy - iw), _obj)
+    var w_downleft = suelo_en((_cx - iw), (_cy + iw), _obj)
+    var w_upright = suelo_en((_cx + iw), (_cy - iw), _obj)
+    var w_downright = suelo_en((_cx + iw), (_cy + iw), _obj)
+    var vent1 = (!(suelo_en((_cx + (iw * 2)), _cy, _obj)))
+    var vent2 = (!(suelo_en(_cx, (_cy - (iw * 2)), _obj)))
+    var vent3 = (!(suelo_en(_cx, (_cy + (iw * 2)), _obj)))
+    var vent4 = (!(suelo_en((_cx + (iw * 2)), (_cy + iw), _obj)))
+    var borde1 = (!(suelo_en((_cx - (iw * 2)), _cy, _obj)))
+    var borde2 = (!(suelo_en(_cx, (_cy + (iw * 2)), _obj)))
+    if ((_cx - iw) < 0)
     {
         w_left = 1
         w_upleft = 1
         w_downleft = 1
     }
-    if ((x + iw) > room_width)
+    if ((_cx + iw) > room_width)
     {
         w_right = 1
         w_upright = 1
         w_downright = 1
     }
-    if ((y - iw) < 0)
+    if ((_cy - iw) < 0)
     {
         w_up = 1
         w_upright = 1
         w_upleft = 1
     }
-    if ((y + iw) > room_height)
+    if ((_cy + iw) > room_height)
     {
         w_down = 1
         w_downright = 1
         w_downleft = 1
     }
-    if (y == (room_height - 16))
+    if (_cy == (room_height - 16))
         var tile = 2
     else
         tile = 44
     if w_up
     {
-        if (y == (room_height - 16))
+        if (_cy == (room_height - 16))
             tile = 45
         else
             tile = 0
         if w_right
         {
-            if (y == (room_height - 16))
+            if (_cy == (room_height - 16))
                 tile = 17
             else
                 tile = 4
@@ -124,19 +145,19 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
             }
             else if w_left
             {
-                if (y == (room_height - 16))
+                if (_cy == (room_height - 16))
                     tile = 34
                 else
                     tile = 15
                 if w_upright
                 {
-                    if (y == (room_height - 16))
+                    if (_cy == (room_height - 16))
                         tile = 39
                     else
                         tile = 25
                     if w_upleft
                     {
-                        if (y == (room_height - 16))
+                        if (_cy == (room_height - 16))
                             tile = 43
                         else
                             tile = 27
@@ -144,7 +165,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
                 }
                 else if w_upleft
                 {
-                    if (y == (room_height - 16))
+                    if (_cy == (room_height - 16))
                         tile = 42
                     else
                         tile = 26
@@ -152,7 +173,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
             }
             else if w_upright
             {
-                if (y == (room_height - 16))
+                if (_cy == (room_height - 16))
                     tile = 18
                 else
                     tile = 8
@@ -176,13 +197,13 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
         }
         else if w_left
         {
-            if (y == (room_height - 16))
+            if (_cy == (room_height - 16))
                 tile = 22
             else
                 tile = 7
             if w_upleft
             {
-                if (y == (room_height - 16))
+                if (_cy == (room_height - 16))
                     tile = 24
                 else
                     tile = 11
@@ -191,7 +212,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
     }
     else if w_right
     {
-        if (y == (room_height - 16))
+        if (_cy == (room_height - 16))
             tile = 9
         else
             tile = 1
@@ -215,7 +236,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
         }
         else if w_left
         {
-            if (y == (room_height - 16))
+            if (_cy == (room_height - 16))
                 tile = 21
             else
                 tile = 46
@@ -233,7 +254,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
     }
     else if w_left
     {
-        if (y == (room_height - 16))
+        if (_cy == (room_height - 16))
             tile = 10
         else
             tile = 3
@@ -241,3 +262,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
     return tile;
 }
 
+// ¿Hay suelo puesto (obj_ground) alrededor de esta casilla? (para obj_ground2/3)
+function suelo_cerca(_px, _py) {
+    return collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_ground, false, true) != noone
+}

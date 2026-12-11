@@ -1,3 +1,10 @@
+// Si se mueve o cambia de tamaño, el suelo puesto a su lado vuelve a ajustar sus piezas
+if (!variable_instance_exists(id, "aj_x") || aj_x != x || aj_y != y || aj_sx != size_x || aj_sy != size_y)
+{
+    aj_x = x; aj_y = y; aj_sx = size_x; aj_sy = size_y
+    var _x1 = x - 16, _y1 = y - 16, _x2 = x + size_x * 16 + 15, _y2 = y + size_y * 16 + 15
+    with (obj_ground) if (object_index == obj_ground && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) event_user(5)
+}
 for (v = 0; v < size_y; v++)
 {
     for (h = 0; h < size_x; h++)
@@ -13,6 +20,9 @@ for (v = 0; v < size_y; v++)
             image_index = 24
         else
             image_index = 47
+        // Con suelo puesto al lado, esa casilla se une a él (autoajuste, como el suelo normal)
+        if (suelo_cerca(x + (h * 16), y + (v * 16)))
+            image_index = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
         draw_sprite_ext(sprite_index, image_index, (x + (h * 16)), (y + (v * 16)), 1, 1, 0, c_white, 1)
     }
 }
