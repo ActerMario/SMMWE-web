@@ -6,6 +6,10 @@ draw_set_halign(fa_center)
 ///Si vas a moverle a los creditos almejos deja los que ya estan porfavor :)
 draw_text(x_pos, ((y + num) - yy), string_hash_to_newline(("SUPER MARIO MAKER WORLD ENGINE WEB | 2026 - 2026")))
 num += 24
+draw_text_color(x_pos, ((y + num) - yy), string_hash_to_newline(("Versión web")), c_title, c_title, c_title, c_title, alpha)
+num += 12
+draw_text(x_pos, ((y + num) - yy), string_hash_to_newline(("Acter Mario")))
+num += 24
 draw_text_color(x_pos, ((y + num) - yy), string_hash_to_newline((scr_language(32))), c_title, c_title, c_title, c_title, alpha)
 num += 12
 draw_text(x_pos, ((y + num) - yy), string_hash_to_newline(("Franyer Farías")))

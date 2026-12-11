@@ -10,7 +10,7 @@ switch ready
         break
     case 2:
         yy += 0.4
-        if (yy > 1400)
+        if (yy > 1436)
             ready = 3
         break
     case 3:
