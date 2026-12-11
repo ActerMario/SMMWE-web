@@ -18,6 +18,11 @@ function limpiar(s, max) {
 	return String(s ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, max);
 }
 
+// Modos de sala: cooperativo, competitivo o editor (editar un nivel entre todos)
+function leerModo(m) { return m === "comp" ? "comp" : m === "edit" ? "edit" : "coop"; }
+const MAX_NIVEL = 900000;   // nivel entero en texto (los mensajes de WebSocket llegan hasta 1 MiB)
+const MAX_CAMBIOS = 200000;
+
 export class Salas {
 	constructor(ctx, env) {
 		this.ctx = ctx;
@@ -87,9 +92,9 @@ export class Salas {
 			codigo: this.nuevoCodigo(),
 			publica: !!publica,
 			rapida: !!rapida,
-			modo: modo === "comp" ? "comp" : "coop",
+			modo: leerModo(modo),
 			host: 0,
-			estado: "espera",     // espera | cargando | jugando
+			estado: "espera",     // espera | cargando | jugando | editando (modo editor)
 			jugadores: new Array(MAX_JUGADORES).fill(null),
 			listos: new Set(),
 			ultimo: new Array(MAX_JUGADORES).fill(-1), // último fotograma de botones que ha mandado cada uno
@@ -103,11 +108,13 @@ export class Salas {
 		if (yo.sala) this.salirSala(yo);
 		const slot = sala.jugadores.indexOf(null);
 		if (slot < 0) return this.enviar(yo, { t: "error", e: "sala_llena" });
-		if (sala.estado !== "espera") return this.enviar(yo, { t: "error", e: "sala_jugando" });
+		// En el modo editor se puede entrar mientras editan (pide el nivel al anfitrión)
+		if (sala.estado !== "espera" && sala.estado !== "editando") return this.enviar(yo, { t: "error", e: "sala_jugando" });
 		sala.jugadores[slot] = yo;
 		yo.sala = sala;
 		if (!sala.jugadores[sala.host]) sala.host = slot;
 		this.avisarSala(sala);
+		if (sala.estado === "editando") this.enviar(yo, { t: "editar" });
 	}
 
 	salirSala(yo) {
@@ -121,7 +128,7 @@ export class Salas {
 		if (!sala.jugadores.some(Boolean)) { this.salas.delete(sala.codigo); return; }
 		if (sala.host === slot) sala.host = sala.jugadores.findIndex(Boolean);
 		// En partida: todos quitan a ese jugador después de su último fotograma (igual en todos los navegadores)
-		if (sala.estado !== "espera") this.aSala(sala, { t: "sale", slot, f: sala.ultimo[slot] });
+		if (sala.estado === "cargando" || sala.estado === "jugando") this.aSala(sala, { t: "sale", slot, f: sala.ultimo[slot] });
 		if (sala.estado === "cargando") this.comprobarListos(sala);
 		this.avisarSala(sala);
 	}
@@ -190,7 +197,7 @@ export class Salas {
 			}
 			case "lista": {
 				const salas = [...this.salas.values()]
-					.filter((s) => s.publica && s.estado === "espera" && s.jugadores.some((j) => j === null))
+					.filter((s) => s.publica && (s.estado === "espera" || s.estado === "editando") && s.jugadores.some((j) => j === null))
 					.slice(0, 30)
 					.map((s) => ({
 						codigo: s.codigo,
@@ -217,7 +224,7 @@ export class Salas {
 			case "ajustes":
 				if (!sala || sala.jugadores[sala.host] !== yo || sala.estado !== "espera") return;
 				if (m.publica !== undefined) sala.publica = !!m.publica;
-				if (m.modo !== undefined) sala.modo = m.modo === "comp" ? "comp" : "coop";
+				if (m.modo !== undefined) sala.modo = leerModo(m.modo);
 				this.avisarSala(sala);
 				return;
 			// El anfitrión empieza un nivel: todos lo descargan y avisan con "listo"
@@ -225,6 +232,13 @@ export class Salas {
 				// En partida rápida puede empezar cualquiera (botón Jugar con 2 o 3); si no, el anfitrión
 				if (!sala || sala.estado !== "espera") return;
 				if (sala.jugadores[sala.host] !== yo && !(sala.rapida && sala.jugadores.includes(yo))) return;
+				// Modo editor: todos van al editor (se puede empezar solo; los demás pueden entrar luego)
+				if (sala.modo === "edit") {
+					sala.estado = "editando";
+					this.aSala(sala, { t: "editar" });
+					this.avisarSala(sala);
+					return;
+				}
 				if (sala.jugadores.filter(Boolean).length < 2) return this.enviar(yo, { t: "error", e: "faltan_jugadores" });
 				sala.estado = "cargando";
 				sala.listos.clear();
@@ -271,6 +285,38 @@ export class Salas {
 				if (!x || ahora - (yo.chatT || 0) < 1000) return;
 				yo.chatT = ahora;
 				this.aSala(sala, { t: "chat", s: sala.jugadores.indexOf(yo), n: yo.nombre, pj: yo.pj, x });
+				return;
+			}
+			// Editor en red: pedir el nivel entero al anfitrión y su respuesta
+			case "ed_pide": {
+				if (!sala || sala.estado !== "editando") return;
+				const host = sala.jugadores[sala.host];
+				if (!host || host === yo) return;
+				this.enviar(host, { t: "ed_pide", a: sala.jugadores.indexOf(yo) });
+				return;
+			}
+			case "ed_nivel": {
+				if (!sala || sala.estado !== "editando" || sala.jugadores[sala.host] !== yo) return;
+				const a = sala.jugadores[Number(m.a) | 0];
+				if (!a || a === yo || typeof m.d !== "string" || m.d.length > MAX_NIVEL) return;
+				this.enviar(a, { t: "ed_nivel", d: m.d });
+				return;
+			}
+			// Cambios en el nivel (objetos puestos, cambiados o quitados) y cursores: a los demás
+			case "ed": {
+				if (!sala || sala.estado !== "editando" || !m.d || typeof m.d !== "object") return;
+				let n = 0;
+				try { n = JSON.stringify(m.d).length; } catch { return; }
+				if (n > MAX_CAMBIOS) return this.enviar(yo, { t: "error", e: "cambio_grande" });
+				this.aSala(sala, { t: "ed", s: sala.jugadores.indexOf(yo), d: m.d }, yo);
+				return;
+			}
+			case "cur": {
+				if (!sala || sala.estado !== "editando") return;
+				const ahora = Date.now();
+				if (ahora - (yo.curT || 0) < 80) return;
+				yo.curT = ahora;
+				this.aSala(sala, { t: "cur", s: sala.jugadores.indexOf(yo), x: Number(m.x) | 0, y: Number(m.y) | 0 }, yo);
 				return;
 			}
 			case "ping":

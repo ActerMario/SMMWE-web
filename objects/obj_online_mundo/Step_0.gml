@@ -488,7 +488,14 @@ if (pantalla == "red_sala")
     mj_hover = _hh
     if (!clic) exit
     if (_hh == "publica") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", publica: !_s.publica }) }
-    else if (_hh == "modo") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : "coop" }) }
+    else if (_hh == "modo") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : ((_s.modo == "comp") ? "edit" : "coop") }) }
+    // Modo editor: se edita un nivel vacío entre todos (scr_editor_red); se puede empezar solo
+    else if (_hh == "elegir" && _s.modo == "edit")
+    {
+        audio_play_sound(snd_aceptar, 0, false)
+        red_cargando = true
+        mp_enviar({ t: "empezar" })
+    }
     else if (_hh == "elegir")
     {
         var _n = 0

@@ -1,6 +1,7 @@
 if IS_WEB
 {
     mp_procesar()
+    ed_paso()
     web_fit_window()
     // Si cambia el tamaño de la página (girar el móvil...), se vuelven a colocar los botones táctiles
     if (modo_android == 1 && vk_ancho != window_get_width() && (vk_movimientos == 1 || vk_saltos == 1))

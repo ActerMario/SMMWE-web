@@ -299,7 +299,7 @@ if (pantalla == "red_buscar")
         draw_text(x0 + 6, y0 + 10, _e.codigo)
         draw_text(x0 + 44, y0 + 10, recortar(_e.host, 84))
         draw_set_colour(mj_naranja)
-        draw_text(x0 + 134, y0 + 10, (_e.modo == "comp") ? mj.comp : mj.coop)
+        draw_text(x0 + 134, y0 + 10, red_modo_txt(_e.modo))
         draw_set_halign(fa_right); draw_set_colour(col_oscuro)
         draw_text(x0 + 215, y0 + 10, string(_e.n) + "/" + string(_e.max))
         if (dentro(mx, my, 14, 50 + i * 23, 220, 20) && !instance_exists(obj_edit_menu)) esquinas(x0, y0, 220, 20)
@@ -444,7 +444,7 @@ if (pantalla == "red_sala")
         draw_set_halign(fa_left); draw_set_valign(fa_top)
         exit
     }
-    draw_text(cx + 192, cy + 37, (_s.publica ? rt.publica : rt.privada) + "  -  " + ((_s.modo == "comp") ? mj.comp : mj.coop) + "  -  " + rt.cambiar)
+    draw_text(cx + 192, cy + 37, (_s.publica ? rt.publica : rt.privada) + "  -  " + red_modo_txt(_s.modo) + "  -  " + rt.cambiar)
     for (var k = 0; k < 4; k++)
     {
         var _j = (k < array_length(_s.jugadores)) ? _s.jugadores[k] : undefined
@@ -501,7 +501,8 @@ if (pantalla == "red_sala")
     if (red_cargando) texto_puntos(cx + 204, cy + 199, rt.cargando)
     else if (_s.host == _s.yo)
     {
-        var _bs = [[34, "publica", _s.publica ? rt.privada : rt.publica], [150, "modo", (_s.modo == "comp") ? mj.coop : mj.comp], [266, "elegir", rt.elegir]]
+        // El botón de modo dice el siguiente: cooperativo -> competitivo -> editor
+        var _bs = [[34, "publica", _s.publica ? rt.privada : rt.publica], [150, "modo", red_modo_txt((_s.modo == "coop") ? "comp" : ((_s.modo == "comp") ? "edit" : "coop"))], [266, "elegir", (_s.modo == "edit") ? rt.editar : rt.elegir]]
         for (var i = 0; i < 3; i++)
         {
             draw_sprite(spr_bt_parent, 0, cx + _bs[i][0], cy + 186)
@@ -510,7 +511,7 @@ if (pantalla == "red_sala")
             if (dentro(mx, my, _bs[i][0], 186, 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _bs[i][0], cy + 186, 112, 22)
         }
     }
-    else texto_puntos(cx + 204, cy + 199, rt.esperando_host)
+    else texto_puntos(cx + 204, cy + 199, (_s.modo == "edit") ? rt.esperando_ed : rt.esperando_host)
     draw_sprite(spr_back_button_white, 0, cx + 5, cy + 185)
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
     exit

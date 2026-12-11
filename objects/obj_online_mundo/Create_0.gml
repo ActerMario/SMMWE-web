@@ -725,6 +725,9 @@ rt = {
     codigo: tr("Código de sala", "Room code", "Código da sala", "Codice stanza", "房间代码"),
     unirse: tr("Unirse", "Join", "Entrar", "Entra", "加入"),
     elegir: tr("Elegir nivel", "Choose level", "Escolher nível", "Scegli livello", "选择关卡"),
+    editor: tr("Editor", "Editor", "Editor", "Editor", "编辑器"),
+    editar: tr("Editar", "Edit", "Editar", "Modifica", "编辑"),
+    esperando_ed: tr("Esperando a que el anfitrión empiece a editar", "Waiting for the host to start editing", "Esperando o anfitrião começar a editar", "In attesa che l'host inizi a modificare", "等待房主开始编辑"),
     publica: tr("Pública", "Public", "Pública", "Pubblica", "公开"),
     privada: tr("Privada", "Private", "Privada", "Privata", "私密"),
     conectando: tr("Conectando", "Connecting", "Conectando", "Connessione", "连接中"),
@@ -815,4 +818,11 @@ if (!is_undefined(global.mp_sala))
         mj_pedir_mundo()
     }
     else pantalla = "red_sala"
+}
+
+// Nombre del modo de una sala: cooperativo, competitivo o editor
+function red_modo_txt(_m) {
+    if (_m == "comp") return mj.comp
+    if (_m == "edit") return rt.editor
+    return mj.coop
 }

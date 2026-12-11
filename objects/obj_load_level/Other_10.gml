@@ -18,7 +18,8 @@ if (global.levelguardabot != "")
         _wrapper = ds_map_find_value(mundos, "MAIN")
         _list = ds_map_find_value(_wrapper, "AJUSTES")
         _map = ds_list_find_value(_list, 0)
-        if (!autor_es_propio(ds_map_find_value(_map, "user")))
+        // En el editor en red el nivel es del anfitrión: se puede editar igual
+        if (!global.ed_red && !autor_es_propio(ds_map_find_value(_map, "user")))
         {
             ds_map_destroy(_wrapper)
             scr_toast(1, scr_language(96))

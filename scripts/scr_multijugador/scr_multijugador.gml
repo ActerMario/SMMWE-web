@@ -21,6 +21,7 @@ function mj_init() {
 	global.mj_lider = noone   // el que va más adelantado: lo sigue la cámara
 	global.mj_jugador_orig = 0
 	mp_init()
+	ed_init()
 }
 
 // ---------- Controles ----------
@@ -460,6 +461,15 @@ function mp_procesar() {
 			case "chat":
 				array_push(global.mp_chat, { n: string(_m.n), pj: clamp(real(_m.pj), 0, 3), txt: string(_m.x), t: get_timer() / 1000 })
 				if (array_length(global.mp_chat) > 6) array_delete(global.mp_chat, 0, 1)
+				break
+			// Editor en red (scr_editor_red)
+			case "editar": global.ed_ir = true; break
+			case "ed_pide": array_push(global.ed_pides, real(_m.a)); break
+			case "ed_nivel": if (global.ed_esperando) global.ed_nivel_txt = string(_m.d); break
+			case "ed": if (global.ed_red && is_struct(_m.d)) array_push(global.ed_cola, _m.d); break
+			case "cur":
+				var _s = real(_m.s)
+				if (_s >= 0 && _s < 4) global.ed_cur[_s] = { x: real(_m.x), y: real(_m.y), t: get_timer() / 1000 }
 				break
 			case "desconectado":
 				if (!is_undefined(global.mp_sala)) global.mp_error = "desconectado"
