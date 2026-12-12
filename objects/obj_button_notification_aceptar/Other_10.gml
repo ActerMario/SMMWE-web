@@ -74,6 +74,7 @@ if instance_exists(obj_ground)
         ds_map_add(_map3, "x_pos", x)
         ds_map_add(_map3, "y_pos", y)
         ds_map_add(_map3, "index", image_index)
+        if (rampa == 1) ds_map_add(_map3, "rampa", 1)
     }
 }
 var _root_list6 = ds_list_create()

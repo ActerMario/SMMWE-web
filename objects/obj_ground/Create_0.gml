@@ -7,4 +7,7 @@ if (room == rm_guardabot_play || room == rm_title)
 else
     sprite_index = spr_ground
 no_clean = 0
+// Suelo puesto con la herramienta de rampas (ver scr_auto_tile_slope)
+if (!variable_instance_exists(id, "rampa"))
+    rampa = 0
 

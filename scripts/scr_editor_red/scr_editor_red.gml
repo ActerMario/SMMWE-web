@@ -91,6 +91,7 @@ function nivel_serializar() {
 	        ds_map_add(_map3, "x_pos", x)
 	        ds_map_add(_map3, "y_pos", y)
 	        ds_map_add(_map3, "index", image_index)
+	        if (rampa == 1) ds_map_add(_map3, "rampa", 1)
 	    }
 	}
 	var _root_list6 = ds_list_create()
@@ -264,7 +265,7 @@ function ed_datos(_t) {
 	var _n = object_get_name(object_index)
 	switch (_t)
 	{
-		case "S": return [_t, _n, x, y, image_index]
+		case "S": return [_t, _n, x, y, image_index, rampa]
 		case "D": return [_t, _n, x, y, sprite_get_name(sprite_index), image_index]
 		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley]
 		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo]
@@ -326,7 +327,7 @@ function ed_crear(_a) {
 		if (_a[0] != "D") { x_draw = x; y_draw = y }
 		switch (_a[0])
 		{
-			case "S": image_index = _a[4]; break
+			case "S": image_index = _a[4]; if (array_length(_a) > 5) rampa = _a[5]; break
 			case "D": sprite_index = asset_get_index(_a[4]); image_index = _a[5]; break
 			case "N":
 				sprout = _a[4]; progresivo = _a[5]; wings = _a[6]; rotacion = _a[7]; direct_t = _a[8]
@@ -376,7 +377,7 @@ function ed_aplicar(_d) {
 			if (_i != noone)
 			{
 				// El suelo solo cambia de pieza (autoajuste); lo demás se vuelve a crear
-				if (_a[0] == "S") { _i.image_index = _a[4]; continue }
+				if (_a[0] == "S") { _i.image_index = _a[4]; if (array_length(_a) > 5) _i.rampa = _a[5]; continue }
 				with (_i) instance_destroy()
 			}
 			ed_crear(_a)

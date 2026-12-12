@@ -26,8 +26,8 @@ function suelo_en(_px, _py, _obj) {
 
 function scr_auto_tile_en(_cx, _cy, _obj)
 {
-    // Suelo en escalera: rampa (ver scr_auto_tile_slope). Solo el suelo puesto, no el del inicio/meta
-    var _rf = rampa_frame_en(_cx, _cy, _obj, sprite_index, (object_index == obj_ground))
+    // Suelo de rampas en escalera: rampa (ver scr_auto_tile_slope)
+    var _rf = rampa_frame_en(_cx, _cy, _obj, sprite_index, rampa_mia())
     if (_rf >= 0)
         return _rf;
     var iw = 16

@@ -11,9 +11,9 @@ if (rampa_es(sprite_index, image_index))
 		sprite_index = other.sprite_index
 		image_index = other.image_index
 	}
-	if (_rk == 0)
+	if (_rk == 0 || _rk == 4)
 		instance_create_depth(x, y, 5, obj_sloperight)
-	else if (_rk == 1)
+	else if (_rk == 1 || _rk == 5)
 		instance_create_depth(x, y, 5, obj_slopeleft)
 	else
 	{

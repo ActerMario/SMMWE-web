@@ -1,4 +1,5 @@
-if (instance_exists(obj_mario) && mj_k(global.abajo))
+// Resbalando (type 0) se sigue aunque se suelte abajo, hasta pararse, chocar o saltar
+if (instance_exists(obj_mario) && (type == 0 || mj_k(global.abajo)))
 {
     obj_mario.hspeed = hspeed
     obj_mario.direct = direct
@@ -81,6 +82,12 @@ if mj_kp(global.saltar) && (obj_mario.jumpnow == 0)
                 vspeed = -1.8
             else
                 vspeed = -3.75
+	}
+	// Al saltar se deja de resbalar
+	if (type == 0)
+	{
+		instance_destroy()
+		exit
 	}
 }
 if (collision_rectangle(bbox_left, bbox_bottom, bbox_right, bbox_bottom+1, obj_solidtop, 0, 0)) {

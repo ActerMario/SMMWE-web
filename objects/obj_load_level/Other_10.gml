@@ -112,6 +112,7 @@ if (global.levelguardabot != "")
 			o_ground.x_draw = ds_map_find_value(_map2, "x_pos")
 			o_ground.y_draw = ds_map_find_value(_map2, "y_pos")
             o_ground.image_index = ds_map_find_value(_map2, "index")
+            if (ds_map_exists(_map2, "rampa")) o_ground.rampa = ds_map_find_value(_map2, "rampa")
         }
         // Niveles de SMM:WE 3.5.1: recalcular cada pieza del suelo con el autoajuste de OpenWE
         if (ds_map_exists(mundos, "RECALCULAR_SUELO"))

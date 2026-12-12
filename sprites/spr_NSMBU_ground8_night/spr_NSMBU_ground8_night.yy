@@ -72,6 +72,8 @@
     {"$GMSpriteFrame":"v1","%Name":"84e3df01-9085-4da0-99f2-59aca59209f8","name":"84e3df01-9085-4da0-99f2-59aca59209f8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"afd9a35f-f595-41c4-850a-11d689a30f80","name":"afd9a35f-f595-41c4-850a-11d689a30f80","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"04d38f70-eaff-4c18-8501-292cdbcafc87","name":"04d38f70-eaff-4c18-8501-292cdbcafc87","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"d4282efc-64e0-484b-9800-3c48724bad9f","name":"d4282efc-64e0-484b-9800-3c48724bad9f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"c82b229a-e6c8-4498-a21f-fd94fc18b174","name":"c82b229a-e6c8-4498-a21f-fd94fc18b174","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -108,7 +110,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":60.0,
+    "length":62.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -307,6 +309,12 @@
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"04d38f70-eaff-4c18-8501-292cdbcafc87","path":"sprites/spr_NSMBU_ground8_night/spr_NSMBU_ground8_night.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"5f0b8755-2f9b-4fdb-b831-91e396adbda7","IsCreationKey":false,"Key":59.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d4282efc-64e0-484b-9800-3c48724bad9f","path":"sprites/spr_NSMBU_ground8_night/spr_NSMBU_ground8_night.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"9a6e9ef2-6055-426c-bd2d-6b609e5fa8b5","IsCreationKey":false,"Key":60.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c82b229a-e6c8-4498-a21f-fd94fc18b174","path":"sprites/spr_NSMBU_ground8_night/spr_NSMBU_ground8_night.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"ce9c0916-f05a-484a-9471-0d95113c5717","IsCreationKey":false,"Key":61.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

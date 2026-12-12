@@ -4,23 +4,25 @@ function scr_auto_tile_slope() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Rampas automáticas del suelo. No hay objeto nuevo: un tramo de suelo puesto en escalera se
-// dibuja y se juega como rampa, igual que el autoajuste decide las piezas. Cada sprite de suelo
-// lleva 10 fotogramas más al final (sacados de los tilesets de Mario Maker 2):
+// Rampas del suelo. El suelo puesto con la herramienta de rampas (obj_ground con rampa = 1) se
+// dibuja y se juega como rampa cuando está en escalera, igual que el autoajuste decide las piezas;
+// el suelo normal siempre es bloque. Cada sprite de suelo lleva 12 fotogramas más al final
+// (sacados de los tilesets de Mario Maker 2):
 //   +0 rampa que sube a la derecha "/"      +1 rampa que sube a la izquierda "\"
 //   +2 esquina que se pone encima de la casilla de debajo de "/"   +3 lo mismo debajo de "\"
-//   +4 +5 sin uso
+//   +4 +5 lo mismo que +0 +1 en un tramo fino (con rampa de techo debajo): los bordes se unen
 //   +6 rampa de techo con el suelo arriba a la izquierda   +7 con el suelo arriba a la derecha
 //   +8 esquina para la casilla de encima de +6   +9 lo mismo encima de +7
+//   +10 +11 lo mismo que +6 +7 en un tramo fino (con rampa encima)
 // Las casillas de al lado de una rampa usan su pieza normal (con sus bordes) más la esquina.
 // ---------------------------------------------------------------------------------------------
 
-// El sprite de suelo más corto (50) + las 10 piezas de rampa
-#macro RAMPA_FRAMES 60
+// El sprite de suelo más corto (50) + las 12 piezas de rampa
+#macro RAMPA_FRAMES 62
 
 // Primer fotograma de las piezas de rampa del sprite
 function rampa_base(_spr) {
-	return sprite_get_number(_spr) - 10
+	return sprite_get_number(_spr) - 12
 }
 
 // Como suelo_en, pero fuera del nivel cuenta como suelo (igual que el autoajuste)
@@ -60,17 +62,36 @@ function rampa_techo_en(_cx, _cy, _obj, _arriba) {
 	return 0
 }
 
+// ¿Es suelo puesto con la herramienta de rampas el de la casilla (_px, _py)?
+function rampa_marcada(_px, _py) {
+	var _i = instance_position(_px + 8, _py + 8, obj_ground)
+	if (_i == noone) return false
+	return (variable_instance_exists(_i, "rampa") && _i.rampa == 1)
+}
+
+// ¿Esta instancia (en su contexto) es suelo de rampas?
+function rampa_mia() {
+	return (object_index == obj_ground && variable_instance_exists(id, "rampa") && rampa == 1)
+}
+
 // Fotograma de rampa para la casilla (que tiene suelo), o -1 si es una pieza normal.
 // _rampa: si la casilla puede ser rampa (el suelo del inicio/meta nunca lo es)
 function rampa_frame_en(_cx, _cy, _obj, _spr, _rampa) {
 	if (!_rampa || sprite_get_number(_spr) < RAMPA_FRAMES) return -1
 	var _b = rampa_base(_spr)
 	var _t = rampa_tipo_en(_cx, _cy, _obj, false)
-	if (_t == 1) return _b
-	if (_t == 2) return _b + 1
+	if (_t != 0)
+	{
+		// Tramo fino: debajo hay una rampa de techo del mismo lado
+		if (rampa_marcada(_cx, _cy + 16) && rampa_techo_en(_cx, _cy + 16, _obj, true) == _t) return _b + 3 + _t
+		return _b - 1 + _t
+	}
 	_t = rampa_techo_en(_cx, _cy, _obj, false)
-	if (_t == 1) return _b + 6
-	if (_t == 2) return _b + 7
+	if (_t != 0)
+	{
+		if (rampa_marcada(_cx, _cy - 16) && rampa_tipo_en(_cx, _cy - 16, _obj, true) == _t) return _b + 9 + _t
+		return _b + 5 + _t
+	}
 	return -1
 }
 
@@ -78,7 +99,7 @@ function rampa_frame_en(_cx, _cy, _obj, _spr, _rampa) {
 function rampa_es(_spr, _f) {
 	if (sprite_get_number(_spr) < RAMPA_FRAMES) return false
 	var _k = round(_f) - rampa_base(_spr)
-	return (_k == 0 || _k == 1 || _k == 6 || _k == 7)
+	return (_k == 0 || _k == 1 || _k == 4 || _k == 5 || _k == 6 || _k == 7 || _k == 10 || _k == 11)
 }
 
 // Esquinas que lleva encima la pieza normal de la casilla (obj_ground) con fotograma _f:
@@ -88,12 +109,12 @@ function rampa_calc_ov(_f) {
 	rampa_ov2 = -1
 	if (sprite_get_number(sprite_index) < RAMPA_FRAMES || rampa_es(sprite_index, _f)) return 0
 	var _b = rampa_base(sprite_index)
-	if (y - 16 >= 0 && suelo_en(x, y - 16, obj_ground))
+	if (y - 16 >= 0 && rampa_marcada(x, y - 16))
 	{
 		var _t = rampa_tipo_en(x, y - 16, obj_ground, true)
 		if (_t != 0) rampa_ov1 = _b + 1 + _t
 	}
-	if (y + 16 < room_height && suelo_en(x, y + 16, obj_ground))
+	if (y + 16 < room_height && rampa_marcada(x, y + 16))
 	{
 		var _t2 = rampa_techo_en(x, y + 16, obj_ground, true)
 		if (_t2 != 0) rampa_ov2 = _b + 7 + _t2
@@ -105,7 +126,7 @@ function rampa_calc_ov(_f) {
 // niveles guardados antes (o con otro estilo, que tiene otro número de fotogramas) sacan las
 // rampas de la posición de los bloques.
 function rampa_reajustar() {
-	var _f = rampa_frame_en(x, y, obj_ground, sprite_index, true)
+	var _f = rampa_frame_en(x, y, obj_ground, sprite_index, rampa_mia())
 	if (_f >= 0)
 		image_index = _f
 	else if (sprite_get_number(sprite_index) >= RAMPA_FRAMES && image_index >= rampa_base(sprite_index))
