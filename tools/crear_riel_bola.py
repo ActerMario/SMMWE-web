@@ -123,3 +123,59 @@ if '"name":"%s"' % nombre not in y:
     y = y.replace(linea, linea + nl + linea.replace('spr_cont_lives', nombre), 1)
     open(os.path.join(proj, 'SMM_WE.yyp'), 'w', encoding='utf8', newline='').write(y)
 print('ok', len(imgs))
+
+# Ventana de barreras del raíl con 5 casillas justas (spr_windows_5 tiene sitio para 6): la de 4
+# con una casilla más copiada de su parte de en medio
+import glob
+y4 = open(os.path.join(proj, 'sprites', 'spr_windows_4', 'spr_windows_4.yy'), encoding='utf8').read()
+f4 = re.findall(r'"\$GMSpriteFrame":"v1","%Name":"([0-9a-f-]+)"', y4)[0]
+v4 = Image.open(os.path.join(proj, 'sprites', 'spr_windows_4', f4 + '.png')).convert('RGBA')
+v5 = Image.new('RGBA', (v4.width + 25, v4.height), (0, 0, 0, 0))
+v5.paste(v4.crop((0, 0, 40, v4.height)), (0, 0))
+v5.paste(v4.crop((40, 0, 65, v4.height)), (40, 0))
+v5.paste(v4.crop((40, 0, v4.width, v4.height)), (65, 0))
+nombre = 'spr_riel_ventana'
+if os.path.exists(os.path.join(proj, 'sprites', nombre)):
+    shutil.rmtree(os.path.join(proj, 'sprites', nombre))
+crear('spr_windows_4', [v5], nombre)
+p = os.path.join(proj, 'sprites', nombre, nombre + '.yy'); t = open(p, encoding='utf8').read()
+for cmp, v in (('xorigin', num(y4, 'xorigin') + 25), ('yorigin', num(y4, 'yorigin')), ('bbox_left', 0), ('bbox_top', 0), ('bbox_right', v5.width - 1), ('bbox_bottom', v5.height - 1)):
+    t = poner(t, cmp, v)
+open(p, 'w', encoding='utf8').write(t)
+y = open(os.path.join(proj, 'SMM_WE.yyp'), encoding='utf8', newline='').read()
+nl = '\r\n' if '\r\n' in y else '\n'
+if '"name":"%s"' % nombre not in y:
+    linea = '    {"id":{"name":"spr_cont_lives","path":"sprites/spr_cont_lives/spr_cont_lives.yy",},},'
+    y = y.replace(linea, linea + nl + linea.replace('spr_cont_lives', nombre), 1)
+    open(os.path.join(proj, 'SMM_WE.yyp'), 'w', encoding='utf8', newline='').write(y)
+print('ventana', v5.size)
+
+# spr_riel_aro: solo el circulito del extremo oficial de cada raíl (fotograma = estilo 0 SMB, 1 SMB3,
+# 2 SMW, 3 NSMBU), sacado de la pieza de extremo 8; para el botón
+# de extremo abierto de la ventana. 16x16 con el aro en el centro.
+aros = []
+for st in ('spr_riel_SMB', 'spr_riel_SMB3', 'spr_riel_SMW', 'spr_riel_NSMBU'):
+    ys = open(os.path.join(proj, 'sprites', st, st + '.yy'), encoding='utf8').read()
+    fr = re.findall(r'"\$GMSpriteFrame":"v1","%Name":"([0-9a-f-]+)"', ys)
+    p8 = Image.open(os.path.join(proj, 'sprites', st, fr[8] + '.png')).convert('RGBA')
+    # Pieza 8: circulito en el centro de la casilla y raíl hacia la derecha: la mitad izquierda,
+    # y la derecha reflejada de ella
+    a = Image.new('RGBA', p8.size, (0, 0, 0, 0))
+    for yy in range(p8.height):
+        for xx in range(p8.width):
+            a.putpixel((xx, yy), p8.getpixel((xx if xx < p8.width // 2 else p8.width - 1 - xx, yy)))
+    aros.append(a)
+nombre = 'spr_riel_aro'
+if os.path.exists(os.path.join(proj, 'sprites', nombre)):
+    shutil.rmtree(os.path.join(proj, 'sprites', nombre))
+crear('spr_riel_SMW', aros, nombre)
+y = open(os.path.join(proj, 'SMM_WE.yyp'), encoding='utf8', newline='').read()
+nl = '\r\n' if '\r\n' in y else '\n'
+if '"name":"%s"' % nombre not in y:
+    linea = '    {"id":{"name":"spr_cont_lives","path":"sprites/spr_cont_lives/spr_cont_lives.yy",},},'
+    y = y.replace(linea, linea + nl + linea.replace('spr_cont_lives', nombre), 1)
+    open(os.path.join(proj, 'SMM_WE.yyp'), 'w', encoding='utf8', newline='').write(y)
+o = Image.new('RGBA', (4 * 20, 20), (120, 170, 160, 255))
+for i, a in enumerate(aros): o.alpha_composite(a, (i * 20 + 2, 2))
+o.resize((o.width * 8, o.height * 8), Image.NEAREST).save(os.path.join(os.environ.get('VISTA', '.'), 'aros.png'))
+print('aros', len(aros))

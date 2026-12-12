@@ -1,7 +1,7 @@
 // Casilla de raíl en la partida (scr_rieles)
 sprite_index = -1
 mask_index = -1
-depth = 290    // detrás de bloques y enemigos, delante de la decoración (299)
+depth = 275    // detrás de bloques y enemigos, delante de la decoración (299 en el editor, 280 jugando)
 compuerta = 0
 arranque = 0
 riel_registrar(riel_mapa(true))

@@ -3075,6 +3075,8 @@
     {"id":{"name":"spr_condiciones_guardabot","path":"sprites/spr_condiciones_guardabot/spr_condiciones_guardabot.yy",},},
     {"id":{"name":"spr_conditions_clear","path":"sprites/spr_conditions_clear/spr_conditions_clear.yy",},},
     {"id":{"name":"spr_cont_lives","path":"sprites/spr_cont_lives/spr_cont_lives.yy",},},
+    {"id":{"name":"spr_riel_aro","path":"sprites/spr_riel_aro/spr_riel_aro.yy",},},
+    {"id":{"name":"spr_riel_ventana","path":"sprites/spr_riel_ventana/spr_riel_ventana.yy",},},
     {"id":{"name":"spr_riel_bola","path":"sprites/spr_riel_bola/spr_riel_bola.yy",},},
     {"id":{"name":"spr_controls_b","path":"sprites/spr_controls_b/spr_controls_b.yy",},},
     {"id":{"name":"spr_cooligan_deads","path":"sprites/spr_cooligan_deads/spr_cooligan_deads.yy",},},
