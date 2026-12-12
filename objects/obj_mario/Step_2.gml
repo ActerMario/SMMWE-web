@@ -1,4 +1,9 @@
 mj_cargar()
+// Rampas del suelo: pegarse a la diagonal (ver scr_auto_tile_slope)
+if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
+    rampa_pegar()
+else
+    en_rampa = 0
 /// @description Handles Mario's sprites
 if (global.pp == 0)
 {

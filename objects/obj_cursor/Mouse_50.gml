@@ -26,6 +26,7 @@ if (room == rm_editor
 		&& obj_creation_preview.place == 0 && (obj_cursor.dont_move == 0 
 		|| obj_cursor.dont_move == 2) && (!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_arrow_lock, 0, 1))) 
 		&& (global.select_resource == obj_ground 
+		|| global.select_resource == obj_slopes 
 		|| global.select_resource == obj_block_res 
 		|| global.select_resource == obj_rock_res 
 		|| global.select_resource == obj_ice_res 

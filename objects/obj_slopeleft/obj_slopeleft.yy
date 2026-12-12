@@ -33,7 +33,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"slopeleft",
+    "path":"sprites/slopeleft/slopeleft.yy",
+  },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

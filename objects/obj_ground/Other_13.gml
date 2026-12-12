@@ -1,4 +1,49 @@
 var vobj,depht;
+// Rampas (ver scr_auto_tile_slope): la pieza se dibuja sin hacer de bloque y la rampa pone su
+// colisión en diagonal. La rampa de techo es bloque solo en su mitad de arriba
+rampa_reajustar()
+if (rampa_es(sprite_index, image_index))
+{
+	var _rk = round(image_index - rampa_base(sprite_index))
+	with (instance_create_depth(x, y, 5, obj_modelbgo_dec))
+	{
+		image_speed = 0
+		sprite_index = other.sprite_index
+		image_index = other.image_index
+	}
+	if (_rk == 0)
+		instance_create_depth(x, y, 5, obj_sloperight)
+	else if (_rk == 1)
+		instance_create_depth(x, y, 5, obj_slopeleft)
+	else
+	{
+		// obj_modelsolid para que se borre al volver al editor
+		with (instance_create_depth(x, y, 5, obj_modelsolid))
+		{
+			sprite_index = spr_square
+			mask_index = spr_square
+			image_yscale = 0.5
+			visible = false
+		}
+	}
+	exit
+}
+// Esquinas de rampa encima de la pieza normal
+if (!variable_instance_exists(id, "rampa_ov1")) rampa_calc_ov(image_index)
+var _ov = rampa_ov1
+repeat (2)
+{
+	if (_ov >= 0)
+	{
+		with (instance_create_depth(x, y, 4, obj_modelbgo_dec))
+		{
+			image_speed = 0
+			sprite_index = other.sprite_index
+			image_index = _ov
+		}
+	}
+	_ov = rampa_ov2
+}
 if image_index = 50
 	image_index = 9
 else if image_index = 51

@@ -189,3 +189,4 @@ alarm[5] = 8
 
 //Handles Mario's underwater bubbles
 alarm[9] = 24 + random(96)
+en_rampa = 0   // sobre una rampa del suelo (scr_auto_tile_slope)

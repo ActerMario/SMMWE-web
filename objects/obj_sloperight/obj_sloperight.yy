@@ -33,7 +33,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"sloperight",
+    "path":"sprites/sloperight/sloperight.yy",
+  },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

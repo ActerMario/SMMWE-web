@@ -9,7 +9,7 @@ hspeed = obj_mario.hspeed
 direct = obj_mario.direct
 snd3dw_stop(snd_skid)
 hitpoint = 0
-sprite_index = scr_marioslide()
+sprite_index = rampa_spr_desliz()
 alarm[0] = 8
 disablecontrols = obj_mario.disablecontrols
 add = 1

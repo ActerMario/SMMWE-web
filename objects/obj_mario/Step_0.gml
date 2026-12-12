@@ -118,20 +118,20 @@ if (global.pp == 0)
 		
     }
 	
-    if collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_solid, 1, 0)
+    if collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0)
     {
         if (hspeed > 0)
             hspeed = 0
-        while (collision_rectangle(bbox_right, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_solid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_solid, 0, 0))) && inclown != 2)
+        while (collision_rectangle(bbox_right, (bbox_top + 4), bbox_right, (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_solid, 0, 0))) && inclown != 2)
             x--
         if collision_rectangle((bbox_left + 4), (bbox_top + 4), (bbox_right + 1), bbox_bottom, obj_pinchos, 0, 0)
             event_user(0)
     }
-    else if collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_solid, 1, 0)
+    else if collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0)
     {
         if (hspeed < 0)
             hspeed = 0
-        while (collision_rectangle(bbox_left, (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_solid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_solid, 0, 0))) && inclown != 2)
+        while (collision_rectangle(bbox_left, (bbox_top + 4), bbox_left, (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_solid, 0, 0))) && inclown != 2)
             x++
         if collision_rectangle((bbox_left - 1), (bbox_top + 4), (bbox_right - 4), bbox_bottom, obj_pinchos, 0, 0)
             event_user(0)
@@ -140,7 +140,7 @@ if (global.pp == 0)
     {
         if (hspeed > 0)
             hspeed = 0
-        if ((!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_solid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
+        if ((!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
         {
             while (collision_rectangle(bbox_right, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_physicssolid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_physicssolid, 0, 0))))
                 x--
@@ -152,7 +152,7 @@ if (global.pp == 0)
     {
         if (hspeed < 0)
             hspeed = 0
-        if ((!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_solid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
+        if ((!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
         {
             while (collision_rectangle(bbox_left, (bbox_top + 4), (bbox_left + 1), (bbox_bottom - 1), obj_physicssolid, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_physicssolid, 0, 0))))
                 x++
@@ -164,7 +164,7 @@ if (global.pp == 0)
     {
         if (hspeed > 0)
             hspeed = 0
-        if ((!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_solid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
+        if ((!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
         {
             while (collision_rectangle(bbox_right, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bullebill_base, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_bullebill_base, 0, 0))))
                 x--
@@ -174,7 +174,7 @@ if (global.pp == 0)
     {
         if (hspeed < 0)
             hspeed = 0
-        if ((!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_solid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
+        if ((!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_physicssolid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_bullebill_base, 1, 0))) && inclown != 2)
         {
             while (collision_rectangle(bbox_left, (bbox_top + 4), bbox_left, (bbox_bottom - 1), obj_bullebill_base, 1, 0) && (!(collision_point(x, (bbox_top + 4), obj_solidphy, 0, 0))))
                 x++
@@ -528,12 +528,12 @@ if (conveyor && obj_mario.y > obj_cinta_parent.y) {
     {
         if (conveyor.image_speed > 0)
         {
-            if ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_solid, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 2), (bbox_bottom - 4), obj_onewaygate_left, 1, 0)))))))
+            if ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4 - rampa_pie()), obj_solid, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 2), (bbox_bottom - 4), obj_onewaygate_left, 1, 0)))))))
                 x -= conveyor.image_speed
         }
         else if (conveyor.image_speed < 0)
         {
-            if ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_solid, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle((bbox_left - 2), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_onewaygate_right, 1, 0)))))))
+            if ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4 - rampa_pie()), obj_solid, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle((bbox_left - 2), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_onewaygate_right, 1, 0)))))))
                 x -= conveyor.image_speed
         }
     }

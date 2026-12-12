@@ -3,7 +3,9 @@
 // cuentan, así se unen con el que pones (y ellos usan esto en sus bordes)
 function scr_auto_tile() //gml_Script_scr_auto_tile
 {
-    return scr_auto_tile_en(x, y, object_index)
+    var _f = scr_auto_tile_en(x, y, object_index)
+    if (object_index == obj_ground) rampa_calc_ov(_f)
+    return _f
 }
 
 // ¿Hay suelo en la casilla de 16x16 con esquina (_px, _py)?
@@ -24,6 +26,10 @@ function suelo_en(_px, _py, _obj) {
 
 function scr_auto_tile_en(_cx, _cy, _obj)
 {
+    // Suelo en escalera: rampa (ver scr_auto_tile_slope). Solo el suelo puesto, no el del inicio/meta
+    var _rf = rampa_frame_en(_cx, _cy, _obj, sprite_index, (object_index == obj_ground))
+    if (_rf >= 0)
+        return _rf;
     var iw = 16
     var w_left = suelo_en((_cx - iw), _cy, _obj)
     var w_right = suelo_en((_cx + iw), _cy, _obj)

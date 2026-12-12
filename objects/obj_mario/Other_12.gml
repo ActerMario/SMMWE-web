@@ -468,17 +468,9 @@ else
         walljump = 0
     }
 }
-/*
-if (mj_kp(global.abajo) && disablecontrols == 0 && holding == 0 && global.apariencia != 0)
-{
-    if ((global.powerup == -37 || global.powerup == -38) && state == 1)
-    {
-        with (instance_create(x, y, obj_slider))
-            event_user(0)
-    }
-    else if (collision_point(bbox_right, (bbox_bottom + 1), obj_slopeparent, 1, 0) or collision_point(bbox_left, (bbox_bottom + 1), obj_slopeparent, 1, 0))
-        instance_create(x, y, obj_slider)
-}*/
+// Agacharse en una rampa del suelo: resbalar cuesta abajo derribando enemigos (Mario Maker)
+if (mj_k(global.abajo) && disablecontrols == 0 && holding == 0 && state < 2 && en_rampa == 1 && global.yoshi == 0 && isswim == 0 && (!instance_exists(obj_slider)))
+    instance_create(x, y, obj_slider)
 if (stompstyle == 1)
 {
     if (state != 2)

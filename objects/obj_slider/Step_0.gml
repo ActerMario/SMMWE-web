@@ -13,7 +13,7 @@ else
 }
 if (type == 0)
 {
-    sprite_index = scr_marioslide()
+    sprite_index = rampa_spr_desliz()
     if (global.powerup == 0)
         mask_index = spr_smallmask
 	else if (global.powerup == -85)
@@ -40,15 +40,14 @@ else
             direct = -1
     }
 }
-if collision_rectangle(bbox_right, bbox_bottom-2, bbox_right, (bbox_bottom + 2), obj_slopeparent, 1, 0)
-    hspeed -= 0.1
-if collision_rectangle(bbox_left, bbox_bottom-2, bbox_left, (bbox_bottom + 2), obj_slopeparent, 1, 0)
-    hspeed += 0.1
+// Cuesta abajo según la rampa bajo el centro de los pies (scr_auto_tile_slope)
+var _cuesta = rampa_cuesta()
+hspeed += 0.1 * _cuesta
 if (hspeed > 3)
     hspeed = 3
 if (hspeed < -3)
     hspeed = -3
-if (obj_mario.state < 2 && (!collision_rectangle(bbox_right, bbox_bottom, bbox_right, (bbox_bottom + 2), obj_slopeparent, 1, 0)) && (!collision_rectangle(bbox_left, bbox_bottom, bbox_left, (bbox_bottom + 2), obj_slopeparent, 1, 0)))
+if (obj_mario.state < 2 && _cuesta == 0)
 {
     if (type == 0)
         friction = 0.1

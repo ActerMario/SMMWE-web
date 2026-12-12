@@ -1,3 +1,5 @@
+// Rampas del suelo (ver scr_auto_tile_slope)
+rampa_pegar()
 if (vspeed >= 0)
 {
     var semisolid = collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + vspeed), obj_solidtop, 0, 0)

@@ -18,7 +18,7 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 217), (camera_get
     image_index = obj_panel_expand.img_pendiente1
     mask_index = spr_circle_mask_2
     value = 1
-    disabled = 1
+    disabled = 0   // rampas automáticas del suelo
 	other.image_selected = obj_panel_expand.img_pendiente1
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 108), obj_card_circle))
