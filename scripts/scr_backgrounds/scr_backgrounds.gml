@@ -20,6 +20,8 @@ function scr_bg_capas() {
 /// Sprites de cada capa para el tema actual en NSMBU (o -1 si no es NSMBU)
 function scr_bg_sprites_nsmbu() {
 	if (global.apariencia != 3) return -1;
+	var _l3 = scr_bg_sprites_3dw();
+	if (is_array(_l3)) return _l3;
 	var _noche = [bg_NSMBU_night_1, bg_NSMBU_night_2, bg_NSMBU_night_3, bg_NSMBU_night_4, bg_NSMBU_night_5];
 	var _n = global.modo_noche;
 	switch (global.bg_level)
@@ -60,6 +62,31 @@ function scr_bg_sprites_nsmbu() {
 	return -1;
 }
 
+/// Capas de 3D World (estilo_3dw): el pack se hizo para una versión anterior y organiza las capas de
+/// otra forma que la 3.5.1 (la nave usa airship_1..5 y no sky_0..6, la playa empieza en beach_0, la
+/// noche es una sola imagen...). Son los sprites NSMBU con el dibujo del pack (scr_estilo_3dw).
+/// -1 si no es 3D World o el pack no trae ese fondo (montaña, agua de noche): entonces va el de NSMBU.
+function scr_bg_sprites_3dw() {
+	if (!(global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1)) return -1;
+	var _n = global.modo_noche;
+	switch (global.bg_level)
+	{
+		case "ground": return _n == 0 ? [bg_NSMBU_overworld_0, bg_NSMBU_overworld_1, bg_NSMBU_overworld_2, bg_NSMBU_overworld_3, bg_NSMBU_overworld_4, bg_NSMBU_overworld_5, bg_NSMBU_overworld_6] : [bg_NSMBU_night];
+		case "underground": return _n == 0 ? [bg_NSMBU_underground] : [bg_NSMBU_night];
+		case "castle": return _n == 0 ? [bg_NSMBU_castle_1, bg_NSMBU_castle_2, bg_NSMBU_castle_3] : [bg_NSMBU_night];
+		case "underwater": return _n == 0 ? [bg_NSMBU_underwater_0] : -1;
+		case "ghost": return _n == 0 ? [bg_NSMBU_ghost_house_1, bg_NSMBU_ghost_house_2] : [bg_NSMBU_ghost_night];
+		case "airship": return _n == 0 ? [bg_NSMBU_airship_1, bg_NSMBU_airship_2, bg_NSMBU_airship_3, bg_NSMBU_airship_4, bg_NSMBU_airship_5] : [bg_NSMBU_airship_night_1];
+		case "forest": return _n == 0 ? [bg_NSMBU_forest_1, bg_NSMBU_forest_2, bg_NSMBU_forest_3, bg_NSMBU_forest_4, bg_NSMBU_forest_5, bg_NSMBU_forest_6, bg_NSMBU_forest_7] : [bg_NSMBU_night];
+		case "sky": return _n == 0 ? [bg_NSMBU_sky_1, bg_NSMBU_sky_2, bg_NSMBU_sky_3, bg_NSMBU_sky_4, bg_NSMBU_sky_5, bg_NSMBU_sky_6] : [bg_NSMBU_night];
+		case "desert": return _n == 0 ? [bg_NSMBU_desert_1, bg_NSMBU_desert_2, bg_NSMBU_desert_3, bg_NSMBU_desert_4, bg_NSMBU_desert_5] : [bg_NSMBU_night];
+		case "snow": return _n == 0 ? [bg_NSMBU_snow_0, bg_NSMBU_snow_1, bg_NSMBU_snow_2, bg_NSMBU_snow_3, bg_NSMBU_snow_4, bg_NSMBU_snow_5] : [bg_NSMBU_night];
+		case "fall": return _n == 0 ? [bg_NSMBU_autumn_1, bg_NSMBU_autumn_2, bg_NSMBU_autumn_3, bg_NSMBU_autumn_4] : [bg_NSMBU_night];
+		case "beach": return _n == 0 ? [bg_NSMBU_beach_0, bg_NSMBU_beach_1, bg_NSMBU_beach_2, bg_NSMBU_beach_3, bg_NSMBU_beach_4, bg_NSMBU_beach_5] : [bg_NSMBU_night];
+	}
+	return -1;
+}
+
 /// Pone los sprites de las capas para el tema actual (llamar después del código viejo de fondos)
 function scr_backgrounds() {
 	var _c = scr_bg_capas();
@@ -82,15 +109,11 @@ function scr_backgrounds() {
 		layer_y(_c[0], 0);
 		return;
 	}
-	var _3dw = (global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1);
 	for (var i = 0; i < array_length(_s) && i < 16; i++)
 	{
 		if (_c[i] == -1) continue;
 		var _b = (i == 0) ? _b0 : layer_background_get_id(_c[i]);
 		if (_b == -1) continue;
-		// En 3D World, las capas que el pack no trae (p. ej. los arbustos y cristales de delante del
-		// fondo de tierra) no salen: serían de NSMBU
-		if (i > 0 && _3dw && asset_get_index("s3dw_" + sprite_get_name(_s[i])) < 0) continue;
 		layer_background_sprite(_b, _s[i]);
 		layer_background_htiled(_b, true);
 		layer_background_vtiled(_b, true);
