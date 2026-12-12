@@ -4,6 +4,7 @@ if (drag == 1)
     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, 1, 0, c_white, 1)
 else if (mouse_up == 1 && global.cursor == 0)
     draw_sprite_ext(grid_selected, 0, x, y, image_xscale, 1, 0, c_white, 1)
+var _bajar = riel_plat_bajar_res()
 for (h = 0; h < size_x; h++)
 {
     if (h == 0)
@@ -12,7 +13,7 @@ for (h = 0; h < size_x; h++)
         index = 2
     else
         index = 1
-    draw_sprite(sprite_index, index, (x_draw + (h * 16)), y_draw)
+    draw_sprite(sprite_index, index, (x_draw + (h * 16)), y_draw + _bajar)
 }
 if (drag == 0)
 {
@@ -24,7 +25,7 @@ if (drag == 0)
 if (drag == 0)
 {
     if (draw_p == 0)
-        draw_sprite_ext(spr_change_direction, direct_t, ((x + ((16 * size_x) / 2)) - 9), (y - 2), 1, 1, 0, c_white, 1)
+        draw_sprite_ext(spr_change_direction, direct_t, (riel_flecha_propia_x() - 9), (y - 2), 1, 1, 0, c_white, 1)
 }
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)
     draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)

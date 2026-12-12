@@ -162,11 +162,6 @@ function riel_salidas_desvio(_v) {
 		else if (_oy < 0) _arr = [[_ox, _oy]]
 		else _aba = [[_ox, _oy]]
 	}
-	else
-	{
-		_arr = riel_filtrar_dy(_v, -1)
-		_aba = riel_filtrar_dy(_v, 1)
-	}
 	return [_arr, _aba]
 }
 
@@ -369,7 +364,9 @@ function riel_arranque(_m, _cx, _cy, _rot) {
 // arrastrar el objeto) la gira hacia la siguiente salida del raíl
 function riel_flecha_paso() {
 	var _cx = floor(x / 16), _cy = floor(y / 16)
-	var _en = (mouse_x >= _cx * 16 + 3 && mouse_x <= _cx * 16 + 12 && mouse_y >= _cy * 16 + 3 && mouse_y <= _cy * 16 + 12)
+	var _p = [_cx * 16 + 8, _cy * 16 + 8]
+	if (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)) _p = riel_flecha_xy(riel_mapa(false), _cx, _cy)
+	var _en = (mouse_x >= _p[0] - 5 && mouse_x <= _p[0] + 4 && mouse_y >= _p[1] - 5 && mouse_y <= _p[1] + 4)
 	if (mouse_check_button_pressed(mb_left))
 		riel_fl_pulsada = (_en && global.editor_activity == 1 && !menu_tapa(0) && riel_objeto_propio(riel_mapa(false), _cx, _cy) != noone)
 	if (mouse_check_button_released(mb_left) && riel_fl_pulsada)
@@ -387,6 +384,43 @@ function riel_flecha_paso() {
 		rotacion = riel_dir(_sig[0], _sig[1]) + 1
 		snd3dw_play(snd_change_arrow, 0, false)
 	}
+}
+
+// Objetos que ya tienen su propia flecha (la plataforma y las cintas): yendo por un raíl, la suya
+// se pone en la casilla de la izquierda y la del raíl a la derecha (antes de la del tamaño)
+function riel_flecha_propia(_o) {
+	return (_o == obj_platform_res || _o == obj_cinta_res || _o == obj_cinta_on_res)
+}
+
+// (en el contexto de la plataforma o la cinta del editor) centro de su propia flecha
+function riel_flecha_propia_x() {
+	if (instance_exists(obj_rails_res) && is_array(riel_casilla_cosa(id, riel_mapa(false)))) return x + 8
+	return x + 16 * size_x / 2
+}
+
+// Las plataformas no llenan la casilla: su dibujo es una tira pegada arriba (10-12 px de alto según
+// el estilo). Yendo por un raíl se bajan lo justo para que el raíl les pase por el medio
+function riel_plat_bajar(_spr) {
+	var _n = object_get_name(object_index)
+	if (string_pos("plataforma", _n) == 0 && string_pos("platform", _n) == 0) return 0
+	_n = sprite_get_name(_spr)
+	if (string_pos("SMB_platform", _n) > 0) return 3
+	if (string_pos("SMB3_platform", _n) > 0) return 2
+	if (_n == "spr_platform" || _n == "spr_platform_blue") return 2
+	return 0
+}
+
+// (en el contexto de la plataforma del editor) cuánto bajar su dibujo
+function riel_plat_bajar_res() {
+	if (drag == 1 || !instance_exists(obj_rails_res) || !is_array(riel_casilla_cosa(id, riel_mapa(false)))) return 0
+	return riel_plat_bajar(sprite_index)
+}
+
+// Dónde va la flecha de dirección del raíl de la casilla _cx,_cy
+function riel_flecha_xy(_m, _cx, _cy) {
+	var _o = riel_objeto_propio(_m, _cx, _cy)
+	if (_o != noone && riel_flecha_propia(_o.object_index)) return [_o.x + 16 * (_o.size_x - 2) + 8, _o.y + 8]
+	return [_cx * 16 + 8, _cy * 16 + 8]
 }
 
 function riel_dibujar_flecha(_x, _y, _d) {
@@ -407,6 +441,24 @@ function riel_dibujar_flecha(_x, _y, _d) {
 	draw_sprite_ext(spr_change_direction, _f, _x - _ox, _y - _oy, _e, _e, _a, c_white, 1)
 }
 
+// ¿Hay un botón o panel del editor en _x,_y? (la flecha del raíl se dibuja desde el cursor, por
+// encima de todo, y no debe tapar los botones)
+function riel_tapado(_x, _y) {
+	var _l = ds_list_create()
+	var _n = collision_rectangle_list(_x - 9, _y - 9, _x + 9, _y + 9, all, false, true, _l, false)
+	var _r = false
+	for (var _k = 0; _k < _n && !_r; _k++)
+	{
+		var _i = _l[| _k]
+		var _o = _i.object_index
+		if (_o == obj_cursor || _o == obj_creation_preview || _o == obj_grid) continue
+		if (string_pos("manager", object_get_name(_o)) > 0) continue   // ocupan toda la pantalla
+		if (_i.visible && _i.depth < -1 && riel_es_interfaz(_o)) _r = true
+	}
+	ds_list_destroy(_l)
+	return _r
+}
+
 // (desde el Draw del cursor) lo que va por encima de los objetos: las flechas de lo que está en
 // los raíles, y con la carta de raíles el extremo elegido, los botones para seguir y la burbuja
 function riel_dibujar_guia() {
@@ -419,7 +471,8 @@ function riel_dibujar_guia() {
 		var _cx = floor(x / 16), _cy = floor(y / 16)
 		if (riel_objeto_propio(_m, _cx, _cy) == noone) continue
 		var _a = riel_arranque(_m, _cx, _cy, rotacion)
-		if (!is_undefined(_a)) riel_dibujar_flecha(_cx * 16 + 8, _cy * 16 + 8, _a)
+		var _p = riel_flecha_xy(_m, _cx, _cy)
+		if (!is_undefined(_a) && !riel_tapado(_p[0], _p[1])) riel_dibujar_flecha(_p[0], _p[1], _a)
 	}
 	if (global.select_resource != obj_rails_res)
 	{
@@ -492,11 +545,20 @@ function riel_borrar() {
 
 // ---------- Juego: lo que va encima ----------
 
+// Botones, paneles y demás cosas del editor (están en la sala aunque se juegue)
+function riel_es_interfaz(_o) {
+	var _n = object_get_name(_o)
+	var _p = ["menu", "panel", "button", "btn", "expand", "editor", "creator", "cursor", "erase", "robot", "grid", "arrow_lock", "logo", "preview", "window", "alert", "noti", "pausa", "settings"]
+	for (var _k = 0; _k < array_length(_p); _k++) if (string_pos(_p[_k], _n) > 0) return true
+	return (_o == obj_dog)
+}
+
 function riel_excluido(_o) {
 	if (_o == obj_rails || _o == obj_ground || _o == obj_ground2 || _o == obj_ground3 || _o == obj_modelsolid || _o == obj_modelbgo) return true
 	var _n = object_get_name(_o)
 	if (string_pos("mario", _n) > 0 || string_pos("luigi", _n) > 0 || string_pos("toad", _n) > 0) return true
 	if (string_pos("camera", _n) > 0 || string_pos("manager", _n) > 0 || string_pos("control", _n) > 0 || string_pos("card", _n) > 0) return true
+	if (riel_es_interfaz(_o)) return true
 	if (object_is_ancestor(_o, obj_decoracion_parent)) return true
 	// Los objetos del editor siguen ahí (ocultos) al jugar: no se tocan
 	if (_o == obj_parent_resource || object_is_ancestor(_o, obj_parent_resource) || _o == obj_rails_res) return true
@@ -536,36 +598,66 @@ function riel_enganchar() {
 		if (is_undefined(_e)) continue
 		rl_cx = _ax; rl_cy = _ay
 		rl_ox = x - (_ax * 16 + 8); rl_oy = y - (_ay * 16 + 8)
+		if ((object_index == obj_plataforma || object_index == obj_plataforma_blue) && variable_instance_exists(id, "sprite")) rl_oy += riel_plat_bajar(sprite)
 		rl_nx = _ax + _e[0]; rl_ny = _ay + _e[1]
 		rl_dx = _e[0]; rl_dy = _e[1]
 		rl_t = 0
 		rl_espera = false
-		rl_vuelo = -1      // >= 0: saltando desde un desvío (casillas recorridas por el aire)
-		rl_suelto = false  // se soltó (extremo abierto, o saltó y no encontró raíl): ya no va por raíles
+		rl_suelto = false  // se soltó (extremo abierto o lanzado desde un desvío): ya no va por raíles
 		rl_cae = false
+		rl_imp = 0         // > 0: recién lanzado desde un desvío, pasos que le quedan sin caer
 		array_push(global.riel_cosas, id)
 	}
 }
 
-// (en el contexto de lo que va en el raíl) en el extremo de un raíl con desvío rojo/azul salta
-// hacia donde brilla la flecha (activa, la de arriba; desactivada, la de abajo): sigue en esa
-// diagonal por el aire, casilla a casilla y a la velocidad del raíl, hasta llegar a otro raíl (y
-// sigue por él); si en RIEL_SALTO casillas no hay ninguno, se suelta y cae
-#macro RIEL_SALTO 6
-function riel_saltar_desvio(_v, _c) {
+// (en el contexto de lo que va en el raíl) en el extremo de un raíl con desvío rojo/azul sale
+// lanzado hacia donde brilla la flecha (activa, la de arriba; desactivada, la de abajo): más
+// rápido que por el raíl y, al poco rato, empieza a caer. Si por el camino toca otro raíl, sigue
+// por él. Si ese lanzamiento no llegaría a ningún raíl, no salta: activa hace de extremo normal
+// (da la vuelta) y desactivada hace de extremo abierto (se cae)
+#macro RIEL_LANZA_VEL 2     // píxeles por paso en cada eje al salir lanzado
+#macro RIEL_LANZA_PASOS 20  // pasos que va recto antes de empezar a caer
+function riel_saltar_desvio(_v, _c, _m) {
 	var _sal = riel_salidas_desvio(_v)
 	var _lista = _sal[riel_compuerta_activa(_c) ? 0 : 1]
 	if (array_length(_lista) == 0) return false
-	rl_dx = _lista[0][0]; rl_dy = _lista[0][1]
-	rl_nx = rl_cx + rl_dx; rl_ny = rl_cy + rl_dy
-	rl_vuelo = 0
+	var _dx = _lista[0][0], _dy = _lista[0][1]
+	if (!riel_lanza_llega(_m, rl_cx, rl_cy, _dx, _dy)) return false
+	rl_dx = _dx; rl_dy = _dy
+	rl_suelto = true
+	rl_cae = true
+	rl_hx = _dx * RIEL_LANZA_VEL
+	rl_vy = _dy * RIEL_LANZA_VEL
+	rl_imp = RIEL_LANZA_PASOS
+	rl_yset = undefined
+	rl_sx = rl_cx; rl_sy = rl_cy
+	rl_nx = rl_cx; rl_ny = rl_cy
 	return true
+}
+
+// ¿El lanzamiento desde la casilla _cx,_cy en la diagonal _dx,_dy llega a otro raíl antes de
+// chocar con algo sólido o salirse del nivel? (la misma trayectoria que hace riel_caer)
+function riel_lanza_llega(_m, _cx, _cy, _dx, _dy) {
+	var _x = _cx * 16 + 8, _y = _cy * 16 + 8
+	var _hx = _dx * RIEL_LANZA_VEL, _vy = _dy * RIEL_LANZA_VEL
+	for (var _p = 0; _p < 600; _p++)
+	{
+		if (_p >= RIEL_LANZA_PASOS) _vy = min(_vy + 0.25, 6)
+		_x += _hx; _y += _vy
+		if (_x < 0 || _x > room_width || _y > room_height + 16) return false
+		var _ax = floor(_x / 16), _ay = floor(_y / 16)
+		if ((_ax != _cx || _ay != _cy) && riel_hay(_m, _ax, _ay)) return true
+		if (collision_point(_x, _y, obj_solid, false, true) != noone) return false
+		if (_vy > 0 && collision_point(_x, _y, obj_solidtop, false, true) != noone) return false
+	}
+	return false
 }
 
 // (en el contexto de lo que va en el raíl) se suelta del raíl y cae, con el impulso que llevaba
 function riel_soltar() {
 	rl_suelto = true
 	rl_cae = true
+	rl_imp = 0
 	rl_hx = rl_dx * RIEL_VEL
 	// Hacia arriba sale con un empujón y luego cae
 	rl_vy = (rl_dy < 0) ? -3.5 : rl_dy * RIEL_VEL
@@ -578,6 +670,18 @@ function riel_soltar() {
 // enemigos), solo se le empuja hacia delante hasta que toque el suelo
 function riel_caer(_m) {
 	if (!rl_cae) exit
+	if (variable_instance_exists(id, "rl_imp") && rl_imp > 0)
+	{
+		// Recién lanzado desde un desvío: va recto y rápido, sin caer todavía
+		rl_imp--
+		if (place_meeting(x + rl_hx, y, obj_solid)) rl_hx = 0
+		if (place_meeting(x, y + rl_vy, obj_solid)) { rl_vy = 0; rl_imp = 0 }
+		x += rl_hx; y += rl_vy
+		vspeed = 0
+		rl_yset = y
+		riel_caer_en_riel(_m)
+		exit
+	}
 	var _propio = (!is_undefined(rl_yset) && y != rl_yset)
 	if (_propio) rl_yset = undefined
 	if (place_meeting(x, y + 1, obj_solidtop) && !place_meeting(x, y, obj_solidtop) && rl_vy >= 0) { rl_cae = false; exit }
@@ -596,18 +700,20 @@ function riel_caer(_m) {
 	y += rl_vy
 	vspeed = 0
 	rl_yset = y
-	// ¿Ha caído en otro raíl? Sigue por él
-	var _cx = floor((x - rl_ox) / 16), _cy = floor((y - rl_oy) / 16)
-	if ((_cx != rl_sx || _cy != rl_sy) && riel_hay(_m, _cx, _cy))
-	{
-		rl_suelto = false; rl_cae = false
-		rl_cx = _cx; rl_cy = _cy; rl_t = 0
-		rl_dx = sign(rl_hx); rl_dy = (rl_vy > 0) ? 1 : ((rl_vy < 0) ? -1 : 0)
-		x = _cx * 16 + 8 + rl_ox; y = _cy * 16 + 8 + rl_oy
-		if (!riel_siguiente(_m)) { rl_nx = rl_cx; rl_ny = rl_cy }
-		exit
-	}
+	if (riel_caer_en_riel(_m)) exit
 	if (y > room_height + 64) instance_destroy()
+}
+
+// (en el contexto de lo suelto) ¿ha caído en otro raíl? Sigue por él
+function riel_caer_en_riel(_m) {
+	var _cx = floor((x - rl_ox) / 16), _cy = floor((y - rl_oy) / 16)
+	if ((_cx == rl_sx && _cy == rl_sy) || !riel_hay(_m, _cx, _cy)) return false
+	rl_suelto = false; rl_cae = false; rl_imp = 0
+	rl_cx = _cx; rl_cy = _cy; rl_t = 0
+	rl_dx = sign(rl_hx); rl_dy = (rl_vy > 0) ? 1 : ((rl_vy < 0) ? -1 : 0)
+	x = _cx * 16 + 8 + rl_ox; y = _cy * 16 + 8 + rl_oy
+	if (!riel_siguiente(_m)) { rl_nx = rl_cx; rl_ny = rl_cy }
+	return true
 }
 
 // (en el contexto de lo que va en el raíl) elige la siguiente casilla desde rl_cx,rl_cy
@@ -625,6 +731,18 @@ function riel_siguiente(_m) {
 	}
 	// Desvío rojo/azul: activo, por la salida de arriba; desactivado, por la de abajo
 	var _c = riel_compuerta_en(_m, rl_cx, rl_cy)
+	if ((_c == 1 || _c == 2) && array_length(_v) == 2 && _v[0][0] == -_v[1][0] && _v[0][1] == -_v[1][1])
+	{
+		// Tramo recto (también en diagonal): activa no deja pasar y da la vuelta; desactivada, pasa
+		if (riel_compuerta_activa(_c))
+		{
+			rl_dx = -rl_dx; rl_dy = -rl_dy
+			rl_nx = rl_cx + rl_dx; rl_ny = rl_cy + rl_dy
+			if (!riel_hay(_m, rl_nx, rl_ny)) { rl_nx = rl_cx; rl_ny = rl_cy; return false }
+			return true
+		}
+		_c = 0
+	}
 	if (_c == 1 || _c == 2)
 	{
 		var _f = riel_filtrar_dy(_v, riel_compuerta_activa(_c) ? -1 : 1)
@@ -632,7 +750,14 @@ function riel_siguiente(_m) {
 		for (var _i = 0; _i < array_length(_f); _i++)
 			if (!(_f[_i][0] == -rl_dx && _f[_i][1] == -rl_dy)) array_push(_sin_vuelta, _f[_i])
 		if (array_length(_sin_vuelta) > 0) _v = _sin_vuelta
-		else if (array_length(_v) == 1 && riel_saltar_desvio(_v, _c)) return true
+		else if (array_length(_v) == 1 && riel_saltar_desvio(_v, _c, _m)) return false
+		else if (array_length(_v) == 1 && !riel_compuerta_activa(_c) && _v[0][0] == -rl_dx && _v[0][1] == -rl_dy)
+		{
+			// Desactivada en un extremo sin raíl al que saltar: como el extremo abierto, se cae
+			riel_soltar()
+			rl_nx = rl_cx; rl_ny = rl_cy
+			return false
+		}
 		else if (riel_compuerta_activa(_c))
 		{
 			// Activa (rojo en ON, azul en OFF) sin salida hacia arriba: no deja pasar, da la vuelta
@@ -649,6 +774,12 @@ function riel_siguiente(_m) {
 	return true
 }
 
+// (en el contexto de un jugador) ¿está de pie encima de _b? El juego lo deja a veces 1 px metido
+// en las plataformas, así que vale con que sus pies estén a la altura de la parte de arriba
+function riel_de_pie(_b) {
+	return place_meeting(x, y + 2, _b) && bbox_bottom <= _b.bbox_top + 1 && vspeed >= 0
+}
+
 // (lo llama una de las casillas, en el End Step) mueve todo lo enganchado
 function riel_mover() {
 	var _m = riel_mapa(true)
@@ -659,7 +790,20 @@ function riel_mover() {
 		if (!instance_exists(_i)) continue
 		with (_i)
 		{
-			if (rl_suelto) { riel_caer(_m); continue }
+			if (rl_suelto)
+			{
+				// Suelto o lanzado: si es un bloque, se lleva a quien esté de pie encima
+				var _x0 = x, _y0 = y, _encima = []
+				if (rl_cae && (object_index == obj_solidtop || object_is_ancestor(object_index, obj_solidtop)))
+				{
+					var _b = id
+					with (obj_mario) if (riel_de_pie(_b)) array_push(_encima, id)
+				}
+				riel_caer(_m)
+				if (instance_exists(id)) for (var _e = 0; _e < array_length(_encima); _e++)
+					with (_encima[_e]) { x += other.x - _x0; y += other.y - _y0 }
+				continue
+			}
 			if (rl_espera)
 			{
 				// Atrapado en una barrera verde/rosa: sigue cuando se desactive
@@ -681,18 +825,6 @@ function riel_mover() {
 					_vueltas++
 					rl_t -= 1
 					rl_cx = rl_nx; rl_cy = rl_ny
-					if (rl_vuelo >= 0)
-					{
-						// Saltando: si llega a un raíl, sigue por él; si no, otra casilla más por el aire
-						if (riel_hay(_m, rl_cx, rl_cy)) rl_vuelo = -1
-						else
-						{
-							rl_vuelo++
-							if (rl_vuelo >= RIEL_SALTO) { rl_vuelo = -1; riel_soltar(); break }
-							rl_nx = rl_cx + rl_dx; rl_ny = rl_cy + rl_dy
-							continue
-						}
-					}
 					var _c3 = riel_compuerta_en(_m, rl_cx, rl_cy)
 					if (_c3 >= 3 && riel_compuerta_activa(_c3))
 					{
@@ -713,7 +845,7 @@ function riel_mover() {
 			{
 				var _b = id
 				with (obj_mario)
-					if (place_meeting(x, y + 2, _b) && !place_meeting(x, y, _b)) { x += _mx; y += _my }
+					if (riel_de_pie(_b)) { x += _mx; y += _my }
 			}
 			x = _tx; y = _ty
 			vspeed = 0

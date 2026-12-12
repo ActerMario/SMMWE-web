@@ -31,7 +31,7 @@ if (drag == 0)
 if (drag == 0)
 {
     if (draw_p == 0)
-        draw_sprite_ext(spr_change_direction, direct_t, ((x + ((16 * size_x) / 2)) - 9), (y - 2), 1, 1, 0, c_white, 1)
+        draw_sprite_ext(spr_change_direction, direct_t, (riel_flecha_propia_x() - 9), (y - 2), 1, 1, 0, c_white, 1)
 }
 if ((mouse_up == 1) && ((drag == 0) && (global.cursor == 2)))
     draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)

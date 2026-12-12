@@ -13,7 +13,7 @@ if (obj_levelmanager.editor == 1 && obj_levelmanager.editor_sonidos == 0 && glob
                     draw_p = 1
                     obj_cursor.move_tuberia = 1
                 }
-                else if (mouse_x > ((x + ((16 * size_x) / 2)) - 8) && mouse_x < ((x + ((16 * size_x) / 2)) + 8) && mouse_y > y && mouse_y < (y + 16))
+                else if (mouse_x > (riel_flecha_propia_x() - 8) && mouse_x < (riel_flecha_propia_x() + 8) && mouse_y > y && mouse_y < (y + 16))
                 {
                     snd3dw_play(snd_change_arrow, 0, false)
                     if (direct_t == 3)
