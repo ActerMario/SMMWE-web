@@ -5,7 +5,8 @@
 # Fotogramas: si el pack trae menos que el original, con el mismo tamaño se completan con los del
 # original (suelos, decoraciones, cartas: cada fotograma es una pieza distinta); si no, se repiten.
 # Uso: python tools/importar_3dw.py <zip> <lista_salida.txt>
-import sys, os, re, io, uuid, zipfile
+#      python tools/importar_3dw.py <zip> - <sprite>[,<sprite>...]   (solo rehace esos s3dw_)
+import sys, os, re, io, uuid, zipfile, shutil
 from PIL import Image
 
 proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +39,13 @@ def crear(orig, imgs):
     pw, ph = imgs[0].size
     n_o = len(ofr)
     if len(imgs) < n_o:
-        if (pw, ph) == (w, h):
+        if (pw, ph) == (w, h) and 'ground' in orig:
+            # Suelos: las piezas que añadió 3.5.1 (rampas, uniones) no están en el pack; se usa la
+            # del pack de la pieza del juego que más se le parece, para no mezclar estilos
+            n = len(imgs)
+            dif = lambda a, b: sum(abs(x - y) for x, y in zip(a.tobytes(), b.tobytes()))
+            imgs = imgs + [imgs[min(range(n), key=lambda j: dif(ofr[i], ofr[j]))] for i in range(n, n_o)]
+        elif (pw, ph) == (w, h):
             imgs = imgs + ofr[len(imgs):]
         else:
             imgs = [imgs[k % len(imgs)] for k in range(n_o)]
@@ -91,6 +98,7 @@ def anadir_frame(nom, im):
     open(p, 'w', encoding='utf8', newline='').write(s)
     return n
 
+solo = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
 creados = []
 logos = {}
 for info in z.infolist():
@@ -103,6 +111,11 @@ for info in z.infolist():
     im = Image.open(io.BytesIO(z.read(info))).convert('RGBA')
     fw = im.width // n
     imgs = [im.crop((k * fw, 0, (k + 1) * fw, im.height)) for k in range(n)]
+    if solo is not None:
+        if nom in solo:
+            shutil.rmtree(os.path.join(proj, 'sprites', 's3dw_' + nom))
+            print('rehecho', crear(nom, imgs))
+        continue
     if nom in NO:
         logos[nom] = imgs[3]
         continue
@@ -110,6 +123,9 @@ for info in z.infolist():
         print('sin sprite en el juego:', info.filename)
         continue
     creados.append((nom, crear(nom, imgs)))
+
+if solo is not None:
+    sys.exit(0)
 
 # Logo de 3D World como fotograma nuevo (el del NSMBU del pack)
 for nom, im in sorted(logos.items()):

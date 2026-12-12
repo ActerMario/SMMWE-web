@@ -17,13 +17,21 @@ function estilo_3dw_sync() {
 	if (_quiero == global.e3dw_activo) exit
 	var _l = estilo_3dw_lista()
 	var _n = array_length(_l)
-	// La primera vez se guardan los originales
+	// La primera vez se guardan los originales. sprite_duplicate copia cada fotograma a un canvas
+	// nuevo (con 316 sprites y fondos grandes congelaba el móvil), así que se duplica un sprite
+	// diminuto para tener el hueco y sprite_assign le pasa el original, que solo copia referencias
 	if (array_length(global.e3dw_copias) == 0)
 	{
 		for (var i = 0; i < _n; i++)
 		{
 			var _s0 = asset_get_index(_l[i])
-			global.e3dw_copias[i] = (_s0 >= 0) ? sprite_duplicate(_s0) : -1
+			var _c = -1
+			if (_s0 >= 0)
+			{
+				_c = sprite_duplicate(spr_firemaker)
+				sprite_assign(_c, _s0)
+			}
+			global.e3dw_copias[i] = _c
 		}
 	}
 	for (var i = 0; i < _n; i++)
