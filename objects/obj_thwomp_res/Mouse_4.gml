@@ -9,7 +9,7 @@ if (obj_levelmanager.editor == 1 && obj_levelmanager.editor_sonidos == 0 && glob
             {
                 if (mouse_x > (x + 7) && mouse_y > (y + 7) && mouse_x < (x + 25) && mouse_y < (y + 25))
                 {
-                    audio_play_sound(snd_change_arrow, 0, false)
+                    snd3dw_play(snd_change_arrow, 0, false)
                     if (direct_t == 1)
                     {
                         direct_t = 2
@@ -28,7 +28,7 @@ if (obj_levelmanager.editor == 1 && obj_levelmanager.editor_sonidos == 0 && glob
                 }
                 else
                 {
-                    audio_play_sound(snd_ground_bomb, 0, false)
+                    snd3dw_play(snd_ground_bomb, 0, false)
                     xx = (x - mouse_x)
                     yy = (y - mouse_y)
                     with (obj_creation_preview)

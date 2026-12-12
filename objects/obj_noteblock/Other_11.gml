@@ -2,7 +2,7 @@ if (sprout != -1)
 {
     if (sprout == -28)
     {
-        audio_play_sound(scr_snd_sprout(), 0, false)
+        snd3dw_play(scr_snd_sprout(), 0, false)
         with (instance_create(x, ystart, obj_beanstalk))
         {
             ready = 0

@@ -39,11 +39,11 @@ if (mj_kp(global.arriba) && global.keys == 0 && lock == 1 && get == 0 && place_m
     rot = 1
     if (global.apariencia == 3)
     {
-        if (!audio_is_playing(snd_NSMBU_doorlock))
-            audio_play_sound(snd_NSMBU_doorlock, 0, false)
+        if (!snd3dw_playing(snd_NSMBU_doorlock))
+            snd3dw_play(snd_NSMBU_doorlock, 0, false)
     }
-    else if (!audio_is_playing(snd_oneway))
-        audio_play_sound(snd_oneway, 0, false)
+    else if (!snd3dw_playing(snd_oneway))
+        snd3dw_play(snd_oneway, 0, false)
 }
 else if (mj_k(global.arriba) && global.keys > 0 && lock == 1 && get == 0 && place_meeting(x, y, obj_mario) && obj_mario.state != 2 && visible == true && y > (obj_mario.y + 10) && y < (obj_mario.y + 17) && obj_mario.x >= x && obj_mario.x <= (x + 16))
 {
@@ -105,16 +105,16 @@ else if (mj_k(global.arriba) && global.keys > 0 && lock == 1 && get == 0 && plac
     switch global.apariencia
     {
         case 0:
-            audio_play_sound(snd_SMB3_doorlock_open, 0, false)
+            snd3dw_play(snd_SMB3_doorlock_open, 0, false)
             break
         case 1:
-            audio_play_sound(snd_SMB3_doorlock_open, 0, false)
+            snd3dw_play(snd_SMB3_doorlock_open, 0, false)
             break
         case 2:
-            audio_play_sound(snd_doorlock_open, 0, false)
+            snd3dw_play(snd_doorlock_open, 0, false)
             break
         case 3:
-            audio_play_sound(snd_NSMBU_doorlock_open, 0, false)
+            snd3dw_play(snd_NSMBU_doorlock_open, 0, false)
             break
     }
 
@@ -159,7 +159,7 @@ else if (mj_k(global.arriba) && lock == 0 && get == 0 && instance_exists(obj_mar
         with (obj_levelmanager)
             alarm[2] = 0
     }
-    audio_play_sound(scr_snd_door_open(), 0, false)
+    snd3dw_play(scr_snd_door_open(), 0, false)
     image_index = 0
     image_speed = 0.12
     with (instance_create(obj_mario.x, (y - 16), obj_doormario))

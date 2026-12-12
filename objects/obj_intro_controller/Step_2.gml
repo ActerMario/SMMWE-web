@@ -17,7 +17,7 @@ if (ready == 1)
                 y = camera_get_view_y(view_get_camera(0))
                 with (obj_persistent)
                     alarm[4] = 220
-                audio_play_sound(snd_SMM_intro, 0, false)
+                snd3dw_play(snd_SMM_intro, 0, false)
                 ready = 2
             }
         }

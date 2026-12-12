@@ -3,8 +3,8 @@ if (!instance_exists(obj_mario))
     alarm[0] = 1
     exit
 }
-audio_stop_sound(scr_snd_explode())
-audio_play_sound(scr_snd_explode(), 0, false)
+snd3dw_stop(scr_snd_explode())
+snd3dw_play(scr_snd_explode(), 0, false)
 if (global.apariencia == 3)
     anim_shoot = 1
 if (global.apariencia == 3)

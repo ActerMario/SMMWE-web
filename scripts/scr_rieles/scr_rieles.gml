@@ -230,7 +230,7 @@ function riel_menu_pulsar() {
 		if (mouse_x >= _b[0] && mouse_x <= _b[2] && mouse_y >= _b[1] && mouse_y <= _b[3] && !is_undefined(_r) && riel_hay(_m, _mc[0], _mc[1]))
 		{
 			_r.direct_t = (_r.direct_t == _k + 1) ? 0 : _k + 1
-			audio_play_sound(snd_colocar_item_bloque, 0, false)
+			snd3dw_play(snd_colocar_item_bloque, 0, false)
 		}
 	}
 	return true
@@ -269,8 +269,8 @@ function riel_pintar() {
 	if (_puesto)
 	{
 		global.riel_pulsado = undefined
-		audio_stop_sound(snd_rieles)
-		audio_play_sound(snd_rieles, 0, false)
+		snd3dw_stop(snd_rieles)
+		snd3dw_play(snd_rieles, 0, false)
 	}
 }
 
@@ -313,7 +313,7 @@ function riel_flecha_paso() {
 		for (var _i = 0; _i < _n; _i++) if (_v[_i][0] == _a[0] && _v[_i][1] == _a[1]) _k = _i
 		var _sig = _v[(_k + 1) mod _n]
 		rotacion = riel_dir(_sig[0], _sig[1]) + 1
-		audio_play_sound(snd_change_arrow, 0, false)
+		snd3dw_play(snd_change_arrow, 0, false)
 	}
 }
 
@@ -413,8 +413,8 @@ function riel_borrar() {
 	if (floor(mouse_x / 16) * 16 != x || floor(mouse_y / 16) * 16 != y) exit
 	if (!scr_insideview() || global.editor_activity != 1 || obj_editormanager.expand_open != 0 || obj_levelmanager.editor_sonidos != 0 || menu_tapa(0)) exit
 	if (collision_point(mouse_x, mouse_y, obj_parent_resource, false, true) != noone) exit
-	audio_stop_sound(snd_erase_clean)
-	audio_play_sound(snd_erase_clean, 0, false)
+	snd3dw_stop(snd_erase_clean)
+	snd3dw_play(snd_erase_clean, 0, false)
 	instance_destroy()
 }
 

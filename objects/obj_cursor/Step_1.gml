@@ -31,7 +31,7 @@ if instance_exists(obj_levelmanager)
         else
         {
             anim_right = 0
-            audio_play_sound(snd_panel_derecho, 0, false)
+            snd3dw_play(snd_panel_derecho, 0, false)
         }
     }
 }

@@ -16,7 +16,7 @@ else if (pmeter > 0)
 if (pmeter == 6)
 {
     if (global.apariencia == 1 && instance_exists(obj_mario))
-        audio_play_sound(snd_pmeter, 1, true)
+        snd3dw_play(snd_pmeter, 1, true)
     alarm[8] = 300
     alarm[9] = 7
 }

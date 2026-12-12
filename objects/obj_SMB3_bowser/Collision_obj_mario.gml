@@ -5,7 +5,7 @@ if (global.yoshi > 0 && other.bbox_bottom < ((bbox_top - vspeed) + 5))
 {
     if (instance_exists(obj_kuribo_drybones) && obj_kuribo_drybones.gran_golpe == 1)
     {
-        audio_play_sound(snd_SMB_kick, 0, false)
+        snd3dw_play(snd_SMB_kick, 0, false)
         with (other.id)
             event_user(1)
         with (obj_kuribo_drybones)

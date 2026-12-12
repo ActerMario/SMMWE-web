@@ -5,8 +5,8 @@ if (collision_point(x, (y - 8), obj_ground, 0, 1) || collision_point(x, (y - 8),
 }
 else if (create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)) || create_bgo == round(random(100)))
 {
-    audio_stop_sound(snd_decoracion)
-    audio_play_sound(snd_decoracion, 0, false)
+    snd3dw_stop(snd_decoracion)
+    snd3dw_play(snd_decoracion, 0, false)
     if (collision_point((x - 8), (y + 8), obj_ground, 0, 1) && collision_point((x + 24), (y + 8), obj_ground, 0, 1) && (!collision_point((x - 8), (y - 8), obj_decoracion_1, 0, 1)) && (!collision_point((x + 24), (y - 8), obj_decoracion_1, 0, 1)) && (!collision_point((x - 8), (y - 8), obj_decoracion_2, 0, 1)) && (!collision_point((x + 24), (y - 8), obj_decoracion_2, 0, 1)) && (!collision_point((x - 8), (y - 8), obj_decoracion_3, 0, 1)) && (!collision_point((x + 24), (y - 8), obj_decoracion_3, 0, 1)))
     {
         create_bgo2 = choose(0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1)

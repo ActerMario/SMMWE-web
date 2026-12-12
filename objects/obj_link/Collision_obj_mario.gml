@@ -11,18 +11,18 @@ with (instance_create(x, y, obj_score))
     event_user(3)
     visible = false
 }
-audio_stop_sound(snd_hen_powerup)
-audio_stop_sound(snd_SMB_powerup_superflower)
-audio_stop_sound(snd_SMB_powerup_supermushroom)
-audio_stop_sound(snd_SMB3_powerup)
-audio_stop_sound(snd_SMB_powerup_link)
+snd3dw_stop(snd_hen_powerup)
+snd3dw_stop(snd_SMB_powerup_superflower)
+snd3dw_stop(snd_SMB_powerup_supermushroom)
+snd3dw_stop(snd_SMB3_powerup)
+snd3dw_stop(snd_SMB_powerup_link)
 if (global.powerup == -50)
     obj_levelmanager.mchange = 3
 if (global.powerup == -85)
-    audio_play_sound(snd_SMB_link_getitem, 0, false)
+    snd3dw_play(snd_SMB_link_getitem, 0, false)
 else
 {
-    audio_play_sound(snd_SMB_powerup_link, 0, false)
+    snd3dw_play(snd_SMB_powerup_link, 0, false)
     obj_levelmanager.mchange = 4
     global.ef_repeat = 1
     if instance_exists(obj_mario)

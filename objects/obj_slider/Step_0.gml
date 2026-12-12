@@ -25,7 +25,7 @@ else
 {
     if (mj_kp(global.saltar) && obj_mario.state < 2)
     {
-        audio_play_sound(snd_jump, 0, false)
+        snd3dw_play(snd_jump, 0, false)
         with (mj_cual(true)) repeat (mj_cargar())
         {
             vspeed = -3
@@ -63,7 +63,7 @@ if ((hspeed > 0 && collision_rectangle(bbox_right, (bbox_top + 4), ((bbox_right 
 {
     if (type == 1)
     {
-        audio_play_sound(snd_bump, 0, false)
+        snd3dw_play(snd_bump, 0, false)
         instance_create((x - 8), (y + 16), obj_blockbumper)
         with (instance_create((x + (8 * sign(hspeed))), (y + 24), obj_smoke))
             sprite_index = spr_shellbump
@@ -74,7 +74,7 @@ if ((hspeed > 0 && collision_rectangle(bbox_right, (bbox_top + 4), ((bbox_right 
 }
 if mj_kp(global.saltar) && (obj_mario.jumpnow == 0)
 {
-	audio_play_sound(scr_jump(), 0, false)
+	snd3dw_play(scr_jump(), 0, false)
 	with obj_mario {
             state = 2
             jumpnow = 1

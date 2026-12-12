@@ -94,7 +94,7 @@ if (inmario == 1)
                     vspeed = -2
                 else
                     vspeed = -3.75
-                audio_play_sound(scr_jump(), 0, false)
+                snd3dw_play(scr_jump(), 0, false)
                 jumpnow = 1
                 state = 2
                 inclown = 0
@@ -112,7 +112,7 @@ if (inmario == 1)
                     vspeed = -2
                 else
                     vspeed = -3
-                audio_play_sound(snd_spin, 0, false)
+                snd3dw_play(snd_spin, 0, false)
                 jumpnow = 1
                 state = 2
                 isduck = 0

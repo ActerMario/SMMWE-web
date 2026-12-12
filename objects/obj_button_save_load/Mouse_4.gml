@@ -1,5 +1,5 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
-audio_play_sound(snd_select_guardabot, 0, false)
+snd3dw_play(snd_select_guardabot, 0, false)
 if (sprite_index == spr_button_save)
 {
     if instance_exists(obj_panel_save_load)

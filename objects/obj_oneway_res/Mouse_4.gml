@@ -11,7 +11,7 @@ if (obj_levelmanager.editor == 1 && scr_insideview() && obj_levelmanager.editor_
                 {
                     if (poder_girar == 0)
                     {
-                        audio_play_sound(snd_change_arrow, 0, false)
+                        snd3dw_play(snd_change_arrow, 0, false)
                         if (direct_t == 4)
                             direct_t = 1
                         else
@@ -22,7 +22,7 @@ if (obj_levelmanager.editor == 1 && scr_insideview() && obj_levelmanager.editor_
                 }
                 else
                 {
-                    audio_play_sound(snd_ground_bomb, 0, false)
+                    snd3dw_play(snd_ground_bomb, 0, false)
                     xx = (x - mouse_x)
                     yy = (y - mouse_y)
                     with (obj_creation_preview)

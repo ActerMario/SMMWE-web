@@ -1,7 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (texto != "" && press == 0)
 {
-    audio_play_sound(snd_aceptar, 0, false)
+    snd3dw_play(snd_aceptar, 0, false)
     if (global.press_load == 1)
     {
         global.last_level = texto

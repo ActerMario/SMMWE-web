@@ -42,8 +42,8 @@ if (global.modo_noche == 1 && global.bg_level == "ground" && wings == 0 && gravi
     {
         if (jump == 0 && (!place_meeting(x, (y - 16), obj_solid)))
         {
-            audio_stop_sound(snd_rotten)
-            audio_play_sound(snd_rotten, 0, false)
+            snd3dw_stop(snd_rotten)
+            snd3dw_play(snd_rotten, 0, false)
             vspeed = -2
             y--
             jump = 1
@@ -55,8 +55,8 @@ if (global.modo_noche == 1 && global.bg_level == "ground" && wings == 0 && gravi
     {
         if (jump2 == 0 && (!place_meeting(x, (y - 16), obj_solid)))
         {
-            audio_stop_sound(snd_rotten)
-            audio_play_sound(snd_rotten, 0, false)
+            snd3dw_stop(snd_rotten)
+            snd3dw_play(snd_rotten, 0, false)
             vspeed = -2
             y--
             jump2 = 1
@@ -64,8 +64,8 @@ if (global.modo_noche == 1 && global.bg_level == "ground" && wings == 0 && gravi
         jump = 0
         hspeed = -1
     }
-    audio_stop_sound(snd_rotten)
-    audio_play_sound(snd_rotten, 0, false)
+    snd3dw_stop(snd_rotten)
+    snd3dw_play(snd_rotten, 0, false)
     vspeed = -3
     if (delay > 0)
         delay--

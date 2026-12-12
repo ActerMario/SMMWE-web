@@ -16,5 +16,5 @@ if (global.apariencia != 3)
     image_speed = 0.2
 direct = 1
 rotacion = 0
-audio_stop_sound(snd_clown_fire)
-audio_play_sound(snd_clown_fire, 0, false)
+snd3dw_stop(snd_clown_fire)
+snd3dw_play(snd_clown_fire, 0, false)

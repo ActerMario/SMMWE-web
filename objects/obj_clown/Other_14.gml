@@ -20,8 +20,8 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
             vspeed = -0.5
             if (global.apariencia == 3)
             {
-                audio_stop_sound(spr_NSMBU_clown_bounce)
-                audio_play_sound(spr_NSMBU_clown_bounce, 0, false)
+                snd3dw_stop(spr_NSMBU_clown_bounce)
+                snd3dw_play(spr_NSMBU_clown_bounce, 0, false)
             }
         }
         else

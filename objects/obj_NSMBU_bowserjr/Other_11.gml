@@ -8,7 +8,7 @@ if (ready == 0)
             sprite_index = spr_NSMBU_effect_stomp_boss
             depth = -3
         }
-        audio_play_sound(snd_NSMBU_bowserjr_dead, 0, false)
+        snd3dw_play(snd_NSMBU_bowserjr_dead, 0, false)
         sprite_index = spr_NSMBU_bowserjr_hurt
         image_index = 0
         hitpoints = 0
@@ -18,7 +18,7 @@ if (ready == 0)
     }
     else
     {
-        audio_play_sound(snd_NSMBU_bowserjr_stomp, 0, false)
+        snd3dw_play(snd_NSMBU_bowserjr_stomp, 0, false)
         sprite_index = spr_NSMBU_bowserjr_hurt
         image_index = 0
         hitpoints--

@@ -1,4 +1,4 @@
-audio_play_sound(scr_snd_powerup(), 0, false)
+snd3dw_play(scr_snd_powerup(), 0, false)
 with (instance_create(x, y, obj_podoboo_b_res))
 {
     wings = other.wings

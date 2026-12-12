@@ -13,8 +13,8 @@ if (held == 0 && other.held == 0)
             image_speed = 0.3
         if (!outside_view())
         {
-            audio_stop_sound(scr_snd_spring())
-            audio_play_sound(scr_snd_spring(), 0, false)
+            snd3dw_stop(scr_snd_spring())
+            snd3dw_play(scr_snd_spring(), 0, false)
         }
     }
 }

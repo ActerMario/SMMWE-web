@@ -1,5 +1,5 @@
 if (!instance_exists(obj_player_goal_parent))
-    audio_play_sound(snd_helmet_remove, 0, false)
+    snd3dw_play(snd_helmet_remove, 0, false)
 imdead = instance_create(x, y, obj_enemy_dead)
 imdead.sprite_index = sprite_index
 imdead.image_index = image_index

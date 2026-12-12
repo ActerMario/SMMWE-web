@@ -28,14 +28,14 @@ direct = 1
 shake = 0
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_drybones_desarmar)
-    audio_play_sound(snd_NSMBU_drybones_desarmar, 0, false)
+    snd3dw_stop(snd_NSMBU_drybones_desarmar)
+    snd3dw_play(snd_NSMBU_drybones_desarmar, 0, false)
     alarm[1] = 240
 }
 else
 {
-    audio_stop_sound(snd_crumble)
-    audio_play_sound(snd_crumble, 0, false)
+    snd3dw_stop(snd_crumble)
+    snd3dw_play(snd_crumble, 0, false)
     alarm[0] = 8
 }
 

@@ -1,4 +1,4 @@
-audio_play_sound(snd_SMB_link_throw, 0, false)
+snd3dw_play(snd_SMB_link_throw, 0, false)
 with (mj_cual(true)) repeat (mj_cargar())
     event_user(7)
 bouncy = 1

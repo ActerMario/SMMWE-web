@@ -1,4 +1,4 @@
-audio_play_sound(snd_helmet_remove, 0, false)
+snd3dw_play(snd_helmet_remove, 0, false)
 imdead = instance_create(x, (y + 8), obj_enemy_dead)
 imdead.girar = 1
 imdead.sprite_index = spr_kuribo_drybones_deads

@@ -1,5 +1,5 @@
-audio_stop_sound(s_jump_floruga)
-audio_play_sound(s_jump_floruga, 0, false)
+snd3dw_stop(s_jump_floruga)
+snd3dw_play(s_jump_floruga, 0, false)
 if (state == 0)
 {
     with (instance_create((((bbox_left + bbox_right) / 2) - 8), y, obj_score))

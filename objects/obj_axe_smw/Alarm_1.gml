@@ -1,4 +1,4 @@
-audio_play_sound(bgm_smwclear_castle, 0, false)
+snd3dw_play(bgm_smwclear_castle, 0, false)
 with (obj_levelmanager)
 {
     event_user(3)

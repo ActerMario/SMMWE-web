@@ -107,7 +107,7 @@ else if (gravity == 0)
 {
     if (jumping == 2 && volar == 0)
     {
-        audio_play_sound(scr_snd_thwomp(), 0, false)
+        snd3dw_play(scr_snd_thwomp(), 0, false)
         if instance_exists(obj_levelmanager)
         {
             with (obj_levelmanager)
@@ -120,7 +120,7 @@ else if (gravity == 0)
                 with (mj_cual(true)) repeat (mj_cargar())
                 {
                     if (global.apariencia == 3)
-                        audio_play_sound(snd_NSMBU_stun, 0, false)
+                        snd3dw_play(snd_NSMBU_stun, 0, false)
                     else
                     {
                         if (!instance_exists(obj_shake_mario))

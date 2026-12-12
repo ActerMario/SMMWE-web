@@ -1,7 +1,7 @@
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_drybones_armar)
-    audio_play_sound(snd_NSMBU_drybones_armar, 0, false)
+    snd3dw_stop(snd_NSMBU_drybones_armar)
+    snd3dw_play(snd_NSMBU_drybones_armar, 0, false)
     sprite_index = spr_NSMBU_bonybeetle_b_desarmar
     image_speed = -0.25
     exit

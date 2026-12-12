@@ -20,8 +20,8 @@ switch global.apariencia
 vspeed = -3
 image_speed = 0.18
 friction = 0.2175
-audio_stop_sound(snd_key_appear)
-audio_play_sound(snd_key_appear, 0, false)
+snd3dw_stop(snd_key_appear)
+snd3dw_play(snd_key_appear, 0, false)
 ready = 0
 followers = 2
 alarm[1] = 1

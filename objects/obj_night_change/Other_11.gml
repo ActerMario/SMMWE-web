@@ -299,8 +299,8 @@ switch global.bg_level
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
 scr_backgrounds()   // fondos NSMBU de la 3.5.1
 scr_create_bg_anim()
-audio_stop_sound(obj_creator_jugar_editar.music_editor)
-audio_play_sound(s_music_editor, 99, true)
+snd3dw_stop(obj_creator_jugar_editar.music_editor)
+snd3dw_play(s_music_editor, 99, true)
 obj_creator_jugar_editar.music_editor = s_music_editor
 instance_activate_object(obj_player_trail)
 if instance_exists(obj_player_trail)

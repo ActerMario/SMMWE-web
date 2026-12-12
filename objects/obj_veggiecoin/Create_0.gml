@@ -62,6 +62,6 @@ global.coins++
 image_speed = 0.3
 vspeed = -4
 gravity = 0.2
-audio_stop_sound(scr_snd_coin())
-audio_play_sound(scr_snd_coin(), 0, false)
+snd3dw_stop(scr_snd_coin())
+snd3dw_play(scr_snd_coin(), 0, false)
 

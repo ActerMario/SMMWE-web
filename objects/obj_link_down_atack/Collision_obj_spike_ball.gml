@@ -1,5 +1,5 @@
-audio_stop_sound(snd_SMB_link_dead_enemigo)
-audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
+snd3dw_stop(snd_SMB_link_dead_enemigo)
+snd3dw_play(snd_SMB_link_dead_enemigo, 0, false)
 with (instance_create(x, (y + 34), obj_smoke))
     sprite_index = spr_boltspark
 with (mj_cual(true)) repeat (mj_cargar())

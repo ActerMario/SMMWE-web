@@ -1,6 +1,6 @@
 var fireball;
-audio_stop_sound(snd_NSMBU_bowser_fire)
-audio_play_sound(snd_NSMBU_bowser_fire, 0, false)
+snd3dw_stop(snd_NSMBU_bowser_fire)
+snd3dw_play(snd_NSMBU_bowser_fire, 0, false)
 switch multi_cont
 {
     case 0:

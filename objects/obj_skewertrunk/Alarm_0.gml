@@ -18,8 +18,8 @@ if (global.apariencia == 3)
 {
     vuelta = 1
     image_speed = 0.5
-    audio_stop_sound(snd_skewer1)
-    audio_play_sound(snd_skewer1, 0, false)
+    snd3dw_stop(snd_skewer1)
+    snd3dw_play(snd_skewer1, 0, false)
 }
 ready = 1
 

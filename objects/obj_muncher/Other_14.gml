@@ -29,8 +29,8 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
         {
             if (object_index == obj_muncher_b)
             {
-                audio_stop_sound(scr_snd_thwomp())
-                audio_play_sound(scr_snd_thwomp(), 0, false)
+                snd3dw_stop(scr_snd_thwomp())
+                snd3dw_play(scr_snd_thwomp(), 0, false)
                 init_shake(2)
             }
             vspeed = 0

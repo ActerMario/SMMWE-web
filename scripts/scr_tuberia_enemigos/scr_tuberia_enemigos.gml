@@ -75,7 +75,7 @@ function tuberia_meter() {
 	var _t = collision_rectangle(x + 4, y + 4, x + 11, y + 11, obj_tuberia_res, false, true)
 	if (_t == noone || _t.warp != 0 || _t.plant != 0) return false
 	_t.enemigo = object_get_name(object_index)
-	audio_stop_sound(scr_snd_pipes()); audio_play_sound(scr_snd_pipes(), 0, false)
+	snd3dw_stop(scr_snd_pipes()); snd3dw_play(scr_snd_pipes(), 0, false)
 	with (instance_create(_t.x - 8, _t.y - 8, obj_smoke))
 	{
 		sprite_index = spr_effect_transform

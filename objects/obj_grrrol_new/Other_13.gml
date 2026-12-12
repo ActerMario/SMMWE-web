@@ -19,7 +19,7 @@ if (hspeed < 0 && block_right)
     {
         if (object_index == obj_noteblock || object_index == obj_musicblock || object_index == obj_noteblock_s || object_index == obj_onoffblock)
         {
-            audio_play_sound(snd_bump, 0, false)
+            snd3dw_play(snd_bump, 0, false)
             ready = 1
             vspeed = -1.5
             event_user(0)
@@ -42,7 +42,7 @@ if (hspeed > 0 && block_left)
     {
         if (object_index == obj_noteblock || object_index == obj_musicblock || object_index == obj_noteblock_s || object_index == obj_onoffblock)
         {
-            audio_play_sound(snd_bump, 0, false)
+            snd3dw_play(snd_bump, 0, false)
             ready = 1
             vspeed = -1.5
             event_user(0)
@@ -79,8 +79,8 @@ if ((hspeed < 0 && collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_lef
             event_user(0)
         }
     }
-    audio_stop_sound(scr_snd_bump())
-    audio_play_sound(scr_snd_bump(), 0, false)
+    snd3dw_stop(scr_snd_bump())
+    snd3dw_play(scr_snd_bump(), 0, false)
     if (global.apariencia == 3)
     {
         with (instance_create((x + (22 * sign(hspeed))), y, obj_smoke))

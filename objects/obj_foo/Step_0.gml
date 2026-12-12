@@ -44,7 +44,7 @@ if (blowtime <= 200)
                 sprite_index = spr_NSMBU_foo_mist
                 image_index = 0
                 if (global.apariencia == 3)
-                    sound = audio_play_sound(snd_foo, 0, false)
+                    sound = snd3dw_play(snd_foo, 0, false)
             }
         }
     }

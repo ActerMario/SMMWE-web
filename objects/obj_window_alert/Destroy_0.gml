@@ -11,5 +11,5 @@ with (obj_button_notification_cancelar)
 global.etiqueta1 = -1
 global.etiqueta2 = -1
 if instance_exists(obj_creator_jugar_editar)
-    audio_resume_sound(obj_creator_jugar_editar.music_editor)
+    snd3dw_resume(obj_creator_jugar_editar.music_editor)
 

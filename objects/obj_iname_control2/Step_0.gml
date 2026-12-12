@@ -11,12 +11,12 @@ if (!modo_registro && mouse_x >= x + 12 && mouse_x < x + 28 + string_width(txt_g
 {
     guardar_clave = !guardar_clave
     online_guardar_casilla(guardar_clave)
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
 }
 else if (mouse_x >= x + 14 && mouse_x < x + 14 + string_width(txt_enlace) && mouse_y >= y + 170 && mouse_y < y + 184)
     event_user(2)
 else if (mouse_x >= x + 146 - string_width(txt_terminos) && mouse_x < x + 146 && mouse_y >= y + 170 && mouse_y < y + 184)
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
     instance_create_depth(0, 0, -100, obj_terminos)
 }

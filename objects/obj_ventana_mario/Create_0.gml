@@ -1,6 +1,6 @@
 if (global.apariencia != 2)
     sprite_index = spr_windows_mario
-audio_play_sound(snd_open_windows, 0, false)
+snd3dw_play(snd_open_windows, 0, false)
 if instance_exists(obj_card_item)
 {
     with (obj_card_item)

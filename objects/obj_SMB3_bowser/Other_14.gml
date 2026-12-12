@@ -33,7 +33,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
         if (groundpount == 2)
         {
             image_index = 1
-            audio_play_sound(scr_snd_thwomp(), 0, false)
+            snd3dw_play(scr_snd_thwomp(), 0, false)
             if instance_exists(obj_levelmanager)
             {
                 with (obj_levelmanager)
@@ -111,8 +111,8 @@ if (instance_exists(obj_lava_water) && (bbox_bottom - 8) > (obj_lava_water.y - 1
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
     }
-    audio_stop_sound(snd_SMB3_bowser_dead)
-    audio_play_sound(snd_SMB3_bowser_dead, 0, false)
+    snd3dw_stop(snd_SMB3_bowser_dead)
+    snd3dw_play(snd_SMB3_bowser_dead, 0, false)
     with (instance_create(x, y, obj_bowser_dead))
         direct = other.direct
     instance_destroy()
@@ -124,8 +124,8 @@ else if ((bbox_top - 16) > room_height && global.bg_level != "castle" && global.
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
     }
-    audio_stop_sound(snd_SMB3_bowser_dead)
-    audio_play_sound(snd_SMB3_bowser_dead, 0, false)
+    snd3dw_stop(snd_SMB3_bowser_dead)
+    snd3dw_play(snd_SMB3_bowser_dead, 0, false)
     if instance_exists(obj_levelmanager)
     {
         with (obj_levelmanager)

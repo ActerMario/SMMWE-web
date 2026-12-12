@@ -23,12 +23,12 @@ else if (s_index == 2)
         {
             if (paracaidas == 0)
             {
-                audio_play_sound(snd_add_paracaidas, 0, false)
+                snd3dw_play(snd_add_paracaidas, 0, false)
                 paracaidas = 1
             }
             else
             {
-                audio_play_sound(snd_remove_wings, 0, false)
+                snd3dw_play(snd_remove_wings, 0, false)
                 instance_create((x + para_x), (y - para_y), obj_paracaidas_dead)
                 paracaidas = 0
             }

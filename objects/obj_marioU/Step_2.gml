@@ -7,8 +7,8 @@ if (airspin > 1 && (!instance_exists(obj_mario_transform2)))
     else
         airspin += 0.9
 }
-if (isswim == 0 && audio_is_playing(snd_NSMBU_swim2))
-    audio_stop_sound(snd_NSMBU_swim2)
+if (isswim == 0 && snd3dw_playing(snd_NSMBU_swim2))
+    snd3dw_stop(snd_NSMBU_swim2)
 if (triple_jump > 0 && state == 2 && jumpnow == 0)
     triple_jump = 0
 event_user(9)
@@ -56,7 +56,7 @@ else if (isduck == 0)
             {
                 skidnow = 1
                 skid_nsmbu = 1
-                audio_play_sound(scr_snd_skid(), 1, true)
+                snd3dw_play(scr_snd_skid(), 1, true)
             }
         }
         else if (skidnow == 1 && state < 2 && direct == 1 && hspeed > 0 && mj_k(global.derecha))
@@ -64,7 +64,7 @@ else if (isduck == 0)
             if (sprite_index != scr_NSMBU_skid_right() && (!instance_exists(obj_mario_transform2)))
             {
                 image_index = 0
-                audio_stop_sound(scr_snd_skid())
+                snd3dw_stop(scr_snd_skid())
             }
             sprite_index = scr_NSMBU_skid_right()
             if (image_index < 6)
@@ -87,7 +87,7 @@ else if (isduck == 0)
             if (sprite_index != scr_NSMBU_skid_left() && (!instance_exists(obj_mario_transform2)))
             {
                 image_index = 0
-                audio_stop_sound(scr_snd_skid())
+                snd3dw_stop(scr_snd_skid())
             }
             sprite_index = scr_NSMBU_skid_left()
             if (image_index < 6)
@@ -196,7 +196,7 @@ else if (isduck == 0)
                             image_speed = 0.5
                             depth = -10
                         }
-                        audio_play_sound(snd_NSMBU_groundpount_stop, 0, false)
+                        snd3dw_play(snd_NSMBU_groundpount_stop, 0, false)
                         groundpount = 3
                     }
                     if (!instance_exists(obj_groundpount))
@@ -337,7 +337,7 @@ else if (isduck == 0)
                         image_index = 5
                     else
                     {
-                        audio_play_sound(snd_NSMBU_standup, 0, false)
+                        snd3dw_play(snd_NSMBU_standup, 0, false)
                         jumpnow_temp = 0
                         image_index = 0
                     }
@@ -516,7 +516,7 @@ else if (isduck == 0)
                             if (mj_k(global.saltar) && image_index > 7 && image_index < 8)
                             {
                                 new_swim = 1
-                                audio_play_sound(snd_NSMBU_swim2, 1, true)
+                                snd3dw_play(snd_NSMBU_swim2, 1, true)
                             }
                         }
                     }
@@ -1024,8 +1024,8 @@ else if (isduck == 0)
                     image_index = 0
                     if (gravity == 0)
                     {
-                        if (!audio_is_playing(snd_NSMBU_standup))
-                            audio_play_sound(snd_NSMBU_standup, 0, false)
+                        if (!snd3dw_playing(snd_NSMBU_standup))
+                            snd3dw_play(snd_NSMBU_standup, 0, false)
                     }
                 }
                 sprite_index = scr_NSMBU_hold_ground()
@@ -1245,8 +1245,8 @@ else if (isduck == 0)
             {
                 image_speed = 0
                 image_index = 0
-                if audio_is_playing(snd_NSMBU_vine_up)
-                    audio_stop_sound(snd_NSMBU_vine_up)
+                if snd3dw_playing(snd_NSMBU_vine_up)
+                    snd3dw_stop(snd_NSMBU_vine_up)
             }
             else
             {
@@ -1254,8 +1254,8 @@ else if (isduck == 0)
                     image_speed = 0.6
                 else
                     image_speed = 0.5
-                if (!audio_is_playing(snd_NSMBU_vine_up))
-                    audio_play_sound(snd_NSMBU_vine_up, 1, true)
+                if (!snd3dw_playing(snd_NSMBU_vine_up))
+                    snd3dw_play(snd_NSMBU_vine_up, 1, true)
             }
         }
         else if (sprite_index == scr_NSMBU_marioclimb_start())
@@ -1416,14 +1416,14 @@ else if (isduck == 1)
 }
 if ((sprite_index != scr_NSMBU_skid() && sprite_index != scr_NSMBU_skid_right() && sprite_index != scr_NSMBU_skid_left() && skidnow == 1 && (!instance_exists(obj_mario_transform2))) || (state > 1 && skidnow == 1))
 {
-    audio_stop_sound(scr_snd_skid())
+    snd3dw_stop(scr_snd_skid())
     skidnow = 0
 }
-if (audio_is_playing(scr_snd_skid()) && skidnow == 0)
-    audio_stop_sound(scr_snd_skid())
-if (sprite_index != scr_marioclimb() && sprite_index != scr_NSMBU_marioclimb_start() && audio_is_playing(snd_NSMBU_vine_up) && (!instance_exists(obj_mario_transform2)))
+if (snd3dw_playing(scr_snd_skid()) && skidnow == 0)
+    snd3dw_stop(scr_snd_skid())
+if (sprite_index != scr_marioclimb() && sprite_index != scr_NSMBU_marioclimb_start() && snd3dw_playing(snd_NSMBU_vine_up) && (!instance_exists(obj_mario_transform2)))
 {
-    audio_stop_sound(snd_NSMBU_vine_up)
+    snd3dw_stop(snd_NSMBU_vine_up)
     skidnow = 0
 }
 

@@ -2,7 +2,7 @@ if (instance_exists(obj_mario) && obj_mario.x > (x - 184) && obj_mario.x < (x + 
 {
     if (global.apariencia == 3)
     {
-        audio_play_sound(snd_NSMBU_bowserjr_outside, 0, false)
+        snd3dw_play(snd_NSMBU_bowserjr_outside, 0, false)
         sprite_index = spr_NSMBU_bowserjr_shell_outside
         image_index = 0
         image_speed = 0.5

@@ -53,7 +53,7 @@ if instance_exists(obj_mario)
         }
         if (stateprev == 2 && obj_mario.state != 2)
         {
-            audio_play_sound(snd_kuriboshoe_steps, 0, false)
+            snd3dw_play(snd_kuriboshoe_steps, 0, false)
             if (gran_golpe == 1 && golpe_count == 0)
             {
                 with (instance_create(x, y, obj_smoke_shoe))
@@ -63,7 +63,7 @@ if instance_exists(obj_mario)
                     hspeed = -2.6
                     direct = -1
                 }
-                audio_play_sound(snd_stomp, 0, false)
+                snd3dw_play(snd_stomp, 0, false)
                 var block = collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_blockparent, 0, 0)
                 if block
                 {

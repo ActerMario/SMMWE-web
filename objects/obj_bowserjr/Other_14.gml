@@ -19,7 +19,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
         state = 1
         if (groundpount == 2)
         {
-            audio_play_sound(scr_snd_thwomp(), 0, false)
+            snd3dw_play(scr_snd_thwomp(), 0, false)
             if instance_exists(obj_levelmanager)
             {
                 with (obj_levelmanager)

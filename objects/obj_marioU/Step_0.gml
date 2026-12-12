@@ -20,8 +20,8 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 5), bbox_right, (bbox_bottom 
     platform_m = 1
 else
     platform_m = 0
-if (walljump == 0 && audio_is_playing(snd_NSMBU_desllizarse_walljump))
-    audio_stop_sound(snd_NSMBU_desllizarse_walljump)
+if (walljump == 0 && snd3dw_playing(snd_NSMBU_desllizarse_walljump))
+    snd3dw_stop(snd_NSMBU_desllizarse_walljump)
 if (boostme > 0)
 {
     boostme--
@@ -88,8 +88,8 @@ else
     }
 
 }
-if (new_swim == 0 && audio_is_playing(snd_NSMBU_swim2))
-    audio_stop_sound(snd_NSMBU_swim2)
+if (new_swim == 0 && snd3dw_playing(snd_NSMBU_swim2))
+    snd3dw_stop(snd_NSMBU_swim2)
 if collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1), obj_solid, 1, 0)
 {
     if (hspeed > 0)
@@ -230,10 +230,10 @@ if (vspeed < 0
             event_user(0)
         }
     }
-    else if (!audio_is_playing(scr_snd_bump()))
+    else if (!snd3dw_playing(scr_snd_bump()))
     {
-        audio_stop_sound(scr_jump())
-        audio_play_sound(scr_snd_bump(), 0, false)
+        snd3dw_stop(scr_jump())
+        snd3dw_play(scr_snd_bump(), 0, false)
     }
     var block_col = collision_rectangle(bbox_left, (bbox_top - 2), bbox_right, bbox_top, obj_blockparent, 0, 0)
     var rock_parent = collision_rectangle(bbox_left, (bbox_top - 2), bbox_right, bbox_top, obj_rockparent, 1, 0)
@@ -284,9 +284,9 @@ if (vspeed < 0
         jumpnow = 2
 		
         //Bump sound
-	    audio_stop_sound(scr_snd_bump())
-        audio_stop_sound(scr_jump())
-        audio_play_sound(scr_snd_bump(), 0, false)
+	    snd3dw_stop(scr_snd_bump())
+        snd3dw_stop(scr_jump())
+        snd3dw_play(scr_snd_bump(), 0, false)
     }
 
 }
@@ -300,8 +300,8 @@ if (state < 3)
         {
             if (gravity == 0 && isduck == 0)
             {
-                audio_stop_sound(snd_NSMBU_duck)
-                audio_play_sound(snd_NSMBU_duck, 0, false)
+                snd3dw_stop(snd_NSMBU_duck)
+                snd3dw_play(snd_NSMBU_duck, 0, false)
             }
             isduck = 1
         }
@@ -376,8 +376,8 @@ if (y < -96)
             vspeed = -4.5
             y -= 8
             jumpnow = 1
-            audio_play_sound(snd_jump, 0, false)
-            audio_play_sound(snd_stomp, 0, false)
+            snd3dw_play(snd_jump, 0, false)
+            snd3dw_play(snd_stomp, 0, false)
         }
         else
         {
@@ -428,7 +428,7 @@ if (y < -96)
         isfloating = 0
         if (floatnow == 1)
         {
-            audio_stop_sound(snd_spin)
+            snd3dw_stop(snd_spin)
             floatnow = 0
         }
         if (state > 2)

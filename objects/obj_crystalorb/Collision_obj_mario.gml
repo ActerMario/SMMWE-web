@@ -6,8 +6,8 @@ if ((global.condiciones == 0) || ((global.condiciones == 1) && ((global.condicio
         vspeed = obj_mario.vspeed
         direct = obj_mario.direct
     }
-    audio_stop_sound(scr_snd_switchsong())
-    audio_stop_sound(scr_snd_starman())
+    snd3dw_stop(scr_snd_switchsong())
+    snd3dw_stop(scr_snd_starman())
     alarm[0] = 270
     if (room != rm_editor)
     {

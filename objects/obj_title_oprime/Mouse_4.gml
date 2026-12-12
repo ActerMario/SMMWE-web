@@ -1,5 +1,5 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
-audio_play_sound(snd_back, 0, false)
+snd3dw_play(snd_back, 0, false)
 if (sprite_index == spr_back_button_white)
 {
     if instance_exists(obj_button_home)

@@ -4,8 +4,8 @@ if ((obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1)
 	
     if (effect_hover == 0)
     {
-        audio_stop_sound(snd_pass_carditems)
-        audio_play_sound(snd_pass_carditems, 0, false)
+        snd3dw_stop(snd_pass_carditems)
+        snd3dw_play(snd_pass_carditems, 0, false)
     }
     effect_hover = 1
     etop = 2

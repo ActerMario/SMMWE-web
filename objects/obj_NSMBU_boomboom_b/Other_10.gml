@@ -8,8 +8,8 @@ imdead.direct = (-direct)
 imdead.dead_boss = 1
 imdead.sprite_index = spr_NSMBU_boomboom_dead_b
 imdead.image_speed = 0.5
-audio_stop_sound(snd_boomboom_dead)
-audio_play_sound(snd_boomboom_dead, 0, false)
+snd3dw_stop(snd_boomboom_dead)
+snd3dw_play(snd_boomboom_dead, 0, false)
 if (dead_h == 0)
 {
     if (other.hspeed == 0 && direct == 1)

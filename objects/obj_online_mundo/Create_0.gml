@@ -207,13 +207,13 @@ esquinas = function(_x, _y, _w, _h) {
 
 
 // Música de Niveles Mundiales (en SMM:WE 3.5.1 rm_course_world usa bg_super_experto y esta pista)
-audio_stop_sound(snd_titlemusic)
-audio_stop_sound(snd_titlemusic_modern)
-audio_stop_sound(snd_titlemusic_night)
-audio_stop_sound(snd_titlemusic_smw)
-audio_stop_sound(snd_titlemusic_navidad)
-if (!audio_is_playing(snd_super_experto))
-    audio_play_sound(snd_super_experto, 99, true)
+snd3dw_stop(snd_titlemusic)
+snd3dw_stop(snd_titlemusic_modern)
+snd3dw_stop(snd_titlemusic_night)
+snd3dw_stop(snd_titlemusic_smw)
+snd3dw_stop(snd_titlemusic_navidad)
+if (!snd3dw_playing(snd_super_experto))
+    snd3dw_play(snd_super_experto, 99, true)
 
 // ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
 // Historial y Reacción usan la cuenta (superados, jugados sin superar, votos); Idioma etiquetas es
@@ -271,7 +271,7 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
 {
     global.sf_abrir = 0
     pantalla = "sinfin"
-    audio_stop_sound(snd_super_experto)
+    snd3dw_stop(snd_super_experto)
     instance_create_depth(0, 0, depth - 1, obj_sinfin)
 }
 
@@ -575,7 +575,7 @@ mj_sala_step = function() {
             {
                 mj_slots[_kb].pad = MJ_TECLADO
                 mj_slots[_kb].pj = mj_pj_libre(mj_slots[_kb].pj, 1, _kb)
-                audio_play_sound(snd_aceptar, 0, false)
+                snd3dw_play(snd_aceptar, 0, false)
             }
         }
     }
@@ -600,13 +600,13 @@ mj_sala_step = function() {
         for (var k = 0; k < 4; k++) if (mj_slots[k].pad < 0) { _kb = k; break }
         mj_slots[_kb].pad = MJ_TECLADO
         mj_slots[_kb].pj = mj_pj_libre(mj_slots[_kb].pj, 1, _kb)
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
     }
     else if (_kb >= 0 && _tq == _kb && _tdir != 0)
     {
         mj_slots[_kb].pj = mj_pj_libre((mj_slots[_kb].pj + _tdir + 4) mod 4, _tdir, _kb)
-        audio_stop_sound(snd_panel_right_move)
-        audio_play_sound(snd_panel_right_move, 0, false)
+        snd3dw_stop(snd_panel_right_move)
+        snd3dw_play(snd_panel_right_move, 0, false)
     }
     else if (_kb >= 0)
     {
@@ -614,15 +614,15 @@ mj_sala_step = function() {
         if (_hk != 0)
         {
             mj_slots[_kb].pj = mj_pj_libre((mj_slots[_kb].pj + _hk + 4) mod 4, _hk, _kb)
-            audio_stop_sound(snd_panel_right_move)
-            audio_play_sound(snd_panel_right_move, 0, false)
+            snd3dw_stop(snd_panel_right_move)
+            snd3dw_play(snd_panel_right_move, 0, false)
         }
     }
     for (var k = 0; k < 4; k++)
         if (mj_slots[k].pad >= 0 && mj_slots[k].pad != MJ_TECLADO && !gamepad_is_connected(mj_slots[k].pad))
         {
             mj_slots[k].pad = -1
-            audio_play_sound(snd_back, 0, false)
+            snd3dw_play(snd_back, 0, false)
         }
     // Se recorren todos los huecos: en el navegador los mandos pueden no estar seguidos (0, 2...)
     for (var g = 0; g < 16; g++)
@@ -637,7 +637,7 @@ mj_sala_step = function() {
             mj_slots[_k].pad = g
             mj_slots[_k].pj = mj_pj_libre(mj_slots[_k].pj, 1, _k)
             mj_ejes[g] = 0
-            if (current_time > mj_entrada_t) audio_play_sound(snd_aceptar, 0, false)
+            if (current_time > mj_entrada_t) snd3dw_play(snd_aceptar, 0, false)
             continue
         }
         var _h = gamepad_button_check_pressed(g, gp_padr) - gamepad_button_check_pressed(g, gp_padl)
@@ -651,8 +651,8 @@ mj_sala_step = function() {
         if (_h != 0)
         {
             mj_slots[_k].pj = mj_pj_libre((mj_slots[_k].pj + _h + 4) mod 4, _h, _k)
-            audio_stop_sound(snd_panel_right_move)
-            audio_play_sound(snd_panel_right_move, 0, false)
+            snd3dw_stop(snd_panel_right_move)
+            snd3dw_play(snd_panel_right_move, 0, false)
         }
     }
 }
@@ -796,7 +796,7 @@ if (accion_datos == "jugar")
 else
 {
     SaveStringToFile(ruta_descarga(sel), r.data)
-    audio_play_sound(snd_1up, 0, false)
+    snd3dw_play(snd_1up, 0, false)
     scr_toast(0, txt.descargado)
 }
 }

@@ -52,20 +52,20 @@ if (instance_exists(obj_mario) && instance_exists(obj_yoshi2))
             {
                 if (powerup != noone)
                 {
-                    audio_play_sound(snd_yoshi_eat, 0, false)
+                    snd3dw_play(snd_yoshi_eat, 0, false)
                     obj_yoshi2.powerup = powerup
                     powerup = noone
                 }
                 else if (berry != noone)
                 {
-                    audio_play_sound(snd_yoshi_eat, 0, false)
+                    snd3dw_play(snd_yoshi_eat, 0, false)
                     obj_yoshi2.berry = berry
                     berry = noone
                 }
                 else if (obj_yoshi2.mouthholder == noone)
                 {
-                    audio_play_sound(snd_yoshi_eat, 0, false)
-                    audio_play_sound(snd_coin, 0, false)
+                    snd3dw_play(snd_yoshi_eat, 0, false)
+                    snd3dw_play(snd_coin, 0, false)
                     global.coins++
                 }
             }

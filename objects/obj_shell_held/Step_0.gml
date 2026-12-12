@@ -40,8 +40,8 @@ if (hspeed != prevhspeed)
 {
     if (!outside_view())
     {
-        audio_stop_sound(scr_snd_bump())
-        audio_play_sound(scr_snd_bump(), 0, false)
+        snd3dw_stop(scr_snd_bump())
+        snd3dw_play(scr_snd_bump(), 0, false)
     }
     hardness = 100
     alarm[0] = 2

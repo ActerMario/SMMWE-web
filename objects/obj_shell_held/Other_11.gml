@@ -4,7 +4,7 @@ if (sprite_index == spr_SMB_shell_empty_spiny || sprite_index == spr_SMB3_shell_
     {
         with (other.id)
             event_user(1)
-        audio_play_sound(snd_stomp, 0, false)
+        snd3dw_play(snd_stomp, 0, false)
         instance_create(other.x, (other.y + 22), obj_spinthump)
     }
     else

@@ -1,4 +1,4 @@
-audio_stop_sound(snd_SMM_intro)
+snd3dw_stop(snd_SMM_intro)
 with (obj_mario_intro)
     instance_destroy()
 with (obj_shell_intro)

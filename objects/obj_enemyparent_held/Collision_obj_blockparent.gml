@@ -1,6 +1,6 @@
 if (other.vspeed < 0 && bbox_bottom < (other.yprevious + 5) && kickme == 1 && inmune == 0)
 {
-    audio_play_sound(scr_snd_kick(), 0, false)
+    snd3dw_play(scr_snd_kick(), 0, false)
     y--
     event_user(7)
     with (instance_create((round((bbox_left + bbox_right)) / 2), ((round((bbox_top + bbox_bottom)) / 2) - 8), obj_smoke))

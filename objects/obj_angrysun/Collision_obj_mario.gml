@@ -2,7 +2,7 @@ mj_ctx_otro()
 var a, b;
 if (happy == 1 && ready == 2)
 {
-    audio_play_sound(snd_scatter, 0, false)
+    snd3dw_play(snd_scatter, 0, false)
     with (obj_enemyparent)
     {
         if (object_index != obj_grinder)

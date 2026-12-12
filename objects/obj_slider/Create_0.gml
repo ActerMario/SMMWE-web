@@ -7,7 +7,7 @@ with (mj_cual(true)) repeat (mj_cargar())
 }
 hspeed = obj_mario.hspeed
 direct = obj_mario.direct
-audio_stop_sound(snd_skid)
+snd3dw_stop(snd_skid)
 hitpoint = 0
 sprite_index = scr_marioslide()
 alarm[0] = 8

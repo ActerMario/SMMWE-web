@@ -1,4 +1,4 @@
-audio_play_sound(snd_play_start_create, 0, false)
+snd3dw_play(snd_play_start_create, 0, false)
 with (obj_play_screen)
     visible = false
 with (obj_editor_screen)

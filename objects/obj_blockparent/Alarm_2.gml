@@ -4,7 +4,7 @@ if (col_enemy && col_enemy.hardness < 99 && col_enemy.object_index != obj_grinde
 {
     with (col_enemy)
     {
-        audio_play_sound(scr_snd_kick(), 0, false)
+        snd3dw_play(scr_snd_kick(), 0, false)
         with (instance_create(x, y, obj_score))
             event_user(0)
         if (object_index == obj_koopa || object_index == obj_koopa_red || object_index == obj_buzzybeetle || object_index == obj_spiny || object_index == obj_galoomba || object_index == obj_snow_ball_held || object_index == obj_shell_held)
@@ -145,8 +145,8 @@ switch global.apariencia
         break
 }
 
-audio_stop_sound(scr_snd_break())
-audio_play_sound(scr_snd_break(), 0, false)
+snd3dw_stop(scr_snd_break())
+snd3dw_play(scr_snd_break(), 0, false)
 with (instance_create((x + 4), (y + 4), obj_shard))
 {
     motion_set(45, 5)

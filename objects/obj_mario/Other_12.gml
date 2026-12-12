@@ -62,7 +62,7 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
     if nube
     {
         speed = 0
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_nube = instance_create(x, y, obj_puller)
         c_nube.cloud = 1
         c_nube.obj = nube.id
@@ -70,7 +70,7 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
     else if (enemigo && ((enemigo.hardness < 99) || (enemigo.object_index == obj_banzaibill)))
     {
         speed = 0
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_enemy = instance_create(x, y, obj_puller)
         c_enemy.enemy = 1
         c_enemy.obj = enemigo.id
@@ -78,7 +78,7 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
     else if (hold && ((hold.object_index != obj_pswitch) && (hold.object_index != obj_spring)))
     {
         speed = 0
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_enemy = instance_create(x, y, obj_puller)
         c_enemy.held = 1
         c_enemy.obj = hold.id
@@ -88,7 +88,7 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
         if (suelo_nieve || (start_nieve || goal_nieve))
         {
             speed = 0
-            audio_play_sound(snd_SMB2_get, 0, false)
+            snd3dw_play(snd_SMB2_get, 0, false)
             with (instance_create(x, y, obj_puller))
                 snowball = 1
         }
@@ -150,7 +150,7 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 &&
         vspeed = -3.95
     else
         vspeed = -4.05
-    audio_play_sound(scr_jump(), 0, false)
+    snd3dw_play(scr_jump(), 0, false)
     jumpnow = 1
     s_hen = 1
     state = 2
@@ -182,7 +182,7 @@ if ((mj_kp(global.saltar_spin) && global.apariencia == 2 && disablecontrols == 0
     isduck = 0
     y--
     stompstyle = 1
-    audio_play_sound(scr_snd_spinjump(), 0, false)
+    snd3dw_play(scr_snd_spinjump(), 0, false)
     alarm[7] = 10
     if (global.yoshi == 2)
     {
@@ -250,7 +250,7 @@ else if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 2 && j
         vspeed = -3.95
     else
         vspeed = -4.05
-    audio_play_sound(scr_jump(), 0, false)
+    snd3dw_play(scr_jump(), 0, false)
     jumpnow = 1
     s_hen = 1
     state = 2
@@ -523,7 +523,7 @@ if (global.powerup == -85)
         }
         if (dash_cont == 40)
         {
-            audio_play_sound(snd_SMB_link_charge, 0, false)
+            snd3dw_play(snd_SMB_link_charge, 0, false)
             if (!instance_exists(obj_effect_link))
             {
                 with (instance_create(x, (y + 16), obj_effect_link))
@@ -550,7 +550,7 @@ if (global.powerup == -85)
         hspeed = 0
         vspeed = 0
         disablecontrols = 2
-        audio_play_sound(snd_SMB_link_sword, 0, false)
+        snd3dw_play(snd_SMB_link_sword, 0, false)
         if (!instance_exists(obj_link_dash_atack))
             instance_create(x, y, obj_link_down_atack)
     }
@@ -574,7 +574,7 @@ if (global.powerup == -85)
     {
         if (mj_kp(global.arriba) && (!instance_exists(obj_link_bomb)) && (!(place_meeting(x, y, obj_door))) && (!(place_meeting(x, y, obj_door_exit))) && (!(place_meeting(x, y, obj_door_switch))) && (!(place_meeting(x, y, obj_door_switch_exit))) && (!(place_meeting(x, y, obj_door_lock))) && (!(place_meeting(x, y, obj_door_lock_exit))) && disablecontrols == 0 && isduck == 0 && state < 3 && holding == 0 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
         {
-            audio_play_sound(snd_SMB_link_pull, 0, false)
+            snd3dw_play(snd_SMB_link_pull, 0, false)
             holding = 2
             instance_create(x, (y + 1), obj_link_bomb)
         }
@@ -758,8 +758,8 @@ if (state == 2 && stompstyle == 0 && disablecontrols == 0 && (global.yoshi == 0 
 {
     if (global.powerup == -39 && mj_kp(global.saltar) && jumpnow != 1 && wiggle < 12 && sprite_index != scr_mariojumpstar())
     {
-        if (!audio_is_playing(snd_atack_leaf))
-            audio_play_sound(snd_atack_leaf, 0, false)
+        if (!snd3dw_playing(snd_atack_leaf))
+            snd3dw_play(snd_atack_leaf, 0, false)
         wiggle = 16
         disablegrav = 8
         if (pmeter > 5)

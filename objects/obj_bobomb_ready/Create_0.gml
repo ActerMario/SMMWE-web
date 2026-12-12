@@ -18,7 +18,7 @@ switch global.apariencia
 if (global.apariencia == 3)
 {
     if (!outside_view())
-        sonido_antibomb = audio_play_sound(snd_NSMBU_bobomb_charge, 0, false)
+        sonido_antibomb = snd3dw_play(snd_NSMBU_bobomb_charge, 0, false)
     else
         sonido_antibomb = -4
     image_speed = 1

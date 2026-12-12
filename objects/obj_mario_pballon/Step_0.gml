@@ -38,11 +38,11 @@ event_user(3)
 event_user(4)
 if (ready == 2 && speed != 0)
 {
-    if (!audio_is_playing(snd_pballon_c))
-        audio_play_sound(snd_pballon_c, 1, true)
+    if (!snd3dw_playing(snd_pballon_c))
+        snd3dw_play(snd_pballon_c, 1, true)
 }
 else
-    audio_stop_sound(snd_pballon_c)
+    snd3dw_stop(snd_pballon_c)
 if instance_exists(obj_mario)
 {
     if (mj_k(global.saltar) || mj_k(global.lanzar_agarrar))

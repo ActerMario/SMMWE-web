@@ -1,2 +1,2 @@
-audio_stop_sound(levelmusic)
+snd3dw_stop(levelmusic)
 

@@ -14,15 +14,15 @@ if (drag == 1)
         y = (floor((mouse_y / 16)) * 16)
     if (y != prev_y)
     {
-        audio_stop_sound(snd_rieles)
-        audio_play_sound(snd_rieles, 0, false)
+        snd3dw_stop(snd_rieles)
+        snd3dw_play(snd_rieles, 0, false)
         prev_y = y
     }
     alarm[0] = 1
 }
 else
 {
-    audio_play_sound(snd_colocar_objectos, 0, false)
+    snd3dw_play(snd_colocar_objectos, 0, false)
     image_index = 0
     obj_cursor.move = 0
     if (y >= room_height)

@@ -4,7 +4,7 @@ if held
     {
         if instance_exists(obj_mario)
         {
-            audio_play_sound(snd_SMB2_throw, 0, false)
+            snd3dw_play(snd_SMB2_throw, 0, false)
             ystart = y
             with (mj_cual(true)) repeat (mj_cargar())
             {

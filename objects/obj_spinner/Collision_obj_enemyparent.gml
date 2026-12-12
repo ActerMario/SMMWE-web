@@ -1,6 +1,6 @@
 if (other.hardness < 99 && other.vspeed >= 0)
 {
-    audio_play_sound(scr_snd_kick(), 0, false)
+    snd3dw_play(scr_snd_kick(), 0, false)
     if (other.object_index == obj_koopa || other.object_index == obj_koopa_red || other.object_index == obj_buzzybeetle || other.object_index == obj_snow_ball_held || other.object_index == obj_shell_held)
     {
         with (other.id)

@@ -29,9 +29,9 @@ if (global.apariencia == 2 && hspeed != 0 && vspeed == 0 && sprite_index == s_bo
     if (steps_count == 0)
     {
         if (step_inter == 0)
-            audio_play_sound(snd_boomboom_step1, 0, false)
+            snd3dw_play(snd_boomboom_step1, 0, false)
         else
-            audio_play_sound(snd_boomboom_step2, 0, false)
+            snd3dw_play(snd_boomboom_step2, 0, false)
         if (step_inter == 0)
             step_inter = 1
         else

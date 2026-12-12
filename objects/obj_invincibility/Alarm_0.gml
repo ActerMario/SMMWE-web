@@ -1,4 +1,4 @@
-audio_stop_sound(scr_snd_starman())
+snd3dw_stop(scr_snd_starman())
 with (obj_levelmanager)
     alarm[0] = 1
 

@@ -4,7 +4,7 @@ if (ready == 1)
     newKey = keyboard_key
     if (newKey == 27)
     {
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         switch key
         {
             case 0:
@@ -42,7 +42,7 @@ if (ready == 1)
     }
     else
     {
-        audio_play_sound(snd_correct, 0, false)
+        snd3dw_play(snd_correct, 0, false)
         switch key
         {
             case 0:

@@ -64,8 +64,8 @@ if (held == 1)
             }
             else if (mj_k(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_shell_empty)
             {
-                audio_stop_sound(snd_helmet_add)
-                audio_play_sound(snd_helmet_add, 0, false)
+                snd3dw_stop(snd_helmet_add)
+                snd3dw_play(snd_helmet_add, 0, false)
                 obj_mario.helmet = 1
                 instance_create(obj_mario.x, (obj_mario.y + 15), obj_helmet)
                 obj_mario.holding = 0
@@ -74,8 +74,8 @@ if (held == 1)
             }
             else if (mj_k(global.abajo) && obj_mario.state < 2 && obj_mario.helmet == 0 && global.apariencia != 3 && object_index == obj_spiny_empty)
             {
-                audio_stop_sound(snd_helmet_spiny_add)
-                audio_play_sound(snd_helmet_spiny_add, 0, false)
+                snd3dw_stop(snd_helmet_spiny_add)
+                snd3dw_play(snd_helmet_spiny_add, 0, false)
                 obj_mario.helmet = 1
                 instance_create(obj_mario.x, (obj_mario.y + 15), obj_helmet_spiny)
                 with (instance_create((obj_mario.x - 4), (obj_mario.y + 14), obj_smoke))

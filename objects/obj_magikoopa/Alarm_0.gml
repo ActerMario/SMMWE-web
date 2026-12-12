@@ -3,20 +3,20 @@ if (!outside_view())
     switch global.apariencia
     {
         case 0:
-            audio_stop_sound(snd_SMB3_magicbean)
-            audio_play_sound(snd_SMB3_magicbean, 0, false)
+            snd3dw_stop(snd_SMB3_magicbean)
+            snd3dw_play(snd_SMB3_magicbean, 0, false)
             break
         case 1:
-            audio_stop_sound(snd_SMB3_magicbean)
-            audio_play_sound(snd_SMB3_magicbean, 0, false)
+            snd3dw_stop(snd_SMB3_magicbean)
+            snd3dw_play(snd_SMB3_magicbean, 0, false)
             break
         case 2:
-            audio_stop_sound(snd_magicbean)
-            audio_play_sound(snd_magicbean, 0, false)
+            snd3dw_stop(snd_magicbean)
+            snd3dw_play(snd_magicbean, 0, false)
             break
         case 3:
-            audio_stop_sound(snd_NSMBU_magic)
-            audio_play_sound(snd_NSMBU_magic, 0, false)
+            snd3dw_stop(snd_NSMBU_magic)
+            snd3dw_play(snd_NSMBU_magic, 0, false)
             break
     }
 

@@ -1,6 +1,6 @@
 if (convertirse == 1 && wings == 0 && paracaidas == 0)
 {
-    if audio_is_playing(scr_snd_switchsong())
+    if snd3dw_playing(scr_snd_switchsong())
     {
         event_user(0)
         with (instance_create(x, y, obj_flipblock))
@@ -10,7 +10,7 @@ if (convertirse == 1 && wings == 0 && paracaidas == 0)
 }
 else if (convertirse == 0 && wings == 0 && paracaidas == 0)
 {
-    if (!audio_is_playing(scr_snd_switchsong()))
+    if (!snd3dw_playing(scr_snd_switchsong()))
     {
         event_user(0)
         with (instance_create(x, y, obj_flipblock))

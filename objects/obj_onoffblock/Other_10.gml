@@ -1,16 +1,16 @@
 switch global.apariencia
 {
     case 0:
-        audio_play_sound(snd_SMB_switch, 0, false)
+        snd3dw_play(snd_SMB_switch, 0, false)
         break
     case 1:
-        audio_play_sound(snd_SMB3_switch, 0, false)
+        snd3dw_play(snd_SMB3_switch, 0, false)
         break
     case 2:
-        audio_play_sound(snd_warning, 0, false)
+        snd3dw_play(snd_warning, 0, false)
         break
     case 3:
-        audio_play_sound(snd_NSMBU_switch, 0, false)
+        snd3dw_play(snd_NSMBU_switch, 0, false)
         break
 }
 

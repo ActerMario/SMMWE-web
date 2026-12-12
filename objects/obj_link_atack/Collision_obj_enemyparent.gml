@@ -1,7 +1,7 @@
 if (other.hardness < 99 && other.vspeed >= 0)
 {
-    audio_stop_sound(snd_SMB_link_dead_enemigo)
-    audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
+    snd3dw_stop(snd_SMB_link_dead_enemigo)
+    snd3dw_play(snd_SMB_link_dead_enemigo, 0, false)
     if (other.object_index == obj_koopa || other.object_index == obj_koopa_red || other.object_index == obj_koopa_b || other.object_index == obj_koopa_red_b || other.object_index == obj_buzzybeetle || other.object_index == obj_buzzybeetle_b || other.object_index == obj_snow_ball_held || other.object_index == obj_shell_held)
     {
         with (other.id)

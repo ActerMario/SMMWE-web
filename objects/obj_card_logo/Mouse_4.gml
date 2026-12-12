@@ -9,7 +9,7 @@ if (obj_levelmanager.editor == 1 && instance_exists(obj_card_logo))
     __background_set( e__BG.Visible, 6, 0 )
 	__background_set( e__BG.Visible, 7, 0 )
 	__background_set((7 << 0), 3, 0x000001 )
-    audio_play_sound(snd_seleccion_entorno1, 0, false)
+    snd3dw_play(snd_seleccion_entorno1, 0, false)
     switch global.bg_level
     {
         case "ground":
@@ -313,8 +313,8 @@ if (obj_levelmanager.editor == 1 && instance_exists(obj_card_logo))
     }
     scr_backgrounds()   // fondos NSMBU de la 3.5.1
     scr_create_bg_anim()
-    audio_stop_sound(obj_creator_jugar_editar.music_editor)
-    audio_play_sound(s_music_editor, 99, true)
+    snd3dw_stop(obj_creator_jugar_editar.music_editor)
+    snd3dw_play(s_music_editor, 99, true)
     obj_creator_jugar_editar.music_editor = s_music_editor
     instance_activate_object(obj_player_trail)
     if instance_exists(obj_player_trail)

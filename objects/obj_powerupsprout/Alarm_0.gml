@@ -50,11 +50,11 @@ switch s_sprout
         type = 1
 }
 if (sprite_index == spr_SMB_link)
-    audio_play_sound(snd_SMB_link_itemappear, 0, false)
+    snd3dw_play(snd_SMB_link_itemappear, 0, false)
 else if (sprite_index == spr_SMB_superflower)
-    audio_play_sound(snd_SMB_sprout_superflower, 0, false)
+    snd3dw_play(snd_SMB_sprout_superflower, 0, false)
 else
-    audio_play_sound(scr_snd_sprout(), 0, false)
+    snd3dw_play(scr_snd_sprout(), 0, false)
 if (type == 0)
 {
     visible = true

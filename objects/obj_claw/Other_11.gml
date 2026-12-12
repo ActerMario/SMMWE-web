@@ -1,20 +1,20 @@
 switch global.apariencia
 {
     case 0:
-        audio_stop_sound(snd_SMB_clawout)
-        audio_play_sound(snd_SMB_clawout, 0, false)
+        snd3dw_stop(snd_SMB_clawout)
+        snd3dw_play(snd_SMB_clawout, 0, false)
         break
     case 1:
-        audio_stop_sound(snd_SMB3_clawout)
-        audio_play_sound(snd_SMB3_clawout, 0, false)
+        snd3dw_stop(snd_SMB3_clawout)
+        snd3dw_play(snd_SMB3_clawout, 0, false)
         break
     case 2:
-        audio_stop_sound(snd_clawout)
-        audio_play_sound(snd_clawout, 0, false)
+        snd3dw_stop(snd_clawout)
+        snd3dw_play(snd_clawout, 0, false)
         break
     case 3:
-        audio_stop_sound(snd_NSMBU_clawout)
-        audio_play_sound(snd_NSMBU_clawout, 0, false)
+        snd3dw_stop(snd_NSMBU_clawout)
+        snd3dw_play(snd_NSMBU_clawout, 0, false)
         break
 }
 

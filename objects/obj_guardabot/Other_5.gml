@@ -1,3 +1,3 @@
 ds_list_destroy(my_list)
-audio_stop_sound(snd_guardabot)
+snd3dw_stop(snd_guardabot)
 

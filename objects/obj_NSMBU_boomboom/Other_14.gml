@@ -18,7 +18,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
         vspeed = 0
         if (fly == 2)
         {
-            audio_play_sound(snd_NSMBU_thwomp_original, 0, false)
+            snd3dw_play(snd_NSMBU_thwomp_original, 0, false)
             sprite_index = spr_NSMBU_boomboom_standup
             image_index = 0
             image_speed = 0.5

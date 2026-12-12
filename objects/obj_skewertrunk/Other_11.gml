@@ -47,9 +47,9 @@ else if (y > (room_height + 16) && y >= ystart)
 {
     if (global.apariencia == 3)
     {
-        audio_stop_sound(snd_skewer2)
-        audio_stop_sound(snd_skewer3)
-        audio_play_sound(snd_skewer3, 0, false)
+        snd3dw_stop(snd_skewer2)
+        snd3dw_stop(snd_skewer3)
+        snd3dw_play(snd_skewer3, 0, false)
     }
     vspeed = 0
     alarm[2] = 60
@@ -59,9 +59,9 @@ else if (y >= (ystart + 128))
 {
     if (global.apariencia == 3)
     {
-        audio_stop_sound(snd_skewer2)
-        audio_stop_sound(snd_skewer3)
-        audio_play_sound(snd_skewer3, 0, false)
+        snd3dw_stop(snd_skewer2)
+        snd3dw_stop(snd_skewer3)
+        snd3dw_play(snd_skewer3, 0, false)
     }
     vspeed = 0
     y = (ystart + 128)

@@ -29,7 +29,7 @@ if (global.apariencia == 1)
             {
                 c_powerup = 1
                 sprite_powerup = other.sprite_index
-                audio_play_sound(snd_changeleaf, 0, false)
+                snd3dw_play(snd_changeleaf, 0, false)
             }
         }
     }
@@ -44,7 +44,7 @@ if (global.apariencia == 1)
             {
                 c_powerup = 1
                 sprite_powerup = other.sprite_index
-                audio_play_sound(snd_changeleaf, 0, false)
+                snd3dw_play(snd_changeleaf, 0, false)
             }
         }
     }
@@ -59,12 +59,12 @@ if (global.apariencia == 1)
             {
                 c_powerup = 1
                 sprite_powerup = other.sprite_index
-                audio_play_sound(snd_changeleaf, 0, false)
+                snd3dw_play(snd_changeleaf, 0, false)
             }
         }
     }
     else
-        audio_play_sound(scr_snd_powerup(), 0, false)
+        snd3dw_play(scr_snd_powerup(), 0, false)
 }
 else if (global.apariencia == 2)
 {
@@ -81,7 +81,7 @@ else if (global.apariencia == 2)
                 c_powerup = 1
                 cap = 1
                 sprite_powerup = other.sprite_index
-                audio_play_sound(snd_powerup_cap, 0, false)
+                snd3dw_play(snd_powerup_cap, 0, false)
             }
         }
     }
@@ -98,7 +98,7 @@ else if (global.apariencia == 2)
                 c_powerup = 1
                 cap = 1
                 sprite_powerup = spr_cap
-                audio_play_sound(snd_powerup_cap, 0, false)
+                snd3dw_play(snd_powerup_cap, 0, false)
             }
         }
     }
@@ -114,12 +114,12 @@ else if (global.apariencia == 2)
             with (instance_create(0, 0, obj_mario_transform2))
             {
                 cap = 1
-                audio_play_sound(snd_powerup_cap, 0, false)
+                snd3dw_play(snd_powerup_cap, 0, false)
             }
         }
     }
     else
-        audio_play_sound(snd_powerup, 0, false)
+        snd3dw_play(snd_powerup, 0, false)
 }
 instance_destroy()
 

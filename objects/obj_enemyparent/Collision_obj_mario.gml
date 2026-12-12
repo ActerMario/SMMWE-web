@@ -59,7 +59,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
                 {
                     with (other.id)
                         event_user(1)
-                    audio_play_sound(scr_snd_stomp(), 0, false)
+                    snd3dw_play(scr_snd_stomp(), 0, false)
                     instance_create(other.x, (other.y + 22), obj_spinthump)
                     with (instance_create((x - 8), y, obj_bobomb_hold))
                     {
@@ -72,7 +72,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
                 {
                     with (other.id)
                         event_user(1)
-                    audio_play_sound(scr_snd_stomp(), 0, false)
+                    snd3dw_play(scr_snd_stomp(), 0, false)
                     instance_create(other.x, (other.y + 22), obj_spinthump)
                 }
                 else if (object_index == obj_charginchuck)
@@ -86,8 +86,8 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
                 {
                     with (other.id)
                         event_user(1)
-                    audio_stop_sound(scr_snd_stomp())
-                    audio_play_sound(scr_snd_stomp(), 0, false)
+                    snd3dw_stop(scr_snd_stomp())
+                    snd3dw_play(scr_snd_stomp(), 0, false)
                     instance_create(other.x, (other.y + 22), obj_spinthump)
                     event_user(1)
                 }
@@ -113,7 +113,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
             }
             else if (stomp == 1 && object_index == obj_pokey && image_index == 0 && global.bg_level == "snow")
             {
-                audio_play_sound(scr_snd_kick(), 0, false)
+                snd3dw_play(scr_snd_kick(), 0, false)
                 with (other.id)
                     event_user(1)
                 instance_create(other.x, (other.y + 22), obj_spinthump)
@@ -123,8 +123,8 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
             {
                 with (other.id)
                     event_user(1)
-                audio_stop_sound(scr_snd_stomp())
-                audio_play_sound(scr_snd_stomp(), 0, false)
+                snd3dw_stop(scr_snd_stomp())
+                snd3dw_play(scr_snd_stomp(), 0, false)
                 instance_create(other.x, (other.y + 22), obj_spinthump)
             }
         }
@@ -195,7 +195,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
         }
         else if (stomp == 1 && object_index == obj_pokey && image_index == 0 && global.bg_level == "snow" && global.powerup != -80)
         {
-            audio_play_sound(scr_snd_kick(), 0, false)
+            snd3dw_play(scr_snd_kick(), 0, false)
             with (other.id)
                 event_user(1)
             instance_create(other.x, (other.y + 22), obj_spinthump)

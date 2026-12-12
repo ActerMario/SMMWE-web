@@ -1,4 +1,4 @@
-audio_play_sound(scr_snd_powerdown(), 0, false)
+snd3dw_play(scr_snd_powerdown(), 0, false)
 instance_create((x), (y), obj_grrrol_new_res)
 if (instance_exists(obj_card_item))
 {

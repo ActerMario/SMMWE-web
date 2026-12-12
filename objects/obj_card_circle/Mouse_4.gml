@@ -123,7 +123,7 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
             item_add_temp = other.obj
             alarm[0] = 15
         }
-        audio_play_sound(snd_select_tile, 0, false)
+        snd3dw_play(snd_select_tile, 0, false)
         with (obj_cursor)
         {
             if (cont_panel_right == 3)
@@ -141,8 +141,8 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
             instance_destroy()
     }
     else
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
 }
 else
-    audio_play_sound(snd_wrong, 0, false)
+    snd3dw_play(snd_wrong, 0, false)
 

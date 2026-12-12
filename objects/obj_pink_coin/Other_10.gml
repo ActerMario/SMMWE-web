@@ -1,22 +1,22 @@
 global.pink_coins++
 cogida = true
 if (global.pink_coins == global.pink_coins_total)
-    audio_play_sound(snd_pink_coin5, 0, false)
+    snd3dw_play(snd_pink_coin5, 0, false)
 else
 {
     switch global.pink_coins
     {
         case 1:
-            audio_play_sound(snd_pink_coin1, 0, false)
+            snd3dw_play(snd_pink_coin1, 0, false)
             break
         case 2:
-            audio_play_sound(snd_pink_coin2, 0, false)
+            snd3dw_play(snd_pink_coin2, 0, false)
             break
         case 3:
-            audio_play_sound(snd_pink_coin3, 0, false)
+            snd3dw_play(snd_pink_coin3, 0, false)
             break
         case 4:
-            audio_play_sound(snd_pink_coin4, 0, false)
+            snd3dw_play(snd_pink_coin4, 0, false)
             break
     }
 

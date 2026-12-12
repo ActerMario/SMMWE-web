@@ -1,7 +1,7 @@
 if (obj_levelmanager.editor == 0)
 {
-    audio_stop_sound(scr_snd_clown_damage())
-    audio_play_sound(scr_snd_clown_damage(), 0, false)
+    snd3dw_stop(scr_snd_clown_damage())
+    snd3dw_play(scr_snd_clown_damage(), 0, false)
     enablecontrol = 0
     alarm[2] = 180
     alarm[0] = -1

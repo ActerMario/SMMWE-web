@@ -1,6 +1,6 @@
 
-if (!audio_is_playing(scr_snd_kick()))
-    audio_play_sound(scr_snd_kick(), 0, false)
+if (!snd3dw_playing(scr_snd_kick()))
+    snd3dw_play(scr_snd_kick(), 0, false)
 if ((other.bbox_left + (bbox_right / 2)) > (bbox_left + (bbox_right / 2)))
 {
     hspeed = (other.hspeed - (1 - swimming))

@@ -17,8 +17,8 @@ switch global.apariencia
 if (global.apariencia == 3)
 {
     image_speed = 1
-    audio_stop_sound(snd_NSMBU_bowser_castle1)
-    audio_play_sound(snd_NSMBU_bowser_castle1, 0, false)
+    snd3dw_stop(snd_NSMBU_bowser_castle1)
+    snd3dw_play(snd_NSMBU_bowser_castle1, 0, false)
 }
 else
     image_speed = 0.15

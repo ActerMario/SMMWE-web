@@ -49,8 +49,8 @@ if (!_puede)
     voto_hover = 0
 if (voto_hover != 0 && voto_hover != _antes)
 {
-    audio_stop_sound(snd_paloma_move)
-    audio_play_sound(snd_paloma_move, 0, false)
+    snd3dw_stop(snd_paloma_move)
+    snd3dw_play(snd_paloma_move, 0, false)
 }
 if (voto_hover != 0 && mouse_check_button_pressed(mb_left))
 {
@@ -58,6 +58,6 @@ if (voto_hover != 0 && mouse_check_button_pressed(mb_left))
     if (global.nm_voto == 1) global.number_like = max(0, real(global.number_like) - 1)
     if (_nuevo == 1) global.number_like = real(global.number_like) + 1
     global.nm_voto = _nuevo
-    audio_play_sound((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
+    snd3dw_play((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
     req_voto = online_request("POST", "/api/levels/" + string(global.level_id) + "/vote", { vote: _nuevo })
 }

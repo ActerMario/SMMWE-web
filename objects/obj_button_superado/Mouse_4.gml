@@ -6,10 +6,10 @@ if (canpress == 1 && image_index == 0)
     switch type
     {
         case 0:
-            audio_play_sound(snd_volver_a_empezar, 0, false)
+            snd3dw_play(snd_volver_a_empezar, 0, false)
             break
         case 1:
-            audio_play_sound(snd_salir_del_nivel, 0, false)
+            snd3dw_play(snd_salir_del_nivel, 0, false)
             break
     }
 
@@ -22,10 +22,10 @@ else if (canpress == 1 && image_index == 0)
     switch type
     {
         case 0:
-            audio_play_sound(snd_volver_a_empezar, 0, false)
+            snd3dw_play(snd_volver_a_empezar, 0, false)
             break
         case 1:
-            audio_play_sound(snd_salir_del_nivel, 0, false)
+            snd3dw_play(snd_salir_del_nivel, 0, false)
             break
     }
 

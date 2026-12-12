@@ -24,8 +24,8 @@ else
 }
 flip = 0
 helice_fly = 0
-if audio_is_playing(snd_NSMBU_helice_planear)
-    audio_stop_sound(snd_NSMBU_helice_planear)
+if snd3dw_playing(snd_NSMBU_helice_planear)
+    snd3dw_stop(snd_NSMBU_helice_planear)
 if (global.powerup == -38)
 {
     gravity = 0
@@ -54,8 +54,8 @@ if (global.powerup == -38)
             image_index = 0
         sprite_index = spr_NSMBU_mario_penguin_swim
         image_speed = 0.5
-        audio_stop_sound(scr_swim())
-        audio_play_sound(scr_swim(), 0, false)
+        snd3dw_stop(scr_swim())
+        snd3dw_play(scr_swim(), 0, false)
         state = 2
         isduck = 0
         isduckhold = 0
@@ -108,7 +108,7 @@ if (global.powerup == -38)
     if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
     {
         vspeed = -2
-        audio_play_sound(scr_swim(), 0, false)
+        snd3dw_play(scr_swim(), 0, false)
         state = 2
         isduck = 0
         global.yoshi = 0
@@ -153,8 +153,8 @@ else
                 image_index = 0
             sprite_index = scr_NSMBU_swim()
             image_speed = 0.9
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
             state = 2
             isduck = 0
             isduckhold = 0
@@ -169,8 +169,8 @@ else
         if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
         {
             vspeed = -1
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
             state = 2
             isduck = 0
             isduckhold = 0
@@ -217,8 +217,8 @@ else
             vspeed = 1
         if (mj_kp(global.abajo) && disablecontrols == 0)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
         if (mj_k(global.abajo) && disablecontrols == 0)
             vspeed = 1
@@ -262,14 +262,14 @@ else
     if (noisy == 1)
     {
         noisy = 0
-        audio_stop_sound(scr_swim())
+        snd3dw_stop(scr_swim())
     }
 }
 var climb1 = collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_climb, 0, 0)
 if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (mj_k(global.arriba) || (mj_k(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
 {
-    audio_stop_sound(snd_NSMBU_get_vine)
-    audio_play_sound(snd_NSMBU_get_vine, 0, false)
+    snd3dw_stop(snd_NSMBU_get_vine)
+    snd3dw_play(snd_NSMBU_get_vine, 0, false)
     state = 3
     gravity = 0
     speed = 0
@@ -299,7 +299,7 @@ if (instance_exists(obj_lava_water) && ((global.bg_level == "forest" && global.m
     if (noisy == 1)
     {
         noisy = 0
-        audio_stop_sound(scr_swim())
+        snd3dw_stop(scr_swim())
     }
 }
 if (global.yoshi != 2)

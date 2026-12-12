@@ -2,7 +2,7 @@ if (other.object_index == obj_mushroom_res || other.object_index == obj_fireflow
 {
     if (drag == 0 && other.drag == 0)
     {
-        audio_play_sound(snd_colocar_item_bloque, 0, false)
+        snd3dw_play(snd_colocar_item_bloque, 0, false)
         sprout = scr_sprite_get_constant_res(other.sprite_index)
         wings = 0
         progresivo = 0

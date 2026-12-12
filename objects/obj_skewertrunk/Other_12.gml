@@ -50,9 +50,9 @@ else if ((x < (camera_get_view_x(view_get_camera(0))) + 16) && x <= xstart)
 {
     if (global.apariencia == 3)
     {
-        audio_stop_sound(snd_skewer2)
-        audio_stop_sound(snd_skewer3)
-        audio_play_sound(snd_skewer3, 0, false)
+        snd3dw_stop(snd_skewer2)
+        snd3dw_stop(snd_skewer3)
+        snd3dw_play(snd_skewer3, 0, false)
     }
     hspeed = 0
     alarm[2] = 60
@@ -62,9 +62,9 @@ else if (x >= (xstart + 128))
 {
     if (global.apariencia == 3)
     {
-        audio_stop_sound(snd_skewer2)
-        audio_stop_sound(snd_skewer3)
-        audio_play_sound(snd_skewer3, 0, false)
+        snd3dw_stop(snd_skewer2)
+        snd3dw_stop(snd_skewer3)
+        snd3dw_play(snd_skewer3, 0, false)
     }
     hspeed = 0
     x = (xstart + 128)

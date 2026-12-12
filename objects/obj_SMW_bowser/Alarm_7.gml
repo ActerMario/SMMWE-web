@@ -1,4 +1,4 @@
-audio_play_sound(snd_flames, 0, false)
+snd3dw_play(snd_flames, 0, false)
 state = 6
 if (direct == 1)
 {

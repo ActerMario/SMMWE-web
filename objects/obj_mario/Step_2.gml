@@ -78,7 +78,7 @@ if (global.pp == 0)
                 {
                     skidnow = 1
                     if (global.apariencia != 0)
-                        audio_play_sound(scr_snd_skid(), 1, true)
+                        snd3dw_play(scr_snd_skid(), 1, true)
                 }
             }
             else if (state == 0)
@@ -107,7 +107,7 @@ if (global.pp == 0)
                     if (global.powerup != -29 and skidnow == 1)
                     {
                         sprite_index = scr_marioskid()
-                        audio_stop_sound(scr_snd_skid())
+                        snd3dw_stop(scr_snd_skid())
                     }
                     else if (obj_mario_transform2.m_hspeed != 0)
                         sprite_index = scr_mariowalk()
@@ -162,7 +162,7 @@ if (global.pp == 0)
                         sprite_index = scr_marioskid()
                         image_speed = 0
                         image_index = 0
-                        audio_stop_sound(scr_snd_skid())
+                        snd3dw_stop(scr_snd_skid())
                     }
                     else
                     {
@@ -189,8 +189,8 @@ if (global.pp == 0)
                     {
                         if (frog_jump == 0)
                         {
-                            audio_stop_sound(snd_SMB_smalljump)
-                            audio_play_sound(snd_SMB_smalljump, 0, false)
+                            snd3dw_stop(snd_SMB_smalljump)
+                            snd3dw_play(snd_SMB_smalljump, 0, false)
                             frog_jump = 1
                         }
                         if (frog_jump == 1 && image_index >= 3.75)
@@ -398,7 +398,7 @@ if (global.pp == 0)
                             {
                                 if (global.powerup == -78 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))) && jumpnow != 0 && s_hen == 1)
                                 {
-                                    audio_play_sound(snd_SMB_hen_jump_fall, 0, false)
+                                    snd3dw_play(snd_SMB_hen_jump_fall, 0, false)
                                     s_hen = 0
 									sprite_index = scr_mariodrop()
                                 }
@@ -444,7 +444,7 @@ if (global.pp == 0)
                         {
                             if (global.powerup == -78 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))) && jumpnow != 0 && s_hen == 1)
                             {
-                                audio_play_sound(snd_SMB_hen_jump_fall, 0, false)
+                                snd3dw_play(snd_SMB_hen_jump_fall, 0, false)
                                 s_hen = 0
 								sprite_index = scr_mariodrop()
                             }
@@ -669,7 +669,7 @@ if (global.pp == 0)
             if (skidnow == 0 && global.apariencia != 0)
             {
                 skidnow = 1
-                audio_play_sound(scr_snd_skid(), 1, true)
+                snd3dw_play(scr_snd_skid(), 1, true)
             }
         }
         if (iamkicking == 1 && stompstyle == 0 && (global.apariencia != 0 || global.powerup == -85 || global.powerup == -80))
@@ -763,7 +763,7 @@ if (global.pp == 0)
     }
     if (sprite_index != scr_marioskid() && skidnow == 1 && (!instance_exists(obj_mario_transform2)))
     {
-        audio_stop_sound(scr_snd_skid())
+        snd3dw_stop(scr_snd_skid())
         skidnow = 0
     }
 }

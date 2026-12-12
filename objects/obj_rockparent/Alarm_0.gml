@@ -1,6 +1,6 @@
 event_user(0)
-audio_stop_sound(scr_snd_break())
-audio_play_sound(scr_snd_break(), 0, false)
+snd3dw_stop(scr_snd_break())
+snd3dw_play(scr_snd_break(), 0, false)
 with (instance_create((x + 4), (y + 4), obj_shard))
 {
     motion_set(45, 6)

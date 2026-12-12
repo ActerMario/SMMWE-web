@@ -1,7 +1,7 @@
 event_inherited()
 if (convertirse == 1)
 {
-    if audio_is_playing(scr_snd_switchsong())
+    if snd3dw_playing(scr_snd_switchsong())
     {
         with (instance_create(x, ystart, obj_coin))
             convertirse = 0
@@ -10,7 +10,7 @@ if (convertirse == 1)
 }
 else if (convertirse == 0)
 {
-    if (!audio_is_playing(scr_snd_switchsong()))
+    if (!snd3dw_playing(scr_snd_switchsong()))
     {
         with (instance_create(x, ystart, obj_coin))
             convertirse = 1
@@ -23,7 +23,7 @@ if place_meeting(x, y, obj_skewertrunk)
 }
 if (ready == 0 && global.powerup != 0 && global.yoshi == 0 && instance_exists(obj_mario) && obj_mario.stompstyle == 1 && global.apariencia == 2 && obj_mario.vspeed > 0 && place_meeting(x, (y - (obj_mario.vspeed * 2.5)), obj_mario))
 {
-    audio_play_sound(snd_break, 0, false)
+    snd3dw_play(snd_break, 0, false)
     with (mj_cual(true)) repeat (mj_cargar())
         event_user(1)
     instance_destroy()
@@ -50,7 +50,7 @@ if (ready == 0 && global.powerup != 0 && global.yoshi == 0 && instance_exists(ob
 }
 if (ready == 0 && global.apariencia == 3 && global.yoshi == 0 && instance_exists(obj_marioU) && obj_marioU.helice_fly == 4 && obj_marioU.vspeed > 1 && place_meeting(x, (y - (obj_marioU.vspeed * 2.5)), obj_marioU))
 {
-    audio_play_sound(snd_NSMBU_break, 0, false)
+    snd3dw_play(snd_NSMBU_break, 0, false)
 	with (obj_marioU)
 		vspeed = 0
     instance_destroy()

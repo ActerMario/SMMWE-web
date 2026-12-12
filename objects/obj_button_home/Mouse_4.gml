@@ -2,23 +2,23 @@ if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && sprite_index == spr_buttons_plays)
 {
     if instance_exists(obj_creator_jugar_editar)
-        audio_stop_sound(obj_creator_jugar_editar.music_editor)
-    audio_stop_sound(snd_titlemusic)
-    audio_stop_sound(snd_titlemusic_modern)
-    audio_stop_sound(snd_titlemusic_night)
-	audio_stop_sound(snd_titlemusic_smw)
-	audio_stop_sound(snd_titlemusic_navidad)
-    audio_stop_sound(snd_super_experto)
+        snd3dw_stop(obj_creator_jugar_editar.music_editor)
+    snd3dw_stop(snd_titlemusic)
+    snd3dw_stop(snd_titlemusic_modern)
+    snd3dw_stop(snd_titlemusic_night)
+	snd3dw_stop(snd_titlemusic_smw)
+	snd3dw_stop(snd_titlemusic_navidad)
+    snd3dw_stop(snd_super_experto)
     // Música del Desafío Super Mario
-    audio_stop_sound(snd_DSM_1)
-    audio_stop_sound(snd_DSM_2)
-    audio_stop_sound(snd_DSM_3)
-    audio_stop_sound(snd_DSM_4)
-    audio_stop_sound(snd_guardabot)
-    audio_stop_sound(snd_music_mario_land)
-    audio_stop_sound(snd_SMB_master_sword)
-    audio_stop_sound(snd_SMB_master_sword_underground)
-    audio_stop_sound(snd_SMB_master_sword_castle)
+    snd3dw_stop(snd_DSM_1)
+    snd3dw_stop(snd_DSM_2)
+    snd3dw_stop(snd_DSM_3)
+    snd3dw_stop(snd_DSM_4)
+    snd3dw_stop(snd_guardabot)
+    snd3dw_stop(snd_music_mario_land)
+    snd3dw_stop(snd_SMB_master_sword)
+    snd3dw_stop(snd_SMB_master_sword_underground)
+    snd3dw_stop(snd_SMB_master_sword_castle)
     scr_stop_effect_sounds()
     press = 0
     if instance_exists(obj_cursor)
@@ -28,7 +28,7 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
     switch image_index
     {
         case 0:
-            audio_play_sound(snd_modo_historia, 0, false)
+            snd3dw_play(snd_modo_historia, 0, false)
             sprite_index = spr_buttons_plays_press
             alarm[1] = 15
             break
@@ -44,7 +44,7 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             {
                 // Desafío Super Mario: el Desafío de Mario Sin Fin (en la sala de Niveles Mundiales)
                 global.sf_abrir = 1
-                audio_play_sound(snd_modo_historia, 0, false)
+                snd3dw_play(snd_modo_historia, 0, false)
                 sprite_index = spr_buttons_plays_press
                 alarm[1] = 15
             }
@@ -59,13 +59,13 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && spr
             }
             else
             {
-                audio_play_sound(snd_modo_historia, 0, false)
+                snd3dw_play(snd_modo_historia, 0, false)
                 sprite_index = spr_buttons_plays_press
                 alarm[1] = 15
             }
             break
         case 3:
-		    audio_play_sound(snd_modo_historia, 0, false)
+		    snd3dw_play(snd_modo_historia, 0, false)
             sprite_index = spr_buttons_plays_press
             alarm[1] = 15
             break

@@ -11,7 +11,7 @@ instance_create((camera_get_view_x(view_get_camera(0)) + 361), camera_get_view_y
 instance_create(376, 58, obj_scrollbar2)
 can_anim = 1
 anim = 0
-audio_play_sound(snd_guardabot, 99, true)
+snd3dw_play(snd_guardabot, 99, true)
 pos_x = 38
 pos_y = 55
 list_post = 0

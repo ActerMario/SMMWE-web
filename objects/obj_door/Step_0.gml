@@ -6,7 +6,7 @@ if (mj_k(global.arriba) && instance_exists(obj_mario) && place_meeting(x, y, obj
         with (obj_levelmanager)
             alarm[2] = 0
     }
-    audio_play_sound(scr_snd_door_open(), 0, false)
+    snd3dw_play(scr_snd_door_open(), 0, false)
     image_index = 0
     image_speed = 0.12
     with (instance_create(obj_mario.x, (y - 16), obj_doormario))

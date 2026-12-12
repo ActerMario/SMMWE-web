@@ -8,14 +8,14 @@ if (obj_levelmanager.editor == 1 && obj_editormanager.expand_open != 2 && ps == 
     }
     if (instance_exists(obj_autoavance) && obj_autoavance.image_speed == 0)
     {
-        audio_play_sound(snd_panel_close, 0, false)
+        snd3dw_play(snd_panel_close, 0, false)
         with (obj_autoavance)
             event_user(0)
     }
     else if (!instance_exists(obj_autoavance))
     {
         instance_create(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), obj_autoavance)
-        audio_play_sound(snd_panel_open, 0, false)
+        snd3dw_play(snd_panel_open, 0, false)
         obj_editormanager.expand_open = 1
         active = 1
         if instance_exists(obj_time)

@@ -5,7 +5,7 @@ if (rotten == 1)
 {
     if instance_exists(obj_invincibility)
     {
-        audio_play_sound(scr_snd_kick(), 0, false)
+        snd3dw_play(scr_snd_kick(), 0, false)
         with (instance_create((x - 8), y, obj_score))
             event_user(9)
         instance_create(x, y, obj_smoke)
@@ -29,16 +29,16 @@ else
     switch global.apariencia
     {
         case 2:
-            audio_stop_sound(snd_1up)
-            audio_play_sound(snd_1up, 0, false)
+            snd3dw_stop(snd_1up)
+            snd3dw_play(snd_1up, 0, false)
             break
         case 3:
-            audio_stop_sound(snd_NSMBU_1up_original)
-            audio_play_sound(snd_NSMBU_1up_original, 0, false)
+            snd3dw_stop(snd_NSMBU_1up_original)
+            snd3dw_play(snd_NSMBU_1up_original, 0, false)
             break
         default:
-            audio_stop_sound(snd_SMB3_1up)
-            audio_play_sound(snd_SMB3_1up, 0, false)
+            snd3dw_stop(snd_SMB3_1up)
+            snd3dw_play(snd_SMB3_1up, 0, false)
             break
     }
 

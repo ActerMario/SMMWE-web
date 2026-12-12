@@ -19,26 +19,26 @@ else
         if (global.timer > 0)
         {
             ready3 = 1
-            audio_play_sound(count[apariencia], 0, true)
+            snd3dw_play(count[apariencia], 0, true)
         }
         else
         {
             ready3 = 2
 			if apariencia == 3
-				audio_play_sound(count_end[apariencia], 0, false)
+				snd3dw_play(count_end[apariencia], 0, false)
 			else
-				audio_stop_sound(count[apariencia])
+				snd3dw_stop(count[apariencia])
         }
     }
     else if (global.timer < 1 && ready3 == 1)
     {
         ready3 = 2
 		if apariencia == 3{
-		audio_stop_sound(snd_NSMBU_count)
-        audio_play_sound(count_end[apariencia], 0, false)
+		snd3dw_stop(snd_NSMBU_count)
+        snd3dw_play(count_end[apariencia], 0, false)
 		}
 		else
-			audio_stop_sound(count[apariencia])
+			snd3dw_stop(count[apariencia])
     }
 }
 

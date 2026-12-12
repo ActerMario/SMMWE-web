@@ -1,9 +1,9 @@
 if (ready == 0)
 {
     if (global.apariencia == 0 || global.apariencia == 1)
-        audio_play_sound(snd_SMB3_bumper1, 0, false)
+        snd3dw_play(snd_SMB3_bumper1, 0, false)
     else if (global.apariencia == 2)
-        audio_play_sound(snd_bumper1, 0, false)
+        snd3dw_play(snd_bumper1, 0, false)
     ready = 1
 }
 with (other.id)

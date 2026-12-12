@@ -14,7 +14,7 @@ else if (obj_levelmanager.editor == 0)
         with (obj_goalgate)
             alarm[1] = -1
     }
-    audio_stop_sound(bgm_smwclear)
+    snd3dw_stop(bgm_smwclear)
     alarm[7] = 2
 }
 alarm[0] = 1

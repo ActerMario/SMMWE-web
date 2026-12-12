@@ -1,1 +1,1 @@
-audio_play_sound(snd_goal_enabled, 0, false)
+snd3dw_play(snd_goal_enabled, 0, false)

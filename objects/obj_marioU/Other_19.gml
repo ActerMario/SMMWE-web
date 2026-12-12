@@ -16,9 +16,9 @@ if (isswim == 0 && state == 1 && isduck == 0 && skidnow == 0)
     if (global.powerup == -38)
     {
         if (step_inter == 0)
-            audio_play_sound(snd_NSMBU_step_penguin1, 0, false)
+            snd3dw_play(snd_NSMBU_step_penguin1, 0, false)
         else
-            audio_play_sound(snd_NSMBU_step_penguin2, 0, false)
+            snd3dw_play(snd_NSMBU_step_penguin2, 0, false)
     }
     else
     {

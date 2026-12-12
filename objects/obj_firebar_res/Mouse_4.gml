@@ -9,7 +9,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && scr_insidevie
             {
                 if (mouse_x > (x + 4) && mouse_x < (x + 12) && mouse_y > (y + 4) && mouse_y < (y + 12))
                 {
-                    audio_play_sound(snd_change_arrow, 0, false)
+                    snd3dw_play(snd_change_arrow, 0, false)
                     if (direct_t == 0)
                         direct_t = 1
                     else
@@ -18,7 +18,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && scr_insidevie
                 }
                 else
                 {
-                    audio_play_sound(snd_ground_bomb, 0, false)
+                    snd3dw_play(snd_ground_bomb, 0, false)
                     xx = (x - mouse_x)
                     yy = (y - mouse_y)
                     with (obj_creation_preview)

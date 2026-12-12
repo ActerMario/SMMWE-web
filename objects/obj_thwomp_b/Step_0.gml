@@ -38,8 +38,8 @@ switch direct_t
         {
             if (gravity == 0)
             {
-                audio_stop_sound(scr_snd_thwomp())
-                audio_play_sound(scr_snd_thwomp(), 0, false)
+                snd3dw_stop(scr_snd_thwomp())
+                snd3dw_play(scr_snd_thwomp(), 0, false)
                 init_shake(1)
                 groundpount_cont = 4
                 vspeed = 0
@@ -64,8 +64,8 @@ switch direct_t
 		{
 		if (gravity == 0)
 		{
-			audio_stop_sound(scr_snd_thwomp())
-            audio_play_sound(scr_snd_thwomp(), 0, false)
+			snd3dw_stop(scr_snd_thwomp())
+            snd3dw_play(scr_snd_thwomp(), 0, false)
 			groundpount_cont = 4
 		}
 		}
@@ -130,8 +130,8 @@ switch direct_t
         {
 			if ((collision_rectangle((bbox_left - 1), bbox_top, bbox_left, bbox_bottom, obj_solid, 0, 0)  || collision_rectangle((bbox_left - 1), bbox_top, bbox_left, bbox_bottom, obj_physicssolid, 0, 0) || collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_bullebill_base, 0, 0) || collision_rectangle((bbox_left - 1), bbox_top, bbox_left, bbox_bottom, obj_onewaygate_right, 0, 0)) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_blockparent, 0, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_block_rock, 0, 0))) && (!(collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_block_ice, 0, 0))))
             {
-                audio_stop_sound(scr_snd_thwomp())
-                audio_play_sound(scr_snd_thwomp(), 0, false)
+                snd3dw_stop(scr_snd_thwomp())
+                snd3dw_play(scr_snd_thwomp(), 0, false)
                 init_shake(1)
                 groundpount_cont = 4
                 ready = 2
@@ -142,8 +142,8 @@ switch direct_t
             }
 			else if (((collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_blockparent, 0, 0))) or ((collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_block_rock, 0, 0))) or ((collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_block_ice, 0, 0))))
 			{
-				audio_stop_sound(scr_snd_thwomp())
-				audio_play_sound(scr_snd_thwomp(), 0, false)
+				snd3dw_stop(scr_snd_thwomp())
+				snd3dw_play(scr_snd_thwomp(), 0, false)
 				groundpount_cont = 4
 			}
             else
@@ -205,8 +205,8 @@ switch direct_t
         {
             if ((collision_rectangle(bbox_right, bbox_top, (bbox_right + 1), bbox_bottom, obj_solid, 0, 0) ||  collision_rectangle(bbox_right, bbox_top, (bbox_right + 1), bbox_bottom, obj_physicssolid, 0, 0) || collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_bullebill_base, 0, 0) || collision_rectangle(bbox_right, bbox_top, (bbox_right + 1), bbox_bottom, obj_onewaygate_left, 0, 0)) && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_blockparent, 0, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_block_rock, 0, 0))) && (!(collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_block_ice, 0, 0))))
             {
-                audio_stop_sound(scr_snd_thwomp())
-                audio_play_sound(scr_snd_thwomp(), 0, false)
+                snd3dw_stop(scr_snd_thwomp())
+                snd3dw_play(scr_snd_thwomp(), 0, false)
                 init_shake(1)
                 groundpount_cont = 4
                 ready = 2
@@ -217,8 +217,8 @@ switch direct_t
             }
 			else if ((collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_blockparent, 0, 0))) or ((collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_block_rock, 0, 0))) or ((collision_rectangle(bbox_right, (bbox_top + 1), (bbox_right + 1), (bbox_bottom - 4), obj_block_ice, 0, 0)))
 			{
-				audio_stop_sound(scr_snd_thwomp())
-                audio_play_sound(scr_snd_thwomp(), 0, false)
+				snd3dw_stop(scr_snd_thwomp())
+                snd3dw_play(scr_snd_thwomp(), 0, false)
                 groundpount_cont = 4
 			}
             else

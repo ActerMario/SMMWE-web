@@ -1,4 +1,4 @@
-if ((!audio_is_playing(snd_SMB_course_clear_castle)) && (!audio_is_playing(snd_SMB_clear_castle_link)) && (!audio_is_playing(snd_SMB3_course_clear_castle)) && (!audio_is_playing(bgm_smwclear_castle)) && (!audio_is_playing(snd_NSMBU_clear_castle)))
+if ((!snd3dw_playing(snd_SMB_course_clear_castle)) && (!snd3dw_playing(snd_SMB_clear_castle_link)) && (!snd3dw_playing(snd_SMB3_course_clear_castle)) && (!snd3dw_playing(bgm_smwclear_castle)) && (!snd3dw_playing(snd_NSMBU_clear_castle)))
 {
     if instance_exists(obj_editormanager)
     {

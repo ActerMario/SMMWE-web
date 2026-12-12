@@ -13,7 +13,7 @@ if (ready && other.state == 2 && other.holding == 0 && other.visible == true && 
         mouthholder = other.mouthholder
         mouthsprite = other.mouthsprite
     }
-    audio_play_sound(snd_yoshi, 0, false)
+    snd3dw_play(snd_yoshi, 0, false)
     instance_destroy()
 }
 

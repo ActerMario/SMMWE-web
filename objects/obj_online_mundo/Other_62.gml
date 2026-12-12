@@ -18,14 +18,14 @@ if (_id == req_borrar)
     var r = online_parse_response()
     if (r.ok)
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         scr_toast(0, txt.borrado)
         pantalla = volver_a
         if (pantalla == "lista") pedir_lista()
     }
     else
     {
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
     }
     exit
@@ -70,7 +70,7 @@ else if (_id == req_nivel)
     }
     else
     {
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
     }
 }
@@ -98,7 +98,7 @@ else if (_id == req_datos)
         mj_pend_jug = undefined
         // En red: si no se puede descargar el nivel, se sale de la sala (los demás no se quedan esperando)
         if (!is_undefined(mj_pend_red)) { mj_pend_red = undefined; red_cargando = false; mp_enviar({ t: "salir" }); global.mp_sala = undefined; pantalla = "red" }
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         scr_toast(1, online_error_text(r.error))
         exit
     }

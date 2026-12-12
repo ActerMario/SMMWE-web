@@ -11,7 +11,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_levelmana
                 {
                     if (poder_girar == 0)
                     {
-                        audio_play_sound(snd_change_arrow, 0, false)
+                        snd3dw_play(snd_change_arrow, 0, false)
                         draw_p = 1
                     obj_cursor.move_tuberia = 1
                         poder_girar = 1
@@ -19,7 +19,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_levelmana
                 }
                 else if ((mouse_x > ((x + ((16 * size_x) / 2)) - 8)) && ((mouse_x < ((x + ((16 * size_x) / 2)) + 8)) && ((mouse_y > y) && (mouse_y < (y + 16)))))
                 {
-                    audio_play_sound(snd_change_arrow, 0, false)
+                    snd3dw_play(snd_change_arrow, 0, false)
                     if (direct_t == 3)
                         direct_t = 1
                     else
@@ -27,7 +27,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_levelmana
                 }
                 else
                 {
-                    audio_play_sound(snd_ground_bomb, 0, false)
+                    snd3dw_play(snd_ground_bomb, 0, false)
                     xx = (x - mouse_x)
                     yy = (y - mouse_y)
                     with (obj_creation_preview)

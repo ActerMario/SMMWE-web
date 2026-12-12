@@ -17,8 +17,8 @@ if instance_exists(obj_mario)
     {
         if (mouthholder == noone && color != 1)
         {
-            if (!audio_is_playing(snd_yoshi_lick))
-                audio_play_sound(snd_yoshi_lick, 0, false)
+            if (!snd3dw_playing(snd_yoshi_lick))
+                snd3dw_play(snd_yoshi_lick, 0, false)
             licking = 1
             alarm[0] = 5
             anim = 0

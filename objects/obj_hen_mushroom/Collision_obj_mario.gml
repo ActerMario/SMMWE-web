@@ -8,17 +8,17 @@ if (global.powerup == 0 && (collision_rectangle(other.bbox_left, (other.bbox_top
     other.isduck = 1
 with (instance_create(x, y, obj_score))
     event_user(3)
-audio_stop_sound(snd_hen_powerup)
-audio_stop_sound(snd_SMB_powerup_superflower)
-audio_stop_sound(snd_SMB_powerup_supermushroom)
-audio_stop_sound(snd_SMB3_powerup)
+snd3dw_stop(snd_hen_powerup)
+snd3dw_stop(snd_SMB_powerup_superflower)
+snd3dw_stop(snd_SMB_powerup_supermushroom)
+snd3dw_stop(snd_SMB3_powerup)
 if (global.powerup == -50)
     obj_levelmanager.mchange = 3
 if (global.powerup == -78)
-    audio_play_sound(scr_snd_powerup(), 0, false)
+    snd3dw_play(scr_snd_powerup(), 0, false)
 else
 {
-    audio_play_sound(snd_hen_powerup, 0, false)
+    snd3dw_play(snd_hen_powerup, 0, false)
     if instance_exists(obj_mario)
     {
         with (instance_create(0, 0, obj_mario_transform2))

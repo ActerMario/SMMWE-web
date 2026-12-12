@@ -3,8 +3,8 @@ if (other.object_index != obj_grinder && other.visible == true && ready == 1)
 {
     if ((other.hardness < 99 || other.object_index == obj_drybones) && other.sprite_height <= 36 && other.object_index != obj_buzzybeetle_b && other.object_index != obj_lakitu && other.object_index != obj_floruga && other.object_index != obj_floruga_body && other.object_index != obj_chain_chomp_free && other.object_index != obj_chain_chomp_free_b)
     {
-        audio_stop_sound(snd_NSMBU_snowball_freeze)
-        audio_play_sound(snd_NSMBU_snowball_freeze, 0, false)
+        snd3dw_stop(snd_NSMBU_snowball_freeze)
+        snd3dw_play(snd_NSMBU_snowball_freeze, 0, false)
         with (instance_create(other.x, other.y, obj_smoke))
         {
             sprite_index = spr_NSMBU_smoke_foo

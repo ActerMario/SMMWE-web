@@ -1,4 +1,4 @@
-audio_play_sound(snd_gameover, 0, false)
+snd3dw_play(snd_gameover, 0, false)
 if (obj_persistent.modo_android == 1 && global.controles_tactiles == 1)
 {
     with (obj_persistent)

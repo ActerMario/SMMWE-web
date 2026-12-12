@@ -4,9 +4,9 @@ if (caer == 1)
     {
         image_angle = 90
         if (global.apariencia == 3)
-            audio_play_sound(snd_NSMBU_hacha, 0, false)
+            snd3dw_play(snd_NSMBU_hacha, 0, false)
         else
-            audio_play_sound(scr_snd_thwomp(), 0, false)
+            snd3dw_play(scr_snd_thwomp(), 0, false)
         init_shake(1)
         cadena = 1
         alarm[0] = 5

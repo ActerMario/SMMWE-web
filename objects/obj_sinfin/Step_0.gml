@@ -32,8 +32,8 @@ else if (!cargando && andando == 0 && !entrando && espera_jugar < 0)
 }
 if (hover != hover_antes && hover != "")
 {
-    audio_stop_sound(snd_panel_right_move)
-    audio_play_sound(snd_panel_right_move, 0, false)
+    snd3dw_stop(snd_panel_right_move)
+    snd3dw_play(snd_panel_right_move, 0, false)
 }
 hover_antes = hover
 
@@ -42,9 +42,9 @@ if (pantalla == "menu")
 {
     if (keyboard_check_pressed(vk_escape) || (clic && hover == "volver"))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         parar_musica()
-        audio_play_sound(snd_super_experto, 99, true)
+        snd3dw_play(snd_super_experto, 99, true)
         with (obj_online_mundo)
             fundido(function() { pantalla = "hub"; with (obj_sinfin) instance_destroy() })
         exit
@@ -52,7 +52,7 @@ if (pantalla == "menu")
     if (!clic) exit
     if (hover == "menu")
     {
-        audio_play_sound(snd_abrir_menu, 0, false)
+        snd3dw_play(snd_abrir_menu, 0, false)
         instance_create(cx, cy, obj_edit_menu)
     }
     else if (string_char_at(hover, 1) == "d")
@@ -60,7 +60,7 @@ if (pantalla == "menu")
         var _nd = real(string_delete(hover, 1, 1))
         if (_nd != global.sf_estrellas)
         {
-            audio_play_sound(snd_select_guardabot, 0, false)
+            snd3dw_play(snd_select_guardabot, 0, false)
             global.sf_estrellas = _nd
             record = 0
             pedir_record()
@@ -69,7 +69,7 @@ if (pantalla == "menu")
     }
     else if (hover == "continuar")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         empezar(false)
     }
     else if (hover == "nueva")
@@ -77,14 +77,14 @@ if (pantalla == "menu")
         if (sinfin_hay_alguna())
         {
             // Como en 3.5.1: empezar de nuevo hace perder el progreso del resto de dificultades
-            audio_play_sound(snd_abrir_menu, 0, false)
+            snd3dw_play(snd_abrir_menu, 0, false)
             var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
             _v.texto = string_hash_to_newline(scr_language(201))
             _v.accion = method(self, function() { empezar(true) })
         }
         else
         {
-            audio_play_sound(snd_aceptar, 0, false)
+            snd3dw_play(snd_aceptar, 0, false)
             empezar(true)
         }
     }
@@ -140,7 +140,7 @@ if (!clic) exit
 if (hover == "salir")
 {
     // Salir guarda la partida (se sigue con "Continuar")
-    audio_play_sound(snd_back, 0, false)
+    snd3dw_play(snd_back, 0, false)
     guardar_partida()
     global.sf_activo = 0
     with (obj_online_mundo)
@@ -148,7 +148,7 @@ if (hover == "salir")
 }
 else if (hover == "jugar")
 {
-    audio_play_sound(snd_aceptar, 0, false)
+    snd3dw_play(snd_aceptar, 0, false)
     listo = false
     pedir_siguiente()
 }

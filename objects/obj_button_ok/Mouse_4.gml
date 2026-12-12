@@ -1,8 +1,8 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (press == 1)
 {
-    audio_stop_sound(snd_panel_close)
-    audio_play_sound(snd_panel_close, 0, false)
+    snd3dw_stop(snd_panel_close)
+    snd3dw_play(snd_panel_close, 0, false)
     if instance_exists(obj_time)
     {
         with (obj_time)

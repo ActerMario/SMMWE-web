@@ -4,8 +4,8 @@ if instance_exists(obj_player_warp)
     alarm[5] = 240
 else
 {
-    audio_stop_sound(snd_NSMBU_estalactita_break)
-    audio_play_sound(snd_NSMBU_estalactita_break, 0, false)
+    snd3dw_stop(snd_NSMBU_estalactita_break)
+    snd3dw_play(snd_NSMBU_estalactita_break, 0, false)
     with (instance_create(other.x, other.y, obj_smoke))
     {
         sprite_index = spr_NSMBU_smoke_foo

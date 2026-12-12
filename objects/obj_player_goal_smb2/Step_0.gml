@@ -33,7 +33,7 @@ if instance_exists(obj_hawmask)
     if ((x > (obj_hawmask.x - 16)) && ((x < obj_hawmask.x) && (gravity == 0)))
     {
         vspeed = -3.25
-        audio_play_sound(scr_jump(), 0, false)
+        snd3dw_play(scr_jump(), 0, false)
         with (obj_hawmask)
         {
             image_speed = -0.15

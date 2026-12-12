@@ -18,7 +18,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
         state = 1
         if (groundpount == 2)
         {
-            audio_play_sound(scr_snd_thwomp(), 0, false)
+            snd3dw_play(scr_snd_thwomp(), 0, false)
             if instance_exists(obj_levelmanager)
             {
                 with (obj_levelmanager)
@@ -31,7 +31,7 @@ if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom 
                     with (mj_cual(true)) repeat (mj_cargar())
                     {
                         if (global.apariencia == 3)
-                            audio_play_sound(snd_NSMBU_stun, 0, false)
+                            snd3dw_play(snd_NSMBU_stun, 0, false)
                         else
                         {
                             if (!instance_exists(obj_shake_mario))

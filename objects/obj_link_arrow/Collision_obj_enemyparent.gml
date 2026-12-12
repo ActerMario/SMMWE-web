@@ -1,7 +1,7 @@
 if (other.object_index != obj_grinder && other.hardness < 99 && other.visible == true)
 {
-    audio_stop_sound(scr_snd_kick())
-    audio_play_sound(scr_snd_kick(), 0, false)
+    snd3dw_stop(scr_snd_kick())
+    snd3dw_play(scr_snd_kick(), 0, false)
     if (other.object_index == obj_bobomb || other.object_index == obj_bobomb_ready)
     {
         with (instance_create((other.x - 8), other.y, obj_bobomb_hold))

@@ -5,7 +5,7 @@ var wy = vy + (camera_get_view_height(view_get_camera(0)) - wh) div 2
 cierre_hover = (mouse_x >= wx + ww - 20 && mouse_x < wx + ww - 5 && mouse_y >= wy + 3 && mouse_y < wy + 18)
 if (keyboard_check_pressed(vk_escape) || (cierre_hover && mouse_check_button_pressed(mb_left)))
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
     instance_destroy()
     exit
 }
@@ -13,7 +13,7 @@ if (keyboard_check_pressed(vk_escape) || (cierre_hover && mouse_check_button_pre
 codigo_hover = (mouse_x >= wx + 6 && mouse_x < wx + 6 + string_width(txt_codigo) && mouse_y >= wy + 4 && mouse_y < wy + 17)
 if (codigo_hover && mouse_check_button_pressed(mb_left))
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
     if IS_WEB
         web_open_url(CODIGO_FUENTE_URL)   // se abre al soltar el clic, para que no lo bloqueen como ventana emergente
     else

@@ -1,2 +1,2 @@
 event_inherited()
-audio_stop_sound(scr_snd_clown_fire_charge())
+snd3dw_stop(scr_snd_clown_fire_charge())

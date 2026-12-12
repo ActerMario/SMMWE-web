@@ -22,15 +22,15 @@ if (!confirmando)
     // Sonido al pasar por encima, como el resto de botones de Ajustes (FPS, CRÉDITOS, VSYNC)
     if (hover == 1 && !hover_antes && en_ajustes)
     {
-        audio_stop_sound(snd_settings_move)
-        audio_stop_sound(snd_settings_player_move)
-        audio_play_sound(snd_settings_player_move, 0, false)
+        snd3dw_stop(snd_settings_move)
+        snd3dw_stop(snd_settings_player_move)
+        snd3dw_play(snd_settings_player_move, 0, false)
     }
     hover_antes = (hover == 1)
     // Pulsar o soltar: según el navegador, un clic muy rápido solo deja uno de los dos estados
     if (hover == 1 && (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)))
     {
-        audio_play_sound(snd_abrir_menu, 0, false)
+        snd3dw_play(snd_abrir_menu, 0, false)
         textos()
         confirmando = true
         esperar_soltar = mouse_check_button(mb_left)
@@ -55,14 +55,14 @@ else if dentro(mxv, myv, nx, oy, ow, oh) hover = 3
 // Sonido al pasar por Sí / No, como en las demás ventanas de confirmación (obj_ventana_verificar)
 if (hover != 0 && hover != _hover_antes)
 {
-    audio_stop_sound(snd_paloma_move)
-    audio_play_sound(snd_paloma_move, 0, false)
+    snd3dw_stop(snd_paloma_move)
+    snd3dw_play(snd_paloma_move, 0, false)
 }
 
 var pulsado = mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)
 if ((pulsado && hover == 3) || keyboard_check_pressed(vk_escape))
 {
-    audio_play_sound(snd_back, 0, false)
+    snd3dw_play(snd_back, 0, false)
     confirmando = false
 }
 else if (pulsado && hover == 2)

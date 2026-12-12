@@ -1,5 +1,5 @@
-audio_stop_sound(snd_stomp)
-audio_play_sound(snd_stomp, 0, false)
+snd3dw_stop(snd_stomp)
+snd3dw_play(snd_stomp, 0, false)
 with (other.id)
 {
     if (rot == 0)

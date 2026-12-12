@@ -19,13 +19,13 @@ if (!outside_view())
 {
     if (global.powerup == -85)
     {
-        audio_stop_sound(snd_SMB_link_explosion)
-        audio_play_sound(snd_SMB_link_explosion, 0, false)
+        snd3dw_stop(snd_SMB_link_explosion)
+        snd3dw_play(snd_SMB_link_explosion, 0, false)
     }
     else
     {
-        audio_stop_sound(scr_snd_explode())
-        audio_play_sound(scr_snd_explode(), 0, false)
+        snd3dw_stop(scr_snd_explode())
+        snd3dw_play(scr_snd_explode(), 0, false)
     }
 }
 alarm[0] = 30

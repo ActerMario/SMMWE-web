@@ -1,5 +1,5 @@
 global.yoshi = 0
-audio_stop_sound(snd_yoshi_lick)
+snd3dw_stop(snd_yoshi_lick)
 with (obj_tongue)
     instance_destroy()
 if instance_exists(obj_mario)

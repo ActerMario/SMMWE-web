@@ -1,7 +1,7 @@
-audio_stop_sound(snd_skewer1)
-audio_stop_sound(snd_skewer2)
-audio_stop_sound(snd_skewer3)
-audio_stop_sound(snd_skewer4)
-audio_stop_sound(snd_skewer5)
+snd3dw_stop(snd_skewer1)
+snd3dw_stop(snd_skewer2)
+snd3dw_stop(snd_skewer3)
+snd3dw_stop(snd_skewer4)
+snd3dw_stop(snd_skewer5)
 
 

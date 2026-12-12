@@ -20,8 +20,8 @@ if (vspeed == 0 && state == 1 && jump < 2 && fire_anim == 0 && multi_fire == 0)
         state = 2
         jump = 2
         var sonido_jump = choose(snd_NSMBU_bowser_jump1, snd_NSMBU_bowser_jump2)
-        audio_stop_sound(sonido_jump)
-        audio_play_sound(sonido_jump, 0, false)
+        snd3dw_stop(sonido_jump)
+        snd3dw_play(sonido_jump, 0, false)
         if (fire_jump == 1)
             vspeed = (-(3 - (2.5 * mini)))
         else

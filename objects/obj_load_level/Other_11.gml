@@ -334,10 +334,10 @@ switch global.bg_level
         break
 }
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
-if instance_exists(obj_creator_jugar_editar) && audio_is_playing(obj_creator_jugar_editar.music_editor)
-    audio_stop_sound(obj_creator_jugar_editar.music_editor)
-audio_stop_sound(obj_levelmanager.levelmusic)
-audio_play_sound(s_music_editor, 99, true)
+if instance_exists(obj_creator_jugar_editar) && snd3dw_playing(obj_creator_jugar_editar.music_editor)
+    snd3dw_stop(obj_creator_jugar_editar.music_editor)
+snd3dw_stop(obj_levelmanager.levelmusic)
+snd3dw_play(s_music_editor, 99, true)
 if instance_exists(obj_creator_jugar_editar)
     obj_creator_jugar_editar.music_editor = s_music_editor
 if (global.bg_level == "castle")

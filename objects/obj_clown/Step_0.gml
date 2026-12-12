@@ -86,8 +86,8 @@ if (inmario == 1)
                     vspeed = -2
                 else
                     vspeed = -3.75
-                audio_stop_sound(scr_jump())
-                audio_play_sound(scr_jump(), 0, false)
+                snd3dw_stop(scr_jump())
+                snd3dw_play(scr_jump(), 0, false)
                 jumpnow = 1
                 state = 2
                 inclown = 0
@@ -105,8 +105,8 @@ if (inmario == 1)
                     vspeed = -2
                 else
                     vspeed = -3
-                audio_stop_sound(scr_snd_spinjump())
-                audio_play_sound(scr_snd_spinjump(), 0, false)
+                snd3dw_stop(scr_snd_spinjump())
+                snd3dw_play(scr_snd_spinjump(), 0, false)
                 jumpnow = 1
                 state = 2
                 isduck = 0
@@ -120,7 +120,7 @@ if (inmario == 1)
         {
             if mj_kp(global.abajo)
             {
-                audio_play_sound(snd_SMB_link_throw, 0, false)
+                snd3dw_play(snd_SMB_link_throw, 0, false)
                 sprite_index = s_clown_link
                 alarm[4] = 30
                 alarm[0] = 30
@@ -153,8 +153,8 @@ else if (inenemy == 1)
     {
         if (collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_mario, 0, 0) && obj_mario.state == 2 && obj_mario.vspeed < 0)
         {
-            audio_stop_sound(snd_stomp)
-            audio_play_sound(snd_stomp, 0, false)
+            snd3dw_stop(snd_stomp)
+            snd3dw_play(snd_stomp, 0, false)
             vspeed = -2
         }
     }
@@ -234,10 +234,10 @@ else
     {
         carga = 0
         audio_charge = 0
-        audio_stop_sound(scr_snd_clown_fire_charge())
-        audio_stop_sound(snd_NSMBU_clown_charge_end)
+        snd3dw_stop(scr_snd_clown_fire_charge())
+        snd3dw_stop(snd_NSMBU_clown_charge_end)
     }
-    audio_stop_sound(snd_NSMBU_clown_fly)
+    snd3dw_stop(snd_NSMBU_clown_fly)
     depth = 0
     if (sprite_index != s_clown_damage)
     {

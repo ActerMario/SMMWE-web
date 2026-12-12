@@ -1,8 +1,8 @@
 mj_ctx_otro()
 if (inenemy == 1)
 {
-    audio_stop_sound(snd_stomp)
-    audio_play_sound(snd_stomp, 0, false)
+    snd3dw_stop(snd_stomp)
+    snd3dw_play(snd_stomp, 0, false)
     enablecontrol = 0
     if (sprite_index != s_clown_damage)
         alarm[2] = 30
@@ -16,11 +16,11 @@ else if ((inmario == 0 && (!instance_exists(obj_kuribo_drybones))) || (inmario =
         inmario = 1
         if (global.apariencia == 3)
         {
-            audio_play_sound(snd_add_wings, 0, false)
-            audio_play_sound(snd_NSMBU_clown_fly, 1, true)
+            snd3dw_play(snd_add_wings, 0, false)
+            snd3dw_play(snd_NSMBU_clown_fly, 1, true)
         }
         else
-            audio_play_sound(snd_clown_in, 0, false)
+            snd3dw_play(snd_clown_in, 0, false)
         alarm[0] = 30
         with (other.id)
         {

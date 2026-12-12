@@ -250,10 +250,10 @@ if (global.pp == 0)
                 event_user(0)
             }
         }
-        else if (!audio_is_playing(scr_snd_bump()))
+        else if (!snd3dw_playing(scr_snd_bump()))
         {
-            audio_stop_sound(scr_jump())
-            audio_play_sound(scr_snd_bump(), 0, false)
+            snd3dw_stop(scr_jump())
+            snd3dw_play(scr_snd_bump(), 0, false)
         }
         
         if (instance_exists(obj_helmet_spiny) && rock_parent && rock_parent.vspeed == 0)
@@ -317,9 +317,9 @@ if (global.pp == 0)
         if (noisy == 0 && state < 3 && vspeed < 0)
         {
             jumpnow = 2
-            audio_stop_sound(scr_snd_bump())
-            audio_stop_sound(scr_jump())
-            audio_play_sound(scr_snd_bump(), 0, false)
+            snd3dw_stop(scr_snd_bump())
+            snd3dw_stop(scr_jump())
+            snd3dw_play(scr_snd_bump(), 0, false)
         }
     }
     if (state < 3)
@@ -331,8 +331,8 @@ if (global.pp == 0)
                 isduck = 1
                 if (global.powerup == -85 && global.yoshi == 0 && (!instance_exists(obj_shield_right)) && (!instance_exists(obj_shield_left)))
                 {
-                    audio_stop_sound(snd_SMB_link_guard)
-                    audio_play_sound(snd_SMB_link_guard, 0, false)
+                    snd3dw_stop(snd_SMB_link_guard)
+                    snd3dw_play(snd_SMB_link_guard, 0, false)
                     if (direct == 1)
                         instance_create(x, y, obj_shield_right)
                     else
@@ -447,8 +447,8 @@ if (y < -96)
             vspeed = -4.5
             y -= 8
             jumpnow = 1
-            audio_play_sound(snd_jump, 0, false)
-            audio_play_sound(snd_stomp, 0, false)
+            snd3dw_play(snd_jump, 0, false)
+            snd3dw_play(snd_stomp, 0, false)
         }
         else
         {
@@ -494,7 +494,7 @@ if (y < -96)
         isfloating = 0
         if (floatnow == 1)
         {
-            audio_stop_sound(snd_spin)
+            snd3dw_stop(snd_spin)
             floatnow = 0
         }
         if (state > 2)

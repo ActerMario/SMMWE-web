@@ -119,13 +119,13 @@ if (state == 1)
         {
             if ((image_index >= 17 && image_index < 18) || (image_index >= -18 && image_index < -17))
             {
-                audio_stop_sound(snd_NSMBU_bowser_paso1)
-                audio_play_sound(snd_NSMBU_bowser_paso1, 0, false)
+                snd3dw_stop(snd_NSMBU_bowser_paso1)
+                snd3dw_play(snd_NSMBU_bowser_paso1, 0, false)
             }
             else if ((image_index >= 0 && image_index < 1) || (image_index <= 0 && image_index > -1))
             {
-                audio_stop_sound(snd_NSMBU_bowser_paso2)
-                audio_play_sound(snd_NSMBU_bowser_paso2, 0, false)
+                snd3dw_stop(snd_NSMBU_bowser_paso2)
+                snd3dw_play(snd_NSMBU_bowser_paso2, 0, false)
             }
         }
     }

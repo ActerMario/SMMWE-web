@@ -1,15 +1,15 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (visible == true)
 {
-    audio_stop_sound(snd_aceptar)
-    audio_play_sound(snd_aceptar, 0, false)
+    snd3dw_stop(snd_aceptar)
+    snd3dw_play(snd_aceptar, 0, false)
     if instance_exists(obj_settings_panel)
     {
         with (obj_settings_panel)
             instance_destroy()
     }
     if (instance_exists(obj_creator_jugar_editar) && audio_is_paused(obj_creator_jugar_editar.music_editor) && global.keymod == 0)
-        audio_resume_sound(obj_creator_jugar_editar.music_editor)
+        snd3dw_resume(obj_creator_jugar_editar.music_editor)
     if instance_exists(obj_gb_button)
     {
         with (obj_gb_button)

@@ -40,8 +40,8 @@ if (drag == 1)
     }
     if (y != prev_y)
     {
-        audio_stop_sound(snd_rieles)
-        audio_play_sound(snd_rieles, 0, false)
+        snd3dw_stop(snd_rieles)
+        snd3dw_play(snd_rieles, 0, false)
         prev_y = y
         can_cont = 0
         cont = 0
@@ -55,7 +55,7 @@ if (drag == 1)
 }
 else
 {
-    audio_play_sound(snd_colocar_objectos, 0, false)
+    snd3dw_play(snd_colocar_objectos, 0, false)
     image_index = 0
     obj_cursor.move = 0
     if instance_exists(obj_card_bout)

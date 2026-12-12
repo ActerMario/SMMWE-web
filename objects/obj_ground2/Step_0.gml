@@ -92,7 +92,7 @@ if (obj_levelmanager.editor == 1)
         obj_cursor.move_tuberia = 0
         pos_cal = 1
         alarm[2] = 5
-        audio_stop_sound(snd_rieles)
-        audio_play_sound(snd_colocar_objectos, 0, false)
+        snd3dw_stop(snd_rieles)
+        snd3dw_play(snd_colocar_objectos, 0, false)
     }
 }

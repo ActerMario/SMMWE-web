@@ -1,5 +1,5 @@
 if instance_exists(obj_creator_jugar_editar)
-    audio_pause_sound(obj_creator_jugar_editar.music_editor)
+    snd3dw_pause(obj_creator_jugar_editar.music_editor)
 image_speed = 0
 image_index = global.idioma
 instance_create((camera_get_view_x(view_get_camera(0)) + 360), (camera_get_view_y(view_get_camera(0)) + 11), obj_button_close_menu)

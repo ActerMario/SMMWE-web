@@ -3,13 +3,13 @@ if (obj_levelmanager.editor == 1 && obj_editormanager.expand_open != 2 && (!inst
 {
     if (instance_exists(obj_panel_save_load) && obj_panel_save_load.image_speed == 0)
     {
-        audio_play_sound(snd_close_guardabot, 0, false)
+        snd3dw_play(snd_close_guardabot, 0, false)
         with (obj_panel_save_load)
             event_user(0)
     }
     else if (!instance_exists(obj_panel_save_load))
     {
-        audio_play_sound(snd_open_guardabot, 0, false)
+        snd3dw_play(snd_open_guardabot, 0, false)
         instance_create((camera_get_view_x(view_get_camera(0)) + 198), camera_get_view_y(view_get_camera(0)), obj_panel_save_load)
         obj_editormanager.expand_open = 1
         active = 1

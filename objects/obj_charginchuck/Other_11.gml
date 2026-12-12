@@ -1,9 +1,9 @@
-audio_stop_sound(scr_snd_stomp())
-audio_play_sound(scr_snd_stomp(), 0, false)
+snd3dw_stop(scr_snd_stomp())
+snd3dw_play(scr_snd_stomp(), 0, false)
 if (global.apariencia == 2)
 {
-    audio_stop_sound(snd_tread_boss)
-    audio_play_sound(snd_tread_boss, 0, false)
+    snd3dw_stop(snd_tread_boss)
+    snd3dw_play(snd_tread_boss, 0, false)
 }
 if (wings == 1)
 {

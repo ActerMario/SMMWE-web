@@ -1,7 +1,7 @@
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_snowball_break)
-    audio_play_sound(snd_NSMBU_snowball_break, 0, false)
+    snd3dw_stop(snd_NSMBU_snowball_break)
+    snd3dw_play(snd_NSMBU_snowball_break, 0, false)
     with (instance_create(x, y, obj_smoke))
         sprite_index = spr_NSMBU_smoke_snowball
 }

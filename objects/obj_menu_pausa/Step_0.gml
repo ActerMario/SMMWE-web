@@ -10,12 +10,12 @@ if (global.dsm == 1 && !instance_exists(obj_settings_panel) && !instance_exists(
     skip_hover = (mx >= 255 && my >= 183 && mx < 321 && my < 204)
     if (skip_hover && !_sa)
     {
-        audio_stop_sound(snd_paloma_move)
-        audio_play_sound(snd_paloma_move, 0, false)
+        snd3dw_stop(snd_paloma_move)
+        snd3dw_play(snd_paloma_move, 0, false)
     }
     if (skip_hover && mouse_check_button_pressed(mb_left))
     {
-        audio_play_sound(snd_salir_del_nivel, 0, false)
+        snd3dw_play(snd_salir_del_nivel, 0, false)
         global.sf_resultado = "skip"
         event_user(2)
         exit
@@ -33,8 +33,8 @@ if (_libre)
 }
 if ((voto_hover != 0 && voto_hover != _antes) || (reporte_hover && !_antes_r))
 {
-    audio_stop_sound(snd_paloma_move)
-    audio_play_sound(snd_paloma_move, 0, false)
+    snd3dw_stop(snd_paloma_move)
+    snd3dw_play(snd_paloma_move, 0, false)
 }
 if (!_libre || !mouse_check_button_pressed(mb_left))
     exit
@@ -43,12 +43,12 @@ if (voto_hover != 0)
 {
     if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user))
     {
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         exit
     }
     if (!online_logged_in())
     {
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
         scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
         exit
     }
@@ -57,13 +57,13 @@ if (voto_hover != 0)
     if (global.nm_voto == 1) global.number_like = max(0, real(global.number_like) - 1)
     if (_nuevo == 1) global.number_like = real(global.number_like) + 1
     global.nm_voto = _nuevo
-    audio_play_sound((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
+    snd3dw_play((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
     req_voto = online_request("POST", "/api/levels/" + string(global.level_id) + "/vote", { vote: _nuevo })
     exit
 }
 if (reporte_hover)
 {
-    audio_play_sound(snd_abrir_menu, 0, false)
+    snd3dw_play(snd_abrir_menu, 0, false)
     with (instance_create_depth(0, 0, depth - 50, obj_nm_reportar))
         codigo = global.level_id
 }

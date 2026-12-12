@@ -59,8 +59,8 @@ shake_cards = 0
 // reciente), las demás se corren un puesto y la barra tiembla. El bloque musical no lo hace.
 if (object_index != obj_musicblock_res && global.selected_card != -1 && instance_exists(obj_card_item) && shake_cards == 0 && drag == 0)
 {
-    audio_stop_sound(snd_shaking_cards)
-    audio_play_sound(snd_shaking_cards, 0, false)
+    snd3dw_stop(snd_shaking_cards)
+    snd3dw_play(snd_shaking_cards, 0, false)
     shake_cards = 1
     var _c = array_create(12, noone)
     with (obj_card_item)

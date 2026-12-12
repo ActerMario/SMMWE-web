@@ -110,36 +110,36 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
             with (obj_toast)
                 instance_destroy()
         }
-        audio_play_sound(snd_play_start_create, 0, false)
+        snd3dw_play(snd_play_start_create, 0, false)
         if (global.apariencia == 3)
-            audio_play_sound(snd_letsgo, 0, false)
+            snd3dw_play(snd_letsgo, 0, false)
 		
         else
         {
             switch global.jugador
             {
                 case 0:
-                    audio_play_sound(snd_letsgo, 0, false)
+                    snd3dw_play(snd_letsgo, 0, false)
                     break
                 case 1:
-                    audio_play_sound(snd_letsgo_luigi, 0, false)
+                    snd3dw_play(snd_letsgo_luigi, 0, false)
                     break
                 case 2:
-                    audio_play_sound(snd_letsgo_toad, 0, false)
+                    snd3dw_play(snd_letsgo_toad, 0, false)
                     break
                 case 3:
-                    audio_play_sound(snd_letsgo_toadette, 0, false)
+                    snd3dw_play(snd_letsgo_toadette, 0, false)
                     break
             }
 
         }
-        audio_stop_sound(music_editor)
-        audio_stop_sound(snd_SMB_dead)
-        audio_stop_sound(snd_SMB3_dead)
-        audio_stop_sound(snd_dead)
-        audio_stop_sound(snd_NSMBU_dead)
-        audio_stop_sound(snd_NSMBU_dead_lava)
-        audio_stop_sound(snd_NSMBU_dead_veneno)
+        snd3dw_stop(music_editor)
+        snd3dw_stop(snd_SMB_dead)
+        snd3dw_stop(snd_SMB3_dead)
+        snd3dw_stop(snd_dead)
+        snd3dw_stop(snd_NSMBU_dead)
+        snd3dw_stop(snd_NSMBU_dead_lava)
+        snd3dw_stop(snd_NSMBU_dead_veneno)
         global.pink_coins_total = instance_number(obj_pink_coin)
         scr_pink_lista()
         if (global.pink_coins_total != 0){
@@ -168,7 +168,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
                     mchange = 4
                 break
             default:
-                audio_play_sound(obj_levelmanager.levelmusic, 99, true)
+                snd3dw_play(obj_levelmanager.levelmusic, 99, true)
         }
 
         var mario_c = instance_create((obj_mario_editor.x + 8), (obj_mario_editor.y - 16), obj_mario_temp)
@@ -229,7 +229,7 @@ else
         event_user(4)
     alarm[5] = 10
     scr_reset_variables()
-    audio_play_sound(snd_play_start_create, 0, false)
+    snd3dw_play(snd_play_start_create, 0, false)
     with (obj_persistent)
         alarm[6] = -1
     with (obj_goalcard)
@@ -238,16 +238,16 @@ else
         alarm[6] = -1
     with (obj_levelmanager)
     {
-        audio_stop_sound(levelmusic)
+        snd3dw_stop(levelmusic)
         levelmusic = levelmusic_original
     }
-    audio_stop_sound(snd_music_mario_land)
+    snd3dw_stop(snd_music_mario_land)
     if (obj_levelmanager.sound_effect != snd_SMB_music_ground)
     {
-        audio_stop_sound(obj_levelmanager.sound_effect)
+        snd3dw_stop(obj_levelmanager.sound_effect)
         obj_levelmanager.sound_effect = 0
     }
-    audio_play_sound(music_editor, 99, true)
+    snd3dw_play(music_editor, 99, true)
     global.powerup = 0
     with (obj_levelmanager)
     {

@@ -1,5 +1,5 @@
-audio_stop_sound(snd_SMB_link_guard)
-audio_play_sound(snd_SMB_link_guard, 0, false)
+snd3dw_stop(snd_SMB_link_guard)
+snd3dw_play(snd_SMB_link_guard, 0, false)
 image_speed = 0
 image_index = 0
 spd = 6.5

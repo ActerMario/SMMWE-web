@@ -40,8 +40,8 @@ if (collision_rectangle(bbox_left, (bbox_top - 3), bbox_right, bbox_top, obj_mar
     {
         event_user(15)
         groundpount = 0
-        audio_stop_sound(other.sound)
-        audio_play_sound(other.sound, 0, false)
+        snd3dw_stop(other.sound)
+        snd3dw_play(other.sound, 0, false)
         vspeed = (-(5.62 - (2.5 * isswim)))
         y--
         yview = (y + 32)

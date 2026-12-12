@@ -1,4 +1,4 @@
-if audio_is_playing(scr_snd_switchsong())
+if snd3dw_playing(scr_snd_switchsong())
 {
     if (mysolid == obj_lighting)
         mysolid = instance_create(x, y, obj_enabledsolid)

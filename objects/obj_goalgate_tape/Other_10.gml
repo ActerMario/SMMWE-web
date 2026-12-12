@@ -1,6 +1,6 @@
 var mario_y;
-if !audio_is_playing(bgm_smwclear)
-	audio_play_sound(bgm_smwclear, 0, false)
+if !snd3dw_playing(bgm_smwclear)
+	snd3dw_play(bgm_smwclear, 0, false)
 with (obj_goalgate)
     alarm[1] = 560
 if (room != rm_editor)

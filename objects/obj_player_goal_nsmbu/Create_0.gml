@@ -2,7 +2,7 @@ with (obj_levelmanager)
     temp_ready = 0
 sprite_index = scr_NSMBU_climb_pole()
 image_speed = 0.5
-audio_play_sound(snd_NSMBU_get_vine, 0, false)
+snd3dw_play(snd_NSMBU_get_vine, 0, false)
 anim_pole = 1
 moverse = 0
 ready_move = 0

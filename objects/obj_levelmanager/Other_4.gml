@@ -5,7 +5,7 @@ if (room == rm_editor)
 }
 if (global.levelmusic != levelmusic)
 {
-    audio_stop_sound(global.levelmusic)
+    snd3dw_stop(global.levelmusic)
     global.levelmusic = levelmusic
 }
 global.yoshi = 0

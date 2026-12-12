@@ -1,7 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1)
 {
-    audio_play_sound(snd_close_palette2, 0, false)
+    snd3dw_play(snd_close_palette2, 0, false)
     with (obj_cursor)
     {
         if (cont_panel_right == 3)

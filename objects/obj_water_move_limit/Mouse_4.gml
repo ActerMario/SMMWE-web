@@ -5,7 +5,7 @@ if (global.play == 0 && global.resource_create == 0)
     {
         if (global.cursor == 0)
         {
-            audio_play_sound(snd_drag, 0, false)
+            snd3dw_play(snd_drag, 0, false)
             drag = 1
             obj_cursor.move = 1
             can_cont = 1

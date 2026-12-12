@@ -128,17 +128,17 @@ bloqueado_antes = false
 // Música del modo: snd_DSM_1..4, una por dificultad
 musica = -1
 parar_musica = function() {
-    audio_stop_sound(snd_DSM_1); audio_stop_sound(snd_DSM_2); audio_stop_sound(snd_DSM_3); audio_stop_sound(snd_DSM_4)
+    snd3dw_stop(snd_DSM_1); snd3dw_stop(snd_DSM_2); snd3dw_stop(snd_DSM_3); snd3dw_stop(snd_DSM_4)
 }
 poner_musica = function() {
     var _m = [snd_DSM_1, snd_DSM_2, snd_DSM_3, snd_DSM_4][global.sf_estrellas]
-    if (_m == musica && audio_is_playing(musica))
+    if (_m == musica && snd3dw_playing(musica))
         return;
     parar_musica()
     musica = _m
-    audio_play_sound(musica, 1, true)
+    snd3dw_play(musica, 1, true)
 }
-audio_stop_sound(snd_super_experto)
+snd3dw_stop(snd_super_experto)
 poner_musica()
 pedir_record()
 

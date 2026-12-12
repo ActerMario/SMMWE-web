@@ -92,18 +92,18 @@ if instance_exists(obj_mario)
         }
         if ((global.bg_level == "forest" || global.bg_level == "beach") && global.apariencia == 2)
         {
-            if (!audio_is_playing(snd_chapoteo_agua))
-                audio_play_sound(snd_chapoteo_agua, 0, false)
+            if (!snd3dw_playing(snd_chapoteo_agua))
+                snd3dw_play(snd_chapoteo_agua, 0, false)
         }
         else if (global.bg_level == "castle" && global.apariencia == 2)
         {
-            if (!audio_is_playing(snd_chapoteo_lava))
-                audio_play_sound(snd_chapoteo_lava, 0, false)
+            if (!snd3dw_playing(snd_chapoteo_lava))
+                snd3dw_play(snd_chapoteo_lava, 0, false)
         }
         else if (global.bg_level == "mountain" && global.modo_noche == 1 && global.apariencia == 2)
         {
-            if (!audio_is_playing(snd_chapoteo_lava))
-                audio_play_sound(snd_chapoteo_lava, 0, false)
+            if (!snd3dw_playing(snd_chapoteo_lava))
+                snd3dw_play(snd_chapoteo_lava, 0, false)
         }
     }
     else
@@ -131,7 +131,7 @@ if instance_exists(obj_mario)
     obj_mario.holding = 3
     if (mj_kp(global.abajo) && obj_mario.vspeed == 0 && obj_mario.state < 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_clown_fire, 0, 0))) && invincible == 0 && (!(collision_rectangle(bbox_left, (bbox_bottom + 8), bbox_right, (bbox_bottom + vspeed), obj_lava_water_drybones, 0, 0))) && instance_exists(obj_mario))
     {
-        audio_play_sound(scr_snd_break(), 0, false)
+        snd3dw_play(scr_snd_break(), 0, false)
         obj_mario.invincible = 1
         obj_mario.disablecontrols = 1
         obj_mario.hspeed = 0
@@ -166,7 +166,7 @@ if instance_exists(obj_mario)
     }
     if (obj_mario.state == 2 && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))) && (!(collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_spring, 0, 0))) && mj_kp(global.abajo))
     {
-        audio_play_sound(snd_shell_drybones_down, 0, false)
+        snd3dw_play(snd_shell_drybones_down, 0, false)
         gran_golpe = 1
         obj_mario.vspeed = 2
     }
@@ -181,8 +181,8 @@ if instance_exists(obj_mario)
     {
         if (gran_golpe == 1 && golpe_count == 0)
         {
-            audio_stop_sound(scr_snd_break())
-            audio_play_sound(scr_snd_break(), 0, false)
+            snd3dw_stop(scr_snd_break())
+            snd3dw_play(scr_snd_break(), 0, false)
             if (!(collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + vspeed), obj_lava_water, 0, 0)))
             {
                 obj_mario.invincible = 1

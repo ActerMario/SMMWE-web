@@ -1,7 +1,7 @@
 image_speed = 0
 c_title = make_colour_rgb(89, 15, 16)
 if instance_exists(obj_creator_jugar_editar)
-    audio_pause_sound(obj_creator_jugar_editar.music_editor)
+    snd3dw_pause(obj_creator_jugar_editar.music_editor)
 instance_create((camera_get_view_x(view_get_camera(0)) + 20), (camera_get_view_y(view_get_camera(0)) + 21), obj_input)
 instance_create_depth((camera_get_view_x(view_get_camera(0)) + 20), (camera_get_view_y(view_get_camera(0)) + 51),-16, obj_input_desc)
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 20), (camera_get_view_y(view_get_camera(0)) + 91), obj_etiquetas))

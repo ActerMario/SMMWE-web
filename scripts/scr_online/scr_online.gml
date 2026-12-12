@@ -182,7 +182,7 @@ function online_send_credentials(_win, _path) {
 		if (_u == "" || _p == "")
 		{
 			mensaje = tr("Escribe usuario y contraseña", "Enter username and password", "Digite usuário e senha", "Inserisci utente e password", "请输入用户名和密码")
-			audio_play_sound(snd_wrong, 0, false)
+			snd3dw_play(snd_wrong, 0, false)
 			exit
 		}
 		mensaje = ""

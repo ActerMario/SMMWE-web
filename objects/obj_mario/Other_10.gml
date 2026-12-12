@@ -59,7 +59,7 @@ if (invincible == 0)
                     instance_destroy()
                     break
                 case 1:
-                    audio_play_sound(scr_snd_powerdown(), 0, false)
+                    snd3dw_play(scr_snd_powerdown(), 0, false)
                     with (instance_create(0, 0, obj_mario_transform2))
                     {
                         c_powerup = 1
@@ -68,7 +68,7 @@ if (invincible == 0)
                     }
                     break
                 case -85:
-                    audio_play_sound(snd_SMB_link_powerdown, 0, false)
+                    snd3dw_play(snd_SMB_link_powerdown, 0, false)
                     global.powerup = 0
                     obj_levelmanager.mchange = 3
                     global.ef_repeat = 1
@@ -87,7 +87,7 @@ if (invincible == 0)
                     scr_lose_condition()
                     break
 				case -80:
-                    audio_play_sound(snd_SMB_link_powerdown, 0, false)
+                    snd3dw_play(snd_SMB_link_powerdown, 0, false)
                     global.powerup = 0
                     obj_levelmanager.mchange = 3
                     global.ef_repeat = 1
@@ -95,7 +95,7 @@ if (invincible == 0)
 					event_user(6)
                     break
                 case 3:
-                    audio_play_sound(scr_snd_powerdown(), 0, false)
+                    snd3dw_play(scr_snd_powerdown(), 0, false)
                     global.powerup = 1
                     if instance_exists(obj_cap_mario)
                     {
@@ -112,7 +112,7 @@ if (invincible == 0)
                     }
                     break
                 case -39:
-                    audio_play_sound(scr_snd_powerdown(), 0, false)
+                    snd3dw_play(scr_snd_powerdown(), 0, false)
                     with (instance_create(0, 0, obj_mario_transform2))
                     {
                         c_powerup = 1
@@ -131,7 +131,7 @@ if (invincible == 0)
                         obj_levelmanager.mchange = 3
                         global.ef_repeat = 1
                     }
-                    audio_play_sound(scr_snd_powerdown(), 0, false)
+                    snd3dw_play(scr_snd_powerdown(), 0, false)
                     with (instance_create(0, 0, obj_mario_transform2))
                     {
                         c_powerup = 1
@@ -179,7 +179,7 @@ if (invincible == 0)
     else
     {
         event_user(6)
-        audio_play_sound(snd_mariocap_out, 0, false)
+        snd3dw_play(snd_mariocap_out, 0, false)
         modo_vuelo = 0
         stompstyle = 1
         fly_cap = 0

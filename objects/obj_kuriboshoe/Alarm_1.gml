@@ -1,5 +1,5 @@
 if (flying == 1)
 {
-    audio_play_sound(snd_lick, 0, false)
+    snd3dw_play(snd_lick, 0, false)
     alarm[1] = 15
 }

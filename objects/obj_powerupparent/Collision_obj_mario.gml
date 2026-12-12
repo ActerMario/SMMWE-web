@@ -40,18 +40,18 @@ if (global.powerup != scr_sprite_get_constant(sprite_index))
             }
             if (object_index == obj_superflower)
             {
-                audio_stop_sound(snd_SMB_powerup_superflower)
-                audio_play_sound(snd_SMB_powerup_superflower, 0, false)
+                snd3dw_stop(snd_SMB_powerup_superflower)
+                snd3dw_play(snd_SMB_powerup_superflower, 0, false)
             }
             else if (object_index == obj_megamushroom)
             {
-                audio_stop_sound(snd_SMB_powerup_supermushroom)
-                audio_play_sound(snd_SMB_powerup_supermushroom, 0, false)
+                snd3dw_stop(snd_SMB_powerup_supermushroom)
+                snd3dw_play(snd_SMB_powerup_supermushroom, 0, false)
             }
             else
             {
-                audio_stop_sound(scr_snd_powerup())
-                audio_play_sound(scr_snd_powerup(), 0, false)
+                snd3dw_stop(scr_snd_powerup())
+                snd3dw_play(scr_snd_powerup(), 0, false)
             }
         }
     }
@@ -73,8 +73,8 @@ if (global.powerup != scr_sprite_get_constant(sprite_index))
                 cap = 2
                 sprite_powerup = other.sprite_index
             }
-            audio_stop_sound(scr_snd_powerup())
-            audio_play_sound(scr_snd_powerup(), 0, false)
+            snd3dw_stop(scr_snd_powerup())
+            snd3dw_play(scr_snd_powerup(), 0, false)
         }
     }
     else
@@ -90,25 +90,25 @@ if (global.powerup != scr_sprite_get_constant(sprite_index))
             }
             if (object_index == obj_megamushroom)
             {
-                audio_stop_sound(snd_SMB_powerup_supermushroom)
-                audio_play_sound(snd_SMB_powerup_supermushroom, 0, false)
+                snd3dw_stop(snd_SMB_powerup_supermushroom)
+                snd3dw_play(snd_SMB_powerup_supermushroom, 0, false)
             }
             else
             {
-                audio_stop_sound(scr_snd_powerup())
-                audio_play_sound(scr_snd_powerup(), 0, false)
+                snd3dw_stop(scr_snd_powerup())
+                snd3dw_play(scr_snd_powerup(), 0, false)
             }
         }
     }
 }
 else if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_powerup_second)
-    audio_play_sound(snd_NSMBU_powerup_second, 0, false)
+    snd3dw_stop(snd_NSMBU_powerup_second)
+    snd3dw_play(snd_NSMBU_powerup_second, 0, false)
 }
 else
 {
-    audio_stop_sound(scr_snd_powerup())
-    audio_play_sound(scr_snd_powerup(), 0, false)
+    snd3dw_stop(scr_snd_powerup())
+    snd3dw_play(scr_snd_powerup(), 0, false)
 }
 instance_destroy()

@@ -9,7 +9,7 @@ if (global.apariencia < 2)
 }
 else
 {
-    audio_play_sound(snd_hatch, 0, false)
+    snd3dw_play(snd_hatch, 0, false)
     if (global.apariencia == 2)
         image_index = 1
     depth = -2

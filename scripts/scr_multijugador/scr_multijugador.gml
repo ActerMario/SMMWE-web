@@ -247,8 +247,8 @@ function mj_muerte() {
 	{
 		var _n = (global.apariencia == 3)
 		array_push(obj_mj_control.muertes, { s: scr_mariodead(), x: x, y: y, vy: 0, t: 0, img: 0, vel: _n ? 1 : 0, espera: _n ? 40 : 30, nsmbu: _n })
-		if (_n) audio_play_sound(scr_NSMBU_snd_dead(global.dead_type), 0, false)
-		else audio_play_sound(scr_snd_dead(), 1, false)
+		if (_n) snd3dw_play(scr_NSMBU_snd_dead(global.dead_type), 0, false)
+		else snd3dw_play(scr_snd_dead(), 1, false)
 	}
 	global.dead_type = 0
 	return true
@@ -598,7 +598,7 @@ function mp_pausa_alternar() {
 	else if (!instance_exists(obj_player_goal_parent))
 	{
 		global.mp_pausa = 1
-		audio_play_sound(snd_pausa, 0, false)
+		snd3dw_play(snd_pausa, 0, false)
 		with (obj_mj_control) { pausa_hover = 0; pausa_pulsado = 0; pausa_voto = 0; pausa_rep = 0; pausa_aj = 0 }
 		if (!instance_exists(obj_cursor))
 		{
@@ -610,7 +610,7 @@ function mp_pausa_alternar() {
 }
 function mp_pausa_cerrar() {
 	global.mp_pausa = 0
-	audio_play_sound(snd_pausa, 0, false)
+	snd3dw_play(snd_pausa, 0, false)
 	with (obj_cursor) instance_destroy()
 	with (obj_nm_reportar) instance_destroy()
 }
@@ -633,21 +633,21 @@ function mp_pausa_paso() {
 	if (_libre) { if (point_distance(_mx, _my, 281, 71) < 27) pausa_voto = 1 else if (point_distance(_mx, _my, 341, 71) < 27) pausa_voto = -1 }
 	pausa_rep = _libre && (_mx >= 329 && _my >= 183 && _mx < 350 && _my < 204)
 	pausa_aj = _libre && (_mx >= 352 && _my >= 183 && _mx < 352 + sprite_get_width(spr_settings_button_about) && _my < 183 + sprite_get_height(spr_settings_button_about))
-	if ((pausa_hover != 0 && pausa_hover != _a[0]) || (pausa_voto != 0 && pausa_voto != _a[1]) || (pausa_rep && !_a[2])) { audio_stop_sound(snd_paloma_move); audio_play_sound(snd_paloma_move, 0, false) }
-	if (pausa_aj && !_a[3]) { audio_stop_sound(snd_menu_settings_button_move); audio_play_sound(snd_menu_settings_button_move, 0, false) }
+	if ((pausa_hover != 0 && pausa_hover != _a[0]) || (pausa_voto != 0 && pausa_voto != _a[1]) || (pausa_rep && !_a[2])) { snd3dw_stop(snd_paloma_move); snd3dw_play(snd_paloma_move, 0, false) }
+	if (pausa_aj && !_a[3]) { snd3dw_stop(snd_menu_settings_button_move); snd3dw_play(snd_menu_settings_button_move, 0, false) }
 	if (!_libre || global.mp_pausa <= 15) exit
 	var _clic = mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)   // un clic rápido a veces deja solo uno de los dos
 	if (pausa_hover == 1 && _clic) { mp_pausa_cerrar(); exit }
 	if (pausa_hover == 3 && _clic)
 	{
-		audio_play_sound(snd_salir_del_nivel, 0, false)
+		snd3dw_play(snd_salir_del_nivel, 0, false)
 		pausa_pulsado = 6
 		exit
 	}
 	if (!_clic) exit
 	if (pausa_aj)
 	{
-		audio_stop_sound(snd_niveles_mundiales); audio_play_sound(snd_niveles_mundiales, 0, false)
+		snd3dw_stop(snd_niveles_mundiales); snd3dw_play(snd_niveles_mundiales, 0, false)
 		var _c = view_get_camera(0)
 		instance_create(camera_get_view_x(_c), camera_get_view_y(_c), obj_settings_panel)
 		// Cambiar de personaje a mitad de partida desincronizaría a los demás: aquí no se puede
@@ -656,16 +656,16 @@ function mp_pausa_paso() {
 	}
 	if (pausa_rep)
 	{
-		audio_play_sound(snd_abrir_menu, 0, false)
+		snd3dw_play(snd_abrir_menu, 0, false)
 		with (instance_create_depth(0, 0, depth - 50, obj_nm_reportar)) codigo = global.level_id
 		exit
 	}
 	if (pausa_voto != 0)
 	{
-		if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user)) { audio_play_sound(snd_wrong, 0, false); exit }
+		if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user)) { snd3dw_play(snd_wrong, 0, false); exit }
 		if (!online_logged_in())
 		{
-			audio_play_sound(snd_wrong, 0, false)
+			snd3dw_play(snd_wrong, 0, false)
 			scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
 			exit
 		}
@@ -673,7 +673,7 @@ function mp_pausa_paso() {
 		if (global.nm_voto == 1) global.number_like = max(0, real(global.number_like) - 1)
 		if (_nuevo == 1) global.number_like = real(global.number_like) + 1
 		global.nm_voto = _nuevo
-		audio_play_sound((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
+		snd3dw_play((_nuevo == 0) ? snd_back : snd_aceptar, 0, false)
 		pausa_req = online_request("POST", "/api/levels/" + string(global.level_id) + "/vote", { vote: _nuevo })
 	}
 }

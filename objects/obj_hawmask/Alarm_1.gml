@@ -15,17 +15,17 @@ if (ready2 == 0)
     if (global.timer > 0)
     {
         ready2 = 1
-        audio_play_sound(snd_count, 0, false)
+        snd3dw_play(snd_count, 0, false)
     }
     else
     {
         ready2 = 2
-        audio_play_sound(snd_countend, 0, false)
+        snd3dw_play(snd_countend, 0, false)
     }
 }
 else if ((global.timer < 1) && (ready2 == 1))
 {
     ready2 = 2
-    audio_play_sound(snd_countend, 0, false)
+    snd3dw_play(snd_countend, 0, false)
 }
 

@@ -1683,6 +1683,7 @@
     {"id":{"name":"scr_tuberia_enemigos","path":"scripts/scr_tuberia_enemigos/scr_tuberia_enemigos.yy",},},
     {"id":{"name":"scr_rieles","path":"scripts/scr_rieles/scr_rieles.yy",},},
     {"id":{"name":"scr_estilo_3dw","path":"scripts/scr_estilo_3dw/scr_estilo_3dw.yy",},},
+    {"id":{"name":"scr_snd3dw","path":"scripts/scr_snd3dw/scr_snd3dw.yy",},},
     {"id":{"name":"scr_multijugador","path":"scripts/scr_multijugador/scr_multijugador.yy",},},
     {"id":{"name":"screen_round","path":"scripts/screen_round/screen_round.yy",},},
     {"id":{"name":"set_keys","path":"scripts/set_keys/set_keys.yy",},},

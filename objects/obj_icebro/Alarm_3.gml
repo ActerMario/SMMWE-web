@@ -1,7 +1,7 @@
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_snowball)
-    audio_play_sound(snd_NSMBU_snowball, 0, false)
+    snd3dw_stop(snd_NSMBU_snowball)
+    snd3dw_play(snd_NSMBU_snowball, 0, false)
 }
 if instance_exists(obj_mario)
 {

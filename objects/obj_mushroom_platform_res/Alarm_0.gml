@@ -12,7 +12,7 @@ if (drag == 1)
     move_snap(16, 16)
     if (play_sound == 0 && (x != x_start || y != y_start))
     {
-        audio_play_sound(snd_drag, 0, false)
+        snd3dw_play(snd_drag, 0, false)
         play_sound = 1
     }
     if (obj_persistent.modo_android == 1 && obj_cursor.move_view == 0)
@@ -22,8 +22,8 @@ if (drag == 1)
     }
     if (x != prev_x || y != prev_y)
     {
-        audio_stop_sound(snd_move_object)
-        audio_play_sound(snd_move_object, 0, false)
+        snd3dw_stop(snd_move_object)
+        snd3dw_play(snd_move_object, 0, false)
         prev_x = x
         prev_y = y
         if instance_exists(obj_ventana)
@@ -50,12 +50,12 @@ else
 {
     if (drop_lock == 1)
     {
-        audio_play_sound(snd_ground_bomb, 0, false)
+        snd3dw_play(snd_ground_bomb, 0, false)
         x = x_start
         y = y_start
     }
     else if (x != x_start || y != y_start)
-        audio_play_sound(snd_mario_add, 0, false)
+        snd3dw_play(snd_mario_add, 0, false)
     move_snap(16, 16)
     drop_lock = 0
     ventana = 0

@@ -29,7 +29,7 @@ if (held == 0)
         obj_mario.holding = 2
         if (global.apariencia == 3)
         {
-            audio_play_sound(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
+            snd3dw_play(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
             with (other.id)
             {
                 triple_jump = 0

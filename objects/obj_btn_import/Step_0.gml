@@ -23,7 +23,7 @@ if (string_pos(".swe", string_lower(_nombre)) != string_length(_nombre) - 3)
 // Comprobación básica: un .swe es base64 + hash de 40 caracteres
 if (string_length(_datos) < 41)
 {
-    audio_play_sound(snd_wrong, 0, false)
+    snd3dw_play(snd_wrong, 0, false)
     scr_toast(1, scr_language(103))
     exit
 }
@@ -31,7 +31,7 @@ SaveStringToFile(global.directorio + _nombre, _datos)
 if (LoadJSONFromFile(global.directorio + _nombre) == 0)
 {
     web_file_delete(global.directorio + _nombre)
-    audio_play_sound(snd_wrong, 0, false)
+    snd3dw_play(snd_wrong, 0, false)
     scr_toast(1, scr_language(103))
     exit
 }

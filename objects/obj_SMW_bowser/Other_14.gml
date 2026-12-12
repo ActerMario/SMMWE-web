@@ -25,8 +25,8 @@ if ((collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom 
         col_one_top = collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_onewaygate_top, 0, 0)
         if col_one_top
         {
-            if (!audio_is_playing(snd_oneway))
-                audio_play_sound(snd_oneway, 0, false)
+            if (!snd3dw_playing(snd_oneway))
+                snd3dw_play(snd_oneway, 0, false)
             with (col_one_top)
                 rot = 1
         }
@@ -76,8 +76,8 @@ if (instance_exists(obj_lava_water) && (bbox_bottom - 8) > (obj_lava_water.y - 1
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
     }
-    audio_stop_sound(snd_bowser_dead)
-    audio_play_sound(snd_bowser_dead, 0, false)
+    snd3dw_stop(snd_bowser_dead)
+    snd3dw_play(snd_bowser_dead, 0, false)
     with (instance_create(x, y, obj_bowser_dead))
         direct = other.direct
     instance_destroy()
@@ -89,8 +89,8 @@ else if ((bbox_top - 16) > room_height && global.bg_level != "castle" && global.
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
     }
-    audio_stop_sound(snd_bowser_dead)
-    audio_play_sound(snd_bowser_dead, 0, false)
+    snd3dw_stop(snd_bowser_dead)
+    snd3dw_play(snd_bowser_dead, 0, false)
     if instance_exists(obj_levelmanager)
     {
         with (obj_levelmanager)

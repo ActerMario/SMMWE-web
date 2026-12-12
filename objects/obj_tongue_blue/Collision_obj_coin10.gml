@@ -5,8 +5,8 @@ if (!hunger)
     alarm[0] = 8
     foodsprite = other.sprite_index
     foodoffset = 8
-    audio_stop_sound(snd_coin10)
-    audio_play_sound(snd_coin10, 0, false)
+    snd3dw_stop(snd_coin10)
+    snd3dw_play(snd_coin10, 0, false)
     if (other.object_index == obj_coin50)
         global.coins += 50
     else if (other.object_index == obj_coin30)

@@ -1,6 +1,6 @@
-audio_stop_sound(levelmusic)
-audio_stop_sound(scr_snd_starman())
-audio_stop_sound(snd_n64)
-audio_stop_sound(scr_music_link())
-audio_stop_sound(scr_snd_switchsong())
+snd3dw_stop(levelmusic)
+snd3dw_stop(scr_snd_starman())
+snd3dw_stop(snd_n64)
+snd3dw_stop(scr_music_link())
+snd3dw_stop(scr_snd_switchsong())
 

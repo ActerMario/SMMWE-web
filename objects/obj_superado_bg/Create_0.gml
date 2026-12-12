@@ -49,4 +49,4 @@ with (obj_cursor)
     depth = other.depth - 10
 }
 audio_stop_all()
-audio_play_sound(snd_course_clear, 0, false)
+snd3dw_play(snd_course_clear, 0, false)

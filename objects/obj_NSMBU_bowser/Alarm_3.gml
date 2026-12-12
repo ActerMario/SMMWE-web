@@ -7,8 +7,8 @@ if (vspeed == 0 && state == 1 && jump == 0 && fire_anim == 0 && multi_fire == 0 
         alarm[3] = 5
         exit
     }
-    audio_stop_sound(snd_NSMBU_bowser_multifire)
-    audio_play_sound(snd_NSMBU_bowser_multifire, 0, false)
+    snd3dw_stop(snd_NSMBU_bowser_multifire)
+    snd3dw_play(snd_NSMBU_bowser_multifire, 0, false)
     multi_fire = 1
 }
 else

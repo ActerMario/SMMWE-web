@@ -1,4 +1,4 @@
-audio_play_sound(scr_snd_powerdown(), 0, false)
+snd3dw_play(scr_snd_powerdown(), 0, false)
 with (instance_create(x, y, obj_enemy_dead))
 {
     girar = 1

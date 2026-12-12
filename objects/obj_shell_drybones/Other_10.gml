@@ -1,4 +1,4 @@
-audio_play_sound(scr_snd_break(), 0, false)
+snd3dw_play(scr_snd_break(), 0, false)
 switch global.apariencia
 {
     case 0:

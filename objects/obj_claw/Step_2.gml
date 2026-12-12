@@ -90,7 +90,7 @@ if (hold == 2)
             else
                 obj_mario.vspeed = -4.25
             obj_mario.hspeed = knopen_xspeed[segmenten]
-            audio_play_sound(scr_jump(), 0, false)
+            snd3dw_play(scr_jump(), 0, false)
             with (mj_cual(true)) repeat (mj_cargar())
             {
                 jumpnow = 1
@@ -136,7 +136,7 @@ if (hold == 2)
                 isduck = 0
                 y--
                 stompstyle = 1
-                audio_play_sound(scr_snd_spinjump(), 0, false)
+                snd3dw_play(scr_snd_spinjump(), 0, false)
                 alarm[7] = 10
             }
         }

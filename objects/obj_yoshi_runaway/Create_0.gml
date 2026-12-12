@@ -17,7 +17,7 @@ hspeed = (direct * 2)
 global.yoshi = 0
 mouthholder = noone
 mouthsprite = noone
-audio_play_sound(snd_yoshi_golpe, 0, false)
+snd3dw_play(snd_yoshi_golpe, 0, false)
 ready = 0
 modo_lava = 0
 alarm[0] = 80

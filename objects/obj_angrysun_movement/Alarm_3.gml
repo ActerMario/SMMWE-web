@@ -6,8 +6,8 @@ motion_set(270, 3)
 if (global.apariencia == 3)
 {
     if (global.modo_noche == 0)
-        audio_play_sound(snd_NSMBU_angrysun, 0, false)
+        snd3dw_play(snd_NSMBU_angrysun, 0, false)
     else
-        audio_play_sound(snd_NSMBU_happymoon, 0, false)
+        snd3dw_play(snd_NSMBU_happymoon, 0, false)
 }
 

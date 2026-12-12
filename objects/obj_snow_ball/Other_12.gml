@@ -16,7 +16,7 @@ if mj_k(global.abajo)
 }
 else if (mj_k(global.arriba) && global.apariencia == 2)
 {
-    audio_play_sound(scr_snd_kick(), 0, false)
+    snd3dw_play(scr_snd_kick(), 0, false)
     with (mj_cual(true)) repeat (mj_cargar())
         event_user(7)
     obj_mario.stompstyle = 0
@@ -39,10 +39,10 @@ else if (mj_k(global.arriba) && global.apariencia == 2)
 else if (vspeed >= 0)
 {
     if (global.apariencia == 3)
-        audio_play_sound(choose(snd_NSMBU_throw1, snd_NSMBU_throw2, snd_NSMBU_throw1), 0, false)
+        snd3dw_play(choose(snd_NSMBU_throw1, snd_NSMBU_throw2, snd_NSMBU_throw1), 0, false)
     else
     {
-        audio_play_sound(scr_snd_kick(), 0, false)
+        snd3dw_play(scr_snd_kick(), 0, false)
         with (instance_create((x + 8), (y - 2), obj_smoke))
             sprite_index = spr_spinthump
     }

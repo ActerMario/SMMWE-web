@@ -53,8 +53,8 @@ switch s_sprout
 }
 
 if (s_sprout == -50)
-    audio_play_sound(snd_SMB_sprout_superflower, 0, false)
+    snd3dw_play(snd_SMB_sprout_superflower, 0, false)
 else
-    audio_play_sound(scr_snd_sprout(), 0, false)
+    snd3dw_play(scr_snd_sprout(), 0, false)
 alarm[1] = 1
 

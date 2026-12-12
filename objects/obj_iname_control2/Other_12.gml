@@ -6,7 +6,7 @@ with (obj_lun)
 with (obj_lp)
     write = 0
 mensaje = ""
-audio_play_sound(snd_select_guardabot, 0, false)
+snd3dw_play(snd_select_guardabot, 0, false)
 if (modo_registro)
 {
     campo_user.y = y + 80

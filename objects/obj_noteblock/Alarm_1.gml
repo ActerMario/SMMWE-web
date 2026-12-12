@@ -6,8 +6,8 @@ if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_
     ready2 = 0
     with (mj_cual(true)) repeat (mj_cargar())
     {
-        audio_stop_sound(other.sound_block)
-        audio_play_sound(other.sound_block, 0, false)
+        snd3dw_stop(other.sound_block)
+        snd3dw_play(other.sound_block, 0, false)
         vspeed = (-(5 - (2 * isswim)))
         y--
         state = 2
@@ -18,13 +18,13 @@ if (ready2 == 1 && instance_exists(obj_mario) && place_meeting(x, (y - 16), obj_
         {
             if (global.apariencia == 3)
             {
-                audio_stop_sound(snd_NSMBU_spinjump)
-                audio_play_sound(snd_NSMBU_spinjump, 0, false)
+                snd3dw_stop(snd_NSMBU_spinjump)
+                snd3dw_play(snd_NSMBU_spinjump, 0, false)
             }
             else
             {
-                audio_stop_sound(snd_spin)
-                audio_play_sound(snd_spin, 0, false)
+                snd3dw_stop(snd_spin)
+                snd3dw_play(snd_spin, 0, false)
             }
             stompstyle = 1
         }

@@ -1,5 +1,5 @@
-audio_stop_sound(snd_bump)
-audio_play_sound(snd_bump, 0, false)
+snd3dw_stop(snd_bump)
+snd3dw_play(snd_bump, 0, false)
 if (wings == 1)
 {
     with (instance_create((x + (9 * direct)), (y + 9), obj_wings_dead))

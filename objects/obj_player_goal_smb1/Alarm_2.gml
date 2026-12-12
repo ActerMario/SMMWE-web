@@ -1,4 +1,4 @@
-if ((!audio_is_playing(bgm_sm1clear)) && (!audio_is_playing(snd_SMB_clear_superball)))
+if ((!snd3dw_playing(bgm_sm1clear)) && (!snd3dw_playing(snd_SMB_clear_superball)))
 {
     if (instance_exists(obj_editormanager) && obj_levelmanager.editor == 0)
     {

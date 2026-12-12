@@ -18,12 +18,12 @@ if (kickme == 1)
                 if (global.apariencia < 2)
                 {
                     if instance_exists(obj_kuribo_drybones)
-                        audio_play_sound(snd_SMB3_kick, 0, false)
+                        snd3dw_play(snd_SMB3_kick, 0, false)
                     else
-                        audio_play_sound(snd_step_enemy, 0, false)
+                        snd3dw_play(snd_step_enemy, 0, false)
                 }
                 else
-                    audio_play_sound(snd_kick, 0, false)
+                    snd3dw_play(snd_kick, 0, false)
                 with (other.id)
                     event_user(1)
                 instance_create(other.x, (other.y + 22), obj_spinthump)
@@ -31,7 +31,7 @@ if (kickme == 1)
             }
             else if (vspeed >= 0 || (vspeed >= 0 && global.yoshi > 0))
             {
-                audio_play_sound(scr_snd_kick(), 0, false)
+                snd3dw_play(scr_snd_kick(), 0, false)
                 with (instance_create(x, y, obj_smoke))
                     sprite_index = spr_spinthump
                 with (mj_cual(true)) repeat (mj_cargar())

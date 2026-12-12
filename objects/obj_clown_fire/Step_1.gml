@@ -3,9 +3,9 @@ if (carga == 1)
 if (inmario == 1 && carga == 0 && mj_k(global.lanzar_agarrar))
 {
     if (global.apariencia == 3)
-        audio_play_sound(snd_NSMBU_clown_charge_start, 0, false)
+        snd3dw_play(snd_NSMBU_clown_charge_start, 0, false)
     else
-        audio_play_sound(scr_snd_clown_fire_charge(), 0, false)
+        snd3dw_play(scr_snd_clown_fire_charge(), 0, false)
     carga = 1
 }
 if (inmario == 1)
@@ -16,8 +16,8 @@ if (inmario == 1)
         {
             if mj_k(global.lanzar_agarrar)
             {
-                if (global.apariencia == 3 && (!audio_is_playing(snd_NSMBU_clown_charge_start)) && (!audio_is_playing(snd_NSMBU_clown_charge_end)))
-                    audio_play_sound(snd_NSMBU_clown_charge_end, 1, true)
+                if (global.apariencia == 3 && (!snd3dw_playing(snd_NSMBU_clown_charge_start)) && (!snd3dw_playing(snd_NSMBU_clown_charge_end)))
+                    snd3dw_play(snd_NSMBU_clown_charge_end, 1, true)
                 if (fire > 120)
                     sprite_index = s_clown_evil
                 else
@@ -40,9 +40,9 @@ if (inmario == 1)
                 carga = 0
                 audio_charge = 0
                 sprite_index = s_clown
-                audio_stop_sound(scr_snd_clown_fire_charge())
-                audio_stop_sound(snd_NSMBU_clown_charge_start)
-                audio_stop_sound(snd_NSMBU_clown_charge_end)
+                snd3dw_stop(scr_snd_clown_fire_charge())
+                snd3dw_stop(snd_NSMBU_clown_charge_start)
+                snd3dw_stop(snd_NSMBU_clown_charge_end)
                 if (fire > 120)
                 {
                     if (global.powerup == 2)

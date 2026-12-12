@@ -1,7 +1,7 @@
 if (global.apariencia == 0 or global.apariencia == 1)
-        audio_play_sound(snd_SMB3_break, 0, false)
+        snd3dw_play(snd_SMB3_break, 0, false)
 else
-        audio_play_sound(snd_break, 0, false)
+        snd3dw_play(snd_break, 0, false)
 instance_destroy()
 with (instance_create((other.x + 8), (other.y + 8), obj_shard))
     {

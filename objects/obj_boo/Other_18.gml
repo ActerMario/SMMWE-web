@@ -31,10 +31,10 @@ if instance_exists(obj_mario)
             movenow = 0
             if (global.apariencia == 3 && move_sound == 1)
             {
-                audio_stop_sound(snd_NSMBU_boo)
-                audio_stop_sound(snd_NSMBU_boo_stop)
+                snd3dw_stop(snd_NSMBU_boo)
+                snd3dw_stop(snd_NSMBU_boo_stop)
                 if (choose(0, 1, 0, 1, 0, 1) == 1 && (!outside_view()))
-                    audio_play_sound(snd_NSMBU_boo, 0, false)
+                    snd3dw_play(snd_NSMBU_boo, 0, false)
                 move_sound = 0
             }
         }
@@ -43,10 +43,10 @@ if instance_exists(obj_mario)
             movenow = 1
             if (global.apariencia == 3 && move_sound == 0)
             {
-                audio_stop_sound(snd_NSMBU_boo)
-                audio_stop_sound(snd_NSMBU_boo_stop)
+                snd3dw_stop(snd_NSMBU_boo)
+                snd3dw_stop(snd_NSMBU_boo_stop)
                 if (!outside_view())
-                    audio_play_sound(snd_NSMBU_boo_stop, 0, false)
+                    snd3dw_play(snd_NSMBU_boo_stop, 0, false)
                 move_sound = 1
             }
         }
@@ -58,10 +58,10 @@ if instance_exists(obj_mario)
             movenow = 0
             if (global.apariencia == 3 && move_sound == 1)
             {
-                audio_stop_sound(snd_NSMBU_boo)
-                audio_stop_sound(snd_NSMBU_boo_stop)
+                snd3dw_stop(snd_NSMBU_boo)
+                snd3dw_stop(snd_NSMBU_boo_stop)
                 if (choose(0, 1, 0, 1, 0, 1) == 1 && (!outside_view()))
-                    audio_play_sound(snd_NSMBU_boo, 0, false)
+                    snd3dw_play(snd_NSMBU_boo, 0, false)
                 move_sound = 0
             }
         }
@@ -70,10 +70,10 @@ if instance_exists(obj_mario)
             movenow = 1
             if (global.apariencia == 3 && move_sound == 0)
             {
-                audio_stop_sound(snd_NSMBU_boo)
-                audio_stop_sound(snd_NSMBU_boo_stop)
+                snd3dw_stop(snd_NSMBU_boo)
+                snd3dw_stop(snd_NSMBU_boo_stop)
                 if (!outside_view())
-                    audio_play_sound(snd_NSMBU_boo_stop, 0, false)
+                    snd3dw_play(snd_NSMBU_boo_stop, 0, false)
                 move_sound = 1
             }
         }
@@ -83,10 +83,10 @@ if instance_exists(obj_mario)
         movenow = 1
         if (global.apariencia == 3 && move_sound == 0)
         {
-            audio_stop_sound(snd_NSMBU_boo)
-            audio_stop_sound(snd_NSMBU_boo_stop)
+            snd3dw_stop(snd_NSMBU_boo)
+            snd3dw_stop(snd_NSMBU_boo_stop)
             if (!outside_view())
-                audio_play_sound(snd_NSMBU_boo_stop, 0, false)
+                snd3dw_play(snd_NSMBU_boo_stop, 0, false)
             move_sound = 1
         }
     }
@@ -96,10 +96,10 @@ else
     movenow = 1
     if (global.apariencia == 3 && move_sound == 0)
     {
-        audio_stop_sound(snd_NSMBU_boo)
-        audio_stop_sound(snd_NSMBU_boo_stop)
+        snd3dw_stop(snd_NSMBU_boo)
+        snd3dw_stop(snd_NSMBU_boo_stop)
         if (!outside_view())
-            audio_play_sound(snd_NSMBU_boo_stop, 0, false)
+            snd3dw_play(snd_NSMBU_boo_stop, 0, false)
         move_sound = 1
     }
 }

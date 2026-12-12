@@ -1,7 +1,7 @@
 if (other.hardness < 99 && other.visible == true)
 {
-    audio_stop_sound(snd_SMB_link_dead_enemigo)
-    audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
+    snd3dw_stop(snd_SMB_link_dead_enemigo)
+    snd3dw_play(snd_SMB_link_dead_enemigo, 0, false)
     if (other.object_index == obj_bobomb || other.object_index == obj_bobomb_ready)
     {
         with (instance_create((other.x - 8), other.y, obj_bobomb_hold))

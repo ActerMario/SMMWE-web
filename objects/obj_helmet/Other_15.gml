@@ -1,5 +1,5 @@
-audio_stop_sound(snd_helmet_remove)
-audio_play_sound(snd_helmet_remove, 0, false)
+snd3dw_stop(snd_helmet_remove)
+snd3dw_play(snd_helmet_remove, 0, false)
 imdead = instance_create(x, y, obj_enemy_dead)
 imdead.girar = 1
 imdead.sprite_index = sprite_index

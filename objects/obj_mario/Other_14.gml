@@ -52,7 +52,7 @@ if (disablecontrols == 0)
             vspeed = 0
         if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
         {
-            audio_play_sound(scr_jump(), 0, false)
+            snd3dw_play(scr_jump(), 0, false)
             state = 2
             jumpnow = 1
             if (isswim == 1)
@@ -139,7 +139,7 @@ if (disablecontrols == 0)
                 vspeed = -1.8
             else
                 vspeed = -3.75
-            audio_play_sound(scr_jump(), 0, false)
+            snd3dw_play(scr_jump(), 0, false)
             jumpnow = 1
             state = 2
         }

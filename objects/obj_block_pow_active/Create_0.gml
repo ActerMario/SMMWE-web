@@ -2,23 +2,23 @@ switch global.apariencia
 {
     case 0:
         sprite_index = spr_SMB_pow_explode
-        audio_stop_sound(snd_SMB3_pow)
-        audio_play_sound(snd_SMB3_pow, 0, false)
+        snd3dw_stop(snd_SMB3_pow)
+        snd3dw_play(snd_SMB3_pow, 0, false)
         break
     case 1:
         sprite_index = spr_SMB3_pow_explode
-        audio_stop_sound(snd_SMB3_pow)
-        audio_play_sound(snd_SMB3_pow, 0, false)
+        snd3dw_stop(snd_SMB3_pow)
+        snd3dw_play(snd_SMB3_pow, 0, false)
         break
     case 2:
         sprite_index = spr_pow_explode
-        audio_stop_sound(snd_pow)
-        audio_play_sound(snd_pow, 0, false)
+        snd3dw_stop(snd_pow)
+        snd3dw_play(snd_pow, 0, false)
         break
     case 3:
         sprite_index = spr_NSMBU_pow_explode
-        audio_stop_sound(snd_NSMBU_pow)
-        audio_play_sound(snd_NSMBU_pow, 0, false)
+        snd3dw_stop(snd_NSMBU_pow)
+        snd3dw_play(snd_NSMBU_pow, 0, false)
         with (instance_create(x, y, obj_spinthump))
         {
             sprite_index = spr_NSMBU_effect_pow

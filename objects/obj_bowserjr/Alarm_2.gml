@@ -1,6 +1,6 @@
 if (fire != 3)
 {
-    audio_play_sound(snd_SMB3_bowser_fire, 0, false)
+    snd3dw_play(snd_SMB3_bowser_fire, 0, false)
     if (direct == 1)
         instance_create((x + 13), (y + 3), obj_bowserjr_fire)
     else

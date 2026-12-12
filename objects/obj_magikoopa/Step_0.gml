@@ -4,8 +4,8 @@ if (ready == 0)
     {
         if (global.apariencia == 3 && (!outside_view()))
         {
-            audio_stop_sound(snd_NSMBU_kamek_disappear)
-            audio_play_sound(snd_NSMBU_kamek_disappear, 0, false)
+            snd3dw_stop(snd_NSMBU_kamek_disappear)
+            snd3dw_play(snd_NSMBU_kamek_disappear, 0, false)
         }
         sprite_index = s_magikoopa_disappear
         image_index = 0
@@ -25,8 +25,8 @@ else if (ready == 2)
 {
     if (global.apariencia == 3 && (!outside_view()))
     {
-        audio_stop_sound(snd_NSMBU_kamek_appear)
-        audio_play_sound(snd_NSMBU_kamek_appear, 0, false)
+        snd3dw_stop(snd_NSMBU_kamek_appear)
+        snd3dw_play(snd_NSMBU_kamek_appear, 0, false)
     }
     visible = true
     sprite_index = s_magikoopa_appear

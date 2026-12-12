@@ -87,5 +87,5 @@ if (mouse_check_button_released(mb_left) && obj_levelmanager.editor == 1 && draw
     move_bar = 0
     if ((!instance_exists(obj_ventana_mario)) && obj_persistent.modo_android == 1)
         obj_editormanager.expand_open = 0
-    audio_play_sound(snd_colocar_objectos, 0, false)
+    snd3dw_play(snd_colocar_objectos, 0, false)
 }

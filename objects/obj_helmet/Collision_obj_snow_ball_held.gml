@@ -2,15 +2,15 @@ if (other.bbox_bottom < ((bbox_top - vvelocidad) + 8) && other.vspeed >= 0)
 {
     if (object_index == obj_helmet_spiny)
     {
-        audio_play_sound(snd_helmet_spiny, 0, false)
+        snd3dw_play(snd_helmet_spiny, 0, false)
         with (other.id)
             event_user(0)
         exit
     }
     else
     {
-        audio_stop_sound(snd_helmet)
-        audio_play_sound(snd_helmet, 0, false)
+        snd3dw_stop(snd_helmet)
+        snd3dw_play(snd_helmet, 0, false)
         with (instance_create(x, y, obj_smoke))
             sprite_index = spr_starhelmet
     }

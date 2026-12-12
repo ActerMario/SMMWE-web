@@ -9,8 +9,8 @@ if (global.apariencia == 3)
     }
     else
     {
-        audio_stop_sound(snd_foo_dead)
-        audio_play_sound(snd_foo_dead, 0, false)
+        snd3dw_stop(snd_foo_dead)
+        snd3dw_play(snd_foo_dead, 0, false)
         with (instance_create(x, (y + 8), obj_smoke))
             sprite_index = spr_NSMBU_smoke_foo
         instance_destroy()

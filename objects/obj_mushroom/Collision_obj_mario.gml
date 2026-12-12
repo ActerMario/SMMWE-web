@@ -27,8 +27,8 @@ if (global.apariencia == 3)
 }
 if (global.powerup == 0)
 {
-    audio_stop_sound(scr_snd_powerup())
-    audio_play_sound(scr_snd_powerup(), 0, false)
+    snd3dw_stop(scr_snd_powerup())
+    snd3dw_play(scr_snd_powerup(), 0, false)
     if instance_exists(obj_mario)
     {
         with (instance_create(0, 0, obj_mario_transform2))
@@ -41,12 +41,12 @@ if (global.powerup == 0)
 }
 else if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_powerup_second)
-    audio_play_sound(snd_NSMBU_powerup_second, 0, false)
+    snd3dw_stop(snd_NSMBU_powerup_second)
+    snd3dw_play(snd_NSMBU_powerup_second, 0, false)
 }
 else
 {
-    audio_stop_sound(scr_snd_powerup())
-    audio_play_sound(scr_snd_powerup(), 0, false)
+    snd3dw_stop(scr_snd_powerup())
+    snd3dw_play(scr_snd_powerup(), 0, false)
 }
 instance_destroy()

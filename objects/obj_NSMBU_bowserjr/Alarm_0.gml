@@ -11,8 +11,8 @@ if (vspeed == 0 && state == 1 && jump < 2 && fire == 0 && groundpount == 0)
             vspeed = -0.5
         else
             vspeed = -3.5
-        audio_stop_sound(snd_NSMBU_bowserjr_jump)
-        audio_play_sound(snd_NSMBU_bowserjr_jump, 0, false)
+        snd3dw_stop(snd_NSMBU_bowserjr_jump)
+        snd3dw_play(snd_NSMBU_bowserjr_jump, 0, false)
         if (instance_exists(obj_mario) && x > (obj_mario.x + 64) && direct == -1)
             hspeed = -2
         else if (instance_exists(obj_mario) && x < (obj_mario.x - 64) && direct == 1)

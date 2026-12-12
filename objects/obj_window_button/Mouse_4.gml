@@ -1,6 +1,6 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (transform != 4)
-    audio_play_sound(snd_cambio_objecto, 0, false)
+    snd3dw_play(snd_cambio_objecto, 0, false)
 var _riel = riel_es_boton(id)
 if (image_index == 0 || _riel)
 {

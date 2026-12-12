@@ -7,7 +7,7 @@ if (obj_mario.isduck == 1)
         {
             mouthholder = obj_yoshifire
             mouthsprite = spr_podoboo
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_one)
             mouthholder = noone
             mouthsprite = noone
@@ -20,7 +20,7 @@ if (obj_mario.isduck == 1)
     {
         mouthholder = obj_yoshifire
         mouthsprite = spr_podoboo
-        audio_play_sound(snd_flames, 0, false)
+        snd3dw_play(snd_flames, 0, false)
         instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire)
         with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire))
             alarm[2] = 4
@@ -42,7 +42,7 @@ else
         {
             mouthholder = obj_yoshifire
             mouthsprite = spr_podoboo
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_one)
             mouthholder = noone
             mouthsprite = noone
@@ -55,7 +55,7 @@ else
     {
         mouthholder = obj_yoshifire
         mouthsprite = spr_podoboo
-        audio_play_sound(snd_flames, 0, false)
+        snd3dw_play(snd_flames, 0, false)
         instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire)
         with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire))
             alarm[2] = 4

@@ -21,6 +21,6 @@ s_contorno_1 = 0
 s_paracaidas = 0
 s_hongo_1 = 0
 number = 5
-audio_play_sound(snd_open_windows, 0, false)
+snd3dw_play(snd_open_windows, 0, false)
 no_enable_move = 0
 

@@ -2,12 +2,12 @@ if (press == 0)
 {
     if (global.apariencia == 3)
     {
-        audio_play_sound(snd_NSMBU_switch, 0, false)
+        snd3dw_play(snd_NSMBU_switch, 0, false)
         with (instance_create(x, y, obj_smoke))
             sprite_index = spr_NSMBU_ppress_anim
     }
     else
-        audio_play_sound(snd_warning, 0, false)
+        snd3dw_play(snd_warning, 0, false)
     sprite_index = spr_pswitch_press
     image_index = global.apariencia
     image_speed = 0

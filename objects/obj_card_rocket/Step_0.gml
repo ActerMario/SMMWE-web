@@ -6,7 +6,7 @@ if (mouse_check_button(mb_left) && obj_levelmanager.editor == 1 && obj_editorman
 {
     if (counter_anim >= 11.85)
     {
-        audio_play_sound(snd_rocket_go, 0, false)
+        snd3dw_play(snd_rocket_go, 0, false)
         sprite_index = spr_rocket
         image_speed = 0
         image_index = 0
@@ -23,7 +23,7 @@ if (mouse_check_button(mb_left) && obj_levelmanager.editor == 1 && obj_editorman
 }
 else if (mouse_check_button_released(mb_left) && sprite_index == spr_rocket_go)
 {
-    audio_stop_sound(snd_rocket_count)
+    snd3dw_stop(snd_rocket_count)
     sprite_index = spr_rocket
     image_speed = 0
     image_index = 0

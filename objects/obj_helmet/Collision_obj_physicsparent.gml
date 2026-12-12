@@ -1,7 +1,7 @@
 if (other.bbox_bottom < ((bbox_top - vvelocidad) + 8) && other.vspeed >= 0 && other.object_index != obj_thwomp && other.object_index != obj_coin_pow && other.object_index != obj_spring_land && other.object_index != obj_grinder && other.object_index != obj_magikoopa && other.object_index != obj_cannon && other.object_index != obj_cannon_red && other.object_index != obj_mushroom && other.object_index != obj_yoshifire && other.object_index != obj_yoshifire_one && other.object_index != obj_1up && other.object_index != obj_fireflower && other.object_index != obj_cap && other.object_index != obj_star && other.object_index != obj_bowser_fire_down && other.object_index != obj_bullebill_base && other.object_index != obj_piranhaplant && other.object_index != obj_boo)
 {
-    audio_stop_sound(snd_helmet)
-    audio_play_sound(snd_helmet, 0, false)
+    snd3dw_stop(snd_helmet)
+    snd3dw_play(snd_helmet, 0, false)
     with (instance_create(x, y, obj_smoke))
         sprite_index = spr_starhelmet
     if (variable_instance_exists(other.object_index, "paracaidas") && other.paracaidas == 1)

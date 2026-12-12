@@ -55,9 +55,9 @@ if (hspeed != 0 && fly == 0 && sprite_index != spr_NSMBU_boomboom_standup_b)
     {
         if (grito == 0 && (!outside_view()))
         {
-            audio_stop_sound(snd_boomboom_grito1)
-            audio_stop_sound(snd_boomboom_grito2)
-            audio_play_sound(snd_boomboom_grito1, 0, false)
+            snd3dw_stop(snd_boomboom_grito1)
+            snd3dw_stop(snd_boomboom_grito2)
+            snd3dw_play(snd_boomboom_grito1, 0, false)
             grito = 1
         }
         direct = -1
@@ -66,18 +66,18 @@ if (hspeed != 0 && fly == 0 && sprite_index != spr_NSMBU_boomboom_standup_b)
     {
         if (grito == 1 && (!outside_view()))
         {
-            audio_stop_sound(snd_boomboom_grito1)
-            audio_stop_sound(snd_boomboom_grito2)
-            audio_play_sound(snd_boomboom_grito2, 0, false)
+            snd3dw_stop(snd_boomboom_grito1)
+            snd3dw_stop(snd_boomboom_grito2)
+            snd3dw_play(snd_boomboom_grito2, 0, false)
             grito = 0
         }
         direct = 1
     }
 }
-if (sprite_index == spr_NSMBU_boomboom_fly_b && (!audio_is_playing(snd_boomboom_ruleta)))
-    audio_play_sound(snd_boomboom_ruleta, 1, true)
+if (sprite_index == spr_NSMBU_boomboom_fly_b && (!snd3dw_playing(snd_boomboom_ruleta)))
+    snd3dw_play(snd_boomboom_ruleta, 1, true)
 else if (sprite_index != spr_NSMBU_boomboom_fly_b || outside_view())
-    audio_stop_sound(snd_boomboom_ruleta)
+    snd3dw_stop(snd_boomboom_ruleta)
 if (gravity == 0 && sprite_index == spr_NSMBU_boomboom_standup_b)
 {
     hspeed = (max(0, (abs(hspeed) - 0.24)) * sign(hspeed))

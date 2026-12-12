@@ -4,13 +4,13 @@ sprite_index = scr_mariodead()
 image_speed = 0
 dead_lava = 0
 if (global.apariencia == 3)
-    audio_play_sound(scr_NSMBU_snd_dead(global.dead_type), 0, false)
+    snd3dw_play(scr_NSMBU_snd_dead(global.dead_type), 0, false)
 else
-    audio_play_sound(scr_snd_dead(), 1, false)
+    snd3dw_play(scr_snd_dead(), 1, false)
 global.dead_type = 0
 if (global.powerup == -50)
 {
-    audio_stop_sound(obj_levelmanager.levelmusic)
+    snd3dw_stop(obj_levelmanager.levelmusic)
     with (obj_levelmanager)
     {
         levelmusic = levelmusic_temp
@@ -24,19 +24,19 @@ with (obj_levelmanager)
     alarm[10] = 1
     speed = 0
 }
-audio_stop_sound(scr_snd_starman())
-audio_stop_sound(scr_music_link())
-audio_stop_sound(snd_n64)
-audio_stop_sound(scr_snd_skid())
-audio_stop_sound(snd_pmeter)
-audio_stop_sound(snd_NSMBU_vine_up)
-audio_stop_sound(snd_clown_damage)
-audio_stop_sound(snd_SMB3_clown_damage)
-audio_stop_sound(snd_SMB3_clown_fire_charge)
-audio_stop_sound(snd_clown_fire_charge)
-audio_stop_sound(snd_NSMBU_clown_fly)
-audio_stop_sound(snd_NSMBU_clown_charge_start)
-audio_stop_sound(snd_NSMBU_clown_charge_end)
+snd3dw_stop(scr_snd_starman())
+snd3dw_stop(scr_music_link())
+snd3dw_stop(snd_n64)
+snd3dw_stop(scr_snd_skid())
+snd3dw_stop(snd_pmeter)
+snd3dw_stop(snd_NSMBU_vine_up)
+snd3dw_stop(snd_clown_damage)
+snd3dw_stop(snd_SMB3_clown_damage)
+snd3dw_stop(snd_SMB3_clown_fire_charge)
+snd3dw_stop(snd_clown_fire_charge)
+snd3dw_stop(snd_NSMBU_clown_fly)
+snd3dw_stop(snd_NSMBU_clown_charge_start)
+snd3dw_stop(snd_NSMBU_clown_charge_end)
 if (global.checkpointroom == -4 || obj_levelmanager.pink_coins_draw == 0)
 {
     with (obj_levelmanager)

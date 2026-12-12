@@ -24,7 +24,7 @@ if (!is_undefined(global.mp_empezar) && req_datos == -1)
 }
 if (global.mp_error != "")
 {
-    audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+    snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false)
     scr_toast(1, red_error_txt(global.mp_error))
     global.mp_error = ""
     if (is_undefined(global.mp_sala) && (pantalla == "red_sala" || pantalla == "red_busca")) pantalla = "red"
@@ -85,14 +85,14 @@ if (popup_id)
     var _ok = keyboard_check_pressed(vk_enter)
     if (clic)
     {
-        if dentro(mx, my, 358, 11, 15, 15) { popup_id = false; foco = ""; audio_play_sound(snd_back, 0, false) }
+        if dentro(mx, my, 358, 11, 15, 15) { popup_id = false; foco = ""; snd3dw_play(snd_back, 0, false) }
         else if dentro(mx, my, 254, 72, 21, 18) _ok = true
         else if dentro(mx, my, 107, 72, 146, 18) { foco = "id"; keyboard_string = id_texto }
     }
     if keyboard_check_pressed(vk_escape) { popup_id = false; foco = "" }
     if (_ok && id_texto != "")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         popup_id = false
         foco = ""
         pestana = 3
@@ -104,7 +104,7 @@ if (popup_id)
 // --- Menú de Niveles Mundiales ---
 if (pantalla == "hub")
 {
-    if keyboard_check_pressed(vk_escape) { audio_play_sound(snd_back, 0, false); room_goto(rm_title); exit }
+    if keyboard_check_pressed(vk_escape) { snd3dw_play(snd_back, 0, false); room_goto(rm_title); exit }
     // Sonido al pasar el ratón por un botón (el mismo que los botones del menú del editor)
     var _hh = ""
     if (!popup_id && !instance_exists(obj_edit_menu))
@@ -117,31 +117,31 @@ if (pantalla == "hub")
     }
     if (_hh != hub_hover && _hh != "")
     {
-        audio_stop_sound(snd_panel_right_move)
-        audio_play_sound(snd_panel_right_move, 0, false)
+        snd3dw_stop(snd_panel_right_move)
+        snd3dw_play(snd_panel_right_move, 0, false)
     }
     hub_hover = _hh
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
-    if dentro(mx, my, 54, 49, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
+    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 54, 49, 128, 38) { snd3dw_play(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
     if dentro(mx, my, 191, 49, 128, 38)
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
         exit
     }
     // Multijugador (1.2.0; en 3.5.1 aquí estaba Juego Local, sin usar)
-    if dentro(mx, my, 54, 148, 128, 38) { audio_play_sound(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
+    if dentro(mx, my, 54, 148, 128, 38) { snd3dw_play(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
     if dentro(mx, my, 191, 148, 128, 38)
     {
         // Desafío de Mario Sin Fin (hace falta sesión para guardar el récord)
         if (!online_logged_in())
         {
-            audio_play_sound(snd_abrir_menu, 0, false)
+            snd3dw_play(snd_abrir_menu, 0, false)
             instance_create(cx + 112, cy + 12, obj_iname_control2)
             exit
         }
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "sinfin"; instance_create_depth(0, 0, depth - 1, obj_sinfin) })
         exit
     }
@@ -155,7 +155,7 @@ if (pantalla == "mj_local")
     var _nj = mj_jugadores()
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 186, 23, 23)))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         fundido(function() { pantalla = "multi"; mj_hover = "" })
         exit
     }
@@ -164,17 +164,17 @@ if (pantalla == "mj_local")
     else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y, 44, 16)) _hh = "start"
     if (_hh != mj_hover && _hh != "")
     {
-        audio_stop_sound(snd_panel_right_move)
-        audio_play_sound(snd_panel_right_move, 0, false)
+        snd3dw_stop(snd_panel_right_move)
+        snd3dw_play(snd_panel_right_move, 0, false)
     }
     mj_hover = _hh
     if (_nj >= 2 && ((clic && _hh == "start") || keyboard_check_pressed(vk_enter) || mj_start_mando()))
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { mj_abrir_niveles() })
         exit
     }
-    if (clic && _hh == "menu") { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu) }
+    if (clic && _hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu) }
     exit
 }
 
@@ -197,7 +197,7 @@ if (pantalla == "mj_niveles")
     }
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 190, 23, 23)))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         if (mj_red_niv) { mj_red_niv = false; fundido(function() { pantalla = "red_sala"; mj_hover = "" }) }
         else fundido(function() { pantalla = "mj_local"; mj_hover = "" })
         exit
@@ -211,13 +211,13 @@ if (pantalla == "mj_niveles")
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
     if (arrastrando_barra) { mj_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     for (var t = 0; t < 2; t++)
         if (mj_tab != t && dentro(mx, my, 72 + t * 124, 31, 118, 18))
         {
             // En red solo valen los Niveles Mundiales (los de Guardabot solo los tiene este navegador)
-            if (mj_red_niv) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
-            audio_play_sound(snd_select_guardabot, 0, false)
+            if (mj_red_niv) { snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false); exit }
+            snd3dw_play(snd_select_guardabot, 0, false)
             mj_tab = t
             mj_scroll = 0
             if (t == 0) mj_pedir_mundo() else mj_leer_locales()
@@ -231,7 +231,7 @@ if (pantalla == "mj_niveles")
                 if (mj_red_niv)
                 {
                     // El anfitrión elige: el servidor avisa a todos y cada uno lo descarga
-                    audio_play_sound(snd_aceptar, 0, false)
+                    snd3dw_play(snd_aceptar, 0, false)
                     var _info = _lista[i]
                     mp_enviar({ t: "empezar", nivel: _info.code, retraso: web_mp_retraso(),
                         info: { code: _info.code, name: _info.name, author: _info.author, likes: _info.likes, plays: _info.plays, tag1: _info.tag1, tag2: _info.tag2, style: _info.style } })
@@ -244,10 +244,10 @@ if (pantalla == "mj_niveles")
                     if (mj_slots[k].pad >= 0) array_push(_jug, { pad: mj_slots[k].pad, pj: mj_slots[k].pj })
                 if (array_length(_jug) < 2)
                 {
-                    audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false)
+                    snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false)
                     exit
                 }
-                audio_play_sound(snd_aceptar, 0, false)
+                snd3dw_play(snd_aceptar, 0, false)
                 if (mj_tab == 0)
                 {
                     // Nivel mundial: se descarga como al pulsar Jugar y empieza al llegar (Other_62)
@@ -276,7 +276,7 @@ if (pantalla == "multi" || pantalla == "red")
     var _atras = keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23))
     if (_atras)
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         if (pantalla == "red") fundido(function() { pantalla = "multi" })
         else fundido(function() { pantalla = "hub" })
         exit
@@ -287,28 +287,28 @@ if (pantalla == "multi" || pantalla == "red")
         if dentro(mx, my, _bs[i][0], _bs[i][1], 112, 22) { _hh = _bs[i][2]; _accion = _bs[i][2] }
     if (_hh != mj_hover && _hh != "")
     {
-        audio_stop_sound(snd_panel_right_move)
-        audio_play_sound(snd_panel_right_move, 0, false)
+        snd3dw_stop(snd_panel_right_move)
+        snd3dw_play(snd_panel_right_move, 0, false)
     }
     mj_hover = _hh
     if (!clic) exit
-    if (_hh == "menu") { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if (_hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     if (_accion == "red")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "red" })
         exit
     }
     if (_accion == "local")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "mj_local"; mj_reset_sala(); mj_hover = "" })
         exit
     }
     if (_accion == "coop" || _accion == "comp")
     {
         // Partida rápida: el servidor te mete en una sala pública que esté esperando (o crea una)
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         global.mp_sala = undefined
         mp_enviar({ t: "rapida", modo: _accion })
         red_busca_modo = _accion
@@ -320,7 +320,7 @@ if (pantalla == "multi" || pantalla == "red")
     }
     if (_accion == "crear")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         global.mp_sala = undefined
         mp_enviar({ t: "crear", publica: false, modo: "coop" })
         fundido(function() { pantalla = "red_sala"; mj_hover = "" })
@@ -328,7 +328,7 @@ if (pantalla == "multi" || pantalla == "red")
     }
     if (_accion == "buscar")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         global.mp_lista = []
         red_lista_t = 0
         red_codigo = ""
@@ -347,7 +347,7 @@ if (pantalla == "red_buscar")
     var _unir = (foco == "red_codigo" && keyboard_check_pressed(vk_enter))
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         foco = ""
         mp_desconectar()
         fundido(function() { pantalla = "red"; mj_hover = "" })
@@ -357,7 +357,7 @@ if (pantalla == "red_buscar")
     var _hh = ""
     if dentro(mx, my, 251, 118, 112, 22) _hh = "unir"
     for (var i = 0; i < min(6, array_length(_l)); i++) if dentro(mx, my, 14, 50 + i * 23, 220, 20) _hh = "s" + string(i)
-    if (_hh != mj_hover && _hh != "") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+    if (_hh != mj_hover && _hh != "") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
     mj_hover = _hh
     if (clic)
     {
@@ -367,7 +367,7 @@ if (pantalla == "red_buscar")
         else if (_hh != "")
         {
             var _s = _l[real(string_delete(_hh, 1, 1))]
-            audio_play_sound(snd_aceptar, 0, false)
+            snd3dw_play(snd_aceptar, 0, false)
             global.mp_sala = undefined
             mp_enviar({ t: "unir", codigo: _s.codigo })
             fundido(function() { pantalla = "red_sala"; mj_hover = "" })
@@ -376,9 +376,9 @@ if (pantalla == "red_buscar")
     }
     if (_unir)
     {
-        if (string_length(red_codigo) != 4) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); exit }
+        if (string_length(red_codigo) != 4) { snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false); exit }
         foco = ""
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         global.mp_sala = undefined
         mp_enviar({ t: "unir", codigo: red_codigo })
         fundido(function() { pantalla = "red_sala"; mj_hover = "" })
@@ -391,7 +391,7 @@ if (pantalla == "red_busca")
 {
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         mp_enviar({ t: "salir" })
         mp_desconectar()
         red_cargando = false
@@ -417,9 +417,9 @@ if (pantalla == "red_busca")
     {
         // Con 2 o 3: botón "Jugar" encima de 2/4 (lo puede pulsar cualquiera)
         var _hj = dentro(mx, my, RED_JUGAR_X, RED_JUGAR_Y, 44, 16) && !instance_exists(obj_edit_menu)
-        if (_hj && mj_hover != "jugar") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+        if (_hj && mj_hover != "jugar") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
         mj_hover = _hj ? "jugar" : ""
-        if (_hj && clic) { audio_play_sound(snd_aceptar, 0, false); _empezar = true }
+        if (_hj && clic) { snd3dw_play(snd_aceptar, 0, false); _empezar = true }
     }
     if (!_empezar) exit
     if (array_length(mj_mundo) == 0)
@@ -455,7 +455,7 @@ if (pantalla == "red_sala")
     var _s = global.mp_sala
     if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         mp_enviar({ t: "salir" })
         mp_desconectar()
         red_cargando = false
@@ -477,22 +477,22 @@ if (pantalla == "red_sala")
     {
         global.jugador = (global.jugador + sign(_h) + 4) mod 4
         mp_enviar({ t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador })
-        audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false)
+        snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false)
     }
     if (_s.host != _s.yo) exit
     var _hh = ""
     if dentro(mx, my, 34, 186, 112, 22) _hh = "publica"
     else if dentro(mx, my, 150, 186, 112, 22) _hh = "modo"
     else if dentro(mx, my, 266, 186, 112, 22) _hh = "elegir"
-    if (_hh != mj_hover && _hh != "") { audio_stop_sound(snd_panel_right_move); audio_play_sound(snd_panel_right_move, 0, false) }
+    if (_hh != mj_hover && _hh != "") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
     mj_hover = _hh
     if (!clic) exit
-    if (_hh == "publica") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", publica: !_s.publica }) }
-    else if (_hh == "modo") { audio_play_sound(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : ((_s.modo == "comp") ? "edit" : "coop") }) }
+    if (_hh == "publica") { snd3dw_play(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", publica: !_s.publica }) }
+    else if (_hh == "modo") { snd3dw_play(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : ((_s.modo == "comp") ? "edit" : "coop") }) }
     // Modo editor: se edita un nivel vacío entre todos (scr_editor_red); se puede empezar solo
     else if (_hh == "elegir" && _s.modo == "edit")
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         red_cargando = true
         mp_enviar({ t: "empezar" })
     }
@@ -500,8 +500,8 @@ if (pantalla == "red_sala")
     {
         var _n = 0
         for (var k = 0; k < array_length(_s.jugadores); k++) if (is_struct(_s.jugadores[k])) _n++
-        if (_n < 2) { audio_stop_sound(snd_wrong); audio_play_sound(snd_wrong, 0, false); scr_toast(1, rt.faltan); exit }
-        audio_play_sound(snd_aceptar, 0, false)
+        if (_n < 2) { snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false); scr_toast(1, rt.faltan); exit }
+        snd3dw_play(snd_aceptar, 0, false)
         mj_red_niv = true
         mj_tab = 0
         fundido(function() { mj_abrir_niveles() })
@@ -514,7 +514,7 @@ if (pantalla == "clasif")
 {
     if (keyboard_check_pressed(vk_escape))
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         fundido(function() { pantalla = "hub" })
         exit
     }
@@ -525,11 +525,11 @@ if (pantalla == "clasif")
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
     if (arrastrando_barra) { clasif_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     for (var _t = 0; _t < 2; _t++)
         if (clasif_tab != _t && dentro(mx, my, _t * 193, 30, 191, 18))
         {
-            audio_play_sound(snd_select_guardabot, 0, false)
+            snd3dw_play(snd_select_guardabot, 0, false)
             clasif_tab = _t
             pedir_clasif()
             exit
@@ -537,20 +537,20 @@ if (pantalla == "clasif")
     // Sin Fin: el botón de la izquierda cambia la dificultad (1 a 4 estrellas)
     if (clasif_tab == 1 && dentro(mx, my, 0, 93, 29, 35))
     {
-        audio_play_sound(snd_select_guardabot, 0, false)
+        snd3dw_play(snd_select_guardabot, 0, false)
         dificultad = (dificultad + 1) mod 4
         pedir_clasif()
         exit
     }
     if dentro(mx, my, 5, 185, 23, 23)
     {
-        audio_play_sound(snd_back, 0, false)
+        snd3dw_play(snd_back, 0, false)
         fundido(function() { pantalla = "hub" })
         exit
     }
     if (!cargando && array_length(clasif) == 0 && current_time >= reintentar_t && dentro(mx, my, 136, 126, 112, 22))
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         pedir_clasif()
     }
     exit
@@ -559,7 +559,7 @@ if (pantalla == "clasif")
 // --- Cabecera, pestañas y columna izquierda (lista, búsqueda y ficha) ---
 if (keyboard_check_pressed(vk_escape))
 {
-    audio_play_sound(snd_back, 0, false)
+    snd3dw_play(snd_back, 0, false)
     foco = ""
     if (pantalla == "detalle") pantalla = volver_a
     else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
@@ -587,11 +587,11 @@ if (arrastrando_barra)
 
 if (!clic) exit
 
-if dentro(mx, my, 361, 4, 21, 22) { audio_play_sound(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
 // Volver
 if dentro(mx, my, 5, 185, 23, 23)
 {
-    audio_play_sound(snd_back, 0, false)
+    snd3dw_play(snd_back, 0, false)
     foco = ""
     if (pantalla == "detalle") pantalla = volver_a
     else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
@@ -621,7 +621,7 @@ if dentro(mx, my, 344, 30, 40, 18)
 // Tu icono: tus niveles publicados (se ve como la pestaña de la estrella)
 if dentro(mx, my, 4, 5, 20, 20)
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
     if online_logged_in() cambiar_pestana(5)
     exit
 }
@@ -635,7 +635,7 @@ if (pantalla == "lista")
 // Columna izquierda: ID y recargar / buscar
 if dentro(mx, my, 0, 96, 29, 34)
 {
-    audio_play_sound(snd_abrir_menu, 0, false)
+    snd3dw_play(snd_abrir_menu, 0, false)
     popup_id = true
     id_texto = ""
     foco = "id"
@@ -644,7 +644,7 @@ if dentro(mx, my, 0, 96, 29, 34)
 }
 if dentro(mx, my, 0, 136, 29, 34)
 {
-    audio_play_sound(snd_select_guardabot, 0, false)
+    snd3dw_play(snd_select_guardabot, 0, false)
     foco = ""
     if (pantalla == "busqueda") { pagina = 0; pantalla = "lista"; pedir_lista() }
     else if (pantalla == "lista") pedir_lista()
@@ -657,7 +657,7 @@ if (pantalla == "lista")
     // Sin resultados: botón Reintentar (se activa tras la cuenta atrás de 3 s, como en el original)
     if (!cargando && array_length(niveles) == 0 && current_time >= reintentar_t && dentro(mx, my, 136, 126, 112, 22))
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         pedir_lista()
         exit
     }
@@ -666,7 +666,7 @@ if (pantalla == "lista")
         var yy = card_y0 + i * card_paso - scroll
         if (yy + 51 > 48 && dentro(mx, my, card_x, yy, 252, 51) && my > 48)
         {
-            audio_play_sound(snd_aceptar, 0, false)
+            snd3dw_play(snd_aceptar, 0, false)
             sel = niveles[i]
             volver_a = "lista"
             pantalla = "detalle"
@@ -692,7 +692,7 @@ if (pantalla == "busqueda")
         if (d != 0)
         {
             var nuevo = clamp(fl.valor + d, 0, array_length(fl.opciones) - 1)
-            if (nuevo != fl.valor) { fl.valor = nuevo; audio_play_sound(snd_select_guardabot, 0, false) }
+            if (nuevo != fl.valor) { fl.valor = nuevo; snd3dw_play(snd_select_guardabot, 0, false) }
             exit
         }
     }
@@ -709,7 +709,7 @@ if (pantalla == "busqueda")
                 array_push(etiquetas_sel, e)
             else
                 exit   // con 2 elegidas, las demás están bloqueadas
-            audio_play_sound(snd_select_guardabot, 0, false)
+            snd3dw_play(snd_select_guardabot, 0, false)
             exit
         }
     }
@@ -730,7 +730,7 @@ if (pantalla == "detalle" && is_struct(sel))
     var _propio = online_logged_in() && string_lower(sel.author) == string_lower(global.online_user)
     if (_propio && req_borrar == -1 && dentro(mx, my, dx + 5, dy + 139, 21, 21))
     {
-        audio_play_sound(snd_abrir_menu, 0, false)
+        snd3dw_play(snd_abrir_menu, 0, false)
         var _code = sel.code
         var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
         _v.texto = txt.borrar_pregunta
@@ -741,21 +741,21 @@ if (pantalla == "detalle" && is_struct(sel))
     }
     if (!_propio && dentro(mx, my, dx + 50, dy + 139, 21, 21))
     {
-        audio_play_sound(snd_abrir_menu, 0, false)
+        snd3dw_play(snd_abrir_menu, 0, false)
         with (instance_create_depth(0, 0, depth - 100, obj_nm_reportar))
             codigo = other.sel.code
         exit
     }
     if (req_datos == -1 && !file_exists(ruta_descarga(sel)) && dentro(mx, my, dx + 80, dy + 139, 81, 22))
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         accion_datos = "descargar"
         req_datos = online_request("GET", "/api/levels/" + sel.code + "/data", undefined)
         exit
     }
     if (req_datos == -1 && dentro(mx, my, dx + 167, dy + 139, 81, 22))
     {
-        audio_play_sound(snd_aceptar, 0, false)
+        snd3dw_play(snd_aceptar, 0, false)
         mj_pend_jug = undefined
         accion_datos = "jugar"
         req_datos = online_request("GET", "/api/levels/" + sel.code + "/data?play=1", undefined)

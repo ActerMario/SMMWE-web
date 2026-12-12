@@ -6,8 +6,8 @@ if instance_exists(obj_mario)
     {
         if (other.object_index != obj_egg)
         {
-            audio_stop_sound(snd_kick)
-            audio_play_sound(snd_kick, 0, false)
+            snd3dw_stop(snd_kick)
+            snd3dw_play(snd_kick, 0, false)
             with (instance_create(other.x, other.y, obj_score))
                 event_user(0)
             if (other.object_index == obj_koopa || other.object_index == obj_koopa_b || other.object_index == obj_koopa_red || other.object_index == obj_koopa_red_b || other.object_index == obj_galoomba || other.object_index == obj_buzzybeetle || other.object_index == obj_buzzybeetle_b || other.object_index == obj_snow_ball_held || other.object_index == obj_shell_held)

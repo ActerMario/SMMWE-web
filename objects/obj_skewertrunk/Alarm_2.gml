@@ -16,9 +16,9 @@ switch direct_t
 
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_skewer2)
-    audio_stop_sound(snd_skewer4)
-    audio_play_sound(snd_skewer4, 1, true)
+    snd3dw_stop(snd_skewer2)
+    snd3dw_stop(snd_skewer4)
+    snd3dw_play(snd_skewer4, 1, true)
 }
 ready = 5
 

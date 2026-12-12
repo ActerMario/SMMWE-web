@@ -11,8 +11,8 @@ if (disablecontrols == 0 && (holding == 0 || (holding == 3 && global.yoshi == 2)
                 exit
             else
             {
-                audio_stop_sound(snd_spin)
-                audio_play_sound(snd_spin, 0, false)
+                snd3dw_stop(snd_spin)
+                snd3dw_play(snd_spin, 0, false)
                 caped = 1
                 alarm[11] = 25
             }

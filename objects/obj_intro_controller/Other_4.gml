@@ -10,7 +10,7 @@ switch current_weekday
         instance_create((camera_get_view_x(view_get_camera(0)) -32), (camera_get_view_y(view_get_camera(0)) + 128), obj_shell_intro)
         break
     case 3:
-       /* audio_play_sound(snd_goomba_march, 0, false)
+       /* snd3dw_play(snd_goomba_march, 0, false)
 		with instance_create((camera_get_view_x(view_get_camera(0)) + 400), (camera_get_view_y(view_get_camera(0)) + 144), obj_goomba_intro)
 			goomba = 1
 		instance_create((camera_get_view_x(view_get_camera(0)) + 434), (camera_get_view_y(view_get_camera(0)) + 144), obj_goomba_intro)
@@ -23,7 +23,7 @@ switch current_weekday
         break
     case 5:
 	/*
-        audio_play_sound(snd_goomba_march, 0, false)
+        snd3dw_play(snd_goomba_march, 0, false)
 		with instance_create((camera_get_view_x(view_get_camera(0)) + 400), (camera_get_view_y(view_get_camera(0)) + 144), obj_goomba_intro)
 			goomba = 1
 		instance_create((camera_get_view_x(view_get_camera(0)) + 434), (camera_get_view_y(view_get_camera(0)) + 144), obj_goomba_intro)

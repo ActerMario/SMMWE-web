@@ -9,8 +9,8 @@ if (held == 0)
         event_user(1)
     else if (scr_canhold() == 0 && inmune == 0 && (object_index == obj_bobomb_hold || object_index == obj_galoomba_hold || object_index == obj_galoomba_hold_b || object_index == obj_galoomba_hold2 || object_index == obj_galoomba_hold2_b || object_index == obj_mechakoopa_held || object_index == obj_link_bomb))
     {
-        if (!audio_is_playing(scr_snd_kick()))
-            audio_play_sound(scr_snd_kick(), 0, false)
+        if (!snd3dw_playing(scr_snd_kick()))
+            snd3dw_play(scr_snd_kick(), 0, false)
         if (!instance_exists(obj_spinthump))
         {
             with (instance_create(other.x, (other.y + 22), obj_spinthump))

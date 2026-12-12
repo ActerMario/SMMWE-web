@@ -1,5 +1,5 @@
 var vall;
-audio_play_sound(snd_yoshi_spit, 0, false)
+snd3dw_play(snd_yoshi_spit, 0, false)
 if (obj_mario.isduck == 1)
 {
     if (mouthholder == obj_podoboo)
@@ -26,11 +26,11 @@ if (obj_mario.isduck == 1)
             }
             break
         case obj_yoshifire_one:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_one)
             break
         case obj_yoshifire:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire))
                 alarm[1] = 4
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire)
@@ -38,7 +38,7 @@ if (obj_mario.isduck == 1)
                 alarm[2] = 4
             break
         case obj_yoshifire_purple:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_purple))
                 alarm[1] = 4
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_purple)
@@ -112,11 +112,11 @@ else
             }
             break
         case obj_yoshifire_one:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_one)
             break
         case obj_yoshifire:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire))
                 alarm[1] = 4
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire)
@@ -124,7 +124,7 @@ else
                 alarm[2] = 4
             break
         case obj_yoshifire_purple:
-            audio_play_sound(snd_flames, 0, false)
+            snd3dw_play(snd_flames, 0, false)
             with (instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_purple))
                 alarm[1] = 4
             instance_create((x + (10 * obj_mario.direct)), (y - 12), obj_yoshifire_purple)

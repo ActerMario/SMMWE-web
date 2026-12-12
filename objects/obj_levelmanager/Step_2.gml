@@ -9,14 +9,14 @@ if (global.apariencia == 3)
 else
     banim2 += 0.1
 banim3 += 0.1
-if (instance_exists(obj_mario) && obj_mario.dash_atack == 2 && (!audio_is_playing(snd_SMB_link_dash_sword)))
-    audio_play_sound(snd_SMB_link_dash_sword, 1, true)
-else if (audio_is_playing(snd_SMB_link_dash_sword) && ((!instance_exists(obj_mario)) || (instance_exists(obj_mario) && obj_mario.dash_atack != 2)))
-    audio_stop_sound(snd_SMB_link_dash_sword)
-if (instance_exists(obj_bowserjr_shell) && (!audio_is_playing(scr_snd_bowserjr_shell())))
-    audio_play_sound(scr_snd_bowserjr_shell(), 1, true)
-else if (audio_is_playing(scr_snd_bowserjr_shell()) && ((!instance_exists(obj_bowserjr_shell)) || (!instance_exists(obj_mario))))
-    audio_stop_sound(scr_snd_bowserjr_shell())
+if (instance_exists(obj_mario) && obj_mario.dash_atack == 2 && (!snd3dw_playing(snd_SMB_link_dash_sword)))
+    snd3dw_play(snd_SMB_link_dash_sword, 1, true)
+else if (snd3dw_playing(snd_SMB_link_dash_sword) && ((!instance_exists(obj_mario)) || (instance_exists(obj_mario) && obj_mario.dash_atack != 2)))
+    snd3dw_stop(snd_SMB_link_dash_sword)
+if (instance_exists(obj_bowserjr_shell) && (!snd3dw_playing(scr_snd_bowserjr_shell())))
+    snd3dw_play(scr_snd_bowserjr_shell(), 1, true)
+else if (snd3dw_playing(scr_snd_bowserjr_shell()) && ((!instance_exists(obj_bowserjr_shell)) || (!instance_exists(obj_mario))))
+    snd3dw_stop(scr_snd_bowserjr_shell())
 if (global.modo_noche == 1 && editor == 0 && (global.bg_level == "ghost" || global.bg_level == "underwater"))
 {
     if (!instance_exists(obj_lighting))
@@ -37,7 +37,7 @@ if (keyboard_check_pressed(vk_control) && obj_persistent.modo_android == 1)
         global.key_br = 0
 }
 if (pmeter < 6 || editor == 1 || instance_exists(obj_player_goal_parent))
-    audio_stop_sound(snd_pmeter)
+    snd3dw_stop(snd_pmeter)
 event_user(6)
 // Multijugador: la cámara sigue el punto medio entre los jugadores
 if (global.mj_activo && follow == obj_mario && instance_exists(obj_fallow_view))
@@ -315,18 +315,18 @@ if (pwarning == 0 && editor == 0)
 {
     if (alarm[10] > 100 && alarm[10] < 120)
     {
-        audio_play_sound(scr_snd_switchalert(), 0, false)
+        snd3dw_play(scr_snd_switchalert(), 0, false)
         pwarning = 1
     }
 }
-if audio_is_playing(scr_snd_hurryup())
+if snd3dw_playing(scr_snd_hurryup())
 {
-    if audio_is_playing(levelmusic)
-        audio_pause_sound(levelmusic)
-    else if audio_is_playing(scr_snd_starman())
-        audio_pause_sound(scr_snd_starman())
-    else if audio_is_playing(scr_snd_switchsong())
-        audio_pause_sound(scr_snd_switchsong())
+    if snd3dw_playing(levelmusic)
+        snd3dw_pause(levelmusic)
+    else if snd3dw_playing(scr_snd_starman())
+        snd3dw_pause(scr_snd_starman())
+    else if snd3dw_playing(scr_snd_switchsong())
+        snd3dw_pause(scr_snd_switchsong())
 }
 else
 {
@@ -345,11 +345,11 @@ else
     if (editor == 0)
     {
         if audio_is_paused(levelmusic)
-            audio_resume_sound(levelmusic)
+            snd3dw_resume(levelmusic)
         else if audio_is_paused(scr_snd_starman())
-            audio_resume_sound(scr_snd_starman())
+            snd3dw_resume(scr_snd_starman())
         else if audio_is_paused(scr_snd_switchsong())
-            audio_resume_sound(scr_snd_switchsong())
+            snd3dw_resume(scr_snd_switchsong())
     }
     if (editor == 0)
     {
@@ -359,7 +359,7 @@ else
             {
                 if (global.bonus_obj != obj_lighting && (!instance_exists(global.bonus_obj)) && global.ef_repeat == 0 && (!instance_exists(obj_player_goal_parent)) && (!instance_exists(obj_deadmario)))
                 {
-                    audio_stop_sound(levelmusic)
+                    snd3dw_stop(levelmusic)
                     switch global.powerup
                     {
                         case -50:
@@ -373,8 +373,8 @@ else
                             break
                     }
 
-                    if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                        audio_play_sound(levelmusic, 1, true)
+                    if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                        snd3dw_play(levelmusic, 1, true)
                     global.bonus_music = 0
                 }
             }
@@ -384,7 +384,7 @@ else
                     levelmusic_temp = levelmusic
                 else
                     levelmusic_temp = levelmusic_original
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 switch global.apariencia
                 {
                     case 0:
@@ -404,8 +404,8 @@ else
                         break
                 }
 
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
                 global.bonus_music = 2
                 global.boss_music = 0
                 global.ef_repeat = 0
@@ -417,7 +417,7 @@ else
             {
                 if (global.bowser_obj != obj_lighting && (!instance_exists(global.bowser_obj)) && global.ef_repeat == 0 && (!instance_exists(obj_player_goal_parent)) && (!instance_exists(obj_deadmario)))
                 {
-                    audio_stop_sound(levelmusic)
+                    snd3dw_stop(levelmusic)
                     switch global.powerup
                     {
                         case -50:
@@ -431,8 +431,8 @@ else
                             break
                     }
 
-                    if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                        audio_play_sound(levelmusic, 1, true)
+                    if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                        snd3dw_play(levelmusic, 1, true)
                     global.boss_music = 0
                 }
             }
@@ -442,7 +442,7 @@ else
                     levelmusic_temp = levelmusic
                 else
                     levelmusic_temp = levelmusic_original
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 switch global.apariencia
                 {
                     case 0:
@@ -462,8 +462,8 @@ else
                         break
                 }
 
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
                 global.boss_music = 2
                 global.bonus_music = 0
                 global.ef_repeat = 0
@@ -476,10 +476,10 @@ else
             else
             {
                 levelmusic_temp = levelmusic
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 levelmusic = snd_n64
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
             }
             global.n64_music = 2
             global.ef_repeat = 0
@@ -503,16 +503,16 @@ else
                     levelmusic_temp = levelmusic_original
                 else
                     levelmusic_temp = levelmusic
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 levelmusic = snd_music_mario_land
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
             }
             mchange = 0
             global.ef_repeat = 0
             break
         case 2:
-            audio_stop_sound(levelmusic)
+            snd3dw_stop(levelmusic)
             levelmusic = levelmusic_original
             mchange = 0
             global.ef_repeat = 0
@@ -522,10 +522,10 @@ else
                 levelmusic_temp = levelmusic_original
             else
             {
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 levelmusic = levelmusic_temp
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
             }
             mchange = 0
             global.ef_repeat = 0
@@ -539,10 +539,10 @@ else
                     levelmusic_temp = levelmusic_original
                 else
                     levelmusic_temp = levelmusic
-                audio_stop_sound(levelmusic)
+                snd3dw_stop(levelmusic)
                 levelmusic = scr_music_link()
-                if ((!audio_is_playing(scr_snd_starman())) && (!audio_is_playing(scr_snd_switchsong())))
-                    audio_play_sound(levelmusic, 1, true)
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
             }
             mchange = 0
             global.ef_repeat = 0
@@ -550,7 +550,7 @@ else
     }
 
 }
-if (audio_is_playing(snd_es_ahh) || audio_is_playing(snd_es_ubsi) || instance_exists(obj_panel_expand))
+if (snd3dw_playing(snd_es_ahh) || snd3dw_playing(snd_es_ubsi) || instance_exists(obj_panel_expand))
 {
     if (global.sounds_level == 1)
         var val_2 = 0

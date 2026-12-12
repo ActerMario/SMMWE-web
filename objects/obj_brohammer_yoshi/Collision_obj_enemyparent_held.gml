@@ -1,5 +1,5 @@
-audio_stop_sound(snd_kick)
-audio_play_sound(snd_kick, 0, false)
+snd3dw_stop(snd_kick)
+snd3dw_play(snd_kick, 0, false)
 with (instance_create(other.x, other.y, obj_score))
     event_user(0)
 with (other.id)

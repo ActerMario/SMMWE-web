@@ -28,8 +28,8 @@ if instance_exists(obj_mario)
                     }
                     else
                     {
-                        audio_stop_sound(snd_NSMBU_groundpount_stop)
-                        audio_play_sound(snd_NSMBU_groundpount_stop, 0, false)
+                        snd3dw_stop(snd_NSMBU_groundpount_stop)
+                        snd3dw_play(snd_NSMBU_groundpount_stop, 0, false)
                     }
                 }
             }

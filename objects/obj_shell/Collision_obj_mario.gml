@@ -10,7 +10,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                 isduckhold = 1
             if (global.apariencia == 3)
             {
-                audio_play_sound(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
+                snd3dw_play(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
                 with (other.id)
                 {
                     triple_jump = 0
@@ -24,14 +24,14 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
         }
         else if (bbox_bottom < ((other.bbox_top - other.vspeed) + 5) && vspeed >= 0 && object_index == obj_shell_empty && (!instance_exists(obj_helmet)) && global.apariencia != 3 && other.helmet == 0)
         {
-            audio_play_sound(snd_helmet_add, 0, false)
+            snd3dw_play(snd_helmet_add, 0, false)
             other.helmet = 1
             instance_create(other.x, (other.y + 15), obj_helmet)
             instance_destroy()
         }
         else if (bbox_bottom < ((other.bbox_top - other.vspeed) + 5) && vspeed >= 0 && object_index == obj_spiny_empty && (!instance_exists(obj_helmet)) && global.apariencia != 3 && other.helmet == 0)
         {
-            audio_play_sound(snd_helmet_spiny_add, 0, false)
+            snd3dw_play(snd_helmet_spiny_add, 0, false)
             obj_mario.helmet = 1
             instance_create(other.x, (other.y + 15), obj_helmet_spiny)
             with (instance_create((obj_mario.x - 4), (obj_mario.y + 14), obj_smoke))
@@ -42,7 +42,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
         {
             if (global.apariencia == 3 && other.bbox_bottom < ((bbox_top - vspeed) + 14) && other.groundpount == 2)
             {
-                audio_play_sound(scr_snd_kick(), 0, false)
+                snd3dw_play(scr_snd_kick(), 0, false)
                 instance_create(other.x, (other.y + 22), obj_spinthump)
                 if (object_index == obj_bobomb_hold)
                 {
@@ -73,8 +73,8 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                     {
                         with (other.id)
                             event_user(1)
-                        audio_stop_sound(scr_snd_stomp())
-                        audio_play_sound(scr_snd_stomp(), 0, false)
+                        snd3dw_stop(scr_snd_stomp())
+                        snd3dw_play(scr_snd_stomp(), 0, false)
                         instance_create(other.x, (other.y + 22), obj_spinthump)
                     }
                     else
@@ -97,19 +97,19 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                     if (global.apariencia < 2)
                     {
                         if instance_exists(obj_kuribo_drybones)
-                            audio_play_sound(snd_SMB3_kick, 0, false)
+                            snd3dw_play(snd_SMB3_kick, 0, false)
                         else
-                            audio_play_sound(snd_step_enemy, 0, false)
+                            snd3dw_play(snd_step_enemy, 0, false)
                     }
                     else
-                        audio_play_sound(snd_kick, 0, false)
+                        snd3dw_play(snd_kick, 0, false)
                     instance_create(other.x, (other.y + 22), obj_spinthump)
                 }
                 else
                 {
                     with (other.id)
                         event_user(1)
-                    audio_play_sound(snd_step_enemy, 0, false)
+                    snd3dw_play(snd_step_enemy, 0, false)
                     instance_create(other.x, (other.y + 22), obj_spinthump)
                     event_user(0)
                 }
@@ -126,7 +126,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)))
                 }
                 else
                 {
-                    audio_play_sound(scr_snd_kick(), 0, false)
+                    snd3dw_play(scr_snd_kick(), 0, false)
                     if (!instance_exists(obj_smoke))
                     {
                         with (instance_create(x, y, obj_smoke))

@@ -1,4 +1,4 @@
-if (!audio_is_playing(scr_snd_switchsong()))
+if (!snd3dw_playing(scr_snd_switchsong()))
 {
     if (global.onoffblock == 0)
     {

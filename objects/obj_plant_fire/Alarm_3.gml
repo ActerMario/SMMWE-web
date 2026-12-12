@@ -1,6 +1,6 @@
 var shoot;
-audio_stop_sound(snd_podoboo)
-audio_play_sound(snd_podoboo, 0, false)
+snd3dw_stop(snd_podoboo)
+snd3dw_play(snd_podoboo, 0, false)
 if (global.apariencia != 3)
     image_index = 0
 if (sprite_index == s_up || sprite_index == spr_NSMBU_pplant_up_shoot)

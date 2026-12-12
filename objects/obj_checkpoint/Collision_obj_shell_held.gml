@@ -1,4 +1,4 @@
-if ((sprite_index == spr_flag_bowser || sprite_index == spr_SMB3_checkpoint_bowser || sprite_index == spr_SMB_checkpoint_bowser || sprite_index == spr_NSMBU_checkpoint) && (!audio_is_playing(scr_snd_getcheckpoint())))
+if ((sprite_index == spr_flag_bowser || sprite_index == spr_SMB3_checkpoint_bowser || sprite_index == spr_SMB_checkpoint_bowser || sprite_index == spr_NSMBU_checkpoint) && (!snd3dw_playing(scr_snd_getcheckpoint())))
 {
     switch global.apariencia
     {
@@ -51,7 +51,7 @@ if ((sprite_index == spr_flag_bowser || sprite_index == spr_SMB3_checkpoint_bows
         global.ms = 0
     }
     event_user(1)
-    audio_play_sound(scr_snd_getcheckpoint(), 0, false)
+    snd3dw_play(scr_snd_getcheckpoint(), 0, false)
     if (global.apariencia == 2)
     {
         with (instance_create(x, y, obj_spinthump))

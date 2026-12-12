@@ -7,17 +7,17 @@ if (instance_exists(obj_mario) && held == 0 && ready2 == 1)
         if (global.apariencia == 3)
         {
             if (mj_k(global.saltar) || mj_k(global.saltar_spin))
-                audio_play_sound(snd_NSMBU_spring_high, 0, false)
+                snd3dw_play(snd_NSMBU_spring_high, 0, false)
             else
             {
-                audio_stop_sound(snd_NSMBU_spring)
-                audio_play_sound(snd_NSMBU_spring, 0, false)
+                snd3dw_stop(snd_NSMBU_spring)
+                snd3dw_play(snd_NSMBU_spring, 0, false)
             }
         }
         else
         {
-            audio_stop_sound(scr_snd_spring())
-            audio_play_sound(scr_snd_spring(), 0, false)
+            snd3dw_stop(scr_snd_spring())
+            snd3dw_play(scr_snd_spring(), 0, false)
         }
         with (mj_cual(true)) repeat (mj_cargar())
         {

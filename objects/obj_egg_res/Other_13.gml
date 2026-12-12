@@ -1,6 +1,6 @@
 if (global.apariencia == 2)
 {
-    audio_play_sound(scr_snd_powerup(), 0, false)
+    snd3dw_play(scr_snd_powerup(), 0, false)
     global.yoshi_egg = 1
     with (instance_create(x, y, obj_egg_red_res))
     {

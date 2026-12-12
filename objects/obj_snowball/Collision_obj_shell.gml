@@ -1,8 +1,8 @@
 var frozen = instance_create(other.x, other.y, obj_enemyfrozen)
 if (other.sprite_height < 30 && other.visible == true)
 {
-    audio_stop_sound(snd_NSMBU_snowball_freeze)
-    audio_play_sound(snd_NSMBU_snowball_freeze, 0, false)
+    snd3dw_stop(snd_NSMBU_snowball_freeze)
+    snd3dw_play(snd_NSMBU_snowball_freeze, 0, false)
     with (instance_create(other.x, other.y, obj_smoke))
     {
         sprite_index = spr_NSMBU_smoke_foo

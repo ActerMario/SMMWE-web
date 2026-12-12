@@ -2,7 +2,7 @@ if (ready4 == 1)
 {
     ready = 2
     anim_pole = 0
-    audio_play_sound(snd_NSMBU_clear, 0, false)
+    snd3dw_play(snd_NSMBU_clear, 0, false)
     sprite_index = scr_NSMBU_goal_pole()
     image_speed = 0.5
     image_index = 0

@@ -25,7 +25,7 @@ card12 = 0
 card1_s = 0
 card2_s = 0
 card3_s = 0
-audio_stop_sound(snd_music_ground)
+snd3dw_stop(snd_music_ground)
 global.timer = 0
 global.mariostart = 0
 global.carrieditem = -4

@@ -1,4 +1,4 @@
-if (!audio_is_playing(scr_snd_switchsong()))
+if (!snd3dw_playing(scr_snd_switchsong()))
     sprite_index = s_door_switch_outline
 else if (sprite_index != s_door_switch_close)
     sprite_index = s_door_switch
@@ -10,7 +10,7 @@ if (mj_k(global.arriba) && place_meeting(x, y, obj_mario) && get == 0 && obj_mar
         with (obj_levelmanager)
             alarm[2] = 0
     }
-    audio_play_sound(scr_snd_door_open(), 0, false)
+    snd3dw_play(scr_snd_door_open(), 0, false)
     image_index = 0
     image_speed = 0.12
     with (instance_create(obj_mario.x, (y - 16), obj_doormario))

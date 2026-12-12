@@ -14,8 +14,8 @@ if (other.hardness < 99 && other.hardness != 6 && other.visible == true && other
         }
         else
         {
-            audio_stop_sound(scr_snd_kick())
-            audio_play_sound(scr_snd_kick(), 0, false)
+            snd3dw_stop(scr_snd_kick())
+            snd3dw_play(scr_snd_kick(), 0, false)
             with (other.id)
                 event_user(0)
         }

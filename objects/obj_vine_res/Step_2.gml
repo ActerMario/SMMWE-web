@@ -20,8 +20,8 @@ else
     anim = 0
 if (crecer_v == 1)
 {
-    audio_stop_sound(snd_rieles)
-    audio_play_sound(snd_rieles, 0, false)
+    snd3dw_stop(snd_rieles)
+    snd3dw_play(snd_rieles, 0, false)
     size_y++
     y -= 16
     y_draw = y
@@ -31,8 +31,8 @@ if (crecer_v == 1)
 }
 else if (crecer_v == 2)
 {
-    audio_stop_sound(snd_rieles)
-    audio_play_sound(snd_rieles, 0, false)
+    snd3dw_stop(snd_rieles)
+    snd3dw_play(snd_rieles, 0, false)
     size_y--
     y += 16
     y_draw = y
@@ -42,8 +42,8 @@ else if (crecer_v == 2)
 }
 if (crecer_v2 == 1)
 {
-    audio_stop_sound(snd_rieles)
-    audio_play_sound(snd_rieles, 0, false)
+    snd3dw_stop(snd_rieles)
+    snd3dw_play(snd_rieles, 0, false)
     size_y++
     image_yscale = size_y
     mask_index = spr_square
@@ -51,8 +51,8 @@ if (crecer_v2 == 1)
 }
 else if (crecer_v2 == 2)
 {
-    audio_stop_sound(snd_rieles)
-    audio_play_sound(snd_rieles, 0, false)
+    snd3dw_stop(snd_rieles)
+    snd3dw_play(snd_rieles, 0, false)
     size_y--
     image_yscale = size_y
     mask_index = spr_square
@@ -77,6 +77,6 @@ else if (mouse_check_button_released(mb_left) && obj_levelmanager.editor == 1 &&
     poder_girar = 0
     draw_p = 0
     obj_cursor.move_tuberia = 0
-    audio_play_sound(snd_colocar_objectos, 0, false)
+    snd3dw_play(snd_colocar_objectos, 0, false)
 }
 

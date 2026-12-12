@@ -5,15 +5,15 @@ if ((hspeed > 0 && collision_rectangle((bbox_right + hspeed), bbox_top, (bbox_ri
     col_one_right = collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_onewaygate_right, 0, 0)
     if (hspeed > 0 && col_one_left)
     {
-        if (!audio_is_playing(snd_oneway))
-            audio_play_sound(snd_oneway, 0, false)
+        if (!snd3dw_playing(snd_oneway))
+            snd3dw_play(snd_oneway, 0, false)
         with (col_one_left)
             rot = 1
     }
     if (hspeed < 0 && col_one_right)
     {
-        if (!audio_is_playing(snd_oneway))
-            audio_play_sound(snd_oneway, 0, false)
+        if (!snd3dw_playing(snd_oneway))
+            snd3dw_play(snd_oneway, 0, false)
         with (col_one_right)
             rot = 1
     }
@@ -43,15 +43,15 @@ if ((vspeed > 0 && collision_rectangle(bbox_left, (bbox_bottom + vspeed), bbox_r
     col_one_up = collision_rectangle((bbox_left - 1), (bbox_top + 1), bbox_left, (bbox_bottom - 4), obj_onewaygate_top, 0, 0)
     if (vspeed > 0 && col_one_up)
     {
-        if (!audio_is_playing(snd_oneway))
-            audio_play_sound(snd_oneway, 0, false)
+        if (!snd3dw_playing(snd_oneway))
+            snd3dw_play(snd_oneway, 0, false)
         with (col_one_up)
             rot = 1
     }
     if (hspeed < 0 && col_one_down)
     {
-        if (!audio_is_playing(snd_oneway))
-            audio_play_sound(snd_oneway, 0, false)
+        if (!snd3dw_playing(snd_oneway))
+            snd3dw_play(snd_oneway, 0, false)
         with (col_one_down)
             rot = 1
     }

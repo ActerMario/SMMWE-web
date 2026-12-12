@@ -89,8 +89,8 @@ if (x > (__view_get((0 << 0), 0) - 128) && (x + 16) < ((__view_get((0 << 0), 0) 
         }
         else
         {
-            audio_stop_sound(sound_block)
-            audio_play_sound(sound_block, 0, false)
+            snd3dw_stop(sound_block)
+            snd3dw_play(sound_block, 0, false)
         }
     }
 }

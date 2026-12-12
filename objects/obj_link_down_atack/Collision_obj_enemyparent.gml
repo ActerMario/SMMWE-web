@@ -1,7 +1,7 @@
 if ((other.hardness < 99 || other.object_index == obj_banzaibill || other.object_index == obj_billbanzai_red) && other.visible == true)
 {
-    audio_stop_sound(snd_SMB_link_dead_enemigo)
-    audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
+    snd3dw_stop(snd_SMB_link_dead_enemigo)
+    snd3dw_play(snd_SMB_link_dead_enemigo, 0, false)
     if (other.object_index == obj_bobomb || other.object_index == obj_bobomb_ready)
     {
         with (instance_create((other.x - 8), other.y, obj_bobomb_hold))
@@ -36,8 +36,8 @@ if ((other.hardness < 99 || other.object_index == obj_banzaibill || other.object
 }
 else if (other.object_index == obj_thwomp || other.object_index == obj_grrrol)
 {
-    audio_stop_sound(snd_SMB_link_dead_enemigo)
-    audio_play_sound(snd_SMB_link_dead_enemigo, 0, false)
+    snd3dw_stop(snd_SMB_link_dead_enemigo)
+    snd3dw_play(snd_SMB_link_dead_enemigo, 0, false)
     with (instance_create(x, (y + 34), obj_smoke))
         sprite_index = spr_boltspark
     with (mj_cual(true)) repeat (mj_cargar())

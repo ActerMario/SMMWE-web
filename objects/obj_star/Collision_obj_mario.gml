@@ -12,16 +12,16 @@ else
 {
     instance_create(x, y, obj_invincibility)
     if (obj_levelmanager.switchon == 0)
-        audio_play_sound(scr_snd_starman(), 99, true)
+        snd3dw_play(scr_snd_starman(), 99, true)
     with (obj_levelmanager)
         alarm[1] = 1
 }
-audio_play_sound(scr_snd_powerup(), 0, false)
+snd3dw_play(scr_snd_powerup(), 0, false)
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_get_start1)
-    audio_stop_sound(snd_NSMBU_get_start2)
-    audio_play_sound(choose(snd_NSMBU_get_start1, snd_NSMBU_get_start2), 0, false)
+    snd3dw_stop(snd_NSMBU_get_start1)
+    snd3dw_stop(snd_NSMBU_get_start2)
+    snd3dw_play(choose(snd_NSMBU_get_start1, snd_NSMBU_get_start2), 0, false)
 }
 instance_destroy()
 

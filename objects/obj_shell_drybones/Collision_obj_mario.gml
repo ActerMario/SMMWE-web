@@ -12,7 +12,7 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)) && other
                 isduckhold = 1
             if (global.apariencia == 3)
             {
-                audio_play_sound(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
+                snd3dw_play(choose(snd_NSMBU_hold1, snd_NSMBU_hold2), 0, false)
                 with (other)
                 {
                     triple_jump = 0
@@ -42,18 +42,18 @@ if (kickme == 1 && inmune == 0 && (!instance_exists(obj_invincibility)) && other
                 if (global.apariencia < 2)
                 {
                     if instance_exists(obj_kuribo_drybones)
-                        audio_play_sound(snd_SMB3_kick, 0, false)
+                        snd3dw_play(snd_SMB3_kick, 0, false)
                     else
-                        audio_play_sound(snd_step_enemy, 0, false)
+                        snd3dw_play(snd_step_enemy, 0, false)
                 }
                 else
-                    audio_play_sound(snd_kick, 0, false)
+                    snd3dw_play(snd_kick, 0, false)
                 instance_create(other.x, (other.y + 22), obj_spinthump)
                 event_user(0)
             }
             else if (vspeed >= 0 || (vspeed >= 0 && global.yoshi > 0))
             {
-                audio_play_sound(scr_snd_kick(), 0, false)
+                snd3dw_play(scr_snd_kick(), 0, false)
                 if (!instance_exists(obj_smoke))
                 {
                     with (instance_create(x, y, obj_smoke))

@@ -1,7 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if ((!instance_exists(obj_settings_panel)) && instance_exists(obj_cursor) && obj_cursor.active_menu == 0)
 {
-    audio_play_sound(snd_cerrar_menu, 0, false)
+    snd3dw_play(snd_cerrar_menu, 0, false)
     with (obj_edit_menu)
         instance_destroy()
     if instance_exists(obj_editormanager)
@@ -18,7 +18,7 @@ if ((!instance_exists(obj_settings_panel)) && instance_exists(obj_cursor) && obj
     }
     if instance_exists(obj_guardabot)
     {
-       audio_resume_sound(snd_guardabot)
+       snd3dw_resume(snd_guardabot)
         with (obj_guardabot)
             can_anim = 1
     }

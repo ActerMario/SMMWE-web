@@ -1,7 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_ventana_verificar)) exit
-audio_stop_sound(snd_aceptar)
-audio_play_sound(snd_aceptar, 0, false)
+snd3dw_stop(snd_aceptar)
+snd3dw_play(snd_aceptar, 0, false)
 if (tipo == 0)
     web_texturas_elegir()   // .zip o PNG "spr_nombre_StripN.png"; el aviso sale desde obj_persistent
 else

@@ -3,8 +3,8 @@ if (global.yoshi > 0 && (other.y + 16) < (y - 12))
 {
     if (effect_helmet == 0)
     {
-        audio_stop_sound(snd_stomp)
-        audio_play_sound(snd_stomp, 0, false)
+        snd3dw_stop(snd_stomp)
+        snd3dw_play(snd_stomp, 0, false)
         with (instance_create((x - 2), (y - 25), obj_smoke))
             sprite_index = spr_starhelmet
         effect_helmet = 1

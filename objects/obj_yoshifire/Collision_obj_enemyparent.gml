@@ -14,7 +14,7 @@ if (other.hardness < 99 && other.object_index != obj_bobomb_ready)
     }
     else
     {
-        audio_play_sound(snd_kick, 0, false)
+        snd3dw_play(snd_kick, 0, false)
         with (instance_create(other.x, other.y, obj_score))
             event_user(0)
         with (other.id)

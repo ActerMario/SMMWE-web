@@ -5,8 +5,8 @@ if (salpicadura == 1)
     {
         if (obj_lava_water.vspeed != 0)
         {
-            if (global.bg_level != "forest" && (!audio_is_playing(snd_podoboo)))
-                audio_play_sound(snd_podoboo, 0, false)
+            if (global.bg_level != "forest" && (!snd3dw_playing(snd_podoboo)))
+                snd3dw_play(snd_podoboo, 0, false)
             switch global.bg_level
             {
                 case "castle":

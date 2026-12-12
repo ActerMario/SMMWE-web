@@ -4,13 +4,13 @@ if (obj_levelmanager.editor == 1)
     {
         if (obj_panel_expand.value == 10 || obj_panel_expand.value == 4 || obj_panel_expand.value == 3)
         {
-            audio_stop_sound(snd_palette_page2)
-            audio_play_sound(snd_palette_page2, 0, false)
+            snd3dw_stop(snd_palette_page2)
+            snd3dw_play(snd_palette_page2, 0, false)
         }
         else if (obj_panel_expand.value != 1)
         {
-            audio_stop_sound(snd_page_enemies2)
-            audio_play_sound(snd_page_enemies2, 0, false)
+            snd3dw_stop(snd_page_enemies2)
+            snd3dw_play(snd_page_enemies2, 0, false)
         }
 		
 		
@@ -33,13 +33,13 @@ if (obj_levelmanager.editor == 1)
     {
         if (obj_panel_expand.value == 2 || obj_panel_expand.value == 3 || obj_panel_expand.value == 9)
         {
-            audio_stop_sound(snd_palette_page2)
-            audio_play_sound(snd_palette_page2, 0, false)
+            snd3dw_stop(snd_palette_page2)
+            snd3dw_play(snd_palette_page2, 0, false)
         }
         else if (obj_panel_expand.value != 14)
         {
-            audio_stop_sound(snd_page_enemies)
-            audio_play_sound(snd_page_enemies, 0, false)
+            snd3dw_stop(snd_page_enemies)
+            snd3dw_play(snd_page_enemies, 0, false)
         }
 		
 		
@@ -67,13 +67,13 @@ if (obj_levelmanager.editor == 1)
 //    {
 //        if (obj_panel_expand.value == 10 || obj_panel_expand.value == 4 || obj_panel_expand.value == 3)
 //        {
-//            audio_stop_sound(snd_palette_page2)
-//            audio_play_sound(snd_palette_page2, 0, false)
+//            snd3dw_stop(snd_palette_page2)
+//            snd3dw_play(snd_palette_page2, 0, false)
 //        }
 //        else if (obj_panel_expand.value != 1)
 //        {
-//            audio_stop_sound(snd_page_enemies2)
-//            audio_play_sound(snd_page_enemies2, 0, false)
+//            snd3dw_stop(snd_page_enemies2)
+//            snd3dw_play(snd_page_enemies2, 0, false)
 //        }
 		
 		
@@ -94,13 +94,13 @@ if (obj_levelmanager.editor == 1)
 //    {
 //        if (obj_panel_expand.value == 2 || obj_panel_expand.value == 3 || obj_panel_expand.value == 9)
 //        {
-//            audio_stop_sound(snd_palette_page2)
-//            audio_play_sound(snd_palette_page2, 0, false)
+//            snd3dw_stop(snd_palette_page2)
+//            snd3dw_play(snd_palette_page2, 0, false)
 //        }
 //        else if (obj_panel_expand.value != 14)
 //        {
-//            audio_stop_sound(snd_page_enemies)
-//            audio_play_sound(snd_page_enemies, 0, false)
+//            snd3dw_stop(snd_page_enemies)
+//            snd3dw_play(snd_page_enemies, 0, false)
 //        }
 		
 		

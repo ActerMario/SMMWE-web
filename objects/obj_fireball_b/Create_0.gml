@@ -12,7 +12,7 @@ switch global.apariencia
 }
 
 swimming = 0
-audio_play_sound(scr_snd_fireball(), 0, false)
+snd3dw_play(scr_snd_fireball(), 0, false)
 image_speed = 0.15
 if place_meeting(x, y, obj_solid)
     event_user(0)

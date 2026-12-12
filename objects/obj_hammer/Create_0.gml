@@ -1,5 +1,5 @@
-audio_stop_sound(snd_SMB3_fireball)
-audio_play_sound(snd_SMB3_fireball, 0, false)
+snd3dw_stop(snd_SMB3_fireball)
+snd3dw_play(snd_SMB3_fireball, 0, false)
 image_speed = 0
 image_index = 0
 gravity = 0.15

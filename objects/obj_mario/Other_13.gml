@@ -8,28 +8,28 @@ if ((global.powerup == -80) && (scr_canpull() && ((!instance_exists(obj_puller))
     nube = collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_nube, 0, 0)
     if nube
     {
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_nube = instance_create(x, y, obj_puller)
         c_nube.cloud = 1
         c_nube.obj = nube.id
     }
     else if (enemigo && ((enemigo.hardness < 99) || (enemigo.object_index == obj_banzaibill)))
     {
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_enemy = instance_create(x, y, obj_puller)
         c_enemy.enemy = 1
         c_enemy.obj = enemigo.id
     }
     else if (hold && ((hold.object_index != obj_pswitch) && (hold.object_index != obj_spring)))
     {
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         c_enemy = instance_create(x, y, obj_puller)
         c_enemy.held = 1
         c_enemy.obj = hold.id
     }
     else if (global.bg_level == "snow")
     {
-        audio_play_sound(snd_SMB2_get, 0, false)
+        snd3dw_play(snd_SMB2_get, 0, false)
         with (instance_create(x, y, obj_puller))
             snowball = 1
     }
@@ -74,8 +74,8 @@ if (global.powerup == -29)
         swimtype = 0
         if (image_index > 1 && image_index < 1.5)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
     }
     else if (mj_k(global.derecha) && isduck == 0 && (!mj_k(global.izquierda)))
@@ -85,8 +85,8 @@ if (global.powerup == -29)
         swimtype = 0
         if (image_index > 1 && image_index < 1.5)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
     }
     else
@@ -102,8 +102,8 @@ if (global.powerup == -29)
             swimtype = 1
         if (image_index > 1 && image_index < 1.5)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
     }
     else if mj_k(global.abajo)
@@ -116,8 +116,8 @@ if (global.powerup == -29)
             vspeed += 0.2
         if (image_index > 1 && image_index < 1.5)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
     }
     else
@@ -129,7 +129,7 @@ if (global.powerup == -29)
     if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
     {
         vspeed = -2
-        audio_play_sound(scr_swim(), 0, false)
+        snd3dw_play(scr_swim(), 0, false)
         state = 2
         isduck = 0
         global.yoshi = 0
@@ -177,8 +177,8 @@ else
                     image_index = 0
                 sprite_index = scr_marioswim()
             }
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
             state = 2
             isduck = 0
             isduckhold = 0
@@ -192,8 +192,8 @@ else
         if (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && global.yoshi > 0)
         {
             vspeed = -1
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
             state = 2
             isduck = 0
             isduckhold = 0
@@ -236,7 +236,7 @@ else
             {
                 if (mj_kp(global.arriba) && (!instance_exists(obj_link_bomb)) && (!(place_meeting(x, y, obj_door))) && (!(place_meeting(x, y, obj_door_exit))) && (!(place_meeting(x, y, obj_door_switch))) && (!(place_meeting(x, y, obj_door_switch_exit))) && (!(place_meeting(x, y, obj_door_lock))) && (!(place_meeting(x, y, obj_door_lock_exit))) && disablecontrols == 0 && isduck == 0 && holding == 0 && state < 3 && global.yoshi == 0 && inclown != 1 && down_atack == 0 && dash_atack == 0 && arrow == 0)
                 {
-                    audio_play_sound(snd_SMB_link_pull, 0, false)
+                    snd3dw_play(snd_SMB_link_pull, 0, false)
                     holding = 2
                     instance_create(x, (y + 1), obj_link_bomb)
                 }
@@ -296,8 +296,8 @@ else
             vspeed = 1
         if (mj_kp(global.abajo) && disablecontrols == 0)
         {
-            audio_stop_sound(scr_swim())
-            audio_play_sound(scr_swim(), 0, false)
+            snd3dw_stop(scr_swim())
+            snd3dw_play(scr_swim(), 0, false)
         }
         if (mj_k(global.abajo) && disablecontrols == 0)
         {
@@ -347,7 +347,7 @@ else
 if (noisy == 1)
 {
     noisy = 0
-    audio_stop_sound(scr_swim())
+    snd3dw_stop(scr_swim())
 }
 if (global.apariencia == 0)
 {
@@ -394,7 +394,7 @@ if (instance_exists(obj_lava_water) && ((global.bg_level == "forest" && global.m
     if (noisy == 1)
     {
         noisy = 0
-        audio_stop_sound(scr_swim())
+        snd3dw_stop(scr_swim())
     }
 }
 if (global.yoshi != 2)

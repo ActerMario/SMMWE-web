@@ -22,7 +22,7 @@ if instance_exists(obj_expand)
         active = 0
 }
 if ((!instance_exists(obj_settings_panel)) && (!instance_exists(obj_window_alert)) && instance_exists(obj_creator_jugar_editar))
-    audio_resume_sound(obj_creator_jugar_editar.music_editor)
+    snd3dw_resume(obj_creator_jugar_editar.music_editor)
 if (instance_exists(obj_gb_button) && (!instance_exists(obj_settings_panel)))
 {
     with (obj_gb_button)

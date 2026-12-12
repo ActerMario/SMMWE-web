@@ -5,8 +5,8 @@ imdead.image_index = image_index
 imdead.direct = direct
 if (global.apariencia == 3)
 {
-    audio_stop_sound(snd_NSMBU_boo_dead)
-    audio_play_sound(snd_NSMBU_boo_dead, 0, false)
+    snd3dw_stop(snd_NSMBU_boo_dead)
+    snd3dw_play(snd_NSMBU_boo_dead, 0, false)
 }
 if (dead_h == 0)
 {

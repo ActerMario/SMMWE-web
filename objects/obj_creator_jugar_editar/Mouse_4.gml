@@ -4,6 +4,6 @@ if (global.editor_activity == 1 && image_speed == 0 && instance_exists(obj_curso
     if (global.play_lock == 0)
         event_user(2)
     else
-        audio_play_sound(snd_wrong, 0, false)
+        snd3dw_play(snd_wrong, 0, false)
 }
 

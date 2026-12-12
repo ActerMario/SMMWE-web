@@ -1,8 +1,8 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_mario_editor) && (press == 1))
 {
-    audio_stop_sound(snd_trayectoria)
-    audio_play_sound(snd_trayectoria, 0, false)
+    snd3dw_stop(snd_trayectoria)
+    snd3dw_play(snd_trayectoria, 0, false)
     cal_x = (obj_creation_preview.x - camera_get_view_x(view_get_camera(0)))
     cal_y = ((obj_creation_preview.y - 16) - camera_get_view_y(view_get_camera(0)))
     with (instance_create((camera_get_view_x(view_get_camera(0))  + cal_x), (camera_get_view_y(view_get_camera(0))  + cal_y), obj_silbido))

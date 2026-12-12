@@ -2,7 +2,7 @@ if (vspeed == 0)
 {
     sprite_index = spr_NSMBU_boomboom_atack_b
     image_speed = 0.5
-    audio_play_sound(snd_boomboom_grito3, 0, false)
+    snd3dw_play(snd_boomboom_grito3, 0, false)
     hspeed = 0
     alarm[1] = -1
     alarm[9] = -1

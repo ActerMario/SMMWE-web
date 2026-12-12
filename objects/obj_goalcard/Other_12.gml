@@ -1,4 +1,4 @@
-audio_play_sound(snd_SMB3_course_clear, 0, false)
+snd3dw_play(snd_SMB3_course_clear, 0, false)
 if (image_index == 3)
 {
     with (instance_create((x + 16), y, obj_score))

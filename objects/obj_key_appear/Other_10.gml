@@ -1,5 +1,5 @@
-audio_stop_sound(snd_SMB3_key_destroy)
-audio_play_sound(snd_SMB3_key_destroy, 0, false)
+snd3dw_stop(snd_SMB3_key_destroy)
+snd3dw_play(snd_SMB3_key_destroy, 0, false)
 imdead = instance_create((x + 8), (y + 8), obj_enemy_dead)
 imdead.girar = 1
 imdead.direct = 1

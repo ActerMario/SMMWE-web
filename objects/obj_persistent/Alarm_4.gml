@@ -7,7 +7,7 @@ else
 {
     with (obj_intro_controller)
         instance_destroy()
-    audio_play_sound(snd_add_paracaidas, 0, false)
+    snd3dw_play(snd_add_paracaidas, 0, false)
 	__background_set( e__BG.Index, 0, bg_lg)
 	// El color de fondo de la intro es amarillo: si la imagen del fondo aún no ha cargado (en la web
 	// se carga al usarse) se veía un segundo amarillo. Lo cambiamos al gris oscuro de la pantalla.

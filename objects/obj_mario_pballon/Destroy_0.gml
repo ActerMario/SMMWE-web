@@ -1,4 +1,4 @@
-audio_stop_sound(snd_pballon_c)
+snd3dw_stop(snd_pballon_c)
 ready = 0
 if instance_exists(obj_mario)
 {

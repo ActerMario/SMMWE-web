@@ -10,7 +10,7 @@ if (ready == 0)
             sprite_index = spr_NSMBU_effect_stomp_boss
             depth = -3
         }
-        audio_play_sound(snd_boomboom_dead, 0, false)
+        snd3dw_play(snd_boomboom_dead, 0, false)
         sprite_index = spr_NSMBU_boomboom_hurt
         image_index = 0
         increment = 3

@@ -12,13 +12,13 @@ if ((obj_mario.x - 2) <= x && obj_mario.x > (x - 256) && y >= (obj_mario.y - 160
         switch global.apariencia
         {
             case 2:
-                audio_play_sound(snd_explode, 0, false)
+                snd3dw_play(snd_explode, 0, false)
                 break
             case 3:
-                audio_play_sound(snd_NSMBU_bullet, 0, false)
+                snd3dw_play(snd_NSMBU_bullet, 0, false)
                 break
             default:
-                audio_play_sound(snd_SMB3_explode, 0, false)
+                snd3dw_play(snd_SMB3_explode, 0, false)
         }
 
         with (instance_create(x, y, obj_smoke))
@@ -45,13 +45,13 @@ else if ((obj_mario.x + 2) >= (x + 16) && obj_mario.x < (x + 256) && y >= (obj_m
         switch global.apariencia
         {
             case 2:
-                audio_play_sound(snd_explode, 0, false)
+                snd3dw_play(snd_explode, 0, false)
                 break
             case 3:
-                audio_play_sound(snd_NSMBU_bullet, 0, false)
+                snd3dw_play(snd_NSMBU_bullet, 0, false)
                 break
             default:
-                audio_play_sound(snd_SMB3_explode, 0, false)
+                snd3dw_play(snd_SMB3_explode, 0, false)
         }
 
         with (instance_create((x + 16), y, obj_smoke))

@@ -7,7 +7,7 @@ if (obj_levelmanager.editor == 1 && scr_insideview() && global.resource_create =
         {
             if (obj_parent_resource.alarm[0] == -1 && alarm[0] == -1)
             {
-                audio_play_sound(snd_ground_bomb, 0, false)
+                snd3dw_play(snd_ground_bomb, 0, false)
                 xx = (x - mouse_x)
                 yy = (y - mouse_y)
                 with (obj_creation_preview)

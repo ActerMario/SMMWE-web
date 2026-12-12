@@ -37,8 +37,8 @@ if ((hspeed < 0 && collision_rectangle(((bbox_left + hspeed) - 2), (bbox_top + 4
             event_user(0)
         }
     }
-    else if (!audio_is_playing(scr_snd_bump()))
-        audio_play_sound(scr_snd_bump(), 0, false)
+    else if (!snd3dw_playing(scr_snd_bump()))
+        snd3dw_play(scr_snd_bump(), 0, false)
     instance_create(x, y, obj_blockbumper)
     hspeed = 0
     if (collision_rectangle((bbox_left + 3), bbox_bottom, (bbox_right - 3), (bbox_bottom + 2), obj_solidtop, 0, 0) || collision_rectangle((bbox_left + 3), bbox_bottom, (bbox_right - 3), (bbox_bottom + 2), obj_physicssolid, 0, 0))

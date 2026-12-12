@@ -7,7 +7,7 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_editorman
         {
             if ((instance_exists(obj_parent_resource) && obj_parent_resource.alarm[0] == -1) || (!instance_exists(obj_parent_resource)))
             {
-                audio_play_sound(snd_ground_bomb, 0, false)
+                snd3dw_play(snd_ground_bomb, 0, false)
                 xx = (x - mouse_x)
                 yy = (y - mouse_y)
                 with (obj_creation_preview)

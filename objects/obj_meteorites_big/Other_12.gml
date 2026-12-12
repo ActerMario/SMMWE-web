@@ -1,9 +1,9 @@
 if (global.apariencia == 0 or global.apariencia == 1)
-     audio_play_sound(snd_SMB3_break, 0, false)
+     snd3dw_play(snd_SMB3_break, 0, false)
 else if global.apariencia == 3
-     audio_play_sound(snd_NSMBU_rocks_break, 0, false)
+     snd3dw_play(snd_NSMBU_rocks_break, 0, false)
 else
-     audio_play_sound(snd_break, 0, false)
+     snd3dw_play(snd_break, 0, false)
 with (instance_create((x + 4), (y + 8), obj_shard))
     {
 		switch global.apariencia

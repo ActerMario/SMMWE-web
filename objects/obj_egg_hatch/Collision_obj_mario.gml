@@ -15,7 +15,7 @@ if (other.state == 2 && other.holding == 0 && other.vspeed > 0 && other.visible 
     else if (color == 2)
         yosh = obj_yoshi_blue
     instance_create((x - 1), (y + 16), yosh)
-    audio_stop_sound(snd_yoshi)
-    audio_play_sound(snd_yoshi, 0, false)
+    snd3dw_stop(snd_yoshi)
+    snd3dw_play(snd_yoshi, 0, false)
     instance_destroy()
 }

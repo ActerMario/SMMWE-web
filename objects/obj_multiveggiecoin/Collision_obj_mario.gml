@@ -1,7 +1,7 @@
 mj_ctx_otro()
 if (vspeed >= 0)
 {
-    audio_play_sound(snd_coin, 0, false)
+    snd3dw_play(snd_coin, 0, false)
     global.coins++
     with (instance_create(x, y, obj_score))
         event_user(0)

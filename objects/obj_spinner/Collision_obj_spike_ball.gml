@@ -1,4 +1,4 @@
-audio_play_sound(scr_snd_kick(), 0, false)
+snd3dw_play(scr_snd_kick(), 0, false)
 if (other.x >= x)
 {
     with (other.id)

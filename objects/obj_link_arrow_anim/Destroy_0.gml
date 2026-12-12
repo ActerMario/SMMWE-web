@@ -1,5 +1,5 @@
-audio_stop_sound(snd_SMB_link_charge2)
-audio_play_sound(snd_SMB_link_charge2, 0, false)
+snd3dw_stop(snd_SMB_link_charge2)
+snd3dw_play(snd_SMB_link_charge2, 0, false)
 if (!instance_exists(obj_mario_transform2))
 {
     with (mj_cual(true)) repeat (mj_cargar())

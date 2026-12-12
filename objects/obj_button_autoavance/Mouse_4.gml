@@ -1,8 +1,8 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (value != global.autoavance)
 {
-    audio_stop_sound(snd_aceptar)
-    audio_play_sound(snd_aceptar, 0, false)
+    snd3dw_stop(snd_aceptar)
+    snd3dw_play(snd_aceptar, 0, false)
     global.autoavance = value
     with (obj_button_autoavance)
     {
@@ -14,8 +14,8 @@ if (value != global.autoavance)
 }
 else
 {
-    audio_stop_sound(snd_wrong)
-    audio_play_sound(snd_wrong, 0, false)
+    snd3dw_stop(snd_wrong)
+    snd3dw_play(snd_wrong, 0, false)
 }
 
 

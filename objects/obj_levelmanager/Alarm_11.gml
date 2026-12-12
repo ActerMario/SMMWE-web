@@ -2,8 +2,8 @@ if (editor == 0)
 {
     if (dead_bowser == 1)
     {
-        audio_stop_sound(scr_snd_thwomp())
-        audio_play_sound(scr_snd_thwomp(), 0, false)
+        snd3dw_stop(scr_snd_thwomp())
+        snd3dw_play(scr_snd_thwomp(), 0, false)
         dead_bowser = 0
     }
     switch shake_time

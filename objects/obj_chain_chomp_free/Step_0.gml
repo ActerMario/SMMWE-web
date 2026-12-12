@@ -25,8 +25,8 @@ if (!outside_view())
 {
     if (sound == 0)
     {
-        audio_stop_sound(snd_NSMBU_chomp)
-        audio_play_sound(snd_NSMBU_chomp, 0, false)
+        snd3dw_stop(snd_NSMBU_chomp)
+        snd3dw_play(snd_NSMBU_chomp, 0, false)
         sound = 1
     }
 }

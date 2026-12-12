@@ -23,6 +23,6 @@ else if (sprite_index == spr_door_close || sprite_index == spr_SMB3_door_close |
 
     image_speed = 0
     image_index = 0
-    audio_play_sound(scr_snd_door_close(), 0, false)
+    snd3dw_play(scr_snd_door_close(), 0, false)
 }
 

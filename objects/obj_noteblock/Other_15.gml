@@ -9,5 +9,5 @@ if (tono >= 1 || tono <= -1)
 }
 else
     audio_sound_pitch(index, 1)
-audio_play_sound(index, 0, false)
+snd3dw_play(index, 0, false)
 

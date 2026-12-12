@@ -1,7 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1)
 {
-    audio_play_sound(snd_seleccion_entorno1, 0, false)
+    snd3dw_play(snd_seleccion_entorno1, 0, false)
     if instance_exists(obj_player_trail)
     {
         with (obj_player_trail)
@@ -9,8 +9,8 @@ if (obj_levelmanager.editor == 1)
     }
     global.bg_level = bg_s
     event_user(0)
-    audio_stop_sound(obj_creator_jugar_editar.music_editor)
-    audio_play_sound(s_music_editor, 99, true)
+    snd3dw_stop(obj_creator_jugar_editar.music_editor)
+    snd3dw_play(s_music_editor, 99, true)
     obj_creator_jugar_editar.music_editor = s_music_editor
     if (bg_s == "castle")
     {

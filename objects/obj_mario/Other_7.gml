@@ -16,7 +16,7 @@ else if (sprite_index == scr_mario_cap_fly_acender())
     else if (fly_high == 3)
         vspeed = -2.8
     jumpnow = 1
-    audio_play_sound(snd_mariocap_rise, 0, false)
+    snd3dw_play(snd_mariocap_rise, 0, false)
     sprite_index = scr_mario_cap_fly()
 }
 else if (sprite_index == scr_mario_cap_fly_decender())

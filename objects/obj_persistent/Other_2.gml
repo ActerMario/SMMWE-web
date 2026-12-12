@@ -93,7 +93,7 @@ aj_api_cargar()
 online_load_session()
 online_apply_session()
 alarm[5] = 1
-audio_play_sound(snd_coin, 0, false)
+snd3dw_play(snd_coin, 0, false)
 alarm[4] = 260
 alarm[11] = 1
 if (os_type == os_android && !IS_WEB)

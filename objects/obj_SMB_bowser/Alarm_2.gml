@@ -1,4 +1,4 @@
-audio_play_sound(snd_SMB3_bowser_fire, 0, false)
+snd3dw_play(snd_SMB3_bowser_fire, 0, false)
 if (direct == 1)
 {
     with (instance_create((x + 29), (y - 2), obj_bowser_fire))

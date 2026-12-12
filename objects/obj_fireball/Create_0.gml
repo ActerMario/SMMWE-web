@@ -12,8 +12,8 @@ switch global.apariencia
 }
 
 swimming = 0
-audio_stop_sound(scr_snd_fireball())
-audio_play_sound(scr_snd_fireball(), 0, false)
+snd3dw_stop(scr_snd_fireball())
+snd3dw_play(scr_snd_fireball(), 0, false)
 if (global.apariencia == 3)
 {
     image_speed = 0.3

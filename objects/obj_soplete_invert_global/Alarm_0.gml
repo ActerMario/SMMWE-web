@@ -9,8 +9,8 @@ with (obj_soplete_invert)
 }
 if (instance_exists(obj_soplete) && sound == 1)
 {
-    audio_stop_sound(scr_snd_soplete())
-    audio_play_sound(scr_snd_soplete(), 0, false)
+    snd3dw_stop(scr_snd_soplete())
+    snd3dw_play(scr_snd_soplete(), 0, false)
 }
 sound = 0
 

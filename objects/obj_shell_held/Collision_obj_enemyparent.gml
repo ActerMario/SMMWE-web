@@ -24,8 +24,8 @@ if (hspeed != 0 && instance_exists(id) && other.hardness < 99)
 }
 if (other.object_index == obj_shell_held)
 {
-    audio_stop_sound(scr_snd_kick())
-    audio_play_sound(scr_snd_kick(), 0, false)
+    snd3dw_stop(scr_snd_kick())
+    snd3dw_play(scr_snd_kick(), 0, false)
     with (instance_create((round((bbox_left + bbox_right)) / 2), ((round((bbox_top + bbox_bottom)) / 2) - 8), obj_smoke))
         sprite_index = spr_spinthump
     with (other.id)

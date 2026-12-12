@@ -3,7 +3,7 @@ with (instance_create((x - 8), (y - 8), obj_smoke))
     sprite_index = spr_effect_transform
     image_speed = 0.3
 }
-audio_play_sound(snd_change_night_day, 0, false)
+snd3dw_play(snd_change_night_day, 0, false)
 if (global.modo_noche == 0)
     global.modo_noche = 1
 else
@@ -308,8 +308,8 @@ switch global.bg_level
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
 scr_backgrounds()   // fondos NSMBU de la 3.5.1
 scr_create_bg_anim()
-audio_stop_sound(obj_creator_jugar_editar.music_editor)
-audio_play_sound(s_music_editor, 99, true)
+snd3dw_stop(obj_creator_jugar_editar.music_editor)
+snd3dw_play(s_music_editor, 99, true)
 obj_creator_jugar_editar.music_editor = s_music_editor
 event_user(3)
 event_user(4)

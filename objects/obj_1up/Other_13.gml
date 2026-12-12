@@ -28,14 +28,14 @@ else
             if (swimming == 1)
             {
                 vspeed = -2.4
-                audio_stop_sound(snd_rotten)
-                audio_play_sound(snd_rotten, 0, false)
+                snd3dw_stop(snd_rotten)
+                snd3dw_play(snd_rotten, 0, false)
             }
             else
             {
                 vspeed = -4.8
-                audio_stop_sound(snd_rotten)
-                audio_play_sound(snd_rotten, 0, false)
+                snd3dw_stop(snd_rotten)
+                snd3dw_play(snd_rotten, 0, false)
             }
             delay = 6
             y--

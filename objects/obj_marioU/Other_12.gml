@@ -57,7 +57,7 @@ if (mj_kp(global.abajo) && (helice_fly == 0 || helice_fly == 5) && global.aparie
     triple_count = 0
     hspeed = 0
     disablecontrols = 2
-    audio_play_sound(snd_NSMBU_groundpound, 0, false)
+    snd3dw_play(snd_NSMBU_groundpound, 0, false)
 }
 if (mj_kp(global.arriba) && global.apariencia == 3 && disablecontrols == 2 && state == 2 && groundpount != 0 && stompstyle == 0)
 {
@@ -121,10 +121,10 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2)
         vspeed = -3.95
     else
         vspeed = -4.05
-    audio_play_sound(scr_jump(), 0, false)
+    snd3dw_play(scr_jump(), 0, false)
     if (triple_jump == 2)
     {
-        audio_play_sound(snd_NSMBU_triplejump_0, 0, false)
+        snd3dw_play(snd_NSMBU_triplejump_0, 0, false)
         with (instance_create(x, (y + 32), obj_smoke))
             sprite_index = spr_NSMBU_smoke_triplejump
     }
@@ -132,7 +132,7 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2)
     {
         with (instance_create(x, (y + 32), obj_smoke))
             sprite_index = spr_NSMBU_smoke_triplejump
-        audio_play_sound(choose(snd_NSMBU_triplejump_1, snd_NSMBU_triplejump_2, snd_NSMBU_triplejump_3), 0, false)
+        snd3dw_play(choose(snd_NSMBU_triplejump_1, snd_NSMBU_triplejump_2, snd_NSMBU_triplejump_3), 0, false)
     }
     jumpnow = 1
     state = 2
@@ -159,7 +159,7 @@ if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding < 3 && isduck 
     isduck = 0
     y--
     stompstyle = 1
-    audio_play_sound(scr_snd_spinjump(), 0, false)
+    snd3dw_play(scr_snd_spinjump(), 0, false)
     alarm[7] = 10
     if (global.yoshi == 2)
     {
@@ -223,11 +223,11 @@ else if ((mj_kp(global.saltar) && disablecontrols == 0 && holding == 3 && jumpno
         vspeed = -3.95
     else
         vspeed = -4.05
-    audio_play_sound(scr_jump(), 0, false)
+    snd3dw_play(scr_jump(), 0, false)
     if (triple_jump == 2)
-        audio_play_sound(snd_NSMBU_triplejump_0, 0, false)
+        snd3dw_play(snd_NSMBU_triplejump_0, 0, false)
     else if (triple_jump == 3)
-        audio_play_sound(choose(snd_NSMBU_triplejump_1, snd_NSMBU_triplejump_2, snd_NSMBU_triplejump_3), 0, false)
+        snd3dw_play(choose(snd_NSMBU_triplejump_1, snd_NSMBU_triplejump_2, snd_NSMBU_triplejump_3), 0, false)
     if (state == 2)
     {
         if (global.yoshi == 2)
@@ -264,7 +264,7 @@ if (mj_kp(global.abajo) && disablecontrols == 0 && global.powerup == -38 && hold
     slide = 1
     image_index = 0
     hspeed += (0.5 * direct)
-    audio_play_sound(snd_NSMBU_penguin_slide, 0, false)
+    snd3dw_play(snd_NSMBU_penguin_slide, 0, false)
     if (!instance_exists(obj_penguin_attack))
         instance_create((x + 5), (y + 12), obj_penguin_attack)
 }
@@ -290,13 +290,13 @@ if (mj_kp(global.saltar_spin) && disablecontrols == 0 && global.powerup == -30 &
         state = 2
         isduck = 0
         y--
-        audio_play_sound(snd_NSMBU_helice, 0, false)
-        audio_play_sound(snd_NSMBU_helice_voice, 0, false)
+        snd3dw_play(snd_NSMBU_helice, 0, false)
+        snd3dw_play(snd_NSMBU_helice_voice, 0, false)
     }
     else if (helice_fly == 2 || (helice_fly == 3 && helice_fly_temp == 1))
     {
         helice_fly = 3
-        audio_play_sound(snd_NSMBU_helice_down_spin, 0, false)
+        snd3dw_play(snd_NSMBU_helice_down_spin, 0, false)
     }
 }
 if (fly_cap > 0)
@@ -328,8 +328,8 @@ if (mj_k(global.abajo) && global.powerup == -30 && ((helice_fly > 1 && helice_fl
 {
     if (helice_fly != 4)
     {
-        audio_stop_sound(snd_NSMBU_helice_drill_spin)
-        audio_play_sound(snd_NSMBU_helice_drill_spin, 0, false)
+        snd3dw_stop(snd_NSMBU_helice_drill_spin)
+        snd3dw_play(snd_NSMBU_helice_drill_spin, 0, false)
     }
     if (helice_fly == 1)
     {
@@ -340,14 +340,14 @@ if (mj_k(global.abajo) && global.powerup == -30 && ((helice_fly > 1 && helice_fl
 }
 else if (vspeed > 0.5 && helice_fly == 4 && global.powerup == -30)
     helice_fly = 2
-if ((sprite_index == spr_NSMBU_mario_helice_fall || spr_NSMBU_mario_helice_fall_hold) && image_index > 9 && helice_fly == 2 && (!audio_is_playing(snd_NSMBU_helice_planear)))
-    audio_play_sound(snd_NSMBU_helice_planear, 1, true)
-else if (helice_fly != 2 && audio_is_playing(snd_NSMBU_helice_planear))
-    audio_stop_sound(snd_NSMBU_helice_planear)
-if (global.powerup == -43 && sprite_index == spr_NSMBU_mario_arcon_fly_d && (!audio_is_playing(snd_NSMBU_squirrel_plan)))
-    audio_play_sound(snd_NSMBU_squirrel_plan, 1, true)
-else if (sprite_index != spr_NSMBU_mario_arcon_fly_d && sprite_index != spr_NSMBU_mario_arcon_airspin && audio_is_playing(snd_NSMBU_squirrel_plan))
-    audio_stop_sound(snd_NSMBU_squirrel_plan)
+if ((sprite_index == spr_NSMBU_mario_helice_fall || spr_NSMBU_mario_helice_fall_hold) && image_index > 9 && helice_fly == 2 && (!snd3dw_playing(snd_NSMBU_helice_planear)))
+    snd3dw_play(snd_NSMBU_helice_planear, 1, true)
+else if (helice_fly != 2 && snd3dw_playing(snd_NSMBU_helice_planear))
+    snd3dw_stop(snd_NSMBU_helice_planear)
+if (global.powerup == -43 && sprite_index == spr_NSMBU_mario_arcon_fly_d && (!snd3dw_playing(snd_NSMBU_squirrel_plan)))
+    snd3dw_play(snd_NSMBU_squirrel_plan, 1, true)
+else if (sprite_index != spr_NSMBU_mario_arcon_fly_d && sprite_index != spr_NSMBU_mario_arcon_airspin && snd3dw_playing(snd_NSMBU_squirrel_plan))
+    snd3dw_stop(snd_NSMBU_squirrel_plan)
 if (mj_kp(global.saltar_spin) && global.apariencia == 3 && disablecontrols == 0 && state == 2 && global.yoshi == 0 && airspin == 0 && walljump != 1 && inclown == 0 && groundpount != 1 && stompstyle == 0 && (global.powerup != -43 || doublejump == 2 || holding == 2) && (global.powerup != -30 || helice_fly == 5))
 {
     if (triple_jump == 0)
@@ -355,7 +355,7 @@ if (mj_kp(global.saltar_spin) && global.apariencia == 3 && disablecontrols == 0 
     airspin = 1
     groundpount = 0
     gp_limit = 0
-    audio_play_sound(snd_NSMBU_airspin, 0, false)
+    snd3dw_play(snd_NSMBU_airspin, 0, false)
 }
 if ((mj_kr(global.saltar) && jumpnow == 1) || (mj_kr(global.saltar_spin) && jumpnow == 1))
     jumpnow = 2
@@ -496,7 +496,7 @@ if (state == 2 || statedelay > 0)
 					disable_doublejump = 1
 				doublejump = 0
                 if (global.powerup != -43)
-                    audio_play_sound(snd_NSMBU_desllizarse_walljump, 1, true)
+                    snd3dw_play(snd_NSMBU_desllizarse_walljump, 1, true)
             }
             else
             {
@@ -518,20 +518,20 @@ if (state == 2 || statedelay > 0)
 					disable_doublejump = 1
 				doublejump = 0
                 if (global.powerup != -43)
-                    audio_play_sound(snd_NSMBU_desllizarse_walljump, 1, true)
+                    snd3dw_play(snd_NSMBU_desllizarse_walljump, 1, true)
             }
             else
             {
                 walljump = 0
                 arcon_slide = 0
-                audio_stop_sound(snd_NSMBU_desllizarse_walljump)
+                snd3dw_stop(snd_NSMBU_desllizarse_walljump)
             }
         }
         else
         {
             walljump = 0
             arcon_slide = 0
-            audio_stop_sound(snd_NSMBU_desllizarse_walljump)
+            snd3dw_stop(snd_NSMBU_desllizarse_walljump)
         }
     }
     if (walljump == 1)
@@ -543,7 +543,7 @@ if (state == 2 || statedelay > 0)
             walljump = 0
             if (state == 2)
                 image_index = 23
-            audio_stop_sound(snd_NSMBU_desllizarse_walljump)
+            snd3dw_stop(snd_NSMBU_desllizarse_walljump)
         }
         if (stompstyle == 0)
         {
@@ -602,7 +602,7 @@ if (state == 2 || statedelay > 0)
                 hspeed = -2.625
                 walljump = 2
                 direct = -1
-                audio_play_sound(choose(snd_NSMBU_walljump1, snd_NSMBU_walljump2), 1, false)
+                snd3dw_play(choose(snd_NSMBU_walljump1, snd_NSMBU_walljump2), 1, false)
                 with (instance_create(bbox_right, y, obj_smoke))
                 {
                     sprite_index = spr_NSMBU_smoke_wall
@@ -614,7 +614,7 @@ if (state == 2 || statedelay > 0)
                 hspeed = 2.625
                 walljump = 2
                 direct = 1
-                audio_play_sound(choose(snd_NSMBU_walljump1, snd_NSMBU_walljump2), 1, false)
+                snd3dw_play(choose(snd_NSMBU_walljump1, snd_NSMBU_walljump2), 1, false)
                 with (instance_create(bbox_left, y, obj_smoke))
                 {
                     sprite_index = spr_NSMBU_smoke_wall
@@ -638,7 +638,7 @@ if (state == 2 || statedelay > 0)
                 hspeed = -2.625
                 walljump = 2
                 direct = -1
-                audio_play_sound(snd_NSMBU_spinjump, 1, false)
+                snd3dw_play(snd_NSMBU_spinjump, 1, false)
                 with (instance_create(bbox_right, y, obj_smoke))
                 {
                     sprite_index = spr_NSMBU_smoke_wall
@@ -650,7 +650,7 @@ if (state == 2 || statedelay > 0)
                 hspeed = 2.625
                 walljump = 2
                 direct = 1
-                audio_play_sound(snd_NSMBU_spinjump, 1, false)
+                snd3dw_play(snd_NSMBU_spinjump, 1, false)
                 with (instance_create(bbox_left, y, obj_smoke))
                 {
                     sprite_index = spr_NSMBU_smoke_wall
@@ -797,7 +797,7 @@ if (state == 2 || statedelay > 0)
 if (global.powerup == -43 && mj_kp(global.saltar_spin) && (!instance_exists(obj_kuribo_drybones)) && disablecontrols == 0 && groundpount == 0 && doublejump == 0 && holding == 0 && inclown == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && holding != 3 && isduck == 0 && disable_doublejump == 0)
 {
     doublejump = 1
-    audio_play_sound(snd_NSMBU_squirrel_imp, 0, false)
+    snd3dw_play(snd_NSMBU_squirrel_imp, 0, false)
     with (instance_create(x, (y + 32), obj_smoke))
     {
         sprite_index = spr_smoke_doublejump
@@ -837,8 +837,8 @@ if (squirrel_fly > 0)
 var climb1 = collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_climb, 0, 0)
 if (climb1 && (((y + 19) > climb1.y && climb1.object_index == obj_vine_green && climb1.image_index == 0) || climb1.object_index != obj_vine_green || climb1.image_index != 0) && global.yoshi == 0 && isduck == 0 && (mj_k(global.arriba) || (mj_k(global.abajo) && state == 2)) && holding == 0 && disablecontrols == 0)
 {
-    audio_stop_sound(snd_NSMBU_get_vine)
-    audio_play_sound(snd_NSMBU_get_vine, 0, false)
+    snd3dw_stop(snd_NSMBU_get_vine)
+    snd3dw_play(snd_NSMBU_get_vine, 0, false)
     state = 3
     gravity = 0
     speed = 0

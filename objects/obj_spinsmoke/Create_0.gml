@@ -5,7 +5,7 @@ if (global.apariencia == 3)
 }
 else
 {
-    audio_play_sound(snd_spinstomp, 0, false)
+    snd3dw_play(snd_spinstomp, 0, false)
     image_speed = 0.3
 }
 starx = 0

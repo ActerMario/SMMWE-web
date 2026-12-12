@@ -51,8 +51,8 @@ else if (global.apariencia != 2)
 	image_yscale = 2;
 	}
 	}
-	audio_stop_sound(goomba_stomped);
-    audio_play_sound(goomba_stomped, 0, false);
+	snd3dw_stop(goomba_stomped);
+    snd3dw_play(goomba_stomped, 0, false);
 	with (instance_create_depth(x+24, y, 0, obj_galoomba2)) { vspeed = -3; hspeed = 0.5; }
 	with (instance_create_depth(x-24, y, 0, obj_galoomba2)) { vspeed = -3; hspeed = -0.5; }
 }

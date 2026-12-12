@@ -1,6 +1,6 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
-audio_stop_sound(snd_aceptar)
-audio_play_sound(snd_aceptar, 0, false)
+snd3dw_stop(snd_aceptar)
+snd3dw_play(snd_aceptar, 0, false)
 var _antes = aj_api_externo()
 global.api_manual = 1 - global.api_manual
 if (global.api_manual == 1)
