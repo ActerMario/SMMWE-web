@@ -1,4 +1,5 @@
 estilo_3dw_sync()   // sprites de 3D World si toca
+luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca
 if IS_WEB
 {
     mp_procesar()
