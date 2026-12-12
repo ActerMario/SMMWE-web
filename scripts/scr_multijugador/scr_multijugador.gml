@@ -82,9 +82,14 @@ function mj_actualizar_entrada() {
 	}
 }
 
+// Mario de cualquier estilo (obj_marioU es el de NSMBU y 3D World)
+function mj_es_mario(_o) {
+	return (_o == obj_mario || _o == obj_marioU)
+}
+
 // Jugador al que pertenece el código que se está ejecutando
 function mj_j_de() {
-	if (object_index == obj_mario)
+	if (mj_es_mario(object_index))
 		return variable_instance_exists(id, "mj_j") ? mj_j : 0
 	var _m = mj_cual(false)
 	if (_m != obj_mario && instance_exists(_m) && variable_instance_exists(_m, "mj_j")) return _m.mj_j
@@ -128,10 +133,10 @@ function mj_cual(_todos = false) {
 	if (!global.mj_activo || !instance_exists(obj_mario)) return obj_mario
 	try
 	{
-		if (object_index == obj_mario) return id
+		if (mj_es_mario(object_index)) return id
 		var _o = other
 		var _om = noone
-		try { if (instance_exists(_o) && _o.object_index == obj_mario) _om = _o.id } catch (_e) { }
+		try { if (instance_exists(_o) && mj_es_mario(_o.object_index)) _om = _o.id } catch (_e) { }
 		if (mj_es_acompanante())
 		{
 			if (!variable_instance_exists(id, "mj_mio") || !instance_exists(mj_mio))
@@ -173,7 +178,7 @@ function mj_ctx_otro() {
 	if (!global.mj_activo) exit
 	global.mj_ctx = other.id
 	// Y sus variables (power-up, Yoshi...): el objeto las mira y las cambia para ese Mario
-	try { if (instance_exists(other) && other.object_index == obj_mario) with (other) mj_cargar() } catch (_e) { }
+	try { if (instance_exists(other) && mj_es_mario(other.object_index)) with (other) mj_cargar() } catch (_e) { }
 }
 
 // ---------- Variables de cada jugador ----------
@@ -184,13 +189,25 @@ function mj_guardar_en(_m) {
 	_m.mj_jugador = global.jugador
 }
 
+// Al cambiar un Mario por otro objeto (obj_mario -> obj_marioU al cargar un nivel NSMBU): el nuevo
+// sigue siendo el mismo jugador
+function mj_pasar_a(_nuevo) {
+	if (!variable_instance_exists(id, "mj_j")) exit
+	_nuevo.mj_j = mj_j
+	_nuevo.mj_powerup = mj_powerup
+	_nuevo.mj_yoshi = mj_yoshi
+	_nuevo.mj_ef = mj_ef
+	_nuevo.mj_jugador = mj_jugador
+	if (global.mj_dueno == id) global.mj_dueno = _nuevo
+}
+
 // Al principio de cada evento de obj_mario: carga en las globales las variables de este Mario.
 // Devuelve 1 para poder usarse como "repeat (mj_cargar())".
 function mj_cargar() {
-	if (!global.mj_activo || object_index != obj_mario || !variable_instance_exists(id, "mj_j")) return 1
+	if (!global.mj_activo || !mj_es_mario(object_index) || !variable_instance_exists(id, "mj_j")) return 1
 	global.mj_ctx = id
 	if (global.mj_dueno == id) return 1
-	if (instance_exists(global.mj_dueno) && global.mj_dueno.object_index == obj_mario && variable_instance_exists(global.mj_dueno, "mj_j"))
+	if (instance_exists(global.mj_dueno) && mj_es_mario(global.mj_dueno.object_index) && variable_instance_exists(global.mj_dueno, "mj_j"))
 		mj_guardar_en(global.mj_dueno)
 	global.powerup = mj_powerup
 	global.yoshi = mj_yoshi
@@ -215,13 +232,15 @@ function mj_fuera(_j) {
 
 // Crea el Mario del jugador _j (pequeño y sin nada) en (_x, _y)
 function mj_crear_jugador(_j, _x, _y) {
-	if (instance_exists(global.mj_dueno) && global.mj_dueno.object_index == obj_mario && variable_instance_exists(global.mj_dueno, "mj_j"))
+	if (instance_exists(global.mj_dueno) && mj_es_mario(global.mj_dueno.object_index) && variable_instance_exists(global.mj_dueno, "mj_j"))
 		mj_guardar_en(global.mj_dueno)
 	global.powerup = 0
 	global.yoshi = 0
 	global.ef_repeat = 0
 	global.jugador = global.mj_jug[_j].pj
-	var _m = instance_create(_x, _y, obj_mario)
+	// En NSMBU y 3D World el jugador es obj_marioU (hijo de obj_mario con los sprites y la física de
+	// ese estilo); con obj_mario el juego se paraba al andar (sin sprites NSMBU)
+	var _m = instance_create(_x, _y, (global.apariencia == 3) ? obj_marioU : obj_mario)
 	_m.mj_j = _j
 	mj_guardar_en(_m)
 	_m.mj_jugador = global.mj_jug[_j].pj
@@ -235,7 +254,7 @@ function mj_crear_jugador(_j, _x, _y) {
 function mj_muerte() {
 	if (!global.mj_activo) return false
 	var _yo = noone
-	try { if (instance_exists(other) && other.object_index == obj_mario) _yo = other.id } catch (_e) { }
+	try { if (instance_exists(other) && mj_es_mario(other.object_index)) _yo = other.id } catch (_e) { }
 	if (_yo == noone && instance_exists(global.mj_dueno)) _yo = global.mj_dueno
 	var _vivos = 0
 	with (obj_mario) if (id != _yo) _vivos++

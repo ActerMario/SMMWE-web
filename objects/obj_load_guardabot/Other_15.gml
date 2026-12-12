@@ -6,7 +6,7 @@ if (global.apariencia == 3)
 {
     with (mj_cual(true)) repeat (mj_cargar())
     {
-        instance_create(x, y, obj_marioU)
+        mj_pasar_a(instance_create(x, y, obj_marioU))
         instance_destroy()
     }
 }

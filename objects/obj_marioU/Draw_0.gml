@@ -1,3 +1,4 @@
+mj_cargar()
 /// @description Draws Mario
 //Draw Mario
 if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))

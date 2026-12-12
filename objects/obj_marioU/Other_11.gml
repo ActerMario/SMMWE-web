@@ -1,3 +1,4 @@
+mj_cargar()
 if (state != 3)
 {
     if (mj_k(global.saltar) || mj_k(global.saltar_spin))

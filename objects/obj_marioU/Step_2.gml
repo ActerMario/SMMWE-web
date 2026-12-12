@@ -1,3 +1,4 @@
+mj_cargar()
 if instance_exists(obj_levelmanager)
     pmeter = obj_levelmanager.pmeter
 if (airspin > 1 && (!instance_exists(obj_mario_transform2)))

@@ -1,3 +1,4 @@
+mj_cargar()
 if (isswim == 0 && state == 1 && isduck == 0 && skidnow == 0)
 {
     if (pmeter > 6)

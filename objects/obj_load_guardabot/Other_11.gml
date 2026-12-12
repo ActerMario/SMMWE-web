@@ -322,7 +322,7 @@ if (global.levelguardabot != "")
                 {
                     if (object_index != obj_marioU)
                     {
-                        instance_create(x, y, obj_marioU)
+                        mj_pasar_a(instance_create(x, y, obj_marioU))
                         instance_destroy()
                     }
                 }
