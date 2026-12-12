@@ -28,6 +28,8 @@ switch global.apariencia
 
 hardness = 0
 stomp = 1
+if (global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1)
+    stomp = 0   // en 3D World se aplasta saltándole encima (event_user(1))
 edible = 0
 direct = -1
 shoot = 0
