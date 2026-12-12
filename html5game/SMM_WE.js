@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797023552"]
+		jsFiles:["tph_web_import.js?v=1797065979"]
 ,		initfuncs:[]
 }
 ],
@@ -14037,7 +14037,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 10, bboxRight: 22, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34183, 34182, 33485, 33484, 32283, 30714, 30711, 32282, 30713, 30715, 30716, 30712, 32281],
+		bboxLeft: 10, bboxRight: 22, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34183, 34182, 33485, 33484, 32289, 30723, 30720, 32288, 30722, 30724, 30725, 30721, 32287],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -14445,7 +14445,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34564, 32160],
+		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34564, 32166],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -14516,7 +14516,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34563, 32159],
+		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34563, 32165],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -14729,7 +14729,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34561, 31914],
+		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34561, 31920],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -14800,7 +14800,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34560, 31913],
+		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34560, 31919],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -15039,7 +15039,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34565, 32205],
+		bboxLeft: 8, bboxRight: 22, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34565, 32211],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -15452,7 +15452,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30658],
+ bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30667],
 		Masks: [ 
 [	0x22,0x7F,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,
 	0xFF,0xF8,0x7F,0xFF,0x00,0xF0]
@@ -16301,7 +16301,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 16, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32327, 32212, 34786],
+ bboxRight: 16, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32331, 32218, 34786],
 		Masks: [ 
 [	0x2B,0x3F,0xFB,0x00,0x3F,0xFF,0x80,0x3F,0xFB,0x00,0xFF,0xF8,0x00,0x7F,0xF8,0x00,0x7F,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,
 	0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0x00]
@@ -16758,7 +16758,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30659],
+ bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30668],
 		Masks: [ 
 [	0x22,0x7F,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,
 	0xFF,0xF8,0x7F,0xFF,0x00,0xF0]
@@ -16954,7 +16954,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 4,
- bboxRight: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30550, 30546, 30547, 30549, 31193, 30545, 30548],
+ bboxRight: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30559, 30555, 30556, 30558, 31199, 30554, 30557],
 		Masks: [ 
 [	0x20,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x03,
 	0x80,0x01,0x9C,0x00]
@@ -20001,7 +20001,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 23, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34185, 34186, 32266, 30657],
+ bboxRight: 23, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34185, 34186, 32272, 30666],
 		Masks: [ 
 [	0x23,0x1F,0x80,0x00,0x3F,0xC0,0x00,0x7F,0xE3,0x18,0x7F,0xF3,0xB8,0xFF,0xFB,0xF8,0xFF,0xFD,0xF3,0xFF,0xFD,0xF7,0xFF,0xFF,0xFE,0x7F,0xFF,0xBC,0xFF,0xFF,0x3E,0xFF,
 	0xF8,0x77,0x63,0xF0,0x63,0x85,0x00]
@@ -20524,7 +20524,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 23, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34822, 34823, 34181, 31128],
+ bboxRight: 23, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34822, 34823, 34181, 31134],
 		Masks: [ 
 [	0x22,0x3F,0xC0,0x00,0x7F,0xE0,0x00,0x7F,0xF4,0x40,0xFF,0xF3,0xB0,0xFF,0xF9,0xE0,0xFF,0xFA,0xC4,0xFF,0xFD,0xE8,0x7F,0xFF,0x30,0x7F,0xF8,0x28,0xFF,0xFC,0x44,0xE1,
 	0xFC,0x00,0xE0,0x1C,0x86,0x00]
@@ -41843,7 +41843,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 23250],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 23259],
 		Masks: [ 
 [	0x1C,0x00,0x01,0x00,0x03,0x00,0x07,0x00,0x0F,0x00,0x1F,0x00,0x3F,0x00,0x7F,0x00,0xFF,0x01,0xFF,0x03,0xFF,0x07,0xFF,0x0F,0xFF,0x1F,0xFF,0x3F,0xFF,0x7F,0x82,0xFF]
 ]
@@ -42111,7 +42111,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23251, 23252],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23260, 23261],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -43778,7 +43778,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23253],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23262],
 		Masks: [ 
 [	0x1E,0x00,0x1C,0x00,0x3E,0x00,0x7E,0x00,0xFE,0x00,0xFE,0x00,0xFF,0x0F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0xFF,0xFF,0xFE,0xFF,0x3C,0x7F,0x18,0x3F,0x80,0x3F,0x80,0x3F,
 	0x00,0x80]
@@ -43922,7 +43922,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23254],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23263],
 		Masks: [ 
 [	0x1E,0x00,0x1C,0x00,0x3E,0x00,0x7E,0x00,0xFE,0x00,0xFE,0x00,0xFF,0x0F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0xFF,0xFF,0xFE,0xFF,0x3C,0x7F,0x18,0x3F,0x80,0x3F,0x80,0x3F,
 	0x00,0x80]
@@ -43985,7 +43985,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30936, 30935],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30942, 30941],
 		Masks: [ 
 [	0x0F,0x30,0x00,0xF8,0x24,0xFE,0x00,0x7F,0x1C,0x3F,0x7E,0x3E,0xFE,0x7F,0xFE,0xFF,0xFE,0x89,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF8]
 ]
@@ -44061,7 +44061,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30937],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30943],
 		Masks: [ 
 [	0x0A,0xF0,0x00,0xFE,0x00,0x7F,0x0C,0x3F,0x3E,0x3E,0x7E,0x7E,0x82,0xFE,0x85,0xFF,0x08,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xFC,0x07,0x00,0xF8]
 ]
@@ -44284,7 +44284,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23255, 30940],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23264, 30946],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -44360,7 +44360,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23256, 30941],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23265, 30947],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -44435,7 +44435,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30938, 30939],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30944, 30945],
 		Masks: [ 
 [	0x0F,0x30,0x00,0xF8,0x24,0xFE,0x00,0x7F,0x1C,0x3F,0x7E,0x3E,0xFE,0x7F,0xFE,0xFF,0xFE,0x89,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF8]
 ]
@@ -44511,7 +44511,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30942],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30948],
 		Masks: [ 
 [	0x0A,0xF0,0x00,0xFE,0x00,0x7F,0x0C,0x3F,0x3E,0x3E,0x7E,0x7E,0x82,0xFE,0x85,0xFF,0x08,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xFC,0x07,0x00,0xF8]
 ]
@@ -44573,7 +44573,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23257, 30943],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23266, 30949],
 		Masks: [ 
 [	0x01,0x7E,0x7E,0x85,0xFF,0x07,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x85,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -45007,7 +45007,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32532],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32536],
 		Masks: [ 
 [	0x09,0xCF,0xC0,0xFF,0xF0,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0x88,0xFF,0x07,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF0,0xCF,0x00,0xC0]
 ]
@@ -45853,7 +45853,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23259, 23262, 23260, 23258, 23261],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23268, 23271, 23269, 23267, 23270],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -45967,7 +45967,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23263],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23272],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -46029,7 +46029,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23266, 23267, 23264, 23265],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23275, 23276, 23273, 23274],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -46130,7 +46130,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23268],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23277],
 		Masks: [ 
 [	0x04,0x3F,0xFC,0x7F,0xFE,0x7F,0x98,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -46195,7 +46195,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21296, 23269, 20218, 20186],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21296, 23278, 20218, 20186],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -46480,7 +46480,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32533],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32537],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7C,0xF8,0x38,
 	0x00,0x60]
@@ -46545,7 +46545,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 11,
- bboxRight: 17, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32534, 32535, 33773, 18534],
+ bboxRight: 17, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32538, 32539, 33773, 18534],
 		Masks: [ 
 [	0x3A,0x0F,0xE0,0x00,0x1F,0xF8,0x00,0x3F,0xFC,0x00,0x7F,0xFE,0x00,0x7F,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFE,0x00,0x7F,
 	0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFE,0x00,0x3F,0xFF,0xC0,0x3F,0xFF,0xC0,0x1F,0xFF,0x80,0x03,0xE7,0x00,0x01,0x82,0x00,0x00]
@@ -46725,7 +46725,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 12,
- bboxRight: 20, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30944, 23270, 32536, 16458],
+ bboxRight: 20, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30950, 23279, 32540, 16458],
 		Masks: [ 
 [	0x3A,0x07,0xE0,0x00,0x1F,0xF8,0x00,0x3F,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xF8,0x7F,0xFF,0xF0,0x3F,0xFF,0xE0,0x07,0xFF,0xC0,0x07,0xFF,0x80,0x07,0xFF,0x80,0x07,0xCF,0x00,0x00]
@@ -46830,7 +46830,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 4,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30945, 23271, 32537, 16459],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30951, 23280, 32541, 16459],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -47008,7 +47008,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32538, 32539],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32542, 32543],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -47086,7 +47086,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 8,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30947, 30946, 23272, 23273, 32540, 15047],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30953, 30952, 23281, 23282, 32544, 15047],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -47277,7 +47277,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32541, 32542],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32545, 32546],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -48586,7 +48586,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32543, 34940],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32547, 34940],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -48750,7 +48750,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30949, 30950, 30948, 23274],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30955, 30956, 30954, 23283],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x85,0xFF,0x00,0x7F,0x8C,0xFF,0x00,0x7F,0x00,0xFF]
 ]
@@ -48945,7 +48945,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23275, 32544, 23276],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23284, 32548, 23285],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -49034,7 +49034,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30951, 23277],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30957, 23286],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -49109,7 +49109,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23279, 23278],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23288, 23287],
 		Masks: [ 
 [	0x09,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFF,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -49290,7 +49290,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 3,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 3, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33290, 30637, 30636, 19531],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 3, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33294, 30646, 30645, 19531],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -49394,7 +49394,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 3,
-		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33287, 30630, 30629, 12561],
+		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33291, 30639, 30638, 12561],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -49498,7 +49498,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 2, bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33291, 30639, 30638],
+		bboxLeft: 2, bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33295, 30648, 30647],
 		Masks: [ 
 [	0x1A,0xCF,0xA0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xCF,0xA0,0x00,0x00,0x00]
 ]
@@ -49587,7 +49587,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23281, 23280],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23290, 23289],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -51813,7 +51813,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23282],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23291],
 		Masks: [ 
 [	0x11,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x8B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -51876,7 +51876,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23283],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23292],
 		Masks: [ 
 [	0x1E,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xEF,0xF8,0xE7,0xF8,0xE7,0xFC,0xE3,0xFE,0xE3,0xFF,0xE1,
 	0x00,0xFF]
@@ -53397,7 +53397,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23284, 30952, 23285, 30953],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23293, 30958, 23294, 30959],
 		Masks: [ 
 [	0x09,0x13,0x90,0x3F,0xFC,0x7F,0xDE,0xFF,0xFE,0xFF,0xFD,0x8F,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -53774,7 +53774,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 8,
-		bboxLeft: 4, bboxRight: 13, bboxTop: 2, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23286, 32545, 20942],
+		bboxLeft: 4, bboxRight: 13, bboxTop: 2, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23295, 32549, 20942],
 		Masks: [ 
 [	0x14,0xDD,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x88,0xFF,0x88,0xFF,0x88,0xFF,0x88,0xFF,0x88,0xFF,0x00,0xFF,0x00,0xDD,0x82,0x00]
 ]
@@ -54245,7 +54245,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23290, 23287, 23288, 23289],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23299, 23296, 23297, 23298],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -54424,7 +54424,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23291],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23300],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -56781,7 +56781,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 5, bboxRight: 26, bboxTop: 5, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30727, 33304, 33761],
+		bboxLeft: 5, bboxRight: 26, bboxTop: 5, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30736, 33308, 33761],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -56865,7 +56865,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 6, bboxRight: 25, bboxTop: 6, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33306, 33482, 33305],
+		bboxLeft: 6, bboxRight: 25, bboxTop: 6, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33310, 33482, 33309],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -57253,7 +57253,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23292, 23293, 23294],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23301, 23302, 23303],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -57341,7 +57341,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23295, 23296, 23297],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23304, 23305, 23306],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -57508,7 +57508,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32546, 32547],
+		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32550, 32551],
 		Masks: [ 
 [	0x18,0xDF,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0xDF,0x82,0x00]
 ]
@@ -57584,7 +57584,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32548],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32552],
 		Masks: [ 
 [	0x18,0x1F,0x00,0x3F,0x80,0x7F,0xC0,0x7F,0xC0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x7F,0xC0,0x7F,0xC0,0x3F,0x80,0x1F,0x82,0x00]
 ]
@@ -58355,7 +58355,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32297],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32301],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -58595,7 +58595,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17651, 17652, 32298],
+ bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17651, 17652, 32302],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -58679,7 +58679,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 2, bboxRight: 16, bboxTop: 2, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32299],
+		bboxLeft: 2, bboxRight: 16, bboxTop: 2, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32303],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -59902,7 +59902,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32549],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32553],
 		Masks: [ 
 [	0x11,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x07,0x00,0xE0]
 ]
@@ -59964,7 +59964,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30954],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30960],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -60169,7 +60169,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30955, 23298],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30961, 23307],
 		Masks: [ 
 [	0x0E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFF,0x7F,0xFF,0x7F,0x8B,0xFF,0x03,0xFE,0x7F,0xFE,0x1E,0x00,0x3C]
 ]
@@ -60245,7 +60245,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30957],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30963],
 		Masks: [ 
 [	0x1C,0x1C,0x00,0x3E,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x3E,0x00,0x1C,0x00,0x00]
 ]
@@ -60308,7 +60308,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30956, 23299],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30962, 23308],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -60549,7 +60549,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 2, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33367, 33368, 32550],
+		bboxLeft: 2, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33367, 33368, 32554],
 		Masks: [ 
 [	0x1E,0x1F,0xFC,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,
 	0x00,0xFC]
@@ -60641,7 +60641,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32554, 18344, 32552, 18343, 32553, 18346, 32551, 18345, 35005, 35004, 35003, 35006],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32558, 18344, 32556, 18343, 32557, 18346, 32555, 18345, 35005, 35004, 35003, 35006],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -60849,7 +60849,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33777, 23300, 33779, 23301, 33778, 23302, 33776, 23303, 35009, 35007, 35008, 35010],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33777, 23309, 33779, 23310, 33778, 23311, 33776, 23312, 35009, 35007, 35008, 35010],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -61146,7 +61146,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 18,yOrigin: 1,
-		bboxLeft: 10, bboxRight: 25, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23305, 23304],
+		bboxLeft: 10, bboxRight: 25, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23314, 23313],
 		Masks: [ 
 [	0x17,0x07,0xE0,0x07,0xE0,0x0F,0xF0,0x0F,0xF0,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x87,0xFF]
 ]
@@ -61223,7 +61223,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 18,yOrigin: 1,
-		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23306, 32556, 23307, 32555],
+		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23315, 32560, 23316, 32559],
 		Masks: [ 
 [	0x82,0xFF,0x0B,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0x83,0xFF,0x0B,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF8,0x1F,0x00,0xF8]
 ]
@@ -61325,7 +61325,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23308, 20943],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23317, 20943],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -61506,7 +61506,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 18,yOrigin: 1,
-		bboxLeft: 2, bboxRight: 33, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23312, 23314, 23315, 23313],
+		bboxLeft: 2, bboxRight: 33, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23321, 23323, 23324, 23322],
 		Masks: [ 
 [	0x3E,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,
 	0x00,0xFF,0xFF,0x00,0x00,0x7F,0xFE,0x00,0x00,0x7F,0xFE,0x00,0x00,0x3F,0xFC,0x00,0x00,0x3F,0xFC,0x00,0x00,0x1F,0xF8,0x00,0x00,0x1F,0xF8,0x00,0x00,0x1F,0xF8,0x00,
@@ -62285,7 +62285,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23309, 23311, 23310],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23318, 23320, 23319],
 		Masks: [ 
 [	0x03,0x78,0x1E,0xFE,0x7F,0x85,0xFF,0x14,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7E,0x7E,0xE0,0x07,0xC0,0x00,0x03]
 ]
@@ -63527,7 +63527,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17654, 17656, 17655, 32300],
+ bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17654, 17656, 17655, 32304],
 		Masks: [ 
 [	0x3A,0x07,0xF8,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,
 	0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0x7F,0xFF,0xC0,0x7F,0xFF,0xC0,0x3F,0xFF,0x80,0x1F,0xFF,0x00,0x0F,0xFE,0x00,0x03,0xF8,0x00,0x00]
@@ -66027,7 +66027,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 21, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23346, 17663, 18540, 18563, 18546, 33319, 33320, 33321, 23344, 23343, 23360, 23332, 23359, 23351, 23357, 23321, 23350, 23352, 23329, 23341, 23330, 23340, 23367, 20948, 19315, 17851, 17849, 17848, 21297, 19927, 17660, 19925, 17665, 17659, 19533, 30963, 30962, 20222, 20846, 20845, 34178, 34179, 33483, 30641, 19314, 19317, 33522, 19322, 19318, 19310, 21433, 20951, 21435, 32557, 20949, 20957, 18545, 32250, 32270, 21298, 30537, 23327, 23373, 23325, 23368, 23377, 23342, 23370, 23339, 30535, 20642, 19920, 18559, 18543, 18539, 18554, 18551, 18561, 18547, 18553, 18562, 18558, 18541, 18560, 18538, 18544, 19931, 30640, 30642, 20221, 20947, 20950, 20958, 23347, 20121, 20120, 30959, 19929, 20520, 17661, 32303, 32304, 23363, 23364, 23353, 19320, 23324, 23349, 23335, 33780, 19926, 35637, 35636, 20955, 30964, 23358, 20953, 23316, 21224, 21222, 21223, 20223, 19534, 30960, 20122, 21431, 21432, 20952, 23355, 23374, 32558, 18549, 17664, 34697, 19932, 19923, 19930, 19921, 21436, 21434, 23326, 23336, 23354, 19309, 19311, 17852, 32561, 20954, 23372, 21560, 23331, 20847, 17657, 19308, 23365, 23328, 23376, 23369, 30540, 23319, 32560, 17850, 19532, 32562, 18552, 18557, 33750, 20521, 30958, 21561, 35350, 23323, 23362, 19924, 23334, 23348, 23361, 23320, 32563, 32564, 32565, 32559, 34807, 23338, 20945, 20843, 19324, 19316, 20944, 17167, 19313, 17166, 17165, 18882, 19312, 20844, 19915, 17666, 17668, 17662, 17658, 18384, 18383, 18387, 18385, 17667, 18388, 18386, 18382, 19928, 19916, 19919, 32302, 33292, 33293, 19922, 23345, 18550, 18556, 23317, 23371, 23356, 19319, 19321, 19323, 30961, 18555, 18548, 18564, 18542, 16975, 20522, 32301, 30539, 19917, 23366, 23322, 23375, 19918, 23333, 20956, 23337, 30536, 30538, 20946, 23318],
+ bboxRight: 21, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23355, 17663, 18540, 18563, 18546, 33323, 33324, 33325, 23353, 23352, 23369, 23341, 23368, 23360, 23366, 23330, 23359, 23361, 23338, 23350, 23339, 23349, 23376, 20948, 19315, 17851, 17849, 17848, 21297, 19927, 17660, 19925, 17665, 17659, 19533, 30969, 30968, 20222, 20846, 20845, 34178, 34179, 33483, 30650, 19314, 19317, 33522, 19322, 19318, 19310, 21433, 20951, 21435, 32561, 20949, 20957, 18545, 32256, 32276, 21298, 30546, 23336, 23382, 23334, 23377, 23386, 23351, 23379, 23348, 30544, 20642, 19920, 18559, 18543, 18539, 18554, 18551, 18561, 18547, 18553, 18562, 18558, 18541, 18560, 18538, 18544, 19931, 30649, 30651, 20221, 20947, 20950, 20958, 23356, 20121, 20120, 30965, 19929, 20520, 17661, 32307, 32308, 23372, 23373, 23362, 19320, 23333, 23358, 23344, 33780, 19926, 35637, 35636, 20955, 30970, 23367, 20953, 23325, 21224, 21222, 21223, 20223, 19534, 30966, 20122, 21431, 21432, 20952, 23364, 23383, 32562, 18549, 17664, 34697, 19932, 19923, 19930, 19921, 21436, 21434, 23335, 23345, 23363, 19309, 19311, 17852, 32565, 20954, 23381, 21560, 23340, 20847, 17657, 19308, 23374, 23337, 23385, 23378, 30549, 23328, 32564, 17850, 19532, 32566, 18552, 18557, 33750, 20521, 30964, 21561, 35350, 23332, 23371, 19924, 23343, 23357, 23370, 23329, 32567, 32568, 32569, 32563, 34807, 23347, 20945, 20843, 19324, 19316, 20944, 17167, 19313, 17166, 17165, 18882, 19312, 20844, 19915, 17666, 17668, 17662, 17658, 18384, 18383, 18387, 18385, 17667, 18388, 18386, 18382, 19928, 19916, 19919, 32306, 33296, 33297, 19922, 23354, 18550, 18556, 23326, 23380, 23365, 19319, 19321, 19323, 30967, 18555, 18548, 18564, 18542, 16975, 20522, 32305, 30548, 19917, 23375, 23331, 23384, 19918, 23342, 20956, 23346, 30545, 30547, 20946, 23327],
 sequence: {
 			pName: "spr_cards_NSMBU",
 			playback: 1,
@@ -69271,7 +69271,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 21, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21661, 18521, 18510, 18516, 18524, 33315, 33317, 33316, 21603, 21596, 21624, 21639, 21610, 21614, 21623, 21658, 21605, 21643, 21648, 21641, 21650, 21592, 21638, 20903, 19280, 17839, 17840, 17837, 21286, 19877, 17631, 19889, 17632, 17639, 19526, 30736, 30732, 20207, 20820, 20821, 34175, 34176, 33481, 30631, 19282, 19279, 21600, 19284, 19281, 19272, 21423, 20913, 21426, 21652, 20912, 20914, 18527, 32249, 32269, 21285, 30530, 21629, 21589, 21620, 21608, 21621, 21632, 21662, 21611, 21657, 30735, 19880, 18511, 18530, 18508, 18526, 18531, 18512, 18520, 18529, 18522, 18515, 18506, 18507, 18532, 18519, 19882, 30632, 30633, 20205, 20901, 20905, 20911, 21622, 20819, 20818, 21617, 19890, 20479, 18335, 32287, 32285, 21628, 21601, 21616, 19277, 21660, 21609, 21591, 21644, 19881, 35635, 35634, 20900, 30731, 21659, 20909, 21597, 21220, 21219, 21218, 20206, 19527, 30737, 20113, 21425, 21427, 20910, 21612, 21590, 32444, 17633, 17638, 30733, 19885, 19887, 19874, 19879, 21424, 21428, 21613, 21594, 21606, 19274, 19278, 17836, 33951, 20906, 21598, 21559, 21637, 20817, 17640, 19273, 21655, 21626, 21619, 21647, 30533, 21615, 32445, 17838, 19525, 32443, 18525, 18517, 33749, 20480, 30734, 21558, 35348, 21599, 21646, 19888, 21653, 21636, 21625, 21635, 21640, 21649, 21593, 21633, 21618, 21634, 20907, 20816, 19287, 19283, 20902, 17161, 19288, 17159, 17160, 18880, 19275, 20815, 19875, 17634, 17635, 17636, 17637, 18333, 18332, 18338, 18331, 17641, 18336, 18337, 18334, 19884, 19886, 21607, 32286, 33289, 33288, 19883, 21645, 18513, 18523, 21631, 21651, 21604, 19285, 19276, 19286, 21642, 18518, 18509, 18514, 18528, 16968, 20481, 32284, 30531, 19876, 21602, 21627, 21656, 19878, 21630, 20908, 21654, 30532, 30534, 20904, 21595],
+ bboxRight: 21, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21661, 18521, 18510, 18516, 18524, 33319, 33321, 33320, 21603, 21596, 21624, 21639, 21610, 21614, 21623, 21658, 21605, 21643, 21648, 21641, 21650, 21592, 21638, 20903, 19280, 17839, 17840, 17837, 21286, 19877, 17631, 19889, 17632, 17639, 19526, 30745, 30741, 20207, 20820, 20821, 34175, 34176, 33481, 30640, 19282, 19279, 21600, 19284, 19281, 19272, 21423, 20913, 21426, 21652, 20912, 20914, 18527, 32255, 32275, 21285, 30539, 21629, 21589, 21620, 21608, 21621, 21632, 21662, 21611, 21657, 30744, 19880, 18511, 18530, 18508, 18526, 18531, 18512, 18520, 18529, 18522, 18515, 18506, 18507, 18532, 18519, 19882, 30641, 30642, 20205, 20901, 20905, 20911, 21622, 20819, 20818, 21617, 19890, 20479, 18335, 32293, 32291, 21628, 21601, 21616, 19277, 21660, 21609, 21591, 21644, 19881, 35635, 35634, 20900, 30740, 21659, 20909, 21597, 21220, 21219, 21218, 20206, 19527, 30746, 20113, 21425, 21427, 20910, 21612, 21590, 32448, 17633, 17638, 30742, 19885, 19887, 19874, 19879, 21424, 21428, 21613, 21594, 21606, 19274, 19278, 17836, 33951, 20906, 21598, 21559, 21637, 20817, 17640, 19273, 21655, 21626, 21619, 21647, 30542, 21615, 32449, 17838, 19525, 32447, 18525, 18517, 33749, 20480, 30743, 21558, 35348, 21599, 21646, 19888, 21653, 21636, 21625, 21635, 21640, 21649, 21593, 21633, 21618, 21634, 20907, 20816, 19287, 19283, 20902, 17161, 19288, 17159, 17160, 18880, 19275, 20815, 19875, 17634, 17635, 17636, 17637, 18333, 18332, 18338, 18331, 17641, 18336, 18337, 18334, 19884, 19886, 21607, 32292, 33293, 33292, 19883, 21645, 18513, 18523, 21631, 21651, 21604, 19285, 19276, 19286, 21642, 18518, 18509, 18514, 18528, 16968, 20481, 32290, 30540, 19876, 21602, 21627, 21656, 19878, 21630, 20908, 21654, 30541, 30543, 20904, 21595],
 sequence: {
 			pName: "s3dw_spr_cards_NSMBU",
 			playback: 1,
@@ -72515,7 +72515,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 21, bboxTop: 6, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30970, 20644, 19327, 19331, 19332, 30973, 30972, 30971, 23422, 23412, 23378, 23390, 23383, 23423, 23379, 23399, 23402, 23393, 23411, 23429, 23384, 23398, 23394, 23385, 20533, 20528, 20530, 20534, 30541, 20848, 20529, 21302, 16977, 19934, 19339, 21439, 21437, 21517, 19939, 20523, 34263, 34262, 34261, 21277, 19338, 18390, 33977, 18391, 18397, 18400, 30647, 21440, 21438, 32577, 30646, 30645, 20524, 34809, 33322, 20965, 20645, 23432, 23417, 23407, 23397, 23380, 23396, 23419, 23410, 33369, 32570, 19342, 18573, 18577, 18572, 18566, 18581, 18579, 18574, 18580, 18575, 18567, 18584, 18578, 18583, 18576, 20969, 32252, 32251, 33323, 20966, 20967, 20963, 23427, 20536, 19938, 30969, 30643, 21300, 23421, 23413, 23420, 23424, 23430, 23382, 20531, 33783, 33785, 33784, 33782, 20539, 35927, 35928, 19935, 21301, 23391, 20849, 30965, 30706, 21227, 21226, 20224, 19535, 23403, 19937, 21303, 21299, 32571, 23425, 23405, 30968, 30967, 17669, 33781, 20960, 20964, 20971, 20968, 34972, 34808, 23388, 23428, 23381, 19340, 19330, 20525, 32566, 30644, 23401, 21225, 23418, 20526, 20532, 19334, 23395, 23426, 23404, 23406, 32210, 23392, 32569, 19336, 20970, 32573, 18582, 18571, 32265, 19329, 34775, 34774, 35638, 23386, 23409, 19933, 23414, 23400, 23387, 23415, 32575, 32572, 32568, 32567, 34469, 23431, 20959, 20962, 20961, 20537, 19326, 17170, 19337, 17168, 17169, 18883, 19335, 20850, 19936, 17672, 17671, 17673, 17674, 18392, 18393, 18399, 18394, 17670, 18398, 18395, 18389, 20535, 20538, 23416, 18396, 32574, 32576, 19333, 23408, 18585, 34180, 20540, 20643, 23389, 19325, 19328, 19341, 30966, 18568, 18569, 18565, 18570, 16976, 20527],
+ bboxRight: 21, bboxTop: 6, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30976, 20644, 19327, 19331, 19332, 30979, 30978, 30977, 23431, 23421, 23387, 23399, 23392, 23432, 23388, 23408, 23411, 23402, 23420, 23438, 23393, 23407, 23403, 23394, 20533, 20528, 20530, 20534, 30550, 20848, 20529, 21302, 16977, 19934, 19339, 21439, 21437, 21517, 19939, 20523, 34263, 34262, 34261, 21277, 19338, 18390, 33977, 18391, 18397, 18400, 30656, 21440, 21438, 32581, 30655, 30654, 20524, 34809, 33326, 20965, 20645, 23441, 23426, 23416, 23406, 23389, 23405, 23428, 23419, 33369, 32574, 19342, 18573, 18577, 18572, 18566, 18581, 18579, 18574, 18580, 18575, 18567, 18584, 18578, 18583, 18576, 20969, 32258, 32257, 33327, 20966, 20967, 20963, 23436, 20536, 19938, 30975, 30652, 21300, 23430, 23422, 23429, 23433, 23439, 23391, 20531, 33783, 33785, 33784, 33782, 20539, 35927, 35928, 19935, 21301, 23400, 20849, 30971, 30715, 21227, 21226, 20224, 19535, 23412, 19937, 21303, 21299, 32575, 23434, 23414, 30974, 30973, 17669, 33781, 20960, 20964, 20971, 20968, 34972, 34808, 23397, 23437, 23390, 19340, 19330, 20525, 32570, 30653, 23410, 21225, 23427, 20526, 20532, 19334, 23404, 23435, 23413, 23415, 32216, 23401, 32573, 19336, 20970, 32577, 18582, 18571, 32271, 19329, 34775, 34774, 35638, 23395, 23418, 19933, 23423, 23409, 23396, 23424, 32579, 32576, 32572, 32571, 34469, 23440, 20959, 20962, 20961, 20537, 19326, 17170, 19337, 17168, 17169, 18883, 19335, 20850, 19936, 17672, 17671, 17673, 17674, 18392, 18393, 18399, 18394, 17670, 18398, 18395, 18389, 20535, 20538, 23425, 18396, 32578, 32580, 19333, 23417, 18585, 34180, 20540, 20643, 23398, 19325, 19328, 19341, 30972, 18568, 18569, 18565, 18570, 16976, 20527],
 		Masks: [ 
 [	0x3D,0xFF,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xF8,0xFF,
 	0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xF8,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xF0,0x83,
@@ -75583,7 +75583,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 20, bboxTop: 7, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21307, 21229, 19955, 19946, 19943, 33325, 33326, 33324, 23455, 23459, 23443, 23497, 23456, 23452, 23496, 23457, 23498, 23447, 23483, 23460, 23474, 23486, 23445, 20976, 19947, 30992, 30981, 30978, 30986, 20546, 18597, 33978, 19361, 19954, 19536, 30979, 30982, 19357, 23440, 23495, 32271, 32273, 32272, 30976, 19350, 19368, 34941, 19343, 19345, 19364, 19944, 19956, 19940, 23454, 20981, 20987, 20646, 20543, 21518, 20972, 21443, 20548, 32584, 23489, 23484, 23480, 23439, 23464, 23478, 23444, 23465, 20547, 18595, 18593, 18600, 18604, 18592, 18594, 18606, 18586, 18590, 18598, 18601, 18596, 18589, 18602, 20984, 32586, 32583, 33370, 19952, 19950, 19942, 23468, 21186, 21187, 21308, 23461, 20973, 19344, 30987, 30993, 23442, 23438, 23451, 19349, 23491, 23471, 23469, 23453, 20545, 34264, 34265, 21306, 32578, 23450, 21305, 23492, 20226, 20230, 20231, 20229, 20225, 23463, 19953, 30974, 30990, 30988, 23482, 23448, 32585, 19353, 19347, 34470, 19948, 19951, 19945, 19941, 21441, 21442, 23490, 32587, 32582, 19369, 19354, 18605, 32579, 20977, 33371, 21228, 23470, 30989, 21304, 20979, 23433, 20974, 20988, 19371, 20986, 32581, 32580, 18603, 20227, 20975, 20544, 20541, 30983, 20542, 21562, 21563, 33751, 23494, 23466, 19949, 23449, 23493, 23488, 23434, 23472, 23477, 23436, 23479, 34810, 23473, 34811, 19348, 19366, 19362, 19355, 19360, 19352, 19351, 19359, 19367, 19358, 17676, 17683, 17675, 17681, 17684, 17677, 17679, 19356, 19365, 19346, 19363, 17678, 17682, 17680, 23487, 23441, 23475, 16978, 30985, 30977, 30984, 23458, 19370, 20228, 33786, 30980, 23481, 20983, 20985, 20978, 23485, 18587, 18599, 18591, 18588, 33372, 30648, 30649, 20549, 23462, 23446, 23499, 23437, 36946, 23476, 20980, 23435, 30991, 30975, 20982, 23467],
+		bboxLeft: 1, bboxRight: 20, bboxTop: 7, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21307, 21229, 19955, 19946, 19943, 33329, 33330, 33328, 23464, 23468, 23452, 23506, 23465, 23461, 23505, 23466, 23507, 23456, 23492, 23469, 23483, 23495, 23454, 20976, 19947, 30998, 30987, 30984, 30992, 20546, 18597, 33978, 19361, 19954, 19536, 30985, 30988, 19357, 23449, 23504, 32277, 32279, 32278, 30982, 19350, 19368, 34941, 19343, 19345, 19364, 19944, 19956, 19940, 23463, 20981, 20987, 20646, 20543, 21518, 20972, 21443, 20548, 32588, 23498, 23493, 23489, 23448, 23473, 23487, 23453, 23474, 20547, 18595, 18593, 18600, 18604, 18592, 18594, 18606, 18586, 18590, 18598, 18601, 18596, 18589, 18602, 20984, 32590, 32587, 33370, 19952, 19950, 19942, 23477, 21186, 21187, 21308, 23470, 20973, 19344, 30993, 30999, 23451, 23447, 23460, 19349, 23500, 23480, 23478, 23462, 20545, 34264, 34265, 21306, 32582, 23459, 21305, 23501, 20226, 20230, 20231, 20229, 20225, 23472, 19953, 30980, 30996, 30994, 23491, 23457, 32589, 19353, 19347, 34470, 19948, 19951, 19945, 19941, 21441, 21442, 23499, 32591, 32586, 19369, 19354, 18605, 32583, 20977, 33371, 21228, 23479, 30995, 21304, 20979, 23442, 20974, 20988, 19371, 20986, 32585, 32584, 18603, 20227, 20975, 20544, 20541, 30989, 20542, 21562, 21563, 33751, 23503, 23475, 19949, 23458, 23502, 23497, 23443, 23481, 23486, 23445, 23488, 34810, 23482, 34811, 19348, 19366, 19362, 19355, 19360, 19352, 19351, 19359, 19367, 19358, 17676, 17683, 17675, 17681, 17684, 17677, 17679, 19356, 19365, 19346, 19363, 17678, 17682, 17680, 23496, 23450, 23484, 16978, 30991, 30983, 30990, 23467, 19370, 20228, 33786, 30986, 23490, 20983, 20985, 20978, 23494, 18587, 18599, 18591, 18588, 33372, 30657, 30658, 20549, 23471, 23455, 23508, 23446, 36946, 23485, 20980, 23444, 30997, 30981, 20982, 23476],
 		Masks: [ 
 [	0x3A,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0xFF,0xFF,0x00,0xC0]
@@ -78832,7 +78832,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 21, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23562, 21230, 19971, 19964, 19975, 33327, 33328, 33329, 23540, 23500, 23503, 23529, 23512, 23559, 23528, 23543, 23502, 23517, 23549, 23539, 23563, 23510, 23525, 20994, 19965, 23535, 23522, 23516, 36947, 31001, 18199, 33979, 17695, 18405, 19537, 30997, 30998, 18615, 23513, 23514, 20807, 20806, 20805, 20234, 19377, 19380, 33524, 18403, 18401, 18404, 19969, 19968, 19963, 23542, 20995, 20999, 20552, 33523, 36948, 20996, 21444, 23538, 32594, 34773, 23545, 23508, 23526, 23505, 23524, 23511, 23555, 18607, 18609, 19543, 19542, 19539, 19541, 19538, 19540, 20237, 20235, 18608, 18612, 18610, 18613, 18611, 20997, 32595, 32593, 30996, 19959, 19966, 19957, 23520, 30650, 30651, 23504, 23530, 20236, 19376, 30995, 30994, 23544, 23546, 23534, 17686, 23501, 23519, 23536, 23531, 20554, 34812, 34813, 32596, 32592, 23565, 21310, 23554, 34585, 34586, 34584, 34582, 34587, 23558, 19960, 21311, 21312, 21309, 23537, 23515, 30999, 19383, 19373, 35699, 19962, 19972, 19977, 19958, 20989, 20990, 23518, 19961, 19973, 19382, 19378, 32588, 32589, 20993, 33373, 20992, 23557, 31003, 23564, 21313, 23548, 19974, 19970, 19976, 20991, 32591, 32590, 16463, 34583, 20998, 20551, 20553, 30652, 20550, 20238, 20232, 33752, 23553, 23506, 19967, 23523, 23561, 23507, 23521, 23541, 23533, 23532, 23550, 33787, 23552, 23547, 16460, 16461, 16462, 17853, 19379, 17096, 17691, 18614, 18402, 18884, 17685, 17693, 17692, 17687, 17694, 17688, 17690, 19374, 19384, 19372, 19375, 17689, 17696, 17697, 23556, 23527, 23509, 16979, 31004, 31000, 31005, 23551, 19381, 20233, 33788, 31002, 23560],
+ bboxRight: 21, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23571, 21230, 19971, 19964, 19975, 33331, 33332, 33333, 23549, 23509, 23512, 23538, 23521, 23568, 23537, 23552, 23511, 23526, 23558, 23548, 23572, 23519, 23534, 20994, 19965, 23544, 23531, 23525, 36947, 31007, 18199, 33979, 17695, 18405, 19537, 31003, 31004, 18615, 23522, 23523, 20807, 20806, 20805, 20234, 19377, 19380, 33524, 18403, 18401, 18404, 19969, 19968, 19963, 23551, 20995, 20999, 20552, 33523, 36948, 20996, 21444, 23547, 32598, 34773, 23554, 23517, 23535, 23514, 23533, 23520, 23564, 18607, 18609, 19543, 19542, 19539, 19541, 19538, 19540, 20237, 20235, 18608, 18612, 18610, 18613, 18611, 20997, 32599, 32597, 31002, 19959, 19966, 19957, 23529, 30659, 30660, 23513, 23539, 20236, 19376, 31001, 31000, 23553, 23555, 23543, 17686, 23510, 23528, 23545, 23540, 20554, 34812, 34813, 32600, 32596, 23574, 21310, 23563, 34585, 34586, 34584, 34582, 34587, 23567, 19960, 21311, 21312, 21309, 23546, 23524, 31005, 19383, 19373, 35699, 19962, 19972, 19977, 19958, 20989, 20990, 23527, 19961, 19973, 19382, 19378, 32592, 32593, 20993, 33373, 20992, 23566, 31009, 23573, 21313, 23557, 19974, 19970, 19976, 20991, 32595, 32594, 16463, 34583, 20998, 20551, 20553, 30661, 20550, 20238, 20232, 33752, 23562, 23515, 19967, 23532, 23570, 23516, 23530, 23550, 23542, 23541, 23559, 33787, 23561, 23556, 16460, 16461, 16462, 17853, 19379, 17096, 17691, 18614, 18402, 18884, 17685, 17693, 17692, 17687, 17694, 17688, 17690, 19374, 19384, 19372, 19375, 17689, 17696, 17697, 23565, 23536, 23518, 16979, 31010, 31006, 31011, 23560, 19381, 20233, 33788, 31008, 23569],
 		Masks: [ 
 [	0x49,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,
@@ -81770,7 +81770,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 20, bboxTop: 7, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23587, 21231, 19995, 19979, 19992, 33331, 33330, 33332, 23620, 23615, 23618, 23592, 23580, 23579, 23635, 23642, 23629, 23570, 23626, 23607, 23646, 23634, 23639, 23628, 20647, 23611, 23641, 23606, 23591, 17702, 18636, 32605, 19401, 19403, 18634, 31015, 31008, 19984, 23601, 23637, 32274, 32275, 32276, 31014, 19400, 19396, 32599, 19395, 19405, 19390, 19987, 19993, 19996, 23630, 21003, 21005, 21020, 23627, 32253, 21007, 30654, 23604, 23638, 23595, 23567, 23566, 23598, 23649, 23619, 23575, 23622, 20557, 18628, 18629, 18618, 18631, 18625, 18626, 18630, 18635, 18622, 18637, 18623, 18617, 18616, 18624, 21000, 32597, 32604, 31010, 19994, 19986, 19989, 23632, 21001, 21004, 23576, 23602, 21012, 19409, 23643, 23650, 23593, 23590, 23623, 19388, 23644, 23572, 23640, 23573, 19982, 34267, 34266, 31018, 32607, 23583, 21015, 23597, 20735, 20737, 20736, 20733, 20734, 23568, 19397, 31007, 31016, 31017, 23624, 23571, 23616, 19386, 19392, 34698, 19983, 19981, 19980, 19985, 21446, 21445, 23612, 32600, 32602, 19407, 19385, 18632, 32603, 21011, 23609, 20241, 23581, 23647, 21314, 21006, 23596, 21010, 21002, 19410, 21018, 32598, 32601, 18621, 20239, 21013, 20555, 20556, 31006, 21008, 21565, 21564, 33753, 23610, 23608, 19991, 23582, 23588, 23600, 23617, 23589, 23614, 23648, 23578, 34814, 23594, 23574, 19408, 19389, 19394, 19406, 19387, 19399, 19411, 19393, 19402, 19988, 17700, 17706, 17707, 17708, 17705, 17701, 17698, 19398, 19404, 19990, 18406, 17703, 17704, 17699, 23631, 23586, 23599, 16980, 31012, 31011, 32606, 23605, 19391, 20240, 31009, 31013, 23621, 21017, 21014, 21019, 23585, 18619, 18627, 18633, 18620, 33374, 30653, 30655, 19978, 23603, 23636, 23625, 23633, 36949, 23645, 21009, 23584, 23613, 23577, 21016, 23569],
+		bboxLeft: 1, bboxRight: 20, bboxTop: 7, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23596, 21231, 19995, 19979, 19992, 33335, 33334, 33336, 23629, 23624, 23627, 23601, 23589, 23588, 23644, 23651, 23638, 23579, 23635, 23616, 23655, 23643, 23648, 23637, 20647, 23620, 23650, 23615, 23600, 17702, 18636, 32609, 19401, 19403, 18634, 31021, 31014, 19984, 23610, 23646, 32280, 32281, 32282, 31020, 19400, 19396, 32603, 19395, 19405, 19390, 19987, 19993, 19996, 23639, 21003, 21005, 21020, 23636, 32259, 21007, 30663, 23613, 23647, 23604, 23576, 23575, 23607, 23658, 23628, 23584, 23631, 20557, 18628, 18629, 18618, 18631, 18625, 18626, 18630, 18635, 18622, 18637, 18623, 18617, 18616, 18624, 21000, 32601, 32608, 31016, 19994, 19986, 19989, 23641, 21001, 21004, 23585, 23611, 21012, 19409, 23652, 23659, 23602, 23599, 23632, 19388, 23653, 23581, 23649, 23582, 19982, 34267, 34266, 31024, 32611, 23592, 21015, 23606, 20735, 20737, 20736, 20733, 20734, 23577, 19397, 31013, 31022, 31023, 23633, 23580, 23625, 19386, 19392, 34698, 19983, 19981, 19980, 19985, 21446, 21445, 23621, 32604, 32606, 19407, 19385, 18632, 32607, 21011, 23618, 20241, 23590, 23656, 21314, 21006, 23605, 21010, 21002, 19410, 21018, 32602, 32605, 18621, 20239, 21013, 20555, 20556, 31012, 21008, 21565, 21564, 33753, 23619, 23617, 19991, 23591, 23597, 23609, 23626, 23598, 23623, 23657, 23587, 34814, 23603, 23583, 19408, 19389, 19394, 19406, 19387, 19399, 19411, 19393, 19402, 19988, 17700, 17706, 17707, 17708, 17705, 17701, 17698, 19398, 19404, 19990, 18406, 17703, 17704, 17699, 23640, 23595, 23608, 16980, 31018, 31017, 32610, 23614, 19391, 20240, 31015, 31019, 23630, 21017, 21014, 21019, 23594, 18619, 18627, 18633, 18620, 33374, 30662, 30664, 19978, 23612, 23645, 23634, 23642, 36949, 23654, 21009, 23593, 23622, 23586, 21016, 23578],
 		Masks: [ 
 [	0x3B,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0x82,0x00]
@@ -85019,7 +85019,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 20, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23656, 18657, 20004, 19998, 20000, 33333, 33334, 33335, 23718, 23671, 23660, 23685, 23686, 23693, 23652, 23682, 23723, 23714, 23696, 23691, 23666, 23726, 23674, 21021, 19429, 32615, 32612, 32608, 23657, 20560, 19436, 23717, 19434, 18656, 19544, 31027, 31023, 19442, 23703, 31021, 32278, 32277, 32279, 30656, 19413, 19438, 33980, 19437, 19416, 19435, 20006, 20005, 20003, 23678, 21026, 21032, 19426, 23716, 21450, 32613, 32616, 23712, 32610, 23719, 23711, 23679, 23727, 23688, 23706, 31025, 31029, 19417, 18664, 18643, 18655, 18641, 18652, 18654, 18648, 18646, 18658, 18639, 18644, 18650, 18663, 18645, 21022, 32618, 32620, 32305, 20013, 20001, 19997, 23728, 21024, 21029, 23663, 23687, 21027, 19421, 23651, 23713, 23661, 23658, 23669, 19414, 23710, 23684, 23695, 23676, 20002, 34817, 34815, 23701, 23654, 23707, 21038, 23722, 18647, 18653, 18642, 18662, 18638, 23665, 19433, 31024, 31020, 23720, 23704, 23677, 31022, 19424, 19418, 34207, 20009, 20012, 19999, 20011, 21447, 21451, 23708, 32617, 32614, 19415, 19432, 18659, 23681, 21035, 23653, 20244, 23697, 21315, 21316, 19427, 23675, 21023, 21025, 19428, 21034, 32619, 32609, 20008, 20243, 21031, 20559, 20558, 31019, 20007, 21567, 21566, 33754, 23655, 23694, 20010, 23659, 23725, 23690, 23705, 23692, 23668, 23709, 23662, 34816, 23673, 23699, 19430, 19423, 19431, 19412, 19439, 19441, 19422, 19443, 19419, 19425, 17717, 17709, 17716, 17712, 17711, 17715, 17713, 19440, 19420, 20562, 18407, 17718, 17710, 17714, 23729, 23730, 23698, 16981, 31028, 31031, 32611, 23724, 18661, 20242, 31026, 31030, 23667, 21028, 21036, 21033, 23672, 18649, 18640, 18651, 18660, 33375, 21449, 21448, 20561, 23664, 23680, 23670, 23721, 36950, 23700, 21030, 23702, 23715, 23683, 21037, 23689],
+		bboxLeft: 1, bboxRight: 20, bboxTop: 6, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23665, 18657, 20004, 19998, 20000, 33337, 33338, 33339, 23727, 23680, 23669, 23694, 23695, 23702, 23661, 23691, 23732, 23723, 23705, 23700, 23675, 23735, 23683, 21021, 19429, 32619, 32616, 32612, 23666, 20560, 19436, 23726, 19434, 18656, 19544, 31033, 31029, 19442, 23712, 31027, 32284, 32283, 32285, 30665, 19413, 19438, 33980, 19437, 19416, 19435, 20006, 20005, 20003, 23687, 21026, 21032, 19426, 23725, 21450, 32617, 32620, 23721, 32614, 23728, 23720, 23688, 23736, 23697, 23715, 31031, 31035, 19417, 18664, 18643, 18655, 18641, 18652, 18654, 18648, 18646, 18658, 18639, 18644, 18650, 18663, 18645, 21022, 32622, 32624, 32309, 20013, 20001, 19997, 23737, 21024, 21029, 23672, 23696, 21027, 19421, 23660, 23722, 23670, 23667, 23678, 19414, 23719, 23693, 23704, 23685, 20002, 34817, 34815, 23710, 23663, 23716, 21038, 23731, 18647, 18653, 18642, 18662, 18638, 23674, 19433, 31030, 31026, 23729, 23713, 23686, 31028, 19424, 19418, 34207, 20009, 20012, 19999, 20011, 21447, 21451, 23717, 32621, 32618, 19415, 19432, 18659, 23690, 21035, 23662, 20244, 23706, 21315, 21316, 19427, 23684, 21023, 21025, 19428, 21034, 32623, 32613, 20008, 20243, 21031, 20559, 20558, 31025, 20007, 21567, 21566, 33754, 23664, 23703, 20010, 23668, 23734, 23699, 23714, 23701, 23677, 23718, 23671, 34816, 23682, 23708, 19430, 19423, 19431, 19412, 19439, 19441, 19422, 19443, 19419, 19425, 17717, 17709, 17716, 17712, 17711, 17715, 17713, 19440, 19420, 20562, 18407, 17718, 17710, 17714, 23738, 23739, 23707, 16981, 31034, 31037, 32615, 23733, 18661, 20242, 31032, 31036, 23676, 21028, 21036, 21033, 23681, 18649, 18640, 18651, 18660, 33375, 21449, 21448, 20561, 23673, 23689, 23679, 23730, 36950, 23709, 21030, 23711, 23724, 23692, 21037, 23698],
 		Masks: [ 
 [	0x3D,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,0xF0,0x00,
@@ -88269,7 +88269,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33893, 33527, 33528, 31034, 33790, 31033, 34514, 33792, 34330, 32306, 34268, 34511, 34513, 33789, 33377, 35041, 31035, 33526, 31032, 36190, 33791, 33525, 33376, 34512],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33893, 33527, 33528, 31040, 33790, 31039, 34514, 33792, 34330, 32310, 34268, 34511, 34513, 33789, 33377, 35041, 31041, 33526, 31038, 36190, 33791, 33525, 33376, 34512],
 		Masks: [ 
 [	0x03,0xFF,0xFC,0xFF,0xFE,0x94,0xFF,0x03,0xFE,0x7F,0xFE,0x1F,0x00,0xF4]
 ]
@@ -89218,7 +89218,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 2, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23735, 23732, 23734, 23731, 23733],
+ bboxRight: 15, bboxBottom: 2, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23744, 23741, 23743, 23740, 23742],
 		Masks: [ 
 [	0x04,0x3F,0xF8,0xFF,0xFE,0x3F,0x00,0xF8]
 ]
@@ -89799,7 +89799,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 1, bboxRight: 26, bboxTop: 1, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10580, 23736, 34700, 34699],
+		bboxLeft: 1, bboxRight: 26, bboxTop: 1, bboxBottom: 26, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10580, 23745, 34700, 34699],
 		Masks: [ 
 [	0x13,0x47,0xFF,0x00,0x00,0x7F,0xFF,0xE0,0x00,0x7F,0xFF,0xF0,0x00,0xFF,0xFF,0xFC,0x00,0xFF,0xFF,0xFE,0x00,0x82,0xFF,0x00,0x00,0x82,0xFF,0x00,0x80,0x82,0xFF,0x00,
 	0x80,0x82,0xFF,0x00,0x80,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,
@@ -89972,7 +89972,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23737],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23746],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -90389,7 +90389,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31036],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31042],
 		Masks: [ 
 [	0x1E,0x07,0xF0,0x1F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xE0,0xFF,0xE0,0xFF,0xFC,0xFF,0xFC,0x7F,0xFE,0x7F,0xFE,0x3F,0xFE,0x1F,0xFC,0x07,
 	0x00,0xF0]
@@ -90669,7 +90669,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32622, 32623, 32621, 21317],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32626, 32627, 32625, 21317],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -90774,7 +90774,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32448, 32446, 32447, 21287],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32452, 32450, 32451, 21287],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -90879,7 +90879,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32625, 32626, 32624, 21318],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32629, 32630, 32628, 21318],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -90984,7 +90984,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32449, 32451, 32450, 21288],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32453, 32455, 32454, 21288],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -91088,7 +91088,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32627, 31037],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32631, 31043],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -92834,7 +92834,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 10,
- bboxRight: 18, bboxTop: 1, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23740, 23738, 23739, 20123],
+ bboxRight: 18, bboxTop: 1, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23749, 23747, 23748, 20123],
 		Masks: [ 
 [	0x31,0x0F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFE,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x3B,0xFF,0x00,0x11,0xFC,0x00,0x00]
@@ -92939,7 +92939,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 2,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23743, 23742, 23741, 20124],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23752, 23751, 23750, 20124],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -93040,7 +93040,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23744, 23745],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23753, 23754],
 		Masks: [ 
 [	0x06,0x2F,0xF8,0x1F,0xFC,0xBF,0xFE,0x3F,0x87,0xFF,0x01,0xFE,0x7F,0x87,0xFF,0x05,0xFE,0x1F,0xFC,0x0F,0xFE,0x03,0x00,0xBC]
 ]
@@ -93117,7 +93117,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 10,
- bboxRight: 18, bboxTop: 1, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23747, 23746, 31038, 20125],
+ bboxRight: 18, bboxTop: 1, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23756, 23755, 31044, 20125],
 		Masks: [ 
 [	0x31,0x07,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0x3F,0xFF,0xC0,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,
 	0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x3B,0xFF,0x00,0x11,0xFC,0x00,0x00]
@@ -93222,7 +93222,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 2,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23749, 23748, 31039, 20126],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23758, 23757, 31045, 20126],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -93323,7 +93323,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31040, 23750],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31046, 23759],
 		Masks: [ 
 [	0x0F,0x03,0x80,0x0F,0xB6,0x1F,0xFF,0x1F,0xFF,0x3F,0xFF,0x3F,0xFF,0x7F,0xFE,0xFF,0xFE,0x86,0xFF,0x07,0xFE,0x7F,0xFE,0x2F,0xFE,0x1F,0xCC,0x1F,0x00,0x00]
 ]
@@ -93398,7 +93398,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31041, 31044, 31043, 31042],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31047, 31050, 31049, 31048],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -93499,7 +93499,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31050, 31045, 31049, 31048, 31046, 31047],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31056, 31051, 31055, 31054, 31052, 31053],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -93626,7 +93626,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31056, 31051, 31055, 31054, 32307, 31052, 31057, 31053],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31062, 31057, 31061, 31060, 32311, 31058, 31063, 31059],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -93779,7 +93779,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31060, 31065, 31064, 31059, 31061, 31063, 31062, 31058],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31066, 31071, 31070, 31065, 31067, 31069, 31068, 31064],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -93932,7 +93932,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31066, 31070, 31071, 31067, 32308, 31072, 31069, 31068],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31072, 31076, 31077, 31073, 32312, 31078, 31075, 31074],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -94085,7 +94085,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31080, 31079, 31074, 31077, 31078, 31075, 31076, 31073],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31086, 31085, 31080, 31083, 31084, 31081, 31082, 31079],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -94238,7 +94238,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31083, 31081, 31085, 31082, 32309, 31086, 31084, 31087],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31089, 31087, 31091, 31088, 32313, 31092, 31090, 31093],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -94391,7 +94391,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31091, 31092, 31089, 31088, 32310, 31090, 31094, 31093],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31097, 31098, 31095, 31094, 32314, 31096, 31100, 31099],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -94544,7 +94544,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31096, 31095, 31100, 31097, 31099, 31102, 31098, 31101],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31102, 31101, 31106, 31103, 31105, 31108, 31104, 31107],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -94697,7 +94697,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31106, 31105, 31104, 31103],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31112, 31111, 31110, 31109],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -94798,7 +94798,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31107, 31113, 31110, 31109, 32311, 31112, 31108, 31111],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31113, 31119, 31116, 31115, 32315, 31118, 31114, 31117],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -94951,7 +94951,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31116, 31118, 31114, 31115, 31117, 31119],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31122, 31124, 31120, 31121, 31123, 31125],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -95078,7 +95078,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31121, 31125, 31123, 31120, 32312, 31122, 31124, 31126],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31127, 31131, 31129, 31126, 32316, 31128, 31130, 31132],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -98795,7 +98795,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8203, 11981, 32628, 11982],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8203, 11981, 32632, 11982],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -98893,7 +98893,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8204, 11983, 32629, 11984],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8204, 11983, 32633, 11984],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -98991,7 +98991,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8205, 11985, 32630, 11986],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8205, 11985, 32634, 11986],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -101974,7 +101974,7 @@ nineslice: {
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23751],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23760],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -102695,7 +102695,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33894, 35613, 32313, 34209, 34976, 33895, 35614, 35615, 36645, 35405, 35617, 34208, 35616],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33894, 35613, 32317, 34209, 34976, 33895, 35614, 35615, 36645, 35405, 35617, 34208, 35616],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -102909,7 +102909,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33897, 35618, 32314, 34210, 34977, 33896, 35621, 35620, 36646, 35406, 35619, 34211, 32631],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33897, 35618, 32318, 34210, 34977, 33896, 35621, 35620, 36646, 35406, 35619, 34211, 32635],
 		Masks: [ 
 [	0x0B,0xFF,0xF0,0xFF,0xFC,0xFF,0xFE,0xFF,0xFA,0xFF,0xFC,0xFF,0xFE,0x86,0xFF,0x09,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0x80]
 ]
@@ -104775,7 +104775,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23752],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23761],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x14,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -104837,7 +104837,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23753, 32632],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23762, 32636],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x07,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0x83,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -104912,7 +104912,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23754],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23763],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x14,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -105711,7 +105711,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 5, bboxRight: 27, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 13370, 16982, 23755, 35704],
+		bboxLeft: 5, bboxRight: 27, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 13370, 16982, 23764, 35704],
 		Masks: [ 
 [	0x46,0x7F,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,
 	0xFF,0xFE,0x7F,0xFF,0xFC,0x3F,0xFF,0xF8,0x07,0xFF,0x00,0x07,0xFF,0x80,0x07,0xFF,0xC0,0x03,0xFF,0xC0,0x03,0xFF,0xE0,0x03,0xFF,0xF0,0x03,0xFF,0xF0,0x01,0xFF,0xF0,
@@ -106126,7 +106126,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 12,yOrigin: 16,
- bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17442, 31127],
+ bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17442, 31133],
 		Masks: [ 
 [	0x0F,0x20,0xF0,0x78,0x71,0xF0,0x7C,0xF3,0xFC,0xFE,0xFF,0xFC,0xFF,0xFF,0xFB,0xFF,0x7F,0x83,0xFF,0x00,0xFE,0x87,0xFF,0x11,0xFE,0xFF,0xFF,0xCC,0xFF,0xFF,0x00,0xFF,
 	0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFF,0x00,0x1F,0xFE,0x00,0x00]
@@ -106821,7 +106821,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
-		bboxLeft: 2, bboxRight: 28, bboxTop: 1, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16120, 11769, 11175, 14728, 16173, 16331, 15456, 11790, 11174, 12957, 15116, 16475, 18414, 20027, 18666, 20026, 20563, 21039, 33294, 36158, 36658],
+		bboxLeft: 2, bboxRight: 28, bboxTop: 1, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16120, 11769, 11175, 14728, 16173, 16331, 15456, 11790, 11174, 12957, 15116, 16475, 18414, 20027, 18666, 20026, 20563, 21039, 33298, 36158, 36658],
 		Masks: [ 
 [	0x13,0xFF,0xFF,0xC0,0x00,0xFF,0xFF,0xF0,0x00,0xFF,0xFF,0xF8,0x00,0x3F,0xFF,0xFE,0x00,0xBF,0xFF,0xFE,0x00,0x82,0xFF,0x00,0x00,0x82,0xFF,0x00,0x80,0x82,0xFF,0x00,
 	0x80,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,
@@ -107251,7 +107251,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32633, 32634],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32637, 32638],
 sequence: {
 			pName: "spr_egg_blue",
 			playback: 1,
@@ -107395,7 +107395,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32635],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32639],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xC0,0x1F,0xE0,0x3F,0xF0,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x3F,0xF0,0x1F,0xE0,0x07,
 	0x00,0x80]
@@ -107458,7 +107458,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32636, 32637],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32640, 32641],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -108119,7 +108119,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: -4,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23756],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23765],
 sequence: {
 			pName: "spr_enemymask_hd",
 			playback: 1,
@@ -108176,7 +108176,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23757],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23766],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -109914,7 +109914,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 9,
- bboxRight: 15, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23775, 23759, 23764, 23761, 23771, 23766, 23774, 23763, 23768, 23770, 23760, 23772, 23762, 23758, 23773, 23776, 23769, 23765, 23767],
+ bboxRight: 15, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23784, 23768, 23773, 23770, 23780, 23775, 23783, 23772, 23777, 23779, 23769, 23781, 23771, 23767, 23782, 23785, 23778, 23774, 23776],
 		Masks: [ 
 [	0x17,0x11,0x00,0x3F,0x80,0x7F,0xC0,0xFF,0xE1,0xFF,0xE2,0xFF,0xE1,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x82,0xFF,0x00,0xFE,0x82,0xFF,0x11,
 	0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x3F,0xFE,0x3F,0xFE,0x3F,0xFE,0x3F,0xFE,0x14,0x00,0x14]
@@ -113672,7 +113672,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23777],
+		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23786],
 		Masks: [ 
 [	0x18,0x1F,0x00,0x3F,0x80,0x7F,0xC0,0x7F,0xC0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x7F,0xC0,0x7F,0xC0,0x3F,0x80,0x1F,0x82,0x00]
 ]
@@ -113824,7 +113824,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 65, bboxTop: 2, bboxBottom: 9, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33336, 35654, 21163, 33898, 30721, 15674, 20808, 34195, 34966, 36778],
+ bboxRight: 65, bboxTop: 2, bboxBottom: 9, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33340, 35654, 21163, 33898, 30730, 15674, 20808, 34195, 34966, 36778],
 		Masks: [ 
 [	0x08,0xFB,0x4F,0x00,0x92,0x60,0xC0,0x80,0x00,0x00,0x85,0xFF,0x03,0xDD,0xDD,0xC0,0xEF,0x84,0xFF,0x02,0x9D,0x59,0x40,0x84,0xFF,0x03,0xFC,0x91,0x45,0x40,0x85,0xFF,
 	0x03,0x9D,0x5D,0xC0,0xCF,0x82,0xFF,0x01,0xD0,0x80,0x83,0x00,0x04,0x01,0x01,0x00,0x03,0x80,0x8B,0x00]
@@ -114004,7 +114004,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 65, bboxTop: 2, bboxBottom: 9, playbackspeed:30,		TPEntryIndex: [ 33337, 35655, 21164, 33899, 30722, 15675, 20809, 34196, 34967, 36779],
+ bboxRight: 65, bboxTop: 2, bboxBottom: 9, playbackspeed:30,		TPEntryIndex: [ 33341, 35655, 21164, 33899, 30731, 15675, 20809, 34196, 34967, 36779],
 sequence: {
 			pName: "spr_etiquetas_pausa",
 			playback: 1,
@@ -114179,7 +114179,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23778, 23779, 23780, 23782, 23783, 23781],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23787, 23788, 23789, 23791, 23792, 23790],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -115073,7 +115073,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31129, 23784],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31135, 23793],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1B,0x00,0xD8]
 ]
@@ -115521,7 +115521,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23786, 23788, 23785, 23787],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23795, 23797, 23794, 23796],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -116330,7 +116330,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23789, 21043],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23798, 21043],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -116406,7 +116406,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23790, 23791],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23799, 23800],
 		Masks: [ 
 [	0x07,0x01,0x80,0x23,0xC4,0x77,0xEE,0x7F,0xFE,0x87,0xFF,0x0E,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0xE0,0x3F,0xFC,0x7F,0xFE,0xFF,0xFF,0x7F,0x00,0xFE]
 ]
@@ -116484,7 +116484,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 2,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21045, 23792, 21044, 23793],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21045, 23801, 21044, 23802],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -117713,7 +117713,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23795, 23797, 23796, 23794],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23804, 23806, 23805, 23803],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -117814,7 +117814,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23798, 34589, 36249, 34588],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23807, 34589, 36249, 34588],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x99,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -117916,7 +117916,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33900, 32640, 32638, 32639],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33900, 32644, 32642, 32643],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -118020,7 +118020,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 9,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32642, 32641, 32643, 32644],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32646, 32645, 32647, 32648],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -118124,7 +118124,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 10,
- bboxRight: 15, bboxTop: 10, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23799, 23800, 23802, 23801],
+ bboxRight: 15, bboxTop: 10, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23808, 23809, 23811, 23810],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -118227,7 +118227,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33532, 32647, 32645, 32646],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33532, 32651, 32649, 32650],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -118603,7 +118603,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32648],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32652],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xC0,0x1F,0xE0,0x3F,0xF0,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x1F,0xE0,0x0F,0xC0,0x07,0x80,0x03,
 	0x00,0x00]
@@ -118666,7 +118666,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33383, 33384, 32315, 32316],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33383, 33384, 32319, 32320],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x0F,0xE0,0x1F,0xF0,0x3F,0xF8,0x3F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0xC0,0x03,
 	0x00,0x80]
@@ -118771,7 +118771,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31130, 32649, 32650, 20028],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31136, 32653, 32654, 20028],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -119075,7 +119075,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23803, 20648],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23812, 20648],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -119649,7 +119649,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 7,
- bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32317, 35351, 34942, 36180],
+ bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32321, 35351, 34942, 36180],
 		Masks: [ 
 [	0x1C,0x3F,0xC0,0x7F,0xF0,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x3F,0xF0,0x0F,0x00,0x00]
 ]
@@ -120007,7 +120007,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
- bboxRight: 15, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23804, 23805, 31131, 21046],
+ bboxRight: 15, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23813, 23814, 31137, 21046],
 		Masks: [ 
 [	0x0B,0x03,0xE0,0x0F,0xF4,0x1F,0xFF,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8E,0xFF,0x07,0xFE,0xFF,0xFF,0x7F,0xFF,0x7F,0xF8,0x3F,0x00,0xF8]
 ]
@@ -120111,7 +120111,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
- bboxRight: 15, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21667, 21668, 30738, 21289],
+ bboxRight: 15, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21667, 21668, 30747, 21289],
 		Masks: [ 
 [	0x0F,0x00,0x00,0x03,0xC0,0x07,0xE0,0x0F,0xF8,0x1F,0xF8,0x3F,0xFF,0x3F,0xFC,0x7F,0xFE,0x87,0xFF,0x05,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0x83,0xFF,0x00,0x3E,0x00,0x7F]
 ]
@@ -120292,7 +120292,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31132, 23806],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31138, 23815],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -120447,7 +120447,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31133, 23807],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31139, 23816],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -120523,7 +120523,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31134, 23808],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31140, 23817],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -120784,7 +120784,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 12,
-		bboxLeft: 2, bboxRight: 18, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23810, 23809, 31135, 20649],
+		bboxLeft: 2, bboxRight: 18, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23819, 23818, 31141, 20649],
 		Masks: [ 
 [	0x37,0x1F,0xBC,0x00,0x1F,0xFC,0x00,0x3F,0xF8,0x00,0x7F,0xFC,0x00,0x7F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,
 	0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xF8,0x00,0xFF,0xF8,0x00,0x7F,0xF0,0x00,0x00]
@@ -120889,7 +120889,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 12,
-		bboxLeft: 2, bboxRight: 18, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21669, 21670, 30739, 19891],
+		bboxLeft: 2, bboxRight: 18, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21669, 21670, 30748, 19891],
 		Masks: [ 
 [	0x82,0x00,0x34,0x07,0xE0,0x00,0x1F,0xF8,0x00,0x7F,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,
 	0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7E,0x7F,0x00,0x00]
@@ -120992,7 +120992,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31136, 23811],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31142, 23820],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -122390,7 +122390,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 31, bboxTop: 8, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23812],
+ bboxRight: 31, bboxTop: 8, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23821],
 		Masks: [ 
 [	0x00,0x3F,0x82,0xFF,0x00,0x7F,0x92,0xFF,0x00,0x7F,0x82,0xFF,0x00,0x3F,0x82,0xFF]
 ]
@@ -122886,7 +122886,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23813, 21047],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23822, 21047],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -123103,7 +123103,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23815, 23814, 31137, 21048],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23824, 23823, 31143, 21048],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -123208,7 +123208,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21671, 21672, 30740, 20915],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21671, 21672, 30749, 20915],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -123392,7 +123392,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23816, 20650],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23825, 20650],
 		Masks: [ 
 [	0x20,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,
 	0x00,0x9F,0x00,0x00]
@@ -123576,7 +123576,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23817, 23818, 31138, 20651],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23826, 23827, 31144, 20651],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -123680,7 +123680,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21673, 21674, 30741, 19892],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21673, 21674, 30750, 19892],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -123781,7 +123781,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23820, 23819],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23829, 23828],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -125399,7 +125399,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23883, 23856, 23821, 23857, 23864, 23870, 23831, 23840, 23836, 23851, 23877, 23873, 23825, 23853, 23887, 23827, 23833, 23885, 23848, 23868, 23871, 23886, 23862, 23890, 23874, 23850, 23876, 23888, 23832, 23839, 23872, 23828, 23849, 23842, 23835, 23891, 23860, 23852, 23838, 23861, 23884, 23865, 23854, 23826, 23843, 23845, 23855, 23829, 23858, 23824, 23867, 23837, 23841, 23822, 23894, 23859, 23882, 23866, 23863, 23893, 23847, 23878, 23880, 23869, 23875, 23889, 23881, 23879, 23830, 23823, 23844, 23834, 23892, 23846],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23892, 23865, 23830, 23866, 23873, 23879, 23840, 23849, 23845, 23860, 23886, 23882, 23834, 23862, 23896, 23836, 23842, 23894, 23857, 23877, 23880, 23895, 23871, 23899, 23883, 23859, 23885, 23897, 23841, 23848, 23881, 23837, 23858, 23851, 23844, 23900, 23869, 23861, 23847, 23870, 23893, 23874, 23863, 23835, 23852, 23854, 23864, 23838, 23867, 23833, 23876, 23846, 23850, 23831, 23903, 23868, 23891, 23875, 23872, 23902, 23856, 23887, 23889, 23878, 23884, 23898, 23890, 23888, 23839, 23832, 23853, 23843, 23901, 23855],
 		Masks: [ 
 [	0x97,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0],
 [	0x06,0x0F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0x90,0xFF,0x06,0x7F,0xFF,0x7F,0xFF,0x3F,0xFF,0x0F,0x00,0xFF],
@@ -126486,7 +126486,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23918, 23952, 23896, 23948, 23920, 23959, 23925, 23946, 23903, 23954, 23926, 23933, 23913, 23940, 23927, 23965, 23942, 23968, 23904, 23939, 23899, 23906, 23928, 23895, 23931, 23905, 23908, 23951, 23943, 23921, 23937, 23936, 23897, 23914, 23923, 23947, 23917, 23915, 23911, 23938, 23924, 23953, 23901, 23945, 23964, 23907, 23966, 23963, 23955, 23898, 23941, 23949, 23930, 23944, 23958, 23967, 23922, 23900, 23934, 23910, 23932, 23957, 23902, 23919, 23950, 23962, 23935, 23956, 23912, 23916, 23909, 23929, 23961, 23960],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23927, 23961, 23905, 23957, 23929, 23968, 23934, 23955, 23912, 23963, 23935, 23942, 23922, 23949, 23936, 23974, 23951, 23977, 23913, 23948, 23908, 23915, 23937, 23904, 23940, 23914, 23917, 23960, 23952, 23930, 23946, 23945, 23906, 23923, 23932, 23956, 23926, 23924, 23920, 23947, 23933, 23962, 23910, 23954, 23973, 23916, 23975, 23972, 23964, 23907, 23950, 23958, 23939, 23953, 23967, 23976, 23931, 23909, 23943, 23919, 23941, 23966, 23911, 23928, 23959, 23971, 23944, 23965, 23921, 23925, 23918, 23938, 23970, 23969],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -127497,7 +127497,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24006, 23979, 23984, 23994, 24005, 23988, 24012, 23999, 23998, 24010, 24002, 23996, 24007, 23989, 24014, 24017, 23978, 24003, 24011, 24008, 23987, 23980, 23976, 23975, 24004, 23993, 23991, 24000, 23997, 23992, 24016, 23985, 24013, 23977, 24015, 23990, 23972, 24009, 23986, 23970, 23981, 24018, 23983, 23974, 23995, 23971, 23973, 23969, 24001, 23982],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24015, 23988, 23993, 24003, 24014, 23997, 24021, 24008, 24007, 24019, 24011, 24005, 24016, 23998, 24023, 24026, 23987, 24012, 24020, 24017, 23996, 23989, 23985, 23984, 24013, 24002, 24000, 24009, 24006, 24001, 24025, 23994, 24022, 23986, 24024, 23999, 23981, 24018, 23995, 23979, 23990, 24027, 23992, 23983, 24004, 23980, 23982, 23978, 24010, 23991],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -128196,7 +128196,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24047, 24054, 24051, 24067, 24038, 24031, 24060, 24053, 24032, 24061, 24044, 24025, 24035, 24034, 24058, 24064, 24020, 24030, 24037, 24028, 24019, 24024, 24029, 24048, 24050, 24041, 24052, 24039, 24066, 24062, 24042, 24056, 24065, 24055, 24068, 24021, 24043, 24045, 24049, 24040, 24059, 24026, 24033, 24036, 24023, 24022, 24057, 24027, 24046, 24063],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24056, 24063, 24060, 24076, 24047, 24040, 24069, 24062, 24041, 24070, 24053, 24034, 24044, 24043, 24067, 24073, 24029, 24039, 24046, 24037, 24028, 24033, 24038, 24057, 24059, 24050, 24061, 24048, 24075, 24071, 24051, 24065, 24074, 24064, 24077, 24030, 24052, 24054, 24058, 24049, 24068, 24035, 24042, 24045, 24032, 24031, 24066, 24036, 24055, 24072],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -128895,7 +128895,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24105, 24114, 24103, 24111, 24107, 24096, 24070, 24097, 24075, 24099, 24071, 24117, 24080, 24098, 24081, 24109, 24118, 24088, 24085, 24115, 24090, 24116, 24093, 24102, 24073, 24087, 24104, 24089, 24113, 24079, 24083, 24101, 24095, 24076, 24108, 24100, 24094, 24072, 24091, 24112, 24084, 24077, 24110, 24074, 24106, 24069, 24092, 24086, 24082, 24078],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24114, 24123, 24112, 24120, 24116, 24105, 24079, 24106, 24084, 24108, 24080, 24126, 24089, 24107, 24090, 24118, 24127, 24097, 24094, 24124, 24099, 24125, 24102, 24111, 24082, 24096, 24113, 24098, 24122, 24088, 24092, 24110, 24104, 24085, 24117, 24109, 24103, 24081, 24100, 24121, 24093, 24086, 24119, 24083, 24115, 24078, 24101, 24095, 24091, 24087],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -129594,7 +129594,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24136, 24164, 24134, 24124, 24153, 24150, 24126, 24159, 24139, 24157, 24133, 24129, 24165, 24138, 24155, 24151, 24127, 24137, 24123, 24141, 24119, 24131, 24121, 24140, 24162, 24168, 24163, 24142, 24144, 24147, 24132, 24154, 24160, 24161, 24158, 24130, 24145, 24149, 24143, 24146, 24167, 24152, 24135, 24125, 24120, 24156, 24122, 24148, 24128, 24166],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24145, 24173, 24143, 24133, 24162, 24159, 24135, 24168, 24148, 24166, 24142, 24138, 24174, 24147, 24164, 24160, 24136, 24146, 24132, 24150, 24128, 24140, 24130, 24149, 24171, 24177, 24172, 24151, 24153, 24156, 24141, 24163, 24169, 24170, 24167, 24139, 24154, 24158, 24152, 24155, 24176, 24161, 24144, 24134, 24129, 24165, 24131, 24157, 24137, 24175],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -130293,7 +130293,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32651, 24186, 24194, 24169, 31140, 24172, 24189, 31139, 31150, 24187, 24198, 31141, 31143, 24200, 31147, 24188, 31142, 31144, 31146, 24193, 24201, 24180, 31145, 31149, 31148, 24202, 24171, 24178, 24174, 24199, 24179, 24184, 24196, 24195, 24183, 24170, 24204, 24197, 24203, 24190, 24175, 24173, 24182, 24192, 24181, 32652, 24191, 24177, 24185, 24176],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32655, 24195, 24203, 24178, 31146, 24181, 24198, 31145, 31156, 24196, 24207, 31147, 31149, 24209, 31153, 24197, 31148, 31150, 31152, 24202, 24210, 24189, 31151, 31155, 31154, 24211, 24180, 24187, 24183, 24208, 24188, 24193, 24205, 24204, 24192, 24179, 24213, 24206, 24212, 24199, 24184, 24182, 24191, 24201, 24190, 32656, 24200, 24186, 24194, 24185],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -130992,7 +130992,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32653, 24237, 24231, 24227, 31156, 24219, 24206, 31160, 31162, 24239, 24214, 31161, 31153, 24221, 31151, 24209, 31155, 31158, 31157, 24226, 24228, 24216, 31152, 31154, 31159, 24240, 24230, 24229, 24238, 24211, 24220, 24232, 24224, 24217, 24222, 24212, 24235, 24223, 24215, 24236, 24234, 24213, 24208, 24207, 24233, 32654, 24210, 24225, 24218, 24205],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32657, 24246, 24240, 24236, 31162, 24228, 24215, 31166, 31168, 24248, 24223, 31167, 31159, 24230, 31157, 24218, 31161, 31164, 31163, 24235, 24237, 24225, 31158, 31160, 31165, 24249, 24239, 24238, 24247, 24220, 24229, 24241, 24233, 24226, 24231, 24221, 24244, 24232, 24224, 24245, 24243, 24222, 24217, 24216, 24242, 32658, 24219, 24234, 24227, 24214],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -131691,7 +131691,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24277, 24307, 24253, 24314, 24267, 24242, 24302, 24312, 24313, 24292, 24244, 24278, 24262, 24293, 24287, 24256, 24241, 24274, 24297, 24285, 24309, 24259, 24296, 24258, 24248, 24250, 24284, 24282, 24257, 24298, 24265, 24263, 24303, 24269, 24261, 24308, 24247, 24266, 24283, 24281, 24300, 24305, 24264, 24275, 24290, 24243, 24310, 24246, 24288, 24268, 24280, 24245, 24260, 24289, 24271, 24304, 24291, 24295, 24301, 24273, 24249, 24254, 24252, 24299, 24311, 24279, 24251, 24315, 24286, 24294, 24306, 24270, 24272, 24316, 24255, 24276],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24286, 24316, 24262, 24323, 24276, 24251, 24311, 24321, 24322, 24301, 24253, 24287, 24271, 24302, 24296, 24265, 24250, 24283, 24306, 24294, 24318, 24268, 24305, 24267, 24257, 24259, 24293, 24291, 24266, 24307, 24274, 24272, 24312, 24278, 24270, 24317, 24256, 24275, 24292, 24290, 24309, 24314, 24273, 24284, 24299, 24252, 24319, 24255, 24297, 24277, 24289, 24254, 24269, 24298, 24280, 24313, 24300, 24304, 24310, 24282, 24258, 24263, 24261, 24308, 24320, 24288, 24260, 24324, 24295, 24303, 24315, 24279, 24281, 24325, 24264, 24285],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -132728,7 +132728,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24369, 24340, 24366, 24343, 24363, 24344, 24318, 24330, 24359, 24373, 24317, 24362, 24376, 24357, 24324, 24354, 24337, 24364, 24374, 24338, 24350, 24320, 24342, 24331, 24336, 24335, 24347, 24321, 24371, 24329, 24360, 24353, 24358, 24349, 24345, 24375, 24361, 24325, 24372, 24370, 24341, 24323, 24365, 24328, 24322, 24327, 24326, 24352, 24319, 24339, 24355, 24333, 24346, 24332, 24334, 24356, 24348, 24368, 24367, 24351],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24378, 24349, 24375, 24352, 24372, 24353, 24327, 24339, 24368, 24382, 24326, 24371, 24385, 24366, 24333, 24363, 24346, 24373, 24383, 24347, 24359, 24329, 24351, 24340, 24345, 24344, 24356, 24330, 24380, 24338, 24369, 24362, 24367, 24358, 24354, 24384, 24370, 24334, 24381, 24379, 24350, 24332, 24374, 24337, 24331, 24336, 24335, 24361, 24328, 24348, 24364, 24342, 24355, 24341, 24343, 24365, 24357, 24377, 24376, 24360],
 		Masks: [ 
 [	0x9B,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC],
 [	0x02,0x3F,0xFF,0x7F,0x98,0xFF,0x02,0x7F,0xFF,0x3F,0x00,0xFF],
@@ -133619,7 +133619,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24378, 24379, 24409, 24410, 24395, 24424, 24394, 24396, 24402, 24419, 24425, 24413, 24411, 24388, 24387, 24418, 24386, 24414, 24393, 24421, 24422, 24398, 24390, 24389, 24381, 24383, 24408, 24420, 24399, 24426, 24397, 24401, 24385, 24406, 24391, 24405, 24384, 24380, 24403, 24423, 24415, 24417, 24412, 24404, 24400, 24377, 24392, 24416, 24407, 24382],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24387, 24388, 24418, 24419, 24404, 24433, 24403, 24405, 24411, 24428, 24434, 24422, 24420, 24397, 24396, 24427, 24395, 24423, 24402, 24430, 24431, 24407, 24399, 24398, 24390, 24392, 24417, 24429, 24408, 24435, 24406, 24410, 24394, 24415, 24400, 24414, 24393, 24389, 24412, 24432, 24424, 24426, 24421, 24413, 24409, 24386, 24401, 24425, 24416, 24391],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -134318,7 +134318,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24450, 24466, 24452, 24449, 24468, 24427, 24442, 24444, 24438, 24446, 24441, 24475, 24476, 24456, 24448, 24472, 24462, 24435, 24434, 24437, 24460, 24467, 24464, 24454, 24463, 24459, 24436, 24471, 24440, 24473, 24429, 24451, 24428, 24439, 24455, 24457, 24447, 24432, 24453, 24458, 24470, 24465, 24461, 24433, 24430, 24443, 24474, 24445, 24431, 24469],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24459, 24475, 24461, 24458, 24477, 24436, 24451, 24453, 24447, 24455, 24450, 24484, 24485, 24465, 24457, 24481, 24471, 24444, 24443, 24446, 24469, 24476, 24473, 24463, 24472, 24468, 24445, 24480, 24449, 24482, 24438, 24460, 24437, 24448, 24464, 24466, 24456, 24441, 24462, 24467, 24479, 24474, 24470, 24442, 24439, 24452, 24483, 24454, 24440, 24478],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -135017,7 +135017,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24526, 24521, 24493, 24502, 24504, 24506, 24500, 24483, 24523, 24490, 24507, 24494, 24508, 24497, 24478, 24503, 24513, 24518, 24505, 24520, 24482, 24499, 24487, 24485, 24495, 24516, 24477, 24510, 24489, 24522, 24524, 24511, 24491, 24479, 24501, 24498, 24492, 24488, 24480, 24515, 24519, 24512, 24496, 24514, 24517, 24525, 24484, 24509, 24486, 24481],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24535, 24530, 24502, 24511, 24513, 24515, 24509, 24492, 24532, 24499, 24516, 24503, 24517, 24506, 24487, 24512, 24522, 24527, 24514, 24529, 24491, 24508, 24496, 24494, 24504, 24525, 24486, 24519, 24498, 24531, 24533, 24520, 24500, 24488, 24510, 24507, 24501, 24497, 24489, 24524, 24528, 24521, 24505, 24523, 24526, 24534, 24493, 24518, 24495, 24490],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -135716,7 +135716,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24538, 24528, 24563, 24550, 24555, 24574, 24575, 24552, 24560, 24539, 24541, 24544, 24571, 24567, 24529, 24545, 24535, 24527, 24543, 24554, 24558, 24548, 24572, 24532, 24568, 24570, 24540, 24549, 24533, 24566, 24537, 24546, 24531, 24573, 24564, 24559, 24542, 24530, 24556, 24576, 24534, 24547, 24565, 24561, 24569, 24553, 24557, 24536, 24562, 24551],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24547, 24537, 24572, 24559, 24564, 24583, 24584, 24561, 24569, 24548, 24550, 24553, 24580, 24576, 24538, 24554, 24544, 24536, 24552, 24563, 24567, 24557, 24581, 24541, 24577, 24579, 24549, 24558, 24542, 24575, 24546, 24555, 24540, 24582, 24573, 24568, 24551, 24539, 24565, 24585, 24543, 24556, 24574, 24570, 24578, 24562, 24566, 24545, 24571, 24560],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -136415,7 +136415,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24583, 24584, 24615, 24625, 24608, 24620, 24592, 24585, 24611, 24580, 24617, 24616, 24589, 24605, 24577, 24582, 24607, 24609, 24586, 24604, 24599, 24598, 24595, 24624, 24581, 24579, 24603, 24626, 24621, 24597, 24590, 24606, 24602, 24600, 24594, 24618, 24588, 24593, 24610, 24587, 24591, 24613, 24623, 24596, 24578, 24612, 24622, 24614, 24619, 24601],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24592, 24593, 24624, 24634, 24617, 24629, 24601, 24594, 24620, 24589, 24626, 24625, 24598, 24614, 24586, 24591, 24616, 24618, 24595, 24613, 24608, 24607, 24604, 24633, 24590, 24588, 24612, 24635, 24630, 24606, 24599, 24615, 24611, 24609, 24603, 24627, 24597, 24602, 24619, 24596, 24600, 24622, 24632, 24605, 24587, 24621, 24631, 24623, 24628, 24610],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -137114,7 +137114,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24658, 24640, 24636, 24674, 24660, 24669, 24667, 24647, 24659, 24633, 24638, 24648, 24654, 24643, 24676, 24630, 24632, 24655, 24653, 24628, 24637, 24668, 24641, 24649, 24673, 24635, 24663, 24666, 24650, 24672, 24646, 24634, 24675, 24627, 24652, 24642, 24631, 24644, 24651, 24664, 24661, 24665, 24656, 24670, 24629, 24657, 24639, 24645, 24662, 24671],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24667, 24649, 24645, 24683, 24669, 24678, 24676, 24656, 24668, 24642, 24647, 24657, 24663, 24652, 24685, 24639, 24641, 24664, 24662, 24637, 24646, 24677, 24650, 24658, 24682, 24644, 24672, 24675, 24659, 24681, 24655, 24643, 24684, 24636, 24661, 24651, 24640, 24653, 24660, 24673, 24670, 24674, 24665, 24679, 24638, 24666, 24648, 24654, 24671, 24680],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -137813,7 +137813,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24713, 24703, 24725, 24721, 24708, 24709, 24698, 24679, 24720, 24716, 24685, 24681, 24692, 24683, 24704, 24678, 24724, 24707, 24682, 24702, 24714, 24701, 24712, 24700, 24687, 24680, 24722, 24711, 24695, 24689, 24726, 24684, 24705, 24697, 24718, 24693, 24691, 24696, 24706, 24686, 24723, 24710, 24688, 24677, 24719, 24717, 24699, 24715, 24694, 24690],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24722, 24712, 24734, 24730, 24717, 24718, 24707, 24688, 24729, 24725, 24694, 24690, 24701, 24692, 24713, 24687, 24733, 24716, 24691, 24711, 24723, 24710, 24721, 24709, 24696, 24689, 24731, 24720, 24704, 24698, 24735, 24693, 24714, 24706, 24727, 24702, 24700, 24705, 24715, 24695, 24732, 24719, 24697, 24686, 24728, 24726, 24708, 24724, 24703, 24699],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -138512,7 +138512,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24759, 24774, 24761, 24770, 24749, 24768, 24763, 24750, 24765, 24769, 24755, 24766, 24775, 24735, 24733, 24762, 24743, 24731, 24741, 24753, 24727, 24757, 24764, 24754, 24737, 24752, 24745, 24773, 24744, 24742, 24730, 24771, 24772, 24740, 24767, 24747, 24748, 24758, 24728, 24760, 24776, 24746, 24738, 24739, 24734, 24729, 24736, 24732, 24756, 24751],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24768, 24783, 24770, 24779, 24758, 24777, 24772, 24759, 24774, 24778, 24764, 24775, 24784, 24744, 24742, 24771, 24752, 24740, 24750, 24762, 24736, 24766, 24773, 24763, 24746, 24761, 24754, 24782, 24753, 24751, 24739, 24780, 24781, 24749, 24776, 24756, 24757, 24767, 24737, 24769, 24785, 24755, 24747, 24748, 24743, 24738, 24745, 24741, 24765, 24760],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -143207,7 +143207,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24781, 24779, 24778, 24780, 12310, 24777, 12309, 9294],
+		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24790, 24788, 24787, 24789, 12310, 24786, 12309, 9294],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -143362,7 +143362,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24783, 24782, 24786, 24784, 12311, 24785, 12312, 9295],
+		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24792, 24791, 24795, 24793, 12311, 24794, 12312, 9295],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -143517,7 +143517,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24789, 24791, 24790, 24787, 12314, 24788, 12313, 9296],
+		xOrigin: 13,		bboxLeft: 13, bboxRight: 26, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24798, 24800, 24799, 24796, 12314, 24797, 12313, 9296],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -144538,7 +144538,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24793, 24794, 24792, 24795],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24802, 24803, 24801, 24804],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -144639,7 +144639,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24798, 24796, 24799, 24797],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24807, 24805, 24808, 24806],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -145630,7 +145630,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24807, 24812, 24822, 24819, 24818, 24809, 24804, 24816, 24823, 24800, 24820, 24805, 24806, 24808, 24810, 24803, 24801, 24813, 24811, 24821, 24815, 24802, 24817, 24814],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24816, 24821, 24831, 24828, 24827, 24818, 24813, 24825, 24832, 24809, 24829, 24814, 24815, 24817, 24819, 24812, 24810, 24822, 24820, 24830, 24824, 24811, 24826, 24823],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -146832,7 +146832,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24824],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24833],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x01,0xF8,0x1F,0x83,0xFF,0x10,0x7F,0xFE,0x3F,0xFC,0x07,0xE0,0x07,0xE0,0x07,0xF8,0x07,0xFC,0x07,0xFC,0x07,0xF8,0x07,0x00,0xE0]
 ]
@@ -146976,7 +146976,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24825, 24840, 24829, 24837, 24834, 24831, 24827, 24826, 24839, 24836, 24838, 24828, 24835, 24830, 24832, 24833],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24834, 24849, 24838, 24846, 24843, 24840, 24836, 24835, 24848, 24845, 24847, 24837, 24844, 24839, 24841, 24842],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -148837,7 +148837,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 12,yOrigin: 8,
-		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31163, 24842, 24841, 20188],
+		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31169, 24851, 24850, 20188],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -148938,7 +148938,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24844, 24843, 24846, 24845],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24853, 24852, 24855, 24854],
 		Masks: [ 
 [	0x91,0xFF,0x0C,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -149112,7 +149112,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24847, 24848],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24856, 24857],
 		Masks: [ 
 [	0x11,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x8B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -149187,7 +149187,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24850, 24849],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24859, 24858],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -149258,7 +149258,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24851],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24860],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -149318,7 +149318,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 19,
- bboxRight: 21, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32211, 19628, 15902, 15054],
+ bboxRight: 21, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32217, 19628, 15902, 15054],
 		Masks: [ 
 [	0x58,0x05,0xF8,0x00,0x07,0xFF,0x00,0x0F,0xFE,0x18,0x1F,0xFF,0x78,0x7F,0xFF,0x78,0xFF,0xFF,0x78,0x7F,0xFF,0xE0,0x7F,0xFF,0xC0,0x7F,0xFF,0x80,0x7F,0xFF,0xC0,0x3F,
 	0xFF,0xC0,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x7F,0xFF,0xF0,0x7F,0xFF,0xFC,0x7F,0xFF,0xFC,0xFF,0xFF,0xF8,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,
@@ -149423,7 +149423,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 yOrigin: 3,
- bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32254, 19629, 15903, 21188],
+ bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32260, 19629, 15903, 21188],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -149715,7 +149715,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24854, 24853, 24856, 24855, 24852],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24863, 24862, 24865, 24864, 24861],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -149932,7 +149932,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31164, 24857],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31170, 24866],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1B,0x00,0xD8]
 ]
@@ -150007,7 +150007,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24859, 24860, 24858],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24868, 24869, 24867],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -150095,7 +150095,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31165, 31166, 32655, 31167],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31171, 31172, 32659, 31173],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -150192,7 +150192,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24861, 24862, 31168, 24863],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24870, 24871, 31174, 24872],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -150658,7 +150658,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31169, 32657, 32656],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31175, 32661, 32660],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -151569,7 +151569,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24864],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24873],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -152184,7 +152184,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19012, 32658],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19012, 32662],
 		Masks: [ 
 [	0x08,0x01,0xF0,0x07,0xF8,0x0F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x01,0x7F,0xFE,0x86,0xFF,0x13,0xFE,0xFF,0xFC,0xFF,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xFF,0x7F,0xFF,0x7F,
 	0xFF,0xFF,0xFC,0xFF,0xF8,0xFF,0x00,0xF0]
@@ -152325,7 +152325,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30542],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30551],
 		Masks: [ 
 [	0x2B,0x03,0xE0,0x00,0x0F,0xF8,0x00,0x1F,0xFC,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFC,0x00,0xFF,
 	0xFC,0x00,0xFF,0xF8,0x00,0xFF,0xF0,0x00,0x7F,0xF8,0x00,0x3F,0xF8,0x00,0x00]
@@ -154744,7 +154744,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19015, 32659],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19015, 32663],
 		Masks: [ 
 [	0x08,0x01,0xF0,0x07,0xF8,0x0F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x01,0x7F,0xFE,0x86,0xFF,0x13,0xFE,0xFF,0xFC,0xFF,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xFF,0x7F,0xFF,0x7F,
 	0xFF,0xFF,0xFC,0xFF,0xF8,0xFF,0x00,0xF0]
@@ -154885,7 +154885,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30543],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30552],
 		Masks: [ 
 [	0x2B,0x03,0xE0,0x00,0x0F,0xF8,0x00,0x1F,0xFC,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFC,0x00,0xFF,
 	0xFC,0x00,0xFF,0xF8,0x00,0xFF,0xF0,0x00,0x7F,0xF8,0x00,0x3F,0xF8,0x00,0x00]
@@ -157032,7 +157032,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31170, 30544],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31176, 30553],
 		Masks: [ 
 [	0x20,0x03,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xF8,0x3F,0xFC,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,
 	0xF0,0x7F,0x00,0xE0]
@@ -157186,7 +157186,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24865],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24874],
 		Masks: [ 
 [	0x15,0x01,0xE0,0x07,0xF0,0x0F,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xF0,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0x83,0xFF,0x04,0x7F,0xFF,0x3F,0xFE,0x0F,0x00,
 	0xF0]
@@ -158648,7 +158648,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 19,		bboxLeft: 8, bboxRight: 23, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24866],
+		xOrigin: 19,		bboxLeft: 8, bboxRight: 23, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24875],
 		Masks: [ 
 [	0x15,0x01,0xE0,0x07,0xF0,0x0F,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xF0,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0x83,0xFF,0x04,0x7F,0xFF,0x3F,0xFE,0x07,0x00,
 	0xF0]
@@ -158892,7 +158892,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33984, 24867],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33984, 24876],
 		Masks: [ 
 [	0x1E,0x07,0xC7,0x0F,0xFF,0x0F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x0F,0xFE,0x0F,0xFC,0x3F,0xF8,0x7F,0xFD,0xFF,0xFD,0xFF,0xFF,0x7F,0xFF,0x3F,0xFF,0x7F,0xF8,0x7F,
 	0x00,0x3C]
@@ -158968,7 +158968,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24868],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24877],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -159032,7 +159032,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32319, 32318, 32320],
+		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32323, 32322, 32324],
 		Masks: [ 
 [	0x1A,0x8F,0xC0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x8F,0xC0,0x00,0x00,0x00]
 ]
@@ -159122,7 +159122,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
-		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32255, 17386, 15462, 14876, 16868],
+		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32261, 17386, 15462, 14876, 16868],
 		Masks: [ 
 [	0x4C,0x0F,0x80,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0x1F,0xFE,0x1F,0xFE,0x1F,0xFE,0x3F,0xFC,0x3F,0xFE,0x3F,0xFE,0x1F,0xFE,0x3F,0xFE,0x7F,
 	0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,
@@ -159306,7 +159306,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
-		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16869, 14877, 15463, 17387, 32256],
+		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16869, 14877, 15463, 17387, 32262],
 		Masks: [ 
 [	0x4C,0x2F,0x80,0x7F,0xC0,0x7F,0xE0,0x7F,0xF0,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,
 	0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,
@@ -159424,7 +159424,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 13,yOrigin: 6,
- bboxRight: 25, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36181, 33307, 20427, 16669, 16082, 16668],
+ bboxRight: 25, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36181, 33311, 20427, 16669, 16082, 16668],
 		Masks: [ 
 [	0x4A,0x0F,0xFF,0xE0,0x00,0x3F,0xFF,0xFC,0x00,0x3E,0xC0,0xDF,0x00,0x7F,0xFF,0x07,0x80,0x58,0xC2,0x1A,0x80,0xBF,0xFF,0xE3,0x40,0xFF,0xFF,0xFE,0x40,0xEF,0xFF,0xFE,
 	0x80,0xBE,0x82,0x1F,0x00,0xFE,0x82,0x7F,0x80,0xFF,0xFF,0xE6,0xC0,0x98,0x80,0x18,0x40,0xC7,0xFF,0xE0,0xC0,0x70,0x00,0x03,0x80,0x3E,0x7F,0xFF,0x00,0x0F,0xFF,0xFC,
@@ -159996,7 +159996,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19633, 32660],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 2, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19633, 32664],
 		Masks: [ 
 [	0x08,0x01,0xF0,0x07,0xF8,0x0F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x01,0x7F,0xFE,0x86,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xFC,0x3F,0xFE,0x7F,0xFF,0x7F,0x83,0xFF,0x03,0xFC,
 	0xFF,0xF8,0xFF,0x00,0xF0]
@@ -160137,7 +160137,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31171],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31177],
 		Masks: [ 
 [	0x0F,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x3F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0xFF,0xFF,0xFE,0x82,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0x7F,0xF8,0x3F,0x00,0xF8]
 ]
@@ -162525,7 +162525,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19636, 32661],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19636, 32665],
 		Masks: [ 
 [	0x08,0x01,0xF0,0x07,0xF8,0x0F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x01,0x7F,0xFE,0x86,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xFC,0x3F,0xFE,0x7F,0xFF,0x7F,0x83,0xFF,0x03,0xFC,
 	0xFF,0xF8,0xFF,0x00,0xF0]
@@ -162666,7 +162666,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31172],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31178],
 		Masks: [ 
 [	0x0F,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x3F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0xFF,0xFF,0xFE,0x82,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0x7F,0xF8,0x3F,0x00,0xF8]
 ]
@@ -164434,7 +164434,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 18, bboxBottom: 12, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30707],
+ bboxRight: 18, bboxBottom: 12, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30716],
 		Masks: [ 
 [	0x25,0x03,0xF8,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x80,0x7F,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0x7F,0xFF,0xC0,0x3F,
 	0xFF,0x80,0x1F,0xFF,0x00,0x03,0xF8,0x00,0x00]
@@ -164959,7 +164959,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24869, 20652, 19026],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24878, 20652, 19026],
 		Masks: [ 
 [	0x0E,0x03,0xE0,0x1F,0xFC,0x1F,0xFC,0x1F,0xFC,0x3F,0xFE,0xFF,0xFE,0xFF,0xFF,0x7F,0x8C,0xFF,0x0E,0x7F,0xFF,0x7F,0xFF,0x7F,0xFE,0x3F,0xFF,0x1F,0xFF,0x1F,0xFE,0x1F,
 	0xF8,0x1F,0x00,0xF8]
@@ -165049,7 +165049,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32321, 31173],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32325, 31179],
 		Masks: [ 
 [	0x1E,0x01,0xE0,0x07,0xF0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,0xF0,0x7F,
 	0x00,0xE0]
@@ -165126,7 +165126,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24870, 33902],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24879, 33902],
 		Masks: [ 
 [	0x1E,0x01,0xE0,0x07,0xF0,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xF0,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x3F,0xF8,0x3F,
 	0x00,0xF0]
@@ -165203,7 +165203,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24871],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24880],
 		Masks: [ 
 [	0x15,0x01,0xF0,0x07,0xF8,0x0F,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xF0,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0x83,0xFF,0x04,0x7F,0xFF,0x3F,0xFE,0x0F,0x00,
 	0xF0]
@@ -166615,7 +166615,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 19,		bboxLeft: 8, bboxRight: 23, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24872],
+		xOrigin: 19,		bboxLeft: 8, bboxRight: 23, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24881],
 		Masks: [ 
 [	0x15,0x01,0xF0,0x07,0xF8,0x0F,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xF0,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0x83,0xFF,0x04,0x7F,0xFF,0x3F,0xFE,0x07,0x00,
 	0xF0]
@@ -166859,7 +166859,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33985, 24873],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33985, 24882],
 		Masks: [ 
 [	0x1E,0x07,0xC7,0x0F,0xFF,0x0F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x0F,0xFE,0x0F,0xFC,0x3F,0xF8,0x7F,0xFD,0xFF,0xFD,0xFF,0xFF,0x7F,0xFF,0x3F,0xFF,0x7F,0xF8,0x7F,
 	0x00,0x3C]
@@ -167384,7 +167384,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24874],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24883],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -167448,7 +167448,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 8,
- bboxRight: 15, bboxTop: 3, bboxBottom: 12, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24875],
+ bboxRight: 15, bboxTop: 3, bboxBottom: 12, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24884],
 		Masks: [ 
 [	0x12,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x0F,0xE0,0x00,0x00,0x00]
 ]
@@ -168025,7 +168025,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 9,yOrigin: 9,
- bboxRight: 17, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24876],
+ bboxRight: 17, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24885],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -168084,7 +168084,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24878],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24887],
 		Masks: [ 
 [	0x14,0x1C,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x1C,0x82,0x00]
 ]
@@ -168147,7 +168147,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24877],
+		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24886],
 		Masks: [ 
 [	0x1C,0x1C,0x00,0x3E,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x3E,0x00,0x1C,0x82,0x00]
 ]
@@ -169207,7 +169207,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: -16,
- bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32662],
+ bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32666],
 		Masks: [ 
 [	0x1E,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0x00,0xFC]
@@ -169335,7 +169335,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35998, 33387, 32322, 33534, 35749, 36033],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35998, 33387, 32326, 33534, 35749, 36033],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -169463,7 +169463,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35999, 33388, 32323, 33535, 35750, 36034],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35999, 33388, 32327, 33535, 35750, 36034],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -169591,7 +169591,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36000, 33389, 32324, 33536, 35751, 36035],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36000, 33389, 32328, 33536, 35751, 36035],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -169861,7 +169861,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33338],
+ bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33342],
 		Masks: [ 
 [	0xFF,0x80,0xD7,0x80]
 ]
@@ -170050,7 +170050,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeed:30,		TPEntryIndex: [ 24879],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:30,		TPEntryIndex: [ 24888],
 		Masks: [ 
 [	0x0B,0x03,0xE0,0x07,0xF0,0x3F,0xF0,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0x87,0xFF,0x0A,0x7F,0xFF,0x7F,0xFE,0x1F,0xFE,0x1F,0xFC,0x0F,0xE0,0x07,0x00,0xC0]
 ]
@@ -170114,7 +170114,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31175, 31174, 31176, 33295],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31181, 31180, 31182, 33299],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -170217,7 +170217,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31178, 31179, 31177, 33296],
+		xOrigin: 8, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31184, 31185, 31183, 33300],
 		Masks: [ 
 [	0x20,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xFC,0x7F,0xF8,0x3F,0xF8,0x3F,0xF0,0x3F,0xF0,0x1F,0xE0,0x1F,0xE0,0x0F,0xC0,0x0F,0xC0,0x07,0x80,0x07,0x80,0x03,
 	0x00,0x02,0x00,0x00]
@@ -170321,7 +170321,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31180, 31181, 31182, 33297],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31186, 31187, 31188, 33301],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -170424,7 +170424,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31184, 31185, 31183, 33298],
+		xOrigin: 8, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31190, 31191, 31189, 33302],
 		Masks: [ 
 [	0x20,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xFC,0x7F,0xF8,0x3F,0xF8,0x3F,0xF0,0x3F,0xF0,0x1F,0xE0,0x1F,0xE0,0x0F,0xC0,0x0F,0xC0,0x07,0x80,0x07,0x80,0x03,
 	0x00,0x02,0x00,0x00]
@@ -170528,7 +170528,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 17,yOrigin: 6,
- bboxRight: 33, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34829, 34566, 34269, 33765, 33339, 32257, 30723, 30724, 33800, 33390, 33986, 33987, 34549, 34464],
+ bboxRight: 33, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34829, 34566, 34269, 33765, 33343, 32263, 30732, 30733, 33800, 33390, 33986, 33987, 34549, 34464],
 		Masks: [ 
 [	0x2A,0x3E,0x02,0xAB,0x57,0x00,0x3F,0x03,0xFF,0xFF,0x80,0x7F,0x82,0xAB,0xD7,0xC0,0xFF,0xC2,0xFF,0x7F,0x00,0xFE,0xC2,0xFF,0xFE,0x00,0xFE,0x1F,0xFF,0xF0,0x00,0xFE,
 	0x7F,0xFF,0x80,0x00,0xFC,0xFF,0xFE,0x00,0x00,0x78,0x7F,0xF8,0x96,0x00,0x01,0x01,0x04,0x82,0x00,0x01,0x01,0x86,0x82,0x00,0x01,0x01,0x45,0x82,0x00,0x0B,0x01,0x24,
@@ -171075,7 +171075,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 13,yOrigin: 14,
- bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24881, 24880, 24882, 13923],
+ bboxRight: 23, bboxTop: 2, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24890, 24889, 24891, 13923],
 		Masks: [ 
 [	0x40,0x0F,0x84,0x00,0x3F,0xFF,0x80,0x7F,0xFF,0xC0,0x7F,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xF0,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,
 	0xFF,0xFC,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0x7F,0xFF,0xFE,0x7F,0xFF,0xF9,0xBF,0xFF,0xF8,0x07,0xFF,0xF8,0x03,0xFF,0xF0,0x03,0xFF,0xE0,0x03,0xFF,0xE0,0x00,0x1E,0x00,
@@ -171181,7 +171181,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 5,yOrigin: 6,
-		bboxLeft: 5, bboxRight: 20, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24883, 24884, 24885, 13924],
+		bboxLeft: 5, bboxRight: 20, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24892, 24893, 24894, 13924],
 		Masks: [ 
 [	0x03,0x3F,0xC6,0xFF,0xF7,0x96,0xFF,0x03,0xF7,0x3F,0xC6,0x00,0x00,0x00]
 ]
@@ -171283,7 +171283,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24886, 31186],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24895, 31192],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -171985,7 +171985,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24887, 24889, 24888, 35479, 36259, 36518, 35480, 36260, 36517],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24896, 24898, 24897, 35479, 36259, 36518, 35480, 36260, 36517],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172151,7 +172151,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24894, 24893, 24895, 32665, 35485, 35486, 32666, 35487, 35488],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24903, 24902, 24904, 32669, 35485, 35486, 32670, 35487, 35488],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172317,7 +172317,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24896, 24898, 24897, 32667, 35489, 35490, 32668, 35491, 35492],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24905, 24907, 24906, 32671, 35489, 35490, 32672, 35491, 35492],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172483,7 +172483,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24903, 24902, 24899, 24900, 35053, 35054, 24901, 35055, 35052],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24912, 24911, 24908, 24909, 35053, 35054, 24910, 35055, 35052],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172649,7 +172649,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24891, 24892, 24890, 32663, 35484, 35482, 32664, 35483, 35481],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24900, 24901, 24899, 32667, 35484, 35482, 32668, 35483, 35481],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172815,7 +172815,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24904, 24906, 24905, 35494, 36261, 36519, 35493, 36262, 36520],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24913, 24915, 24914, 35494, 36261, 36519, 35493, 36262, 36520],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -172981,7 +172981,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24911, 24912, 24910, 32671, 35499, 35501, 32672, 35500, 35502],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24920, 24921, 24919, 32675, 35499, 35501, 32676, 35500, 35502],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173147,7 +173147,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24915, 24914, 24913, 32674, 35503, 35506, 32673, 35505, 35504],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24924, 24923, 24922, 32678, 35503, 35506, 32677, 35505, 35504],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173313,7 +173313,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24916, 24918, 24919, 24920, 35057, 35058, 24917, 35059, 35056],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24925, 24927, 24928, 24929, 35057, 35058, 24926, 35059, 35056],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173479,7 +173479,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24907, 24909, 24908, 32670, 35498, 35496, 32669, 35495, 35497],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24916, 24918, 24917, 32674, 35498, 35496, 32673, 35495, 35497],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173645,7 +173645,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24923, 24922, 24921, 35507, 36521, 36264, 35508, 36522, 36263],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24932, 24931, 24930, 35507, 36521, 36264, 35508, 36522, 36263],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173811,7 +173811,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24928, 24929, 24927, 32677, 35513, 35516, 32678, 35514, 35515],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24937, 24938, 24936, 32681, 35513, 35516, 32682, 35514, 35515],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -173977,7 +173977,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24930, 24931, 24932, 32679, 35519, 35518, 32680, 35517, 35520],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24939, 24940, 24941, 32683, 35519, 35518, 32684, 35517, 35520],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -174143,7 +174143,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24937, 24935, 24934, 24936, 35062, 35060, 24933, 35063, 35061],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24946, 24944, 24943, 24945, 35062, 35060, 24942, 35063, 35061],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -174309,7 +174309,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24926, 24924, 24925, 32676, 35509, 35512, 32675, 35510, 35511],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24935, 24933, 24934, 32680, 35509, 35512, 32679, 35510, 35511],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -174688,7 +174688,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31189, 31188, 24939, 24940, 24938, 31187],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31195, 31194, 24948, 24949, 24947, 31193],
 		Masks: [ 
 [	0x09,0xF0,0x37,0xF2,0x3F,0xF8,0x3F,0xF8,0x7F,0xFE,0x7F,0x85,0xFF,0x07,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x02,0x7F,0xFE,0x1F,0x00,0xF8]
 ]
@@ -174815,7 +174815,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31190, 24942, 24941, 32325],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31196, 24951, 24950, 32329],
 		Masks: [ 
 [	0x0C,0xB0,0x29,0xF2,0x1F,0xF8,0x1F,0xF8,0x7F,0xFC,0x7F,0xFF,0x7F,0xFE,0x82,0xFF,0x07,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x02,0x7F,0xFE,0x1F,0x00,
 	0xF8]
@@ -174917,7 +174917,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31191, 24943, 24944, 32326],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31197, 24952, 24953, 32330],
 		Masks: [ 
 [	0x0C,0xB0,0x29,0xF2,0x1F,0xF8,0x1F,0xF8,0x7F,0xFC,0x7F,0xFF,0x7F,0xFE,0x82,0xFF,0x07,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x02,0x7F,0xFE,0x1F,0x00,
 	0xF8]
@@ -175020,7 +175020,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24945, 24946],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24954, 24955],
 		Masks: [ 
 [	0x1C,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0x00,0xC0]
 ]
@@ -175095,7 +175095,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24947],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24956],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -175158,7 +175158,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24951, 24949, 24948, 24950],
+		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24960, 24958, 24957, 24959],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -175259,7 +175259,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24954, 24955, 24953, 24952],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24963, 24964, 24962, 24961],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -175420,7 +175420,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24956],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24965],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -175695,7 +175695,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33392, 31192],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33392, 31198],
 		Masks: [ 
 [	0x83,0x00,0x1A,0x0C,0x60,0x0E,0x70,0x0F,0xF8,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFF,0x7F,0xFF,0x2F,0xFA,0x1F,0xFC,0x1F,0x00,0x7C],
 [	0x09,0x18,0xC0,0x1C,0xE0,0x1F,0xF0,0x1F,0xF0,0xDF,0xFB,0x83,0xFF,0x10,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x1F,0xF8,0x0F,0xF8,0x0E,0x70,0x06,0x60,0x00,0x00,
@@ -175928,7 +175928,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24958, 24957],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24967, 24966],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -176351,7 +176351,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24959, 24962, 24961, 24960],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24968, 24971, 24970, 24969],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -176554,7 +176554,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24964, 24966, 24963, 24965],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24973, 24975, 24972, 24974],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -176759,7 +176759,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24967],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24976],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -177026,7 +177026,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 1,		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24971, 21455, 21454, 24968, 24972, 32681, 32682, 24970, 24969],
+		xOrigin: 1,		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24980, 21455, 21454, 24977, 24981, 32685, 32686, 24979, 24978],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -179346,7 +179346,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32214, 32685, 33808, 33807, 33806, 32684, 32683, 32213],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32220, 32689, 33808, 33807, 33806, 32688, 32687, 32219],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -188051,7 +188051,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24980, 24975, 24984, 24973, 24979, 24974, 24988, 24978, 24976, 24985, 24987, 24986, 24977, 24982, 24981, 24983],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 24989, 24984, 24993, 24982, 24988, 24983, 24997, 24987, 24985, 24994, 24996, 24995, 24986, 24991, 24990, 24992],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -188722,7 +188722,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25001, 24991, 24995, 25000, 24999, 24994, 24990, 24989, 25004, 24998, 24996, 25003, 25002, 24997, 24992, 24993],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25010, 25000, 25004, 25009, 25008, 25003, 24999, 24998, 25013, 25007, 25005, 25012, 25011, 25006, 25001, 25002],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFC]
 ]
@@ -189393,7 +189393,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25006, 25008, 25005, 25007, 25009],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25015, 25017, 25014, 25016, 25018],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -189507,7 +189507,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25010],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25019],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -189632,7 +189632,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25022, 25011, 25018, 25015, 25016, 25020, 25026, 25019, 25025, 25024, 25013, 25021, 25023, 25014, 25017, 25012],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25031, 25020, 25027, 25024, 25025, 25029, 25035, 25028, 25034, 25033, 25022, 25030, 25032, 25023, 25026, 25021],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x99,0xFF,0x02,0x7F,0xFE,0x7F,0x00,0xFC]
 ]
@@ -190303,7 +190303,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25029, 25032, 25027, 25028, 25030, 25031],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25038, 25041, 25036, 25037, 25039, 25040],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -190558,7 +190558,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25048, 25044, 25035, 25047, 25041, 25038, 25037, 25046, 25040, 25042, 25034, 25045, 25043, 25036, 25033, 25039],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25057, 25053, 25044, 25056, 25050, 25047, 25046, 25055, 25049, 25051, 25043, 25054, 25052, 25045, 25042, 25048],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFC]
 ]
@@ -195196,7 +195196,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 13,yOrigin: 6,
- bboxRight: 28, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31195, 32328, 32686, 31194, 30552, 30553, 30557, 30556, 30554, 30555, 30551, 20855, 17728, 14559, 14560, 15678, 16133, 16242, 16418, 16671, 19619, 19163, 19164, 17973, 18304, 18302, 19160, 19165, 18303, 19162, 18305, 19159, 19161, 18306],
+ bboxRight: 28, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31201, 32332, 32690, 31200, 30561, 30562, 30566, 30565, 30563, 30564, 30560, 20855, 17728, 14559, 14560, 15678, 16133, 16242, 16418, 16671, 19619, 19163, 19164, 17973, 18304, 18302, 19160, 19165, 18303, 19162, 18305, 19159, 19161, 18306],
 		Masks: [ 
 [	0x0F,0x0F,0xFF,0xFE,0x00,0x1F,0xFF,0xFF,0x00,0x3F,0xFF,0xFF,0x00,0x7F,0xFF,0xFF,0xC0,0x82,0xFF,0x00,0xE0,0x82,0xFF,0x00,0xF0,0x82,0xFF,0x00,0xF0,0x82,0xFF,0x00,
 	0xE0,0x82,0xFF,0x00,0xE0,0x82,0xFF,0x00,0xF0,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF0,0x82,0xFF,0x27,0xF0,0xFF,0xFF,0xFC,0x00,0xFF,0xFF,0xF8,0x00,0xFF,0xFF,0xF8,
@@ -195691,7 +195691,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 4,
-		bboxLeft: 1, bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19556, 18677, 18678, 19445, 19446, 18676, 20655, 25049, 31199, 31196, 31197, 31198],
+		bboxLeft: 1, bboxRight: 18, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19556, 18677, 18678, 19445, 19446, 18676, 20655, 25058, 31205, 31202, 31203, 31204],
 		Masks: [ 
 [	0x3A,0x0F,0xE4,0x00,0x1F,0xFC,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0x7F,0xFF,0x80,0x3F,0xFE,0x00,0x3F,0xFF,0x80,0x7F,0xFF,0xC0,0x1F,0xFF,0x00,0xC0]
@@ -196198,7 +196198,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 4,
- bboxRight: 19, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31201, 31202, 31200, 30566, 30561, 30563, 30560, 30559, 30562, 30558, 30565, 30564, 30567, 32215, 32221, 32219, 32222, 32216, 32220, 32218, 32217, 19458, 17730, 17729, 19454, 19455, 19459, 19457, 19456, 19460],
+ bboxRight: 19, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31207, 31208, 31206, 30575, 30570, 30572, 30569, 30568, 30571, 30567, 30574, 30573, 30576, 32221, 32227, 32225, 32228, 32222, 32226, 32224, 32223, 19458, 17730, 17729, 19454, 19455, 19459, 19457, 19456, 19460],
 		Masks: [ 
 [	0x3A,0x0F,0xE6,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x3F,0xFF,0xC0,0x1F,0xFF,0x80,0x3F,0xFF,0x80,0x3F,0xFF,0xC0,0x0F,0xFF,0x00,0xE0]
@@ -196638,7 +196638,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25052, 25051, 25053, 21323, 21322, 25050],
+		xOrigin: 8, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25061, 25060, 25062, 21323, 21322, 25059],
 		Masks: [ 
 [	0x2E,0x03,0xE0,0x00,0x0F,0xF8,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x00,0xFF,0xFF,0x00,0x3F,0xFC,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0x77,0xFF,0x00,0x00]
@@ -197110,7 +197110,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31207, 31208, 31205, 25054, 25058, 25060, 25057, 25062, 21327, 21325, 21326, 21324, 25059, 25061, 25056, 31203, 31204, 25055, 31206],
+		bboxLeft: 3, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31213, 31214, 31211, 25063, 25067, 25069, 25066, 25071, 21327, 21325, 21326, 21324, 25068, 25070, 25065, 31209, 31210, 25064, 31212],
 		Masks: [ 
 [	0x20,0xCF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,
 	0x90,0xCF,0x00,0x00]
@@ -198114,7 +198114,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 2,		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31209, 21056],
+		xOrigin: 2,		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31215, 21056],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -198270,7 +198270,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31213, 31211, 31215, 25071, 25069, 25067, 25066, 25068, 21331, 21329, 21330, 21328, 25065, 25063, 25070, 31210, 31212, 25064, 31214],
+		bboxLeft: 3, bboxRight: 14, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31219, 31217, 31221, 25080, 25078, 25076, 25075, 25077, 21331, 21329, 21330, 21328, 25074, 25072, 25079, 31216, 31218, 25073, 31220],
 		Masks: [ 
 [	0x20,0xCF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,
 	0x90,0xCF,0x00,0x00]
@@ -198870,7 +198870,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 12,yOrigin: 11,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 5, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18049, 20263, 20745, 21569, 33308, 34567, 35521, 36157, 36615, 36781],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 5, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18049, 20263, 20745, 21569, 33312, 34567, 35521, 36157, 36615, 36781],
 		Masks: [ 
 [	0x07,0x7F,0x84,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x07,0xF7,0xFF,0xF7,0xFF,0xE7,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -199052,7 +199052,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 11,
-		bboxLeft: 9, bboxRight: 22, bboxTop: 5, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12564, 12563, 12124, 12125, 12126, 13624, 15953, 17429, 20925, 33314],
+		bboxLeft: 9, bboxRight: 22, bboxTop: 5, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12564, 12563, 12124, 12125, 12126, 13624, 15953, 17429, 20925, 33318],
 		Masks: [ 
 [	0x1A,0x8F,0xC0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x8F,0xC0,0x00,0x00,0x00]
 ]
@@ -214458,7 +214458,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21332, 21337, 21336, 21060, 21059, 21061, 21058, 21333, 25073, 21335, 21062, 20657, 21057, 21334, 25072],
+		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21332, 21337, 21336, 21060, 21059, 21061, 21058, 21333, 25082, 21335, 21062, 20657, 21057, 21334, 25081],
 		Masks: [ 
 [	0x1C,0xFC,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFC,0x00,0x00]
 ]
@@ -215014,7 +215014,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25075, 25074, 25076],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25084, 25083, 25085],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -215102,7 +215102,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25079, 25077, 25078],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25088, 25086, 25087],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -217335,7 +217335,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31216],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31222],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -217393,7 +217393,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30571, 30570, 30573, 30572, 30568, 30569],
+		xOrigin: 8, bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30580, 30579, 30582, 30581, 30577, 30578],
 		Masks: [ 
 [	0x2B,0x07,0xF8,0x00,0x0F,0xFE,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x00,0x7F,0xFE,0x00,0x3F,0xFE,0x00,0x3F,0xFF,0x00,0x38,0xFF,0x00,0x00]
@@ -217522,7 +217522,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31219, 31220, 31221, 31222, 31218, 31217],
+		xOrigin: 8, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31225, 31226, 31227, 31228, 31224, 31223],
 		Masks: [ 
 [	0x1C,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0x00,0xC0]
 ]
@@ -217651,7 +217651,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 7,
- bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32329, 33904, 34270, 34755, 34918, 34479, 34216, 33393, 33810, 34214, 34215, 33394],
+ bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32333, 33904, 34270, 34755, 34918, 34479, 34216, 33393, 33810, 34214, 34215, 33394],
 		Masks: [ 
 [	0x1C,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xF8,0x3F,0x00,0xF0]
 ]
@@ -217859,7 +217859,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 7,
- bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33351, 34198, 34509, 34753, 34752, 34201, 33767, 33350, 33768, 34200, 34199, 33349],
+ bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33355, 34198, 34509, 34753, 34752, 34201, 33767, 33354, 33768, 34200, 34199, 33353],
 		Masks: [ 
 [	0x1C,0x00,0x00,0x7F,0xF0,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0x00,0xF0]
 ]
@@ -218066,7 +218066,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 7,
- bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33905, 34271, 34756, 34919, 34480, 34217, 33395, 33811, 34219, 34218, 33396, 32330],
+ bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33905, 34271, 34756, 34919, 34480, 34217, 33395, 33811, 34219, 34218, 33396, 32334],
 		Masks: [ 
 [	0x1C,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -218274,7 +218274,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 7,
- bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33892, 34255, 34754, 34914, 34468, 34202, 33353, 33769, 34204, 34203, 33352, 32288],
+ bboxRight: 14, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33892, 34255, 34754, 34914, 34468, 34202, 33357, 33769, 34204, 34203, 33356, 32294],
 		Masks: [ 
 [	0x1C,0x0E,0x7C,0x3F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -218482,7 +218482,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32332, 20856, 32687, 20857, 32331, 20859, 32688, 20858, 35409, 35408, 35410, 35411],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32336, 20856, 32691, 20857, 32335, 20859, 32692, 20858, 35409, 35408, 35410, 35411],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -218690,7 +218690,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32289, 20823, 32453, 20825, 32290, 20822, 32452, 20824, 35401, 35400, 35399, 35398],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32295, 20823, 32457, 20825, 32296, 20822, 32456, 20824, 35401, 35400, 35399, 35398],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -218897,7 +218897,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 5,yOrigin: 27,
- bboxRight: 13, bboxBottom: 53, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16620, 16619, 14131, 14635, 13926, 16174, 16175, 16452, 16346, 17478, 19176, 20566, 33340, 21456],
+ bboxRight: 13, bboxBottom: 53, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16620, 16619, 14131, 14635, 13926, 16174, 16175, 16452, 16346, 17478, 19176, 20566, 33344, 21456],
 		Masks: [ 
 [	0x6A,0xFC,0x00,0xFF,0x00,0xFF,0x80,0xFF,0xE0,0xFF,0xF0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xF0,0xFF,0xE0,0xFF,0xC0,0xFF,0xC0,0xFF,0xE0,0xFF,0xE0,0xFF,0xF0,0xFF,
 	0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xE0,0xFF,0xC0,0xFF,0xC0,0xFF,0xC0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,
@@ -219134,7 +219134,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 5,yOrigin: 27,
- bboxRight: 13, bboxBottom: 53, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16613, 16612, 14120, 14613, 13894, 16157, 16158, 16451, 16327, 17430, 19170, 20482, 33318, 21429],
+ bboxRight: 13, bboxBottom: 53, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16613, 16612, 14120, 14613, 13894, 16157, 16158, 16451, 16327, 17430, 19170, 20482, 33322, 21429],
 		Masks: [ 
 [	0x6A,0x00,0x3C,0x00,0x3C,0x00,0xFC,0x01,0xFC,0x03,0xFC,0x07,0xFC,0x0F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,
@@ -219371,7 +219371,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32334, 20863, 32689, 20860, 32333, 20862, 32690, 20861, 35413, 35415, 35414, 35412],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32338, 20863, 32693, 20860, 32337, 20862, 32694, 20861, 35413, 35415, 35414, 35412],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -219579,7 +219579,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32455, 18342, 32456, 18339, 32454, 18340, 32457, 18341, 36220, 36223, 36222, 36221],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32459, 18342, 32460, 18339, 32458, 18340, 32461, 18341, 36220, 36223, 36222, 36221],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -221463,7 +221463,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25080],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25089],
 		Masks: [ 
 [	0x08,0x07,0xF0,0x1F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0x85,0xFF,0x00,0xFB,0x85,0xFF,0x08,0x7F,0xFF,0x7F,0xFF,0x3F,0xFF,0x1F,0xFE,0x0F,0x00,0xF8]
 ]
@@ -227318,7 +227318,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32691, 32695, 32696, 32693, 32692, 32694],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32695, 32699, 32700, 32697, 32696, 32698],
 		Masks: [ 
 [	0x9B,0xFF]
 ]
@@ -227446,7 +227446,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32703, 32699, 32701, 32698, 32702, 32697, 32704, 32700],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32707, 32703, 32705, 32702, 32706, 32701, 32708, 32704],
 		Masks: [ 
 [	0x02,0x1F,0xFF,0x3F,0x87,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x85,0xFF,0x00,0x3F,0x00,0xFF]
 ]
@@ -227600,7 +227600,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32708, 32705, 32710, 32712, 32707, 32706, 32711, 32709],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32712, 32709, 32714, 32716, 32711, 32710, 32715, 32713],
 		Masks: [ 
 [	0x89,0xFF,0x07,0x0F,0xF0,0x1F,0xF8,0x1F,0xF8,0x0F,0xF8,0x89,0xFF]
 ]
@@ -227754,7 +227754,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32716, 32714, 32713, 32715],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32720, 32718, 32717, 32719],
 		Masks: [ 
 [	0x9B,0xFF]
 ]
@@ -227856,7 +227856,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32717, 32718, 32719, 32720],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32721, 32722, 32723, 32724],
 		Masks: [ 
 [	0x9B,0xFF]
 ]
@@ -227958,7 +227958,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32725, 32726, 32723, 32721, 32722, 32724],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32729, 32730, 32727, 32725, 32726, 32728],
 		Masks: [ 
 [	0x9B,0xFF]
 ]
@@ -228086,7 +228086,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32731, 32729, 32733, 32727, 32732, 32730, 32734, 32728],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32735, 32733, 32737, 32731, 32736, 32734, 32738, 32732],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFC,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x00,0xFC]
 ]
@@ -230338,7 +230338,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32739, 32738, 32735, 33539, 33991, 34591, 35065, 35780, 36266, 35779, 35064, 34592, 33989, 33990, 32737, 32736],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32743, 32742, 32739, 33539, 33991, 34591, 35065, 35780, 36266, 35779, 35064, 34592, 33989, 33990, 32741, 32740],
 		Masks: [ 
 [	0x1E,0xFF,0xC0,0xFF,0xE0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xE0,0xFF,
 	0x00,0x80]
@@ -230597,7 +230597,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21800, 30742, 32458, 33489, 34315, 34572, 35032, 36225, 36224, 35033, 34573, 34314, 33488, 32459, 30743, 21799],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21800, 30751, 32462, 33489, 34315, 34572, 35032, 36225, 36224, 35033, 34573, 34314, 33488, 32463, 30752, 21799],
 		Masks: [ 
 [	0x1E,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x1F,
 	0x00,0xE0]
@@ -232591,7 +232591,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34273, 35965, 36041, 33397, 33540, 34272, 35966, 35964, 36680, 35066, 35962, 35963, 32740],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34273, 35965, 36041, 33397, 33540, 34272, 35966, 35964, 36680, 35066, 35962, 35963, 32744],
 		Masks: [ 
 [	0x14,0x7F,0xE0,0xFF,0xF8,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x7F,0x85,0xFF,0x03,0xFE,0xFF,0xFC,0xFF,0x00,0xF8]
 ]
@@ -232810,7 +232810,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34257, 35958, 36018, 33354, 33490, 34256, 35956, 35955, 36678, 35034, 34778, 35957, 32460],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34257, 35958, 36018, 33358, 33490, 34256, 35956, 35955, 36678, 35034, 34778, 35957, 32464],
 		Masks: [ 
 [	0x18,0x00,0xE0,0x1B,0xF8,0x1F,0xFE,0x1F,0xFE,0x3F,0xFF,0x3F,0xFF,0x3F,0xFE,0x3F,0xFE,0x3F,0xFE,0x1F,0xFE,0x3F,0xFF,0x7F,0xFF,0x7F,0x84,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -233028,7 +233028,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 2,
-		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34551, 35968, 36042, 32741, 35920, 34274, 33993, 35967, 36681, 35067, 34788],
+		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34551, 35968, 36042, 32745, 35920, 34274, 33993, 35967, 36681, 35067, 34788],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -233217,7 +233217,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 2,
-		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32462, 35959, 36019, 32461, 35918, 36926, 33952, 35960, 36679, 35035, 21801],
+		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32466, 35959, 36019, 32465, 35918, 36926, 33952, 35960, 36679, 35035, 21801],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -236532,7 +236532,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32742],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32746],
 		Masks: [ 
 [	0x1A,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xFC,0x3F,0xFC,0x3F,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -236657,7 +236657,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32743],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32747],
 		Masks: [ 
 [	0x1A,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xFC,0x3F,0xFC,0x3F,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -237622,7 +237622,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 7, bboxRight: 25, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 15863, 20273, 32744, 35931],
+		bboxLeft: 7, bboxRight: 25, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 15863, 20273, 32748, 35931],
 		Masks: [ 
 [	0x46,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,
 	0xFF,0xE0,0x3F,0xFF,0xC0,0x07,0xFC,0x00,0x07,0xFC,0x00,0x07,0xFE,0x00,0x03,0xFF,0x80,0x03,0xFF,0xC0,0x03,0xFF,0xC0,0x03,0xFF,0xC0,0x01,0xFF,0xC0,0x01,0xFF,0x80,
@@ -241636,7 +241636,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30583, 30577, 30578, 30581, 30576, 30575, 30574, 30582, 30580, 30579],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30592, 30586, 30587, 30590, 30585, 30584, 30583, 30591, 30589, 30588],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -242407,7 +242407,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25082, 25083, 31223, 25081],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25091, 25092, 31229, 25090],
 		Masks: [ 
 [	0x0A,0x07,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFF,0x7F,0x86,0xFF,0x0C,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xFC,0x1F,0xFC,0x1F,0x00,0xFC]
 ]
@@ -244641,7 +244641,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25084, 20274],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25093, 20274],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -247353,7 +247353,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33299, 34188, 34189, 34332, 34334, 34333, 33541, 30584, 25086, 31224, 21070, 25085],
+		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33303, 34188, 34189, 34332, 34334, 34333, 33541, 30593, 25095, 31230, 21070, 25094],
 		Masks: [ 
 [	0x18,0xFC,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFC,0x00,0x00]
 ]
@@ -247560,7 +247560,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21807, 32463, 21804, 30746, 32465, 30745, 21806, 32466, 21805, 30747, 32464, 30744],
+		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21807, 32467, 21804, 30755, 32469, 30754, 21806, 32470, 21805, 30756, 32468, 30753],
 		Masks: [ 
 [	0x18,0xFC,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x84,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFC,0x00,0x00]
 ]
@@ -247768,7 +247768,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 10,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32335, 33401, 33814, 34220, 33813, 33815, 33400, 33399, 32745, 32747, 32748, 32746],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32339, 33401, 33814, 34220, 33813, 33815, 33400, 33399, 32749, 32751, 32752, 32750],
 		Masks: [ 
 [	0x1C,0xCF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xCF,0x00,0x00]
 ]
@@ -247976,7 +247976,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 10,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21810, 32470, 21809, 30750, 32468, 30749, 21811, 32467, 21808, 30748, 32469, 30751],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21810, 32474, 21809, 30759, 32472, 30758, 21811, 32471, 21808, 30757, 32473, 30760],
 		Masks: [ 
 [	0x1C,0xCF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xCF,0x00,0x00]
 ]
@@ -248183,7 +248183,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 11,		bboxLeft: 6, bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34190, 34191, 34335, 34336, 34554, 34339, 34337, 34338, 33996, 32749, 32751, 32752, 32750, 33816, 33402, 31226, 21340, 21341, 21071, 25087, 31225, 33542, 34192],
+		xOrigin: 11,		bboxLeft: 6, bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34190, 34191, 34335, 34336, 34554, 34339, 34337, 34338, 33996, 32753, 32755, 32756, 32754, 33816, 33402, 31232, 21340, 21341, 21071, 25096, 31231, 33542, 34192],
 		Masks: [ 
 [	0x18,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x00,0x00]
 ]
@@ -248533,7 +248533,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 11,		bboxLeft: 6, bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21813, 32475, 21817, 30756, 32472, 30755, 21819, 32478, 21816, 30752, 32471, 30757, 21812, 32477, 21818, 30753, 32476, 30758, 21815, 32473, 21814, 30754, 32474],
+		xOrigin: 11,		bboxLeft: 6, bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21813, 32479, 21817, 30765, 32476, 30764, 21819, 32482, 21816, 30761, 32475, 30766, 21812, 32481, 21818, 30762, 32480, 30767, 21815, 32477, 21814, 30763, 32478],
 		Masks: [ 
 [	0x18,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x00,0x00]
 ]
@@ -248884,7 +248884,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 6,yOrigin: 10,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21073, 21072, 21074, 21342, 21343, 21459, 21460, 21457, 32225, 21519, 30661, 30665, 32258, 32224, 32223, 33300, 30663, 30664, 30662, 30660, 30585, 30666, 21458, 21075],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21073, 21072, 21074, 21342, 21343, 21459, 21460, 21457, 32231, 21519, 30670, 30674, 32264, 32230, 32229, 33304, 30672, 30673, 30671, 30669, 30594, 30675, 21458, 21075],
 		Masks: [ 
 [	0x1C,0xCF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xCF,0x00,0x00]
 ]
@@ -249248,7 +249248,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 6,yOrigin: 10,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21823, 32484, 21827, 30763, 32483, 30764, 21820, 32485, 21826, 30762, 32481, 30760, 21825, 32482, 21822, 30759, 32480, 30766, 21821, 32479, 21824, 30765, 32486, 30761],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 10, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21823, 32488, 21827, 30772, 32487, 30773, 21820, 32489, 21826, 30771, 32485, 30769, 21825, 32486, 21822, 30768, 32484, 30775, 21821, 32483, 21824, 30774, 32490, 30770],
 		Masks: [ 
 [	0x1C,0xCF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xCF,0x00,0x00]
 ]
@@ -249612,7 +249612,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 13,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 20, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21461, 21545, 21544, 30704, 33756, 33997],
+		bboxLeft: 5, bboxRight: 20, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21461, 21545, 21544, 30713, 33756, 33997],
 		Masks: [ 
 [	0x03,0x3F,0xC6,0xFF,0xF7,0x96,0xFF,0x03,0xF7,0x3F,0xC6,0x00,0x00,0x00]
 ]
@@ -249809,7 +249809,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20036, 20575, 20869, 20037, 20572, 20038, 21077, 21344, 20867, 20573, 20868, 20870, 21347, 21345, 21348, 20866, 20571, 21076, 30586, 21346, 20865, 20864, 20574],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20036, 20575, 20869, 20037, 20572, 20038, 21077, 21344, 20867, 20573, 20868, 20870, 21347, 21345, 21348, 20866, 20571, 21076, 30595, 21346, 20865, 20864, 20574],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -250160,7 +250160,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33406, 33405, 33408, 33403, 33404, 32336, 33410, 31227, 32337, 33407, 33409],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33406, 33405, 33408, 33403, 33404, 32340, 33410, 31233, 32341, 33407, 33409],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -250355,7 +250355,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 4,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21356, 21354, 30588, 30589, 30590, 30591, 30587, 21350, 21078, 21349, 21351, 20872, 20871, 20045, 20046, 20041, 20044, 20042, 20043, 20040, 20047, 20576, 20039, 21357, 21353, 21355, 21352, 25088, 31228, 32338, 33411],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21356, 21354, 30597, 30598, 30599, 30600, 30596, 21350, 21078, 21349, 21351, 20872, 20871, 20045, 20046, 20041, 20044, 20042, 20043, 20040, 20047, 20576, 20039, 21357, 21353, 21355, 21352, 25097, 31234, 32342, 33411],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -253024,7 +253024,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 10,
- bboxRight: 19, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33355],
+ bboxRight: 19, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33359],
 		Masks: [ 
 [	0x89,0x00,0x2A,0xF0,0x00,0x03,0xFC,0x00,0x07,0xFE,0x00,0x0F,0xFF,0x00,0x0F,0xFF,0x00,0x1F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x80,
 	0x1F,0xFF,0x80,0x0F,0xFF,0x00,0x07,0xFE,0x00,0x03,0xFC,0x00,0x00,0xF0,0x86,0x00]
@@ -253087,7 +253087,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32756, 31233, 25112, 31239, 31234, 31232, 31238, 31231, 32753, 31235, 25107, 32754, 31240, 25092, 31242, 25101, 31236, 31241, 31230, 25090, 25116, 25117, 31237, 31229, 32755, 25093, 25094, 25103, 25114, 25106, 25109, 25115, 25096, 25089, 25104, 25111, 25097, 25119, 25102, 25110, 25100, 25091, 25095, 25118, 25099, 32757, 25098, 25108, 25105, 25113],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32760, 31239, 25121, 31245, 31240, 31238, 31244, 31237, 32757, 31241, 25116, 32758, 31246, 25101, 31248, 25110, 31242, 31247, 31236, 25099, 25125, 25126, 31243, 31235, 32759, 25102, 25103, 25112, 25123, 25115, 25118, 25124, 25105, 25098, 25113, 25120, 25106, 25128, 25111, 25119, 25109, 25100, 25104, 25127, 25108, 32761, 25107, 25117, 25114, 25122],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -254486,7 +254486,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33412, 32344, 25129, 32342, 31244, 31251, 25127, 32339, 32340, 31243, 25143, 32341, 31247, 25167, 31254, 31249, 31253, 31255, 31250, 25139, 25137, 25122, 31252, 31248, 31246, 25140, 25141, 25132, 25169, 25151, 25168, 25152, 25170, 25157, 25131, 25159, 25128, 25162, 25120, 25155, 25148, 25150, 25130, 25158, 25147, 32758, 31245, 25156, 25121, 25136, 31256, 25163, 25126, 25124, 25145, 25161, 32345, 32343, 25138, 25144, 25142, 25153, 25164, 25160, 25166, 25134, 25146, 25135, 25165, 25123, 25154, 25133, 25125, 25149],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33412, 32348, 25138, 32346, 31250, 31257, 25136, 32343, 32344, 31249, 25152, 32345, 31253, 25176, 31260, 31255, 31259, 31261, 31256, 25148, 25146, 25131, 31258, 31254, 31252, 25149, 25150, 25141, 25178, 25160, 25177, 25161, 25179, 25166, 25140, 25168, 25137, 25171, 25129, 25164, 25157, 25159, 25139, 25167, 25156, 32762, 31251, 25165, 25130, 25145, 31262, 25172, 25135, 25133, 25154, 25170, 32349, 32347, 25147, 25153, 25151, 25162, 25173, 25169, 25175, 25143, 25155, 25144, 25174, 25132, 25163, 25142, 25134, 25158],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -255498,7 +255498,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21904, 21928, 21903, 21947, 21925, 21893, 21907, 21939, 21918, 21921, 21936, 21912, 21945, 21919, 21946, 21905, 21942, 21915, 21885, 21913, 21924, 21948, 21944, 21897, 21938, 21943, 21892, 21894, 21926, 21916, 21886, 21931, 21881, 21910, 21908, 21889, 21891, 21934, 21911, 21933, 21884, 21880, 21879, 21940, 21909, 21882, 21917, 21929, 21927, 21883, 30767, 21890, 21922, 21937, 21923, 21932, 32292, 32291, 21888, 21902, 21935, 21900, 21887, 21914, 21901, 21896, 21930, 21899, 21906, 21941, 21895, 21898, 21878, 21920],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21940, 21924, 21925, 21917, 21944, 21921, 21913, 21893, 21938, 21885, 21949, 21906, 21935, 21884, 21896, 21880, 21939, 21929, 21886, 21887, 21918, 21923, 21937, 21889, 21942, 21928, 21891, 21903, 21881, 21912, 21894, 21900, 21920, 21888, 21908, 21890, 21901, 21879, 21919, 21910, 21915, 21882, 21947, 21916, 21931, 21950, 21948, 21897, 21936, 21899, 21943, 21898, 21905, 21909, 21922, 21904, 21902, 21933, 21946, 21907, 21945, 21914, 21941, 21930, 21932, 21883, 21878, 21926, 21927, 21911, 21951, 21934, 21895, 21892],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -256509,7 +256509,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31264, 31259, 25190, 31258, 31257, 25207, 25206, 31261, 31263, 25200, 25179, 31262, 25210, 25175, 25188, 25180, 25199, 25208, 25178, 25185, 25201, 25173, 25182, 25177, 25194, 25174, 25209, 25203, 25191, 25205, 25192, 25197, 25202, 25196, 25171, 25204, 25211, 25195, 25186, 25184, 25172, 25189, 25176, 25193, 31260, 25212, 25198, 25181, 25187, 25183],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31270, 31265, 25199, 31264, 31263, 25216, 25215, 31267, 31269, 25209, 25188, 31268, 25219, 25184, 25197, 25189, 25208, 25217, 25187, 25194, 25210, 25182, 25191, 25186, 25203, 25183, 25218, 25212, 25200, 25214, 25201, 25206, 25211, 25205, 25180, 25213, 25220, 25204, 25195, 25193, 25181, 25198, 25185, 25202, 31266, 25221, 25207, 25190, 25196, 25192],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -257208,7 +257208,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33543, 31271, 31265, 25225, 32765, 31273, 25240, 31270, 32761, 31266, 31268, 31269, 32764, 25232, 31267, 25230, 32763, 32759, 32760, 25233, 25215, 25216, 31274, 31272, 32762, 25222, 25220, 25226, 25214, 25221, 25237, 25227, 25235, 25231, 25228, 25243, 25241, 25213, 25242, 25219, 25238, 25229, 25217, 25224, 25218, 33544, 25234, 25223, 25236, 25239],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33543, 31277, 31271, 25234, 32769, 31279, 25249, 31276, 32765, 31272, 31274, 31275, 32768, 25241, 31273, 25239, 32767, 32763, 32764, 25242, 25224, 25225, 31280, 31278, 32766, 25231, 25229, 25235, 25223, 25230, 25246, 25236, 25244, 25240, 25237, 25252, 25250, 25222, 25251, 25228, 25247, 25238, 25226, 25233, 25227, 33544, 25243, 25232, 25245, 25248],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -257908,7 +257908,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21977, 21950, 21963, 21968, 21969, 21972, 21995, 21984, 21992, 21989, 21964, 21973, 21985, 21961, 21983, 21954, 21997, 21957, 21959, 21965, 21962, 21953, 21949, 21978, 21988, 21994, 21958, 21975, 21956, 21991, 21952, 21951, 21996, 21970, 21998, 21986, 21987, 21967, 21974, 21993, 21955, 21990, 21981, 21979, 21976, 21960, 21971, 21966, 21980, 21982],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21980, 21953, 21966, 21971, 21972, 21975, 21998, 21987, 21995, 21992, 21967, 21976, 21988, 21964, 21986, 21957, 22000, 21960, 21962, 21968, 21965, 21956, 21952, 21981, 21991, 21997, 21961, 21978, 21959, 21994, 21955, 21954, 21999, 21973, 22001, 21989, 21990, 21970, 21977, 21996, 21958, 21993, 21984, 21982, 21979, 21963, 21974, 21969, 21983, 21985],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -258606,7 +258606,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 32767, 31283, 31279, 25270, 31280, 31285, 25252, 31286, 31282, 31275, 25247, 31284, 31277, 25265, 31281, 25260, 31276, 31287, 32768, 25248, 25261, 25244, 31288, 31278, 25267, 25276, 25246, 25274, 25269, 25275, 25264, 25249, 25259, 25273, 25254, 25257, 25271, 25251, 25262, 25266, 25256, 25258, 25253, 25255, 25272, 32766, 25268, 25250, 25263, 25245],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 32771, 31289, 31285, 25279, 31286, 31291, 25261, 31292, 31288, 31281, 25256, 31290, 31283, 25274, 31287, 25269, 31282, 31293, 32772, 25257, 25270, 25253, 31294, 31284, 25276, 25285, 25255, 25283, 25278, 25284, 25273, 25258, 25268, 25282, 25263, 25266, 25280, 25260, 25271, 25275, 25265, 25267, 25262, 25264, 25281, 32770, 25277, 25259, 25272, 25254],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -259301,7 +259301,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32769, 31299, 31294, 25298, 31298, 31293, 25282, 31290, 31296, 31297, 25299, 31302, 31292, 25296, 31300, 25291, 31291, 31289, 32770, 25301, 25278, 25306, 31301, 31295, 25286, 25280, 25307, 25303, 25302, 25288, 25305, 25309, 25279, 25284, 25290, 25281, 25304, 25292, 25295, 25300, 25297, 25308, 25283, 25294, 25277, 32771, 25285, 25287, 25289, 25293],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32773, 31305, 31300, 25307, 31304, 31299, 25291, 31296, 31302, 31303, 25308, 31308, 31298, 25305, 31306, 25300, 31297, 31295, 32774, 25310, 25287, 25315, 31307, 31301, 25295, 25289, 25316, 25312, 25311, 25297, 25314, 25318, 25288, 25293, 25299, 25290, 25313, 25301, 25304, 25309, 25306, 25317, 25292, 25303, 25286, 32775, 25294, 25296, 25298, 25302],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -260001,7 +260001,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22002, 22022, 22014, 22046, 22044, 22000, 22035, 22018, 22006, 22041, 22020, 22032, 22015, 22012, 22004, 22003, 22036, 22021, 22016, 22034, 22017, 22013, 22009, 22039, 22024, 22029, 22042, 22047, 22011, 22038, 22031, 22010, 22025, 22007, 22037, 22033, 22008, 22040, 22030, 22027, 22045, 22005, 22048, 22023, 22019, 22026, 22028, 22043, 21999, 22001],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22005, 22025, 22017, 22049, 22047, 22003, 22038, 22021, 22009, 22044, 22023, 22035, 22018, 22015, 22007, 22006, 22039, 22024, 22019, 22037, 22020, 22016, 22012, 22042, 22027, 22032, 22045, 22050, 22014, 22041, 22034, 22013, 22028, 22010, 22040, 22036, 22011, 22043, 22033, 22030, 22048, 22008, 22051, 22026, 22022, 22029, 22031, 22046, 22002, 22004],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -260700,7 +260700,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32772, 25317, 25341, 25332, 25331, 25342, 25348, 31304, 33413, 31307, 25311, 32346, 25347, 25329, 25333, 25344, 31306, 31309, 31308, 25335, 25318, 25315, 25321, 31303, 25325, 25339, 25327, 25328, 25313, 25310, 25322, 25312, 25323, 25340, 25346, 25336, 25349, 25338, 25345, 25330, 25319, 25316, 25343, 25320, 31305, 25314, 25324, 25337, 25326, 25334],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32776, 25326, 25350, 25341, 25340, 25351, 25357, 31310, 33413, 31313, 25320, 32350, 25356, 25338, 25342, 25353, 31312, 31315, 31314, 25344, 25327, 25324, 25330, 31309, 25334, 25348, 25336, 25337, 25322, 25319, 25331, 25321, 25332, 25349, 25355, 25345, 25358, 25347, 25354, 25339, 25328, 25325, 25352, 25329, 31311, 25323, 25333, 25346, 25335, 25343],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -261399,7 +261399,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32773, 25383, 25388, 25379, 25369, 25354, 25381, 31316, 33414, 31313, 25371, 32347, 25386, 25375, 25352, 25387, 31312, 31315, 31310, 25361, 25389, 25368, 25363, 31311, 25362, 25384, 25366, 25355, 25380, 25372, 25353, 25376, 25382, 25351, 25377, 25360, 25367, 25356, 25364, 25365, 25357, 25385, 25358, 25350, 31314, 25370, 25359, 25378, 25374, 25373],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32777, 25392, 25397, 25388, 25378, 25363, 25390, 31322, 33414, 31319, 25380, 32351, 25395, 25384, 25361, 25396, 31318, 31321, 31316, 25370, 25398, 25377, 25372, 31317, 25371, 25393, 25375, 25364, 25389, 25381, 25362, 25385, 25391, 25360, 25386, 25369, 25376, 25365, 25373, 25374, 25366, 25394, 25367, 25359, 31320, 25379, 25368, 25387, 25383, 25382],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -262099,7 +262099,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22082, 22075, 22068, 22081, 22064, 22054, 22078, 22094, 22052, 22097, 22096, 22056, 22058, 22073, 22071, 22067, 22066, 22077, 22090, 22049, 22093, 22085, 22060, 22061, 22055, 22051, 22062, 22092, 22057, 22074, 22091, 22072, 22079, 22086, 22065, 22070, 22063, 22088, 22098, 22069, 22053, 22059, 22084, 22050, 22080, 22076, 22095, 22083, 22087, 22089],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22085, 22078, 22071, 22084, 22067, 22057, 22081, 22097, 22055, 22100, 22099, 22059, 22061, 22076, 22074, 22070, 22069, 22080, 22093, 22052, 22096, 22088, 22063, 22064, 22058, 22054, 22065, 22095, 22060, 22077, 22094, 22075, 22082, 22089, 22068, 22073, 22066, 22091, 22101, 22072, 22056, 22062, 22087, 22053, 22083, 22079, 22098, 22086, 22090, 22092],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -262798,7 +262798,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25444, 25390, 25457, 31317, 25411, 25413, 25446, 25391, 25456, 25404, 25396, 25445, 25432, 25443, 25402, 25434, 25450, 25451, 25405, 25423, 25439, 25422, 25447, 25452, 25426, 25400, 25392, 25431, 25442, 25427, 25441, 25409, 25419, 25429, 25407, 25425, 25394, 25455, 25418, 25454, 25435, 25415, 25410, 25436, 31319, 25417, 25414, 25453, 25403, 25408, 31320, 31318, 25433, 25437, 25412, 25401, 33415, 33416, 25398, 25399, 25438, 25420, 25428, 25395, 25406, 25448, 25440, 25421, 25397, 25430, 25449, 25393, 25424, 25416],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25453, 25399, 25466, 31323, 25420, 25422, 25455, 25400, 25465, 25413, 25405, 25454, 25441, 25452, 25411, 25443, 25459, 25460, 25414, 25432, 25448, 25431, 25456, 25461, 25435, 25409, 25401, 25440, 25451, 25436, 25450, 25418, 25428, 25438, 25416, 25434, 25403, 25464, 25427, 25463, 25444, 25424, 25419, 25445, 31325, 25426, 25423, 25462, 25412, 25417, 31326, 31324, 25442, 25446, 25421, 25410, 33415, 33416, 25407, 25408, 25447, 25429, 25437, 25404, 25415, 25457, 25449, 25430, 25406, 25439, 25458, 25402, 25433, 25425],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -263810,7 +263810,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22145, 22148, 22129, 22167, 22139, 22140, 22120, 22156, 22104, 22160, 22137, 22110, 22101, 22141, 22146, 22119, 22151, 22132, 22111, 22115, 22158, 22168, 22159, 22135, 22113, 22127, 22131, 22112, 22136, 22099, 22142, 22117, 22102, 22150, 22116, 22103, 22100, 22166, 22128, 22130, 22122, 22162, 22106, 22161, 22123, 22124, 22143, 22126, 22109, 22144, 30769, 30768, 22154, 22114, 22149, 22107, 33356, 33357, 22105, 22121, 22118, 22152, 22165, 22155, 22134, 22108, 22164, 22147, 22157, 22163, 22153, 22138, 22133, 22125],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22130, 22112, 22154, 22139, 22102, 22123, 22109, 22172, 22138, 22145, 22116, 22144, 22171, 22175, 22136, 22159, 22157, 22137, 22127, 22125, 22103, 22115, 22167, 22147, 22161, 22135, 22122, 22126, 22118, 22155, 22163, 22120, 22174, 22170, 22114, 22160, 22140, 22141, 22119, 22158, 22110, 22153, 22129, 22124, 22143, 22134, 22128, 22156, 22132, 22165, 22149, 22168, 22131, 22105, 22142, 22162, 22169, 22107, 22106, 22117, 22111, 22173, 22164, 22113, 22104, 22151, 22133, 22121, 22148, 22108, 22152, 22166, 22146, 22150],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -264821,7 +264821,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32774, 25491, 25466, 25462, 31325, 25494, 25499, 31324, 31326, 25480, 25487, 31330, 31329, 25459, 31323, 25469, 31331, 31327, 31321, 25502, 25485, 25482, 31332, 31328, 31322, 25500, 25512, 25478, 25505, 25509, 25506, 25495, 25458, 25507, 25460, 25508, 25477, 25475, 25481, 25501, 25473, 25467, 25476, 25489, 25472, 32775, 25488, 25511, 25497, 25479, 25461, 25510, 25504, 25513, 25468, 25483, 33417, 33418, 25474, 25515, 25471, 25493, 25503, 25465, 25498, 25486, 25490, 25496, 25463, 25470, 25464, 25484, 25514, 25492],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32778, 25500, 25475, 25471, 31331, 25503, 25508, 31330, 31332, 25489, 25496, 31336, 31335, 25468, 31329, 25478, 31337, 31333, 31327, 25511, 25494, 25491, 31338, 31334, 31328, 25509, 25521, 25487, 25514, 25518, 25515, 25504, 25467, 25516, 25469, 25517, 25486, 25484, 25490, 25510, 25482, 25476, 25485, 25498, 25481, 32779, 25497, 25520, 25506, 25488, 25470, 25519, 25513, 25522, 25477, 25492, 33417, 33418, 25483, 25524, 25480, 25502, 25512, 25474, 25507, 25495, 25499, 25505, 25472, 25479, 25473, 25493, 25523, 25501],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -265833,7 +265833,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22222, 22200, 22204, 22173, 22198, 22216, 22213, 22172, 22197, 22230, 22210, 22211, 22220, 22194, 22202, 22195, 22182, 22207, 22237, 22203, 22189, 22171, 22191, 22232, 22185, 22181, 22174, 22227, 22226, 22228, 22231, 22184, 22201, 22236, 22234, 22190, 22235, 22180, 22238, 22205, 22193, 22206, 22176, 22188, 22199, 22209, 22233, 22170, 22215, 22196, 22224, 22221, 22225, 22214, 22169, 22208, 33358, 33359, 22229, 22187, 22177, 22218, 22212, 22223, 22186, 22175, 22217, 22183, 22178, 22240, 22219, 22179, 22239, 22192],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22192, 22229, 22212, 22182, 22200, 22231, 22239, 22191, 22201, 22245, 22221, 22232, 22246, 22223, 22181, 22225, 22238, 22224, 22209, 22249, 22193, 22198, 22184, 22203, 22177, 22213, 22226, 22204, 22194, 22205, 22178, 22189, 22220, 22176, 22247, 22210, 22243, 22233, 22187, 22188, 22179, 22207, 22185, 22183, 22227, 22222, 22240, 22234, 22219, 22215, 22237, 22236, 22202, 22197, 22196, 22195, 22241, 22199, 22228, 22211, 22230, 22186, 22214, 22248, 22180, 22208, 22244, 22190, 22218, 22242, 22206, 22216, 22235, 22217],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -266844,7 +266844,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31335, 25582, 25554, 25523, 31333, 25569, 25526, 25566, 25560, 25564, 25556, 25519, 25578, 25548, 25570, 25581, 25536, 25516, 25553, 25542, 25558, 25573, 25559, 25534, 25584, 25567, 25525, 25521, 25583, 25561, 25535, 25539, 25557, 25547, 25546, 25574, 25520, 25540, 25586, 25532, 25522, 25568, 25549, 25571, 25543, 25552, 31334, 25555, 25577, 25576, 25563, 25575, 25565, 25528, 25524, 25530, 25572, 25527, 25541, 25551, 25580, 25585, 25538, 25579, 25529, 25518, 25533, 25531, 25550, 25544, 25545, 25562, 25517, 25537],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31341, 25591, 25563, 25532, 31339, 25578, 25535, 25575, 25569, 25573, 25565, 25528, 25587, 25557, 25579, 25590, 25545, 25525, 25562, 25551, 25567, 25582, 25568, 25543, 25593, 25576, 25534, 25530, 25592, 25570, 25544, 25548, 25566, 25556, 25555, 25583, 25529, 25549, 25595, 25541, 25531, 25577, 25558, 25580, 25552, 25561, 31340, 25564, 25586, 25585, 25572, 25584, 25574, 25537, 25533, 25539, 25581, 25536, 25550, 25560, 25589, 25594, 25547, 25588, 25538, 25527, 25542, 25540, 25559, 25553, 25554, 25571, 25526, 25546],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -267856,7 +267856,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22268, 22280, 22302, 22270, 22292, 22263, 22286, 22294, 22273, 22282, 22277, 22264, 22287, 22299, 22261, 22288, 22293, 22256, 22259, 22296, 22310, 22309, 22266, 22247, 22274, 22251, 22269, 22257, 22242, 22241, 22254, 22275, 22276, 22301, 22295, 22291, 22265, 22312, 22267, 22284, 22285, 22298, 22303, 22313, 22278, 32487, 22245, 22246, 22244, 22271, 22272, 22290, 22307, 22262, 22304, 22253, 22279, 22308, 22281, 22255, 22250, 22249, 22305, 22311, 22283, 22289, 22297, 22300, 22243, 22306, 22248, 22260, 22252, 22258],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22273, 22312, 22276, 22270, 22294, 22300, 22306, 22317, 22290, 22272, 22253, 22320, 22281, 22307, 22287, 22254, 22265, 22282, 22260, 22289, 22252, 22310, 22279, 22309, 22315, 22305, 22293, 22261, 22264, 22291, 22304, 22285, 22314, 22278, 22274, 22280, 22255, 22258, 22288, 22269, 22292, 22316, 22318, 22250, 22286, 32491, 22301, 22295, 22284, 22262, 22283, 22298, 22271, 22251, 22256, 22277, 22303, 22311, 22322, 22268, 22302, 22275, 22308, 22299, 22321, 22296, 22297, 22313, 22257, 22266, 22319, 22267, 22263, 22259],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -268867,7 +268867,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25640, 25588, 25616, 25605, 25627, 25656, 25609, 25648, 25593, 25597, 25633, 25642, 25636, 25624, 25612, 25658, 25643, 25613, 25622, 25641, 25628, 25647, 25649, 25646, 25657, 25596, 25655, 25600, 25630, 25626, 25654, 25653, 25599, 25652, 25619, 25623, 25610, 25590, 25634, 25595, 25620, 25598, 25637, 25607, 25621, 25587, 25601, 25645, 25632, 25606, 25629, 25617, 25591, 25602, 25592, 25608, 25618, 25614, 25611, 25589, 25651, 25594, 25638, 25604, 25644, 25650, 25603, 25635, 25625, 25615, 25639, 25631],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25649, 25597, 25625, 25614, 25636, 25665, 25618, 25657, 25602, 25606, 25642, 25651, 25645, 25633, 25621, 25667, 25652, 25622, 25631, 25650, 25637, 25656, 25658, 25655, 25666, 25605, 25664, 25609, 25639, 25635, 25663, 25662, 25608, 25661, 25628, 25632, 25619, 25599, 25643, 25604, 25629, 25607, 25646, 25616, 25630, 25596, 25610, 25654, 25641, 25615, 25638, 25626, 25600, 25611, 25601, 25617, 25627, 25623, 25620, 25598, 25660, 25603, 25647, 25613, 25653, 25659, 25612, 25644, 25634, 25624, 25648, 25640],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -269853,7 +269853,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22315, 22328, 22346, 22357, 22344, 22384, 22349, 22370, 22338, 22353, 22333, 22369, 22352, 22347, 22380, 22327, 22334, 22318, 22341, 22325, 22378, 22324, 22365, 22340, 22319, 22374, 22332, 22367, 22358, 22330, 22348, 22351, 22372, 22379, 22354, 22376, 22331, 22373, 22381, 22314, 22375, 22322, 22339, 22321, 22345, 22382, 22320, 22363, 22317, 22355, 22335, 22368, 22350, 22342, 22371, 22364, 22360, 22385, 22366, 22326, 22343, 22359, 22356, 22362, 22383, 22329, 22336, 22361, 22323, 22337, 22377, 22316],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22384, 22353, 22350, 22355, 22383, 22366, 22333, 22329, 22386, 22326, 22323, 22331, 22345, 22338, 22347, 22376, 22330, 22370, 22394, 22378, 22358, 22340, 22381, 22337, 22324, 22393, 22351, 22391, 22332, 22389, 22387, 22388, 22365, 22373, 22392, 22327, 22385, 22371, 22369, 22372, 22359, 22342, 22363, 22349, 22334, 22344, 22346, 22357, 22348, 22379, 22325, 22375, 22339, 22374, 22361, 22377, 22341, 22343, 22352, 22382, 22356, 22328, 22360, 22390, 22354, 22335, 22362, 22364, 22336, 22367, 22368, 22380],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -270838,7 +270838,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33546, 25674, 25672, 25666, 33419, 25665, 25677, 32348, 33817, 25670, 25659, 32349, 32777, 25685, 31337, 25663, 32776, 32778, 32779, 25669, 25664, 25679, 31338, 31342, 31339, 31336, 31340, 31341, 25690, 25681, 25660, 25687, 25662, 25686, 25689, 25661, 25678, 25671, 25680, 25676, 25691, 25668, 25688, 25673, 25675, 33545, 25682, 25683, 25684, 25667],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33546, 25683, 25681, 25675, 33419, 25674, 25686, 32352, 33817, 25679, 25668, 32353, 32781, 25694, 31343, 25672, 32780, 32782, 32783, 25678, 25673, 25688, 31344, 31348, 31345, 31342, 31346, 31347, 25699, 25690, 25669, 25696, 25671, 25695, 25698, 25670, 25687, 25680, 25689, 25685, 25700, 25677, 25697, 25682, 25684, 33545, 25691, 25692, 25693, 25676],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -271537,7 +271537,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33548, 25711, 25703, 25710, 33420, 25713, 25707, 32351, 33818, 25701, 25715, 32350, 32780, 25699, 31345, 25704, 32782, 32783, 32781, 25698, 25723, 25718, 31343, 31347, 31348, 31344, 31349, 31346, 25695, 25709, 25705, 25716, 25700, 25721, 25693, 25697, 25692, 25696, 25722, 25714, 25702, 25717, 25720, 25724, 25706, 33547, 25719, 25708, 25712, 25694],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33548, 25720, 25712, 25719, 33420, 25722, 25716, 32355, 33818, 25710, 25724, 32354, 32784, 25708, 31351, 25713, 32786, 32787, 32785, 25707, 25732, 25727, 31349, 31353, 31354, 31350, 31355, 31352, 25704, 25718, 25714, 25725, 25709, 25730, 25702, 25706, 25701, 25705, 25731, 25723, 25711, 25726, 25729, 25733, 25715, 33547, 25728, 25717, 25721, 25703],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -272237,7 +272237,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22414, 22392, 22432, 22408, 22391, 22407, 22397, 22410, 22419, 22402, 22426, 22386, 22431, 22399, 22417, 22428, 22425, 22401, 22394, 22413, 22398, 22405, 22406, 22390, 22420, 22418, 22421, 22416, 22395, 22427, 22393, 22412, 22411, 22387, 22409, 22396, 22433, 22434, 22430, 22422, 22403, 22400, 22415, 22423, 22388, 22404, 22429, 22435, 22424, 22389],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22423, 22401, 22441, 22417, 22400, 22416, 22406, 22419, 22428, 22411, 22435, 22395, 22440, 22408, 22426, 22437, 22434, 22410, 22403, 22422, 22407, 22414, 22415, 22399, 22429, 22427, 22430, 22425, 22404, 22436, 22402, 22421, 22420, 22396, 22418, 22405, 22442, 22443, 22439, 22431, 22412, 22409, 22424, 22432, 22397, 22413, 22438, 22444, 22433, 22398],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -272936,7 +272936,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25772, 25728, 25734, 25776, 25731, 25770, 25737, 25757, 25778, 25761, 25733, 25773, 25759, 25738, 25744, 25732, 25751, 25727, 25725, 25769, 25762, 25750, 25766, 25726, 25777, 25747, 25760, 25741, 25756, 25748, 25767, 25771, 25752, 25774, 25743, 25739, 25749, 25742, 25736, 25764, 25775, 25763, 25758, 25765, 25729, 33549, 25730, 25745, 25735, 25755, 25753, 25779, 25746, 25754, 25740, 25768],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25781, 25737, 25743, 25785, 25740, 25779, 25746, 25766, 25787, 25770, 25742, 25782, 25768, 25747, 25753, 25741, 25760, 25736, 25734, 25778, 25771, 25759, 25775, 25735, 25786, 25756, 25769, 25750, 25765, 25757, 25776, 25780, 25761, 25783, 25752, 25748, 25758, 25751, 25745, 25773, 25784, 25772, 25767, 25774, 25738, 33549, 25739, 25754, 25744, 25764, 25762, 25788, 25755, 25763, 25749, 25777],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -273714,7 +273714,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22441, 22450, 22443, 22487, 22474, 22442, 22469, 22470, 22446, 22448, 22457, 22449, 22465, 22467, 22471, 22444, 22460, 22491, 22468, 22438, 22462, 22452, 22473, 22445, 22456, 22440, 22475, 22459, 22466, 22451, 22483, 22439, 22437, 22481, 22453, 22454, 22480, 22485, 22436, 22472, 22464, 22479, 22482, 22478, 22447, 22461, 22489, 22476, 22484, 22477, 22455, 22463, 22458, 22486, 22488, 22490],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22450, 22459, 22452, 22496, 22483, 22451, 22478, 22479, 22455, 22457, 22466, 22458, 22474, 22476, 22480, 22453, 22469, 22500, 22477, 22447, 22471, 22461, 22482, 22454, 22465, 22449, 22484, 22468, 22475, 22460, 22492, 22448, 22446, 22490, 22462, 22463, 22489, 22494, 22445, 22481, 22473, 22488, 22491, 22487, 22456, 22470, 22498, 22485, 22493, 22486, 22464, 22472, 22467, 22495, 22497, 22499],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -274491,7 +274491,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25825, 25785, 25786, 25826, 25792, 25809, 25784, 25791, 25827, 25821, 25808, 25824, 25823, 25801, 25807, 25782, 25802, 25822, 25819, 25800, 25812, 25781, 25790, 25793, 25818, 25828, 25817, 25804, 25794, 25797, 25799, 25814, 25806, 25811, 25810, 25798, 25805, 25796, 25780, 25783, 25803, 25788, 25820, 25795, 25787, 25829, 25816, 25789, 25813, 25815],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25834, 25794, 25795, 25835, 25801, 25818, 25793, 25800, 25836, 25830, 25817, 25833, 25832, 25810, 25816, 25791, 25811, 25831, 25828, 25809, 25821, 25790, 25799, 25802, 25827, 25837, 25826, 25813, 25803, 25806, 25808, 25823, 25815, 25820, 25819, 25807, 25814, 25805, 25789, 25792, 25812, 25797, 25829, 25804, 25796, 25838, 25825, 25798, 25822, 25824],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -275191,7 +275191,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22508, 22506, 22540, 22522, 22536, 22528, 22503, 22498, 22535, 22493, 22504, 22519, 22518, 22507, 22530, 22539, 22517, 22516, 22527, 22525, 22502, 22514, 22509, 22538, 22499, 22495, 22515, 22497, 22529, 22492, 22532, 22534, 22523, 22513, 22524, 22521, 22510, 22501, 22541, 22511, 22531, 22533, 22494, 22520, 22505, 22496, 22537, 22526, 22512, 22500],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22517, 22515, 22549, 22531, 22545, 22537, 22512, 22507, 22544, 22502, 22513, 22528, 22527, 22516, 22539, 22548, 22526, 22525, 22536, 22534, 22511, 22523, 22518, 22547, 22508, 22504, 22524, 22506, 22538, 22501, 22541, 22543, 22532, 22522, 22533, 22530, 22519, 22510, 22550, 22520, 22540, 22542, 22503, 22529, 22514, 22505, 22546, 22535, 22521, 22509],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -275890,7 +275890,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25851, 25861, 25867, 25843, 25833, 25842, 25860, 25841, 25845, 25877, 25849, 25837, 25858, 25865, 25863, 25875, 25853, 25831, 25870, 25830, 25876, 25840, 25857, 25834, 25878, 25844, 25848, 25832, 25836, 25838, 25856, 25852, 25859, 25873, 25846, 25847, 25854, 25850, 25835, 25871, 25868, 25855, 25866, 25879, 25872, 25869, 25862, 25874, 25864, 25839],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 25860, 25870, 25876, 25852, 25842, 25851, 25869, 25850, 25854, 25886, 25858, 25846, 25867, 25874, 25872, 25884, 25862, 25840, 25879, 25839, 25885, 25849, 25866, 25843, 25887, 25853, 25857, 25841, 25845, 25847, 25865, 25861, 25868, 25882, 25855, 25856, 25863, 25859, 25844, 25880, 25877, 25864, 25875, 25888, 25881, 25878, 25871, 25883, 25873, 25848],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -276590,7 +276590,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22563, 22548, 22555, 22572, 22573, 22567, 22559, 22587, 22582, 22543, 22583, 22568, 22544, 22547, 22590, 22588, 22564, 22571, 22576, 22554, 22578, 22570, 22556, 22591, 22546, 22551, 22550, 22552, 22584, 22553, 22575, 22569, 22586, 22577, 22542, 22579, 22561, 22545, 22562, 22549, 22558, 22580, 22585, 22574, 22560, 22581, 22557, 22589, 22565, 22566],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22572, 22557, 22564, 22581, 22582, 22576, 22568, 22596, 22591, 22552, 22592, 22577, 22553, 22556, 22599, 22597, 22573, 22580, 22585, 22563, 22587, 22579, 22565, 22600, 22555, 22560, 22559, 22561, 22593, 22562, 22584, 22578, 22595, 22586, 22551, 22588, 22570, 22554, 22571, 22558, 22567, 22589, 22594, 22583, 22569, 22590, 22566, 22598, 22574, 22575],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -277289,7 +277289,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33551, 32792, 31353, 25908, 32789, 32790, 25904, 31354, 32784, 32788, 25898, 31352, 32791, 25892, 31351, 25896, 32785, 32787, 32786, 25895, 25894, 25881, 31350, 31355, 25903, 25912, 25886, 25906, 25909, 25907, 25899, 25901, 25902, 25905, 25884, 25891, 25911, 25888, 25900, 25880, 25893, 25910, 25883, 25897, 25882, 33550, 25885, 25889, 25890, 25887],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33551, 32796, 31359, 25917, 32793, 32794, 25913, 31360, 32788, 32792, 25907, 31358, 32795, 25901, 31357, 25905, 32789, 32791, 32790, 25904, 25903, 25890, 31356, 31361, 25912, 25921, 25895, 25915, 25918, 25916, 25908, 25910, 25911, 25914, 25893, 25900, 25920, 25897, 25909, 25889, 25902, 25919, 25892, 25906, 25891, 33550, 25894, 25898, 25899, 25896],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -277988,7 +277988,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33552, 32795, 31358, 25933, 32797, 32800, 25944, 31357, 32798, 32794, 25925, 31359, 32799, 25937, 31360, 25914, 32801, 32796, 32793, 25920, 25916, 25934, 31361, 31356, 25922, 25935, 25941, 25930, 25921, 25931, 25927, 25923, 25928, 25913, 25939, 25919, 25918, 25917, 25924, 25936, 25945, 25915, 25938, 25929, 25932, 33553, 25940, 25942, 25943, 25926],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33552, 32799, 31364, 25942, 32801, 32804, 25953, 31363, 32802, 32798, 25934, 31365, 32803, 25946, 31366, 25923, 32805, 32800, 32797, 25929, 25925, 25943, 31367, 31362, 25931, 25944, 25950, 25939, 25930, 25940, 25936, 25932, 25937, 25922, 25948, 25928, 25927, 25926, 25933, 25945, 25954, 25924, 25947, 25938, 25941, 33553, 25949, 25951, 25952, 25935],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -278688,7 +278688,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22609, 22598, 22604, 22634, 22636, 22602, 22622, 22610, 22594, 22637, 22629, 22615, 22608, 22619, 22641, 22616, 22613, 22592, 22623, 22627, 22626, 22605, 22617, 22621, 22624, 22599, 22640, 22612, 22611, 22593, 22596, 22631, 22606, 22639, 22618, 22597, 22603, 22595, 22638, 22620, 22600, 22601, 22628, 22632, 22635, 22633, 22625, 22607, 22630, 22614],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22618, 22607, 22613, 22643, 22645, 22611, 22631, 22619, 22603, 22646, 22638, 22624, 22617, 22628, 22650, 22625, 22622, 22601, 22632, 22636, 22635, 22614, 22626, 22630, 22633, 22608, 22649, 22621, 22620, 22602, 22605, 22640, 22615, 22648, 22627, 22606, 22612, 22604, 22647, 22629, 22609, 22610, 22637, 22641, 22644, 22642, 22634, 22616, 22639, 22623],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -279387,7 +279387,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33555, 25950, 25956, 25954, 33422, 25967, 25961, 31366, 32805, 25951, 25947, 33421, 32806, 25966, 31362, 25964, 32803, 31363, 32802, 25965, 25969, 25981, 31364, 31365, 32804, 25952, 25978, 25970, 25968, 25946, 25958, 25979, 25972, 25971, 25975, 25973, 25948, 25949, 25962, 25976, 25963, 25955, 25980, 25957, 25953, 33554, 25977, 25959, 25960, 25974],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33555, 25959, 25965, 25963, 33422, 25976, 25970, 31372, 32809, 25960, 25956, 33421, 32810, 25975, 31368, 25973, 32807, 31369, 32806, 25974, 25978, 25990, 31370, 31371, 32808, 25961, 25987, 25979, 25977, 25955, 25967, 25988, 25981, 25980, 25984, 25982, 25957, 25958, 25971, 25985, 25972, 25964, 25989, 25966, 25962, 33554, 25986, 25968, 25969, 25983],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -280086,7 +280086,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32808, 26013, 25988, 26002, 31367, 26001, 31374, 31373, 32809, 26008, 31372, 31376, 31369, 26004, 31371, 26010, 32807, 31375, 32815, 25989, 26009, 25996, 31370, 31368, 32813, 26015, 25982, 31377, 25993, 26014, 25999, 26011, 26000, 26007, 26012, 25995, 25992, 25985, 25986, 25991, 25984, 26006, 25994, 25987, 26003, 32812, 25990, 25983, 26016, 26005, 25998, 26017, 32814, 32810, 32811, 25997],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32812, 26022, 25997, 26011, 31373, 26010, 31380, 31379, 32813, 26017, 31378, 31382, 31375, 26013, 31377, 26019, 32811, 31381, 32819, 25998, 26018, 26005, 31376, 31374, 32817, 26024, 25991, 31383, 26002, 26023, 26008, 26020, 26009, 26016, 26021, 26004, 26001, 25994, 25995, 26000, 25993, 26015, 26003, 25996, 26012, 32816, 25999, 25992, 26025, 26014, 26007, 26026, 32818, 32814, 32815, 26006],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -280864,7 +280864,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22670, 22649, 22644, 22668, 22653, 22678, 22681, 22648, 22683, 22677, 22685, 22688, 22671, 22643, 22682, 22659, 22652, 22691, 22687, 22684, 22675, 22669, 22689, 22656, 22693, 22666, 22695, 22690, 22642, 22658, 22676, 22664, 22661, 22680, 22655, 22646, 22667, 22696, 22657, 22663, 22692, 22694, 22673, 22697, 22665, 22650, 22679, 22686, 22654, 22647, 22645, 22660, 22651, 22662, 22674, 22672],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22679, 22658, 22653, 22677, 22662, 22687, 22690, 22657, 22692, 22686, 22694, 22697, 22680, 22652, 22691, 22668, 22661, 22700, 22696, 22693, 22684, 22678, 22698, 22665, 22702, 22675, 22704, 22699, 22651, 22667, 22685, 22673, 22670, 22689, 22664, 22655, 22676, 22705, 22666, 22672, 22701, 22703, 22682, 22706, 22674, 22659, 22688, 22695, 22663, 22656, 22654, 22669, 22660, 22671, 22683, 22681],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -281641,7 +281641,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32352, 26055, 26037, 26065, 26057, 26028, 26053, 26066, 26060, 26040, 26051, 26048, 26047, 26039, 26052, 26043, 26061, 26020, 26035, 26031, 26030, 26033, 26038, 26064, 26026, 26027, 26036, 26019, 26063, 26054, 26021, 26050, 26023, 26056, 26058, 26024, 26046, 26042, 26034, 26018, 26029, 26059, 26025, 26045, 26022, 26044, 26032, 26041, 26062, 26049],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32356, 26064, 26046, 26074, 26066, 26037, 26062, 26075, 26069, 26049, 26060, 26057, 26056, 26048, 26061, 26052, 26070, 26029, 26044, 26040, 26039, 26042, 26047, 26073, 26035, 26036, 26045, 26028, 26072, 26063, 26030, 26059, 26032, 26065, 26067, 26033, 26055, 26051, 26043, 26027, 26038, 26068, 26034, 26054, 26031, 26053, 26041, 26050, 26071, 26058],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -282340,7 +282340,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32816, 26067, 26100, 26115, 26096, 26088, 26078, 31380, 26079, 26074, 26070, 26087, 26095, 26075, 26116, 26073, 31379, 26102, 26084, 26072, 26076, 26082, 26105, 31378, 26103, 26108, 26104, 26107, 26093, 26086, 26091, 26109, 26090, 26111, 26114, 26089, 26094, 26110, 26068, 26112, 26113, 26106, 26092, 26069, 26080, 26083, 26081, 26071, 26118, 26099, 26085, 26101, 26117, 26098, 26077, 26097],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32820, 26076, 26109, 26124, 26105, 26097, 26087, 31386, 26088, 26083, 26079, 26096, 26104, 26084, 26125, 26082, 31385, 26111, 26093, 26081, 26085, 26091, 26114, 31384, 26112, 26117, 26113, 26116, 26102, 26095, 26100, 26118, 26099, 26120, 26123, 26098, 26103, 26119, 26077, 26121, 26122, 26115, 26101, 26078, 26089, 26092, 26090, 26080, 26127, 26108, 26094, 26110, 26126, 26107, 26086, 26106],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -283118,7 +283118,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22705, 22728, 22701, 22726, 22715, 22702, 22736, 22746, 22718, 22748, 22710, 22706, 22725, 22735, 22699, 22744, 22721, 22713, 22745, 22742, 22733, 22740, 22720, 22716, 22743, 22741, 22738, 22751, 22704, 22703, 22729, 22708, 22750, 22719, 22698, 22730, 22724, 22737, 22717, 22734, 22707, 22753, 22723, 22739, 22749, 22714, 22712, 22700, 22732, 22709, 22722, 22731, 22727, 22747, 22711, 22752],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22714, 22737, 22710, 22735, 22724, 22711, 22745, 22755, 22727, 22757, 22719, 22715, 22734, 22744, 22708, 22753, 22730, 22722, 22754, 22751, 22742, 22749, 22729, 22725, 22752, 22750, 22747, 22760, 22713, 22712, 22738, 22717, 22759, 22728, 22707, 22739, 22733, 22746, 22726, 22743, 22716, 22762, 22732, 22748, 22758, 22723, 22721, 22709, 22741, 22718, 22731, 22740, 22736, 22756, 22720, 22761],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -285427,7 +285427,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26119, 26124, 26120, 26122, 26126, 26123, 26121, 26125],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26128, 26133, 26129, 26131, 26135, 26132, 26130, 26134],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -285581,7 +285581,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22755, 22754, 22759, 22757, 22756, 22761, 22758, 22760],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22764, 22763, 22768, 22766, 22765, 22770, 22767, 22769],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -285734,7 +285734,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26129, 26133, 26128, 26130, 26131, 26134, 26127, 26132],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26138, 26142, 26137, 26139, 26140, 26143, 26136, 26141],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -285888,7 +285888,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22763, 22764, 22767, 22765, 22762, 22768, 22766, 22769],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22772, 22773, 22776, 22774, 22771, 22777, 22775, 22778],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -287106,7 +287106,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32817],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32821],
 		Masks: [ 
 [	0x1E,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xF0,0x3C,0xF0,0x3C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x07,0x80,0x07,0x80,0x07,0xF0,0x07,0xF8,0x07,0xF8,0x07,0xF0,0x07,0x80,0x03,
 	0x00,0x00]
@@ -287234,7 +287234,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32819, 32820, 32824, 32825, 32822, 34000, 33998, 34002, 32826, 32818, 32821, 32823, 33558, 34003, 34001, 33999, 33557],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32823, 32824, 32828, 32829, 32826, 34000, 33998, 34002, 32830, 32822, 32825, 32827, 33558, 34003, 34001, 33999, 33557],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -290835,7 +290835,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 17,
- bboxRight: 33, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32489, 32490, 32491, 32492, 32488, 15547, 15550, 15549, 15548, 15546, 15445, 15447, 15446, 15448, 15449, 15847, 15848, 15844, 15846, 15845, 12632, 12629, 12631, 12633, 12630, 13423, 13422, 13421, 13420, 13419, 13803, 13800, 13802, 13804, 13807, 13801, 13806, 13805],
+ bboxRight: 33, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32493, 32494, 32495, 32496, 32492, 15547, 15550, 15549, 15548, 15546, 15445, 15447, 15446, 15448, 15449, 15847, 15848, 15844, 15846, 15845, 12632, 12629, 12631, 12633, 12630, 13423, 13422, 13421, 13420, 13419, 13803, 13800, 13802, 13804, 13807, 13801, 13806, 13805],
 		Masks: [ 
 [	0x95,0x00,0x00,0x1E,0x83,0x00,0x01,0x1F,0xE0,0x82,0x00,0x01,0x1F,0xE0,0x82,0x00,0x01,0x3F,0xE0,0x82,0x00,0x01,0x7F,0xE0,0x82,0x00,0x01,0xFF,0xF0,0x82,0x00,0x0B,
 	0xFF,0xF8,0x00,0x00,0x01,0xFF,0xFC,0x00,0x00,0x01,0xFF,0xFC,0x82,0x00,0x01,0xFF,0xFC,0x82,0x00,0x3F,0xFF,0xFC,0x00,0x00,0x0F,0xFF,0xFC,0x00,0x00,0x3F,0xFF,0xFC,
@@ -292558,7 +292558,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 17,
- bboxRight: 33, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32495, 32494, 32496, 32497, 32493, 15554, 15553, 15555, 15551, 15552, 15454, 15452, 15450, 15453, 15451, 15852, 15851, 15849, 15853, 15850, 13427, 13428, 13430, 13429, 13426, 13078, 13082, 13081, 13085, 13080, 13083, 13084, 13076, 13077, 13079, 12582, 12583, 12581],
+ bboxRight: 33, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32499, 32498, 32500, 32501, 32497, 15554, 15553, 15555, 15551, 15552, 15454, 15452, 15450, 15453, 15451, 15852, 15851, 15849, 15853, 15850, 13427, 13428, 13430, 13429, 13426, 13078, 13082, 13081, 13085, 13080, 13083, 13084, 13076, 13077, 13079, 12582, 12583, 12581],
 		Masks: [ 
 [	0x9A,0x00,0x00,0x3E,0x83,0x00,0x00,0x7E,0x83,0x00,0x00,0x7F,0x83,0x00,0x00,0x7F,0x83,0x00,0x01,0x7F,0x80,0x82,0x00,0x53,0xFF,0xE0,0x00,0x00,0x01,0xFF,0xF0,0x00,
 	0x00,0x01,0xFF,0xF0,0x00,0x00,0x01,0xFF,0xF8,0x00,0x00,0x01,0xFF,0xF8,0x00,0x00,0x01,0xFF,0xFC,0x00,0x00,0x01,0xFF,0xFC,0x00,0x00,0x01,0xFF,0xFE,0x00,0x00,0x0F,
@@ -293759,7 +293759,7 @@ nineslice: {
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 12, bboxRight: 22, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20192, 21571, 21570, 30708, 21572, 21573],
+		xOrigin: 12, bboxRight: 22, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20192, 21571, 21570, 30717, 21572, 21573],
 		Masks: [ 
 [	0x28,0x7F,0xFF,0xE0,0xFF,0xFF,0xFC,0xFF,0xFF,0xFE,0xFF,0xFF,0xFE,0xFF,0xFF,0xFC,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0x7F,0xFF,0xF0,0x3F,0xFF,0xF0,0x1F,
 	0xFF,0xE0,0x03,0xFF,0x80,0x00,0xFE,0x00,0x00,0x38,0x00,0x00]
@@ -294072,7 +294072,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21522, 21520, 21525, 21521, 21524, 21523, 30669, 30667, 30670, 30668, 30672, 30671],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 18, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21522, 21520, 21525, 21521, 21524, 21523, 30678, 30676, 30679, 30677, 30681, 30680],
 		Masks: [ 
 [	0x24,0x00,0x80,0x03,0xB0,0x03,0xE0,0x03,0xF0,0x07,0xF8,0x07,0xF8,0x0F,0xFC,0x0F,0xFC,0x1F,0xFC,0x3F,0xFC,0x7F,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,
 	0xF8,0xFF,0xF8,0xFF,0xF8,0x01,0x00,0x80]
@@ -294278,7 +294278,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26136, 31382, 31381, 26135],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26145, 31388, 31387, 26144],
 		Masks: [ 
 [	0x0A,0x07,0xF0,0x1F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0xFF,0x7F,0x88,0xFF,0x0A,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF8]
 ]
@@ -296834,7 +296834,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 25,
-		bboxLeft: 3, bboxRight: 22, bboxBottom: 40, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36477, 33757, 31383, 19858, 15894, 13793, 12041, 10410, 10976],
+		bboxLeft: 3, bboxRight: 22, bboxBottom: 40, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36477, 33757, 31389, 19858, 15894, 13793, 12041, 10410, 10976],
 		Masks: [ 
 [	0x79,0x1F,0x00,0x00,0x3F,0x81,0x80,0x3F,0xFD,0xC0,0x3F,0xFF,0xE0,0x7F,0xFF,0xF0,0x7F,0xFF,0xE0,0x7F,0xFF,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,
 	0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xC0,0x7F,0xFD,0xE0,0x7F,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,
@@ -297370,7 +297370,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 25,
-		bboxLeft: 3, bboxRight: 22, bboxBottom: 40, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10977, 10411, 12042, 13794, 15895, 19859, 31384, 33758, 36478],
+		bboxLeft: 3, bboxRight: 22, bboxBottom: 40, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10977, 10411, 12042, 13794, 15895, 19859, 31390, 33758, 36478],
 		Masks: [ 
 [	0x79,0x5F,0x00,0x00,0x7F,0x81,0x00,0x7F,0xFD,0x80,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0x80,0xFF,0xFD,0x80,0xFF,0xFD,0x80,0xFF,0xFD,0x80,0xFF,
 	0xFD,0xC0,0xFF,0xFD,0xE0,0xFF,0xF7,0xF0,0xFF,0xFD,0xE0,0xFF,0xFD,0xC0,0xFF,0xFD,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,
@@ -385889,7 +385889,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 6, bboxRight: 23, bboxTop: 10, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33423, 31385, 30592, 21466, 21465, 20679, 19566, 18756, 17903, 17904, 18055],
+		xOrigin: 16,		bboxLeft: 6, bboxRight: 23, bboxTop: 10, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33423, 31391, 30601, 21466, 21465, 20679, 19566, 18756, 17903, 17904, 18055],
 		Masks: [ 
 [	0x40,0x01,0xFE,0x00,0x0F,0xFE,0x00,0x1F,0xFF,0x00,0x7F,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0xC0,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0x80,0x7F,0xFF,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,
@@ -387000,7 +387000,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: -4,
-		bboxLeft: 8, bboxRight: 23, bboxTop: 13, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30593, 32353, 33424, 33560, 33559, 32828, 32827, 33906],
+		bboxLeft: 8, bboxRight: 23, bboxTop: 13, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30602, 32357, 33424, 33560, 33559, 32832, 32831, 33906],
 		Masks: [ 
 [	0x20,0x3F,0xF8,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFF,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xF6,0xFF,0xF0,0xFF,0xF0,0xFF,0xE0,0x7F,0xF0,0x3F,
 	0xF0,0x03,0x00,0x30]
@@ -387519,7 +387519,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: -3,
-		bboxLeft: 8, bboxRight: 24, bboxTop: 13, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33574, 33425, 33820, 32354, 21467, 30594, 21358, 31397, 31392, 32355, 31398, 31386, 31401, 32356, 31387, 31389, 31393, 32357, 31388, 31399, 31391, 31394, 31400, 31396, 31395, 31390],
+		bboxLeft: 8, bboxRight: 24, bboxTop: 13, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33574, 33425, 33820, 32358, 21467, 30603, 21358, 31403, 31398, 32359, 31404, 31392, 31407, 32360, 31393, 31395, 31399, 32361, 31394, 31405, 31397, 31400, 31406, 31402, 31401, 31396],
 		Masks: [ 
 [	0x34,0x7F,0xFC,0x00,0xFF,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,
 	0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xF4,0x00,0xFF,0xF8,0x00,0x7F,0xF8,0x00,0x7F,0xF0,0x00,0x1F,0xE0,0x00,0x0C,0xC0,0x83,0x00]
@@ -387908,7 +387908,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 12, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20280, 31402, 33917],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 12, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20280, 31408, 33917],
 		Masks: [ 
 [	0x18,0x17,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0x84,0xFF,0x08,0x7F,0xFF,0x3F,
 	0xF8,0x3D,0xF8,0x7C,0xFC,0x7D,0x00,0xFC]
@@ -388713,7 +388713,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31403],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 6, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31409],
 		Masks: [ 
 [	0x1E,0x01,0xF0,0x03,0xF0,0x0F,0xF8,0x1F,0xF8,0x3F,0xFE,0x7F,0xFE,0xFF,0xF0,0xFF,0xFE,0x7F,0xFE,0x1F,0xFE,0x3F,0xF8,0x3F,0xFE,0x07,0xFE,0x0F,0xFE,0x0F,0xFC,0x07,
 	0x00,0x80]
@@ -389596,7 +389596,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 26, bboxTop: 5, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17396, 17746, 21093, 21359, 33821, 31404, 33823, 33426, 32358, 32359, 33822, 33427, 33428, 21526, 21528, 21527],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 26, bboxTop: 5, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17396, 17746, 21093, 21359, 33821, 31410, 33823, 33426, 32362, 32363, 33822, 33427, 33428, 21526, 21528, 21527],
 		Masks: [ 
 [	0x4C,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,
 	0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,0xFD,0x00,0x7F,0xFC,0x80,0xFF,0xFC,0x00,0x7F,0xF8,0x00,0x7F,0xF8,0x00,0x7F,0xF8,0x00,0x7F,0xF0,0x00,0x7B,0xF0,0x00,0x03,0xE0,0x00,
@@ -390051,7 +390051,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 25, bboxTop: 10, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30595, 21469, 21201, 21200, 20752, 20681, 20283, 20285, 20284],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 25, bboxTop: 10, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30604, 21469, 21201, 21200, 20752, 20681, 20283, 20285, 20284],
 		Masks: [ 
 [	0x0B,0x03,0xFC,0x3F,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x82,0xFF,0x19,0xFE,0x3F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xFC,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x07,0xF0,0x03,0x00,0x40]
@@ -390351,7 +390351,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 27, bboxTop: 3, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20050, 30597, 20874, 20873, 30598, 26137, 33429, 21360, 30596, 32360, 32362, 32361],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 27, bboxTop: 3, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20050, 30606, 20874, 20873, 30607, 26146, 33429, 21360, 30605, 32364, 32366, 32365],
 		Masks: [ 
 [	0x4C,0x3F,0xFE,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF8,0x7F,0xFF,0xFE,0x7F,0xFF,0xFE,0x3F,0xFF,0xFE,0x3F,0xFF,0xFE,0x0F,0xFF,0xF8,0x03,0xFF,0xF8,0x03,0xFF,0xFC,0x07,0xFF,0xCC,0x03,0xFF,0xE0,
@@ -392845,7 +392845,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 12,		bboxLeft: 2, bboxRight: 21, bboxTop: 4, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21098, 30600, 21096, 20875, 33430, 20876, 30599, 21097, 20578, 32829],
+		xOrigin: 12,		bboxLeft: 2, bboxRight: 21, bboxTop: 4, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21098, 30609, 21096, 20875, 33430, 20876, 30608, 21097, 20578, 32833],
 		Masks: [ 
 [	0x37,0x3F,0xFE,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0x3F,0xFD,0x80,0x07,0xFC,0x00,0x01,0xFC,0x00,0x00,0x08,0x8F,0x00]
@@ -396687,7 +396687,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: -3,
-		bboxLeft: 5, bboxRight: 23, bboxTop: 13, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30601, 32831, 32228, 33301, 32227, 26138, 31406, 32229, 32226, 32830, 32832, 31405],
+		bboxLeft: 5, bboxRight: 23, bboxTop: 13, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30610, 32835, 32234, 33305, 32233, 26147, 31412, 32235, 32232, 32834, 32836, 31411],
 		Masks: [ 
 [	0x34,0x1F,0xF0,0x00,0x3F,0xFE,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xE0,0xFF,0xFF,0x00,0xFF,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0x00,0x7F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFB,0xFF,0x00,0x00,0x01,0x00,0x00]
@@ -397219,7 +397219,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 27, bboxTop: 10, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21100, 30673, 32363, 20408, 20294, 20684, 20155, 20154, 20409, 20407, 19839, 19840, 19841, 19838, 19073],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 27, bboxTop: 10, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21100, 30682, 32367, 20408, 20294, 20684, 20155, 20154, 20409, 20407, 19839, 19840, 19841, 19838, 19073],
 		Masks: [ 
 [	0x40,0x1D,0xFC,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x3F,0xFF,0xE0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xE0,0xFF,0xFF,0xE0,0xFF,0xFF,0xC0,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0xFF,0xFF,0x80,0x7F,0xFF,0x80,0x3F,0xFF,0x80,0x3F,0xFF,0x00,
@@ -403929,7 +403929,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 12,yOrigin: 12,
-		bboxLeft: 3, bboxRight: 20, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17206, 34834, 36148, 32833],
+		bboxLeft: 3, bboxRight: 20, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17206, 34834, 36148, 32837],
 		Masks: [ 
 [	0x40,0x1F,0xFC,0x00,0x3F,0xFE,0x00,0x7F,0xE7,0x00,0xFF,0xE7,0x00,0xFF,0xF7,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xF8,0x00,0xFF,0xF8,0x00,0xFF,0xF8,0x00,0x7F,
 	0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x80,0x3F,0xFF,0x80,0x3F,0xFF,0xC0,0x3F,0xFF,0x80,0x3F,0xE0,0x00,0x1F,0xF0,0x00,0x0F,0xF8,0x00,0x0F,0xFC,0x00,0x03,0xFC,0x00,
@@ -405006,7 +405006,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32364],
+		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32368],
 		Masks: [ 
 [	0x1C,0x07,0xE0,0x3F,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x03,0x00,0x00]
 ]
@@ -405367,7 +405367,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26141, 26142, 26140, 26139, 35071, 35070, 35069, 36269, 36268],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26150, 26151, 26149, 26148, 35071, 35070, 35069, 36269, 36268],
 		Masks: [ 
 [	0x9A,0xFF,0x00,0xCF,0x83,0xFF]
 ]
@@ -405533,7 +405533,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31407, 26144, 31408, 26143, 35073, 35072, 35522, 36270, 36524],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31413, 26153, 31414, 26152, 35073, 35072, 35522, 36270, 36524],
 		Masks: [ 
 [	0x98,0xFF,0x02,0xCF,0xFF,0x8B,0x83,0xFF]
 ]
@@ -405699,7 +405699,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26146, 26145, 26147, 32834, 35523, 35524, 34593, 36044, 36043],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26155, 26154, 26156, 32838, 35523, 35524, 34593, 36044, 36043],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -405865,7 +405865,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26148, 26149, 26150, 31409, 35525, 35526, 34340, 36046, 36045],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26157, 26158, 26159, 31415, 35525, 35526, 34340, 36046, 36045],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406031,7 +406031,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26153, 26151, 26152, 31410, 35527, 35528, 34341, 36047, 36048],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26162, 26160, 26161, 31416, 35527, 35528, 34341, 36047, 36048],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406197,7 +406197,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31412, 26154, 31411, 32835, 35529, 35530, 34594, 36050, 36049],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31418, 26163, 31417, 32839, 35529, 35530, 34594, 36050, 36049],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406363,7 +406363,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31414, 26155, 31413, 32836, 35532, 35531, 34595, 36051, 36052],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31420, 26164, 31419, 32840, 35532, 35531, 34595, 36051, 36052],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406530,7 +406530,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22770, 22772, 22771, 34574, 36020, 36022, 34575, 36023, 36021],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22779, 22781, 22780, 34574, 36020, 36022, 34575, 36023, 36021],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406696,7 +406696,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31415, 26156, 31416, 32837, 35534, 35533, 34596, 36054, 36053],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31421, 26165, 31422, 32841, 35534, 35533, 34596, 36054, 36053],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -406862,7 +406862,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31419, 26158, 31418, 32839, 35537, 35538, 34597, 36058, 36056, 31420, 26157, 31417, 32838, 35535, 35536, 34598, 36055, 36057],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31425, 26167, 31424, 32843, 35537, 35538, 34597, 36058, 36056, 31426, 26166, 31423, 32842, 35535, 35536, 34598, 36055, 36057],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -407145,7 +407145,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31422, 26159, 31421, 32840, 35539, 35540, 34599, 36060, 36059],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31428, 26168, 31427, 32844, 35539, 35540, 34599, 36060, 36059],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -407311,7 +407311,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26163, 26161, 26162, 26160, 35074, 35541, 34600, 36272, 36271],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26172, 26170, 26171, 26169, 35074, 35541, 34600, 36272, 36271],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -407477,7 +407477,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26164, 26165, 31423, 26166, 35076, 35075, 34601, 36062, 36061],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26173, 26174, 31429, 26175, 35076, 35075, 34601, 36062, 36061],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -407643,7 +407643,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26167, 26170, 26169, 26168, 35079, 35078, 35077, 36274, 36273],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26176, 26179, 26178, 26177, 35079, 35078, 35077, 36274, 36273],
 		Masks: [ 
 [	0x9A,0xFF,0x00,0xCF,0x83,0xFF]
 ]
@@ -407809,7 +407809,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31424, 26171, 31425, 26172, 35080, 35081, 35542, 36275, 36525],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31430, 26180, 31431, 26181, 35080, 35081, 35542, 36275, 36525],
 		Masks: [ 
 [	0x98,0xFF,0x02,0xCF,0xFF,0x8B,0x83,0xFF]
 ]
@@ -407975,7 +407975,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26173, 26174, 26175, 32841, 35544, 35543, 34602, 36063, 36064],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26182, 26183, 26184, 32845, 35544, 35543, 34602, 36063, 36064],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408141,7 +408141,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26176, 26178, 26177, 31426, 35545, 35546, 34342, 36066, 36065],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26185, 26187, 26186, 31432, 35545, 35546, 34342, 36066, 36065],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408307,7 +408307,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26179, 26181, 26180, 31427, 35547, 35548, 34343, 36068, 36067],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26188, 26190, 26189, 31433, 35547, 35548, 34343, 36068, 36067],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408473,7 +408473,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31429, 26182, 31428, 32842, 35549, 35550, 34603, 36070, 36069],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31435, 26191, 31434, 32846, 35549, 35550, 34603, 36070, 36069],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408639,7 +408639,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31430, 26183, 31431, 32843, 35552, 35551, 34604, 36072, 36071],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31436, 26192, 31437, 32847, 35552, 35551, 34604, 36072, 36071],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408806,7 +408806,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34258, 22773, 34259, 34577, 36024, 36025, 34576, 36026, 36027],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34258, 22782, 34259, 34577, 36024, 36025, 34576, 36026, 36027],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -408972,7 +408972,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31433, 26184, 31432, 32844, 35554, 35553, 34605, 36073, 36074],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31439, 26193, 31438, 32848, 35554, 35553, 34605, 36073, 36074],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -409138,7 +409138,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31434, 26185, 31435, 32845, 35556, 35555, 34606, 36075, 36076],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31440, 26194, 31441, 32849, 35556, 35555, 34606, 36075, 36076],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -409304,7 +409304,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31437, 26186, 31436, 32846, 35558, 35557, 34607, 36078, 36077],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31443, 26195, 31442, 32850, 35558, 35557, 34607, 36078, 36077],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -409470,7 +409470,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26187, 26189, 26190, 26188, 35082, 35559, 34608, 36276, 36277],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26196, 26198, 26199, 26197, 35082, 35559, 34608, 36276, 36277],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -409636,7 +409636,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26191, 26192, 31438, 26193, 35083, 35084, 34609, 36080, 36079],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26200, 26201, 31444, 26202, 35083, 35084, 34609, 36080, 36079],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -409802,7 +409802,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26196, 26194, 26195, 26197, 35085, 35086, 35087, 36279, 36278],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26205, 26203, 26204, 26206, 35085, 35086, 35087, 36279, 36278],
 		Masks: [ 
 [	0x98,0xFF,0x00,0xEF,0x85,0xFF]
 ]
@@ -409968,7 +409968,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31440, 26199, 31439, 26198, 35089, 35088, 35560, 36280, 36526],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31446, 26208, 31445, 26207, 35089, 35088, 35560, 36280, 36526],
 		Masks: [ 
 [	0x98,0xFF,0x02,0xCF,0xFF,0x8B,0x83,0xFF]
 ]
@@ -410134,7 +410134,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26201, 26200, 26202, 32847, 35562, 35561, 34610, 36081, 36082],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26210, 26209, 26211, 32851, 35562, 35561, 34610, 36081, 36082],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -410300,7 +410300,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26204, 26205, 26203, 31441, 35563, 35564, 34344, 36083, 36084],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26213, 26214, 26212, 31447, 35563, 35564, 34344, 36083, 36084],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -410466,7 +410466,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26207, 26208, 26206, 31442, 35565, 35566, 34345, 36085, 36086],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26216, 26217, 26215, 31448, 35565, 35566, 34345, 36085, 36086],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -410632,7 +410632,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31444, 26209, 31443, 32848, 35567, 35568, 34611, 36087, 36088],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31450, 26218, 31449, 32852, 35567, 35568, 34611, 36087, 36088],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -410798,7 +410798,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31445, 26210, 31446, 32849, 35570, 35569, 34612, 36089, 36090],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31451, 26219, 31452, 32853, 35570, 35569, 34612, 36089, 36090],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -410965,7 +410965,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30770, 22774, 30771, 32498, 35473, 35474, 34578, 36028, 36029],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30776, 22783, 30777, 32502, 35473, 35474, 34578, 36028, 36029],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -411131,7 +411131,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31447, 26211, 31448, 32850, 35571, 35572, 34613, 36091, 36092],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31453, 26220, 31454, 32854, 35571, 35572, 34613, 36091, 36092],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -411297,7 +411297,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31450, 26212, 31449, 32851, 35574, 35573, 34614, 36094, 36093],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31456, 26221, 31455, 32855, 35574, 35573, 34614, 36094, 36093],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -411463,7 +411463,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31452, 26213, 31451, 32852, 35575, 35576, 34615, 36095, 36096],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31458, 26222, 31457, 32856, 35575, 35576, 34615, 36095, 36096],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -411629,7 +411629,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26214, 26215, 26217, 26216, 35090, 35577, 34616, 36282, 36281],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26223, 26224, 26226, 26225, 35090, 35577, 34616, 36282, 36281],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -411795,7 +411795,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26219, 26220, 31453, 26218, 35092, 35091, 34617, 36097, 36098],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26228, 26229, 31459, 26227, 35092, 35091, 34617, 36097, 36098],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -412107,7 +412107,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32365, 33431, 34555, 34556, 34275, 33918, 33432],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32369, 33431, 34555, 34556, 34275, 33918, 33432],
 		Masks: [ 
 [	0x1E,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0xC0,0x00,
 	0x00,0x00]
@@ -412249,7 +412249,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 1,		bboxLeft: 2, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26221, 31455, 21472, 21473, 31454, 26222, 32854, 32853],
+		xOrigin: 1,		bboxLeft: 2, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26230, 31461, 21472, 21473, 31460, 26231, 32858, 32857],
 		Masks: [ 
 [	0x1E,0xCF,0xA0,0xDF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xDF,0xF0,0xCF,0xA0,0x00,
 	0x00,0x00]
@@ -412558,7 +412558,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26224, 26225, 26229, 26223, 26226, 26228, 26227, 26230],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26233, 26234, 26238, 26232, 26235, 26237, 26236, 26239],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -412712,7 +412712,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22775, 22780, 22779, 22778, 22781, 22776, 22777, 22782],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22784, 22789, 22788, 22787, 22790, 22785, 22786, 22791],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -413101,7 +413101,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26235, 26236, 26232, 26234, 26237, 26233, 26231],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26244, 26245, 26241, 26243, 26246, 26242, 26240],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -413242,7 +413242,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22784, 22785, 22787, 22788, 22786, 22783, 22789],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22793, 22794, 22796, 22797, 22795, 22792, 22798],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -413382,7 +413382,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26243, 26242, 26241, 26239, 26240, 26238],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26252, 26251, 26250, 26248, 26249, 26247],
 		Masks: [ 
 [	0x09,0x1E,0x78,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1E,0x00,0x78]
 ]
@@ -413510,7 +413510,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22794, 22792, 22793, 22791, 22795, 22790],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22803, 22801, 22802, 22800, 22804, 22799],
 		Masks: [ 
 [	0x09,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -413638,7 +413638,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21475, 30674, 21482, 21479, 21481, 21480, 21477, 21474, 21476, 21478],
+ bboxRight: 14, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21475, 30683, 21482, 21479, 21481, 21480, 21477, 21474, 21476, 21478],
 		Masks: [ 
 [	0x22,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,
 	0xFE,0xFF,0xFE,0x7F,0x00,0xFE]
@@ -413819,7 +413819,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21483, 30675, 21488, 21491, 21490, 21485, 21484, 21489, 21486, 21487],
+ bboxRight: 14, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21483, 30684, 21488, 21491, 21490, 21485, 21484, 21489, 21486, 21487],
 		Masks: [ 
 [	0x22,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,
 	0xFE,0xFF,0xFE,0x7F,0x00,0xFE]
@@ -414379,7 +414379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26244, 26245],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26253, 26254],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414455,7 +414455,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22797, 22796],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22806, 22805],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414530,7 +414530,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26248, 26249],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26257, 26258],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414605,7 +414605,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26246, 26247],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26255, 26256],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414681,7 +414681,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22798, 22799],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22807, 22808],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414756,7 +414756,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26250, 26251],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26259, 26260],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414831,7 +414831,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33824, 26252],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33824, 26261],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414907,7 +414907,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34795, 22800],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34795, 22809],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -414982,7 +414982,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33825, 26253],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33825, 26262],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -415058,7 +415058,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34796, 22801],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34796, 22810],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -415133,7 +415133,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26254, 33826],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26263, 33826],
 		Masks: [ 
 [	0x01,0xFF,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -415209,7 +415209,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22803, 22802],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22812, 22811],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -415772,7 +415772,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22808, 22804, 22809, 22807, 22805, 22806],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22817, 22813, 22818, 22816, 22814, 22815],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -416018,7 +416018,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22813, 22810, 22814, 22815, 22811, 22812],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22822, 22819, 22823, 22824, 22820, 22821],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -416141,7 +416141,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26256, 26255, 32855, 33575, 34618, 35094, 36099, 36100, 35093, 34619, 33576, 32856, 31456],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26265, 26264, 32859, 33575, 34618, 35094, 36099, 36100, 35093, 34619, 33576, 32860, 31462],
 		Masks: [ 
 [	0x09,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x8C,0xFF,0x07,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,0xF8,0x3F,0x00,0xE0]
 ]
@@ -416360,7 +416360,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22827, 22828, 22816, 22820, 22824, 22823, 22822, 22821, 22826, 22825, 22819, 22818, 22817],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22836, 22837, 22825, 22829, 22833, 22832, 22831, 22830, 22835, 22834, 22828, 22827, 22826],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0xFF,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xF0]
 ]
@@ -418457,7 +418457,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26259, 26258, 26257],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26268, 26267, 26266],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -418546,7 +418546,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22829, 22830, 22831],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22838, 22839, 22840],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -418700,7 +418700,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26262, 26260, 26261],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26271, 26269, 26270],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -418789,7 +418789,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22832, 22833, 22834],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22841, 22842, 22843],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -422264,7 +422264,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 9,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22840, 22839, 22841, 22835, 22836, 22842, 22838, 22837],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22849, 22848, 22850, 22844, 22845, 22851, 22847, 22846],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -422420,7 +422420,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 6,yOrigin: -4,
- bboxRight: 28, bboxBottom: 10, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33309, 30729, 30628, 30728, 20798, 20367, 20366, 20368, 31457],
+ bboxRight: 28, bboxBottom: 10, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33313, 30738, 30637, 30737, 20798, 20367, 20366, 20368, 31463],
 		Masks: [ 
 [	0x03,0x7F,0xFF,0xFF,0xE0,0x82,0xFF,0x00,0xF0,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,
 	0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF0]
@@ -422590,7 +422590,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 6,yOrigin: -4,
- bboxRight: 28, bboxBottom: 10, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34772, 34456, 34457, 34458, 33739, 32293, 32295, 32294, 30627],
+ bboxRight: 28, bboxBottom: 10, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34772, 34456, 34457, 34458, 33739, 32297, 32299, 32298, 30636],
 		Masks: [ 
 [	0x2A,0x03,0xC0,0x1F,0x00,0x3F,0xFF,0xFF,0xC0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,
 	0xE0,0x3F,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,0xC0,0x03,0xC0,0x00,0x00,0x00]
@@ -423071,7 +423071,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5077, 26263, 36285, 36713, 5078, 26265, 36284, 36714, 36762, 34835, 5076, 26264, 34836, 36286, 36763],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5077, 26272, 36285, 36713, 5078, 26274, 36284, 36714, 36762, 34835, 5076, 26273, 34836, 36286, 36763],
 		Masks: [ 
 [	0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xFE,0xEF,0xFF,0x06,0x7F,0xFF,0xFF,0xFE,0x3F,0xFF,0xFF,0x00,0xFC]
 ]
@@ -423318,7 +423318,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 4895, 22843, 36228, 36706, 4893, 22845, 36226, 36705, 36753, 34797, 4894, 22844, 34798, 36227, 36752],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 4895, 22852, 36228, 36706, 4893, 22854, 36226, 36705, 36753, 34797, 4894, 22853, 34798, 36227, 36752],
 		Masks: [ 
 [	0x9F,0xFF,0x3F,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,
 	0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0xFC,0x3F,
@@ -423564,7 +423564,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26268, 26267, 26272, 26270, 26269, 26266, 26271],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26277, 26276, 26281, 26279, 26278, 26275, 26280],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -423705,7 +423705,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22848, 22852, 22851, 22849, 22850, 22846, 22847],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22857, 22861, 22860, 22858, 22859, 22855, 22856],
 		Masks: [ 
 [	0x87,0xFF,0x0F,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x87,0xFF]
 ]
@@ -426193,7 +426193,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26276, 26278, 26277, 26275, 26279, 26274, 26273],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26285, 26287, 26286, 26284, 26288, 26283, 26282],
 		Masks: [ 
 [	0x19,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x85,0xFF],
 [	0x19,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x85,0xFF],
@@ -426340,7 +426340,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22856, 22855, 22858, 22857, 22853, 22859, 22854],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22865, 22864, 22867, 22866, 22862, 22868, 22863],
 		Masks: [ 
 [	0x19,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x85,0xFF],
 [	0x19,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x85,0xFF],
@@ -426671,7 +426671,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeed:30,		TPEntryIndex: [ 31458, 32858, 32857],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeed:30,		TPEntryIndex: [ 31464, 32862, 32861],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -426762,7 +426762,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32860, 32861, 32859],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32864, 32865, 32863],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -426853,7 +426853,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31459, 31461, 31460],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31465, 31467, 31466],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -426944,7 +426944,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31464, 31462, 31463],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31470, 31468, 31469],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427035,7 +427035,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32864, 32863, 32862],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32868, 32867, 32866],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427126,7 +427126,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32867, 32866, 32865],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32871, 32870, 32869],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427217,7 +427217,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30602, 21105, 21104],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30611, 21105, 21104],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427308,7 +427308,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26282, 26280, 26281],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26291, 26289, 26290],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427399,7 +427399,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32868, 32870, 32869],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32872, 32874, 32873],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427490,7 +427490,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32872, 32871, 32873],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32876, 32875, 32877],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427581,7 +427581,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32875, 32876, 32874],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32879, 32880, 32878],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -427754,7 +427754,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26283, 26288, 26294, 26295, 26291, 26289, 26287, 26296, 26293, 26285, 26292, 26284, 26286, 26297, 26298, 26290],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26292, 26297, 26303, 26304, 26300, 26298, 26296, 26305, 26302, 26294, 26301, 26293, 26295, 26306, 26307, 26299],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -428012,7 +428012,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22866, 22869, 22871, 22868, 22872, 22874, 22863, 22870, 22873, 22862, 22865, 22861, 22867, 22864, 22875, 22860],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22875, 22878, 22880, 22877, 22881, 22883, 22872, 22879, 22882, 22871, 22874, 22870, 22876, 22873, 22884, 22869],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -428269,7 +428269,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26299, 26301, 26300],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26308, 26310, 26309],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -428358,7 +428358,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22878, 22877, 22876],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22887, 22886, 22885],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -428446,7 +428446,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26317, 26302, 26309, 26312, 26308, 26305, 26304, 26314, 26316, 26310, 26303, 26311, 26315, 26306, 26313, 26307],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26326, 26311, 26318, 26321, 26317, 26314, 26313, 26323, 26325, 26319, 26312, 26320, 26324, 26315, 26322, 26316],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -428704,7 +428704,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22894, 22879, 22884, 22880, 22886, 22882, 22889, 22890, 22881, 22888, 22891, 22883, 22893, 22892, 22887, 22885],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22903, 22888, 22893, 22889, 22895, 22891, 22898, 22899, 22890, 22897, 22900, 22892, 22902, 22901, 22896, 22894],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -428961,7 +428961,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26333, 26321, 26329, 26319, 26332, 26322, 26326, 26328, 26318, 26331, 26327, 26320, 26323, 26325, 26324, 26330],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26342, 26330, 26338, 26328, 26341, 26331, 26335, 26337, 26327, 26340, 26336, 26329, 26332, 26334, 26333, 26339],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -429219,7 +429219,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22904, 22896, 22899, 22903, 22902, 22901, 22908, 22895, 22910, 22898, 22909, 22907, 22906, 22905, 22900, 22897],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22913, 22905, 22908, 22912, 22911, 22910, 22917, 22904, 22919, 22907, 22918, 22916, 22915, 22914, 22909, 22906],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -430941,7 +430941,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31465],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31471],
 		Masks: [ 
 [	0x0B,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x89,0xFF,0x06,0x7F,0xFE,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -431744,7 +431744,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30603],
+ bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30612],
 		Masks: [ 
 [	0x2B,0x03,0xF0,0x00,0x0F,0xFC,0x00,0x1F,0xFE,0x00,0x3F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x00,0x7F,
 	0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFE,0x00,0x0F,0xF8,0x00,0x07,0xE0,0x00,0x00]
@@ -431808,7 +431808,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 17, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30676],
+ bboxRight: 17, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30685],
 		Masks: [ 
 [	0x28,0x03,0xF0,0x00,0x0F,0xFC,0x00,0x1F,0xFC,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0xC0,0x7F,0xFF,0xC0,0x7F,0xFF,0xC0,0x3F,0x87,0x00,0x80]
@@ -431871,7 +431871,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 9,		bboxLeft: 5, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30677, 30678, 30681, 30679, 30680, 21531],
+		xOrigin: 9,		bboxLeft: 5, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30686, 30687, 30690, 30688, 30689, 21531],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -431994,7 +431994,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 9,		bboxLeft: 4, bboxRight: 13, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21493, 30604, 21492, 30606, 30607, 30605],
+		xOrigin: 9,		bboxLeft: 4, bboxRight: 13, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21493, 30613, 21492, 30615, 30616, 30614],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -432118,7 +432118,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31466],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31472],
 		Masks: [ 
 [	0x0E,0x00,0x80,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x08,0x7F,0xFF,0x1F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -432182,7 +432182,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30772],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30778],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x08,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -432717,7 +432717,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21579, 21576, 21575, 30709, 21577, 21578],
+		xOrigin: 10,		bboxLeft: 5, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21579, 21576, 21575, 30718, 21577, 21578],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -432966,7 +432966,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31467],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31473],
 		Masks: [ 
 [	0x0E,0x00,0x80,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x1F,0xFC,0x3F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x08,0x7F,0xFF,0x1F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -433028,7 +433028,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31470, 31469, 31468, 31471, 31473, 31472],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31476, 31475, 31474, 31477, 31479, 31478],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -433151,7 +433151,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30779, 30773, 30774, 30778, 30776, 30777, 30775, 30780],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30785, 30779, 30780, 30784, 30782, 30783, 30781, 30786],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -433683,7 +433683,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31478, 31477, 31476, 31474, 31475, 31479],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31484, 31483, 31482, 31480, 31481, 31485],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -433821,7 +433821,7 @@ nineslice: {
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30785, 30781, 30788, 30786, 30782, 30783, 30787, 30784],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30791, 30787, 30794, 30792, 30788, 30789, 30793, 30790],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -436309,7 +436309,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 6, bboxRight: 25, bboxTop: 7, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30682, 21494, 20689, 20309, 20758, 20759, 21253, 21252, 21532, 30710, 33341, 33743, 34277, 34465, 34193, 34466, 34837, 34974, 34973, 36560, 36640, 36715],
+		bboxLeft: 6, bboxRight: 25, bboxTop: 7, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30691, 21494, 20689, 20309, 20758, 20759, 21253, 21252, 21532, 30719, 33345, 33743, 34277, 34465, 34193, 34466, 34837, 34974, 34973, 36560, 36640, 36715],
 		Masks: [ 
 [	0x40,0x7F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xE0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,
 	0xFF,0xF0,0x7F,0xFF,0xE0,0x3F,0xFF,0xE0,0x7F,0xFF,0xC0,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0x7F,0xFF,0x80,0x3F,0xFF,0x80,0x1F,0xFF,0x00,0x0F,0xFE,0x00,
@@ -437583,7 +437583,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 16,
-		bboxLeft: 1, bboxRight: 30, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19508, 16189, 10598, 8220, 8219, 7791, 6951, 6511, 6510, 12918, 32280],
+		bboxLeft: 1, bboxRight: 30, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19508, 16189, 10598, 8220, 8219, 7791, 6951, 6511, 6510, 12918, 32286],
 		Masks: [ 
 [	0x0B,0x01,0xC1,0xF7,0xF8,0x03,0xFF,0xFF,0xFC,0x7F,0xFF,0xFF,0xFC,0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xFC,0x82,0xFF,0x08,0xFC,0x7F,0xFF,0xFF,0xF0,0x7F,0xFF,0xFF,
 	0xF0,0x82,0xFF,0x00,0xE0,0x82,0xFF,0x00,0xE0,0x82,0xFF,0x00,0xC0,0x82,0xFF,0x00,0x00,0x82,0xFF,0x00,0x00,0x82,0xFF,0x3F,0x80,0x7F,0xFF,0xFF,0x80,0x3F,0xFF,0xFF,
@@ -438306,7 +438306,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 20,yOrigin: -3,
- bboxRight: 19, bboxTop: 5, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34706, 34996, 18831, 31480, 21548, 20790, 21546, 20761, 20062, 20063, 20432, 20433, 20760, 19869, 20434, 32267, 21547, 32268, 34197, 34757],
+ bboxRight: 19, bboxTop: 5, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34706, 34996, 18831, 31486, 21548, 20790, 21546, 20761, 20062, 20063, 20432, 20433, 20760, 19869, 20434, 32273, 21547, 32274, 34197, 34757],
 		Masks: [ 
 [	0x4F,0xE7,0xE2,0x00,0xF3,0xE6,0x00,0x7B,0xC6,0x00,0x1F,0x8E,0x00,0x0F,0xEE,0x00,0x0F,0xFE,0x00,0x3F,0xFE,0x00,0x3F,0xFE,0x00,0x0F,0xFE,0x00,0x0F,0xFE,0x00,0x6F,
 	0xFE,0x00,0xF7,0xFE,0x00,0xFF,0xFE,0x00,0x7F,0xFE,0x00,0x3F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,
@@ -438768,7 +438768,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 10,yOrigin: 10,
- bboxRight: 17, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33837, 32877, 21371, 21106, 20590, 20591, 20065, 20064],
+ bboxRight: 17, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33837, 32881, 21371, 21106, 20590, 20591, 20065, 20064],
 sequence: {
 			pName: "spr_NSMBU_smoke_meteorite",
 			playback: 1,
@@ -439693,7 +439693,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 30, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20416, 20199, 18320, 19192, 19871, 19873, 19870, 19872, 19621, 20470, 21580, 21254, 21495, 30683, 34280, 36156],
+		bboxLeft: 1, bboxRight: 30, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20416, 20199, 18320, 19192, 19871, 19873, 19870, 19872, 19621, 20470, 21580, 21254, 21495, 30692, 34280, 36156],
 		Masks: [ 
 [	0x0B,0x7F,0xCF,0xF0,0x38,0x7F,0xFF,0xF8,0x3C,0xFF,0xFF,0xFE,0x7C,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,0xF8,0x82,0xFF,0x00,
 	0xF0,0x82,0xFF,0x1B,0xE0,0x7F,0xFF,0xFF,0xE0,0x7F,0xFF,0xFF,0xC0,0x3F,0xFF,0xFF,0x00,0x07,0xFF,0xFE,0x00,0x03,0xFF,0xFE,0x00,0x01,0xFF,0xFE,0x00,0x00,0xFF,0xFC,
@@ -440856,7 +440856,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26334],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26343],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -441687,7 +441687,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 8,
- bboxRight: 21, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32878, 15700, 16525, 13517, 13516, 14756, 14757, 15292, 14676, 14084, 17920],
+ bboxRight: 21, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32882, 15700, 16525, 13517, 13516, 14756, 14757, 15292, 14676, 14084, 17920],
 		Masks: [ 
 [	0x49,0x01,0x37,0xE0,0x03,0xFF,0xF0,0x07,0xFF,0xF0,0x1F,0xFF,0xF8,0x1F,0xFF,0xFC,0x3F,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0x7F,0xFF,0xF0,0xFF,
 	0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xE0,0xFF,0xFF,0xE0,
@@ -441884,7 +441884,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 8,
- bboxRight: 21, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32499, 15651, 16457, 13491, 13490, 14722, 14723, 15197, 14616, 14055, 17847],
+ bboxRight: 21, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32503, 15651, 16457, 13491, 13490, 14722, 14723, 15197, 14616, 14055, 17847],
 		Masks: [ 
 [	0x4C,0x01,0x07,0xE0,0x03,0x8F,0xF0,0x07,0xDF,0xF0,0x0F,0xFF,0xF8,0x1F,0xFF,0xFC,0x3F,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0x3F,0xFF,0xF0,0x3F,
 	0xFF,0xF0,0x3F,0xFF,0xF0,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0x7F,0xFF,0xF8,0x3F,0xFF,0xF8,
@@ -442080,7 +442080,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: -6,
-		bboxLeft: 1, bboxRight: 30, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20889, 32366, 12609, 14538, 14979, 18832, 14221, 16366, 17046, 14085, 13571, 14169, 13984, 15816, 12117, 11700, 13769, 15985, 11089, 12272, 10509, 11577, 11699, 12664, 14119, 15938],
+		bboxLeft: 1, bboxRight: 30, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20889, 32370, 12609, 14538, 14979, 18832, 14221, 16366, 17046, 14085, 13571, 14169, 13984, 15816, 12117, 11700, 13769, 15985, 11089, 12272, 10509, 11577, 11699, 12664, 14119, 15938],
 		Masks: [ 
 [	0x75,0x7F,0xFF,0xC0,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFC,0x00,0x00,0xFE,0x7C,0x00,0x00,0xF9,0x7F,0x00,0x00,0x73,0x7F,0x80,0x00,0xFF,0xFF,0xC1,
 	0x00,0xFF,0xFF,0x83,0x00,0xF9,0xFF,0xE1,0x00,0xF8,0xF9,0xC0,0x00,0xF9,0xF8,0x80,0x00,0x7F,0xFF,0x80,0x00,0x7F,0xF8,0x80,0x00,0xFF,0xFC,0xC0,0x00,0xFF,0xFF,0xC8,
@@ -443008,7 +443008,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 9,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20067, 20066, 26335],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20067, 20066, 26344],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -443099,7 +443099,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 9,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19897, 19898, 22911],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 19897, 19898, 22920],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -445710,7 +445710,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 9,		bboxLeft: 1, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21111, 31481, 21110, 26336, 21112, 21108, 21109],
+		xOrigin: 9,		bboxLeft: 1, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21111, 31487, 21110, 26345, 21112, 21108, 21109],
 		Masks: [ 
 [	0x2E,0x01,0xC0,0x00,0x03,0xE0,0x00,0x0F,0xEC,0x00,0x0F,0xFC,0x00,0x0F,0xFC,0x00,0xFF,0xFF,0xC0,0x7F,0xFF,0x80,0x3F,0xFF,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,
 	0xFF,0x80,0x1F,0xFE,0x00,0x1F,0xFC,0x00,0x1F,0xFC,0x00,0x1F,0xFC,0x00,0x19,0xCC,0x00,0x00]
@@ -447286,7 +447286,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 22,		bboxLeft: 2, bboxRight: 42, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36185, 35578, 34460, 33310, 21273, 19166, 17410, 16866, 17513, 16099, 15002, 14186, 14543, 13795],
+		xOrigin: 22,		bboxLeft: 2, bboxRight: 42, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36185, 35578, 34460, 33314, 21273, 19166, 17410, 16866, 17513, 16099, 15002, 14186, 14543, 13795],
 		Masks: [ 
 [	0x02,0xEC,0xC1,0xFA,0x82,0x00,0x05,0xFF,0xDF,0xFF,0x81,0x00,0x00,0x82,0xFF,0x02,0xBB,0xEA,0x80,0x82,0xFF,0x02,0xB8,0x40,0x00,0x82,0xFF,0x02,0x80,0x00,0x00,0x82,
 	0xFF,0x02,0xA0,0x00,0x00,0x82,0xFF,0x2A,0xEC,0x00,0x00,0x7D,0xFF,0xFF,0x24,0x80,0x00,0xFE,0xEB,0xFD,0xC0,0x00,0x00,0x76,0x70,0xFE,0xF8,0x00,0x00,0xFE,0x3A,0x1F,
@@ -447520,7 +447520,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 22,		bboxLeft: 2, bboxRight: 42, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36186, 35579, 34461, 33311, 21274, 19167, 17411, 16867, 17514, 16100, 15003, 14187, 14544, 13796],
+		xOrigin: 22,		bboxLeft: 2, bboxRight: 42, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36186, 35579, 34461, 33315, 21274, 19167, 17411, 16867, 17514, 16100, 15003, 14187, 14544, 13796],
 		Masks: [ 
 [	0x02,0xEC,0xC1,0xFA,0x82,0x00,0x05,0xFF,0xDF,0xFF,0x81,0x00,0x00,0x82,0xFF,0x02,0xBB,0xEA,0x80,0x82,0xFF,0x02,0xB8,0x40,0x00,0x82,0xFF,0x02,0x80,0x00,0x00,0x82,
 	0xFF,0x02,0xA0,0x00,0x00,0x82,0xFF,0x2A,0xEC,0x00,0x00,0x7D,0xFF,0xFF,0x24,0x80,0x00,0xFE,0xEB,0xFD,0xC0,0x00,0x00,0x76,0x70,0xFE,0xF8,0x00,0x00,0xFE,0x3A,0x1F,
@@ -447755,7 +447755,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34346, 32879],
+ bboxRight: 15, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34346, 32883],
 		Masks: [ 
 [	0x16,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x0F,0xE0,0x00,0x00,0x00]
 ]
@@ -447831,7 +447831,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34316, 32500],
+ bboxRight: 15, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34316, 32504],
 		Masks: [ 
 [	0x16,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x0F,0xE0,0x00,0x00,0x00]
 ]
@@ -447907,7 +447907,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26340, 32880, 34347, 20690, 18255, 32881, 26338, 21115, 26337, 26339],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26349, 32884, 34347, 20690, 18255, 32885, 26347, 21115, 26346, 26348],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -448087,7 +448087,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22914, 33960, 34799, 20941, 18194, 33959, 22916, 22915, 22913, 22912],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22923, 33960, 34799, 20941, 18194, 33959, 22925, 22924, 22922, 22921],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -448266,7 +448266,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26341, 32883, 34348, 32882],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26350, 32887, 34348, 32886],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x85,0xFF,0x03,0x1F,0xF8,0xFE,0x7F,0x93,0xFF]
 ]
@@ -448368,7 +448368,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22917, 32502, 34317, 32501],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22926, 32506, 34317, 32505],
 		Masks: [ 
 [	0x8F,0xFF,0x09,0x3F,0xFC,0x3E,0x7C,0x3E,0x7C,0x0F,0xF0,0x03,0xC0,0x85,0xFF]
 ]
@@ -448469,7 +448469,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26349, 26343, 26344, 26350, 26351, 26348, 26347, 26345, 26346, 26342, 26352, 26353],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26358, 26352, 26353, 26359, 26360, 26357, 26356, 26354, 26355, 26351, 26361, 26362],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -448675,7 +448675,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22920, 22926, 22928, 22922, 22929, 22919, 22923, 22927, 22921, 22918, 22924, 22925],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22929, 22935, 22937, 22931, 22938, 22928, 22932, 22936, 22930, 22927, 22933, 22934],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -448880,7 +448880,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26355, 26361, 31484, 26359, 26354, 31485, 26356, 26358, 31483, 26360, 26357, 31482],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26364, 26370, 31490, 26368, 26363, 31491, 26365, 26367, 31489, 26369, 26366, 31488],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -449086,7 +449086,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22934, 22932, 22930, 30791, 22933, 30789, 30793, 22935, 30790, 30794, 22931, 30792],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22943, 22941, 22939, 30797, 22942, 30795, 30799, 22944, 30796, 30800, 22940, 30798],
 		Masks: [ 
 [	0x91,0xFF,0x01,0x7F,0xFE,0x8B,0xFF]
 ]
@@ -449290,7 +449290,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 26367, 26362, 26366, 35101, 26363, 35098, 35100, 26365, 35099, 36102, 26364, 35782],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 26376, 26371, 26375, 35101, 26372, 35098, 35100, 26374, 35099, 36102, 26373, 35782],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -449490,7 +449490,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26369, 26371, 26372, 35102, 26370, 35103, 35104, 26368, 35105, 36103, 26373, 35783],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26378, 26380, 26381, 35102, 26379, 35103, 35104, 26377, 35105, 36103, 26382, 35783],
 sequence: {
 			pName: "spr_NSMBU_ssp1_autumn",
 			playback: 1,
@@ -449691,7 +449691,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22937, 22941, 22940, 30796, 22939, 30800, 30798, 22936, 30795, 30797, 22938, 30799],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22946, 22950, 22949, 30802, 22948, 30806, 30804, 22945, 30801, 30803, 22947, 30805],
 sequence: {
 			pName: "s3dw_spr_NSMBU_ssp1_autumn",
 			playback: 1,
@@ -449892,7 +449892,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26375, 26381, 26382, 26385, 26378, 26374, 26380, 26384, 26376, 26383, 26379, 26377],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26384, 26390, 26391, 26394, 26387, 26383, 26389, 26393, 26385, 26392, 26388, 26386],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -450097,7 +450097,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26396, 26394, 26395, 26389, 26386, 26391, 26387, 26397, 26390, 26392, 26388, 26393],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26405, 26403, 26404, 26398, 26395, 26400, 26396, 26406, 26399, 26401, 26397, 26402],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -450303,7 +450303,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22946, 22942, 22943, 30801, 22945, 30802, 30805, 22944, 30804, 30803, 22947, 30806],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22955, 22951, 22952, 30807, 22954, 30808, 30811, 22953, 30810, 30809, 22956, 30812],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -450508,7 +450508,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31487, 26398, 31486, 35111, 35108, 35107, 35109, 35106, 35110, 32884, 32885, 32886],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31493, 26407, 31492, 35111, 35108, 35107, 35109, 35106, 35110, 32888, 32889, 32890],
 		Masks: [ 
 [	0x90,0xFF,0x00,0xFE,0x82,0xFF,0x09,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0xF8]
 ]
@@ -450714,7 +450714,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22953, 22950, 22949, 30807, 22948, 30809, 30811, 22952, 30808, 30810, 22951, 30812],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22962, 22959, 22958, 30813, 22957, 30815, 30817, 22961, 30814, 30816, 22960, 30818],
 		Masks: [ 
 [	0x91,0xFF,0x01,0x7F,0xFE,0x8B,0xFF]
 ]
@@ -450919,7 +450919,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26406, 26402, 26403, 26408, 26401, 26407, 26409, 26399, 26400, 26404, 26405, 26410],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26415, 26411, 26412, 26417, 26410, 26416, 26418, 26408, 26409, 26413, 26414, 26419],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -451124,7 +451124,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26419, 26418, 26413, 26422, 26412, 26414, 26415, 26411, 26421, 26417, 26420, 26416],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26428, 26427, 26422, 26431, 26421, 26423, 26424, 26420, 26430, 26426, 26429, 26425],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -451330,7 +451330,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22961, 22957, 22956, 30815, 22959, 30816, 30814, 22958, 30813, 22954, 22955, 22960],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22970, 22966, 22965, 30821, 22968, 30822, 30820, 22967, 30819, 22963, 22964, 22969],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -451535,7 +451535,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26427, 26426, 26428, 35114, 26423, 35112, 35580, 26424, 35113, 36104, 26425, 35784],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26436, 26435, 26437, 35114, 26432, 35112, 35580, 26433, 35113, 36104, 26434, 35784],
 		Masks: [ 
 [	0x9C,0xFF,0x01,0x1F,0xFF,0x00,0x1F]
 ]
@@ -451740,7 +451740,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31488, 26429, 31489, 35116, 26430, 35581, 35117, 26431, 35115, 36105, 26432, 36106],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31494, 26438, 31495, 35116, 26439, 35581, 35117, 26440, 35115, 36105, 26441, 36106],
 		Masks: [ 
 [	0x9A,0xFF,0x03,0x1F,0xFF,0x1F,0xFF,0x00,0x1F]
 ]
@@ -451946,7 +451946,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22965, 22967, 22966, 30821, 22963, 30820, 30819, 22964, 30817, 30822, 22962, 30818],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22974, 22976, 22975, 30827, 22972, 30826, 30825, 22973, 30823, 30828, 22971, 30824],
 		Masks: [ 
 [	0x91,0xFF,0x01,0x7F,0xFE,0x8B,0xFF]
 ]
@@ -452151,7 +452151,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26436, 26444, 26443, 26439, 26433, 26434, 26435, 26438, 26437, 26442, 26440, 26441],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26445, 26453, 26452, 26448, 26442, 26443, 26444, 26447, 26446, 26451, 26449, 26450],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -452357,7 +452357,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22975, 22971, 22969, 30825, 22970, 30824, 30826, 22968, 30823, 22973, 22974, 22972],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22984, 22980, 22978, 30831, 22979, 30830, 30832, 22977, 30829, 22982, 22983, 22981],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -452562,7 +452562,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26455, 26454, 26448, 26453, 26451, 26447, 26449, 26456, 26452, 26445, 26446, 26450],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26464, 26463, 26457, 26462, 26460, 26456, 26458, 26465, 26461, 26454, 26455, 26459],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -452768,7 +452768,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22982, 22979, 22978, 22984, 22977, 22976, 22987, 22985, 22981, 22983, 22980, 22986],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22991, 22988, 22987, 22993, 22986, 22985, 22996, 22994, 22990, 22992, 22989, 22995],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -452973,7 +452973,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31492, 26460, 31491, 34349, 26457, 32888, 32887, 26459, 34005, 31490, 26458, 34006],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31498, 26469, 31497, 34349, 26466, 32892, 32891, 26468, 34005, 31496, 26467, 34006],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -453179,7 +453179,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30829, 22988, 30827, 34318, 22989, 32503, 32504, 22990, 33962, 30828, 22991, 33961],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30835, 22997, 30833, 34318, 22998, 32507, 32508, 22999, 33962, 30834, 23000, 33961],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -453384,7 +453384,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31495, 26461, 31494, 34351, 26464, 32890, 32889, 26463, 34350, 31493, 26462, 34007],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31501, 26470, 31500, 34351, 26473, 32894, 32893, 26472, 34350, 31499, 26471, 34007],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -453590,7 +453590,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 22997, 22996, 22992, 32506, 22993, 32505, 32508, 22995, 32507, 30831, 22994, 30830],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23006, 23005, 23001, 32510, 23002, 32509, 32512, 23004, 32511, 30837, 23003, 30836],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -453795,7 +453795,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31496, 26469, 26468, 31498, 26467, 26471, 31497, 26465, 26472, 31499, 26470, 26466],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31502, 26478, 26477, 31504, 26476, 26480, 31503, 26474, 26481, 31505, 26479, 26475],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -454001,7 +454001,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23002, 23000, 23007, 23006, 23003, 23004, 22998, 22999, 23005, 23001, 23009, 23008],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23011, 23009, 23016, 23015, 23012, 23013, 23007, 23008, 23014, 23010, 23018, 23017],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -454206,7 +454206,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26477, 26474, 26478, 34010, 26475, 34008, 34011, 26473, 34009, 33579, 26476, 33578],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26486, 26483, 26487, 34010, 26484, 34008, 34011, 26482, 34009, 33579, 26485, 33578],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -454411,7 +454411,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32891, 26481, 32892, 34012, 26479, 34015, 34013, 26480, 34014, 33580, 26482, 33581],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32895, 26490, 32896, 34012, 26488, 34015, 34013, 26489, 34014, 33580, 26491, 33581],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -454617,7 +454617,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23013, 23012, 23010, 30833, 23014, 30835, 30834, 23011, 30836, 30837, 23015, 30832],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23022, 23021, 23019, 30839, 23023, 30841, 30840, 23020, 30842, 30843, 23024, 30838],
 		Masks: [ 
 [	0x91,0xFF,0x01,0x7F,0xFE,0x8B,0xFF]
 ]
@@ -454822,7 +454822,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31501, 26486, 31500, 26487, 26483, 34016, 33582, 26484, 31502, 31504, 26485, 31503],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31507, 26495, 31506, 26496, 26492, 34016, 33582, 26493, 31508, 31510, 26494, 31509],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -455028,7 +455028,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23026, 23016, 23022, 23017, 23020, 23024, 23018, 23023, 23021, 23025, 23019, 23027],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23035, 23025, 23031, 23026, 23029, 23033, 23027, 23032, 23030, 23034, 23028, 23036],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -455233,7 +455233,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26491, 26490, 26488, 33584, 26492, 26489, 31507, 26494, 33583, 31506, 26493, 31505],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26500, 26499, 26497, 33584, 26501, 26498, 31513, 26503, 33583, 31512, 26502, 31511],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -455438,7 +455438,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26499, 26496, 26498, 31508, 26497, 31509, 31512, 26495, 31511, 31510, 26501, 26500],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26508, 26505, 26507, 31514, 26506, 31515, 31518, 26504, 31517, 31516, 26510, 26509],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -455643,7 +455643,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26504, 26503, 26506, 34019, 26505, 34352, 34017, 26502, 34353, 34018, 26507, 34354],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26513, 26512, 26515, 34019, 26514, 34352, 34017, 26511, 34353, 34018, 26516, 34354],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -455849,7 +455849,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23031, 23028, 23033, 33965, 23030, 34319, 33964, 23029, 34320, 33963, 23032, 34321],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23040, 23037, 23042, 33965, 23039, 34319, 33964, 23038, 34320, 33963, 23041, 34321],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -456054,7 +456054,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26512, 26508, 26513, 34021, 26509, 34356, 34020, 26510, 34357, 34022, 26511, 34355],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26521, 26517, 26522, 34021, 26518, 34356, 34020, 26519, 34357, 34022, 26520, 34355],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -456260,7 +456260,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23034, 23036, 23039, 30838, 23035, 30843, 30839, 23038, 30840, 30841, 23037, 30842],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23043, 23045, 23048, 30844, 23044, 30849, 30845, 23047, 30846, 30847, 23046, 30848],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -456464,7 +456464,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 31516, 26516, 26514, 31513, 26518, 31514, 31517, 26515, 31515, 33586, 26517, 33585],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 31522, 26525, 26523, 31519, 26527, 31520, 31523, 26524, 31521, 33586, 26526, 33585],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -456665,7 +456665,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31522, 26522, 26520, 31519, 26523, 31521, 31518, 26521, 31520, 33587, 26519, 33588],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31528, 26531, 26529, 31525, 26532, 31527, 31524, 26530, 31526, 33587, 26528, 33588],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -456871,7 +456871,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23042, 23041, 23043, 30846, 23040, 30848, 30844, 23045, 30847, 30845, 23044, 30849],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23051, 23050, 23052, 30852, 23049, 30854, 30850, 23054, 30853, 30851, 23053, 30855],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -457076,7 +457076,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26525, 33589, 26524, 35790, 36957, 35789, 35787, 36959, 35785, 35786, 36958, 35788],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26534, 33589, 26533, 35790, 36957, 35789, 35787, 36959, 35785, 35786, 36958, 35788],
 		Masks: [ 
 [	0x98,0xFF,0x05,0xE2,0xFF,0xE0,0xFF,0xE0,0xFF,0x00,0xE0]
 ]
@@ -457281,7 +457281,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26527, 33590, 26526, 35793, 36962, 35792, 35796, 36961, 35794, 35795, 36960, 35791],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26536, 33590, 26535, 35793, 36962, 35792, 35796, 36961, 35794, 35795, 36960, 35791],
 		Masks: [ 
 [	0x98,0xFF,0x05,0xE2,0xFF,0xE0,0xFF,0xE0,0xFF,0x00,0xE0]
 ]
@@ -457487,7 +457487,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23051, 23046, 23048, 30854, 23049, 30853, 30850, 23050, 30852, 30855, 23047, 30851],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23060, 23055, 23057, 30860, 23058, 30859, 30856, 23059, 30858, 30861, 23056, 30857],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -457692,7 +457692,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26530, 26531, 26528, 33591, 26533, 33593, 33594, 26532, 33592, 31524, 26529, 31523],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26539, 26540, 26537, 33591, 26542, 33593, 33594, 26541, 33592, 31530, 26538, 31529],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -457898,7 +457898,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23056, 23054, 23053, 30857, 23052, 30858, 30860, 23057, 30859, 30861, 23055, 30856],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23065, 23063, 23062, 30863, 23061, 30864, 30866, 23066, 30865, 30867, 23064, 30862],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -458103,7 +458103,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26541, 26545, 26539, 26536, 26542, 26534, 26540, 26544, 26535, 26543, 26537, 26538],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26550, 26554, 26548, 26545, 26551, 26543, 26549, 26553, 26544, 26552, 26546, 26547],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -458308,7 +458308,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31527, 26552, 26546, 31526, 26550, 26549, 31525, 26553, 26547, 31528, 26551, 26548],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31533, 26561, 26555, 31532, 26559, 26558, 31531, 26562, 26556, 31534, 26560, 26557],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -458514,7 +458514,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23059, 23062, 23063, 30866, 23061, 30864, 30863, 23058, 30867, 30862, 23060, 30865],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23068, 23071, 23072, 30872, 23070, 30870, 30869, 23067, 30873, 30868, 23069, 30871],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -458719,7 +458719,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32894, 26557, 26559, 31529, 26560, 26555, 31530, 26558, 26554, 33595, 26556, 32893],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32898, 26566, 26568, 31535, 26569, 26564, 31536, 26567, 26563, 33595, 26565, 32897],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -458924,7 +458924,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31532, 26562, 31533, 31531, 26564, 31534, 31536, 26563, 31535, 33596, 26561, 33597],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31538, 26571, 31539, 31537, 26573, 31540, 31542, 26572, 31541, 33596, 26570, 33597],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -459130,7 +459130,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23067, 23068, 23065, 30872, 23064, 30869, 30873, 23066, 30868, 30870, 23069, 30871],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23076, 23077, 23074, 30878, 23073, 30875, 30879, 23075, 30874, 30876, 23078, 30877],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -459335,7 +459335,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26565, 26571, 26573, 26566, 26572, 26576, 26575, 26574, 26569, 26567, 26570, 26568],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26574, 26580, 26582, 26575, 26581, 26585, 26584, 26583, 26578, 26576, 26579, 26577],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -459541,7 +459541,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23075, 23070, 23080, 23071, 23079, 23074, 23078, 23073, 23081, 23076, 23072, 23077],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23084, 23079, 23089, 23080, 23088, 23083, 23087, 23082, 23090, 23085, 23081, 23086],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -459746,7 +459746,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26579, 26577, 26582, 34024, 26578, 33598, 31537, 26581, 31538, 34023, 26580, 31539],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26588, 26586, 26591, 34024, 26587, 33598, 31543, 26590, 31544, 34023, 26589, 31545],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -459952,7 +459952,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23085, 23082, 23084, 33966, 23086, 33503, 30876, 23083, 30874, 33967, 23087, 30875],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23094, 23091, 23093, 33966, 23095, 33503, 30882, 23092, 30880, 33967, 23096, 30881],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -460157,7 +460157,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31541, 26584, 31543, 32895, 26586, 31544, 31542, 26585, 31540, 31545, 26587, 26583],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31547, 26593, 31549, 32899, 26595, 31550, 31548, 26594, 31546, 31551, 26596, 26592],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -460363,7 +460363,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30880, 23089, 30878, 32509, 23090, 30882, 30877, 23092, 30879, 30881, 23088, 23091],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30886, 23098, 30884, 32513, 23099, 30888, 30883, 23101, 30885, 30887, 23097, 23100],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -460568,7 +460568,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31550, 26588, 31549, 31547, 26593, 31546, 31551, 26591, 31548, 26592, 26589, 26590],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31556, 26597, 31555, 31553, 26602, 31552, 31557, 26600, 31554, 26601, 26598, 26599],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -460774,7 +460774,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23093, 23095, 23097, 30888, 23098, 30883, 30887, 23094, 30886, 30884, 23096, 30885],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23102, 23104, 23106, 30894, 23107, 30889, 30893, 23103, 30892, 30890, 23105, 30891],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -460979,7 +460979,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26597, 26596, 26594, 26601, 26599, 26600, 26595, 26604, 26602, 26605, 26603, 26598],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26606, 26605, 26603, 26610, 26608, 26609, 26604, 26613, 26611, 26614, 26612, 26607],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -461185,7 +461185,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23105, 23101, 23107, 23099, 23103, 23102, 23109, 23108, 23104, 23100, 23106, 23110],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23114, 23110, 23116, 23108, 23112, 23111, 23118, 23117, 23113, 23109, 23115, 23119],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -461390,7 +461390,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31552, 26606, 31553, 34359, 26608, 34358, 33600, 26607, 33601, 34025, 26609, 33599],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31558, 26615, 31559, 34359, 26617, 34358, 33600, 26616, 33601, 34025, 26618, 33599],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -461595,7 +461595,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32897, 26610, 32896, 34026, 26613, 34360, 33604, 26612, 33602, 33603, 26611, 33605],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32901, 26619, 32900, 34026, 26622, 34360, 33604, 26621, 33602, 33603, 26620, 33605],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -461801,7 +461801,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23114, 23113, 23112, 30892, 23111, 30893, 30889, 23115, 30890, 30894, 23116, 30891],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23123, 23122, 23121, 30898, 23120, 30899, 30895, 23124, 30896, 30900, 23125, 30897],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -462006,7 +462006,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31555, 26615, 31556, 26616, 26617, 34027, 33606, 26618, 31558, 31554, 26614, 31557],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31561, 26624, 31562, 26625, 26626, 34027, 33606, 26627, 31564, 31560, 26623, 31563],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -462212,7 +462212,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23118, 23122, 23120, 30897, 23121, 30895, 30899, 23119, 30900, 30898, 23117, 30896],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23127, 23131, 23129, 30903, 23130, 30901, 30905, 23128, 30906, 30904, 23126, 30902],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -462417,7 +462417,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31560, 26622, 31559, 33607, 26621, 31561, 31564, 26619, 34028, 31563, 26620, 31562],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31566, 26631, 31565, 33607, 26630, 31567, 31570, 26628, 34028, 31569, 26629, 31568],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -462622,7 +462622,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26629, 26623, 26628, 34361, 26626, 34029, 33608, 26624, 32898, 31565, 26627, 26625],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26638, 26632, 26637, 34361, 26635, 34029, 33608, 26633, 32902, 31571, 26636, 26634],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -462827,7 +462827,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26634, 26630, 26633, 33610, 26632, 33612, 33611, 26631, 33609, 34363, 34362, 34620],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26643, 26639, 26642, 33610, 26641, 33612, 33611, 26640, 33609, 34363, 34362, 34620],
 		Masks: [ 
 [	0x01,0xFF,0xF7,0x8A,0xFF,0x02,0xF8,0xFF,0xF8,0x86,0xFF,0x07,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0x00,0xF0]
 ]
@@ -463033,7 +463033,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23124, 23123, 23127, 33507, 23125, 33506, 33504, 23126, 33505, 34322, 34323, 34579],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23133, 23132, 23136, 33507, 23134, 33506, 33504, 23135, 33505, 34322, 34323, 34579],
 		Masks: [ 
 [	0x01,0xFF,0xF7,0x89,0xFF,0x03,0x7F,0xFC,0x7F,0xFC,0x85,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0x7F,0x00,0xFE]
 ]
@@ -463238,7 +463238,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26636, 26638, 26635, 33614, 26639, 33616, 33613, 26637, 33615, 34365, 34364, 34621],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26645, 26647, 26644, 33614, 26648, 33616, 33613, 26646, 33615, 34365, 34364, 34621],
 		Masks: [ 
 [	0x01,0xFF,0xF7,0x8A,0xFF,0x02,0xF8,0xFF,0xF8,0x86,0xFF,0x07,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0x00,0xF0]
 ]
@@ -463444,7 +463444,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23132, 23131, 23130, 33968, 23133, 33972, 33969, 23129, 33970, 33973, 23128, 33971],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23141, 23140, 23139, 33968, 23142, 33972, 33969, 23138, 33970, 33973, 23137, 33971],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -463648,7 +463648,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 31567, 26640, 31568, 33620, 33619, 33621, 33622, 33618, 33617, 31566, 26641, 32899],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:15,		TPEntryIndex: [ 31573, 26649, 31574, 33620, 33619, 33621, 33622, 33618, 33617, 31572, 26650, 32903],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -463849,7 +463849,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31570, 26642, 31571, 33624, 33625, 33628, 33627, 33626, 33623, 31569, 26643, 32900],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31576, 26651, 31577, 33624, 33625, 33628, 33627, 33626, 33623, 31575, 26652, 32904],
 		Masks: [ 
 [	0x96,0xFF,0x07,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0x00,0xFE]
 ]
@@ -464055,7 +464055,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23139, 23140, 23136, 23143, 23141, 23137, 23138, 23142, 23134, 23144, 23135, 23145],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23148, 23149, 23145, 23152, 23150, 23146, 23147, 23151, 23143, 23153, 23144, 23154],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -464260,7 +464260,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31574, 26644, 31572, 33633, 33630, 33629, 33631, 33632, 33634, 32901, 31573, 32902],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31580, 26653, 31578, 33633, 33630, 33629, 33631, 33632, 33634, 32905, 31579, 32906],
 		Masks: [ 
 [	0x9A,0xFF,0x03,0xFE,0xFF,0xFE,0xFF,0x00,0xFE]
 ]
@@ -464465,7 +464465,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31577, 26645, 31576, 33637, 33640, 33639, 33638, 33635, 33636, 32903, 31575, 32904],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31583, 26654, 31582, 33637, 33640, 33639, 33638, 33635, 33636, 32907, 31581, 32908],
 		Masks: [ 
 [	0x9A,0xFF,0x03,0xFE,0xFF,0xFE,0xFF,0x00,0xFE]
 ]
@@ -464671,7 +464671,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33360, 23146, 33361, 36932, 35037, 36935, 36934, 35036, 36933, 36931, 33974, 36936],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33360, 23155, 33361, 36932, 35037, 36935, 36934, 35036, 36933, 36931, 33974, 36936],
 		Masks: [ 
 [	0x9B,0xFF,0x02,0xDF,0xFB,0x3F,0x00,0xFC]
 ]
@@ -464876,7 +464876,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33641, 32905, 33642, 34624, 34622, 34628, 34626, 34623, 34625, 35941, 34627, 35942],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33641, 32909, 33642, 34624, 34622, 34628, 34626, 34623, 34625, 35941, 34627, 35942],
 		Masks: [ 
 [	0x07,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0x97,0xFF]
 ]
@@ -465082,7 +465082,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23149, 23152, 23154, 23155, 23157, 23147, 23148, 23158, 23153, 23150, 23156, 23151],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23158, 23161, 23163, 23164, 23166, 23156, 23157, 23167, 23162, 23159, 23165, 23160],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -465287,7 +465287,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26653, 26646, 26650, 26655, 26652, 26647, 26657, 26654, 26651, 26648, 26649, 26656],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26662, 26655, 26659, 26664, 26661, 26656, 26666, 26663, 26660, 26657, 26658, 26665],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -465492,7 +465492,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31579, 26663, 26659, 31578, 26661, 26658, 31580, 26665, 26660, 31581, 26662, 26664],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31585, 26672, 26668, 31584, 26670, 26667, 31586, 26674, 26669, 31587, 26671, 26673],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -465698,7 +465698,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33362, 23159, 33363, 36941, 35038, 36939, 36942, 35039, 36937, 36938, 33975, 36940],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33362, 23168, 33363, 36941, 35038, 36939, 36942, 35039, 36937, 36938, 33975, 36940],
 		Masks: [ 
 [	0x9B,0xFF,0x02,0xDF,0xFB,0x3F,0x00,0xFC]
 ]
@@ -465903,7 +465903,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32911, 26668, 26666, 32909, 32906, 32910, 32907, 32912, 32908, 31582, 26667, 31583],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32915, 26677, 26675, 32913, 32910, 32914, 32911, 32916, 32912, 31588, 26676, 31589],
 		Masks: [ 
 [	0x96,0xFF,0x07,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0x00,0xFF]
 ]
@@ -466108,7 +466108,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31584, 26669, 31585, 32920, 32917, 32914, 32919, 32915, 32918, 32916, 26670, 32913],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31590, 26678, 31591, 32924, 32921, 32918, 32923, 32919, 32922, 32920, 26679, 32917],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0xFF,0x00,0x7E]
 ]
@@ -466314,7 +466314,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23163, 23165, 23160, 30904, 23164, 30903, 30901, 23162, 30905, 30906, 23161, 30902],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23172, 23174, 23169, 30910, 23173, 30909, 30907, 23171, 30911, 30912, 23170, 30908],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -466519,7 +466519,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26672, 26675, 31586, 32925, 26671, 32922, 32926, 26673, 32921, 32923, 26674, 32924],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26681, 26684, 31592, 32929, 26680, 32926, 32930, 26682, 32925, 32927, 26683, 32928],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -466725,7 +466725,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23176, 23169, 23167, 23177, 23168, 23166, 23175, 23172, 23173, 23171, 23174, 23170],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23185, 23178, 23176, 23186, 23177, 23175, 23184, 23181, 23182, 23180, 23183, 23179],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -466930,7 +466930,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26677, 26676, 26680, 33643, 26679, 32928, 33645, 26681, 32929, 33644, 26678, 32927],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26686, 26685, 26689, 33643, 26688, 32932, 33645, 26690, 32933, 33644, 26687, 32931],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -467136,7 +467136,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23178, 23179, 23180, 33510, 23182, 32511, 33509, 23183, 32512, 33508, 23181, 32510],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23187, 23188, 23189, 33510, 23191, 32515, 33509, 23192, 32516, 33508, 23190, 32514],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -467341,7 +467341,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31588, 26682, 31589, 33649, 33647, 33648, 33646, 33650, 33651, 32930, 31587, 32931],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31594, 26691, 31595, 33649, 33647, 33648, 33646, 33650, 33651, 32934, 31593, 32935],
 		Masks: [ 
 [	0x96,0xFF,0x07,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0x00,0xFE]
 ]
@@ -467547,7 +467547,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30908, 23184, 30907, 33514, 33515, 33513, 33512, 33516, 33511, 32513, 30909, 32514],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30914, 23193, 30913, 33514, 33515, 33513, 33512, 33516, 33511, 32517, 30915, 32518],
 		Masks: [ 
 [	0x96,0xFF,0x07,0xFE,0xFF,0x7E,0xFF,0xFE,0x7F,0x7E,0x3F,0x00,0x7E]
 ]
@@ -467752,7 +467752,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31590, 26683, 31591, 32936, 32934, 32938, 32935, 32937, 32932, 32933, 26684, 32939],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31596, 26692, 31597, 32940, 32938, 32942, 32939, 32941, 32936, 32937, 26693, 32943],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0xFF,0x00,0x7E]
 ]
@@ -467958,7 +467958,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23192, 23196, 23188, 23187, 23191, 23185, 23186, 23194, 23189, 23190, 23193, 23195],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23201, 23205, 23197, 23196, 23200, 23194, 23195, 23203, 23198, 23199, 23202, 23204],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -468163,7 +468163,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26695, 26696, 26690, 26688, 26687, 26685, 26689, 26692, 26694, 26686, 26693, 26691],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26704, 26705, 26699, 26697, 26696, 26694, 26698, 26701, 26703, 26695, 26702, 26700],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -468369,7 +468369,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23204, 23197, 23207, 23198, 23200, 23205, 23203, 23201, 23202, 23206, 23199, 23208],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23213, 23206, 23216, 23207, 23209, 23214, 23212, 23210, 23211, 23215, 23208, 23217],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -468574,7 +468574,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31592, 26698, 31593, 34371, 26700, 34369, 34366, 26697, 34367, 34370, 26699, 34368],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31598, 26707, 31599, 34371, 26709, 34369, 34366, 26706, 34367, 34370, 26708, 34368],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -468779,7 +468779,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32940, 26704, 32941, 34377, 26702, 34375, 34372, 26703, 34374, 34373, 26701, 34376],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32944, 26713, 32945, 34377, 26711, 34375, 34372, 26712, 34374, 34373, 26710, 34376],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -468985,7 +468985,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23212, 23210, 23211, 30912, 23214, 30910, 30913, 23209, 30914, 30911, 23213, 30915],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23221, 23219, 23220, 30918, 23223, 30916, 30919, 23218, 30920, 30917, 23222, 30921],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -469190,7 +469190,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26709, 26706, 31594, 32943, 26705, 32946, 32942, 26708, 32944, 32947, 26707, 32945],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26718, 26715, 31600, 32947, 26714, 32950, 32946, 26717, 32948, 32951, 26716, 32949],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -469396,7 +469396,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23224, 23220, 23219, 23221, 23218, 23226, 23216, 23215, 23223, 23217, 23222, 23225],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23233, 23229, 23228, 23230, 23227, 23235, 23225, 23224, 23232, 23226, 23231, 23234],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -469601,7 +469601,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31595, 26711, 26714, 32950, 26716, 26713, 32948, 26712, 32951, 32949, 26715, 26710],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31601, 26720, 26723, 32954, 26725, 26722, 32952, 26721, 32955, 32953, 26724, 26719],
 		Masks: [ 
 [	0x8D,0xFF,0x02,0xEF,0xFF,0xEF,0x8A,0xFF,0x02,0xFC,0x1F,0xF8,0x00,0x0F]
 ]
@@ -469806,7 +469806,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32953, 32954, 32952, 34378, 34382, 34384, 34381, 34380, 34383, 35627, 34379, 35626],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32957, 32958, 32956, 34378, 34382, 34384, 34381, 34380, 34383, 35627, 34379, 35626],
 		Masks: [ 
 [	0x1E,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xEC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0x00,0xFC]
@@ -470262,7 +470262,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32526, 32524, 32519, 32527, 32518, 32516, 32528, 32515, 32520, 32525, 32522, 32523, 32529, 32521, 32517],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32530, 32528, 32523, 32531, 32522, 32520, 32532, 32519, 32524, 32529, 32526, 32527, 32533, 32525, 32521],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -471563,7 +471563,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 10,yOrigin: -9,
-		bboxLeft: 1, bboxRight: 19, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32367, 32368, 26717, 21119, 20310, 18101, 18102],
+		bboxLeft: 1, bboxRight: 19, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32371, 32372, 26726, 21119, 20310, 18101, 18102],
 sequence: {
 			pName: "spr_NSMBU_toad_small_acrouch",
 			playback: 1,
@@ -472280,7 +472280,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: -11,
-		bboxLeft: 1, bboxRight: 20, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21374, 26721, 26726, 26720, 26719, 26722, 26725, 26723, 26718, 26724],
+		bboxLeft: 1, bboxRight: 20, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21374, 26730, 26735, 26729, 26728, 26731, 26734, 26732, 26727, 26733],
 		Masks: [ 
 [	0x31,0x0F,0xF0,0x00,0x3F,0xFE,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFF,0x00,0x3F,0xFF,0x00,0x1F,
 	0xFC,0x00,0x1F,0xFC,0x00,0x3F,0xF8,0x00,0x3F,0xF0,0x00,0x3F,0xF0,0x00,0x3F,0xF8,0x00,0x03,0xFC,0x00,0x00]
@@ -472461,7 +472461,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: -16,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31609, 31639, 31623, 31624, 31606, 31600, 31633, 31614, 31638, 31629, 31625, 31631, 31637, 31617, 31643, 31616, 31610, 31642, 31608, 31604, 31618, 31626, 31603, 31601, 31597, 31620, 31628, 31612, 31632, 31621, 31607, 31613, 31619, 31636, 31627, 31602, 31596, 31611, 31605, 31640, 31599, 31598, 31635, 31634, 31641, 31630, 31615, 31622],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31615, 31645, 31629, 31630, 31612, 31606, 31639, 31620, 31644, 31635, 31631, 31637, 31643, 31623, 31649, 31622, 31616, 31648, 31614, 31610, 31624, 31632, 31609, 31607, 31603, 31626, 31634, 31618, 31638, 31627, 31613, 31619, 31625, 31642, 31633, 31608, 31602, 31617, 31611, 31646, 31605, 31604, 31641, 31640, 31647, 31636, 31621, 31628],
 		Masks: [ 
 [	0x07,0x3F,0xC0,0x7F,0xF0,0xFF,0xFC,0xFF,0xFE,0x85,0xFF,0x0E,0x7F,0xFF,0x3F,0xFF,0x1F,0xFF,0x3F,0xFE,0x7F,0xF0,0x7F,0xF0,0x7F,0xE0,0x7F,0x00,0xC0]
 ]
@@ -473617,7 +473617,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: -9,
-		bboxLeft: 2, bboxRight: 19, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18110, 20314, 21120, 26727, 32370, 32369],
+		bboxLeft: 2, bboxRight: 19, bboxTop: 1, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18110, 20314, 21120, 26736, 32374, 32373],
 		Masks: [ 
 [	0x40,0x1F,0xF0,0x00,0x7F,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,
 	0xFE,0x00,0x7F,0xFC,0x00,0x7F,0xFC,0x00,0x7F,0xFC,0x00,0x7F,0xF8,0x00,0x3F,0xF8,0x00,0x3F,0xF8,0x00,0x3F,0xFC,0x00,0x1F,0xFC,0x00,0x0F,0xF8,0x00,0x1F,0xF8,0x00,
@@ -479527,7 +479527,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30930, 30928, 30919, 30929, 32296, 30920, 30925, 30918, 30926, 30922, 30927, 30923, 30924, 30921, 30916, 30917],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30936, 30934, 30925, 30935, 32300, 30926, 30931, 30924, 30932, 30928, 30933, 30929, 30930, 30927, 30922, 30923],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -479785,7 +479785,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34489, 32955, 34488],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34489, 32959, 34488],
 		Masks: [ 
 [	0x1E,0x77,0x80,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0x3F,0xF8,0x0F,0xE0,0x07,0xE0,0x07,0xE0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0x7F,0xFC,0x1F,
 	0x00,0xF8]
@@ -479874,7 +479874,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33652, 32958, 32957, 32956],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33652, 32962, 32961, 32960],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x3B,0xB8,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0x01,0xE0,0x01,0xE0,0x01,0xE0,0x73,0xFC,0xFB,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x07,0x80,0x07,
 	0x00,0x80]
@@ -483228,7 +483228,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 13,yOrigin: 6,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 3, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31644],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 3, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31650],
 		Masks: [ 
 [	0x1C,0xC0,0x00,0xF0,0x00,0xFE,0x00,0xFF,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFE,0x7F,0xFE,0x7F,0xFF,0x7F,0xFF,0x3F,0xFF,0x0F,0xFE,0x1F,0xFE,0x03,0xFC,0x03,0x00,0xF8]
 ]
@@ -484031,7 +484031,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 16,
-		bboxLeft: 5, bboxRight: 42, bboxTop: 18, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18846, 19604, 20315, 20762, 20763, 20317, 20316, 20318, 19603, 18849, 18847, 19513, 20694, 21121, 30684, 30685, 20696, 20695, 20084, 20082, 18848, 20083],
+		bboxLeft: 5, bboxRight: 42, bboxTop: 18, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18846, 19604, 20315, 20762, 20763, 20317, 20316, 20318, 19603, 18849, 18847, 19513, 20694, 21121, 30693, 30694, 20696, 20695, 20084, 20082, 18848, 20083],
 		Masks: [ 
 [	0x31,0xFF,0x00,0x00,0x0F,0xFC,0xFF,0x80,0x00,0x1F,0xFC,0xFF,0xE0,0x00,0x3F,0xF8,0xFF,0xE0,0x00,0x7F,0xFC,0xFF,0xE0,0x00,0xFF,0xF8,0xFF,0xE0,0x01,0xFF,0xF8,0xFF,
 	0xE0,0x01,0xFF,0xF0,0xFF,0xE0,0x01,0xFF,0xE0,0xFF,0xC0,0x00,0xFF,0xC0,0x7F,0x80,0x00,0x7F,0x80,0x84,0x00]
@@ -484368,7 +484368,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 14, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31645],
+ bboxRight: 15, bboxTop: 14, bboxBottom: 28, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31651],
 		Masks: [ 
 [	0x1C,0x00,0x03,0x00,0x0F,0x00,0x7F,0x0F,0xFF,0x1F,0xFE,0x3F,0xFF,0x7F,0xFF,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xF0,0x7F,0xF8,0x3F,0xC0,0x1F,0x00,0xC0]
 ]
@@ -484431,7 +484431,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 12,		bboxLeft: 1, bboxRight: 18, bboxTop: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31647, 32371, 32372, 34031, 34558, 34559, 34629, 34557, 33433, 31646, 32230, 33744, 34385, 34030, 34032, 33302, 32231],
+		xOrigin: 12,		bboxLeft: 1, bboxRight: 18, bboxTop: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31653, 32375, 32376, 34031, 34558, 34559, 34629, 34557, 33433, 31652, 32236, 33744, 34385, 34030, 34032, 33306, 32237],
 		Masks: [ 
 [	0x2E,0xFF,0xF8,0x00,0xFF,0xFC,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xC0,0x7F,0xFF,0xC0,0xFF,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFF,0x00,0x1F,0xFE,0x83,0x00]
@@ -484767,7 +484767,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26729, 26728],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26738, 26737],
 		Masks: [ 
 [	0x07,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1E,0x00,0x78]
 ]
@@ -485023,7 +485023,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 16, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16103, 32259, 16109, 16102, 16106, 16107, 16104, 16108, 16105, 16101],
+ bboxRight: 16, bboxBottom: 25, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16103, 32265, 16109, 16102, 16106, 16107, 16104, 16108, 16105, 16101],
 		Masks: [ 
 [	0x4C,0x7F,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,
@@ -486061,7 +486061,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26730, 26731],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26739, 26740],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -486136,7 +486136,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26734, 26735],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26743, 26744],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -486211,7 +486211,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26733, 26732],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26742, 26741],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -486286,7 +486286,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26737, 26736],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26746, 26745],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -486361,7 +486361,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33838, 26738],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33838, 26747],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -486436,7 +486436,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33839, 26739],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33839, 26748],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -489723,7 +489723,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33342],
+ bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33346],
 		Masks: [ 
 [	0xFF,0x80,0xD7,0x80]
 ]
@@ -489864,7 +489864,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26742, 26741, 26740],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26751, 26750, 26749],
 		Masks: [ 
 [	0x1E,0x01,0xC0,0x03,0xF0,0x07,0xF8,0x0F,0xFC,0x13,0xFE,0x2F,0xFE,0x73,0xFF,0xC1,0xFF,0xC1,0xFF,0x73,0xFF,0x2F,0xFE,0x13,0xFE,0x0F,0xFC,0x07,0xF8,0x03,0xF0,0x01,
 	0x00,0xC0]
@@ -489953,7 +489953,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 3, bboxRight: 21, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26743, 26744, 26745, 19853],
+		xOrigin: 3, bboxRight: 21, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26752, 26753, 26754, 19853],
 		Masks: [ 
 [	0x2E,0x03,0xFE,0x00,0x0F,0xFF,0x80,0x1F,0xFF,0xC0,0x3F,0xFF,0xE0,0x7F,0xFF,0xF0,0x7F,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,
 	0xFF,0xFC,0x9F,0xFF,0xC4,0x0B,0xFE,0x00,0x06,0xFC,0x00,0x03,0xF8,0x00,0x01,0xB0,0x00,0x00]
@@ -490056,7 +490056,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26750, 26748, 26746, 26749, 26747],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26759, 26757, 26755, 26758, 26756],
 		Masks: [ 
 [	0x0B,0x03,0x80,0x0F,0xE0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0x82,0xFF,0x0F,0x8F,0xFF,0x8F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x0F,0xE0,0x03,
 	0x00,0x80]
@@ -490172,7 +490172,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 16,
- bboxRight: 21, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26752, 26753, 26751, 19854],
+ bboxRight: 21, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26761, 26762, 26760, 19854],
 		Masks: [ 
 [	0x2E,0x03,0xFE,0x00,0x0F,0xFF,0x80,0x1F,0xFF,0xC0,0x3F,0xFF,0xE0,0x7F,0xFF,0xF0,0x7F,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,
 	0xFF,0xFC,0x9F,0xFF,0xC4,0x0B,0xFE,0x00,0x06,0xFC,0x00,0x03,0xF8,0x00,0x01,0xB0,0x00,0x00]
@@ -490600,7 +490600,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26754, 21122],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26763, 21122],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -490676,7 +490676,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26755],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26764],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x0C,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0xE0,0x03,0xC0,0x03,0x00,0xC0]
 ]
@@ -490798,7 +490798,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26756, 34845],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26765, 34845],
 		Masks: [ 
 [	0x03,0x7F,0xFC,0xFF,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -490874,7 +490874,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26760, 26762, 26761, 26759],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26769, 26771, 26770, 26768],
 		Masks: [ 
 [	0x1E,0x03,0x00,0xC7,0x8C,0xF7,0xBC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xF7,0xBC,0xC7,0x8C,0x03,
 	0x00,0x00]
@@ -490977,7 +490977,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26757, 26758],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26766, 26767],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -491258,7 +491258,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26764, 34034, 35799, 34033, 26763, 34036, 35800, 34035],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26773, 34034, 35799, 34033, 26772, 34036, 35800, 34035],
 		Masks: [ 
 [	0x09,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0x8C,0xFF,0x07,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,0xF8,0x3F,0x00,0xE0]
 ]
@@ -491411,7 +491411,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 116, bboxRight: 135, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31648, 31649],
+		bboxLeft: 116, bboxRight: 135, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31654, 31655],
 		Masks: [ 
 [	0x22,0x60,0x00,0x60,0xF0,0x00,0xF0,0xE1,0xF0,0x70,0xE3,0xF8,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xF3,
 	0xF8,0xF0,0x61,0xF0,0x00,0x60]
@@ -493895,7 +493895,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26766, 26765],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26775, 26774],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -494369,7 +494369,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32960, 32959, 26767, 20890],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32964, 32963, 26776, 20890],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -494473,7 +494473,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32531, 32530, 23227, 23228],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32535, 32534, 23236, 23237],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -494576,7 +494576,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26768, 26769],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26777, 26778],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -495129,7 +495129,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5095, 26771, 36299, 35724, 5096, 26770, 35725, 36300, 36721, 34846, 5097, 26772, 34847, 35726, 36720],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5095, 26780, 36299, 35724, 5096, 26779, 35725, 36300, 36721, 34846, 5097, 26781, 34847, 35726, 36720],
 		Masks: [ 
 [	0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xFC,0xEF,0xFF,0x06,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0x00,0xFC]
 ]
@@ -495910,7 +495910,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26775, 26774, 26773, 26776],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26784, 26783, 26782, 26785],
 		Masks: [ 
 [	0x0B,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x93,0xFF]
 ]
@@ -496467,7 +496467,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26777],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26786],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x95,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -496529,7 +496529,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26780, 26778, 26781, 26779],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26789, 26787, 26790, 26788],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -497897,7 +497897,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 19, bboxTop: 5, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20472, 21535, 32234, 21534, 21258, 30687, 32233, 20471, 20812, 21533, 32232, 30686, 21259],
+		bboxLeft: 1, bboxRight: 19, bboxTop: 5, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20472, 21535, 32240, 21534, 21258, 30696, 32239, 20471, 20812, 21533, 32238, 30695, 21259],
 		Masks: [ 
 [	0x49,0x03,0x00,0x00,0x07,0x80,0x00,0x0F,0xC0,0x00,0x0F,0xE0,0x00,0x1F,0xF0,0x00,0x1F,0xF8,0x00,0x1F,0xF8,0x00,0x1F,0xFC,0x00,0x1F,0xFC,0x00,0x1F,0xFC,0x00,0x3F,
 	0xFC,0x00,0x7F,0xFC,0x00,0xFF,0xFC,0x00,0x0F,0xFE,0x00,0x0F,0xFF,0x00,0x1F,0xFF,0x80,0x0F,0xF8,0x00,0x0F,0xF8,0x00,0x07,0xF8,0x00,0x07,0xF8,0x00,0x07,0xF8,0x00,
@@ -498700,7 +498700,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26783, 26782, 26784, 31650],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26792, 26791, 26793, 31656],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -498862,7 +498862,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26785, 26787, 26786, 31651],
+		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26794, 26796, 26795, 31657],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -499084,7 +499084,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26788],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26797],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -499210,7 +499210,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33343],
+ bboxBottom: 215, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33347],
 		Masks: [ 
 [	0xFF,0x80,0xD7,0x80]
 ]
@@ -500355,7 +500355,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30635],
+ bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30644],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -500413,7 +500413,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30634],
+ bboxRight: 20, bboxBottom: 11, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30643],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -501606,7 +501606,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31652],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31658],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -501668,7 +501668,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32962, 32963, 32964, 32961],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32966, 32967, 32968, 32965],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -501765,7 +501765,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31653, 31655, 31654, 31656],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31659, 31661, 31660, 31662],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -501863,7 +501863,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26789],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26798],
 		Masks: [ 
 [	0x10,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0x88,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -501925,7 +501925,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 12, bboxRight: 23, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31657, 17539],
+		xOrigin: 12, bboxRight: 23, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31663, 17539],
 		Masks: [ 
 [	0x26,0x00,0x10,0x78,0x00,0x70,0x7C,0x00,0x70,0xFE,0x06,0xF0,0xFF,0x0F,0xF3,0xFF,0x1F,0xFF,0xFF,0x3F,0xFF,0xE0,0x7F,0xFF,0x44,0xFF,0xFF,0xEE,0xFF,0xFF,0xFE,0xFF,
 	0xFF,0xFC,0xFF,0xFF,0x3E,0xFF,0xFF,0x7E,0x85,0xFF,0x01,0x7F,0xFF,0x00,0xFE]
@@ -502001,7 +502001,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 12, bboxRight: 23, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17540, 31658],
+		xOrigin: 12, bboxRight: 23, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17540, 31664],
 		Masks: [ 
 [	0x0F,0x20,0xF0,0x78,0x71,0xF0,0x7C,0xF3,0xFC,0xFE,0xFF,0xFC,0xFF,0xFF,0xFB,0xFF,0x7F,0x83,0xFF,0x00,0xFE,0x87,0xFF,0x11,0xFE,0xFF,0xFF,0xCC,0xFF,0xFF,0x00,0xFF,
 	0xFF,0x00,0xFF,0xFF,0x00,0x7F,0xFF,0x00,0x1F,0xFE,0x00,0x00]
@@ -502078,7 +502078,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33846, 26790, 34392],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33846, 26799, 34392],
 		Masks: [ 
 [	0x05,0x3F,0xF0,0x7F,0xF8,0x7F,0xFC,0x8B,0xFF,0x0C,0x7F,0xFE,0x7F,0xFE,0x3F,0xFE,0x3F,0xFE,0x1F,0xFC,0x0F,0xF8,0x07,0x00,0xE0]
 ]
@@ -502167,7 +502167,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 2,		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31659, 26792, 26791, 21581],
+		xOrigin: 2,		bboxLeft: 2, bboxRight: 17, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31665, 26801, 26800, 21581],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -502268,7 +502268,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26795, 26796, 26793, 26794],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26804, 26805, 26802, 26803],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -502366,7 +502366,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 1,		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32966, 32967, 32969, 32968, 32965, 30688],
+		xOrigin: 1,		bboxLeft: 1, bboxRight: 16, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32970, 32971, 32973, 32972, 32969, 30697],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -502566,7 +502566,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26797, 26798],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26806, 26807],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -502737,7 +502737,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26799],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26808],
 		Masks: [ 
 [	0x10,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0x88,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -502872,7 +502872,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26800, 26801],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26809, 26810],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -502943,7 +502943,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26803, 26804, 26802, 26805],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26812, 26813, 26811, 26814],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -503041,7 +503041,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31660],
+		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31666],
 		Masks: [ 
 [	0x1E,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x77,0xDC,0x67,0xCC,0x43,0x84,0x03,0x80,0x01,
 	0x00,0x00]
@@ -503104,7 +503104,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32375, 32374, 32376, 32373],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32379, 32378, 32380, 32377],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -503201,7 +503201,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26808, 26806, 26809, 26807],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26817, 26815, 26818, 26816],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -503595,7 +503595,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26810, 21124, 20328, 19137, 17541],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26819, 21124, 20328, 19137, 17541],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -503713,7 +503713,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26811, 21125, 20329, 19138, 17542],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26820, 21125, 20329, 19138, 17542],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -506637,7 +506637,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26813, 26812],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26822, 26821],
 		Masks: [ 
 [	0x0D,0x03,0xC0,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x08,0x7F,0xFE,0x0F,0xF0,0x0F,0xF0,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -507144,7 +507144,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31661, 34037],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31667, 34037],
 		Masks: [ 
 [	0x0A,0x09,0x00,0x39,0x84,0x79,0xDE,0x79,0xCE,0x7D,0xFE,0xF9,0x82,0xFF,0x02,0xFD,0xFF,0xF9,0x85,0xFF,0x07,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xF8,0x0F,0x00,0xE0]
 ]
@@ -507219,7 +507219,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26814, 26817, 26816, 26815],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26823, 26826, 26825, 26824],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507320,7 +507320,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26820, 26821, 26818, 26822, 26819],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26829, 26830, 26827, 26831, 26828],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507434,7 +507434,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26826, 26825, 26824, 26823],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26835, 26834, 26833, 26832],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507535,7 +507535,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26830, 26829, 26827, 26828],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26839, 26838, 26836, 26837],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507636,7 +507636,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26834, 26832, 26835, 26833, 26831, 26836],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26843, 26841, 26844, 26842, 26840, 26845],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -507763,7 +507763,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26843, 26844, 26841, 26842],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26852, 26853, 26850, 26851],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507864,7 +507864,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26837, 26839, 26840, 26838],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26846, 26848, 26849, 26847],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -507965,7 +507965,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26845],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26854],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -508106,7 +508106,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31662, 31663],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31668, 31669],
 		Masks: [ 
 [	0x0A,0x01,0xE0,0x07,0xF8,0x0F,0xFC,0x1F,0xFE,0x9F,0xFE,0xBF,0x84,0xFF,0x0C,0xBF,0xFF,0x9F,0xFE,0x1F,0xFE,0x1F,0xFC,0x1F,0xFE,0x1F,0xFE,0x0F,0x00,0x3C]
 ]
@@ -508182,7 +508182,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32971, 32970],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32975, 32974],
 		Masks: [ 
 [	0x18,0xDF,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0xDF,0x82,0x00]
 ]
@@ -508258,7 +508258,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31664, 26846],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31670, 26855],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -508334,7 +508334,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31666, 31667],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31672, 31673],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -508410,7 +508410,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31665, 26847],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31671, 26856],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -508486,7 +508486,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31670, 31669],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31676, 31675],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -508562,7 +508562,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31672, 31671],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31678, 31677],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -508638,7 +508638,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31668, 26848],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31674, 26857],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -509177,7 +509177,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36701, 31673, 35353],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36701, 31679, 35353],
 		Masks: [ 
 [	0x1C,0x73,0xC0,0x7F,0xF0,0x3F,0xF8,0xFF,0xFC,0xFF,0xFE,0x3F,0xFE,0x7F,0xFF,0x7F,0xF8,0x7F,0xF8,0x7F,0xF0,0x7F,0xF0,0x7F,0xF0,0xFF,0xF0,0x0F,0xE0,0x03,0x00,0xC0]
 ]
@@ -509359,7 +509359,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26849, 31674, 26850],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26858, 31680, 26859],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -509448,7 +509448,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31675, 26851],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31681, 26860],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -509523,7 +509523,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31676, 31677],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31682, 31683],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -509596,7 +509596,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 2, bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32235, 34194, 35769, 36448],
+		bboxLeft: 2, bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32241, 34194, 35769, 36448],
 		Masks: [ 
 [	0x1A,0xCF,0xA0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xCF,0xA0,0x00,0x00,0x00]
 ]
@@ -509699,7 +509699,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31678, 31679],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31684, 31685],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -510801,7 +510801,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26852],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26861],
 		Masks: [ 
 [	0x11,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x85,0xFF,0x06,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0x00,0xFC]
 ]
@@ -510864,7 +510864,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26853],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26862],
 		Masks: [ 
 [	0x1E,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xEF,0xF0,0x67,0xF8,0x63,0xFC,0x21,0xFE,0x20,
 	0x00,0xFF]
@@ -511731,7 +511731,7 @@ nineslice: {
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26856, 26855, 26854, 26857],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26865, 26864, 26863, 26866],
 		Masks: [ 
 [	0x07,0x01,0x80,0x01,0x80,0x03,0xC0,0x03,0xC0,0x85,0xFF,0x01,0x7F,0xFE,0x8D,0xFF,0x00,0x1F,0x00,0xF8]
 ]
@@ -512319,7 +512319,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26860, 26859, 26858],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26869, 26868, 26867],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -512407,7 +512407,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26861, 26862, 26863],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26870, 26871, 26872],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -512495,7 +512495,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26865, 26866, 26864],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26874, 26875, 26873],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -512584,7 +512584,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32973, 32974, 32972],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32977, 32978, 32976],
 		Masks: [ 
 [	0x09,0xDF,0xC0,0xDF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0x88,0xFF,0x07,0xFE,0xFF,0xFC,0xFF,0xF8,0xDF,0xF0,0xDF,0x00,0xC0]
 ]
@@ -512674,7 +512674,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32975, 32976],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32979, 32980],
 		Masks: [ 
 [	0x18,0xFF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,0x82,0x00]
 ]
@@ -512750,7 +512750,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32978, 32977, 32979],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32982, 32981, 32983],
 		Masks: [ 
 [	0x18,0xFF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,0x82,0x00]
 ]
@@ -512934,7 +512934,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31680, 31681],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31686, 31687],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -513297,7 +513297,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31682],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31688],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -513435,7 +513435,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31683, 26867],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31689, 26876],
 		Masks: [ 
 [	0x1E,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x3F,0xFE,0x7F,
 	0x00,0xFF]
@@ -513512,7 +513512,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31684, 26868],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31690, 26877],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -513587,7 +513587,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31685, 26869],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31691, 26878],
 		Masks: [ 
 [	0x1E,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x3F,0xFE,0x7F,
 	0x00,0xDF]
@@ -513664,7 +513664,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31688, 31687],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31694, 31693],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -513740,7 +513740,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31686, 26870],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31692, 26879],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -513816,7 +513816,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33434, 33435, 32980],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33434, 33435, 32984],
 		Masks: [ 
 [	0x1E,0x1F,0xDC,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,
 	0x00,0xFC]
@@ -513908,7 +513908,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33851, 26873, 33850, 26874, 33848, 26871, 33849, 26872, 35422, 35421, 35424, 35423],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33851, 26882, 33850, 26883, 33848, 26880, 33849, 26881, 35422, 35421, 35424, 35423],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -514116,7 +514116,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32981, 18490, 32984, 18491, 32982, 18492, 32983, 18489, 35426, 35428, 35425, 35427],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32985, 18490, 32988, 18491, 32986, 18492, 32987, 18489, 35426, 35428, 35425, 35427],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -514324,7 +514324,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33852, 26875, 33855, 26876, 33854, 26877, 33853, 26878, 35429, 35430, 35431, 35432],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33852, 26884, 33855, 26885, 33854, 26886, 33853, 26887, 35429, 35430, 35431, 35432],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -514788,7 +514788,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26880, 26879],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26889, 26888],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -515017,7 +515017,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32986, 32985],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32990, 32989],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -515174,7 +515174,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32987, 31689],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32991, 31695],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -515251,7 +515251,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32988, 31690],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32992, 31696],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -516102,7 +516102,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26881, 31691],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26890, 31697],
 		Masks: [ 
 [	0x08,0x00,0xF8,0x0F,0xF0,0x1F,0xF8,0x1F,0xFE,0x7F,0x84,0xFF,0x10,0x7F,0xFF,0x7F,0xFE,0xBF,0xFF,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0x7F,0xFE,0x7F,0xFC,0x23,0x00,0xF0]
 ]
@@ -516177,7 +516177,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26882, 31692],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26891, 31698],
 		Masks: [ 
 [	0x08,0x00,0xF8,0x0F,0xF0,0x1F,0xF8,0x1F,0xFE,0x7F,0x84,0xFF,0x10,0x7F,0xFF,0x7F,0xFE,0xBF,0xFF,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0x7F,0xFE,0x7F,0xFC,0x23,0x00,0xF0]
 ]
@@ -516252,7 +516252,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31693, 31695, 31694, 31698, 31697, 31696],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31699, 31701, 31700, 31704, 31703, 31702],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -516379,7 +516379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31704, 31700, 31703, 31699, 31702, 31701],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31710, 31706, 31709, 31705, 31708, 31707],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -516506,7 +516506,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31710, 31708, 31707, 31709, 31705, 31706],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31716, 31714, 31713, 31715, 31711, 31712],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -516633,7 +516633,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31711, 31713, 31714, 31712],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31717, 31719, 31720, 31718],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -516734,7 +516734,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31715, 31720, 31719, 31717, 31718, 31716],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31721, 31726, 31725, 31723, 31724, 31722],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -516861,7 +516861,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31721, 31727, 31726, 31723, 32377, 31725, 31722, 31724],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31727, 31733, 31732, 31729, 32381, 31731, 31728, 31730],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -517014,7 +517014,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31729, 31731, 31732, 31733, 32378, 31728, 31730, 31734],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31735, 31737, 31738, 31739, 32382, 31734, 31736, 31740],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -517167,7 +517167,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31741, 31737, 31739, 31740, 32379, 31735, 31736, 31738],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31747, 31743, 31745, 31746, 32383, 31741, 31742, 31744],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -517320,7 +517320,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31748, 31745, 31747, 31742, 31746, 31749, 31744, 31743],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31754, 31751, 31753, 31748, 31752, 31755, 31750, 31749],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -517473,7 +517473,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31755, 31752, 31756, 31757, 31750, 31753, 31754, 31751],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31761, 31758, 31762, 31763, 31756, 31759, 31760, 31757],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -517626,7 +517626,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31765, 31760, 31758, 31761, 31763, 31764, 31762, 31759],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31771, 31766, 31764, 31767, 31769, 31770, 31768, 31765],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -517779,7 +517779,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31770, 31769, 31767, 31766, 31771, 31768],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31776, 31775, 31773, 31772, 31777, 31774],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -517906,7 +517906,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31777, 31772, 31776, 31775, 32380, 31773, 31774, 31778],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31783, 31778, 31782, 31781, 32384, 31779, 31780, 31784],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -518059,7 +518059,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31779, 31786, 31784, 31785, 31780, 31782, 31781, 31783],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31785, 31792, 31790, 31791, 31786, 31788, 31787, 31789],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -518212,7 +518212,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31792, 31787, 31790, 31793, 32381, 31791, 31789, 31788],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31798, 31793, 31796, 31799, 32385, 31797, 31795, 31794],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -518365,7 +518365,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31794, 31798, 31800, 31795, 32382, 31799, 31797, 31796],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31800, 31804, 31806, 31801, 32386, 31805, 31803, 31802],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -518518,7 +518518,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31808, 31805, 31806, 31803, 31807, 31802, 31804, 31801],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31814, 31811, 31812, 31809, 31813, 31808, 31810, 31807],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -518671,7 +518671,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31810, 31809, 31811, 31812],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31816, 31815, 31817, 31818],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -518772,7 +518772,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31817, 31816, 31813, 31819, 32383, 31818, 31814, 31815],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31823, 31822, 31819, 31825, 32387, 31824, 31820, 31821],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -518925,7 +518925,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31820, 31822, 31825, 31821, 31823, 31824],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31826, 31828, 31831, 31827, 31829, 31830],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -519052,7 +519052,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31827, 31832, 31831, 31826, 32384, 31830, 31828, 31829],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31833, 31838, 31837, 31832, 32388, 31836, 31834, 31835],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -519205,7 +519205,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31833, 31838, 31834, 31835, 32385, 31836, 31837, 31839],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31839, 31844, 31840, 31841, 32389, 31842, 31843, 31845],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -519358,7 +519358,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31843, 31842, 31846, 31844, 32386, 31841, 31840, 31845],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31849, 31848, 31852, 31850, 32390, 31847, 31846, 31851],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -522568,7 +522568,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33858, 35354, 31847, 35803, 33856, 35629, 35357, 35355, 36722, 34854, 35356, 33857, 31848],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33858, 35354, 31853, 35803, 33856, 35629, 35357, 35355, 36722, 34854, 35356, 33857, 31854],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -522782,7 +522782,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33861, 35359, 31850, 35804, 33860, 35630, 35361, 35360, 36723, 34855, 35358, 33859, 31849],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33861, 35359, 31856, 35804, 33860, 35630, 35361, 35360, 36723, 34855, 35358, 33859, 31855],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -522998,7 +522998,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 yOrigin: 16,
- bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16543, 20474, 14845, 32989, 16545, 16544, 15532, 15531, 15304, 14391, 16542, 14392, 14844],
+ bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16543, 20474, 14845, 32993, 16545, 16544, 15532, 15531, 15304, 14391, 16542, 14392, 14844],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -523214,7 +523214,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 yOrigin: 16,
- bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16547, 20475, 14847, 32990, 16548, 16546, 16549, 15533, 15305, 14393, 16550, 14394, 14846],
+ bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16547, 20475, 14847, 32994, 16548, 16546, 16549, 15533, 15305, 14393, 16550, 14394, 14846],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -524288,7 +524288,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26883],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26892],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x85,0xFF,0x14,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xFC,0x3F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -524350,7 +524350,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26889, 26884, 26885, 26886, 26887, 26888],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26898, 26893, 26894, 26895, 26896, 26897],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x85,0xFF,0x14,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xFC,0x3F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -524477,7 +524477,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26893, 26892, 26891, 26894, 26895, 26890],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26902, 26901, 26900, 26903, 26904, 26899],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x85,0xFF,0x14,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xF8,0x1F,0xFC,0x3F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -525044,7 +525044,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 6, bboxRight: 25, bboxTop: 9, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 15794, 18858, 32991, 35735],
+		bboxLeft: 6, bboxRight: 25, bboxTop: 9, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 15794, 18858, 32995, 35735],
 		Masks: [ 
 [	0x43,0x7F,0xFF,0xC0,0xFF,0xFF,0xE0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0x7F,
 	0xFF,0xE0,0x3F,0xFF,0xC0,0x07,0xF8,0x00,0x07,0xF8,0x00,0x07,0xFE,0x00,0x07,0xFE,0x00,0x03,0xFF,0x80,0x03,0xFF,0x80,0x03,0xFF,0x80,0x03,0xFF,0x80,0x01,0xFF,0x80,
@@ -525703,7 +525703,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26899, 26898, 26896, 26897, 26900],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26908, 26907, 26905, 26906, 26909],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -526128,7 +526128,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26901, 21128],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26910, 21128],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -526204,7 +526204,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26903, 26902, 26904, 26905],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26912, 26911, 26913, 26914],
 		Masks: [ 
 [	0x05,0x0F,0xF0,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x14,0x7F,0xFE,0x3F,0xFC,0x0F,0xF0,0x01,0x80,0xE1,0x87,0x71,0x8E,0x79,0x9E,0x3D,0xBC,0x3D,0xBC,0x1F,0xF8,0x03,0x00,
 	0xC0]
@@ -526306,7 +526306,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26907, 26908, 26909, 26906],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26916, 26917, 26918, 26915],
 		Masks: [ 
 [	0x07,0x0F,0xFC,0x0F,0xFC,0xFF,0xFC,0xFF,0xFC,0x8F,0xFF,0x06,0x3F,0xFF,0x3F,0xFF,0x3F,0xF0,0x3F,0x00,0xF0]
 ]
@@ -526771,7 +526771,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26912, 26911, 26914, 26910, 26913],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26921, 26920, 26923, 26919, 26922],
 		Masks: [ 
 [	0x1E,0xFF,0xFF,0x7F,0xFF,0x3F,0xFF,0x1F,0xFF,0x0F,0xFF,0x07,0xFF,0x03,0xFF,0x01,0xFF,0x00,0xFF,0x00,0x7F,0x00,0x3F,0x00,0x1F,0x00,0x0F,0x00,0x07,0x00,0x03,0x00,
 	0x00,0x01]
@@ -526887,7 +526887,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32387, 32992],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32391, 32996],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -526965,7 +526965,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32993, 32996, 32994, 32995],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32997, 33000, 32998, 32999],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -527067,7 +527067,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32388, 32997],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32392, 33001],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -527246,7 +527246,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31851],
+		xOrigin: 8, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31857],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x0F,0xE0,0x0F,0xC0,0x07,
 	0x00,0x80]
@@ -527309,7 +527309,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32390, 32389],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32394, 32393],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,0xF8,0x3F,0xE0,0x1F,
 	0x00,0x80]
@@ -527529,7 +527529,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26916, 26915],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26925, 26924],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -528249,7 +528249,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26918, 26917],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26927, 26926],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -528403,7 +528403,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26919],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26928],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -528761,7 +528761,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26921, 26920],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26930, 26929],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -528836,7 +528836,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26933, 26954, 26932, 26964, 26958, 26926, 26960, 26952, 26931, 26962, 26929, 26966, 26928, 26945, 26963, 26956, 26939, 26943, 26940, 26947, 26971, 26937, 26957, 26934, 26970, 26936, 26967, 26961, 26938, 26942, 26941, 26924, 26935, 26946, 26927, 26923, 26925, 26969, 26948, 26959, 26950, 26951, 26922, 26930, 26949, 26944, 26968, 26955, 26965, 26953],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 26942, 26963, 26941, 26973, 26967, 26935, 26969, 26961, 26940, 26971, 26938, 26975, 26937, 26954, 26972, 26965, 26948, 26952, 26949, 26956, 26980, 26946, 26966, 26943, 26979, 26945, 26976, 26970, 26947, 26951, 26950, 26933, 26944, 26955, 26936, 26932, 26934, 26978, 26957, 26968, 26959, 26960, 26931, 26939, 26958, 26953, 26977, 26964, 26974, 26962],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -529535,7 +529535,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27005, 26993, 27019, 27001, 26985, 27004, 27017, 26976, 26979, 26987, 26990, 27021, 26974, 26997, 27003, 26983, 27009, 27012, 27007, 26995, 26972, 26998, 27006, 27000, 27016, 27011, 26988, 26996, 27008, 27013, 27015, 26994, 27018, 26984, 26991, 26973, 26982, 26986, 26981, 26977, 26992, 26980, 26989, 27010, 27014, 26999, 27020, 26975, 26978, 27002],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27014, 27002, 27028, 27010, 26994, 27013, 27026, 26985, 26988, 26996, 26999, 27030, 26983, 27006, 27012, 26992, 27018, 27021, 27016, 27004, 26981, 27007, 27015, 27009, 27025, 27020, 26997, 27005, 27017, 27022, 27024, 27003, 27027, 26993, 27000, 26982, 26991, 26995, 26990, 26986, 27001, 26989, 26998, 27019, 27023, 27008, 27029, 26984, 26987, 27011],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -530234,7 +530234,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27038, 27064, 27032, 27050, 27069, 27033, 27061, 27040, 27031, 27044, 27034, 27030, 27041, 27035, 27053, 27042, 27046, 27065, 27054, 27051, 27062, 27028, 27036, 27026, 27067, 27063, 27047, 27068, 27029, 27056, 27058, 27022, 27066, 27025, 27027, 27057, 27055, 27052, 27043, 27071, 27024, 27048, 27023, 27059, 27070, 27045, 27049, 27037, 27039, 27060],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27047, 27073, 27041, 27059, 27078, 27042, 27070, 27049, 27040, 27053, 27043, 27039, 27050, 27044, 27062, 27051, 27055, 27074, 27063, 27060, 27071, 27037, 27045, 27035, 27076, 27072, 27056, 27077, 27038, 27065, 27067, 27031, 27075, 27034, 27036, 27066, 27064, 27061, 27052, 27080, 27033, 27057, 27032, 27068, 27079, 27054, 27058, 27046, 27048, 27069],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -530933,7 +530933,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27099, 27072, 27107, 27090, 27120, 27121, 27093, 27083, 27074, 27106, 27089, 27073, 27086, 27075, 27084, 27102, 27119, 27109, 27079, 27078, 27092, 27087, 27077, 27085, 27112, 27081, 27098, 27104, 27080, 27103, 27097, 27115, 27117, 27094, 27095, 27105, 27101, 27108, 27088, 27076, 27113, 27096, 27082, 27111, 27116, 27114, 27091, 27118, 27100, 27110],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27108, 27081, 27116, 27099, 27129, 27130, 27102, 27092, 27083, 27115, 27098, 27082, 27095, 27084, 27093, 27111, 27128, 27118, 27088, 27087, 27101, 27096, 27086, 27094, 27121, 27090, 27107, 27113, 27089, 27112, 27106, 27124, 27126, 27103, 27104, 27114, 27110, 27117, 27097, 27085, 27122, 27105, 27091, 27120, 27125, 27123, 27100, 27127, 27109, 27119],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -531632,7 +531632,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27133, 27139, 27145, 27146, 27124, 27129, 27134, 27166, 27143, 27127, 27156, 27138, 27137, 27164, 27168, 27167, 27126, 27135, 27151, 27140, 27150, 27161, 27144, 27169, 27141, 27162, 27170, 27155, 27163, 27147, 27165, 27132, 27128, 27149, 27148, 27122, 27142, 27171, 27152, 27131, 27159, 27158, 27154, 27130, 27136, 27123, 27160, 27153, 27157, 27125],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27142, 27148, 27154, 27155, 27133, 27138, 27143, 27175, 27152, 27136, 27165, 27147, 27146, 27173, 27177, 27176, 27135, 27144, 27160, 27149, 27159, 27170, 27153, 27178, 27150, 27171, 27179, 27164, 27172, 27156, 27174, 27141, 27137, 27158, 27157, 27131, 27151, 27180, 27161, 27140, 27168, 27167, 27163, 27139, 27145, 27132, 27169, 27162, 27166, 27134],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -532331,7 +532331,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27214, 27188, 27197, 27190, 27210, 27200, 27177, 27206, 27178, 27181, 27186, 27183, 27187, 27215, 27173, 27202, 27174, 27193, 27199, 27189, 27205, 27192, 27208, 27198, 27179, 27219, 27203, 27220, 27204, 27211, 27207, 27195, 27185, 27216, 27221, 27180, 27213, 27184, 27194, 27176, 27172, 27191, 27196, 27182, 27217, 27175, 27218, 27209, 27201, 27212],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27223, 27197, 27206, 27199, 27219, 27209, 27186, 27215, 27187, 27190, 27195, 27192, 27196, 27224, 27182, 27211, 27183, 27202, 27208, 27198, 27214, 27201, 27217, 27207, 27188, 27228, 27212, 27229, 27213, 27220, 27216, 27204, 27194, 27225, 27230, 27189, 27222, 27193, 27203, 27185, 27181, 27200, 27205, 27191, 27226, 27184, 27227, 27218, 27210, 27221],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -533030,7 +533030,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27257, 27263, 27224, 27256, 27251, 27245, 27259, 27249, 27258, 27234, 27241, 27233, 27266, 27262, 27244, 27231, 27265, 27252, 27239, 27236, 27268, 27271, 27238, 27261, 27228, 27264, 27223, 27255, 27232, 27225, 27222, 27250, 27229, 27260, 27235, 27227, 27226, 27246, 27269, 27242, 27267, 27270, 27243, 27248, 27247, 27237, 27253, 27230, 27240, 27254],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27266, 27272, 27233, 27265, 27260, 27254, 27268, 27258, 27267, 27243, 27250, 27242, 27275, 27271, 27253, 27240, 27274, 27261, 27248, 27245, 27277, 27280, 27247, 27270, 27237, 27273, 27232, 27264, 27241, 27234, 27231, 27259, 27238, 27269, 27244, 27236, 27235, 27255, 27278, 27251, 27276, 27279, 27252, 27257, 27256, 27246, 27262, 27239, 27249, 27263],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -533729,7 +533729,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27304, 27309, 27307, 27290, 27293, 27321, 27295, 27292, 27317, 27284, 27302, 27289, 27274, 27299, 27320, 27291, 27286, 27310, 27298, 27288, 27285, 27311, 27273, 27314, 27296, 27316, 27287, 27282, 27315, 27276, 27277, 27279, 27306, 27283, 27297, 27275, 27318, 27305, 27272, 27278, 27308, 27319, 27303, 27294, 27300, 27280, 27313, 27301, 27312, 27281],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27313, 27318, 27316, 27299, 27302, 27330, 27304, 27301, 27326, 27293, 27311, 27298, 27283, 27308, 27329, 27300, 27295, 27319, 27307, 27297, 27294, 27320, 27282, 27323, 27305, 27325, 27296, 27291, 27324, 27285, 27286, 27288, 27315, 27292, 27306, 27284, 27327, 27314, 27281, 27287, 27317, 27328, 27312, 27303, 27309, 27289, 27322, 27310, 27321, 27290],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -534428,7 +534428,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27361, 27353, 27332, 27333, 27324, 27370, 27344, 27339, 27359, 27341, 27335, 27326, 27349, 27358, 27336, 27369, 27366, 27352, 27371, 27360, 27351, 27346, 27323, 27327, 27325, 27350, 27329, 27362, 27356, 27345, 27328, 27354, 27363, 27342, 27340, 27368, 27331, 27322, 27364, 27365, 27357, 27334, 27337, 27338, 27367, 27348, 27347, 27355, 27330, 27343],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27370, 27362, 27341, 27342, 27333, 27379, 27353, 27348, 27368, 27350, 27344, 27335, 27358, 27367, 27345, 27378, 27375, 27361, 27380, 27369, 27360, 27355, 27332, 27336, 27334, 27359, 27338, 27371, 27365, 27354, 27337, 27363, 27372, 27351, 27349, 27377, 27340, 27331, 27373, 27374, 27366, 27343, 27346, 27347, 27376, 27357, 27356, 27364, 27339, 27352],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -535127,7 +535127,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27395, 27408, 27403, 27392, 27414, 27410, 27399, 27397, 27380, 27396, 27372, 27377, 27385, 27382, 27415, 27387, 27420, 27407, 27386, 27379, 27421, 27374, 27402, 27416, 27383, 27376, 27391, 27384, 27398, 27411, 27413, 27406, 27401, 27389, 27375, 27417, 27405, 27373, 27390, 27388, 27393, 27419, 27400, 27418, 27404, 27394, 27412, 27378, 27409, 27381],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27404, 27417, 27412, 27401, 27423, 27419, 27408, 27406, 27389, 27405, 27381, 27386, 27394, 27391, 27424, 27396, 27429, 27416, 27395, 27388, 27430, 27383, 27411, 27425, 27392, 27385, 27400, 27393, 27407, 27420, 27422, 27415, 27410, 27398, 27384, 27426, 27414, 27382, 27399, 27397, 27402, 27428, 27409, 27427, 27413, 27403, 27421, 27387, 27418, 27390],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -535826,7 +535826,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27435, 27425, 27456, 27447, 27467, 27423, 27441, 27439, 27427, 27454, 27430, 27469, 27459, 27428, 27431, 27445, 27444, 27466, 27457, 27450, 27426, 27460, 27452, 27464, 27443, 27446, 27449, 27440, 27433, 27437, 27436, 27451, 27432, 27448, 27429, 27442, 27434, 27424, 27465, 27463, 27438, 27471, 27458, 27422, 27453, 27461, 27462, 27455, 27470, 27468],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27444, 27434, 27465, 27456, 27476, 27432, 27450, 27448, 27436, 27463, 27439, 27478, 27468, 27437, 27440, 27454, 27453, 27475, 27466, 27459, 27435, 27469, 27461, 27473, 27452, 27455, 27458, 27449, 27442, 27446, 27445, 27460, 27441, 27457, 27438, 27451, 27443, 27433, 27474, 27472, 27447, 27480, 27467, 27431, 27462, 27470, 27471, 27464, 27479, 27477],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -536525,7 +536525,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27520, 27485, 27489, 27519, 27513, 27482, 27516, 27498, 27491, 27499, 27481, 27503, 27518, 27515, 27484, 27511, 27475, 27480, 27504, 27514, 27486, 27476, 27494, 27495, 27507, 27497, 27502, 27488, 27501, 27512, 27474, 27483, 27506, 27478, 27509, 27472, 27500, 27479, 27492, 27493, 27496, 27510, 27517, 27508, 27505, 27487, 27490, 27473, 27477, 27521],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27529, 27494, 27498, 27528, 27522, 27491, 27525, 27507, 27500, 27508, 27490, 27512, 27527, 27524, 27493, 27520, 27484, 27489, 27513, 27523, 27495, 27485, 27503, 27504, 27516, 27506, 27511, 27497, 27510, 27521, 27483, 27492, 27515, 27487, 27518, 27481, 27509, 27488, 27501, 27502, 27505, 27519, 27526, 27517, 27514, 27496, 27499, 27482, 27486, 27530],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -537224,7 +537224,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27531, 27546, 27542, 27525, 27528, 27563, 27530, 27569, 27566, 27562, 27524, 27557, 27551, 27548, 27571, 27567, 27550, 27555, 27552, 27536, 27553, 27533, 27534, 27529, 27523, 27560, 27540, 27543, 27556, 27559, 27568, 27561, 27558, 27544, 27537, 27564, 27565, 27541, 27554, 27547, 27570, 27535, 27527, 27538, 27539, 27522, 27532, 27545, 27526, 27549],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27540, 27555, 27551, 27534, 27537, 27572, 27539, 27578, 27575, 27571, 27533, 27566, 27560, 27557, 27580, 27576, 27559, 27564, 27561, 27545, 27562, 27542, 27543, 27538, 27532, 27569, 27549, 27552, 27565, 27568, 27577, 27570, 27567, 27553, 27546, 27573, 27574, 27550, 27563, 27556, 27579, 27544, 27536, 27547, 27548, 27531, 27541, 27554, 27535, 27558],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -537923,7 +537923,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27592, 27575, 27595, 27596, 27599, 27579, 27602, 27620, 27583, 27587, 27609, 27586, 27606, 27590, 27613, 27618, 27580, 27617, 27588, 27593, 27621, 27608, 27594, 27619, 27601, 27585, 27591, 27605, 27589, 27611, 27577, 27610, 27581, 27574, 27616, 27582, 27598, 27614, 27576, 27603, 27604, 27612, 27572, 27600, 27607, 27615, 27597, 27573, 27584, 27578],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27601, 27584, 27604, 27605, 27608, 27588, 27611, 27629, 27592, 27596, 27618, 27595, 27615, 27599, 27622, 27627, 27589, 27626, 27597, 27602, 27630, 27617, 27603, 27628, 27610, 27594, 27600, 27614, 27598, 27620, 27586, 27619, 27590, 27583, 27625, 27591, 27607, 27623, 27585, 27612, 27613, 27621, 27581, 27609, 27616, 27624, 27606, 27582, 27593, 27587],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -538622,7 +538622,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27645, 27662, 27628, 27660, 27669, 27635, 27643, 27622, 27659, 27654, 27626, 27651, 27666, 27665, 27652, 27663, 27644, 27627, 27632, 27630, 27656, 27649, 27629, 27641, 27646, 27658, 27667, 27670, 27661, 27623, 27653, 27668, 27671, 27638, 27650, 27634, 27636, 27647, 27633, 27631, 27642, 27625, 27640, 27657, 27664, 27648, 27655, 27624, 27637, 27639],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27654, 27671, 27637, 27669, 27678, 27644, 27652, 27631, 27668, 27663, 27635, 27660, 27675, 27674, 27661, 27672, 27653, 27636, 27641, 27639, 27665, 27658, 27638, 27650, 27655, 27667, 27676, 27679, 27670, 27632, 27662, 27677, 27680, 27647, 27659, 27643, 27645, 27656, 27642, 27640, 27651, 27634, 27649, 27666, 27673, 27657, 27664, 27633, 27646, 27648],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -539321,7 +539321,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27688, 27696, 27714, 27681, 27687, 27700, 27691, 27679, 27693, 27717, 27682, 27695, 27703, 27673, 27692, 27704, 27698, 27713, 27716, 27683, 27697, 27690, 27705, 27715, 27711, 27701, 27689, 27702, 27676, 27680, 27720, 27712, 27672, 27718, 27709, 27694, 27699, 27710, 27708, 27707, 27674, 27684, 27685, 27686, 27675, 27678, 27706, 27719, 27721, 27677],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27697, 27705, 27723, 27690, 27696, 27709, 27700, 27688, 27702, 27726, 27691, 27704, 27712, 27682, 27701, 27713, 27707, 27722, 27725, 27692, 27706, 27699, 27714, 27724, 27720, 27710, 27698, 27711, 27685, 27689, 27729, 27721, 27681, 27727, 27718, 27703, 27708, 27719, 27717, 27716, 27683, 27693, 27694, 27695, 27684, 27687, 27715, 27728, 27730, 27686],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -540582,7 +540582,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32999, 32998],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33003, 33002],
 		Masks: [ 
 [	0x1C,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0x00,0xC0]
 ]
@@ -540790,7 +540790,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27722],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27731],
 		Masks: [ 
 [	0x13,0x01,0x00,0x01,0x00,0x03,0x80,0x43,0x84,0x67,0xCC,0x77,0xDC,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x82,0xFF,0x07,0xFC,0xFF,0xF0,0x7F,0xC0,0x1F,0x80,0x07,
 	0x00,0x00]
@@ -540854,7 +540854,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34042, 27723],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34042, 27732],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -540994,7 +540994,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27725, 27724, 27727, 27726],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27734, 27733, 27736, 27735],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -541095,7 +541095,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27729, 27731, 27728, 27730],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27738, 27740, 27737, 27739],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -541331,7 +541331,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
-		bboxLeft: 1, bboxRight: 14, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33000],
+		bboxLeft: 1, bboxRight: 14, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33004],
 		Masks: [ 
 [	0x1E,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xF8,0x7C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x07,0x80,0x07,0x80,0x07,0xF0,0x07,0xF0,0x07,0xF0,0x07,0xF0,0x07,
 	0x00,0x80]
@@ -541397,7 +541397,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33014, 33013, 33004, 33002, 33012, 33006, 33003, 33007, 33005, 33009, 33016, 33008, 33010, 33011, 33001, 33015],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33018, 33017, 33008, 33006, 33016, 33010, 33007, 33011, 33009, 33013, 33020, 33012, 33014, 33015, 33005, 33019],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -542368,7 +542368,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31852, 31854, 31855, 31853],
+		xOrigin: 8, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31858, 31860, 31861, 31859],
 		Masks: [ 
 [	0x01,0xE3,0xC7,0x8B,0xFF,0x0E,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -542469,7 +542469,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27732, 27733],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27741, 27742],
 		Masks: [ 
 [	0x11,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x85,0xFF,0x06,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0x00,0xFC]
 ]
@@ -542544,7 +542544,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27735, 27734],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27744, 27743],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -542683,7 +542683,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27736],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27745],
 		Masks: [ 
 [	0x1E,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xEF,0xF0,0x67,0xF8,0x63,0xFC,0x21,0xFE,0x20,
 	0x00,0xFF]
@@ -542748,7 +542748,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 9,
-		bboxLeft: 1, bboxRight: 13, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32260, 34233],
+		bboxLeft: 1, bboxRight: 13, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32266, 34233],
 		Masks: [ 
 [	0x23,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xE0,0xFF,0xF0,0xFF,
 	0xF0,0x79,0xE0,0x30,0xC0,0x87,0x00]
@@ -542824,7 +542824,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33018, 33017],
+ bboxRight: 15, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33022, 33021],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x89,0xFF,0x06,0x7F,0xFE,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -542899,7 +542899,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27738, 27739, 27737, 27740],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27747, 27748, 27746, 27749],
 		Masks: [ 
 [	0x01,0xAA,0xAA,0x9D,0xFF]
 ]
@@ -543000,7 +543000,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27742, 27743, 27741, 27744],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27751, 27752, 27750, 27753],
 		Masks: [ 
 [	0x01,0xAA,0xAA,0x9D,0xFF]
 ]
@@ -544171,7 +544171,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 8, bboxRight: 28, bboxTop: 19, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27745, 19694, 16883, 15536],
+		xOrigin: 8,		bboxLeft: 8, bboxRight: 28, bboxTop: 19, bboxBottom: 27, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27754, 19694, 16883, 15536],
 		Masks: [ 
 [	0x19,0x03,0xFE,0x00,0x1F,0xFF,0xC0,0x7F,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0x7F,0xFF,0xF0,0x1F,0xFF,0xC0,0x03,0xFE,0x00,0x00]
 ]
@@ -544273,7 +544273,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 9,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32391, 33019],
+		xOrigin: 9,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32395, 33023],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xF8,0xFF,0xF8,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFA,0xFF,0xFE,0x7F,0xFE,0x3B,
 	0x00,0xFC]
@@ -544442,7 +544442,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: -7,
-		bboxLeft: 4, bboxRight: 11, bboxTop: 16, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33020, 20702, 18870, 19269, 19270],
+		bboxLeft: 4, bboxRight: 11, bboxTop: 16, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33024, 20702, 18870, 19269, 19270],
 		Masks: [ 
 [	0x01,0xBB,0xBB,0x8E,0xFF,0x01,0xBB,0xBB,0x00,0x00]
 ]
@@ -544838,7 +544838,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 9, bboxRight: 16, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30608, 20893],
+		xOrigin: 9, bboxRight: 16, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30617, 20893],
 		Masks: [ 
 [	0x31,0x03,0xF2,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x00,0x0F,0xFE,0x00,0x3F,0xFE,0x00,0x7F,0xFF,0x80,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xF8,0x00,0x7F,0xFC,0x00,0x3F,
 	0xFC,0x00,0x3F,0xFD,0x00,0x1F,0xFF,0x00,0x0F,0xFF,0x00,0x07,0xF7,0x00,0x0F,0x00,0x00,0x0C,0x00,0x00,0x00]
@@ -544915,7 +544915,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 17, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31859, 27746, 31858, 32261],
+		xOrigin: 8, bboxRight: 17, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31865, 27755, 31864, 32267],
 		Masks: [ 
 [	0x2E,0x07,0xFD,0x00,0x1F,0xFF,0x80,0x3F,0xFF,0x80,0x3F,0xFF,0x00,0x7F,0xFF,0x00,0xFF,0xFF,0xC0,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFC,0x00,0x7F,0xFC,0x00,0x3F,
 	0xF8,0x00,0x3F,0xF0,0x00,0x3F,0xE0,0x00,0x3F,0xC0,0x00,0x38,0x00,0x00,0x10,0x00,0x00,0x00]
@@ -545018,7 +545018,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31856, 31857, 32392],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31862, 31863, 32396],
 		Masks: [ 
 [	0x1E,0x0F,0xC0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0x5F,0xF8,0xFF,0xFE,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0x7F,0xF8,0x7F,0xFC,0x3F,0xF8,0x1F,
 	0x00,0xF0]
@@ -545108,7 +545108,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31860],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31866],
 		Masks: [ 
 [	0x1E,0x03,0xC0,0x0F,0xF8,0x3F,0xFC,0x7F,0xF8,0x5F,0xF8,0x1F,0xFE,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0x7F,0xF0,0x3F,0x80,0x07,
 	0x00,0xC0]
@@ -545300,7 +545300,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34857, 31861],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34857, 31867],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -545377,7 +545377,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 7, bboxRight: 17, bboxTop: 18, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30689],
+		xOrigin: 7, bboxRight: 17, bboxTop: 18, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30698],
 		Masks: [ 
 [	0x28,0x03,0xC0,0x00,0x0F,0xF8,0x00,0x3F,0xFC,0x00,0x7F,0xF8,0x00,0x5F,0xF9,0xC0,0x1F,0xFF,0xC0,0x0F,0xF9,0xC0,0x07,0xFF,0xC0,0x0F,0xFF,0xC0,0x0F,0xFF,0xC0,0x1F,
 	0xF1,0xC0,0x3F,0xF1,0xC0,0x7F,0xFC,0xC0,0xF0,0x3E,0x00,0x00]
@@ -545581,7 +545581,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 11,		bboxLeft: 3, bboxRight: 18, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31862, 27747],
+		xOrigin: 11,		bboxLeft: 3, bboxRight: 18, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31868, 27756],
 		Masks: [ 
 [	0x1E,0x07,0xE0,0x1F,0xFE,0x3F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xFF,0xFF,0xFC,0xFF,0xFC,0xFF,0xFF,0x7F,0xFF,0x3F,0xFE,0x3F,0xE0,0x3F,0xC0,0x3F,0x80,0x38,0x00,0x10,
 	0x00,0x00]
@@ -545658,7 +545658,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 11,		bboxLeft: 1, bboxRight: 19, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21386, 30609, 30717],
+		xOrigin: 11,		bboxLeft: 1, bboxRight: 19, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21386, 30618, 30726],
 		Masks: [ 
 [	0x2E,0x03,0xFE,0x80,0x3F,0xFF,0xC0,0x3F,0xFF,0xC0,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0xE0,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0x7F,0xFC,0x00,0x3F,0xFC,0x00,0x0F,
 	0xFC,0x00,0x1F,0xF8,0x00,0x1F,0xF0,0x00,0x1F,0xE0,0x00,0x16,0x00,0x00,0x04,0x00,0x00,0x00]
@@ -546135,7 +546135,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27748, 33436, 31863],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27757, 33436, 31869],
 		Masks: [ 
 [	0x09,0x0F,0xE0,0x7F,0xFC,0xFF,0xFE,0xBF,0xFC,0x7F,0xFC,0x82,0xFF,0x11,0xFC,0xFF,0xFC,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x7F,0xF0,0x0F,
 	0x00,0xF8]
@@ -546398,7 +546398,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30690, 34234],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30699, 34234],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -547308,7 +547308,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30691],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30700],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xC0,0x3F,0xF8,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xFC,0x1F,0xF8,0x3F,0xF0,0x7F,0xE0,0x7F,0x80,0xFF,0x00,0xFF,
 	0x80,0xFF,0x80,0xFF,0x00,0xC0]
@@ -547372,7 +547372,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30692, 34235],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30701, 34235],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -548284,7 +548284,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33344, 34733],
+		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33348, 34733],
 		Masks: [ 
 [	0x22,0x1F,0x00,0x3F,0xE0,0x3F,0x80,0x7F,0xE0,0x7F,0xF0,0x7F,0xE0,0x1F,0xC0,0x3E,0x00,0x7E,0xE0,0x7F,0xF0,0xFF,0xB0,0xFF,0x00,0xFF,0xE0,0xFF,0xF0,0xFF,0xB0,0xFF,
 	0x00,0xFE,0x00,0xFC,0x00,0x00]
@@ -550230,7 +550230,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27749],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27758],
 		Masks: [ 
 [	0x1E,0x00,0x07,0x03,0xE7,0x07,0xFF,0x07,0xF7,0x0F,0xFF,0x0F,0xFF,0x0F,0xFE,0x03,0xFC,0x3F,0xF8,0x7F,0xF9,0xFF,0xF9,0xEF,0xFF,0x5F,0xFF,0x3F,0xFF,0x7F,0xE0,0x4F,
 	0x00,0x00]
@@ -550294,7 +550294,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27750],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27759],
 		Masks: [ 
 [	0x1E,0x00,0x07,0x03,0xE7,0x07,0xFF,0x07,0xF7,0x0F,0xFF,0x0F,0xFF,0x0F,0xFE,0x03,0xFC,0x3F,0xF8,0x7F,0xF9,0xFF,0xF9,0xEF,0xFF,0x5F,0xFF,0x3F,0xFF,0x7F,0xE0,0x4F,
 	0x00,0x00]
@@ -550702,7 +550702,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31864, 34394, 33927],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31870, 34394, 33927],
 		Masks: [ 
 [	0x1E,0x3F,0xC0,0x7F,0xF8,0x7F,0xE0,0xFF,0xF8,0xFF,0xFC,0xFF,0xF8,0x3F,0xF0,0x7F,0xE0,0xFF,0xFE,0xFF,0xFE,0xFF,0xE4,0xFF,0xFC,0xFF,0xFC,0xFF,0x7C,0x7F,0x80,0x3C,
 	0x00,0x00]
@@ -550869,7 +550869,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30693],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30702],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xC0,0x3F,0xF8,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xFC,0x1F,0xF8,0x3F,0xF0,0x7F,0xE0,0x7F,0x80,0xFF,0x00,0xFF,
 	0x80,0xFF,0x80,0xFF,0x00,0xC0]
@@ -550933,7 +550933,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30694, 34237],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30703, 34237],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -551768,7 +551768,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32395, 32394, 32393],
+		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32399, 32398, 32397],
 		Masks: [ 
 [	0x1A,0x8F,0xC0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x8F,0xC0,0x00,0x00,0x00]
 ]
@@ -551858,7 +551858,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
- bboxRight: 14, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31865, 15484, 15485, 14887, 16884],
+ bboxRight: 14, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31871, 15484, 15485, 14887, 16884],
 		Masks: [ 
 [	0x4E,0x1F,0x00,0x7F,0xC0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0x7F,0xFC,0x1F,0xFE,0x3F,0xFE,0x3F,0xFE,0x3F,0xFE,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,
 	0xFE,0x7F,0xFE,0xFF,0xF2,0xFF,0xFA,0xFF,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,
@@ -552042,7 +552042,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
- bboxRight: 14, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16885, 14888, 15486, 15487, 31866],
+ bboxRight: 14, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16885, 14888, 15486, 15487, 31872],
 		Masks: [ 
 [	0x4E,0x3F,0x00,0x7F,0xC0,0xFF,0xC0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFE,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,
 	0xFE,0xFF,0xFE,0x7F,0xF2,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xF2,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,
@@ -552314,7 +552314,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30695, 34238],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30704, 34238],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -553224,7 +553224,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30696],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30705],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xC0,0x3F,0xF8,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xFC,0x1F,0xF8,0x3F,0xF0,0x7F,0xE0,0x7F,0x80,0xFF,0x00,0xFF,
 	0x80,0xFF,0x80,0xFF,0x00,0xC0]
@@ -553288,7 +553288,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30697, 34239],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30706, 34239],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -554200,7 +554200,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33345, 34735],
+		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33349, 34735],
 		Masks: [ 
 [	0x22,0x1F,0x00,0x3F,0xE0,0x3F,0x80,0x7F,0xE0,0x7F,0xF0,0x7F,0xE0,0x1F,0xC0,0x3E,0x00,0x7E,0xE0,0x7F,0xF0,0xFF,0xB0,0xFF,0x00,0xFF,0xE0,0xFF,0xF0,0xFF,0xB0,0xFF,
 	0x00,0xFE,0x00,0xFC,0x00,0x00]
@@ -556228,7 +556228,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27751],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27760],
 		Masks: [ 
 [	0x1E,0x00,0x07,0x03,0xE7,0x07,0xFF,0x07,0xF7,0x0F,0xFF,0x0F,0xFF,0x0F,0xFE,0x03,0xFC,0x3F,0xF8,0x7F,0xF9,0xFF,0xF9,0xEF,0xFF,0x5F,0xFF,0x3F,0xFF,0x7F,0xE0,0x4F,
 	0x00,0x00]
@@ -556292,7 +556292,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27752],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27761],
 		Masks: [ 
 [	0x1E,0x00,0x07,0x03,0xE7,0x07,0xFF,0x07,0xF7,0x0F,0xFF,0x0F,0xFF,0x0F,0xFE,0x03,0xFC,0x3F,0xF8,0x7F,0xF9,0xFF,0xF9,0xEF,0xFF,0x5F,0xFF,0x3F,0xFF,0x7F,0xE0,0x4F,
 	0x00,0x00]
@@ -556700,7 +556700,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31867, 34396, 33934],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31873, 34396, 33934],
 		Masks: [ 
 [	0x1E,0x3F,0xC0,0x7F,0xF8,0x7F,0xE0,0xFF,0xF8,0xFF,0xFC,0xFF,0xF8,0x3F,0xF0,0x7F,0xE0,0xFF,0xFE,0xFF,0xFE,0xFF,0xE4,0xFF,0xFC,0xFF,0xFC,0xFF,0x7C,0x7F,0x80,0x3C,
 	0x00,0x00]
@@ -556867,7 +556867,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30698],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30707],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xC0,0x3F,0xF8,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xFC,0x1F,0xF8,0x3F,0xF0,0x7F,0xE0,0x7F,0x80,0xFF,0x00,0xFF,
 	0x80,0xFF,0x80,0xFF,0x00,0xC0]
@@ -556931,7 +556931,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30699, 34241],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 5, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30708, 34241],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x1F,0xC0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x80,0xFF,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0x98,0xFF,0x00,0xFE,0x00,0x00]
@@ -558584,7 +558584,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27753, 31868],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27762, 31874],
 		Masks: [ 
 [	0x08,0x07,0x80,0x1F,0xE0,0x3F,0xF0,0x7F,0xFB,0x7F,0x85,0xFF,0x0F,0xFE,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0x7F,0xF0,0x7F,0xFC,0x1F,0x00,0xE0]
 ]
@@ -558659,7 +558659,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27757, 27758, 27756, 27755, 35126, 35123, 27754, 35125, 35124],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27766, 27767, 27765, 27764, 35126, 35123, 27763, 35125, 35124],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -558825,7 +558825,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27763, 27762, 27759, 27760, 35127, 35130, 27761, 35128, 35129],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27772, 27771, 27768, 27769, 35127, 35130, 27770, 35128, 35129],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -558991,7 +558991,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27764, 27768, 27767, 27765, 35132, 35134, 27766, 35131, 35133],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27773, 27777, 27776, 27774, 35132, 35134, 27775, 35131, 35133],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559157,7 +559157,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27775, 27778, 27776, 27774, 35139, 35141, 27777, 35140, 35142],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27784, 27787, 27785, 27783, 35139, 35141, 27786, 35140, 35142],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559323,7 +559323,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27779, 27783, 27782, 27781, 35143, 35146, 27780, 35144, 35145],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27788, 27792, 27791, 27790, 35143, 35146, 27789, 35144, 35145],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559489,7 +559489,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27786, 27784, 27785, 35147, 36333, 36332, 35148, 36331, 36334],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27795, 27793, 27794, 35147, 36333, 36332, 35148, 36331, 36334],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559655,7 +559655,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27772, 27773, 27769, 27770, 35138, 35135, 27771, 35137, 35136],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27781, 27782, 27778, 27779, 35138, 35135, 27780, 35137, 35136],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559821,7 +559821,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27791, 27788, 27787, 27789, 35151, 35149, 27790, 35152, 35150],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27800, 27797, 27796, 27798, 35151, 35149, 27799, 35152, 35150],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -559987,7 +559987,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27792, 27796, 27795, 27793, 35155, 35153, 27794, 35154, 35156],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27801, 27805, 27804, 27802, 35155, 35153, 27803, 35154, 35156],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560153,7 +560153,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27799, 27801, 27798, 27797, 35160, 35157, 27800, 35158, 35159],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27808, 27810, 27807, 27806, 35160, 35157, 27809, 35158, 35159],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560319,7 +560319,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27811, 27809, 27807, 27808, 35165, 35167, 27810, 35168, 35166],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27820, 27818, 27816, 27817, 35165, 35167, 27819, 35168, 35166],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560485,7 +560485,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27816, 27814, 27813, 27812, 35172, 35170, 27815, 35169, 35171],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27825, 27823, 27822, 27821, 35172, 35170, 27824, 35169, 35171],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560651,7 +560651,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27817, 27819, 27818, 35174, 36335, 36337, 35173, 36338, 36336],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27826, 27828, 27827, 35174, 36335, 36337, 35173, 36338, 36336],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560817,7 +560817,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27806, 27802, 27804, 27803, 35164, 35162, 27805, 35161, 35163],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27815, 27811, 27813, 27812, 35164, 35162, 27814, 35161, 35163],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -560983,7 +560983,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27821, 27823, 27822, 27824, 35175, 35177, 27820, 35176, 35178],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27830, 27832, 27831, 27833, 35175, 35177, 27829, 35176, 35178],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561149,7 +561149,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27825, 27828, 27826, 27827, 35179, 35182, 27829, 35181, 35180],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27834, 27837, 27835, 27836, 35179, 35182, 27838, 35181, 35180],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561315,7 +561315,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27830, 27832, 27834, 27831, 35186, 35183, 27833, 35184, 35185],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27839, 27841, 27843, 27840, 35186, 35183, 27842, 35184, 35185],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561481,7 +561481,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27841, 27844, 27843, 27840, 35191, 35194, 27842, 35192, 35193],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27850, 27853, 27852, 27849, 35191, 35194, 27851, 35192, 35193],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561647,7 +561647,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27847, 27849, 27848, 27845, 35196, 35198, 27846, 35195, 35197],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27856, 27858, 27857, 27854, 35196, 35198, 27855, 35195, 35197],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561813,7 +561813,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27851, 27852, 27850, 35200, 36342, 36340, 35199, 36341, 36339],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27860, 27861, 27859, 35200, 36342, 36340, 35199, 36341, 36339],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -561979,7 +561979,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27837, 27839, 27835, 27838, 35188, 35190, 27836, 35189, 35187],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27846, 27848, 27844, 27847, 35188, 35190, 27845, 35189, 35187],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -562226,7 +562226,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31870, 31869],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31876, 31875],
 		Masks: [ 
 [	0x07,0xE0,0x07,0xE0,0x07,0xF8,0x1F,0x78,0x1E,0x83,0x7E,0x10,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x07,0xE0,0x7B,0xDE,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -562382,7 +562382,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31871, 33021],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31877, 33025],
 		Masks: [ 
 [	0x1E,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0xC0,0x00,
 	0x00,0x00]
@@ -562459,7 +562459,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31872, 33022],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31878, 33026],
 		Masks: [ 
 [	0x1E,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0xC0,0x00,
 	0x00,0x00]
@@ -562535,7 +562535,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27853],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27862],
 		Masks: [ 
 [	0x0D,0x03,0xC0,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x08,0x7F,0xFE,0x0F,0xF0,0x0F,0xF0,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -562597,7 +562597,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27858, 27855, 27856, 27854, 27857],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27867, 27864, 27865, 27863, 27866],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -562768,7 +562768,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33443, 31873],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33443, 31879],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -562839,7 +562839,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27863, 27860, 27862, 27861, 27859],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27872, 27869, 27871, 27870, 27868],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -562953,7 +562953,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27869, 27865, 27867, 27868, 27864, 27866],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27878, 27874, 27876, 27877, 27873, 27875],
 		Masks: [ 
 [	0x09,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1E,0x00,0x78]
 ]
@@ -563379,7 +563379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27871, 27870],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27880, 27879],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -563454,7 +563454,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27875, 27874],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27884, 27883],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -563529,7 +563529,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27873, 27872],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27882, 27881],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -563604,7 +563604,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27877, 27876],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27886, 27885],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9D,0xFF]
 ]
@@ -563679,7 +563679,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33864, 27878],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33864, 27887],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -563754,7 +563754,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33865, 27879],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33865, 27888],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -563829,7 +563829,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27880, 34865],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27889, 34865],
 		Masks: [ 
 [	0x03,0x7F,0xFC,0xFF,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -563905,7 +563905,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27882, 27881],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27891, 27890],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0x7C,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFB,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -563982,7 +563982,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27884, 27883],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27893, 27892],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0x7C,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFB,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -564059,7 +564059,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27886, 27885],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27895, 27894],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0x7C,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFB,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -564136,7 +564136,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27890, 27889],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27899, 27898],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0x7C,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFB,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -564213,7 +564213,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27888, 27887],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27897, 27896],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0x7C,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFB,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -566261,7 +566261,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33023],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33027],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -566490,7 +566490,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 2,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21387, 27891],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21387, 27900],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -566568,7 +566568,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 2,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21129, 27893],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21129, 27902],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -566646,7 +566646,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 10,
-		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21130, 27894],
+		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21130, 27903],
 		Masks: [ 
 [	0x1C,0x7E,0x00,0xFF,0x84,0xFF,0xC6,0xFF,0xC6,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xC6,0xFF,0xC6,0xFF,0x84,0x7E,0x82,0x00]
 ]
@@ -566724,7 +566724,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 10,
-		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21388, 27892],
+		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21388, 27901],
 		Masks: [ 
 [	0x1C,0x7E,0x00,0xFF,0x84,0xFF,0xC6,0xFF,0xC6,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xC6,0xFF,0xC6,0xFF,0x84,0x7E,0x82,0x00]
 ]
@@ -566801,7 +566801,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5195, 27895, 36344, 35737, 5196, 27897, 35739, 36343, 36725, 34867, 5197, 27896, 34866, 35738, 36724],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5195, 27904, 36344, 35737, 5196, 27906, 35739, 36343, 36725, 34867, 5197, 27905, 34866, 35738, 36724],
 		Masks: [ 
 [	0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xFC,0xEF,0xFF,0x06,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0x00,0xFC]
 ]
@@ -567045,7 +567045,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27899, 27900, 27901, 27898],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27908, 27909, 27910, 27907],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -567448,7 +567448,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27905, 27904, 27903, 27902],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27914, 27913, 27912, 27911],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x95,0xFF]
 ]
@@ -567552,7 +567552,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34045, 27906, 33657],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34045, 27915, 33657],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -567643,7 +567643,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34046, 27907, 33658],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34046, 27916, 33658],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -567734,7 +567734,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34047, 27908, 33659],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34047, 27917, 33659],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -567825,7 +567825,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34049, 27910, 33661],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34049, 27919, 33661],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -567916,7 +567916,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34050, 27911, 33662],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34050, 27920, 33662],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -568007,7 +568007,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34048, 27909, 33660],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34048, 27918, 33660],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -568187,7 +568187,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27917, 27912, 27913, 27916, 27914, 27915],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27926, 27921, 27922, 27925, 27923, 27924],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -569354,7 +569354,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31875, 31874],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31881, 31880],
 		Masks: [ 
 [	0x1C,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFF,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -569430,7 +569430,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33024],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33028],
 		Masks: [ 
 [	0x1A,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFF,0x1F,0xF8,0x07,0xE0,0x03,0x00,0xC0]
 ]
@@ -569493,7 +569493,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33025],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33029],
 		Masks: [ 
 [	0x1A,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFF,0x1F,0xF8,0x07,0xE0,0x03,0x00,0xC0]
 ]
@@ -569654,7 +569654,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31877, 31878, 31879, 31876],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31883, 31884, 31885, 31882],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -569751,7 +569751,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31882, 31881, 31880, 31883],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31888, 31887, 31886, 31889],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -569849,7 +569849,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33026],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33030],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x06,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -570228,7 +570228,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35601, 31884, 35365],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35601, 31890, 35365],
 		Masks: [ 
 [	0x07,0x73,0xC0,0x7F,0xF0,0x3F,0xF8,0xFF,0xFE,0x83,0xFF,0x12,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0xE0,0x00,0x00,
 	0x80]
@@ -570317,7 +570317,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31887, 31885, 31888, 31886],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31893, 31891, 31894, 31892],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -570414,7 +570414,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33028, 33029, 33030, 33027],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33032, 33033, 33034, 33031],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -570608,7 +570608,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33032, 33034, 33033, 33031],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33036, 33038, 33037, 33035],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -570820,7 +570820,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33035],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33039],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x06,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -570955,7 +570955,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33040, 31889],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33044, 31895],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -571026,7 +571026,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33038, 33036, 33039, 33037],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33042, 33040, 33043, 33041],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -571124,7 +571124,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 14, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32396],
+ bboxRight: 14, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32400],
 		Masks: [ 
 [	0x1C,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x77,0xDC,0x67,0xCC,0x43,0x84,0x03,0x80,0x01,0x00,0x01,0x00,0x00]
 ]
@@ -571322,7 +571322,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33045, 31890],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33049, 31896],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -571393,7 +571393,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33044, 33042, 33043, 33041],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33048, 33046, 33047, 33045],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -571493,7 +571493,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27918, 21131, 20335, 19147, 17564],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27927, 21131, 20335, 19147, 17564],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -571611,7 +571611,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27919, 21132, 20336, 19148, 17565],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27928, 21132, 20336, 19148, 17565],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -571887,7 +571887,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27920],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27929],
 		Masks: [ 
 [	0x1C,0x1C,0x00,0x3E,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x3E,0x00,0x1C,0x82,0x00]
 ]
@@ -572386,7 +572386,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27923, 27921, 27922],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27932, 27930, 27931],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -572478,7 +572478,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33046, 33047, 33450, 18167, 14985, 13667, 13996, 14456, 13668, 11762],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33050, 33051, 33450, 18167, 14985, 13667, 13996, 14456, 13668, 11762],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -572660,7 +572660,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33051, 33050, 33452, 18169, 14987, 13672, 13998, 14458, 13671, 11764],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33055, 33054, 33452, 18169, 14987, 13672, 13998, 14458, 13671, 11764],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -572842,7 +572842,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33048, 33049, 33451, 18168, 14986, 13669, 13997, 14457, 13670, 11763],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33052, 33053, 33451, 18168, 14986, 13669, 13997, 14457, 13670, 11763],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -573022,7 +573022,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31892, 31891],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31898, 31897],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -573097,7 +573097,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33053, 33052],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33057, 33056],
 		Masks: [ 
 [	0x1E,0x0F,0xC0,0x1F,0xE0,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0x1F,0xE0,0x0F,
 	0x00,0xC0]
@@ -573174,7 +573174,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32398, 32400, 32399, 32397],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32402, 32404, 32403, 32401],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -573276,7 +573276,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31893, 27924],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31899, 27933],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -573427,7 +573427,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27928, 34640, 35806, 27925, 17566, 34639, 27926, 34638, 27929, 27927],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27937, 34640, 35806, 27934, 17566, 34639, 27935, 34638, 27938, 27936],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -573606,7 +573606,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27930, 34053, 35603, 34052],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27939, 34053, 35603, 34052],
 		Masks: [ 
 [	0x8D,0xFF,0x03,0x7C,0x3E,0x7E,0x7E,0x85,0xFF,0x01,0x07,0xE0,0x85,0xFF]
 ]
@@ -573707,7 +573707,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27939, 27933, 27937, 27932, 27942, 27931, 27936, 27938, 27935, 27941, 27940, 27934],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27948, 27942, 27946, 27941, 27951, 27940, 27945, 27947, 27944, 27950, 27949, 27943],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -573912,7 +573912,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27945, 27947, 27943, 35204, 27948, 35205, 35201, 27946, 35202, 35203, 27944, 35206],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27954, 27956, 27952, 35204, 27957, 35205, 35201, 27955, 35202, 35203, 27953, 35206],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -574117,7 +574117,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27950, 27951, 27949, 34405, 34404, 34401, 34402, 34397, 34399, 34398, 34403, 34400],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27959, 27960, 27958, 34405, 34404, 34401, 34402, 34397, 34399, 34398, 34403, 34400],
 		Masks: [ 
 [	0x9C,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -574322,7 +574322,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27953, 27952, 27954, 34406, 34410, 34411, 34409, 34412, 34408, 34407, 34414, 34413],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27962, 27961, 27963, 34406, 34410, 34411, 34409, 34412, 34408, 34407, 34414, 34413],
 		Masks: [ 
 [	0x9C,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -574527,7 +574527,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27957, 27960, 27955, 34059, 27958, 34058, 34055, 27956, 34054, 34056, 27959, 34057],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27966, 27969, 27964, 34059, 27967, 34058, 34055, 27965, 34054, 34056, 27968, 34057],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -574732,7 +574732,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27966, 27961, 27968, 27963, 27967, 27971, 27970, 27962, 27965, 27972, 27964, 27969],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27975, 27970, 27977, 27972, 27976, 27980, 27979, 27971, 27974, 27981, 27973, 27978],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -574937,7 +574937,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27983, 27973, 27974, 27981, 27976, 27982, 27977, 27984, 27978, 27980, 27979, 27975],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27992, 27982, 27983, 27990, 27985, 27991, 27986, 27993, 27987, 27989, 27988, 27984],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -575142,7 +575142,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27985, 27989, 27986, 34645, 27990, 34641, 34642, 27988, 34646, 34643, 27987, 34644],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27994, 27998, 27995, 34645, 27999, 34641, 34642, 27997, 34646, 34643, 27996, 34644],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -575347,7 +575347,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27996, 27994, 27993, 34063, 27992, 34060, 34064, 27991, 34061, 34062, 27995, 34065],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28005, 28003, 28002, 34063, 28001, 34060, 34064, 28000, 34061, 34062, 28004, 34065],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -575552,7 +575552,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 27997, 27999, 27998, 34069, 28001, 34070, 34071, 28000, 34068, 34067, 28002, 34066],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28006, 28008, 28007, 34069, 28010, 34070, 34071, 28009, 34068, 34067, 28011, 34066],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -575757,7 +575757,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28006, 28004, 28003, 34652, 28005, 34650, 34651, 28008, 34649, 34647, 28007, 34648],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28015, 28013, 28012, 34652, 28014, 34650, 34651, 28017, 34649, 34647, 28016, 34648],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -575962,7 +575962,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28016, 28018, 28009, 28014, 28015, 28012, 28011, 28013, 28020, 28019, 28017, 28010],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28025, 28027, 28018, 28023, 28024, 28021, 28020, 28022, 28029, 28028, 28026, 28019],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -576167,7 +576167,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28024, 33054, 28022, 28028, 34074, 28027, 28023, 34072, 28021, 28026, 34073, 28025],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28033, 33058, 28031, 28037, 34074, 28036, 28032, 34072, 28030, 28035, 34073, 28034],
 		Masks: [ 
 [	0x8D,0xFF,0x01,0x73,0xCE,0x8D,0xFF,0x00,0x7B,0x00,0xDE]
 ]
@@ -576372,7 +576372,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28030, 28032, 28031, 31899, 28034, 31895, 31897, 28033, 31896, 31894, 28029, 31898],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28039, 28041, 28040, 31905, 28043, 31901, 31903, 28042, 31902, 31900, 28038, 31904],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -576577,7 +576577,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28037, 28036, 28039, 31904, 28038, 31903, 31901, 28040, 31905, 31902, 28035, 31900],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28046, 28045, 28048, 31910, 28047, 31909, 31907, 28049, 31911, 31908, 28044, 31906],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -576782,7 +576782,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28052, 28044, 28042, 28051, 28046, 28045, 28049, 28048, 28043, 28047, 28041, 28050],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28061, 28053, 28051, 28060, 28055, 28054, 28058, 28057, 28052, 28056, 28050, 28059],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -576987,7 +576987,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28054, 28057, 28058, 33060, 28056, 33056, 33059, 28055, 33055, 33057, 28053, 33058],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28063, 28066, 28067, 33064, 28065, 33060, 33063, 28064, 33059, 33061, 28062, 33062],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -577192,7 +577192,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28064, 28063, 28059, 33065, 28060, 33063, 33062, 28061, 33064, 33066, 28062, 33061],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28073, 28072, 28068, 33069, 28069, 33067, 33066, 28070, 33068, 33070, 28071, 33065],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -577397,7 +577397,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28068, 28074, 28067, 28071, 28072, 28073, 28066, 28076, 28069, 28075, 28065, 28070],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28077, 28083, 28076, 28080, 28081, 28082, 28075, 28085, 28078, 28084, 28074, 28079],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -577602,7 +577602,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28082, 28077, 28084, 28086, 28078, 28079, 28080, 28088, 28081, 28085, 28083, 28087],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28091, 28086, 28093, 28095, 28087, 28088, 28089, 28097, 28090, 28094, 28092, 28096],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -577807,7 +577807,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28097, 28095, 28099, 28098, 28094, 28089, 28090, 28093, 28096, 28091, 28100, 28092],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28106, 28104, 28108, 28107, 28103, 28098, 28099, 28102, 28105, 28100, 28109, 28101],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -578012,7 +578012,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28101, 28103, 28109, 28112, 28107, 28108, 28111, 28104, 28102, 28106, 28110, 28105],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28110, 28112, 28118, 28121, 28116, 28117, 28120, 28113, 28111, 28115, 28119, 28114],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -578217,7 +578217,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28113, 28119, 28115, 28123, 28120, 28114, 28117, 28122, 28118, 28124, 28116, 28121],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28122, 28128, 28124, 28132, 28129, 28123, 28126, 28131, 28127, 28133, 28125, 28130],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -578422,7 +578422,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28129, 28130, 28128, 34075, 28127, 34416, 34077, 28126, 34417, 34076, 28125, 34415],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28138, 28139, 28137, 34075, 28136, 34416, 34077, 28135, 34417, 34076, 28134, 34415],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -578627,7 +578627,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28140, 28141, 28138, 28132, 28139, 28133, 28131, 28137, 28136, 28134, 28142, 28135],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28149, 28150, 28147, 28141, 28148, 28142, 28140, 28146, 28145, 28143, 28151, 28144],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -578832,7 +578832,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28152, 28150, 28154, 28147, 28148, 28146, 28144, 28145, 28143, 28149, 28151, 28153],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28161, 28159, 28163, 28156, 28157, 28155, 28153, 28154, 28152, 28158, 28160, 28162],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -579037,7 +579037,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28162, 28158, 28161, 28160, 28159, 28164, 28166, 28157, 28163, 28156, 28165, 28155],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28171, 28167, 28170, 28169, 28168, 28173, 28175, 28166, 28172, 28165, 28174, 28164],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -579242,7 +579242,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28177, 28175, 28169, 28176, 28174, 28168, 28170, 28172, 28173, 28178, 28167, 28171],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28186, 28184, 28178, 28185, 28183, 28177, 28179, 28181, 28182, 28187, 28176, 28180],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -579447,7 +579447,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28182, 28188, 28186, 28181, 28190, 28184, 28189, 28187, 28180, 28185, 28183, 28179],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28191, 28197, 28195, 28190, 28199, 28193, 28198, 28196, 28189, 28194, 28192, 28188],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -579652,7 +579652,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28196, 28199, 28197, 28195, 28194, 28200, 28191, 28201, 28198, 28202, 28193, 28192],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28205, 28208, 28206, 28204, 28203, 28209, 28200, 28210, 28207, 28211, 28202, 28201],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -579857,7 +579857,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28207, 28208, 28205, 33665, 28203, 34078, 33664, 28204, 34079, 33663, 28206, 34080],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28216, 28217, 28214, 33665, 28212, 34078, 33664, 28213, 34079, 33663, 28215, 34080],
 		Masks: [ 
 [	0x96,0xFF,0x07,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0x00,0xF0]
 ]
@@ -580062,7 +580062,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28209, 28210, 28211, 35208, 35212, 35211, 35207, 35210, 35213, 35214, 35215, 35209],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28218, 28219, 28220, 35208, 35212, 35211, 35207, 35210, 35213, 35214, 35215, 35209],
 		Masks: [ 
 [	0x9D,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -580267,7 +580267,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28212, 28214, 28213, 35219, 35216, 35217, 35220, 35221, 35218, 35665, 35433, 35666],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28221, 28223, 28222, 35219, 35216, 35217, 35220, 35221, 35218, 35665, 35433, 35666],
 		Masks: [ 
 [	0x0B,0xFF,0x38,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xE6,0x92,0xFF,0x00,0xF6]
 ]
@@ -580472,7 +580472,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28216, 28217, 28215, 35224, 35223, 35226, 35225, 35222, 35227, 35668, 35434, 35667],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28225, 28226, 28224, 35224, 35223, 35226, 35225, 35222, 35227, 35668, 35434, 35667],
 		Masks: [ 
 [	0x0B,0xFF,0x38,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xE6,0x92,0xFF,0x00,0xF6]
 ]
@@ -580677,7 +580677,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28220, 28218, 28219, 35236, 35232, 35234, 35229, 35228, 35230, 35233, 35235, 35231],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28229, 28227, 28228, 35236, 35232, 35234, 35229, 35228, 35230, 35233, 35235, 35231],
 		Masks: [ 
 [	0x9A,0xFF,0x03,0xFE,0xFF,0xFC,0xFF,0x00,0xF8]
 ]
@@ -580882,7 +580882,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28221, 28223, 28222, 33072, 33070, 33068, 33067, 33071, 33074, 33075, 33069, 33073],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28230, 28232, 28231, 33076, 33074, 33072, 33071, 33075, 33078, 33079, 33073, 33077],
 		Masks: [ 
 [	0x06,0x0F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0x85,0xFF,0x11,0xC7,0xFF,0xC3,0xFF,0xE1,0xFF,0xF0,0x7F,0xF8,0x7F,0xFC,0x3F,0xFC,0x1F,0xFE,0x07,0xFE,0x01,0x00,0xFE]
 ]
@@ -581087,7 +581087,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28226, 28224, 28225, 34873, 34870, 34876, 34869, 34871, 34875, 34874, 34868, 34872],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28235, 28233, 28234, 34873, 34870, 34876, 34869, 34871, 34875, 34874, 34868, 34872],
 		Masks: [ 
 [	0x92,0xFF,0x0B,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x00,0xF8]
 ]
@@ -581292,7 +581292,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28227, 28229, 28228, 34082, 34083, 35238, 35239, 34084, 34081, 35241, 35240, 35237],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28236, 28238, 28237, 34082, 34083, 35238, 35239, 34084, 34081, 35241, 35240, 35237],
 		Masks: [ 
 [	0x90,0xFF,0x0D,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0x00,0xF0]
 ]
@@ -581497,7 +581497,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28232, 28231, 28230, 35243, 35250, 35242, 35245, 35246, 35244, 35249, 35248, 35247],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28241, 28240, 28239, 35243, 35250, 35242, 35245, 35246, 35244, 35249, 35248, 35247],
 		Masks: [ 
 [	0x9E,0xFF,0x00,0xFE]
 ]
@@ -581702,7 +581702,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28234, 28233, 28235, 35251, 35256, 35254, 35258, 35253, 35259, 35255, 35252, 35257],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28243, 28242, 28244, 35251, 35256, 35254, 35258, 35253, 35259, 35255, 35252, 35257],
 		Masks: [ 
 [	0x07,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0x8E,0xFF,0x07,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0x00,0xF0]
 ]
@@ -581907,7 +581907,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28236, 28237, 28238, 35263, 35268, 35264, 35265, 35266, 35261, 35262, 35260, 35267],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28245, 28246, 28247, 35263, 35268, 35264, 35265, 35266, 35261, 35262, 35260, 35267],
 		Masks: [ 
 [	0x9E,0xFF,0x00,0xFE]
 ]
@@ -582112,7 +582112,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28239, 28240, 28241, 35275, 35272, 35274, 35269, 35270, 35273, 35276, 35277, 35271],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28248, 28249, 28250, 35275, 35272, 35274, 35269, 35270, 35273, 35276, 35277, 35271],
 		Masks: [ 
 [	0x9E,0xFF,0x00,0xFE]
 ]
@@ -582317,7 +582317,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28243, 28242, 28244, 35283, 35279, 35281, 35278, 35280, 35282, 35669, 35435, 35670],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28252, 28251, 28253, 35283, 35279, 35281, 35278, 35280, 35282, 35669, 35435, 35670],
 		Masks: [ 
 [	0x0B,0xFF,0x38,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xE6,0x92,0xFF,0x00,0xF6]
 ]
@@ -582522,7 +582522,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28245, 28246, 28247, 33081, 33082, 33076, 33080, 33079, 33084, 33077, 33083, 33078],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28254, 28255, 28256, 33085, 33086, 33080, 33084, 33083, 33088, 33081, 33087, 33082],
 		Masks: [ 
 [	0x06,0x0F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0x85,0xFF,0x11,0xC7,0xFF,0xC3,0xFF,0xE1,0xFF,0xF0,0x7F,0xF8,0x7F,0xFC,0x3F,0xFC,0x1F,0xFE,0x07,0xFE,0x01,0x00,0xFE]
 ]
@@ -582727,7 +582727,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28249, 28250, 28248, 35288, 35286, 35284, 35287, 35289, 35285, 35671, 35436, 35672],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28258, 28259, 28257, 35288, 35286, 35284, 35287, 35289, 35285, 35671, 35436, 35672],
 		Masks: [ 
 [	0x0B,0xFF,0x38,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xE6,0x92,0xFF,0x00,0xF6]
 ]
@@ -582932,7 +582932,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33085, 33086, 33088, 33087],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33089, 33090, 33092, 33091],
 		Masks: [ 
 [	0x1E,0x03,0x00,0x03,0x00,0x07,0x80,0x07,0x80,0x0F,0xC0,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x1F,0xE0,0x1F,0xE0,0x3F,0xF0,0x3F,0xF0,0x3C,0xF0,0x70,0x38,0x60,
 	0x00,0x18]
@@ -583112,7 +583112,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33089, 21390],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33093, 21390],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -583188,7 +583188,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33091, 33090, 33092],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33095, 33094, 33096],
 		Masks: [ 
 [	0x1E,0x3F,0xF0,0x3F,0xF0,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x3F,0xF0,0x3F,0xF0,0x03,0x00,0x03,0x00,0xF3,0x3C,0xF3,0x3C,0x3F,0xF0,0x3F,0xF0,0x0F,0xC0,0x0F,
 	0x00,0xC0]
@@ -584498,7 +584498,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31906],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31912],
 		Masks: [ 
 [	0x0B,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x83,0xFF,0x0C,0x3F,0xFC,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x1E,0x00,0x78]
 ]
@@ -585613,7 +585613,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 3, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31907, 34292],
+		xOrigin: 16,		bboxLeft: 11, bboxRight: 22, bboxTop: 3, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31913, 34292],
 		Masks: [ 
 [	0x26,0x0F,0x80,0x3F,0xE0,0x7F,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xE0,0xFF,0xC0,0x7F,0xC0,0x3F,0xC0,0x1F,0x80,0x3E,0xE0,0x7F,0xF0,0x7F,0xB0,0xFF,0x00,0xFF,0xE0,0xFF,
 	0xF0,0xFF,0xB0,0xFF,0x00,0xFE,0x00,0xFC,0x00,0x00]
@@ -587560,7 +587560,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28251],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28260],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF6,0x3F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xFC,0x7F,0xF8,0xFF,0xF0,0xFF,0xF6,0x5F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0xC7,
 	0x00,0xC0]
@@ -587624,7 +587624,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28252],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28261],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF6,0x3F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xFC,0x7F,0xF8,0xFF,0xF0,0xFF,0xF6,0x5F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0xC7,
 	0x00,0xC0]
@@ -587764,7 +587764,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 13, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33093],
+		xOrigin: 8, bboxRight: 13, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33097],
 		Masks: [ 
 [	0x1E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x7F,0xF0,0xFF,0xF0,0xDF,0xE0,0x1F,0xF0,0x1F,0xF0,0x1F,0xE0,0x7F,0xE0,0x7F,0xC0,0x38,
 	0x00,0x00]
@@ -588034,7 +588034,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31908, 34086, 33937],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31914, 34086, 33937],
 		Masks: [ 
 [	0x1E,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0x7F,0xF0,0x7F,0xF4,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3E,
 	0x00,0x00]
@@ -589954,7 +589954,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28253],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28262],
 		Masks: [ 
 [	0x03,0x07,0xE0,0xEF,0xF7,0x83,0xFF,0x03,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x0E,0x3F,0xFC,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -591081,7 +591081,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 22, bboxTop: 3, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20337, 31909],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 22, bboxTop: 3, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20337, 31915],
 		Masks: [ 
 [	0x26,0x00,0xF8,0x03,0xFE,0x07,0xFF,0x0F,0xFF,0x0F,0xFF,0x0F,0xFE,0x0F,0xFC,0x0F,0xFC,0xFF,0xFC,0xF9,0xF8,0xE3,0xEE,0x07,0xFF,0x07,0xFB,0x0F,0xF0,0x0F,0xFE,0x0F,
 	0xFF,0x0F,0xFB,0x0F,0xF0,0x0F,0xE0,0x1F,0x00,0xE0]
@@ -592765,7 +592765,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31910, 28254],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31916, 28263],
 		Masks: [ 
 [	0x12,0x01,0xF0,0x07,0xFC,0x0F,0xFE,0x1F,0xFF,0x1F,0xFF,0x1F,0xFF,0x1F,0xFE,0x0F,0xFC,0x07,0xFE,0xEF,0x84,0xFF,0x06,0xEF,0xFF,0x0F,0xFF,0x0F,0xFF,0x03,0x00,0xFF]
 ]
@@ -592841,7 +592841,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 9, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33303, 33766],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 9, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33307, 33766],
 		Masks: [ 
 [	0x25,0x00,0x7C,0x00,0x01,0xFF,0x00,0x03,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x00,0xE7,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x7F,
 	0xFE,0xC0,0x03,0xFE,0x00,0x03,0xFE,0x83,0x00]
@@ -592918,7 +592918,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 6, bboxRight: 22, bboxTop: 18, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32236],
+		xOrigin: 16,		bboxLeft: 6, bboxRight: 22, bboxTop: 18, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32242],
 		Masks: [ 
 [	0x28,0x00,0xF8,0x00,0x03,0xFE,0x00,0x07,0xFF,0x00,0x0F,0xFF,0x00,0x0F,0xFF,0x00,0x0F,0xFE,0x00,0x0F,0xFC,0x00,0x1F,0xFC,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x80,0x0F,0xFF,0x00,0x0F,0xFF,0x00,0x1E,0x07,0x00,0x80]
@@ -592982,7 +592982,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31911],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31917],
 		Masks: [ 
 [	0x1E,0x01,0xF0,0x07,0xFC,0x0F,0xFE,0x1F,0xFE,0x1F,0xFE,0x1F,0xFC,0x1F,0xF8,0x0F,0xF8,0x1F,0xF8,0xFF,0xF0,0xFF,0xFC,0xFF,0xFE,0x1F,0xFE,0x07,0xF8,0x0F,0xFC,0x1E,
 	0x00,0x1E]
@@ -593314,7 +593314,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28255, 21392],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28264, 21392],
 		Masks: [ 
 [	0x2E,0x00,0x7C,0x00,0x01,0xFF,0x00,0x03,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x00,0x07,0xFE,0x00,0xE7,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x80,0x7F,
 	0xFF,0x00,0x0F,0xFE,0x00,0x0F,0xF0,0x00,0x0F,0xE0,0x00,0x0F,0x80,0x00,0x07,0x00,0x00,0x00]
@@ -593391,7 +593391,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28257, 21393, 21395, 21396, 21394, 28256],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28266, 21393, 21395, 21396, 21394, 28265],
 		Masks: [ 
 [	0x2E,0x00,0xFC,0x00,0x03,0xFF,0x00,0x07,0xFF,0x80,0x0F,0xFF,0x80,0x0F,0xFF,0x80,0x0F,0xFF,0x00,0xEF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x80,0xFF,
 	0xFF,0x00,0x0F,0xFE,0x00,0x1F,0xFE,0x00,0x1F,0xE6,0x00,0x1F,0x82,0x00,0x07,0x00,0x00,0x00]
@@ -593520,7 +593520,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21397, 31912, 30610],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21397, 31918, 30619],
 		Masks: [ 
 [	0x2E,0x01,0xFC,0x00,0x07,0xFF,0x00,0x0F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x80,0x7F,0xFF,0xC0,0xFF,
 	0xFF,0xC0,0xFF,0xFF,0x80,0xEF,0xFF,0x80,0x0F,0xFF,0x80,0x0F,0xFF,0x00,0x07,0xC0,0x00,0x00]
@@ -594665,7 +594665,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35021, 33094, 34653],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 35021, 33098, 34653],
 		Masks: [ 
 [	0x1E,0x33,0x00,0x33,0x00,0x33,0x30,0x37,0xF8,0x3F,0xF8,0x3F,0xFC,0x3F,0xFC,0x3F,0xC0,0x37,0x80,0x33,0x00,0x7B,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x7B,
 	0x00,0x00]
@@ -594754,7 +594754,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33096, 33095],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33100, 33099],
 		Masks: [ 
 [	0x1E,0x03,0x00,0x03,0x00,0x33,0x30,0x7B,0x78,0x7F,0xF8,0xFF,0xFC,0xFB,0x7C,0x03,0x00,0x03,0x00,0x03,0x00,0x33,0x30,0x7B,0x78,0x7F,0xF8,0xFF,0xFC,0xFB,0x7C,0x03,
 	0x00,0x00]
@@ -595105,7 +595105,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28261, 28260, 28258, 28259],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28270, 28269, 28267, 28268],
 		Masks: [ 
 [	0x01,0xAA,0xAA,0x9D,0xFF]
 ]
@@ -595206,7 +595206,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28264, 28262, 28265, 28263],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28273, 28271, 28274, 28272],
 		Masks: [ 
 [	0x01,0xAA,0xAA,0x9D,0xFF]
 ]
@@ -595309,7 +595309,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 2,
- bboxRight: 31, bboxTop: 1, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17567, 28266],
+ bboxRight: 31, bboxTop: 1, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17567, 28275],
 		Masks: [ 
 [	0x2F,0x6E,0x00,0x00,0x76,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0x7F,0x00,0x00,0xFE,0x7F,0x00,0x00,0xFE,0xFE,0x00,0x00,0x7F,0xFF,0x00,0x00,0xFF,0xFF,0x00,0x00,
 	0xFF,0x5F,0x00,0x00,0xFA,0x7F,0x00,0x00,0xFE,0x3E,0x00,0x00,0x7C,0x0E,0x00,0x00,0x70,0x83,0x00]
@@ -595466,7 +595466,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 28,yOrigin: 21,
-		bboxLeft: 16, bboxRight: 31, bboxTop: 6, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17569, 28267],
+		bboxLeft: 16, bboxRight: 31, bboxTop: 6, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17569, 28276],
 		Masks: [ 
 [	0x03,0x3C,0xFC,0x3C,0xFC,0x87,0xFF,0x0B,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0xFF,0xFC,0xFF,0xFC,0x87,0xFF,0x0F,0x33,0xFF,0x33,0xFF,0x3F,0xFF,0x3F,0xFF,0x0F,
 	0xFC,0x0F,0xFC,0x00,0xFC,0x00,0xFC,0x83,0x00]
@@ -595795,7 +595795,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31915, 32237],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31921, 32243],
 		Masks: [ 
 [	0x20,0x07,0x80,0x0F,0xC0,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0x7F,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xFE,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0x00,0xE0]
@@ -595872,7 +595872,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32238, 34243],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32244, 34243],
 		Masks: [ 
 [	0x22,0x07,0x80,0x0F,0xC0,0x1F,0xC0,0x3F,0xF0,0x7F,0xF8,0x7F,0xF0,0xFF,0xF0,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0xE0,0x00,0x00,0x00]
@@ -597254,7 +597254,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31916, 30611],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31922, 30620],
 		Masks: [ 
 [	0x20,0x03,0xE0,0x07,0xF0,0x0F,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0x00,0xE0]
@@ -597331,7 +597331,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32239, 34245],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32245, 34245],
 		Masks: [ 
 [	0x22,0x07,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0xE0,0x00,0x00,0x00]
@@ -598620,7 +598620,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28268],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28277],
 		Masks: [ 
 [	0x07,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x8B,0xFF,0x0A,0x7F,0xFE,0x0F,0xF0,0x1F,0xF8,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -598837,7 +598837,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 24, bboxTop: 1, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20341, 28269],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 24, bboxTop: 1, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 20341, 28278],
 		Masks: [ 
 [	0x08,0x07,0xF0,0x1F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0x8B,0xFF,0x13,0xFE,0x7F,0xFF,0x3F,0xFF,0x3F,0xFE,0x3F,0xFF,0x3F,0xFF,0x0F,0xFE,0x1F,0xFC,0x1F,0xF8,0x1F,0xF8,
 	0x00,0x00,0x00]
@@ -601004,7 +601004,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 2, bboxRight: 23, bboxTop: 5, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17241, 30700],
+		xOrigin: 16,		bboxLeft: 2, bboxRight: 23, bboxTop: 5, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17241, 30709],
 		Masks: [ 
 [	0x33,0x00,0x3F,0xE0,0x00,0xFF,0xF0,0x01,0xFF,0xF8,0x03,0xFF,0xF8,0x03,0xFF,0xFC,0x03,0xFF,0xFC,0x03,0xFF,0xFC,0x77,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,0xFF,0xFC,0xFF,
 	0xFF,0xF8,0x71,0xFF,0xF0,0x00,0xC0,0x00,0x77,0xE0,0x00,0xFF,0xE0,0x00,0xFF,0xC0,0x00,0xFE,0x00,0x00,0x70,0x84,0x00]
@@ -601576,7 +601576,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28270, 28271],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28279, 28280],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -602058,7 +602058,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31917, 33097],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31923, 33101],
 		Masks: [ 
 [	0x03,0x3C,0xF0,0x7F,0xFE,0x85,0xFF,0x07,0x7F,0xFE,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0x85,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -602261,7 +602261,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28274, 28273, 28275, 28272],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28283, 28282, 28284, 28281],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -602362,7 +602362,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28280, 28276, 28278, 28279, 28277],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28289, 28285, 28287, 28288, 28286],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -602476,7 +602476,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28281],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28290],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -602538,7 +602538,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28285, 28282, 28284, 28283],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28294, 28291, 28293, 28292],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -602639,7 +602639,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28287, 28286, 28290, 28288, 28289],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28296, 28295, 28299, 28297, 28298],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -602753,7 +602753,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28291, 28292, 28293, 28294],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28300, 28301, 28302, 28303],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -602854,7 +602854,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28296, 28298, 28295, 28297],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28305, 28307, 28304, 28306],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -602956,7 +602956,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28299, 33677],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28308, 33677],
 		Masks: [ 
 [	0x2C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,
 	0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
@@ -603033,7 +603033,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28301, 28300],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28310, 28309],
 		Masks: [ 
 [	0x09,0x01,0xE0,0x07,0xF8,0x0F,0xFC,0xDF,0xFE,0xFF,0xFE,0x88,0xFF,0x0B,0xFE,0xDF,0xFE,0x0F,0xFC,0x1F,0xFE,0x1F,0xFE,0x0F,0x3C,0x06,0x00,0x18]
 ]
@@ -603109,7 +603109,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33098, 33099],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33102, 33103],
 		Masks: [ 
 [	0x18,0xDF,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0xDF,0x82,0x00]
 ]
@@ -603185,7 +603185,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28302, 28303],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28311, 28312],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603261,7 +603261,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33100, 33101],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33104, 33105],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603337,7 +603337,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28305, 28304],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28314, 28313],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603413,7 +603413,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33102, 33103],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33106, 33107],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603489,7 +603489,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33104, 33105],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 13, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33108, 33109],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603565,7 +603565,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28307, 28306],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28316, 28315],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -603977,7 +603977,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36660, 33106, 34418],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36660, 33110, 34418],
 		Masks: [ 
 [	0x08,0x07,0xFC,0x0F,0xFE,0x1F,0xFE,0x3F,0xFE,0x7F,0x85,0xFF,0x0B,0xFE,0x7F,0xFC,0xFF,0xF8,0xFF,0xF8,0x7F,0xF0,0x07,0xE0,0x03,0x00,0xC0]
 ]
@@ -604159,7 +604159,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28309, 31918, 28308],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28318, 31924, 28317],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -604248,7 +604248,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31919, 28310],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31925, 28319],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -604323,7 +604323,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28312, 28311],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28321, 28320],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -604499,7 +604499,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28313, 28314],
+		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28322, 28323],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -605386,7 +605386,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 7,yOrigin: 12,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31920],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31926],
 		Masks: [ 
 [	0x1E,0x60,0x00,0xF0,0x00,0xF8,0x00,0xF8,0x00,0xFC,0x00,0xFC,0x00,0x7E,0x00,0x7E,0x00,0x7F,0x00,0x3F,0x00,0x3F,0xF0,0x1F,0xFC,0x1F,0xFE,0x0F,0xFE,0x07,0xFC,0x01,
 	0x00,0xF8]
@@ -607068,7 +607068,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28315, 28317, 28316, 28318],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28324, 28326, 28325, 28327],
 		Masks: [ 
 [	0x07,0x01,0x80,0x03,0xC0,0x03,0xC0,0xE7,0xE7,0x83,0xFF,0x05,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x04,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0],
 [	0x15,0x01,0x80,0x03,0xC0,0x03,0xC0,0x77,0xEE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0x7F,0xFF,0xFF,0xFE,0x83,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,
@@ -607606,7 +607606,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28320, 28321, 28319],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28329, 28330, 28328],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -607694,7 +607694,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28323, 28322, 28324],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28332, 28331, 28333],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -607782,7 +607782,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28325, 28327, 28326],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28334, 28336, 28335],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -607961,7 +607961,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33107, 33108],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33111, 33112],
 		Masks: [ 
 [	0x09,0xCF,0xC0,0xFF,0xF0,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0x88,0xFF,0x07,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF0,0xCF,0x00,0xC0]
 ]
@@ -608038,7 +608038,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33109, 33110],
+		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33113, 33114],
 		Masks: [ 
 [	0x18,0xFF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,0x82,0x00]
 ]
@@ -608114,7 +608114,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33112, 33111],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 13, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33116, 33115],
 		Masks: [ 
 [	0x18,0xFF,0x00,0xFF,0x90,0xFF,0xD8,0xFF,0xD8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xD8,0xFF,0xD8,0xFF,0x90,0xFF,0x82,0x00]
 ]
@@ -608285,7 +608285,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31921, 31922],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31927, 31928],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -608596,7 +608596,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31923, 28328],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31929, 28337],
 		Masks: [ 
 [	0x11,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x86,0xFF,0x05,0xFE,0x7F,0xFE,0xFF,0xFF,0xFE,0x00,0x7F]
 ]
@@ -608672,7 +608672,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31924, 28329],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31930, 28338],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -608747,7 +608747,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31925, 28330],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31931, 28339],
 		Masks: [ 
 [	0x11,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x86,0xFF,0x05,0xFE,0x7F,0xFE,0xFF,0xFF,0xFE,0x00,0x7F]
 ]
@@ -608823,7 +608823,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31928, 31927],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31934, 31933],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x00,0x00]
 ]
@@ -608899,7 +608899,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31926, 28331],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31932, 28340],
 		Masks: [ 
 [	0x1C,0x8F,0x00,0xFF,0xA0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0xFF,0xA0,0x8F,0x82,0x00]
 ]
@@ -608974,7 +608974,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33454, 33453, 33113],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33454, 33453, 33117],
 		Masks: [ 
 [	0x1E,0x1F,0xDC,0x3F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,
 	0x00,0xFC]
@@ -609066,7 +609066,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33870, 28335, 33871, 28333, 33869, 28332, 33868, 28334, 35025, 35023, 35022, 35024],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33870, 28344, 33871, 28342, 33869, 28341, 33868, 28343, 35025, 35023, 35022, 35024],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -609274,7 +609274,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33116, 18498, 33115, 18499, 33114, 18496, 33117, 18497, 35026, 35027, 34933, 34769],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33120, 18498, 33119, 18499, 33118, 18496, 33121, 18497, 35026, 35027, 34933, 34769],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -609482,7 +609482,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 4,yOrigin: 4,
-		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33872, 28336, 33874, 28337, 33873, 28338, 33875, 28339, 35028, 35029, 35030, 35031],
+		bboxLeft: 5, bboxRight: 18, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33872, 28345, 33874, 28346, 33873, 28347, 33875, 28348, 35028, 35029, 35030, 35031],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -609866,7 +609866,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28341, 28340],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28350, 28349],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -610095,7 +610095,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33119, 33118],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33123, 33122],
 		Masks: [ 
 [	0x08,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0x88,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -610252,7 +610252,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33120, 28342],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33124, 28351],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -610328,7 +610328,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33121, 28343],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33125, 28352],
 		Masks: [ 
 [	0x09,0x07,0xF0,0x1F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xFC,0x07,0x00,0xF0]
 ]
@@ -611161,7 +611161,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28345, 28344],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28354, 28353],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -611236,7 +611236,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28346, 28347],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28355, 28356],
 		Masks: [ 
 [	0x0A,0x01,0xF0,0x37,0xF0,0x7F,0xFC,0x7F,0xFE,0x7F,0xFF,0x7F,0x84,0xFF,0x0E,0x7F,0xFE,0x7F,0xFF,0xFF,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x7F,0xFC,0x33,0x00,0xE0]
 ]
@@ -611311,7 +611311,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31930, 31933, 31931, 31934, 31932, 31929],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31936, 31939, 31937, 31940, 31938, 31935],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -611438,7 +611438,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31939, 31935, 31938, 31937, 31940, 31936],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31945, 31941, 31944, 31943, 31946, 31942],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -611565,7 +611565,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31945, 31943, 31941, 31942, 31944, 31946],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31951, 31949, 31947, 31948, 31950, 31952],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -611692,7 +611692,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31950, 31947, 31949, 31948],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31956, 31953, 31955, 31954],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -611793,7 +611793,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31955, 31953, 31951, 31952, 31956, 31954],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31961, 31959, 31957, 31958, 31962, 31960],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -611920,7 +611920,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31962, 31960, 31961, 31957, 32401, 31963, 31959, 31958],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31968, 31966, 31967, 31963, 32405, 31969, 31965, 31964],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -612073,7 +612073,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31964, 31970, 31969, 31967, 32402, 31965, 31968, 31966],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31970, 31976, 31975, 31973, 32406, 31971, 31974, 31972],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -612226,7 +612226,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31976, 31972, 31975, 31973, 32403, 31971, 31974, 31977],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31982, 31978, 31981, 31979, 32407, 31977, 31980, 31983],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -612379,7 +612379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31980, 31984, 31981, 31985, 31979, 31983, 31982, 31978],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31986, 31990, 31987, 31991, 31985, 31989, 31988, 31984],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -612532,7 +612532,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31989, 31987, 31992, 31993, 31990, 31991, 31986, 31988],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31995, 31993, 31998, 31999, 31996, 31997, 31992, 31994],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -612685,7 +612685,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 31998, 32000, 31996, 31999, 31995, 32001, 31997, 31994],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32004, 32006, 32002, 32005, 32001, 32007, 32003, 32000],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -612838,7 +612838,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32002, 32007, 32006, 32005, 32004, 32003],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32008, 32013, 32012, 32011, 32010, 32009],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -612965,7 +612965,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32008, 32011, 32010, 32012, 32404, 32014, 32009, 32013],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32014, 32017, 32016, 32018, 32408, 32020, 32015, 32019],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -613118,7 +613118,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32015, 32021, 32016, 32017, 32022, 32018, 32020, 32019],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32021, 32027, 32022, 32023, 32028, 32024, 32026, 32025],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -613271,7 +613271,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32023, 32027, 32028, 32029, 32405, 32026, 32024, 32025],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32029, 32033, 32034, 32035, 32409, 32032, 32030, 32031],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -613424,7 +613424,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32035, 32031, 32032, 32030, 32406, 32034, 32036, 32033],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32041, 32037, 32038, 32036, 32410, 32040, 32042, 32039],
 		Masks: [ 
 [	0x00,0x3F,0x89,0xFF,0x08,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x87,0xFF,0x00,0x1F,0x00,0xFF]
 ]
@@ -613577,7 +613577,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32044, 32041, 32039, 32038, 32042, 32037, 32043, 32040],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32050, 32047, 32045, 32044, 32048, 32043, 32049, 32046],
 		Masks: [ 
 [	0x89,0xFF,0x09,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x07,0xC0,0x89,0xFF]
 ]
@@ -613730,7 +613730,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32047, 32048, 32046, 32045],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32053, 32054, 32052, 32051],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -613831,7 +613831,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32049, 32054, 32053, 32050, 32407, 32055, 32051, 32052],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32055, 32060, 32059, 32056, 32411, 32061, 32057, 32058],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -613984,7 +613984,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32059, 32058, 32057, 32056, 32060, 32061],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32065, 32064, 32063, 32062, 32066, 32067],
 		Masks: [ 
 [	0x01,0xE7,0xE7,0x99,0xFF,0x00,0xE7,0x00,0xE7]
 ]
@@ -614111,7 +614111,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32065, 32066, 32063, 32062, 32408, 32064, 32068, 32067],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32071, 32072, 32069, 32068, 32412, 32070, 32074, 32073],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -614264,7 +614264,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32071, 32075, 32073, 32074, 32409, 32072, 32069, 32070],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32077, 32081, 32079, 32080, 32413, 32078, 32075, 32076],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -614417,7 +614417,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32080, 32082, 32078, 32077, 32410, 32076, 32079, 32081],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32086, 32088, 32084, 32083, 32414, 32082, 32085, 32087],
 		Masks: [ 
 [	0x03,0xFF,0xF8,0xFF,0xFE,0x85,0xFF,0x08,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0xFF,0x07,0x87,0xFF,0x01,0xFE,0xFF,0x00,0xFC]
 ]
@@ -615629,7 +615629,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8225, 14686, 33122, 14685],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8225, 14686, 33126, 14685],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -615727,7 +615727,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8226, 14687, 33123, 14688],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8226, 14687, 33127, 14688],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -615825,7 +615825,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8227, 14689, 33124, 14690],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8227, 14689, 33128, 14690],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -615923,7 +615923,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8228, 14692, 33125, 14691],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8228, 14692, 33129, 14691],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616021,7 +616021,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8229, 14694, 33126, 14693],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8229, 14694, 33130, 14693],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616119,7 +616119,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8230, 14696, 33127, 14695],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8230, 14696, 33131, 14695],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616217,7 +616217,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8231, 14697, 33128, 14698],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8231, 14697, 33132, 14698],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616315,7 +616315,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8232, 14699, 33129, 14700],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8232, 14699, 33133, 14700],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616413,7 +616413,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8233, 14701, 33130, 14702],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8233, 14701, 33134, 14702],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -616510,7 +616510,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33131, 34654, 35809, 34655],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33135, 34654, 35809, 34655],
 		Masks: [ 
 [	0x1E,0x3F,0xC0,0x7F,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF0,0x3F,
 	0x00,0xC0]
@@ -616612,7 +616612,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33132, 34656, 35810, 34657],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33136, 34656, 35810, 34657],
 		Masks: [ 
 [	0x1E,0x3F,0xC0,0x7F,0xF0,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF0,0x3F,
 	0x00,0xC0]
@@ -616714,7 +616714,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33133, 34659, 35811, 34658],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33137, 34659, 35811, 34658],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -617404,7 +617404,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34530, 35921, 34934, 33455, 34296, 36011, 34531, 35950, 35290, 34660, 35758, 35759, 32083],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34530, 35921, 34934, 33455, 34296, 36011, 34531, 35950, 35290, 34660, 35758, 35759, 32089],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -617618,7 +617618,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34532, 35922, 34935, 33456, 34297, 36012, 34533, 35951, 35291, 34661, 35761, 35760, 32084],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34532, 35922, 34935, 33456, 34297, 36012, 34533, 35951, 35291, 34661, 35761, 35760, 32090],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -617834,7 +617834,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 yOrigin: 16,
- bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17576, 15636, 20766, 17957, 17575, 16889, 14471, 20765, 30725, 14865, 17577, 16314, 33678],
+ bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17576, 15636, 20766, 17957, 17575, 16889, 14471, 20765, 30734, 14865, 17577, 16314, 33678],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -618050,7 +618050,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 yOrigin: 16,
- bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17578, 15637, 20768, 17958, 17580, 16890, 14472, 20767, 30726, 14866, 17579, 16315, 33679],
+ bboxRight: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 17578, 15637, 20768, 17958, 17580, 16890, 14472, 20767, 30735, 14866, 17579, 16315, 33679],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -618696,7 +618696,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 32, bboxRight: 47, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8675, 9588, 12044, 8674, 8673, 8677, 13127, 10402, 12559, 9219, 8676, 8678, 28348],
+		xOrigin: 32, bboxRight: 47, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8675, 9588, 12044, 8674, 8673, 8677, 13127, 10402, 12559, 9219, 8676, 8678, 28357],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -618910,7 +618910,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 32, bboxRight: 47, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8679, 9589, 12045, 8683, 8681, 8682, 13128, 10403, 12560, 9220, 8680, 8684, 28349],
+		xOrigin: 32, bboxRight: 47, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 8679, 9589, 12045, 8683, 8681, 8682, 13128, 10403, 12560, 9220, 8680, 8684, 28358],
 		Masks: [ 
 [	0x82,0xFF,0x02,0xE7,0xF7,0xF0,0x84,0xFF,0x00,0xF8,0x84,0xFF,0x00,0xFC,0x84,0xFF,0x00,0xFE,0x84,0xFF,0x00,0xFE,0xC1,0xFF]
 ]
@@ -619246,7 +619246,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28350],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28359],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x14,0xFE,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -619308,7 +619308,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28351, 28353, 28352, 28354],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28360, 28362, 28361, 28363],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x14,0xFE,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -619409,7 +619409,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28357, 28358, 28355, 28356],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28366, 28367, 28364, 28365],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x87,0xFF,0x14,0xFE,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFE,0x7F,0xFF,0xFF,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -619937,7 +619937,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 16,
-		bboxLeft: 6, bboxRight: 26, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 14703, 18871, 33134, 36112],
+		bboxLeft: 6, bboxRight: 26, bboxTop: 8, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 14703, 18871, 33138, 36112],
 		Masks: [ 
 [	0x46,0x7F,0xFF,0xC0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF0,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0xFF,0xFF,0xF8,0x7F,
 	0xFF,0xF0,0x7F,0xFF,0xF0,0x1F,0xFF,0xC0,0x07,0xF8,0x00,0x07,0xF8,0x00,0x07,0xFE,0x00,0x01,0xFE,0x00,0x01,0xFF,0xC0,0x01,0xFF,0xC0,0x01,0xFF,0xC0,0x01,0xFF,0xC0,
@@ -620595,7 +620595,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28359, 28361, 28362, 28360],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28368, 28370, 28371, 28369],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -620886,7 +620886,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32085, 28363],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32091, 28372],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -621566,7 +621566,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28364, 21136],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28373, 21136],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -621642,7 +621642,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28365],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28374],
 		Masks: [ 
 [	0x03,0x1F,0xF8,0x7F,0xFE,0x89,0xFF,0x07,0x7F,0xFE,0x1F,0xF8,0x63,0xC6,0xFB,0xDF,0x83,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -621704,7 +621704,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33137, 33138, 33135, 33136],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33141, 33142, 33139, 33140],
 		Masks: [ 
 [	0x06,0x0F,0xFC,0x0F,0xFC,0x3F,0xFF,0x3F,0x90,0xFF,0x06,0x3F,0xFC,0x3F,0xFC,0x0F,0xF0,0x0F,0x00,0xF0]
 ]
@@ -622029,7 +622029,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33457, 33139, 32411, 32412],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33457, 33143, 32415, 32416],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -622133,7 +622133,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 9,
-		bboxLeft: 3, bboxRight: 12, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33142, 33143, 33141, 33140],
+		bboxLeft: 3, bboxRight: 12, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33146, 33147, 33145, 33144],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -622235,7 +622235,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33458, 33144, 32414, 32413],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33458, 33148, 32418, 32417],
 		Masks: [ 
 [	0x18,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x00,0x00]
 ]
@@ -622440,7 +622440,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33145],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33149],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xC0,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x1F,0xE0,0x1F,0xE0,0x0F,0xC0,0x07,
 	0x00,0x80]
@@ -622778,7 +622778,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28366, 34662, 36727],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28375, 34662, 36727],
 		Masks: [ 
 [	0x1E,0x9F,0xE0,0xB9,0x18,0xE0,0x84,0xC0,0x02,0xDF,0xFA,0xDF,0xE9,0xDF,0xF9,0xDF,0xA1,0xDF,0xE1,0x80,0x41,0x9F,0xF9,0xF3,0xCF,0xE3,0xC6,0xA1,0x04,0xB3,0x0C,0x9F,
 	0x00,0xF8]
@@ -622972,7 +622972,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28367, 34663, 36728],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28376, 34663, 36728],
 		Masks: [ 
 [	0x1E,0x9F,0xF8,0xF3,0x8E,0xC7,0xE3,0x9E,0x79,0x93,0xC9,0x9E,0x79,0xC7,0xE3,0xF3,0x8E,0x9F,0xF8,0xEF,0xC6,0x9E,0x59,0xAF,0x65,0x9E,0x49,0xCE,0xD2,0xB7,0x2C,0x8F,
 	0x00,0xF0]
@@ -623061,7 +623061,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28368, 34790, 36729],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28377, 34790, 36729],
 		Masks: [ 
 [	0x1E,0x9F,0xE0,0xBF,0x78,0xEF,0xF4,0xCC,0xB2,0xE0,0xC6,0xF3,0xCF,0xF7,0xEF,0xF7,0xEF,0xE7,0xE7,0x9F,0xC1,0xFF,0xF9,0xF3,0xCF,0xE3,0x46,0xB3,0x04,0xBE,0x0C,0x9F,
 	0x00,0xF8]
@@ -623150,7 +623150,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28373, 34664, 36730],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28382, 34664, 36730],
 		Masks: [ 
 [	0x1E,0x8D,0x80,0x8E,0x40,0x92,0x40,0x96,0x20,0xFF,0xFF,0x80,0x41,0xC2,0xC2,0xA3,0x44,0xB3,0x48,0x92,0x08,0xA1,0x04,0xA1,0x04,0xC1,0x82,0xCE,0xE2,0x9A,0x59,0xE1,
 	0x00,0xC7]
@@ -623240,7 +623240,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 8, bboxRight: 23, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28369, 28371, 28372, 28370],
+		bboxLeft: 8, bboxRight: 23, bboxTop: 8, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28378, 28380, 28381, 28379],
 		Masks: [ 
 [	0x03,0x1F,0xF8,0x7F,0xFE,0x95,0xFF,0x01,0x7F,0xFE,0x83,0xFF]
 ]
@@ -624061,7 +624061,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28374, 28375],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28383, 28384],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -624436,7 +624436,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28377, 28376],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28386, 28385],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -624511,7 +624511,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28420, 28400, 28399, 28403, 28392, 28411, 28406, 28393, 28410, 28396, 28379, 28423, 28402, 28385, 28405, 28378, 28412, 28421, 28388, 28391, 28413, 28407, 28389, 28397, 28426, 28381, 28416, 28384, 28419, 28418, 28390, 28409, 28380, 28425, 28424, 28414, 28427, 28383, 28387, 28401, 28394, 28417, 28395, 28386, 28415, 28398, 28404, 28408, 28422, 28382],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28429, 28409, 28408, 28412, 28401, 28420, 28415, 28402, 28419, 28405, 28388, 28432, 28411, 28394, 28414, 28387, 28421, 28430, 28397, 28400, 28422, 28416, 28398, 28406, 28435, 28390, 28425, 28393, 28428, 28427, 28399, 28418, 28389, 28434, 28433, 28423, 28436, 28392, 28396, 28410, 28403, 28426, 28404, 28395, 28424, 28407, 28413, 28417, 28431, 28391],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -625210,7 +625210,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28471, 28469, 28468, 28444, 28461, 28450, 28430, 28432, 28457, 28454, 28445, 28447, 28435, 28476, 28470, 28453, 28449, 28436, 28472, 28460, 28463, 28464, 28455, 28474, 28456, 28448, 28428, 28442, 28466, 28437, 28451, 28443, 28441, 28452, 28459, 28446, 28438, 28473, 28434, 28467, 28439, 28475, 28458, 28462, 28440, 28465, 28477, 28433, 28431, 28429],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28480, 28478, 28477, 28453, 28470, 28459, 28439, 28441, 28466, 28463, 28454, 28456, 28444, 28485, 28479, 28462, 28458, 28445, 28481, 28469, 28472, 28473, 28464, 28483, 28465, 28457, 28437, 28451, 28475, 28446, 28460, 28452, 28450, 28461, 28468, 28455, 28447, 28482, 28443, 28476, 28448, 28484, 28467, 28471, 28449, 28474, 28486, 28442, 28440, 28438],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -625909,7 +625909,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28517, 28506, 28522, 28524, 28523, 28502, 28508, 28495, 28486, 28480, 28482, 28514, 28483, 28520, 28493, 28489, 28504, 28521, 28499, 28505, 28496, 28497, 28513, 28518, 28503, 28510, 28525, 28519, 28487, 28511, 28479, 28512, 28485, 28492, 28488, 28478, 28516, 28481, 28509, 28491, 28507, 28527, 28501, 28498, 28490, 28526, 28484, 28515, 28494, 28500],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28526, 28515, 28531, 28533, 28532, 28511, 28517, 28504, 28495, 28489, 28491, 28523, 28492, 28529, 28502, 28498, 28513, 28530, 28508, 28514, 28505, 28506, 28522, 28527, 28512, 28519, 28534, 28528, 28496, 28520, 28488, 28521, 28494, 28501, 28497, 28487, 28525, 28490, 28518, 28500, 28516, 28536, 28510, 28507, 28499, 28535, 28493, 28524, 28503, 28509],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -626608,7 +626608,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28556, 28534, 28529, 28541, 28543, 28565, 28536, 28542, 28572, 28571, 28561, 28559, 28557, 28549, 28564, 28550, 28547, 28576, 28569, 28532, 28574, 28528, 28551, 28570, 28560, 28577, 28540, 28552, 28530, 28533, 28538, 28537, 28562, 28546, 28545, 28568, 28555, 28566, 28548, 28531, 28535, 28554, 28573, 28544, 28575, 28539, 28567, 28558, 28563, 28553],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28565, 28543, 28538, 28550, 28552, 28574, 28545, 28551, 28581, 28580, 28570, 28568, 28566, 28558, 28573, 28559, 28556, 28585, 28578, 28541, 28583, 28537, 28560, 28579, 28569, 28586, 28549, 28561, 28539, 28542, 28547, 28546, 28571, 28555, 28554, 28577, 28564, 28575, 28557, 28540, 28544, 28563, 28582, 28553, 28584, 28548, 28576, 28567, 28572, 28562],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -627307,7 +627307,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28617, 28581, 28585, 28626, 28589, 28593, 28595, 28580, 28616, 28612, 28614, 28598, 28584, 28587, 28606, 28620, 28588, 28592, 28597, 28622, 28623, 28615, 28603, 28582, 28578, 28609, 28611, 28607, 28583, 28608, 28604, 28586, 28596, 28594, 28590, 28591, 28619, 28599, 28600, 28625, 28621, 28613, 28579, 28601, 28618, 33146, 28602, 28605, 28624, 28610],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28626, 28590, 28594, 28635, 28598, 28602, 28604, 28589, 28625, 28621, 28623, 28607, 28593, 28596, 28615, 28629, 28597, 28601, 28606, 28631, 28632, 28624, 28612, 28591, 28587, 28618, 28620, 28616, 28592, 28617, 28613, 28595, 28605, 28603, 28599, 28600, 28628, 28608, 28609, 28634, 28630, 28622, 28588, 28610, 28627, 33150, 28611, 28614, 28633, 28619],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -628006,7 +628006,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28648, 28651, 28658, 28628, 28653, 28644, 28664, 28647, 28654, 28638, 28642, 28634, 28665, 28627, 28649, 28643, 28632, 28675, 28663, 28667, 28674, 28639, 28656, 28666, 28655, 28662, 28660, 28631, 28668, 28659, 28640, 28635, 28645, 28629, 28636, 28641, 28670, 28673, 28652, 28646, 28671, 28672, 28630, 28650, 28633, 33147, 28657, 28637, 28661, 28669],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28657, 28660, 28667, 28637, 28662, 28653, 28673, 28656, 28663, 28647, 28651, 28643, 28674, 28636, 28658, 28652, 28641, 28684, 28672, 28676, 28683, 28648, 28665, 28675, 28664, 28671, 28669, 28640, 28677, 28668, 28649, 28644, 28654, 28638, 28645, 28650, 28679, 28682, 28661, 28655, 28680, 28681, 28639, 28659, 28642, 33151, 28666, 28646, 28670, 28678],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -628705,7 +628705,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28708, 28701, 28689, 28714, 28690, 28716, 28710, 28695, 28723, 28688, 28697, 28677, 28680, 28704, 28711, 28682, 28700, 28676, 28686, 28721, 28684, 28699, 28698, 28722, 28725, 28718, 28696, 28705, 28692, 28679, 28712, 28702, 28683, 28678, 28693, 28685, 28707, 28719, 28713, 28706, 28691, 28724, 28720, 28694, 28703, 28717, 28687, 28715, 28709, 28681],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28717, 28710, 28698, 28723, 28699, 28725, 28719, 28704, 28732, 28697, 28706, 28686, 28689, 28713, 28720, 28691, 28709, 28685, 28695, 28730, 28693, 28708, 28707, 28731, 28734, 28727, 28705, 28714, 28701, 28688, 28721, 28711, 28692, 28687, 28702, 28694, 28716, 28728, 28722, 28715, 28700, 28733, 28729, 28703, 28712, 28726, 28696, 28724, 28718, 28690],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -629404,7 +629404,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28735, 28731, 28752, 28768, 28747, 28767, 28753, 28756, 28730, 28771, 28761, 28736, 28755, 28749, 28759, 28744, 28739, 28765, 28775, 28769, 28773, 28762, 28766, 28770, 28751, 28760, 28740, 28763, 28732, 28741, 28748, 28729, 28728, 28750, 28742, 28734, 28758, 28733, 28745, 28772, 28764, 28757, 28726, 28738, 28727, 28754, 28746, 28737, 28743, 28774],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28744, 28740, 28761, 28777, 28756, 28776, 28762, 28765, 28739, 28780, 28770, 28745, 28764, 28758, 28768, 28753, 28748, 28774, 28784, 28778, 28782, 28771, 28775, 28779, 28760, 28769, 28749, 28772, 28741, 28750, 28757, 28738, 28737, 28759, 28751, 28743, 28767, 28742, 28754, 28781, 28773, 28766, 28735, 28747, 28736, 28763, 28755, 28746, 28752, 28783],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -630103,7 +630103,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28817, 28811, 28823, 28794, 28780, 28803, 28789, 28797, 28815, 28820, 28816, 28787, 28791, 28781, 28785, 28807, 28808, 28801, 28783, 28784, 28776, 28819, 28778, 28824, 28814, 28804, 28800, 28802, 28813, 28806, 28796, 28799, 28822, 28779, 28786, 28792, 28805, 28798, 28777, 28810, 28790, 28788, 28782, 28809, 28812, 28821, 28793, 28795, 28818, 28825],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28826, 28820, 28832, 28803, 28789, 28812, 28798, 28806, 28824, 28829, 28825, 28796, 28800, 28790, 28794, 28816, 28817, 28810, 28792, 28793, 28785, 28828, 28787, 28833, 28823, 28813, 28809, 28811, 28822, 28815, 28805, 28808, 28831, 28788, 28795, 28801, 28814, 28807, 28786, 28819, 28799, 28797, 28791, 28818, 28821, 28830, 28802, 28804, 28827, 28834],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -630802,7 +630802,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28868, 28856, 28831, 28845, 28844, 28870, 28849, 28867, 28873, 28852, 28859, 28872, 28834, 28863, 28827, 28855, 28826, 28829, 28842, 28854, 28869, 28840, 28828, 28847, 28846, 28860, 28874, 28853, 28843, 28861, 28864, 28871, 28830, 28850, 28835, 28848, 28841, 28837, 28858, 28833, 28865, 28857, 28866, 28862, 28839, 33148, 28832, 28836, 28851, 28838],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28877, 28865, 28840, 28854, 28853, 28879, 28858, 28876, 28882, 28861, 28868, 28881, 28843, 28872, 28836, 28864, 28835, 28838, 28851, 28863, 28878, 28849, 28837, 28856, 28855, 28869, 28883, 28862, 28852, 28870, 28873, 28880, 28839, 28859, 28844, 28857, 28850, 28846, 28867, 28842, 28874, 28866, 28875, 28871, 28848, 33152, 28841, 28845, 28860, 28847],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -631501,7 +631501,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28906, 28896, 28913, 28900, 28885, 28908, 28875, 28916, 28878, 28919, 28911, 28881, 28902, 28898, 28888, 28879, 28883, 28880, 28909, 28921, 28886, 28915, 28889, 28877, 28894, 28887, 28895, 28923, 28918, 28907, 28884, 28893, 28917, 28876, 28899, 28892, 28901, 28891, 28904, 28903, 28914, 28910, 28890, 28924, 28912, 28920, 28897, 28905, 28882, 28922],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28915, 28905, 28922, 28909, 28894, 28917, 28884, 28925, 28887, 28928, 28920, 28890, 28911, 28907, 28897, 28888, 28892, 28889, 28918, 28930, 28895, 28924, 28898, 28886, 28903, 28896, 28904, 28932, 28927, 28916, 28893, 28902, 28926, 28885, 28908, 28901, 28910, 28900, 28913, 28912, 28923, 28919, 28899, 28933, 28921, 28929, 28906, 28914, 28891, 28931],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -632200,7 +632200,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28951, 28967, 28938, 28926, 28947, 28964, 28972, 28936, 28973, 28965, 28931, 28950, 28959, 28963, 28974, 28946, 28949, 28953, 28942, 28944, 28943, 28952, 28930, 28933, 28962, 28971, 28968, 28956, 28932, 28958, 28966, 28928, 28925, 28969, 28940, 28970, 28955, 28957, 28937, 28927, 28954, 28945, 28960, 28961, 28935, 28948, 28934, 28941, 28929, 28939],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28960, 28976, 28947, 28935, 28956, 28973, 28981, 28945, 28982, 28974, 28940, 28959, 28968, 28972, 28983, 28955, 28958, 28962, 28951, 28953, 28952, 28961, 28939, 28942, 28971, 28980, 28977, 28965, 28941, 28967, 28975, 28937, 28934, 28978, 28949, 28979, 28964, 28966, 28946, 28936, 28963, 28954, 28969, 28970, 28944, 28957, 28943, 28950, 28938, 28948],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -632899,7 +632899,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 28996, 29003, 28986, 28988, 28979, 29017, 29007, 29013, 28981, 29022, 29008, 28978, 28976, 28987, 29020, 28989, 28999, 28993, 28985, 29015, 29010, 29009, 29002, 29024, 29012, 28990, 28983, 28992, 29021, 29001, 29014, 28991, 29016, 28997, 29006, 29019, 28995, 29011, 29018, 29004, 28975, 29005, 29023, 29000, 28994, 28980, 28998, 28977, 28984, 28982],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29005, 29012, 28995, 28997, 28988, 29026, 29016, 29022, 28990, 29031, 29017, 28987, 28985, 28996, 29029, 28998, 29008, 29002, 28994, 29024, 29019, 29018, 29011, 29033, 29021, 28999, 28992, 29001, 29030, 29010, 29023, 29000, 29025, 29006, 29015, 29028, 29004, 29020, 29027, 29013, 28984, 29014, 29032, 29009, 29003, 28989, 29007, 28986, 28993, 28991],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -633598,7 +633598,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29064, 29055, 29029, 29061, 29031, 29040, 29047, 29039, 29041, 29066, 29052, 29049, 29073, 29072, 29027, 29067, 29065, 29045, 29059, 29035, 29048, 29056, 29050, 29042, 29069, 29025, 29074, 29037, 29060, 29046, 29054, 29036, 29028, 29034, 29068, 29032, 29038, 29026, 29057, 29058, 29063, 29044, 29030, 29051, 29071, 29033, 29070, 29053, 29062, 29043],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29073, 29064, 29038, 29070, 29040, 29049, 29056, 29048, 29050, 29075, 29061, 29058, 29082, 29081, 29036, 29076, 29074, 29054, 29068, 29044, 29057, 29065, 29059, 29051, 29078, 29034, 29083, 29046, 29069, 29055, 29063, 29045, 29037, 29043, 29077, 29041, 29047, 29035, 29066, 29067, 29072, 29053, 29039, 29060, 29080, 29042, 29079, 29062, 29071, 29052],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -634297,7 +634297,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29077, 29102, 29105, 29083, 29079, 29124, 29118, 29084, 29080, 29106, 29108, 29116, 29100, 29082, 29099, 29085, 29076, 29087, 29081, 29078, 29090, 29122, 29112, 29091, 29089, 29113, 29119, 29101, 29115, 29117, 29111, 29110, 29088, 29086, 29093, 29120, 29092, 29104, 29075, 29094, 29109, 29096, 29107, 29103, 29114, 29098, 29121, 29097, 29095, 29123],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29086, 29111, 29114, 29092, 29088, 29133, 29127, 29093, 29089, 29115, 29117, 29125, 29109, 29091, 29108, 29094, 29085, 29096, 29090, 29087, 29099, 29131, 29121, 29100, 29098, 29122, 29128, 29110, 29124, 29126, 29120, 29119, 29097, 29095, 29102, 29129, 29101, 29113, 29084, 29103, 29118, 29105, 29116, 29112, 29123, 29107, 29130, 29106, 29104, 29132],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -634996,7 +634996,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29153, 29138, 29167, 29145, 29171, 29131, 29148, 29140, 29156, 29172, 29141, 29168, 29151, 29134, 29139, 29159, 29129, 29170, 29160, 29152, 29163, 29136, 29166, 29137, 29147, 29161, 29146, 29157, 29128, 29158, 29164, 29165, 29142, 29143, 29162, 29154, 29135, 29127, 29133, 29155, 29125, 29149, 29130, 29169, 29126, 29150, 29174, 29144, 29173, 29132],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29162, 29147, 29176, 29154, 29180, 29140, 29157, 29149, 29165, 29181, 29150, 29177, 29160, 29143, 29148, 29168, 29138, 29179, 29169, 29161, 29172, 29145, 29175, 29146, 29156, 29170, 29155, 29166, 29137, 29167, 29173, 29174, 29151, 29152, 29171, 29163, 29144, 29136, 29142, 29164, 29134, 29158, 29139, 29178, 29135, 29159, 29183, 29153, 29182, 29141],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -635695,7 +635695,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29199, 29198, 29192, 29215, 29202, 29195, 29206, 29179, 29207, 29194, 29184, 29203, 29197, 29188, 29180, 29216, 29200, 29177, 29223, 29191, 29178, 29187, 29208, 29218, 29190, 29214, 29196, 29185, 29210, 29209, 29212, 29217, 29213, 29181, 29175, 29211, 29193, 29176, 29204, 29219, 29220, 29224, 29222, 29221, 29183, 29205, 29189, 29201, 29182, 29186],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29208, 29207, 29201, 29224, 29211, 29204, 29215, 29188, 29216, 29203, 29193, 29212, 29206, 29197, 29189, 29225, 29209, 29186, 29232, 29200, 29187, 29196, 29217, 29227, 29199, 29223, 29205, 29194, 29219, 29218, 29221, 29226, 29222, 29190, 29184, 29220, 29202, 29185, 29213, 29228, 29229, 29233, 29231, 29230, 29192, 29214, 29198, 29210, 29191, 29195],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -636394,7 +636394,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29261, 29245, 29229, 29249, 29251, 29258, 29225, 29244, 29272, 29262, 29252, 29257, 29239, 29235, 29267, 29228, 29265, 29231, 29250, 29271, 29274, 29266, 29237, 29247, 29241, 29242, 29227, 29260, 29226, 29259, 29255, 29270, 29253, 29230, 29269, 29268, 29240, 29238, 29232, 29246, 29254, 29234, 29256, 29233, 29243, 29264, 29273, 29248, 29263, 29236],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29270, 29254, 29238, 29258, 29260, 29267, 29234, 29253, 29281, 29271, 29261, 29266, 29248, 29244, 29276, 29237, 29274, 29240, 29259, 29280, 29283, 29275, 29246, 29256, 29250, 29251, 29236, 29269, 29235, 29268, 29264, 29279, 29262, 29239, 29278, 29277, 29249, 29247, 29241, 29255, 29263, 29243, 29265, 29242, 29252, 29273, 29282, 29257, 29272, 29245],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -637093,7 +637093,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29280, 29275, 29276, 29286, 32415, 32421, 32418, 32422, 32416, 29285, 29284, 32419, 32096, 32099, 32100, 32093, 32090, 33154, 33160, 32417, 32420, 29278, 33159, 32101, 33152, 32087, 32102, 32097, 29277, 29283, 32086, 32094, 29279, 32088, 33156, 32092, 29282, 32089, 32098, 33149, 32091, 32095, 33161, 33157, 29281, 33151, 33153, 33158, 33155, 33150],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29289, 29284, 29285, 29295, 32419, 32425, 32422, 32426, 32420, 29294, 29293, 32423, 32102, 32105, 32106, 32099, 32096, 33158, 33164, 32421, 32424, 29287, 33163, 32107, 33156, 32093, 32108, 32103, 29286, 29292, 32092, 32100, 29288, 32094, 33160, 32098, 29291, 32095, 32104, 33153, 32097, 32101, 33165, 33161, 29290, 33155, 33157, 33162, 33159, 33154],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -637792,7 +637792,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29295, 29321, 29322, 29327, 29320, 29302, 29299, 29288, 29333, 29290, 29316, 29292, 29306, 29311, 29301, 29323, 29305, 29326, 29324, 29325, 29296, 29293, 29289, 29332, 29297, 29336, 29318, 29330, 29310, 29334, 29328, 29294, 29329, 29319, 29298, 29331, 29312, 29314, 29303, 29304, 29335, 29313, 29309, 29300, 29315, 29317, 29307, 29287, 29308, 29291],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29304, 29330, 29331, 29336, 29329, 29311, 29308, 29297, 29342, 29299, 29325, 29301, 29315, 29320, 29310, 29332, 29314, 29335, 29333, 29334, 29305, 29302, 29298, 29341, 29306, 29345, 29327, 29339, 29319, 29343, 29337, 29303, 29338, 29328, 29307, 29340, 29321, 29323, 29312, 29313, 29344, 29322, 29318, 29309, 29324, 29326, 29316, 29296, 29317, 29300],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -638491,7 +638491,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33166, 33164, 33163, 33162, 29372, 29346, 29338, 29366, 29375, 29374, 29345, 29378, 29337, 29340, 29356, 29380, 29348, 29363, 29349, 29376, 29379, 29353, 29354, 29362, 29377, 29370, 29344, 29364, 29339, 29350, 29360, 29342, 29361, 29343, 29347, 29369, 29357, 29358, 29352, 29367, 29365, 29359, 29355, 29351, 29371, 33165, 33167, 29368, 29341, 29373],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33170, 33168, 33167, 33166, 29381, 29355, 29347, 29375, 29384, 29383, 29354, 29387, 29346, 29349, 29365, 29389, 29357, 29372, 29358, 29385, 29388, 29362, 29363, 29371, 29386, 29379, 29353, 29373, 29348, 29359, 29369, 29351, 29370, 29352, 29356, 29378, 29366, 29367, 29361, 29376, 29374, 29368, 29364, 29360, 29380, 33169, 33171, 29377, 29350, 29382],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -639190,7 +639190,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33172, 33170, 33171, 33168, 29381, 29413, 29395, 29417, 29415, 29412, 29391, 29390, 29401, 29394, 29423, 29399, 29397, 29409, 29393, 29392, 29406, 29386, 29407, 29388, 29389, 29414, 29422, 29404, 29382, 29400, 29424, 29418, 29387, 29410, 29383, 29420, 29385, 29405, 29411, 29419, 29416, 29408, 29396, 29402, 29384, 33169, 33173, 29403, 29398, 29421],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33176, 33174, 33175, 33172, 29390, 29422, 29404, 29426, 29424, 29421, 29400, 29399, 29410, 29403, 29432, 29408, 29406, 29418, 29402, 29401, 29415, 29395, 29416, 29397, 29398, 29423, 29431, 29413, 29391, 29409, 29433, 29427, 29396, 29419, 29392, 29429, 29394, 29414, 29420, 29428, 29425, 29417, 29405, 29411, 29393, 33173, 33177, 29412, 29407, 29430],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -640358,7 +640358,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33174, 21402],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33178, 21402],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -640434,7 +640434,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33175],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33179],
 		Masks: [ 
 [	0x1E,0x0F,0xC0,0x3F,0xF0,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0x3F,0xF0,0x3F,0xF0,0x1F,0xE0,0x0F,
 	0x00,0xC0]
@@ -641202,7 +641202,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32103],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32109],
 		Masks: [ 
 [	0x0D,0x01,0x80,0x13,0xC8,0x3B,0xDC,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x7F,0xFE,0x83,0xFF,0x03,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -641265,7 +641265,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32104, 32105],
+ bboxRight: 15, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32110, 32111],
 		Masks: [ 
 [	0x11,0x03,0x00,0x47,0x88,0xE7,0x9C,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFE,0x7F,0xFE,0x84,0xFF,0x05,0xFE,0x7F,0xE0,0x3F,0x80,0x0F,0x00,0x00],
 [	0x0D,0x01,0x80,0x13,0xC8,0x3B,0xDC,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x7F,0xFE,0x83,0xFF,0x03,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
@@ -641405,7 +641405,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29428, 29426, 29427, 29425],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29437, 29435, 29436, 29434],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -641506,7 +641506,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29432, 29431, 29429, 29430],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29441, 29440, 29438, 29439],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -641607,7 +641607,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29435, 29433, 29434, 29436],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29444, 29442, 29443, 29445],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -641708,7 +641708,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29439, 29440, 29438, 29437],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29448, 29449, 29447, 29446],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -642030,7 +642030,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 10,
-		bboxLeft: 1, bboxRight: 14, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33176],
+		bboxLeft: 1, bboxRight: 14, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33180],
 		Masks: [ 
 [	0x1E,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xF8,0x7C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x07,0x80,0x07,0x80,0x07,0xF0,0x07,0xF0,0x07,0xF0,0x07,0xF0,0x07,
 	0x00,0x80]
@@ -642096,7 +642096,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 2,
- bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33185, 33180, 33183, 33181, 33178, 33187, 33177, 33189, 33190, 33191, 33192, 33186, 33184, 33188, 33182, 33179],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33189, 33184, 33187, 33185, 33182, 33191, 33181, 33193, 33194, 33195, 33196, 33190, 33188, 33192, 33186, 33183],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -642435,7 +642435,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29441],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29450],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -642578,7 +642578,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29442],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29451],
 		Masks: [ 
 [	0x0F,0x07,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x87,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -642796,7 +642796,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29444, 29443, 29446, 29445],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29453, 29452, 29455, 29454],
 		Masks: [ 
 [	0x01,0x7B,0xDE,0x8D,0xFF,0x0E,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -643118,7 +643118,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32106, 29447],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32112, 29456],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x1F,0xF8,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -643193,7 +643193,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33193, 32107, 33684, 33194],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33197, 32113, 33684, 33198],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -643290,7 +643290,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33195, 32108, 33685, 33196],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33199, 32114, 33685, 33200],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -643388,7 +643388,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32109, 21138],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32115, 21138],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -644895,7 +644895,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29448],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29457],
 		Masks: [ 
 [	0x05,0x07,0xE0,0x0F,0xF0,0x7F,0xFE,0x85,0xFF,0x12,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x38,0x00,0x1C]
 ]
@@ -645112,7 +645112,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 11, bboxRight: 24, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21540, 30701],
+		xOrigin: 16,		bboxLeft: 11, bboxRight: 24, bboxTop: 1, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21540, 30710],
 		Masks: [ 
 [	0x24,0x07,0x80,0x0F,0xC0,0x1F,0xC0,0x3F,0xF0,0x7F,0xF8,0x7F,0xE0,0xFF,0xE0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xF8,0xFF,
 	0xF0,0xFF,0xC0,0xFF,0xE0,0xFF,0x00,0xE0]
@@ -648459,7 +648459,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33198, 33197],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 15, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33202, 33201],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x1F,0xE0,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0x7F,0xF8,0x3F,0xF0,0x3F,0xF0,0x1F,0xE0,0x0F,
 	0x00,0xC0]
@@ -648751,7 +648751,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33199, 30612],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33203, 30621],
 		Masks: [ 
 [	0x20,0x0F,0x00,0x1F,0xC0,0x3F,0xE0,0x3F,0xE0,0x7F,0xF0,0x7F,0xF0,0x7F,0xF0,0x3F,0xE0,0x1F,0xFC,0x1F,0xFE,0x1F,0xFE,0x3F,0xFE,0x3F,0xFC,0x7F,0xF8,0xFF,0xF8,0xFF,
 	0xF0,0x7F,0x00,0xE0]
@@ -648892,7 +648892,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29449],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29458],
 		Masks: [ 
 [	0x13,0x07,0x9C,0x0F,0xFE,0x1F,0xFE,0x1F,0xFC,0x3F,0xFC,0x3F,0xFC,0x1F,0xFC,0x0F,0xF8,0x1F,0xF8,0x7F,0xF6,0x83,0xFF,0x06,0x7F,0xFF,0xFF,0xFE,0xFF,0x8C,0x67,0x00,
 	0x00]
@@ -648956,7 +648956,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29450],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29459],
 		Masks: [ 
 [	0x13,0x07,0x9C,0x0F,0xFE,0x1F,0xFE,0x1F,0xFC,0x3F,0xFC,0x3F,0xFC,0x1F,0xFC,0x0F,0xF8,0x1F,0xF8,0x7F,0xF6,0x83,0xFF,0x06,0x7F,0xFF,0xFF,0xFE,0xFF,0x8C,0x67,0x00,
 	0x00]
@@ -649365,7 +649365,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32110],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32116],
 		Masks: [ 
 [	0x1E,0x07,0x80,0x0F,0xE0,0x1F,0xF0,0x1F,0xF0,0x3F,0xF8,0x3F,0xF8,0x1F,0xF0,0x0F,0xE0,0x1F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xFE,0x3F,0xFE,0x1F,0xFC,0x07,
 	0x00,0xD8]
@@ -649429,7 +649429,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29451, 32111],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29460, 32117],
 		Masks: [ 
 [	0x10,0x07,0x80,0x0F,0xE0,0x1F,0xF0,0x1F,0xF0,0x3F,0xF8,0x3F,0xF8,0x1F,0xF0,0x0F,0xFE,0x7F,0x83,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xE0,0xFF,0x00,0xFC,0x00,0x60,0x00,
 	0x00]
@@ -649506,7 +649506,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33940, 29452, 33687],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33940, 29461, 33687],
 		Masks: [ 
 [	0x10,0x07,0x80,0x0F,0xE0,0x1F,0xF0,0x1F,0xF0,0x3F,0xF8,0x3F,0xF8,0x1F,0xF0,0x1F,0xFE,0x7F,0x83,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xE0,0xFF,0x80,0xFE,0x00,0xE0,0x00,
 	0x00]
@@ -649596,7 +649596,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32240, 34421],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32246, 34421],
 		Masks: [ 
 [	0x20,0x1F,0x80,0x3F,0xE0,0x7F,0xF0,0x7F,0xF0,0xFF,0xF8,0xFF,0xF8,0x7F,0xF0,0x3F,0xE0,0x3F,0xC0,0x7F,0xF0,0xFF,0xF8,0xFF,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x7F,
 	0xF8,0x38,0x00,0x70]
@@ -649674,7 +649674,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32425, 32424, 32423],
+		bboxLeft: 1, bboxRight: 14, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32429, 32428, 32427],
 		Masks: [ 
 [	0x1A,0x8F,0xC0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x8F,0xC0,0x00,0x00,0x00]
 ]
@@ -649764,7 +649764,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
- bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32262, 17416, 15492, 14005, 16389],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32268, 17416, 15492, 14005, 16389],
 		Masks: [ 
 [	0x4C,0x1F,0x80,0x3F,0xC0,0x7F,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x3F,0xFF,0x3F,0xFF,0x3F,0xFE,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x3F,
 	0xFF,0x3F,0xFF,0x3F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,
@@ -649948,7 +649948,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 24,
- bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16390, 14006, 15493, 17417, 32263],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 39, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 16390, 14006, 15493, 17417, 32269],
 		Masks: [ 
 [	0x1C,0x3F,0x00,0x7F,0xC0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0xFF,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x7F,0x84,0xFF,
 	0x0B,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFC,0xFF,0xFE,0x88,0xFF,0x15,0xFE,0xFF,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0xFF,
@@ -650220,7 +650220,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32112, 30613],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32118, 30622],
 		Masks: [ 
 [	0x20,0x01,0xE0,0x07,0xF0,0x0F,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0x00,0xE0]
@@ -650297,7 +650297,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32241, 34248],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32247, 34248],
 		Masks: [ 
 [	0x22,0x03,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0xE0,0x00,0x00,0x00]
@@ -650374,7 +650374,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30702],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30711],
 		Masks: [ 
 [	0x22,0x03,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xF8,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0x7F,0xFC,0x3F,0xFC,0x3F,0xF8,0x7F,0xE0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,
 	0xE0,0x7F,0xC0,0x3F,0x00,0xE0]
@@ -651573,7 +651573,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29453],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29462],
 		Masks: [ 
 [	0x05,0x03,0xC0,0x17,0xE8,0x7F,0xFE,0x85,0xFF,0x12,0x7F,0xFE,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x18,0x00,0x18]
 ]
@@ -651713,7 +651713,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32113, 30614],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 24, bboxTop: 4, bboxBottom: 20, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32119, 30623],
 		Masks: [ 
 [	0x20,0x01,0xE0,0x07,0xF0,0x0F,0xF0,0x1F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,0xFC,0x7F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0x00,0xE0]
@@ -651790,7 +651790,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 11, bboxRight: 24, bboxTop: 3, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32242, 32243],
+		xOrigin: 16,		bboxLeft: 11, bboxRight: 24, bboxTop: 3, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32248, 32249],
 		Masks: [ 
 [	0x20,0x03,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0xFF,0xF0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,
 	0xF0,0xFF,0x00,0xE0]
@@ -651867,7 +651867,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32244, 34249],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 4, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32250, 34249],
 		Masks: [ 
 [	0x22,0x03,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0x7F,0xFC,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0xF8,0xFF,0xE0,0x00,0x00,0x00]
@@ -651944,7 +651944,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30703],
+		xOrigin: 16,		bboxLeft: 10, bboxRight: 23, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30712],
 		Masks: [ 
 [	0x22,0x03,0xE0,0x0F,0xF0,0x1F,0xF8,0x3F,0xF8,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0x7F,0xF8,0x7F,0xFC,0x3F,0xFC,0x3F,0xF8,0x7F,0xE0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,
 	0xE0,0x7F,0xC0,0x3F,0x00,0xE0]
@@ -653957,7 +653957,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32114, 35924],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32120, 35924],
 		Masks: [ 
 [	0x1E,0x06,0xC0,0x0F,0xE0,0x1F,0xE0,0x3F,0xE0,0x7F,0xF0,0xFF,0xF8,0xFF,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF0,0xFF,0xFC,0x7F,0xFE,0x7F,0xFE,0x3F,0xFE,0x3F,
 	0x00,0xFC]
@@ -654953,7 +654953,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21142, 32426],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 3, bboxBottom: 21, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21142, 32430],
 		Masks: [ 
 [	0x1A,0x07,0xE0,0x0F,0xF0,0x1F,0xFC,0x1F,0xFE,0x3F,0xFE,0x3F,0xFE,0x7F,0xFC,0x7F,0xF8,0x7F,0xFE,0x7F,0xFF,0x7F,0xFF,0x3F,0xFE,0x1F,0xFE,0x7F,0x82,0xFF,0x06,0x7F,
 	0xFF,0xFF,0xFE,0xFF,0xF8,0x00,0x00,0x00]
@@ -655030,7 +655030,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29454],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29463],
 		Masks: [ 
 [	0x0B,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x86,0xFF,0x00,0xFE,0x84,0xFF,0x05,0xFE,0x7F,0xFC,0x3F,0xE0,0x3F,0x00,0xC0]
 ]
@@ -658499,7 +658499,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33200, 32115],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33204, 32121],
 		Masks: [ 
 [	0x1E,0x0F,0x80,0x1F,0xF0,0x3F,0xF8,0x3F,0xF0,0x7F,0xF8,0x7F,0xF8,0x3F,0xF0,0x1F,0xFC,0x0F,0xFE,0x1F,0xFE,0x3F,0xFE,0x3F,0xFC,0x7F,0xF8,0xFF,0xF8,0xFF,0xF0,0x7F,
 	0x00,0xE0]
@@ -658639,7 +658639,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29455],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29464],
 		Masks: [ 
 [	0x13,0x07,0xCE,0x0F,0xFF,0x1F,0xFF,0x1F,0xFE,0x3F,0xFE,0x3F,0xFE,0x1F,0xFC,0x0F,0xFC,0x3F,0xF8,0x7F,0xFE,0x83,0xFF,0x06,0x7F,0xFE,0xFF,0xFE,0xFF,0x8C,0x6E,0x00,
 	0x00]
@@ -658703,7 +658703,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29456],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29465],
 		Masks: [ 
 [	0x13,0x07,0xCE,0x0F,0xFF,0x1F,0xFF,0x1F,0xFE,0x3F,0xFE,0x3F,0xFE,0x1F,0xFC,0x0F,0xFC,0x3F,0xF8,0x7F,0xFE,0x83,0xFF,0x06,0x7F,0xFE,0xFF,0xFE,0xFF,0x8C,0x6E,0x00,
 	0x00]
@@ -658767,7 +658767,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29457],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29466],
 		Masks: [ 
 [	0x0E,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xFE,0x7F,0x83,0xFF,0x0B,0xFE,0xFF,0xFF,0x3F,0xFF,0x0F,0xFE,0x0F,0xFE,0x0F,0x8C,0x0F,0x00,
 	0x00]
@@ -658831,7 +658831,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29458, 29459],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29467, 29468],
 		Masks: [ 
 [	0x0E,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x7F,0x84,0xFF,0x0A,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xFC,0x7F,0xF8,0x3F,0x00,0xF0]
 ]
@@ -658907,7 +658907,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29460],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29469],
 		Masks: [ 
 [	0x0E,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x7F,0x84,0xFF,0x0A,0x7F,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0x80,0xD0,0x00,0x00]
 ]
@@ -659046,7 +659046,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33201],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33205],
 		Masks: [ 
 [	0x1E,0x0F,0x80,0x1F,0xE0,0x3F,0xF0,0x7F,0xE0,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x3F,0xF0,0x7F,0xE0,0x7F,0xC0,0x3F,0x80,0x0F,0x80,0x1F,0x00,0x1F,
 	0x00,0x00]
@@ -659110,7 +659110,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32116],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32122],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x3F,0xFE,0x3F,0xFE,0x0F,0xFC,0x07,
 	0x00,0xD8]
@@ -659174,7 +659174,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32117, 29461],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32123, 29470],
 		Masks: [ 
 [	0x10,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xFF,0x7F,0x83,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xE0,0xFF,0x80,0xFC,0x00,0x60,0x00,
 	0x00]
@@ -659251,7 +659251,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32118, 33465, 33202],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32124, 33465, 33206],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xFF,0x1F,0xFF,0x7F,0xFF,0xFF,0xFE,0xFF,0xFC,0xFF,0xE0,0xFF,0x80,0xFE,0x00,0xC0,
 	0x00,0x00]
@@ -659341,7 +659341,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34302, 32119],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34302, 32125],
 		Masks: [ 
 [	0x1E,0x00,0x00,0x07,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x1F,0xE0,0x3F,0xF0,0x3F,0xF0,0x1F,0xF0,0x1F,0xF0,0x0F,0xE0,0x0F,
 	0x00,0xE0],
@@ -659809,7 +659809,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36013, 33466, 32427, 33688, 35762, 36113],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36013, 33466, 32431, 33688, 35762, 36113],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -659937,7 +659937,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36014, 33467, 32428, 33689, 35763, 36114],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36014, 33467, 32432, 33689, 35763, 36114],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -660065,7 +660065,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36015, 33468, 32429, 33690, 35764, 36115],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36015, 33468, 32433, 33690, 35764, 36115],
 		Masks: [ 
 [	0x1E,0x0F,0x00,0x1F,0xC0,0x1F,0xC0,0x7F,0xD0,0x7F,0xD0,0x3F,0xF0,0x3F,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0x3F,0xFC,0x7F,0xFC,0xFF,0xFE,0xCE,0xE6,0x9A,
 	0x00,0xB8]
@@ -660445,7 +660445,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeed:30,		TPEntryIndex: [ 29462],
+ bboxRight: 15, bboxBottom: 15, playbackspeed:30,		TPEntryIndex: [ 29471],
 		Masks: [ 
 [	0x0D,0x07,0x80,0x07,0xF0,0x1F,0xF8,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0x85,0xFF,0x0A,0x7F,0xFE,0x3F,0xFE,0x1F,0xFC,0x1F,0xF0,0x0F,0xE0,0x03,0x00,0x80]
 ]
@@ -660508,7 +660508,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29463, 32120],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29472, 32126],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -660583,7 +660583,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29464, 29466, 29465, 35814, 36531, 36532, 35813, 36529, 36530],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29473, 29475, 29474, 35814, 36531, 36532, 35813, 36529, 36530],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -660749,7 +660749,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29468, 29467, 29469, 34089, 35815, 35818, 34090, 35816, 35817],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29477, 29476, 29478, 34089, 35815, 35818, 34090, 35816, 35817],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -660915,7 +660915,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29470, 29472, 29471, 34092, 35821, 35819, 34091, 35820, 35822],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29479, 29481, 29480, 34092, 35821, 35819, 34091, 35820, 35822],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661081,7 +661081,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29478, 29476, 29477, 34096, 35829, 35830, 34095, 35828, 35827],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29487, 29485, 29486, 34096, 35829, 35830, 34095, 35828, 35827],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661247,7 +661247,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29480, 29479, 29481, 34098, 35834, 35832, 34097, 35831, 35833],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29489, 29488, 29490, 34098, 35834, 35832, 34097, 35831, 35833],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661413,7 +661413,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29482, 29483, 32121, 34667, 36118, 36119, 34666, 36116, 36117],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29491, 29492, 32127, 34667, 36118, 36119, 34666, 36116, 36117],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661579,7 +661579,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29475, 29474, 29473, 34093, 35825, 35823, 34094, 35824, 35826],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29484, 29483, 29482, 34093, 35825, 35823, 34094, 35824, 35826],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661745,7 +661745,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29486, 29484, 29485, 35836, 36535, 36533, 35835, 36536, 36534],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29495, 29493, 29494, 35836, 36535, 36533, 35835, 36536, 36534],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -661911,7 +661911,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29487, 29489, 29488, 34099, 35837, 35840, 34100, 35839, 35838],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29496, 29498, 29497, 34099, 35837, 35840, 34100, 35839, 35838],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662077,7 +662077,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29492, 29490, 29491, 34102, 35843, 35844, 34101, 35841, 35842],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29501, 29499, 29500, 34102, 35843, 35844, 34101, 35841, 35842],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662243,7 +662243,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29498, 29497, 29496, 34105, 35850, 35851, 34106, 35852, 35849],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29507, 29506, 29505, 34105, 35850, 35851, 34106, 35852, 35849],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662409,7 +662409,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29501, 29500, 29499, 34108, 35855, 35856, 34107, 35854, 35853],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29510, 29509, 29508, 34108, 35855, 35856, 34107, 35854, 35853],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662575,7 +662575,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29503, 29502, 32122, 34668, 36122, 36120, 34669, 36123, 36121],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29512, 29511, 32128, 34668, 36122, 36120, 34669, 36123, 36121],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662741,7 +662741,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29494, 29493, 29495, 34104, 35846, 35845, 34103, 35847, 35848],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29503, 29502, 29504, 34104, 35846, 35845, 34103, 35847, 35848],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -662907,7 +662907,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29504, 29505, 29506, 35858, 36538, 36539, 35857, 36540, 36537],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29513, 29514, 29515, 35858, 36538, 36539, 35857, 36540, 36537],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663073,7 +663073,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29507, 29509, 29508, 34109, 35860, 35859, 34110, 35861, 35862],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29516, 29518, 29517, 34109, 35860, 35859, 34110, 35861, 35862],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663239,7 +663239,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29510, 29511, 29512, 34111, 35863, 35865, 34112, 35864, 35866],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29519, 29520, 29521, 34111, 35863, 35865, 34112, 35864, 35866],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663405,7 +663405,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29517, 29518, 29516, 34116, 35872, 35873, 34115, 35871, 35874],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29526, 29527, 29525, 34116, 35872, 35873, 34115, 35871, 35874],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663571,7 +663571,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29520, 29521, 29519, 34118, 35877, 35875, 34117, 35878, 35876],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29529, 29530, 29528, 34118, 35877, 35875, 34117, 35878, 35876],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663737,7 +663737,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29522, 29523, 32123, 34670, 36126, 36125, 34671, 36127, 36124],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29531, 29532, 32129, 34670, 36126, 36125, 34671, 36127, 36124],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -663903,7 +663903,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29515, 29514, 29513, 34114, 35867, 35869, 34113, 35868, 35870],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29524, 29523, 29522, 34114, 35867, 35869, 34113, 35868, 35870],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -664243,7 +664243,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29525, 29524],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29534, 29533],
 		Masks: [ 
 [	0x18,0x00,0x20,0x62,0x0C,0x70,0x1C,0xF0,0x5E,0xF8,0x3E,0xF9,0x3F,0xFC,0x7F,0xFC,0x7F,0x7E,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFE,0x7F,0x82,0xFF,0x02,0x7F,0xFE,0x1F,
 	0x00,0xF8]
@@ -664426,7 +664426,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29528, 29527, 29529, 29526],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29537, 29536, 29538, 29535],
 		Masks: [ 
 [	0x1E,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0xC0,0x00,
 	0x00,0x00]
@@ -664529,7 +664529,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29532, 29531, 29530, 29533],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29541, 29540, 29539, 29542],
 		Masks: [ 
 [	0x1E,0x8F,0xC0,0x9F,0xE0,0xBF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0xBF,0xF0,0x9F,0xE0,0x8F,0xC0,0x00,
 	0x00,0x00]
@@ -664631,7 +664631,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29534],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29543],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -664693,7 +664693,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29535, 29537, 29536, 29538],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29544, 29546, 29545, 29547],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -664851,7 +664851,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33470, 32124],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33470, 32130],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -664922,7 +664922,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29539, 29542, 29541, 29540],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29548, 29551, 29550, 29549],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -665023,7 +665023,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29545, 29546, 29543, 29544],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29554, 29555, 29552, 29553],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -665124,7 +665124,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29547, 29550, 29549, 29548],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29556, 29559, 29558, 29557],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -665225,7 +665225,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29552, 29553, 29551, 29554],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29561, 29562, 29560, 29563],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -665326,7 +665326,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29558, 29557, 29556, 29555, 29559],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29567, 29566, 29565, 29564, 29568],
 		Masks: [ 
 [	0x09,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1E,0x00,0x78]
 ]
@@ -665739,7 +665739,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29561, 29560],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29570, 29569],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -665814,7 +665814,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29565, 29564],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29574, 29573],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -665889,7 +665889,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29562, 29563],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29571, 29572],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -665964,7 +665964,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29566, 29567],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29575, 29576],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -666039,7 +666039,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33878, 29568],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33878, 29577],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -666114,7 +666114,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33879, 29569],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33879, 29578],
 		Masks: [ 
 [	0x03,0x3F,0xFC,0x7F,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -666189,7 +666189,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29570, 34886],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29579, 34886],
 		Masks: [ 
 [	0x03,0x7F,0xFC,0xFF,0xFE,0x97,0xFF,0x02,0x7F,0xFE,0x3F,0x00,0xFC]
 ]
@@ -666265,7 +666265,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29572, 29571],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29581, 29580],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -666342,7 +666342,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29574, 29573],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29583, 29582],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -666419,7 +666419,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29575, 29576],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29584, 29585],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -666496,7 +666496,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29582, 29581, 29580, 29579],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29591, 29590, 29589, 29588],
 		Masks: [ 
 [	0x1E,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xB7,0xB4,0xB7,0xB4,0xF7,0xBC,0xF7,
 	0x00,0xBC]
@@ -666614,7 +666614,7 @@ nineslice: {
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29577, 29578],
+		bboxLeft: 1, bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29586, 29587],
 		Masks: [ 
 [	0x1E,0x82,0x04,0xE7,0x1C,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xF8,0x7F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0xE3,0x9C,0x81,
 	0x00,0x04]
@@ -666690,7 +666690,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29584, 34119, 35879, 34122, 29583, 34120, 35880, 34121],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29593, 34119, 35879, 34122, 29592, 34120, 35880, 34121],
 		Masks: [ 
 [	0x09,0x3F,0xE0,0x7F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x8C,0xFF,0x07,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xF8,0x3F,0x00,0xE0]
 ]
@@ -666843,7 +666843,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 116, bboxRight: 135, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32126, 32125],
+		bboxLeft: 116, bboxRight: 135, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32132, 32131],
 		Masks: [ 
 [	0x22,0x60,0x00,0x60,0xF0,0x00,0xF0,0xE1,0xF0,0x70,0xE3,0xF8,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xE7,0xFC,0x70,0xF3,
 	0xF8,0xF0,0x61,0xF0,0x00,0x60]
@@ -668898,7 +668898,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33204, 33203, 35438],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33208, 33207, 35438],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -668985,7 +668985,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 2,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21408, 29585],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21408, 29594],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -669063,7 +669063,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 2,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21143, 29587],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21143, 29596],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -669141,7 +669141,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 10,
-		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21144, 29588],
+		bboxLeft: 5, bboxRight: 16, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21144, 29597],
 		Masks: [ 
 [	0x1C,0x7E,0x00,0xFF,0x84,0xFF,0xC6,0xFF,0xC6,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xE7,0xFF,0xC6,0xFF,0xC6,0xFF,0x84,0x7E,0x82,0x00]
 ]
@@ -669219,7 +669219,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 10,
-		bboxLeft: 5, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21409, 29586],
+		bboxLeft: 5, bboxRight: 17, bboxTop: 2, bboxBottom: 17, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21409, 29595],
 		Masks: [ 
 [	0x09,0x7F,0x84,0xFF,0xC6,0xFF,0xE7,0xFF,0xF7,0xFF,0xF7,0x8A,0xFF,0x09,0xF7,0xFF,0xF7,0xFF,0xE7,0xFF,0xC6,0x7F,0x84,0x00,0x00,0x00]
 ]
@@ -669296,7 +669296,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5278, 29589, 36380, 35742, 5279, 29590, 35743, 36381, 36732, 34887, 5280, 29591, 34888, 35741, 36731],
+ bboxRight: 31, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 5278, 29598, 36380, 35742, 5279, 29599, 35743, 36381, 36732, 34887, 5280, 29600, 34888, 35741, 36731],
 		Masks: [ 
 [	0x82,0xFF,0x00,0xFC,0x82,0xFF,0x00,0xFC,0xEF,0xFF,0x06,0x3F,0xFF,0xFF,0xFC,0x3F,0xFF,0xFF,0x00,0xFC]
 ]
@@ -669540,7 +669540,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29594, 29595, 29592, 29593],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29603, 29604, 29601, 29602],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x9B,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -669943,7 +669943,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29599, 29598, 29596, 29597],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29608, 29607, 29605, 29606],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x95,0xFF]
 ]
@@ -670047,7 +670047,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32127, 32128, 32430],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32133, 32134, 32434],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -670138,7 +670138,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32130, 32129, 32431],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32136, 32135, 32435],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -670229,7 +670229,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32133, 32134, 32433],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32139, 32140, 32437],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -670320,7 +670320,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32136, 32135, 32434],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32142, 32141, 32438],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -670411,7 +670411,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 16,
- bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32132, 32131, 32432],
+ bboxRight: 15, bboxTop: 16, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32138, 32137, 32436],
 		Masks: [ 
 [	0x06,0x3F,0xF8,0xFF,0xFE,0x3F,0xF8,0x00,0x00,0x00]
 ]
@@ -670591,7 +670591,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29603, 29601, 29602, 29600],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29612, 29610, 29611, 29609],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -670692,7 +670692,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29606, 29607, 29604, 29605],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29615, 29616, 29613, 29614],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -670793,7 +670793,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29611, 29610, 29608, 29609],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29620, 29619, 29617, 29618],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -670894,7 +670894,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29612, 29613, 29614, 29615],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29621, 29622, 29623, 29624],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -670995,7 +670995,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29616, 29617, 29618, 29619],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29625, 29626, 29627, 29628],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -671878,7 +671878,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32137, 32138],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32143, 32144],
 		Masks: [ 
 [	0x0F,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x0F,0x00,0xF0]
 ]
@@ -671954,7 +671954,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33205],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33209],
 		Masks: [ 
 [	0x11,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x04,0x7F,0xFE,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -672017,7 +672017,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33206],
+ bboxRight: 15, bboxTop: 2, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33210],
 		Masks: [ 
 [	0x11,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x04,0x7F,0xFE,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -672178,7 +672178,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32142, 32139, 32141, 32140],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32148, 32145, 32147, 32146],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -672290,7 +672290,7 @@ nineslice: {
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32143, 32145, 32144, 32146],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32149, 32151, 32150, 32152],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -672540,7 +672540,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34964, 29620, 34422],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34964, 29629, 34422],
 		Masks: [ 
 [	0x07,0x3B,0xC0,0x7F,0xE0,0x7F,0xF8,0x7F,0xFE,0x87,0xFF,0x0E,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -672628,7 +672628,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29624, 29622, 29623, 29621],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29633, 29631, 29632, 29630],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -672725,7 +672725,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33208, 33207, 33210, 33209],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33212, 33211, 33214, 33213],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -672822,7 +672822,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33211, 33214, 33212, 33213],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33215, 33218, 33216, 33217],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673091,7 +673091,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29629, 29630],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29638, 29639],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673162,7 +673162,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29628, 29625, 29627, 29626],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29637, 29634, 29636, 29635],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673260,7 +673260,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29635],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29644],
 		Masks: [ 
 [	0x07,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x83,0xFF,0x12,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x73,0xCE,0x23,0xC4,0x01,0x00,
 	0x80]
@@ -673324,7 +673324,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32147],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32153],
 		Masks: [ 
 [	0x13,0x01,0x80,0x23,0xC4,0x73,0xCE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x83,0xFF,0x04,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -673386,7 +673386,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32150, 32148, 32149, 32151],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32156, 32154, 32155, 32157],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673556,7 +673556,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29637, 29636],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29646, 29645],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673627,7 +673627,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29631, 29634, 29632, 29633],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29640, 29643, 29641, 29642],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -673950,7 +673950,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 15, bboxRight: 30, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33691, 33215],
+		xOrigin: 16,		bboxLeft: 15, bboxRight: 30, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33691, 33219],
 		Masks: [ 
 [	0x0E,0x03,0xF8,0x0F,0xFC,0x1F,0xFE,0x1F,0xFF,0x3F,0xFF,0x3F,0xFE,0x7F,0xFF,0x7F,0x86,0xFF,0x04,0x7F,0xFE,0x3F,0xFC,0x07,0x00,0xF0]
 ]
@@ -674025,7 +674025,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 3, bboxRight: 30, bboxTop: 2, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21266, 30730, 21181],
+		xOrigin: 16,		bboxLeft: 3, bboxRight: 30, bboxTop: 2, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 21266, 30739, 21181],
 		Masks: [ 
 [	0x23,0x00,0x1F,0xE0,0x00,0x00,0x7F,0xF0,0x00,0x00,0xFF,0xF8,0x00,0x03,0xFF,0xFF,0x00,0x01,0xFF,0xFF,0xC0,0x17,0xFF,0xFF,0xE0,0x03,0xFF,0xFF,0xE0,0x3F,0xFF,0xFF,
 	0xF0,0x1F,0xFF,0xFF,0xF0,0x82,0xFF,0x04,0xE0,0x1F,0xFF,0xFF,0xE0,0x82,0xFF,0x03,0xC0,0x00,0x7F,0xFF,0x00,0x80]
@@ -674299,7 +674299,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29638],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29647],
 		Masks: [ 
 [	0x1C,0x1C,0x00,0x3E,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x3E,0x00,0x1C,0x82,0x00]
 ]
@@ -674643,7 +674643,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 15,
-		bboxLeft: 1, bboxRight: 19, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36769, 35994, 32435, 29640, 20895, 29639, 21411, 29641, 30615, 33216, 33941, 36146, 36552, 36553, 36978, 36977],
+		bboxLeft: 1, bboxRight: 19, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36769, 35994, 32439, 29649, 20895, 29648, 21411, 29650, 30624, 33220, 33941, 36146, 36552, 36553, 36978, 36977],
 		Masks: [ 
 [	0x30,0xF0,0x60,0x00,0xF0,0xE0,0x00,0xF8,0xF8,0x00,0xFE,0x20,0x00,0xF8,0x20,0x00,0x50,0x00,0x00,0x10,0x08,0x00,0x00,0x0C,0x00,0x00,0x1C,0x00,0x18,0x7F,0x00,0x1C,
 	0x3F,0x80,0x7C,0x0F,0x00,0x7F,0x0F,0x80,0x3F,0x87,0x00,0x0F,0x80,0x00,0x0E,0x00,0x00,0x06,0x84,0x00]
@@ -675570,7 +675570,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29644, 29642, 29643],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29653, 29651, 29652],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -675662,7 +675662,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29647, 29648, 33217, 18176, 14988, 12815, 13228, 13678, 13679, 11765],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29656, 29657, 33221, 18176, 14988, 12815, 13228, 13678, 13679, 11765],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -675844,7 +675844,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29651, 29652, 33219, 18178, 14990, 12817, 13230, 13683, 13682, 11767],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29660, 29661, 33223, 18178, 14990, 12817, 13230, 13683, 13682, 11767],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -676026,7 +676026,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 10,yOrigin: 19,
-		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29650, 29649, 33218, 18177, 14989, 12816, 13229, 13680, 13681, 11766],
+		bboxLeft: 6, bboxRight: 15, bboxTop: 19, bboxBottom: 34, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29659, 29658, 33222, 18177, 14989, 12816, 13229, 13680, 13681, 11766],
 		Masks: [ 
 [	0x1C,0x7C,0x00,0xFE,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x82,0xFF,0x00,0xFF,0x00,0xFE,0x00,0x7C,0x82,0x00]
 ]
@@ -676206,7 +676206,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29645, 29646],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29654, 29655],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -676281,7 +676281,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29653, 29654],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29662, 29663],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x0F,0xF0,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -676357,7 +676357,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29655, 29657, 29656, 29658],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29664, 29666, 29665, 29667],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -676459,7 +676459,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32152, 29659],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32158, 29668],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -676994,7 +676994,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29662, 34130, 35293, 29660, 17614, 34132, 29661, 34131, 29663, 29664],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29671, 34130, 35293, 29669, 17614, 34132, 29670, 34131, 29672, 29673],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -677173,7 +677173,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29665, 34133, 35294],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29674, 34133, 35294],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -677261,7 +677261,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29669, 29667, 29668, 29676, 29671, 29666, 29677, 29674, 29675, 29670, 29672, 29673],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29678, 29676, 29677, 29685, 29680, 29675, 29686, 29683, 29684, 29679, 29681, 29682],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -677466,7 +677466,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29680, 29678, 29679, 35881, 35884, 35883, 35882, 35885, 35886, 33220, 33222, 33221],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29689, 29687, 29688, 35881, 35884, 35883, 35882, 35885, 35886, 33224, 33226, 33225],
 		Masks: [ 
 [	0x01,0xFF,0xFE,0x88,0xFF,0x13,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xE0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -677671,7 +677671,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29690, 29687, 29688, 29686, 29681, 29685, 29691, 29684, 29689, 29692, 29683, 29682],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29699, 29696, 29697, 29695, 29690, 29694, 29700, 29693, 29698, 29701, 29692, 29691],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -677876,7 +677876,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29700, 29693, 29698, 29695, 29703, 29699, 29702, 29694, 29704, 29697, 29696, 29701],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29709, 29702, 29707, 29704, 29712, 29708, 29711, 29703, 29713, 29706, 29705, 29710],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -678081,7 +678081,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29705, 29707, 29713, 29709, 29708, 29716, 29715, 29714, 29706, 29711, 29710, 29712],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29714, 29716, 29722, 29718, 29717, 29725, 29724, 29723, 29715, 29720, 29719, 29721],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -678286,7 +678286,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29720, 29718, 29728, 29725, 29722, 29721, 29717, 29723, 29727, 29719, 29724, 29726],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29729, 29727, 29737, 29734, 29731, 29730, 29726, 29732, 29736, 29728, 29733, 29735],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -678491,7 +678491,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29734, 29733, 29730, 36397, 29732, 36394, 36392, 29729, 36393, 36395, 29731, 36396],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29743, 29742, 29739, 36397, 29741, 36394, 36392, 29738, 36393, 36395, 29740, 36396],
 		Masks: [ 
 [	0x93,0xFF,0x0A,0xF0,0x0F,0xF0,0x0F,0xF0,0x0F,0xF0,0x0F,0xF0,0x0F,0xF0,0x00,0x0F]
 ]
@@ -678696,7 +678696,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29740, 29744, 29742, 29736, 29746, 29745, 29741, 29735, 29738, 29743, 29739, 29737],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29749, 29753, 29751, 29745, 29755, 29754, 29750, 29744, 29747, 29752, 29748, 29746],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -678901,7 +678901,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29747, 29750, 29751, 33227, 29749, 33226, 33228, 29752, 33224, 33225, 29748, 33223],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29756, 29759, 29760, 33231, 29758, 33230, 33232, 29761, 33228, 33229, 29757, 33227],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -679106,7 +679106,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29763, 29761, 29764, 29760, 29759, 29762, 29758, 29754, 29756, 29755, 29757, 29753],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29772, 29770, 29773, 29769, 29768, 29771, 29767, 29763, 29765, 29764, 29766, 29762],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -679311,7 +679311,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29765, 29767, 29769, 33232, 29766, 33233, 33230, 29768, 33231, 33881, 33229, 33880],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29774, 29776, 29778, 33236, 29775, 33237, 33234, 29777, 33235, 33881, 33233, 33880],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -679516,7 +679516,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29770, 29779, 29771, 29780, 29781, 29775, 29776, 29774, 29777, 29773, 29772, 29778],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29779, 29788, 29780, 29789, 29790, 29784, 29785, 29783, 29786, 29782, 29781, 29787],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -679721,7 +679721,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29791, 29783, 29787, 29786, 29785, 29782, 29790, 29793, 29789, 29788, 29784, 29792],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29800, 29792, 29796, 29795, 29794, 29791, 29799, 29802, 29798, 29797, 29793, 29801],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -679926,7 +679926,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29796, 29795, 29797, 33237, 29798, 33235, 33236, 29794, 33234, 29801, 29800, 29799],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29805, 29804, 29806, 33241, 29807, 33239, 33240, 29803, 33238, 29810, 29809, 29808],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -680131,7 +680131,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29811, 29805, 29810, 29802, 29806, 29813, 29812, 29807, 29808, 29803, 29804, 29809],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29820, 29814, 29819, 29811, 29815, 29822, 29821, 29816, 29817, 29812, 29813, 29818],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -680336,7 +680336,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29814, 29815, 32153, 34426, 29817, 34424, 34429, 29818, 34425, 34427, 29816, 34428],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29823, 29824, 32159, 34426, 29826, 34424, 34429, 29827, 34425, 34427, 29825, 34428],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -680541,7 +680541,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29826, 29827, 29819, 29823, 29821, 29828, 29822, 29829, 29820, 29830, 29825, 29824],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29835, 29836, 29828, 29832, 29830, 29837, 29831, 29838, 29829, 29839, 29834, 29833],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -680746,7 +680746,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29838, 29833, 29831, 29832, 29837, 29834, 29841, 29839, 29842, 29835, 29840, 29836],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29847, 29842, 29840, 29841, 29846, 29843, 29850, 29848, 29851, 29844, 29849, 29845],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -680951,7 +680951,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29846, 29848, 29847, 35300, 29845, 35298, 35297, 29844, 35299, 35295, 29843, 35296],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29855, 29857, 29856, 35300, 29854, 35298, 35297, 29853, 35299, 35295, 29852, 35296],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -681156,7 +681156,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29852, 29849, 29854, 35303, 29853, 35306, 35302, 29850, 35304, 35305, 29851, 35301],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29861, 29858, 29863, 35303, 29862, 35306, 35302, 29859, 35304, 35305, 29860, 35301],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -681361,7 +681361,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29866, 29861, 29856, 29855, 29858, 29860, 29862, 29864, 29865, 29859, 29863, 29857],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29875, 29870, 29865, 29864, 29867, 29869, 29871, 29873, 29874, 29868, 29872, 29866],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -681566,7 +681566,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29876, 29877, 29875, 29874, 29869, 29872, 29867, 29878, 29873, 29871, 29870, 29868],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29885, 29886, 29884, 29883, 29878, 29881, 29876, 29887, 29882, 29880, 29879, 29877],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -681771,7 +681771,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29883, 29884, 29881, 33692, 29882, 33695, 33694, 29879, 33693, 33238, 29880, 33239],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29892, 29893, 29890, 33692, 29891, 33695, 33694, 29888, 33693, 33242, 29889, 33243],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -681976,7 +681976,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29886, 29885, 29896, 29890, 29894, 29888, 29892, 29893, 29887, 29889, 29891, 29895],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29895, 29894, 29905, 29899, 29903, 29897, 29901, 29902, 29896, 29898, 29900, 29904],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -682180,7 +682180,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29900, 29901, 29903, 29902, 29907, 29905, 29897, 29906, 29899, 29904, 29908, 29898],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29909, 29910, 29912, 29911, 29916, 29914, 29906, 29915, 29908, 29913, 29917, 29907],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -682381,7 +682381,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29911, 29918, 29920, 29913, 29919, 29916, 29909, 29915, 29914, 29912, 29917, 29910],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29920, 29927, 29929, 29922, 29928, 29925, 29918, 29924, 29923, 29921, 29926, 29919],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -682586,7 +682586,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29921, 29925, 29924, 33700, 29922, 33701, 33699, 29926, 33698, 33697, 29923, 33696],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29930, 29934, 29933, 33700, 29931, 33701, 33699, 29935, 33698, 33697, 29932, 33696],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -682791,7 +682791,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29932, 29936, 29933, 29927, 29938, 29937, 29930, 29931, 29928, 29935, 29929, 29934],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29941, 29945, 29942, 29936, 29947, 29946, 29939, 29940, 29937, 29944, 29938, 29943],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -682996,7 +682996,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29939, 29943, 29950, 29946, 29941, 29944, 29949, 29940, 29945, 29947, 29942, 29948],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29948, 29952, 29959, 29955, 29950, 29953, 29958, 29949, 29954, 29956, 29951, 29957],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -683201,7 +683201,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29956, 29953, 29958, 33241, 29952, 33240, 33242, 29951, 33243, 29955, 29957, 29954],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29965, 29962, 29967, 33245, 29961, 33244, 33246, 29960, 33247, 29964, 29966, 29963],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -683406,7 +683406,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29959, 29967, 29963, 29964, 29965, 29962, 29960, 29966, 29970, 29961, 29968, 29969],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29968, 29976, 29972, 29973, 29974, 29971, 29969, 29975, 29979, 29970, 29977, 29978],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -683611,7 +683611,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29971, 29972, 29976, 33249, 29974, 33247, 33245, 29975, 33248, 33244, 29973, 33246],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29980, 29981, 29985, 33253, 29983, 33251, 33249, 29984, 33252, 33248, 29982, 33250],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -683816,7 +683816,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29980, 29977, 29979, 29987, 29983, 29985, 29986, 29988, 29982, 29984, 29981, 29978],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 29989, 29986, 29988, 29996, 29992, 29994, 29995, 29997, 29991, 29993, 29990, 29987],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -684021,7 +684021,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34672, 29989, 34673, 36982, 35888, 36983, 36979, 35887, 36984, 36981, 33250, 36980],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34672, 29998, 34673, 36982, 35888, 36983, 36979, 35887, 36984, 36981, 33254, 36980],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -684226,7 +684226,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34890, 29992, 34889, 36988, 29991, 36989, 36990, 29993, 36986, 36985, 29990, 36987],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34890, 30001, 34889, 36988, 30000, 36989, 36990, 30002, 36986, 36985, 29999, 36987],
 		Masks: [ 
 [	0x99,0xFF,0x04,0x1F,0xF0,0x1F,0xF0,0x1F,0x00,0xF0]
 ]
@@ -684431,7 +684431,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34891, 29997, 34892, 36991, 29995, 36992, 36994, 29994, 36996, 36995, 29996, 36993],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34891, 30006, 34892, 36991, 30004, 36992, 36994, 30003, 36996, 36995, 30005, 36993],
 		Masks: [ 
 [	0x99,0xFF,0x04,0x1F,0xF0,0x1F,0xF0,0x1F,0x00,0xF0]
 ]
@@ -684636,7 +684636,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30003, 30004, 30008, 30005, 29998, 30007, 29999, 30001, 30002, 30000, 30006, 30009],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30012, 30013, 30017, 30014, 30007, 30016, 30008, 30010, 30011, 30009, 30015, 30018],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -684841,7 +684841,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30020, 30017, 30019, 30012, 30015, 30014, 30010, 30011, 30018, 30016, 30013, 30021],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30029, 30026, 30028, 30021, 30024, 30023, 30019, 30020, 30027, 30025, 30022, 30030],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -685046,7 +685046,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30023, 30024, 30022, 34135, 34678, 34674, 34677, 34676, 34137, 34136, 34675, 34134],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30032, 30033, 30031, 34135, 34678, 34674, 34677, 34676, 34137, 34136, 34675, 34134],
 		Masks: [ 
 [	0x92,0xFF,0x0B,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -685251,7 +685251,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30027, 30025, 30026, 35610, 35609, 35606, 35611, 35607, 35608, 33251, 33702, 33703],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30036, 30034, 30035, 35610, 35609, 35606, 35611, 35607, 35608, 33255, 33702, 33703],
 		Masks: [ 
 [	0x8C,0xFF,0x11,0xFE,0xFF,0xF8,0xFF,0xF8,0xFF,0xE0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF0,0xFF,0xF8,0xFF,0xF8,0xFF,0x00,0xFC]
 ]
@@ -685456,7 +685456,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30028, 30030, 30029, 34686, 34681, 34684, 34687, 34680, 34682, 34685, 34679, 34683],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30037, 30039, 30038, 34686, 34681, 34684, 34687, 34680, 34682, 34685, 34679, 34683],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0xF8,0xFF,0x00,0xF8]
 ]
@@ -685661,7 +685661,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30033, 30031, 30032, 30042, 30040, 30038, 30039, 30035, 30034, 30041, 30036, 30037],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30042, 30040, 30041, 30051, 30049, 30047, 30048, 30044, 30043, 30050, 30045, 30046],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -685866,7 +685866,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34894, 30043, 34893, 37000, 34431, 37001, 36997, 34432, 36998, 37002, 34430, 36999],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34894, 30052, 34893, 37000, 34431, 37001, 36997, 34432, 36998, 37002, 34430, 36999],
 		Masks: [ 
 [	0x92,0xFF,0x0B,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -686071,7 +686071,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30044, 30050, 30046, 30053, 30049, 30054, 30051, 30055, 30045, 30052, 30047, 30048],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30053, 30059, 30055, 30062, 30058, 30063, 30060, 30064, 30054, 30061, 30056, 30057],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -686276,7 +686276,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30065, 30067, 30060, 30066, 30058, 30063, 30057, 30061, 30059, 30062, 30056, 30064],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30074, 30076, 30069, 30075, 30067, 30072, 30066, 30070, 30068, 30071, 30065, 30073],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -686481,7 +686481,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34139, 34138, 30068, 34936, 34434, 33253, 34562, 34433, 33252, 32154, 36541, 36465],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34139, 34138, 30077, 34936, 34434, 33257, 34562, 34433, 33256, 32160, 36541, 36465],
 		Masks: [ 
 [	0x98,0xFF,0x05,0xFC,0xFF,0xFC,0xFF,0xFC,0x00,0x00,0x7C]
 ]
@@ -686686,7 +686686,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30073, 30074, 30078, 30076, 30075, 30072, 30069, 30071, 30079, 30077, 30070, 30080],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30082, 30083, 30087, 30085, 30084, 30081, 30078, 30080, 30088, 30086, 30079, 30089],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -686891,7 +686891,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30085, 30086, 30084, 35889, 30081, 36129, 35891, 30083, 36128, 35890, 30082, 36130],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30094, 30095, 30093, 35889, 30090, 36129, 35891, 30092, 36128, 35890, 30091, 36130],
 		Masks: [ 
 [	0x97,0xFF,0x06,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xFC,0x00,0x3F]
 ]
@@ -687096,7 +687096,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30088, 30089, 30087],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30097, 30098, 30096],
 		Masks: [ 
 [	0x07,0x01,0x80,0x03,0xC0,0x03,0xC0,0x07,0xE0,0x83,0xFF,0x12,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7E,0x7E,0xF8,0x1F,0xE0,0x00,
 	0x07]
@@ -687632,7 +687632,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32155, 30616],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32161, 30625],
 		Masks: [ 
 [	0x20,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0x7F,0xF8,0x3F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,
 	0xFC,0x7F,0x00,0xE0]
@@ -688988,7 +688988,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30090],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30099],
 		Masks: [ 
 [	0x05,0x03,0xC0,0x0F,0xF0,0x7F,0xFE,0x85,0xFF,0x12,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1C,0x00,0x38]
 ]
@@ -689128,7 +689128,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32156, 30617],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32162, 30626],
 		Masks: [ 
 [	0x20,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xF8,0x7F,0xF8,0x3F,0xFC,0x3F,0xFE,0x3F,0xFE,0x7F,
 	0xFC,0x7F,0x00,0xE0]
@@ -691374,7 +691374,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 2, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32436, 35925],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 2, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32440, 35925],
 		Masks: [ 
 [	0x1C,0x07,0xF0,0x0F,0xF0,0x1F,0xF8,0x3F,0xF8,0x7F,0xF8,0xFF,0xFC,0xFF,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xF8,0x3F,0xF8,0x3F,0x00,0xF8]
 ]
@@ -692213,7 +692213,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 24, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30091, 21414],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 24, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30100, 21414],
 		Masks: [ 
 [	0x0B,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xF8,0x7F,0xFC,0xFF,0xFE,0x86,0xFF,0x0D,0xFE,0xFF,0xFC,0x7F,0xF8,0x7F,0xFC,0x3F,0xFE,0x3F,0xFE,0x3F,0xFC,0x7F,0x00,0xE0]
 ]
@@ -692443,7 +692443,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30092],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 23, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30101],
 		Masks: [ 
 [	0x0B,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x86,0xFF,0x0B,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0x7F,0xF0,0x3F,0xE0,0x3F,0x00,0xC0]
 ]
@@ -695923,7 +695923,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33704, 33254],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33704, 33258],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x3F,0xF8,0x7F,0xF8,0x7F,0xF0,0x7F,0xE0,0x3F,0xF8,0x1F,0xFC,0x0F,0xFC,0x1F,0xFC,0x3F,0xF8,0x7F,0xF8,0xFF,0xF8,0xFF,0xF0,0x7F,
 	0x00,0xE0]
@@ -696063,7 +696063,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30093],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30102],
 		Masks: [ 
 [	0x13,0x03,0xF6,0x0F,0xFF,0x1F,0xFF,0x1F,0xFF,0x3F,0xFE,0x3F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xF8,0xFF,0xF6,0x83,0xFF,0x06,0x7F,0xFE,0xFF,0xFE,0xFF,0x8C,0x6E,0x00,
 	0x00]
@@ -696127,7 +696127,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30094],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30103],
 		Masks: [ 
 [	0x13,0x03,0xF6,0x0F,0xFF,0x1F,0xFF,0x1F,0xFF,0x3F,0xFE,0x3F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xF8,0xFF,0xF6,0x83,0xFF,0x06,0x7F,0xFE,0xFF,0xFE,0xFF,0x8C,0x6E,0x00,
 	0x00]
@@ -696191,7 +696191,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30095],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30104],
 		Masks: [ 
 [	0x0E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xFE,0x7F,0x83,0xFF,0x0B,0xFE,0x7F,0xFF,0x3F,0xFF,0x0F,0xFE,0x0F,0xFE,0x0F,0x8C,0x0F,0x00,
 	0x00]
@@ -696255,7 +696255,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30097, 30096],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30106, 30105],
 		Masks: [ 
 [	0x0E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x7F,0x84,0xFF,0x0A,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x7F,0xFC,0x7F,0xF8,0x3F,0x00,0xF0]
 ]
@@ -696331,7 +696331,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30098],
+		xOrigin: 8, bboxRight: 15, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30107],
 		Masks: [ 
 [	0x0E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x7F,0x84,0xFF,0x0A,0x7F,0xFE,0x7F,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0x80,0xD8,0x00,0x00]
 ]
@@ -696534,7 +696534,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32157],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32163],
 		Masks: [ 
 [	0x1E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x3F,0xF0,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xFE,0x1F,0xFE,0x0F,0xFC,0x03,
 	0x00,0xD8]
@@ -696598,7 +696598,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32437, 32158],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 22, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32441, 32164],
 		Masks: [ 
 [	0x1E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x1F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xC0,0xFF,0x00,0xF0,0x00,0x60,
 	0x00,0x00]
@@ -696675,7 +696675,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32438, 33472, 33471],
+		xOrigin: 8, bboxRight: 14, bboxTop: 16, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32442, 33472, 33471],
 		Masks: [ 
 [	0x1C,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x1F,0xFE,0x1F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xF8,0xFF,0xC0,0xFF,0x00,0xC0,0x00,0x00]
 ]
@@ -696764,7 +696764,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 13, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34309, 33255],
+		xOrigin: 8, bboxRight: 13, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34309, 33259],
 		Masks: [ 
 [	0x1E,0x03,0xE0,0x0F,0xF8,0x1F,0xFC,0x1F,0xFC,0x3F,0xFC,0x3F,0xFC,0x3F,0xF8,0x3F,0xF0,0x7F,0xF8,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0xFC,0x7F,0xFC,0x7F,0xF8,0x3F,
 	0x00,0xF0]
@@ -705036,7 +705036,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 23, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32245, 30618],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 23, bboxTop: 9, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32251, 30627],
 		Masks: [ 
 [	0x2B,0x00,0x7C,0x00,0x01,0xFF,0x00,0x03,0xFF,0x80,0x03,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x80,0x67,0xFF,0x00,0xFF,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFB,
 	0xFF,0x80,0x67,0xFF,0x80,0x07,0xFF,0x80,0x0F,0xF8,0x00,0x0F,0xF8,0x00,0x00]
@@ -705190,7 +705190,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 19, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32264],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 22, bboxTop: 19, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32270],
 		Masks: [ 
 [	0x25,0x00,0x3C,0x00,0x00,0xFF,0x00,0x01,0xFF,0x80,0x03,0xFF,0xC0,0x03,0xFF,0xC0,0x03,0xFF,0xC0,0x03,0xFF,0x80,0x03,0xFF,0x00,0x0F,0xFF,0x00,0x7F,0xFE,0x00,0xFB,
 	0xFC,0x00,0xF1,0xF8,0x00,0x61,0xFC,0x00,0x00]
@@ -705331,7 +705331,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30619],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30628],
 		Masks: [ 
 [	0x2B,0x00,0x7C,0x00,0x01,0xFF,0x00,0x03,0xFF,0x80,0x03,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x00,0x07,0xFE,0x00,0x03,0xFE,0x00,0x0F,0xFE,0x00,0x7F,0xFC,0x00,0xFF,
 	0xFE,0x00,0xF7,0xFE,0x00,0x63,0xFE,0x00,0x01,0xF8,0x00,0x01,0xFC,0x00,0x00]
@@ -706100,7 +706100,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30620, 21417],
+		xOrigin: 16,		bboxLeft: 5, bboxRight: 21, bboxTop: 16, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30629, 21417],
 		Masks: [ 
 [	0x2E,0x00,0x7C,0x00,0x01,0xFF,0x00,0x03,0xFF,0x80,0x03,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x80,0x07,0xFF,0x00,0x07,0xFE,0x00,0x0F,0xFF,0x00,0x7F,0xFF,0x80,0xFF,
 	0xFF,0x80,0xFF,0xFF,0x00,0xF7,0xFF,0x80,0x6F,0xFF,0x80,0x0F,0xFF,0x00,0x07,0xFE,0x00,0x00]
@@ -706325,7 +706325,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33946, 30099, 33947],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33946, 30108, 33947],
 		Masks: [ 
 [	0x03,0x7F,0xE0,0xFF,0xFE,0x83,0xFF,0x0B,0x7F,0xFF,0x3F,0xFE,0x0F,0xF0,0x0F,0xF0,0x3F,0xEC,0x7F,0xFE,0x85,0xFF,0x04,0x7F,0xFE,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -706413,7 +706413,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30101, 30100],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30110, 30109],
 		Masks: [ 
 [	0x03,0x37,0xEC,0x7F,0xFE,0x85,0xFF,0x09,0x7F,0xFE,0x0F,0xF0,0x07,0xE0,0x37,0xEC,0x7F,0xFE,0x85,0xFF,0x04,0x7F,0xFE,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -706763,7 +706763,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32161, 32162, 32163, 32164],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32167, 32168, 32169, 32170],
 		Masks: [ 
 [	0x01,0x3E,0x3E,0x9B,0xFF]
 ]
@@ -706864,7 +706864,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32167, 32168, 32166, 32165],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32173, 32174, 32172, 32171],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -708068,7 +708068,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30102, 34999, 35766, 36135],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30111, 34999, 35766, 36135],
 		Masks: [ 
 [	0x05,0x10,0xF8,0xFF,0xFC,0xFF,0xFE,0x83,0xFF,0x02,0x7F,0xFF,0x3F,0x83,0xFF,0x0D,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0x1F,0xFC,0x03,0x00,0xC0]
 ]
@@ -709692,7 +709692,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30106, 30104, 30103, 30105],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30115, 30113, 30112, 30114],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -709794,7 +709794,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30107],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30116],
 		Masks: [ 
 [	0x1C,0x1C,0x00,0x3E,0x00,0x7F,0x00,0x7F,0x00,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0xFF,0x80,0x7F,0x00,0x7F,0x00,0x3E,0x00,0x1C,0x82,0x00]
 ]
@@ -710197,7 +710197,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33258, 33256, 33257, 33259, 33260],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33262, 33260, 33261, 33263, 33264],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x97,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -710311,7 +710311,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33262, 33264, 33261, 33263, 33265],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 14, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33266, 33268, 33265, 33267, 33269],
 		Masks: [ 
 [	0x01,0x7F,0xFE,0x97,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -710426,7 +710426,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30108, 30110, 30109, 30111],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30117, 30119, 30118, 30120],
 		Masks: [ 
 [	0x89,0xFF,0x01,0x7F,0xFE,0x91,0xFF,0x00,0x7F,0x00,0xFE]
 ]
@@ -711240,7 +711240,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 3,yOrigin: 15,
-		bboxLeft: 1, bboxRight: 19, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36772, 35995, 32439, 30114, 20896, 30112, 21418, 30113, 30621, 33266, 33948, 36147, 36555, 36554, 37010, 37009],
+		bboxLeft: 1, bboxRight: 19, bboxTop: 14, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36772, 35995, 32443, 30123, 20896, 30121, 21418, 30122, 30630, 33270, 33948, 36147, 36555, 36554, 37010, 37009],
 		Masks: [ 
 [	0x30,0xF0,0x60,0x00,0xF0,0xE0,0x00,0xF8,0xF8,0x00,0xFE,0x20,0x00,0xF8,0x20,0x00,0x50,0x00,0x00,0x10,0x08,0x00,0x00,0x0C,0x00,0x00,0x1C,0x00,0x18,0x7F,0x00,0x1C,
 	0x3F,0x80,0x7C,0x0F,0x00,0x7F,0x0F,0x80,0x3F,0x87,0x00,0x0F,0x80,0x00,0x0E,0x00,0x00,0x06,0x84,0x00]
@@ -712415,7 +712415,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: -6,
-		bboxLeft: 4, bboxRight: 30, bboxTop: 3, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12294, 17370, 34313, 32246, 34312, 36178, 36775],
+		bboxLeft: 4, bboxRight: 30, bboxTop: 3, bboxBottom: 29, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12294, 17370, 34313, 32252, 34312, 36178, 36775],
 		Masks: [ 
 [	0x3D,0xC5,0xA0,0x04,0x00,0xFB,0x70,0x0E,0x00,0x7F,0x20,0x04,0x00,0x7C,0x80,0x00,0x00,0x7C,0x00,0x10,0x20,0xFC,0x00,0x08,0x40,0xFA,0x40,0x87,0x80,0xF9,0x21,0x07,
 	0x80,0x78,0x1E,0x07,0x80,0x78,0x1E,0x07,0x80,0x84,0x1E,0x08,0x40,0x00,0x9E,0x10,0x20,0x24,0x61,0x00,0x00,0x18,0x72,0x80,0x00,0x18,0x9C,0x00,0x00,0x24,0x0C,0x82,
@@ -713079,7 +713079,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30117, 30116, 30115, 20106],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30126, 30125, 30124, 20106],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -713183,7 +713183,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23229, 23230, 23231, 19902],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23238, 23239, 23240, 19902],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -713390,7 +713390,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30118, 30120, 30119, 20107],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30127, 30129, 30128, 20107],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -713494,7 +713494,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23233, 23232, 23234, 19903],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23242, 23241, 23243, 19903],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -713597,7 +713597,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30123, 30122, 30121],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30132, 30131, 30130],
 		Masks: [ 
 [	0x1E,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x00,
 	0x00,0x00]
@@ -713687,7 +713687,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30124],
+		xOrigin: 8,		bboxLeft: 2, bboxRight: 13, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30133],
 		Masks: [ 
 [	0x1C,0x0E,0x00,0x3F,0x80,0x7F,0xC0,0x7F,0xC0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0xE0,0x7F,0xC0,0x7F,0xC0,0x3F,0x80,0x0E,0x82,0x00]
 ]
@@ -713751,7 +713751,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 15,
- bboxRight: 19, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32169, 30125, 21419, 14768],
+ bboxRight: 19, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32175, 30134, 21419, 14768],
 		Masks: [ 
 [	0x49,0x0F,0xF0,0x00,0x1F,0xFC,0x00,0x1F,0xFC,0x00,0x3F,0xFE,0x00,0x7F,0xFE,0x00,0xFF,0xFE,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x80,0xFF,0xFF,0xC0,0xFF,
 	0xFF,0xC0,0xFF,0xFF,0xC0,0x7F,0xFF,0xC0,0x7F,0xFF,0xC0,0x3F,0xFF,0x80,0x3F,0xFF,0xE0,0x7F,0xFF,0xF0,0x7F,0xFF,0xF0,0xFF,0xFF,0x70,0xFF,0xFF,0x20,0x3F,0xFF,0x00,
@@ -713857,7 +713857,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 9,yOrigin: 15,
- bboxRight: 19, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30931, 23235, 21294, 20641],
+ bboxRight: 19, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30937, 23244, 21294, 20641],
 		Masks: [ 
 [	0x8B,0x00,0x37,0x03,0xC0,0x00,0x07,0xFC,0x00,0x07,0xFE,0x00,0x0F,0xFE,0x00,0x0F,0xFF,0x80,0x1F,0xFF,0xC0,0x3F,0xFF,0xC0,0x3F,0xFF,0xC0,0x3F,0xFF,0xC0,0x3F,0xFF,
 	0xC0,0x3F,0xFF,0xC0,0x3F,0xFF,0xC0,0x3F,0xFF,0x80,0x3F,0xFF,0xC0,0x1F,0xFF,0xC0,0x1F,0xFF,0x80,0x0F,0xFF,0x80,0x0F,0xFF,0x80,0x07,0xFE,0x86,0x00]
@@ -713962,7 +713962,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 9,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32170, 30126, 21420, 14769],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32176, 30135, 21420, 14769],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -714066,7 +714066,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 2,yOrigin: 9,
-		bboxLeft: 2, bboxRight: 17, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30932, 23236, 21295, 20732],
+		bboxLeft: 2, bboxRight: 17, bboxTop: 9, bboxBottom: 24, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30938, 23245, 21295, 20732],
 		Masks: [ 
 [	0x05,0xC7,0xF0,0xDF,0xFC,0xFF,0xFE,0x92,0xFF,0x05,0xFE,0xDF,0xFC,0xC7,0xF0,0x00,0x00,0x00]
 ]
@@ -714967,7 +714967,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30127, 33882],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30136, 33882],
 		Masks: [ 
 [	0x0D,0x19,0xE0,0x1F,0xE0,0x3F,0xEC,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x7F,0xFE,0x84,0xFF,0x0B,0xFE,0xFF,0xFC,0x1F,0xF8,0x3F,0xFC,0x3B,0xEC,0x03,0xC0,0x01,0x00,0x80]
 ]
@@ -715043,7 +715043,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32171, 32172, 32174, 32173],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32177, 32178, 32180, 32179],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -715145,7 +715145,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
-		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32440],
+		bboxLeft: 1, bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32444],
 		Masks: [ 
 [	0x1C,0x01,0x00,0x03,0x80,0x43,0x84,0x67,0xCC,0x77,0xDC,0x7F,0xFC,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x3F,0xF8,0x1F,0xF0,0x0F,0x00,0xE0]
 ]
@@ -715312,7 +715312,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32176, 32175, 30128, 20181],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32182, 32181, 30137, 20181],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -715416,7 +715416,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 1,yOrigin: 1,
-		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30933, 30934, 23237, 19302],
+		bboxLeft: 1, bboxRight: 16, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30939, 30940, 23246, 19302],
 		Masks: [ 
 [	0x09,0x87,0xE0,0x9F,0xF8,0xBF,0xFC,0xFF,0xFE,0xFF,0xFE,0x8A,0xFF,0x09,0xFE,0xFF,0xFE,0xBF,0xFC,0x9F,0xF8,0x87,0xE0,0x00,0x00,0x00]
 ]
@@ -715518,7 +715518,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33473, 32177, 32441, 18297],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33473, 32183, 32445, 18297],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -715622,7 +715622,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 yOrigin: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32178, 30131, 30132, 20627],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32184, 30140, 30141, 20627],
 		Masks: [ 
 [	0x1C,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0x00,0xC0]
 ]
@@ -715726,7 +715726,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 11,yOrigin: 1,
-		bboxLeft: 3, bboxRight: 18, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32179, 30133, 30134, 20628],
+		bboxLeft: 3, bboxRight: 18, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32185, 30142, 30143, 20628],
 		Masks: [ 
 [	0x03,0xE7,0xD8,0xFF,0xFE,0x96,0xFF,0x03,0xFE,0xE7,0xD8,0x00,0x00,0x00]
 ]
@@ -715828,7 +715828,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30129, 30130],
+		xOrigin: 8,		bboxLeft: 3, bboxRight: 12, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30138, 30139],
 		Masks: [ 
 [	0x1C,0x9F,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x90,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x9F,0x82,0x00]
 ]
@@ -716159,7 +716159,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 18, bboxRight: 36, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30705, 18330, 17426, 16078, 21586, 20804],
+		xOrigin: 18, bboxRight: 36, bboxTop: 4, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30714, 18330, 17426, 16078, 21586, 20804],
 		Masks: [ 
 [	0x32,0x1F,0xC0,0x01,0xFE,0xC0,0x3F,0xF0,0x07,0xFF,0x80,0x7F,0xF8,0x0F,0xFF,0xF0,0xFF,0xF8,0x0F,0xFF,0xE8,0xFF,0xFC,0x1F,0xFF,0xF0,0xFF,0xFC,0x1F,0xFF,0xF8,0xFF,
 	0xFC,0x1F,0xFF,0xF8,0xFC,0x7C,0x17,0xC3,0xF8,0xF8,0x1C,0x07,0x02,0xF8,0xE8,0x08,0x02,0x02,0xF8,0xC0,0x82,0x00,0x01,0xD8,0x80,0x82,0x00,0x00,0x08]
@@ -716287,7 +716287,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30137, 30135, 30136, 30138],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30146, 30144, 30145, 30147],
 		Masks: [ 
 [	0x05,0xF1,0x8F,0xF3,0xCF,0xF7,0xEF,0x83,0xFF,0x0B,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF8,0x1F,0xFC,0x3F,0xFE,0x7F,0x83,0xFF,0x04,0xF7,0xEF,0xF3,0xCF,0xF1,0x00,0x8F]
 ]
@@ -716389,7 +716389,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23240, 23239, 23238, 23241],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23249, 23248, 23247, 23250],
 		Masks: [ 
 [	0x07,0xF1,0x8F,0xF3,0xCF,0xF3,0xCF,0xF7,0xEF,0x83,0xFF,0x07,0xFC,0x3F,0xF8,0x1F,0xF8,0x1F,0xFC,0x3F,0x83,0xFF,0x06,0xF7,0xEF,0xF3,0xCF,0xF3,0xCF,0xF1,0x00,0x8F]
 ]
@@ -716491,7 +716491,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30142, 34143, 35307, 30140, 17628, 34145, 30141, 34144, 30143, 30139],
+		xOrigin: 4,		bboxLeft: 4, bboxRight: 19, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30151, 34143, 35307, 30149, 17628, 34145, 30150, 34144, 30152, 30148],
 		Masks: [ 
 [	0x01,0x77,0xCC,0x99,0xFF,0x02,0x77,0xCC,0x00,0x00,0x00]
 ]
@@ -716670,7 +716670,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30144, 34147, 35308, 34146],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30153, 34147, 35308, 34146],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -716772,7 +716772,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30145],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30154],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -716834,7 +716834,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30146],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30155],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -716892,7 +716892,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30147],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30156],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -716955,7 +716955,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30148],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30157],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -717017,7 +717017,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30149],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30158],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -717079,7 +717079,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30150],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30159],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -717142,7 +717142,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30151],
+ bboxRight: 15, bboxBottom: 4, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30160],
 		Masks: [ 
 [	0x08,0x1F,0xF0,0x7F,0xFC,0xFF,0xFE,0x7F,0xFC,0x1F,0x00,0xF0]
 ]
@@ -717204,7 +717204,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30163, 30160, 30161, 30157, 30158, 30153, 30154, 30152, 30159, 30162, 30155, 30156],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30172, 30169, 30170, 30166, 30167, 30162, 30163, 30161, 30168, 30171, 30164, 30165],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -717409,7 +717409,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30169, 30170, 30166, 35309, 30164, 30167, 32180, 30168, 34897, 35310, 30165, 34898],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30178, 30179, 30175, 35309, 30173, 30176, 32186, 30177, 34897, 35310, 30174, 34898],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -717614,7 +717614,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30176, 30171, 30174, 35312, 30175, 35316, 35315, 30173, 35313, 35311, 30172, 35314],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30185, 30180, 30183, 35312, 30184, 35316, 35315, 30182, 35313, 35311, 30181, 35314],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -717819,7 +717819,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30177, 30182, 30178, 33706, 30181, 33710, 33708, 30179, 33709, 33711, 30180, 33707],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30186, 30191, 30187, 33706, 30190, 33710, 33708, 30188, 33709, 33711, 30189, 33707],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -718024,7 +718024,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30187, 30188, 30185, 33712, 30183, 33713, 33714, 30184, 33715, 32182, 30186, 32181],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30196, 30197, 30194, 33712, 30192, 33713, 33714, 30193, 33715, 32188, 30195, 32187],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -718229,7 +718229,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30192, 30191, 30193, 35318, 30194, 30189, 32183, 30195, 34899, 35317, 30190, 34900],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30201, 30200, 30202, 35318, 30203, 30198, 32189, 30204, 34899, 35317, 30199, 34900],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -718434,7 +718434,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30204, 30196, 30206, 30203, 30197, 30201, 30202, 30200, 30198, 30199, 30207, 30205],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30213, 30205, 30215, 30212, 30206, 30210, 30211, 30209, 30207, 30208, 30216, 30214],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -718639,7 +718639,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30213, 30215, 30216, 30212, 30214, 30209, 30211, 30219, 30210, 30208, 30218, 30217],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30222, 30224, 30225, 30221, 30223, 30218, 30220, 30228, 30219, 30217, 30227, 30226],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -718844,7 +718844,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30220, 30223, 30224, 35322, 30222, 35323, 35319, 30221, 35321, 35324, 30225, 35320],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30229, 30232, 30233, 35322, 30231, 35323, 35319, 30230, 35321, 35324, 30234, 35320],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -719049,7 +719049,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30229, 30228, 30227, 35330, 30226, 35326, 35329, 30231, 35327, 35328, 30230, 35325],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30238, 30237, 30236, 35330, 30235, 35326, 35329, 30240, 35327, 35328, 30239, 35325],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -719254,7 +719254,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30237, 30233, 30234, 35333, 30236, 35331, 35335, 30235, 35336, 35332, 30232, 35334],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30246, 30242, 30243, 35333, 30245, 35331, 35335, 30244, 35336, 35332, 30241, 35334],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -719459,7 +719459,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30243, 30242, 30241, 34151, 30240, 34148, 34149, 30239, 34152, 34153, 30238, 34150],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30252, 30251, 30250, 34151, 30249, 34148, 34149, 30248, 34152, 34153, 30247, 34150],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -719664,7 +719664,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30244, 30245, 30246, 34439, 34441, 34438, 34436, 34437, 34440, 32184, 32185, 32186],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30253, 30254, 30255, 34439, 34441, 34438, 34436, 34437, 34440, 32190, 32191, 32192],
 		Masks: [ 
 [	0x98,0xFF,0x05,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0x00,0xFE]
 ]
@@ -719869,7 +719869,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30251, 30248, 30252, 30257, 30247, 30253, 30254, 30255, 30250, 30256, 30249, 30258],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30260, 30257, 30261, 30266, 30256, 30262, 30263, 30264, 30259, 30265, 30258, 30267],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -720074,7 +720074,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30263, 30266, 30259, 30264, 30260, 30267, 30262, 30268, 30270, 30261, 30269, 30265],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30272, 30275, 30268, 30273, 30269, 30276, 30271, 30277, 30279, 30270, 30278, 30274],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -720279,7 +720279,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30281, 30276, 30278, 30275, 30272, 30282, 30274, 30280, 30277, 30273, 30271, 30279],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30290, 30285, 30287, 30284, 30281, 30291, 30283, 30289, 30286, 30282, 30280, 30288],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -720484,7 +720484,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30292, 30291, 30286, 30287, 30288, 30285, 30293, 30284, 30289, 30283, 30290, 30294],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30301, 30300, 30295, 30296, 30297, 30294, 30302, 30293, 30298, 30292, 30299, 30303],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -720689,7 +720689,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30296, 30299, 30298, 32188, 30297, 32190, 32191, 30300, 32187, 32189, 30295, 32192],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30305, 30308, 30307, 32194, 30306, 32196, 32197, 30309, 32193, 32195, 30304, 32198],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -720894,7 +720894,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30304, 30301, 30306, 30312, 30307, 30308, 30303, 30305, 30310, 30302, 30309, 30311],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30313, 30310, 30315, 30321, 30316, 30317, 30312, 30314, 30319, 30311, 30318, 30320],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -721099,7 +721099,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30316, 30314, 30319, 32193, 30318, 34902, 35337, 30317, 30313, 35338, 30315, 34901],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30325, 30323, 30328, 32199, 30327, 34902, 35337, 30326, 30322, 35338, 30324, 34901],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -721304,7 +721304,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30331, 30321, 30330, 30328, 30324, 30323, 30325, 30320, 30326, 30322, 30327, 30329],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30340, 30330, 30339, 30337, 30333, 30332, 30334, 30329, 30335, 30331, 30336, 30338],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -721509,7 +721509,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30338, 30340, 30339, 30335, 30336, 30332, 30341, 30337, 30342, 30334, 30343, 30333],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30347, 30349, 30348, 30344, 30345, 30341, 30350, 30346, 30351, 30343, 30352, 30342],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -721714,7 +721714,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30351, 30353, 30347, 30354, 30350, 30345, 30355, 30348, 30352, 30346, 30344, 30349],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30360, 30362, 30356, 30363, 30359, 30354, 30364, 30357, 30361, 30355, 30353, 30358],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -721919,7 +721919,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30360, 30361, 30363, 30362, 30366, 30357, 30367, 30359, 30364, 30358, 30365, 30356],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30369, 30370, 30372, 30371, 30375, 30366, 30376, 30368, 30373, 30367, 30374, 30365],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -722124,7 +722124,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30371, 30372, 30369, 30375, 30368, 30378, 30379, 30370, 30374, 30373, 30377, 30376],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30380, 30381, 30378, 30384, 30377, 30387, 30388, 30379, 30383, 30382, 30386, 30385],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -722329,7 +722329,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30383, 30382, 30381, 30391, 30389, 30384, 30380, 30390, 30387, 30386, 30385, 30388],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30392, 30391, 30390, 30400, 30398, 30393, 30389, 30399, 30396, 30395, 30394, 30397],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -722534,7 +722534,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30395, 30397, 30396, 34156, 30392, 34159, 34155, 30394, 34158, 34157, 30393, 34154],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30404, 30406, 30405, 34156, 30401, 34159, 34155, 30403, 34158, 34157, 30402, 34154],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -722739,7 +722739,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30406, 30400, 30404, 30399, 30398, 30408, 30402, 30409, 30401, 30405, 30403, 30407],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30415, 30409, 30413, 30408, 30407, 30417, 30411, 30418, 30410, 30414, 30412, 30416],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -722944,7 +722944,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30414, 30411, 30412, 34162, 30415, 34161, 34164, 30413, 34163, 34165, 30410, 34160],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30423, 30420, 30421, 34162, 30424, 34161, 34164, 30422, 34163, 34165, 30419, 34160],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -723149,7 +723149,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30419, 30418, 30420, 33717, 30417, 33718, 33716, 30416, 33719, 34166, 34168, 34167],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30428, 30427, 30429, 33717, 30426, 33718, 33716, 30425, 33719, 34166, 34168, 34167],
 		Masks: [ 
 [	0x8C,0xFF,0x00,0xF8,0x87,0xFF,0x08,0x7F,0xF0,0x7F,0xF0,0xFF,0xF0,0xFF,0xF0,0x7F,0x00,0xF0]
 ]
@@ -723354,7 +723354,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30423, 30425, 30426, 33721, 30422, 35893, 35895, 30424, 33720, 35894, 30421, 35896],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30432, 30434, 30435, 33721, 30431, 35893, 35895, 30433, 33720, 35894, 30430, 35896],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -723559,7 +723559,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30428, 30431, 30430, 36137, 30427, 35898, 36138, 30432, 35899, 36136, 30429, 35897],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30437, 30440, 30439, 36137, 30436, 35898, 36138, 30441, 35899, 36136, 30438, 35897],
 		Masks: [ 
 [	0x9C,0xFF,0x01,0xF7,0xFF,0x00,0xE7]
 ]
@@ -723764,7 +723764,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30433, 30435, 30434, 35905, 35902, 35900, 35904, 35901, 35903, 35340, 35341, 35339],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30442, 30444, 30443, 35905, 35902, 35900, 35904, 35901, 35903, 35340, 35341, 35339],
 		Masks: [ 
 [	0x98,0xFF,0x05,0xE0,0xFF,0xE0,0xFF,0xE0,0xFF,0x00,0xE0]
 ]
@@ -723969,7 +723969,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30442, 30439, 30438, 30443, 30441, 30440, 30445, 30437, 30444, 32194, 30436, 32195],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30451, 30448, 30447, 30452, 30450, 30449, 30454, 30446, 30453, 32200, 30445, 32201],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -724174,7 +724174,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30449, 30451, 30447, 33722, 30446, 35908, 35909, 30448, 33723, 35906, 30450, 35907],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30458, 30460, 30456, 33722, 30455, 35908, 35909, 30457, 33723, 35906, 30459, 35907],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -724379,7 +724379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30456, 30453, 30455, 34693, 34692, 34688, 34691, 34690, 34689, 30454, 30452, 30457],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30465, 30462, 30464, 34693, 34692, 34688, 34691, 34690, 34689, 30463, 30461, 30466],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -724584,7 +724584,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30458, 30461, 30459, 33270, 30462, 33271, 33268, 30460, 33267, 33269, 30463, 33272],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30467, 30470, 30468, 33274, 30471, 33275, 33272, 30469, 33271, 33273, 30472, 33276],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -724789,7 +724789,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30469, 30464, 30467, 36141, 30465, 35910, 36139, 30466, 35911, 36140, 30468, 35912],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30478, 30473, 30476, 36141, 30474, 35910, 36139, 30475, 35911, 36140, 30477, 35912],
 		Masks: [ 
 [	0x9B,0xFF,0x02,0xFC,0x1F,0xFC,0x00,0x1F]
 ]
@@ -724994,7 +724994,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30471, 33273, 30470, 33724, 37012, 33725, 33726, 37013, 33727, 34938, 37011, 34939],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30480, 33277, 30479, 33724, 37012, 33725, 33726, 37013, 33727, 34938, 37011, 34939],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -725199,7 +725199,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30472, 30473, 30474, 34444, 34448, 34442, 34447, 34445, 34443, 35973, 34446, 35974],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30481, 30482, 30483, 34444, 34448, 34442, 34447, 34445, 34443, 35973, 34446, 35974],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -725404,7 +725404,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30476, 30475, 30477, 34450, 34451, 34455, 34454, 34452, 34453, 35976, 34449, 35975],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30485, 30484, 30486, 34450, 34451, 34455, 34454, 34452, 34453, 35976, 34449, 35975],
 		Masks: [ 
 [	0x94,0xFF,0x09,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0xFC,0xFF,0x00,0xFC]
 ]
@@ -725609,7 +725609,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30480, 30478, 30481, 35344, 35347, 35342, 35345, 35343, 35346, 30482, 30483, 30479],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30489, 30487, 30490, 35344, 35347, 35342, 35345, 35343, 35346, 30491, 30492, 30488],
 		Masks: [ 
 [	0x05,0xFF,0xF8,0xFF,0xFC,0xFF,0xFE,0x8E,0xFF,0x02,0xFC,0xFF,0xFE,0x86,0xFF,0x00,0xFE]
 ]
@@ -725814,7 +725814,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30484, 30488, 30485, 33274, 30487, 32196, 33275, 30486, 32197, 33728, 30489, 34791],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30493, 30497, 30494, 33278, 30496, 32202, 33279, 30495, 32203, 33728, 30498, 34791],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -726019,7 +726019,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30493, 30490, 30494, 33278, 30492, 33277, 33279, 30491, 33280, 33276, 30495, 33281],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30502, 30499, 30503, 33282, 30501, 33281, 33283, 30500, 33284, 33280, 30504, 33285],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -726370,7 +726370,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 8,yOrigin: 8,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36409, 30496],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 36409, 30505],
 		Masks: [ 
 [	0x07,0x0F,0xF0,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8F,0xFF,0x06,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x0F,0x00,0xF0]
 ]
@@ -727364,7 +727364,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33282, 30498, 32198, 30497],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33286, 30507, 32204, 30506],
 sequence: {
 			pName: "",
 			playback: 1,
@@ -727461,7 +727461,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32200, 32199, 32202, 32201],
+ bboxRight: 14, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32206, 32205, 32208, 32207],
 		Masks: [ 
 [	0x1E,0x01,0x00,0x03,0x80,0x03,0x80,0x07,0xC0,0x07,0xC0,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x3F,0xF8,0x3F,0xF8,0x7F,0xFC,0x7E,0xFC,0xF8,0x3E,0xE0,
 	0x00,0x0E]
@@ -727565,7 +727565,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 24,
-		bboxLeft: 1, bboxRight: 31, bboxTop: 1, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33283, 6226, 6227, 8270, 12295],
+		bboxLeft: 1, bboxRight: 31, bboxTop: 1, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33287, 6226, 6227, 8270, 12295],
 		Masks: [ 
 [	0x01,0x00,0x58,0x82,0x00,0x00,0x7C,0x82,0x00,0x00,0x7F,0x82,0x00,0x00,0x3E,0x82,0x00,0x00,0x1C,0x82,0x00,0x00,0x3E,0x82,0x00,0x00,0x63,0x8A,0x00,0x00,0x02,0x82,
 	0x00,0x04,0x0F,0x80,0x00,0x00,0x07,0x82,0x00,0x00,0x05,0x97,0x00,0x22,0x08,0x00,0x00,0x40,0x3E,0x00,0x01,0xF0,0x1C,0xB0,0x00,0xE0,0x14,0xF8,0x00,0xA0,0x00,0xFE,
@@ -727681,7 +727681,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34903, 35443, 30499, 34904, 35444, 34905],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34903, 35443, 30508, 34904, 35444, 34905],
 		Masks: [ 
 [	0x08,0x4F,0xF0,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x7F,0x8D,0xFF,0x07,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xF8,0x0F,0x00,0xE0]
 ]
@@ -729376,7 +729376,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30500],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30509],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -729529,7 +729529,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33474, 30718, 34745, 34744],
+		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33474, 30727, 34745, 34744],
 		Masks: [ 
 [	0x22,0xFC,0x40,0x28,0x02,0x00,0x00,0x97,0xFF,0xDF,0xF3,0xBD,0x80,0xF7,0xFF,0x3F,0xCA,0x5A,0x00,0x9F,0xEF,0x7F,0x4B,0xC9,0x00,0x97,0xEF,0x6F,0x4A,0x4C,0x80,0xF7,
 	0xFF,0xBF,0xC9,0xBB,0x00,0x00]
@@ -729632,7 +729632,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34540, 33346, 34907, 34908],
+		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34540, 33350, 34907, 34908],
 		Masks: [ 
 [	0x1C,0xF5,0xA4,0xD0,0x02,0x00,0x97,0xEF,0xF7,0x7B,0xF0,0xF7,0xFF,0xFD,0xEF,0x40,0xB7,0xFF,0xFF,0xEE,0xA0,0x97,0xFF,0xFD,0xEE,0x50,0xF7,0xFF,0x77,0x6D,0x00,0xE0]
 ]
@@ -729734,7 +729734,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34541, 33347, 34909, 34910],
+		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34541, 33351, 34909, 34910],
 		Masks: [ 
 [	0x1C,0xF5,0xA4,0xD0,0x02,0x00,0x97,0xEF,0xF7,0x7B,0xF0,0xF7,0xFF,0xFD,0xEF,0x40,0xB7,0xFF,0xFF,0xEE,0xA0,0x97,0xFF,0xFD,0xEE,0x50,0xF7,0xFF,0x77,0x6D,0x00,0xE0]
 ]
@@ -729836,7 +729836,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34542, 33348, 34911, 34912],
+		bboxLeft: 9, bboxRight: 44, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34542, 33352, 34911, 34912],
 		Masks: [ 
 [	0x1C,0xF5,0xA4,0xD0,0x02,0x00,0x97,0xEF,0xF7,0x7B,0xF0,0xF7,0xFF,0xFD,0xEF,0x40,0xB7,0xFF,0xFF,0xEE,0xA0,0x97,0xFF,0xFD,0xEE,0x50,0xF7,0xFF,0x77,0x6D,0x00,0xE0]
 ]
@@ -730244,7 +730244,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33475, 30719, 34746, 34747],
+		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33475, 30728, 34746, 34747],
 		Masks: [ 
 [	0x22,0xFC,0x40,0x28,0x02,0x00,0x00,0x97,0xFF,0xDF,0xF3,0xBD,0x80,0xF7,0xFF,0x3F,0xCA,0x5A,0x00,0x9F,0xEF,0x7F,0x4B,0xC9,0x00,0x97,0xEF,0x6F,0x4A,0x4C,0x80,0xF7,
 	0xFF,0xBF,0xC9,0xBB,0x00,0x00]
@@ -730347,7 +730347,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33476, 30720, 34749, 34748],
+		bboxLeft: 8, bboxRight: 48, bboxTop: 3, bboxBottom: 8, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33476, 30729, 34749, 34748],
 		Masks: [ 
 [	0x22,0xFC,0x40,0x28,0x02,0x00,0x00,0x97,0xFF,0xDF,0xF3,0xBD,0x80,0xF7,0xFF,0x3F,0xCA,0x5A,0x00,0x9F,0xEF,0x7F,0x4B,0xC9,0x00,0x97,0xEF,0x6F,0x4A,0x4C,0x80,0xF7,
 	0xFF,0xBF,0xC9,0xBB,0x00,0x00]
@@ -732558,7 +732558,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 54, bboxRight: 107, bboxBottom: 123, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33312, 3385, 1357, 578, 601, 528, 559, 611, 625, 733, 969, 1191, 803, 650, 600, 605, 629, 734, 873, 1030, 1292, 1293, 1091, 1009, 1010, 1090, 1190, 1398, 1554, 1631],
+		xOrigin: 54, bboxRight: 107, bboxBottom: 123, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33316, 3385, 1357, 578, 601, 528, 559, 611, 625, 733, 969, 1191, 803, 650, 600, 605, 629, 734, 873, 1030, 1292, 1293, 1091, 1009, 1010, 1090, 1190, 1398, 1554, 1631],
 sequence: {
 			pName: "spr_timeup_en",
 			playback: 1,
@@ -733441,7 +733441,7 @@ momentsKeystore: [
 		transparent: false,
 		smooth: false,
 		preload: false,
-		xOrigin: 81, bboxRight: 161, bboxBottom: 123, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33313, 3386, 1358, 589, 619, 529, 480, 458, 536, 535, 532, 562, 585, 558, 520, 521, 525, 533, 537, 576, 615, 644, 626, 614, 616, 613, 612, 620, 643, 719, 804, 1031],
+		xOrigin: 81, bboxRight: 161, bboxBottom: 123, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33317, 3386, 1358, 589, 619, 529, 480, 458, 536, 535, 532, 562, 585, 558, 520, 521, 525, 533, 537, 576, 615, 644, 626, 614, 616, 613, 612, 620, 643, 719, 804, 1031],
 sequence: {
 			pName: "spr_timeup",
 			playback: 1,
@@ -734630,7 +734630,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 24, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18981, 32247],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 24, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18981, 32253],
 		Masks: [ 
 [	0x3D,0x03,0xF8,0x00,0x0F,0xFE,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,
 	0xFF,0x00,0xFF,0xFC,0x00,0xFF,0xFC,0x00,0xFF,0xFE,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x80,0x3F,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFC,0x00,0x7F,0xF8,0x00,0x7F,0xF0,0x00,
@@ -734773,7 +734773,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30622],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30631],
 		Masks: [ 
 [	0x2B,0x07,0xF8,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,
 	0xFC,0x00,0xFF,0xFC,0x00,0xFF,0xF8,0x00,0x7F,0xF8,0x00,0x3F,0xF8,0x00,0x00]
@@ -737200,7 +737200,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 7, bboxRight: 24, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18986, 32248],
+		xOrigin: 16,		bboxLeft: 7, bboxRight: 24, bboxTop: 3, bboxBottom: 23, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 18986, 32254],
 		Masks: [ 
 [	0x3D,0x03,0xF8,0x00,0x0F,0xFE,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0xFF,0xFF,0x00,0x7F,
 	0xFF,0x00,0xFF,0xFC,0x00,0xFF,0xFC,0x00,0xFF,0xFE,0x00,0x1F,0xFF,0x00,0x3F,0xFF,0x80,0x3F,0xFF,0x80,0x7F,0xFF,0x80,0x7F,0xFC,0x00,0x7F,0xF8,0x00,0x7F,0xF0,0x00,
@@ -737343,7 +737343,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30623],
+		xOrigin: 16,		bboxLeft: 8, bboxRight: 24, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30632],
 		Masks: [ 
 [	0x2B,0x07,0xF8,0x00,0x1F,0xFE,0x00,0x3F,0xFF,0x00,0x7F,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x80,0xFF,0xFF,0x80,0x7F,0xFF,0x80,0xFF,0xFF,0x00,0xFF,0xFE,0x00,0xFF,
 	0xFC,0x00,0xFF,0xFC,0x00,0xFF,0xF8,0x00,0x7F,0xF8,0x00,0x3F,0xF8,0x00,0x00]
@@ -739501,7 +739501,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32203, 30624],
+		xOrigin: 16,		bboxLeft: 9, bboxRight: 23, bboxTop: 6, bboxBottom: 22, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32209, 30633],
 		Masks: [ 
 [	0x20,0x03,0xC0,0x0F,0xF0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFC,0x7F,0xFC,0xFF,0xFC,0xFF,0xF8,0xFF,0xF0,0xFF,0xF0,0x7F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x7F,0xFC,0x7F,
 	0xF0,0x7F,0x00,0xC0]
@@ -739655,7 +739655,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30625],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 15, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30634],
 		Masks: [ 
 [	0x20,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x3F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,
 	0xE0,0x1F,0x00,0xE0]
@@ -739719,7 +739719,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32442],
+		xOrigin: 8,		bboxLeft: 1, bboxRight: 15, bboxTop: 17, bboxBottom: 31, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32446],
 		Masks: [ 
 [	0x1C,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xF8,0x7F,0xF8,0xFF,0xF0,0xFF,0xF0,0x7F,0xE0,0x3F,0xE0,0x1F,0x00,0xE0]
 ]
@@ -741053,7 +741053,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 19,		bboxLeft: 9, bboxRight: 23, bboxTop: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30626],
+		xOrigin: 19,		bboxLeft: 9, bboxRight: 23, bboxTop: 14, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30635],
 		Masks: [ 
 [	0x20,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,0xF8,0x3F,0xF0,0x3F,0xFE,0x7F,0xFE,0xFF,0xFE,0xFF,0xFC,0x7F,
 	0xE0,0x0F,0x00,0xE0]
@@ -748303,7 +748303,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 11, bboxRight: 18, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32204, 20719],
+		xOrigin: 11, bboxRight: 18, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32210, 20719],
 		Masks: [ 
 [	0x2E,0x00,0xFC,0x00,0x03,0xFF,0xC0,0x07,0xFF,0xE0,0x0F,0xFF,0xE0,0x0F,0xFF,0xC0,0x0F,0xFF,0xC0,0x0F,0xFF,0x80,0x07,0xFF,0x80,0x0F,0xFF,0x00,0xFF,0xFE,0x00,0xFF,
 	0xFF,0xC0,0xFF,0xFF,0xC0,0x0F,0xFF,0xC0,0x1F,0xFF,0x80,0x1F,0xFF,0x80,0x1F,0xFF,0x00,0x80]
@@ -748379,7 +748379,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34170, 30501],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 34170, 30510],
 		Masks: [ 
 [	0x1E,0x07,0xE0,0x1F,0xFE,0x3F,0xFF,0x7F,0xFF,0x7F,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xFC,0x7F,0xF8,0xFF,0xF0,0xFF,0xFE,0x7F,0xFE,0x7F,0xFE,0xFF,0xFC,0xFF,0xFC,0xFF,
 	0x00,0xFC]
@@ -748455,7 +748455,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30502, 30503],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30511, 30512],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xFC,0x3F,0xFE,0x7F,0xFE,0x7F,0xFE,0x8B,0xFF,0x08,0x7F,0xFE,0x7F,0xFE,0x3F,0xFC,0x1F,0xF8,0x07,0x00,0xE0]
 ]
@@ -750214,7 +750214,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33950, 30504, 33477],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33950, 30513, 33477],
 		Masks: [ 
 [	0x03,0x07,0xC0,0xFF,0xDE,0x83,0xFF,0x16,0x7F,0xFE,0x3F,0xFC,0x0F,0xF8,0x0F,0xF0,0x0F,0xE0,0x7F,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xE0,0x03,0x00,
 	0xC0]
@@ -750304,7 +750304,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30505],
+ bboxRight: 15, bboxTop: 3, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30514],
 		Masks: [ 
 [	0x18,0x07,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0x00,0xC0]
 ]
@@ -750366,7 +750366,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32207, 32206],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 32213, 32212],
 		Masks: [ 
 [	0x1E,0x77,0xDC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x07,0xC0,0x77,0xDC,0xFF,0xFE,0xFF,0xFE,0x7F,0xFC,0x3F,0xF8,0x1F,0xF0,0x07,0xC0,0x07,
 	0x00,0xC0]
@@ -751187,7 +751187,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30506, 30508, 30509, 30507],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30515, 30517, 30518, 30516],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -751289,7 +751289,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23245, 23242, 23243, 23244],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23254, 23251, 23252, 23253],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -751390,7 +751390,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30511, 30512, 30513, 30510],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30520, 30521, 30522, 30519],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -751492,7 +751492,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23248, 23249, 23247, 23246],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 23257, 23258, 23256, 23255],
 		Masks: [ 
 [	0x9F,0xFF]
 ]
@@ -752496,7 +752496,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30514, 35748, 32208, 34508],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30523, 35748, 32214, 34508],
 		Masks: [ 
 [	0x0B,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x8B,0xFF,0x06,0x3F,0xFC,0x1F,0xF8,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -752598,7 +752598,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30516, 34965, 30515, 33889],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30525, 34965, 30524, 33889],
 		Masks: [ 
 [	0x0B,0x0F,0xC0,0x1F,0xF0,0x3F,0xF8,0x7F,0xFC,0xFF,0xFE,0xFF,0xFE,0x89,0xFF,0x08,0x7F,0xFE,0x7F,0xF0,0x3F,0xF0,0x0F,0xF0,0x07,0x00,0xE0]
 ]
@@ -752700,7 +752700,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30517, 35688, 30518, 33890],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30526, 35688, 30527, 33890],
 		Masks: [ 
 [	0x09,0x0F,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0xFF,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -752802,7 +752802,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30520, 33729, 30519, 33891],
+		bboxLeft: 4, bboxRight: 19, bboxTop: 4, bboxBottom: 19, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30529, 33729, 30528, 33891],
 		Masks: [ 
 [	0x09,0x0F,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0xFF,0xFE,0x8C,0xFF,0x07,0xFE,0xFF,0xFC,0xFF,0xFC,0x7F,0xF8,0x3F,0x00,0xF0]
 ]
@@ -753552,7 +753552,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33732, 33285, 33479, 34174, 34173, 33730, 33733, 33480, 33731, 33734, 34172, 34171, 33478, 33284],
+ bboxRight: 15, bboxTop: 1, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 33732, 33289, 33479, 34174, 34173, 33730, 33733, 33480, 33731, 33734, 34172, 34171, 33478, 33288],
 		Masks: [ 
 [	0x03,0x37,0xFC,0xFF,0xFE,0x8E,0xFF,0x0B,0xFE,0xFF,0xFE,0x7F,0xFE,0x3F,0xFE,0x1F,0xFE,0x07,0xFC,0x01,0x00,0xF8]
 ]
@@ -753785,7 +753785,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 28,yOrigin: 23,
-		bboxLeft: 6, bboxRight: 31, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 7507, 30521],
+		bboxLeft: 6, bboxRight: 31, bboxBottom: 35, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 7507, 30530],
 		Masks: [ 
 [	0x37,0x03,0xFF,0xC0,0x00,0x03,0xFF,0xC0,0x00,0x0F,0xFF,0xC0,0x00,0x0F,0xFF,0xC0,0x00,0x3F,0xFF,0xC0,0x00,0x3F,0xFF,0xC0,0x00,0xFF,0xFF,0xC0,0x00,0xFF,0xFF,0xC0,
 	0x00,0xFF,0xFF,0xF0,0x00,0xFF,0xFF,0xF0,0x00,0xFF,0xFF,0xF0,0x00,0xFF,0xFF,0xF0,0x00,0xFF,0xFF,0xFC,0x00,0xFF,0xFF,0xFC,0x00,0x82,0xFF,0x00,0x00,0x82,0xFF,0x00,
@@ -754588,7 +754588,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 16,yOrigin: 16,
-		bboxLeft: 3, bboxRight: 44, bboxTop: 13, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10778, 30522],
+		bboxLeft: 3, bboxRight: 44, bboxTop: 13, bboxBottom: 30, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 10778, 30531],
 		Masks: [ 
 [	0x5E,0x1F,0x80,0x00,0x78,0x70,0x00,0x3F,0x80,0x00,0xFC,0x78,0x00,0x7F,0x80,0x00,0xFE,0x78,0x00,0xFF,0x80,0x00,0xFF,0x7B,0x00,0xFF,0xC0,0x00,0xFF,0xFF,0x00,0xFF,
 	0xC0,0x00,0x7F,0xFF,0x80,0xFF,0xE0,0x00,0x7F,0xFF,0x80,0xFF,0xF0,0x00,0x37,0xFF,0x80,0xFF,0xF0,0x00,0x03,0xFF,0xC0,0x7F,0xF8,0x00,0x07,0xFF,0x80,0x3F,0xF8,0x00,
@@ -754825,7 +754825,7 @@ momentsKeystore: [
 		preload: false,
 		colCheck: 1,
 		xOrigin: 18,yOrigin: 5,
- bboxRight: 37, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12185, 33286],
+ bboxRight: 37, bboxBottom: 16, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 12185, 33290],
 		Masks: [ 
 [	0x4E,0x1F,0x80,0x07,0x87,0x00,0x3F,0x80,0x0F,0xC7,0x80,0x7F,0x80,0x0F,0xE7,0x80,0xFF,0x80,0x0F,0xF7,0xB0,0xFF,0xC0,0x0F,0xFF,0xF0,0xFF,0xC0,0x07,0xFF,0xF8,0xFF,
 	0xE0,0x07,0xFF,0xF8,0xFF,0xF0,0x03,0x7F,0xF8,0xFF,0xF0,0x00,0x3F,0xFC,0x7F,0xF8,0x00,0x7F,0xF8,0x3F,0xF8,0x00,0x7F,0xF0,0x7F,0xF8,0x00,0x7F,0xF8,0x3F,0xF8,0x00,
@@ -757713,7 +757713,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30523, 30524],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30532, 30533],
 		Masks: [ 
 [	0x0C,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0x3F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x0C,0x7F,0xFF,0x3F,0xFF,0x3F,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xF8,0x0F,0x00,0xE0]
 ]
@@ -757788,7 +757788,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
-		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30526, 30525],
+		xOrigin: 8, bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30535, 30534],
 		Masks: [ 
 [	0x0C,0x0F,0xE0,0x3F,0xF8,0x7F,0xFC,0x7F,0xFE,0x3F,0xFE,0x3F,0xFF,0x7F,0x84,0xFF,0x0C,0x7F,0xFF,0x3F,0xFF,0x3F,0xFE,0x7F,0xFE,0x7F,0xFC,0x3F,0xF8,0x0F,0x00,0xE0]
 ]
@@ -757920,7 +757920,7 @@ momentsKeystore: [
 		smooth: false,
 		preload: false,
 		colCheck: 1,
- bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30529, 30527, 30528, 32209],
+ bboxRight: 15, bboxBottom: 15, playbackspeedtype: 1, playbackspeed:1,		TPEntryIndex: [ 30538, 30536, 30537, 32215],
 		Masks: [ 
 [	0x09,0x07,0xE0,0x1F,0xF8,0x3F,0xFC,0x7F,0xFE,0x7F,0xFE,0x8D,0xFF,0x06,0x7F,0xFE,0x3F,0xFC,0x3F,0xFC,0x1F,0x00,0xF8]
 ]
@@ -789404,70 +789404,73 @@ momentsKeystore: [
 		{ x:1816, y:1424, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1444, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1464, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1442, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1821, y:1824, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1827, y:1524, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1831, y:1484, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1827, y:1504, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1824, y:1664, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1827, y:1524, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1821, y:1824, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1827, y:1544, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1814, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:2011, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1834, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1827, y:1564, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1824, y:1684, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1584, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1804, y:1851, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1834, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1604, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:322, y:142, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1682, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1821, y:1744, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1834, y:1951, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1821, y:1744, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1824, y:1724, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1816, y:1624, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:322, y:122, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1814, y:1931, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1816, y:1644, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1664, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1804, y:1710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1824, y:1864, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1684, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1704, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1982, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1602, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1834, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1804, y:1710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1582, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1622, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1962, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:322, y:182, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1782, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1824, y:1724, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1801, y:1731, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1801, y:1751, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:322, y:162, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1794, y:1971, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1821, y:1784, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1821, y:1744, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1801, y:1771, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:1971, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1795, y:1891, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1821, y:1764, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1801, y:1791, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1821, y:1784, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1801, y:1811, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1821, y:1804, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:322, y:62, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1801, y:1831, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1821, y:1824, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1804, y:1851, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1814, y:2011, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1804, y:1871, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1794, y:2011, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1824, y:1844, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1882, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1795, y:1891, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:2002, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:302, y:1802, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1824, y:1864, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1794, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1815, y:1891, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1814, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1794, y:1931, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1814, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1822, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1814, y:1931, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:322, y:82, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1794, y:1951, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1814, y:1951, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1762, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1794, y:1971, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1522, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1814, y:1971, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1794, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1814, y:1991, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:302, y:1422, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1794, y:2011, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1814, y:2011, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1834, y:1911, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -789575,96 +789578,108 @@ momentsKeystore: [
 		{ x:1876, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1163, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:750, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1003, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1183, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1043, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:790, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:923, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1869, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1869, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1163, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:670, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:790, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:923, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1003, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1043, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:750, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1283, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1283, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1023, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1343, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1871, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1343, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1363, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:963, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:923, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1023, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1043, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1876, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:890, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1063, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1876, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1183, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1876, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:670, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:890, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1889, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:903, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:903, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1362, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1896, y:803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:762, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1702, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1896, y:823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1083, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:843, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:883, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:903, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1482, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1896, y:923, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:943, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1889, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:963, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1502, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1916, y:723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1083, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1003, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1362, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1896, y:1023, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1043, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1063, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1062, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1896, y:1083, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1163, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1896, y:1363, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1183, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1222, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:862, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1889, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:642, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1916, y:723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1283, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -789673,89 +789688,85 @@ momentsKeystore: [
 		{ x:1884, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1896, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1162, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1896, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:982, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1916, y:723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1142, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1722, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1402, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:682, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1916, y:743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:722, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1916, y:763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:843, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:362, y:1342, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1542, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1302, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1916, y:863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:883, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:903, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:62, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:923, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1183, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:943, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:422, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1916, y:963, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:122, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:2002, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:382, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1916, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1003, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:622, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1936, y:890, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:850, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:943, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:670, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1023, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:890, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1063, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:963, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:983, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:850, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1163, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1003, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1023, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1043, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:662, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1002, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1063, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1083, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1103, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:542, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1916, y:1123, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1143, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1163, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1183, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1916, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1203, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1223, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1243, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1263, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:850, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1283, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1303, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1323, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:362, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1936, y:810, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1343, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1363, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1383, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:762, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1916, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:962, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1916, y:1403, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1916, y:1423, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:502, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:562, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:2022, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:902, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:670, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:2, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:362, y:1962, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:782, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:690, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:750, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:710, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:730, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:182, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:750, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:770, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:790, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -789765,32 +789776,34 @@ momentsKeystore: [
 		{ x:1936, y:870, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:890, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:910, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:982, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:102, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1875, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1907, y:1543, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1150, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1915, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:930, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:950, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1642, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1875, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1935, y:1490, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:970, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1230, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:990, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:1887, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1010, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1542, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:242, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:142, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:1030, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1042, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1262, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1936, y:1190, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1050, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1662, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:1070, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1330, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1330, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1410, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1895, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1090, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1382, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1895, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1936, y:1290, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1110, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1842, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:1130, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1622, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:1150, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1170, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1875, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1190, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1210, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1230, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -789798,103 +789811,102 @@ momentsKeystore: [
 		{ x:1936, y:1270, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1290, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1310, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1862, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1936, y:1330, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1350, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1370, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1390, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1895, y:1483, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1875, y:1503, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1875, y:1463, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1895, y:1463, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1410, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1936, y:1430, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:2022, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1875, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1462, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1895, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1242, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1875, y:1463, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1443, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1895, y:1463, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1875, y:1483, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1450, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1062, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:42, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1895, y:1483, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1875, y:1503, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1935, y:1490, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1887, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1463, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1895, y:1503, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1867, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1875, y:1523, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1470, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1302, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1867, y:1583, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1867, y:1543, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1895, y:1523, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1282, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1895, y:1523, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1483, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1867, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1887, y:1543, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:382, y:1162, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1402, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1522, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1882, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:382, y:1222, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1907, y:1543, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1490, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1867, y:1583, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:122, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1907, y:1543, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1887, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1875, y:1603, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1503, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1122, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1907, y:1563, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1623, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1895, y:1583, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1510, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1523, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1002, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1884, y:1623, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1915, y:1583, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:322, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1935, y:1530, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1881, y:1803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1502, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1884, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1603, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1904, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1884, y:1823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1884, y:1823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1550, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1603, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:582, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:802, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1904, y:1623, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1935, y:1570, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1904, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1623, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1522, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
+		{ x:1881, y:1803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1643, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1921, y:1783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1864, y:1863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1921, y:1783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1663, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1924, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1683, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1262, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1904, y:1703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1861, y:1783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:422, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:862, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:1202, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:402, y:1242, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1884, y:1763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1703, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:722, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1861, y:1803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1881, y:1783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
+		{ x:1864, y:1863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1723, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1904, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1861, y:1823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -789903,15 +789915,12 @@ momentsKeystore: [
 		{ x:1924, y:1743, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1843, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1921, y:1763, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1282, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1901, y:1803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1864, y:1863, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1884, y:1823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1921, y:1783, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1875, y:1883, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:1382, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1904, y:1823, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
-		{ x:402, y:782, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1875, y:1903, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1895, y:1843, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
 		{ x:1924, y:1803, w:16, h:16, XOffset:0, YOffset:0, CropWidth:16, CropHeight:16, ow:16, oh:16, tp:20},
@@ -798293,9 +798302,6 @@ momentsKeystore: [
 		{ x:1023, y:485, w:16, h:15, XOffset:0, YOffset:9, CropWidth:16, CropHeight:15, ow:16, oh:25, tp:21},
 		{ x:1023, y:466, w:16, h:15, XOffset:0, YOffset:9, CropWidth:16, CropHeight:15, ow:16, oh:25, tp:21},
 		{ x:1023, y:485, w:16, h:15, XOffset:0, YOffset:9, CropWidth:16, CropHeight:15, ow:16, oh:25, tp:21},
-		{ x:1082, y:947, w:15, h:16, XOffset:1, YOffset:0, CropWidth:15, CropHeight:16, ow:16, oh:16, tp:21},
-		{ x:1081, y:1186, w:16, h:15, XOffset:0, YOffset:1, CropWidth:16, CropHeight:15, ow:16, oh:16, tp:21},
-		{ x:1080, y:1325, w:16, h:15, XOffset:0, YOffset:1, CropWidth:16, CropHeight:15, ow:16, oh:16, tp:21},
 		{ x:1119, y:1702, w:15, h:16, XOffset:1, YOffset:0, CropWidth:15, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1138, y:1661, w:15, h:16, XOffset:0, YOffset:0, CropWidth:15, CropHeight:16, ow:16, oh:16, tp:21},
 		{ x:1023, y:599, w:16, h:15, XOffset:0, YOffset:1, CropWidth:16, CropHeight:15, ow:16, oh:16, tp:21},
@@ -799817,8 +799823,6 @@ momentsKeystore: [
 		{ x:1281, y:605, w:15, h:15, XOffset:0, YOffset:0, CropWidth:15, CropHeight:15, ow:15, oh:15, tp:21},
 		{ x:1281, y:643, w:15, h:15, XOffset:5, YOffset:4, CropWidth:15, CropHeight:15, ow:24, oh:24, tp:21},
 		{ x:1281, y:624, w:15, h:15, XOffset:4, YOffset:4, CropWidth:15, CropHeight:15, ow:24, oh:24, tp:21},
-		{ x:1280, y:814, w:15, h:15, XOffset:0, YOffset:0, CropWidth:15, CropHeight:15, ow:16, oh:16, tp:21},
-		{ x:1279, y:852, w:15, h:15, XOffset:1, YOffset:0, CropWidth:15, CropHeight:15, ow:16, oh:16, tp:21},
 		{ x:919, y:1530, w:25, h:9, XOffset:2, YOffset:1, CropWidth:25, CropHeight:9, ow:29, oh:11, tp:14},
 		{ x:1964, y:219, w:25, h:9, XOffset:2, YOffset:1, CropWidth:25, CropHeight:9, ow:29, oh:11, tp:17},
 		{ x:1216, y:2037, w:25, h:9, XOffset:2, YOffset:1, CropWidth:25, CropHeight:9, ow:29, oh:11, tp:18},
@@ -800882,10 +800886,6 @@ momentsKeystore: [
 		{ x:1416, y:786, w:15, h:14, XOffset:0, YOffset:1, CropWidth:15, CropHeight:14, ow:15, oh:15, tp:21},
 		{ x:347, y:1754, w:14, h:15, XOffset:2, YOffset:1, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:16},
 		{ x:1133, y:1848, w:14, h:15, XOffset:3, YOffset:3, CropWidth:14, CropHeight:15, ow:20, oh:20, tp:18},
-		{ x:1412, y:1143, w:14, h:15, XOffset:2, YOffset:0, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:21},
-		{ x:1412, y:1162, w:14, h:15, XOffset:0, YOffset:0, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:21},
-		{ x:1412, y:1181, w:15, h:14, XOffset:1, YOffset:0, CropWidth:15, CropHeight:14, ow:16, oh:16, tp:21},
-		{ x:1412, y:1199, w:15, h:14, XOffset:0, YOffset:0, CropWidth:15, CropHeight:14, ow:16, oh:16, tp:21},
 		{ x:361, y:401, w:14, h:15, XOffset:2, YOffset:0, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:18},
 		{ x:1954, y:1154, w:14, h:15, XOffset:0, YOffset:0, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:19},
 		{ x:937, y:89, w:14, h:15, XOffset:2, YOffset:0, CropWidth:14, CropHeight:15, ow:16, oh:16, tp:20},
@@ -804540,7 +804540,7 @@ momentsKeystore: [
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797023552", "SMM_WE_texture_1.png?v=1797023552", "SMM_WE_texture_2.png?v=1797023552", "SMM_WE_texture_3.png?v=1797023552", "SMM_WE_texture_4.png?v=1797023552", "SMM_WE_texture_5.png?v=1797023552", "SMM_WE_texture_6.png?v=1797023552", "SMM_WE_texture_7.png?v=1797023552", "SMM_WE_texture_8.png?v=1797023552", "SMM_WE_texture_9.png?v=1797023552", "SMM_WE_texture_10.png?v=1797023552", "SMM_WE_texture_11.png?v=1797023552", "SMM_WE_texture_12.png?v=1797023552", "SMM_WE_texture_13.png?v=1797023552", "SMM_WE_texture_14.png?v=1797023552", "SMM_WE_texture_15.png?v=1797023552", "SMM_WE_texture_16.png?v=1797023552", "SMM_WE_texture_17.png?v=1797023552", "SMM_WE_texture_18.png?v=1797023552", "SMM_WE_texture_19.png?v=1797023552", "SMM_WE_texture_20.png?v=1797023552", "SMM_WE_texture_21.png?v=1797023552"],
+	Textures: ["SMM_WE_texture_0.png?v=1797065979", "SMM_WE_texture_1.png?v=1797065979", "SMM_WE_texture_2.png?v=1797065979", "SMM_WE_texture_3.png?v=1797065979", "SMM_WE_texture_4.png?v=1797065979", "SMM_WE_texture_5.png?v=1797065979", "SMM_WE_texture_6.png?v=1797065979", "SMM_WE_texture_7.png?v=1797065979", "SMM_WE_texture_8.png?v=1797065979", "SMM_WE_texture_9.png?v=1797065979", "SMM_WE_texture_10.png?v=1797065979", "SMM_WE_texture_11.png?v=1797065979", "SMM_WE_texture_12.png?v=1797065979", "SMM_WE_texture_13.png?v=1797065979", "SMM_WE_texture_14.png?v=1797065979", "SMM_WE_texture_15.png?v=1797065979", "SMM_WE_texture_16.png?v=1797065979", "SMM_WE_texture_17.png?v=1797065979", "SMM_WE_texture_18.png?v=1797065979", "SMM_WE_texture_19.png?v=1797065979", "SMM_WE_texture_20.png?v=1797065979", "SMM_WE_texture_21.png?v=1797065979"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -804639,7 +804639,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797023551
+		tm : 1797065978
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -886134,13 +886134,21 @@ return (yyGetBool(yyfnotequal(yyInst(_inst,_other,argument0).gmlid_object,YYASSE
 // 	if (_quiero == global.e3dw_activo) exit 
 // 	var _l = estilo_3dw_lista() 
 // 	var _n = array_length(_l) 
-// 	// La primera vez se guardan los originales 
+// 	// La primera vez se guardan los originales. sprite_duplicate copia cada fotograma a un canvas 
+// 	// nuevo (con 316 sprites y fondos grandes congelaba el móvil), así que se duplica un sprite 
+// 	// diminuto para tener el hueco y sprite_assign le pasa el original, que solo copia referencias 
 // 	if (array_length(global.e3dw_copias) == 0) 
 // 	{ 
 // 		for (var i = 0; i < _n; i++) 
 // 		{ 
 // 			var _s0 = asset_get_index(_l[i]) 
-// 			global.e3dw_copias[i] = (_s0 >= 0) ? sprite_duplicate(_s0) : -1 
+// 			var _c = -1 
+// 			if (_s0 >= 0) 
+// 			{ 
+// 				_c = sprite_duplicate(spr_firemaker) 
+// 				sprite_assign(_c, _s0) 
+// 			} 
+// 			global.e3dw_copias[i] = _c 
 // 		} 
 // 	} 
 // 	for (var i = 0; i < _n; i++) 
@@ -886280,8 +886288,15 @@ var gml_n = array_length( gml_l );
 if ( yyfequal(array_length( global.gmle3dw_copias ),0)) {{
 var gmli = 0 ; for (; yyfless(gmli,gml_n) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
 var gml_s0 = asset_get_index( gml_l[__yy_gml_array_check_index(gmli, gml_l)] );
+var gml_c = (-1);
+if ( yyfgreaterequal(gml_s0,0)) {{
+gml_c=sprite_duplicate( YYASSET_REF(0x01000383) );
+sprite_assign( gml_c, gml_s0 );
+}
+;}
+;
 global.gmle3dw_copias = __yy_gml_array_check( global.gmle3dw_copias, 804679335 );
-global.gmle3dw_copias[__yy_gml_array_check_index_set(gmli)]=( yyfgreaterequal(gml_s0,0) ? sprite_duplicate( gml_s0 ) : (-1));
+global.gmle3dw_copias[__yy_gml_array_check_index_set(gmli)]=gml_c;
 }
 };
 }
@@ -1118712,7 +1118727,7 @@ var __yy__v10933 = GetWithArray(YYASSET_REF(0x000000C9) );
 for( var __yy__v10934 in __yy__v10933 ) {
  if (!__yy__v10933.hasOwnProperty(__yy__v10934)) continue;
  var __yy__v10935 = __yy__v10933[__yy__v10934];
-if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3468 );
+if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3469 );
 gml_c[__yy_gml_array_check_index_set(__yy__v10935.gmlvalue)]=__yy__v10935.id;}
 ;}
 }
@@ -1121646,7 +1121661,7 @@ _inst.image_speed=0.5;
 // global.levelmusic = snd_gameover
 // global.drez = "2559F35097-2021"
 // global.ctor = "2026 | SMMWE WEB" // 
-// global.ver = "V1.4.0"   // versión de la web (la del último release)
+// global.ver = "V1.4.1"   // versión de la web (la del último release)
 // global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 // online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 // admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
@@ -1121840,7 +1121855,7 @@ global.gmlfont_google=font_add( "fontcjk.ttf", 12, 0, 0, 32, 128 );
 global.gmllevelmusic=YYASSET_REF(0x0200007C);
 global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
-global.gmlver="V1.4.0";
+global.gmlver="V1.4.1";
 global.gmldescver=yyfplus(yyfplus("Build ver. 3.5.1 Web ",__yy_gml_errCheck(global.gmlver))," - 07122026");
 _inst.gmlonline_ping_id=(-1);
 _inst.gmladmin_msgs=(__yy_gml_array_create([]));
