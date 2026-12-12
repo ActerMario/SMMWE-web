@@ -132,6 +132,51 @@ function rampa_reajustar() {
 	else if (sprite_get_number(sprite_index) >= RAMPA_FRAMES && image_index >= rampa_base(sprite_index))
 		image_index = scr_auto_tile_en(x, y, object_index)
 	rampa_calc_ov(image_index)
+	rampa_dec_ajustar(image_index)
+}
+
+// Ángulo de la rampa de suelo del fotograma _f de esta instancia: 45 "/", -45 "\", 0 si no lo es
+function rampa_angulo(_f) {
+	if (!rampa_mia() || sprite_get_number(sprite_index) < RAMPA_FRAMES) return 0
+	var _k = round(_f) - rampa_base(sprite_index)
+	if (_k == 0 || _k == 4) return 45
+	if (_k == 1 || _k == 5) return -45
+	return 0
+}
+
+// Las decoraciones (flores, hierba...) de encima de la casilla (obj_ground con fotograma _f) se
+// inclinan y se pegan a la rampa; la ancha (obj_decoracion_4) no cabe en una rampa y se quita
+function rampa_dec_ajustar(_f) {
+	var _a = rampa_angulo(_f)
+	var _cx = x, _cy = y
+	with (obj_decoracion_parent)
+	{
+		if (object_index == obj_decoracion_4)
+		{
+			if (_a != 0 && bbox_right >= _cx + 1 && bbox_left <= _cx + 14 && bbox_bottom >= _cy - 15 && bbox_top <= _cy - 1)
+				instance_destroy()
+		}
+		else if (x == _cx && y == _cy - 16)
+			rampa_dec_poner(_a)
+	}
+}
+
+// En la decoración: dibujarla girada _a grados con la base sobre la rampa de la casilla de debajo
+// (el centro de la base, (8, 16) del sprite, va a la mitad de la cuesta, un píxel hundido)
+function rampa_dec_poner(_a) {
+	dec_ang = _a
+	dec_dx = 0
+	dec_dy = 0
+	if (_a == 45)
+	{
+		dec_dx = 8 - 24 * 0.7071
+		dec_dy = 25 - 8 * 0.7071
+	}
+	else if (_a == -45)
+	{
+		dec_dx = 8 + 8 * 0.7071
+		dec_dy = 25 - 24 * 0.7071
+	}
 }
 
 // ---------------------------------------------------------------------------------------------

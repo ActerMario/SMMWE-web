@@ -4,7 +4,11 @@
 function scr_auto_tile() //gml_Script_scr_auto_tile
 {
     var _f = scr_auto_tile_en(x, y, object_index)
-    if (object_index == obj_ground) rampa_calc_ov(_f)
+    if (object_index == obj_ground)
+    {
+        rampa_calc_ov(_f)
+        rampa_dec_ajustar(_f)
+    }
     return _f
 }
 
