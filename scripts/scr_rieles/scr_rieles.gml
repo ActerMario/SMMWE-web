@@ -81,7 +81,8 @@ function riel_dibujar(_m) {
 	var _v = riel_vecinos(_m, _cx, _cy)
 	var _n = array_length(_v)
 	if (_n == 0) draw_sprite(_s, 24, _px, _py)
-	else if (_n == 1) draw_sprite(_s, riel_dir(_v[0][0], _v[0][1]), _px, _py)
+	// Extremo: con barrera, sin el cuadradito (la bola va en su sitio): solo el tramo que llega
+	else if (_n == 1) draw_sprite(_s, ((riel_compuerta_de(id) > 0) ? 8 : 0) + riel_dir(_v[0][0], _v[0][1]), _px, _py)
 	else
 	{
 		var _recto = (_n == 2 && _v[0][0] == -_v[1][0] && _v[0][1] == -_v[1][1])
@@ -145,51 +146,71 @@ function riel_filtrar_dy(_v, _signo) {
 }
 
 // Barrera: activa, bola de su color con aro blanco; desactivada, aro de su color hueco. En los
-// desvíos (roja/azul) unas flechas en esquina señalan las salidas de arriba y de abajo: la que
-// toca, brillante; la otra, apagada
+// desvíos (roja/azul), solo jugando (en el editor no), unas flechas en esquina con dos puntitos
+// desde la bola señalan por dónde sigue: la que toca, brillante; la otra, apagada (activa = la de
+// arriba, desactivada = la de abajo). En el extremo izquierdo o derecho de un raíl salen dos
+// esquinas en diagonal hacia fuera (arriba y abajo); en el extremo de arriba o de abajo, una sola
+// flecha hacia arriba o hacia abajo; en medio del raíl, las salidas de arriba y de abajo que tenga
+function riel_salidas_desvio(_v) {
+	var _arr = [], _aba = []
+	if (array_length(_v) == 1)
+	{
+		var _ox = -_v[0][0], _oy = -_v[0][1]
+		if (_oy == 0) { _arr = [[_ox, -1]]; _aba = [[_ox, 1]] }
+		else if (_ox == 0) { if (_oy < 0) _arr = [[0, -1]]; else _aba = [[0, 1]] }
+		else if (_oy < 0) _arr = [[_ox, _oy]]
+		else _aba = [[_ox, _oy]]
+	}
+	else
+	{
+		_arr = riel_filtrar_dy(_v, -1)
+		_aba = riel_filtrar_dy(_v, 1)
+	}
+	return [_arr, _aba]
+}
+
 function riel_dibujar_compuerta(_c, _x, _y, _activa, _v) {
 	var _col = riel_color(_c)
 	var _cx = _x - 0.5, _cy = _y - 0.5
-	if (_c <= 2 && array_length(_v) > 0)
+	var _jugando = instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0
+	if (_c <= 2 && array_length(_v) > 0 && _jugando)
 	{
+		var _sal = riel_salidas_desvio(_v)
 		for (var _k = 0; _k < 2; _k++)
 		{
-			var _lista = riel_filtrar_dy(_v, (_k == 0) ? -1 : 1)
+			var _lista = _sal[_k]
 			var _al = ((_k == 0) == _activa) ? 1 : 0.35
 			draw_set_alpha(_al)
 			for (var _i = 0; _i < array_length(_lista); _i++)
 			{
 				var _dx = _lista[_i][0], _dy = _lista[_i][1]
+				// Punta en la esquina de la casilla (un poco por fuera) y dos puntitos hasta ella
 				var _px = _cx + _dx * 13, _py = _cy + _dy * 13
-				if (_dx != 0)
+				draw_circle_colour(_cx + _dx * 6.5, _cy + _dy * 6.5, 1, _col, _col, false)
+				draw_circle_colour(_cx + _dx * 9.5, _cy + _dy * 9.5, 1, _col, _col, false)
+				if (_dx != 0 && _dy != 0)
 				{
 					// Esquina en L que apunta hacia fuera en diagonal
 					draw_line_width_colour(_px, _py, _px - _dx * 5, _py, 2, _col, _col)
 					draw_line_width_colour(_px, _py, _px, _py - _dy * 5, 2, _col, _col)
 				}
-				else
+				else if (_dx == 0)
 				{
 					draw_line_width_colour(_px, _py, _px - 4, _py - _dy * 4, 2, _col, _col)
 					draw_line_width_colour(_px, _py, _px + 4, _py - _dy * 4, 2, _col, _col)
+				}
+				else
+				{
+					draw_line_width_colour(_px, _py, _px - _dx * 4, _py - 4, 2, _col, _col)
+					draw_line_width_colour(_px, _py, _px - _dx * 4, _py + 4, 2, _col, _col)
 				}
 			}
 			draw_set_alpha(1)
 		}
 	}
-	if (_activa)
-	{
-		draw_circle_colour(_cx, _cy, 7, c_black, c_black, false)
-		draw_circle_colour(_cx, _cy, 6, c_white, c_white, false)
-		draw_circle_colour(_cx, _cy, 4.5, _col, _col, false)
-		draw_circle_colour(_cx - 1.5, _cy - 1.5, 1.2, c_white, c_white, false)
-	}
-	else
-	{
-		draw_circle_colour(_cx, _cy, 7, c_black, c_black, false)
-		draw_circle_colour(_cx, _cy, 6, _col, _col, false)
-		draw_circle_colour(_cx, _cy, 4, c_white, c_white, false)
-		draw_circle_colour(_cx, _cy, 2.2, _col, _col, false)
-	}
+	// Bola pixelada de 9x9 (spr_riel_bola, tools/crear_riel_bola.py): un dibujo por estilo
+	var _est = clamp(global.apariencia, 0, 3)
+	draw_sprite(spr_riel_bola, _est * 8 + (clamp(_c, 1, 4) - 1) * 2 + (_activa ? 1 : 0), round(_x), round(_y))
 }
 
 // ---------- Editor: pintar ----------
