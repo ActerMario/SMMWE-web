@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797080767"]
+		jsFiles:["tph_web_import.js?v=1797081548"]
 ,		initfuncs:[]
 }
 ],
@@ -919138,7 +919138,7 @@ momentsKeystore: [
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797080767", "SMM_WE_texture_1.png?v=1797080767", "SMM_WE_texture_2.png?v=1797080767", "SMM_WE_texture_3.png?v=1797080767", "SMM_WE_texture_4.png?v=1797080767", "SMM_WE_texture_5.png?v=1797080767", "SMM_WE_texture_6.png?v=1797080767", "SMM_WE_texture_7.png?v=1797080767", "SMM_WE_texture_8.png?v=1797080767", "SMM_WE_texture_9.png?v=1797080767", "SMM_WE_texture_10.png?v=1797080767", "SMM_WE_texture_11.png?v=1797080767", "SMM_WE_texture_12.png?v=1797080767", "SMM_WE_texture_13.png?v=1797080767", "SMM_WE_texture_14.png?v=1797080767", "SMM_WE_texture_15.png?v=1797080767", "SMM_WE_texture_16.png?v=1797080767", "SMM_WE_texture_17.png?v=1797080767", "SMM_WE_texture_18.png?v=1797080767", "SMM_WE_texture_19.png?v=1797080767", "SMM_WE_texture_20.png?v=1797080767", "SMM_WE_texture_21.png?v=1797080767", "SMM_WE_texture_22.png?v=1797080767", "SMM_WE_texture_23.png?v=1797080767"],
+	Textures: ["SMM_WE_texture_0.png?v=1797081548", "SMM_WE_texture_1.png?v=1797081548", "SMM_WE_texture_2.png?v=1797081548", "SMM_WE_texture_3.png?v=1797081548", "SMM_WE_texture_4.png?v=1797081548", "SMM_WE_texture_5.png?v=1797081548", "SMM_WE_texture_6.png?v=1797081548", "SMM_WE_texture_7.png?v=1797081548", "SMM_WE_texture_8.png?v=1797081548", "SMM_WE_texture_9.png?v=1797081548", "SMM_WE_texture_10.png?v=1797081548", "SMM_WE_texture_11.png?v=1797081548", "SMM_WE_texture_12.png?v=1797081548", "SMM_WE_texture_13.png?v=1797081548", "SMM_WE_texture_14.png?v=1797081548", "SMM_WE_texture_15.png?v=1797081548", "SMM_WE_texture_16.png?v=1797081548", "SMM_WE_texture_17.png?v=1797081548", "SMM_WE_texture_18.png?v=1797081548", "SMM_WE_texture_19.png?v=1797081548", "SMM_WE_texture_20.png?v=1797081548", "SMM_WE_texture_21.png?v=1797081548", "SMM_WE_texture_22.png?v=1797081548", "SMM_WE_texture_23.png?v=1797081548"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -919241,7 +919241,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797080766
+		tm : 1797081547
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -1001358,23 +1001358,24 @@ return (__yy_gml_array_create(["spr_NSMBU_mario_arcon_acrouch","spr_NSMBU_mario_
 // // al tocar un sonido con 3D World activo suena su s3dw_*, y al preguntar o parar el original
 // // también cuenta el s3dw_*, para que el resto del código siga funcionando igual.
 // 
-// /// Índice del s3dw_ de un sonido (o -1). Se calcula una vez.
+// /// El s3dw_ de un sonido (o -1). Se busca por el nombre: en las versiones nativas los sonidos son
+// /// referencias (no números, is_real da false), así que no sirve un array por índice. Se guarda en
+// /// un struct por nombre para no buscarlo cada vez.
 // function snd3dw_de(_s) {
-// 	if (!variable_global_exists("snd3dw_mapa"))
+// 	if (os_browser != browser_not_a_browser) return -1
+// 	if (!variable_global_exists("snd3dw_cache")) global.snd3dw_cache = {}
+// 	if (is_undefined(_s) || is_string(_s) || is_struct(_s) || is_array(_s)) return -1
+// 	if (!audio_exists(_s)) return -1
+// 	var _nm = audio_get_name(_s)
+// 	if (!is_string(_nm) || _nm == "") return -1
+// 	var _t = global.snd3dw_cache[$ _nm]
+// 	if (is_undefined(_t))
 // 	{
-// 		global.snd3dw_mapa = [];
-// 		if (os_browser == browser_not_a_browser)
-// 		{
-// 			var i = 0;
-// 			while (audio_exists(i))
-// 			{
-// 				global.snd3dw_mapa[i] = asset_get_index("s3dw_" + audio_get_name(i));
-// 				i++;
-// 			}
-// 		}
+// 		_t = asset_get_index("s3dw_" + _nm)
+// 		global.snd3dw_cache[$ _nm] = _t
+// 		if (_t != -1) show_debug_message("snd3dw: " + _nm + " -> s3dw_" + _nm)
 // 	}
-// 	if (!is_real(_s) || _s < 0 || _s >= array_length(global.snd3dw_mapa)) return -1;
-// 	return global.snd3dw_mapa[_s];
+// 	return _t
 // }
 // 
 // function snd3dw_activo() {
@@ -1001385,7 +1001386,7 @@ return (__yy_gml_array_create(["spr_NSMBU_mario_arcon_acrouch","spr_NSMBU_mario_
 // 	if (snd3dw_activo())
 // 	{
 // 		var _t = snd3dw_de(_s);
-// 		if (_t >= 0) _s = _t;
+// 		if (_t != -1) _s = _t;
 // 	}
 // 	return audio_play_sound(_s, _prio, _loop, _gain, _off, _pitch);
 // }
@@ -1001393,25 +1001394,25 @@ return (__yy_gml_array_create(["spr_NSMBU_mario_arcon_acrouch","spr_NSMBU_mario_
 // function snd3dw_playing(_s) {
 // 	if (audio_is_playing(_s)) return true;
 // 	var _t = snd3dw_de(_s);
-// 	return (_t >= 0 && audio_is_playing(_t));
+// 	return (_t != -1 && audio_is_playing(_t));
 // }
 // 
 // function snd3dw_stop(_s) {
 // 	audio_stop_sound(_s);
 // 	var _t = snd3dw_de(_s);
-// 	if (_t >= 0) audio_stop_sound(_t);
+// 	if (_t != -1) audio_stop_sound(_t);
 // }
 // 
 // function snd3dw_pause(_s) {
 // 	audio_pause_sound(_s);
 // 	var _t = snd3dw_de(_s);
-// 	if (_t >= 0) audio_pause_sound(_t);
+// 	if (_t != -1) audio_pause_sound(_t);
 // }
 // 
 // function snd3dw_resume(_s) {
 // 	audio_resume_sound(_s);
 // 	var _t = snd3dw_de(_s);
-// 	if (_t >= 0) audio_resume_sound(_t);
+// 	if (_t != -1) audio_resume_sound(_t);
 // }
 // 
 function gml_GlobalScript_scr_snd3dw( _inst, _other ){
@@ -1001425,26 +1001426,27 @@ function gml_GlobalScript_scr_snd3dw( _inst, _other ){
 }
 function gml_Script_snd3dw_de( _inst, _other, argument0){ 
 {
-if ( !yyGetBool(variable_global_exists( "snd3dw_mapa" ))) {{
-global.gmlsnd3dw_mapa=(__yy_gml_array_create([]));
-if ( yyfequal(g_pBuiltIn.get_os_browser(),(-1))) {{
-var gmli = 0;
-while ( yyGetBool(audio_exists( gmli ))) {{
-global.gmlsnd3dw_mapa = __yy_gml_array_check( global.gmlsnd3dw_mapa, 1970210009 );
-global.gmlsnd3dw_mapa[__yy_gml_array_check_index_set(gmli)]=asset_get_index( yyfplus("s3dw_",__yy_gml_errCheck(audio_get_name( gmli ))) );
-gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli);
-}
-}
+if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {return (-1);}
+;
+if ( !yyGetBool(variable_global_exists( "snd3dw_cache" ))) {global.gmlsnd3dw_cache=__yy_gml_object_create( _inst, __yy_gml_blank_constructor);}
+;
+if ( (yyGetBool(is_undefined( argument0 ))) || (yyGetBool(is_string( argument0 ))) || (yyGetBool(is_struct( argument0 ))) || (yyGetBool(is_array( argument0 )))) {return (-1);}
+;
+if ( !yyGetBool(audio_exists( argument0 ))) {return (-1);}
+;
+var gml_nm = audio_get_name( argument0 );
+if ( (yyGetBool(!yyGetBool(is_string( gml_nm )))) || (yyGetBool(yyfequal(gml_nm,"")))) {return (-1);}
+;
+var gml_t = variable_struct_get( global.gmlsnd3dw_cache, gml_nm );
+if ( yyGetBool(is_undefined( gml_t ))) {{
+gml_t=asset_get_index( yyfplus("s3dw_",__yy_gml_errCheck(gml_nm)) );
+variable_struct_set( global.gmlsnd3dw_cache, gml_nm, gml_t );
+if ( yyfnotequal(gml_t,(-1))) {show_debug_message( yyfplus(yyfplus(yyfplus("snd3dw: ",__yy_gml_errCheck(gml_nm))," -> s3dw_"),__yy_gml_errCheck(gml_nm)) );}
 ;
 }
 ;}
 ;
-}
-;}
-;
-if ( (yyGetBool(!yyGetBool(is_real( argument0 )))) || (yyGetBool(yyfless(argument0,0))) || (yyGetBool(yyfgreaterequal(argument0,array_length( global.gmlsnd3dw_mapa ))))) {return (-1);}
-;
-return global.gmlsnd3dw_mapa[__yy_gml_array_check_index(argument0, global.gmlsnd3dw_mapa)];
+return gml_t;
 }
 }
 
@@ -1001466,7 +1001468,7 @@ if ( yyfequal(argument5,g_pBuiltIn.undefined)) {argument5=1;}
 {
 if ( yyGetBool(gml_Script_snd3dw_activo( _inst , _other  ))) {{
 var gml_t = gml_Script_snd3dw_de( _inst , _other , argument0 );
-if ( yyfgreaterequal(gml_t,0)) {argument0=gml_t;}
+if ( yyfnotequal(gml_t,(-1))) {argument0=gml_t;}
 ;
 }
 ;}
@@ -1001480,7 +1001482,7 @@ function gml_Script_snd3dw_playing( _inst, _other, argument0){
 if ( yyGetBool(audio_is_playing( argument0 ))) {return true;}
 ;
 var gml_t = gml_Script_snd3dw_de( _inst , _other , argument0 );
-return (yyGetBool(yyfgreaterequal(gml_t,0))) && (yyGetBool(audio_is_playing( gml_t )));
+return (yyGetBool(yyfnotequal(gml_t,(-1)))) && (yyGetBool(audio_is_playing( gml_t )));
 }
 }
 
@@ -1001488,7 +1001490,7 @@ function gml_Script_snd3dw_stop( _inst, _other, argument0){
 {
 audio_stop_sound( argument0 );
 var gml_t = gml_Script_snd3dw_de( _inst , _other , argument0 );
-if ( yyfgreaterequal(gml_t,0)) {audio_stop_sound( gml_t );}
+if ( yyfnotequal(gml_t,(-1))) {audio_stop_sound( gml_t );}
 ;
 }
 }
@@ -1001497,7 +1001499,7 @@ function gml_Script_snd3dw_pause( _inst, _other, argument0){
 {
 audio_pause_sound( argument0 );
 var gml_t = gml_Script_snd3dw_de( _inst , _other , argument0 );
-if ( yyfgreaterequal(gml_t,0)) {audio_pause_sound( gml_t );}
+if ( yyfnotequal(gml_t,(-1))) {audio_pause_sound( gml_t );}
 ;
 }
 }
@@ -1001506,7 +1001508,7 @@ function gml_Script_snd3dw_resume( _inst, _other, argument0){
 {
 audio_resume_sound( argument0 );
 var gml_t = gml_Script_snd3dw_de( _inst , _other , argument0 );
-if ( yyfgreaterequal(gml_t,0)) {audio_resume_sound( gml_t );}
+if ( yyfnotequal(gml_t,(-1))) {audio_resume_sound( gml_t );}
 ;
 }
 }
@@ -1002684,11 +1002686,11 @@ return gml_m;
 }
 }
 
-function gml_Script____struct___19_40_mj_muerte_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___20_40_mj_muerte_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___19@mj_muerte@scr_multijugador"; }
-if (gml_Script____struct___19_40_mj_muerte_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___19_40_mj_muerte_40_scr_multijugador.prototype.__type = "gml_Script____struct___19@mj_muerte@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___19_40_mj_muerte_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___20@mj_muerte@scr_multijugador"; }
+if (gml_Script____struct___20_40_mj_muerte_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___20_40_mj_muerte_40_scr_multijugador.prototype.__type = "gml_Script____struct___20@mj_muerte@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___20_40_mj_muerte_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmls=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1002738,7 +1002740,7 @@ yyInst(_inst,_other,YYASSET_REF(0x00000311)).gmlresp_t[__yy_gml_array_check_inde
 ;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000311) ))) {{
 var gml_n = yyfequal(global.gmlapariencia,3);
-array_push( yyInst(_inst,_other,YYASSET_REF(0x00000311)).gmlmuertes, __yy_gml_object_create( _inst, (global.gml___struct___19 = __yy_method( _inst, gml_Script____struct___19_40_mj_muerte_40_scr_multijugador)),gml_Script_scr_mariodead( _inst , _other  ),_inst.x,_inst.y,( yyGetBool(gml_n) ? 1 : 0),( yyGetBool(gml_n) ? 40 : 30),gml_n) );
+array_push( yyInst(_inst,_other,YYASSET_REF(0x00000311)).gmlmuertes, __yy_gml_object_create( _inst, (global.gml___struct___20 = __yy_method( _inst, gml_Script____struct___20_40_mj_muerte_40_scr_multijugador)),gml_Script_scr_mariodead( _inst , _other  ),_inst.x,_inst.y,( yyGetBool(gml_n) ? 1 : 0),( yyGetBool(gml_n) ? 40 : 30),gml_n) );
 if ( yyGetBool(gml_n)) {gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_NSMBU_snd_dead( _inst , _other , global.gmldead_type ), 0, false );}
  else {gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_dead( _inst , _other  ), 1, false );};
 }
@@ -1002749,11 +1002751,11 @@ return true;
 }
 }
 
-function gml_Script____struct___20_40_mj_empezar_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___21_40_mj_empezar_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___20@mj_empezar@scr_multijugador"; }
-if (gml_Script____struct___20_40_mj_empezar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___20_40_mj_empezar_40_scr_multijugador.prototype.__type = "gml_Script____struct___20@mj_empezar@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___20_40_mj_empezar_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___21@mj_empezar@scr_multijugador"; }
+if (gml_Script____struct___21_40_mj_empezar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___21_40_mj_empezar_40_scr_multijugador.prototype.__type = "gml_Script____struct___21@mj_empezar@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___21_40_mj_empezar_40_scr_multijugador.prototype);
 {
 _inst.gmlc=0;
 _inst.gmlp=0;
@@ -1002766,7 +1002768,7 @@ function gml_Script_mj_empezar( _inst, _other, argument0){
 global.gmlmj_jug=argument0;
 global.gmlmj_in=(__yy_gml_array_create([]));
 var gmlj = 0 ; for (; yyfless(gmlj,array_length( argument0 )) ; gmlj = (gmlj instanceof Long ? gmlj.add(1) : ++gmlj)) {global.gmlmj_in = __yy_gml_array_check( global.gmlmj_in, 1047607608 );
-global.gmlmj_in[__yy_gml_array_check_index_set(gmlj)]=__yy_gml_object_create( _inst, (global.gml___struct___20 = __yy_method( _inst, gml_Script____struct___20_40_mj_empezar_40_scr_multijugador)))};
+global.gmlmj_in[__yy_gml_array_check_index_set(gmlj)]=__yy_gml_object_create( _inst, (global.gml___struct___21 = __yy_method( _inst, gml_Script____struct___21_40_mj_empezar_40_scr_multijugador)))};
 if ( !yyGetBool(global.gmlmj_activo)) {global.gmlmj_jugador_orig=global.gmljugador;}
 ;
 global.gmljugador=yyInst(_inst,_other,argument0[__yy_gml_array_check_index(0, argument0)]).gmlpj;
@@ -1002967,11 +1002969,11 @@ return yyfplus(__yy_gml_errCheck(string_replace( "https://smmwe-online.smmwe-onl
 }
 }
 
-function gml_Script____struct___21_40_mp_conectar_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___22_40_mp_conectar_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___21@mp_conectar@scr_multijugador"; }
-if (gml_Script____struct___21_40_mp_conectar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___21_40_mp_conectar_40_scr_multijugador.prototype.__type = "gml_Script____struct___21@mp_conectar@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___21_40_mp_conectar_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___22@mp_conectar@scr_multijugador"; }
+if (gml_Script____struct___22_40_mp_conectar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___22_40_mp_conectar_40_scr_multijugador.prototype.__type = "gml_Script____struct___22@mp_conectar@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___22_40_mp_conectar_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="yo";
@@ -1002986,7 +1002988,7 @@ function gml_Script_mp_conectar( _inst, _other){
 {
 if ( yyfequal(web_mp_estado(  ),0)) {{
 web_mp_conectar( gml_Script_mp_url( _inst , _other  ) );
-var gml_yo = __yy_gml_object_create( _inst, (global.gml___struct___21 = __yy_method( _inst, gml_Script____struct___21_40_mp_conectar_40_scr_multijugador)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador);
+var gml_yo = __yy_gml_object_create( _inst, (global.gml___struct___22 = __yy_method( _inst, gml_Script____struct___22_40_mp_conectar_40_scr_multijugador)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador);
 if ( yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {yyInst(_inst,_other,gml_yo).gmltoken=global.gmlonline_token;}
 ;
 global.gmlmp_pend=(__yy_gml_array_create([gml_yo]));
@@ -1003016,11 +1003018,11 @@ global.gmlmp_empezar=g_pBuiltIn.undefined;
 }
 }
 
-function gml_Script____struct___22_40_mp_procesar_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___23_40_mp_procesar_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___22@mp_procesar@scr_multijugador"; }
-if (gml_Script____struct___22_40_mp_procesar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___22_40_mp_procesar_40_scr_multijugador.prototype.__type = "gml_Script____struct___22@mp_procesar@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___22_40_mp_procesar_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___23@mp_procesar@scr_multijugador"; }
+if (gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype.__type = "gml_Script____struct___23@mp_procesar@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmln=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1003032,11 +1003034,11 @@ _inst.gmlt=$$args[__yy_gml_array_check_index(2+ (3), $$args)];
 }
 }
 
-function gml_Script____struct___23_40_mp_procesar_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___24_40_mp_procesar_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___23@mp_procesar@scr_multijugador"; }
-if (gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype.__type = "gml_Script____struct___23@mp_procesar@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___24@mp_procesar@scr_multijugador"; }
+if (gml_Script____struct___24_40_mp_procesar_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___24_40_mp_procesar_40_scr_multijugador.prototype.__type = "gml_Script____struct___24@mp_procesar@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___24_40_mp_procesar_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.x=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1003150,7 +1003152,7 @@ global.gmlmp_empezar=gml_m;
 break;
 }
 case 4: {
-array_push( global.gmlmp_chat, __yy_gml_object_create( _inst, (global.gml___struct___22 = __yy_method( _inst, gml_Script____struct___22_40_mp_procesar_40_scr_multijugador)),string( yyInst(_inst,_other,gml_m).gmln ),clamp( real( yyInst(_inst,_other,gml_m).gmlpj ), 0, 3 ),string( yyInst(_inst,_other,gml_m).x ),yyfdivide(__yy_gml_errCheck(get_timer(  )),1000)) );
+array_push( global.gmlmp_chat, __yy_gml_object_create( _inst, (global.gml___struct___23 = __yy_method( _inst, gml_Script____struct___23_40_mp_procesar_40_scr_multijugador)),string( yyInst(_inst,_other,gml_m).gmln ),clamp( real( yyInst(_inst,_other,gml_m).gmlpj ), 0, 3 ),string( yyInst(_inst,_other,gml_m).x ),yyfdivide(__yy_gml_errCheck(get_timer(  )),1000)) );
 if ( yyfgreater(array_length( global.gmlmp_chat ),6)) {array_delete( global.gmlmp_chat, 0, 1 );}
 ;
 break;
@@ -1003179,7 +1003181,7 @@ if ( (yyGetBool(yyfgreaterequal(gml_s,0))) && (yyGetBool(yyfless(gml_s,4)))) {{
 var gml_c = ( yyGetBool(variable_struct_exists( gml_m, "c" )) ? real( yyInst(_inst,_other,gml_m).gmlc ) : 0);
 var gml_v = global.gmled_cur[__yy_gml_array_check_index(gml_s, global.gmled_cur)];
 if ( yyGetBool(is_undefined( gml_v ))) {global.gmled_cur = __yy_gml_array_check( global.gmled_cur, 1809163331 );
-global.gmled_cur[__yy_gml_array_check_index_set(gml_s)]=__yy_gml_object_create( _inst, (global.gml___struct___23 = __yy_method( _inst, gml_Script____struct___23_40_mp_procesar_40_scr_multijugador)),real( yyInst(_inst,_other,gml_m).x ),real( yyInst(_inst,_other,gml_m).y ),real( yyInst(_inst,_other,gml_m).x ),real( yyInst(_inst,_other,gml_m).y ),gml_c,yyfdivide(__yy_gml_errCheck(get_timer(  )),1000));}
+global.gmled_cur[__yy_gml_array_check_index_set(gml_s)]=__yy_gml_object_create( _inst, (global.gml___struct___24 = __yy_method( _inst, gml_Script____struct___24_40_mp_procesar_40_scr_multijugador)),real( yyInst(_inst,_other,gml_m).x ),real( yyInst(_inst,_other,gml_m).y ),real( yyInst(_inst,_other,gml_m).x ),real( yyInst(_inst,_other,gml_m).y ),gml_c,yyfdivide(__yy_gml_errCheck(get_timer(  )),1000));}
  else {{
 yyInst(_inst,_other,gml_v).x=real( yyInst(_inst,_other,gml_m).x );
 yyInst(_inst,_other,gml_v).y=real( yyInst(_inst,_other,gml_m).y );
@@ -1003208,11 +1003210,11 @@ break;
 }
 }
 
-function gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___24@mp_jugadores@scr_multijugador"; }
-if (gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador.prototype.__type = "gml_Script____struct___24@mp_jugadores@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___25@mp_jugadores@scr_multijugador"; }
+if (gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador.prototype.__type = "gml_Script____struct___25@mp_jugadores@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlpad=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1003230,7 +1003232,7 @@ var gml_r = (__yy_gml_array_create([]));
 if ( yyGetBool(is_undefined( global.gmlmp_sala ))) {return gml_r;}
 ;
 var gml_j = yyInst(_inst,_other,global.gmlmp_sala).gmljugadores;
-var gmls = 0 ; for (; yyfless(gmls,array_length( gml_j )) ; gmls = (gmls instanceof Long ? gmls.add(1) : ++gmls)) {if ( (yyGetBool(!yyGetBool(is_undefined( gml_j[__yy_gml_array_check_index(gmls, gml_j)] )))) && (yyGetBool(is_struct( gml_j[__yy_gml_array_check_index(gmls, gml_j)] )))) {array_push( gml_r, __yy_gml_object_create( _inst, (global.gml___struct___24 = __yy_method( _inst, gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador)),( yyfequal(gmls,yyInst(_inst,_other,global.gmlmp_sala).gmlyo) ? 98 : (-1)),yyInst(_inst,_other,gml_j[__yy_gml_array_check_index(gmls, gml_j)]).gmlpj,gmls,yyInst(_inst,_other,gml_j[__yy_gml_array_check_index(gmls, gml_j)]).gmlnombre) );}
+var gmls = 0 ; for (; yyfless(gmls,array_length( gml_j )) ; gmls = (gmls instanceof Long ? gmls.add(1) : ++gmls)) {if ( (yyGetBool(!yyGetBool(is_undefined( gml_j[__yy_gml_array_check_index(gmls, gml_j)] )))) && (yyGetBool(is_struct( gml_j[__yy_gml_array_check_index(gmls, gml_j)] )))) {array_push( gml_r, __yy_gml_object_create( _inst, (global.gml___struct___25 = __yy_method( _inst, gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador)),( yyfequal(gmls,yyInst(_inst,_other,global.gmlmp_sala).gmlyo) ? 98 : (-1)),yyInst(_inst,_other,gml_j[__yy_gml_array_check_index(gmls, gml_j)]).gmlpj,gmls,yyInst(_inst,_other,gml_j[__yy_gml_array_check_index(gmls, gml_j)]).gmlnombre) );}
 };
 return gml_r;
 }
@@ -1003251,11 +1003253,11 @@ gml_Script_mj_empezar( _inst , _other , argument0 );
 }
 }
 
-function gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___25@mp_nivel_listo@scr_multijugador"; }
-if (gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador.prototype.__type = "gml_Script____struct___25@mp_nivel_listo@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___26@mp_nivel_listo@scr_multijugador"; }
+if (gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador.prototype.__type = "gml_Script____struct___26@mp_nivel_listo@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador.prototype);
 {
 _inst.gmlt="listo";
 }
@@ -1003268,15 +1003270,15 @@ if ( (yyGetBool(!yyGetBool(global.gmlmp_red))) || (yyGetBool(global.gmlmp_corrie
 ;
 global.gmlmp_corriendo=true;
 web_mp_esperar_go(  );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___25 = __yy_method( _inst, gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___26 = __yy_method( _inst, gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador))) );
 }
 }
 
-function gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___26@mp_salir_partida@scr_multijugador"; }
-if (gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador.prototype.__type = "gml_Script____struct___26@mp_salir_partida@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___27@mp_salir_partida@scr_multijugador"; }
+if (gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador.prototype.__type = "gml_Script____struct___27@mp_salir_partida@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador.prototype);
 {
 _inst.gmlt="salir";
 }
@@ -1003290,7 +1003292,7 @@ if ( !yyGetBool(global.gmlmp_red)) {return;}
 web_mp_terminar(  );
 global.gmlmp_red=false;
 global.gmlmp_corriendo=false;
-if ( yyfequal(web_mp_estado(  ),2)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___26 = __yy_method( _inst, gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador))) );}
+if ( yyfequal(web_mp_estado(  ),2)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___27 = __yy_method( _inst, gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador))) );}
 ;
 global.gmlmp_sala=g_pBuiltIn.undefined;
 global.gmlnm_play=1;
@@ -1003300,11 +1003302,11 @@ room_goto( YYASSET_REF(0x03000006) );
 }
 }
 
-function gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___27@mp_fin_nivel@scr_multijugador"; }
-if (gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador.prototype.__type = "gml_Script____struct___27@mp_fin_nivel@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___28@mp_fin_nivel@scr_multijugador"; }
+if (gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador.prototype.__type = "gml_Script____struct___28@mp_fin_nivel@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador.prototype);
 {
 _inst.gmlt="fin";
 }
@@ -1003318,7 +1003320,7 @@ if ( !yyGetBool(global.gmlmp_red)) {return;}
 web_mp_terminar(  );
 global.gmlmp_red=false;
 global.gmlmp_corriendo=false;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___27 = __yy_method( _inst, gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___28 = __yy_method( _inst, gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador))) );
 global.gmlmp_pausa=0;
 }
 }
@@ -1003475,11 +1003477,11 @@ instance_destroy( __yy__v1488  );}
 }
 }
 
-function gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador( _inst, _other){ 
+function gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___28@mp_pausa_paso@scr_multijugador"; }
-if (gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador.prototype.__type = "gml_Script____struct___28@mp_pausa_paso@scr_multijugador"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___29@mp_pausa_paso@scr_multijugador"; }
+if (gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador.prototype.__type === undefined) { gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador.prototype.__type = "gml_Script____struct___29@mp_pausa_paso@scr_multijugador"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlvote=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1003617,7 +1003619,7 @@ if ( yyfequal(gml_nuevo,1)) {global.gmlnumber_like=yyfplus(__yy_gml_errCheck(rea
 ;
 global.gmlnm_voto=gml_nuevo;
 gml_Script_snd3dw_play( _inst , _other , ( yyfequal(gml_nuevo,0) ? YYASSET_REF(0x0200000F) : YYASSET_REF(0x02000008)), 0, false );
-_inst.gmlpausa_req=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___28 = __yy_method( _inst, gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador)),gml_nuevo) );
+_inst.gmlpausa_req=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___29 = __yy_method( _inst, gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador)),gml_nuevo) );
 }
 ;}
 ;
@@ -1019252,7 +1019254,7 @@ return;
 ;}
 ;
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-_inst.gmlreq=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( _inst.gmlcodigo ))),"/report"), __yy_gml_object_create( _inst, (global.gml___struct___29 = __yy_method( _inst, gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0)),_inst.gmlmotivo) );
+_inst.gmlreq=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( _inst.gmlcodigo ))),"/report"), __yy_gml_object_create( _inst, (global.gml___struct___30 = __yy_method( _inst, gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0)),_inst.gmlmotivo) );
 }
 ;}
 ;};
@@ -1019263,11 +1019265,11 @@ return (yyGetBool(yyfgreaterequal(argument0,argument2))) && (yyGetBool(yyfgreate
 }
 }
 
-function gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0( _inst, _other){ 
+function gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___29@gml_Object_obj_nm_reportar_Step_0"; }
-if (gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0.prototype.__type === undefined) { gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0.prototype.__type = "gml_Script____struct___29@gml_Object_obj_nm_reportar_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___30@gml_Object_obj_nm_reportar_Step_0"; }
+if (gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0.prototype.__type === undefined) { gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0.prototype.__type = "gml_Script____struct___30@gml_Object_obj_nm_reportar_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlreason=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1019655,7 +1019657,7 @@ _inst.gmlcamino_y=155;
 _inst.gmlmario_x=_inst.gmlnodos_x[__yy_gml_array_check_index(0, _inst.gmlnodos_x)];
 _inst.gmlnubes=(__yy_gml_array_create([(__yy_gml_array_create([40,6,0.6])),(__yy_gml_array_create([110,26,0.5])),(__yy_gml_array_create([230,16,0.55])),(__yy_gml_array_create([330,5,0.6])),(__yy_gml_array_create([180,40,0.45]))]));
 _inst.gmlcol_oscuro=gml_Script_tex_col( _inst , _other , "OnlineLevelsColor", 1052505 );
-_inst.gmltxt=__yy_gml_object_create( _inst, (global.gml___struct___30 = __yy_method( _inst, gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0)),gml_Script_scr_language( _inst , _other , 111 ),(__yy_gml_array_create([gml_Script_tr( _inst , _other , "Fácil", "Easy", "Fácil", "Facile", "简单" ),gml_Script_tr( _inst , _other , "Normal", "Normal", "Normal", "Normale", "普通" ),gml_Script_tr( _inst , _other , "Difícil", "Expert", "Difícil", "Difficile", "困难" ),gml_Script_tr( _inst , _other , "Experto", "Super Expert", "Especialista", "Esperto", "专家" )])),gml_Script_tr( _inst , _other , "Continuar", "Continue", "Continuar", "Continua", "继续" ),gml_Script_tr( _inst , _other , "Nueva Partida", "New Game", "Novo Jogo", "Nuova partita", "新游戏" ),gml_Script_tr( _inst , _other , "Jugar", "Play", "Jogar", "Gioca", "游玩" ),gml_Script_tr( _inst , _other , "Salir", "Exit", "Sair", "Esci", "退出" ),gml_Script_tr( _inst , _other , "Fin del desafío. Niveles superados: ", "Challenge over. Courses cleared: ", "Fim do desafio. Níveis superados: ", "Fine della sfida. Livelli superati: ", "挑战结束。通过关卡数：" ),gml_Script_tr( _inst , _other , "¡Nuevo récord!", "New record!", "Novo recorde!", "Nuovo record!", "新纪录！" ));
+_inst.gmltxt=__yy_gml_object_create( _inst, (global.gml___struct___31 = __yy_method( _inst, gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0)),gml_Script_scr_language( _inst , _other , 111 ),(__yy_gml_array_create([gml_Script_tr( _inst , _other , "Fácil", "Easy", "Fácil", "Facile", "简单" ),gml_Script_tr( _inst , _other , "Normal", "Normal", "Normal", "Normale", "普通" ),gml_Script_tr( _inst , _other , "Difícil", "Expert", "Difícil", "Difficile", "困难" ),gml_Script_tr( _inst , _other , "Experto", "Super Expert", "Especialista", "Esperto", "专家" )])),gml_Script_tr( _inst , _other , "Continuar", "Continue", "Continuar", "Continua", "继续" ),gml_Script_tr( _inst , _other , "Nueva Partida", "New Game", "Novo Jogo", "Nuova partita", "新游戏" ),gml_Script_tr( _inst , _other , "Jugar", "Play", "Jogar", "Gioca", "游玩" ),gml_Script_tr( _inst , _other , "Salir", "Exit", "Sair", "Esci", "退出" ),gml_Script_tr( _inst , _other , "Fin del desafío. Niveles superados: ", "Challenge over. Courses cleared: ", "Fim do desafio. Níveis superados: ", "Fine della sfida. Livelli superati: ", "挑战结束。通过关卡数：" ),gml_Script_tr( _inst , _other , "¡Nuevo récord!", "New record!", "Novo recorde!", "Nuovo record!", "新纪录！" ));
 _inst.gmldentro=__yy_method( _inst, gml_Script_anon_40_2206_40_gml_Object_obj_sinfin_Create_0);
 _inst.gmlarchivo_partida=__yy_method( _inst, gml_Script_anon_40_2387_40_gml_Object_obj_sinfin_Create_0);
 _inst.gmlhay_partida=__yy_method( _inst, gml_Script_anon_40_2445_40_gml_Object_obj_sinfin_Create_0);
@@ -1019706,11 +1019708,11 @@ __yyg_call_method(_inst.gmlguardar_partida)( _inst , _other  );
 _inst.gmlanim_hover=0;
 _inst.gmlesquinas=__yy_method( _inst, gml_Script_anon_40_6695_40_gml_Object_obj_sinfin_Create_0);
 }
-function gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
+function gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___30@gml_Object_obj_sinfin_Create_0"; }
-if (gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0.prototype.__type === undefined) { gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0.prototype.__type = "gml_Script____struct___30@gml_Object_obj_sinfin_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___31@gml_Object_obj_sinfin_Create_0"; }
+if (gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0.prototype.__type === undefined) { gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0.prototype.__type = "gml_Script____struct___31@gml_Object_obj_sinfin_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1019831,11 +1019833,11 @@ _inst.gmlreq_record=gml_Script_online_request( _inst , _other , "GET", yyfplus("
 }
 }
 
-function gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
+function gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___33@anon@4325@gml_Object_obj_sinfin_Create_0"; }
-if (gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.__type === undefined) { gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.__type = "gml_Script____struct___33@anon@4325@gml_Object_obj_sinfin_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___34@anon@4325@gml_Object_obj_sinfin_Create_0"; }
+if (gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.__type === undefined) { gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.__type = "gml_Script____struct___34@anon@4325@gml_Object_obj_sinfin_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlstars=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1019847,7 +1019849,7 @@ _inst.gmlrecord=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 
 function gml_Script_anon_40_4325_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
 {
-_inst.gmlreq_fin=gml_Script_online_request( _inst , _other , "POST", "/api/endless/record", __yy_gml_object_create( _inst, (global.gml___struct___33 = __yy_method( _inst, gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0)),yyfplus(__yy_gml_errCheck(global.gmlsf_estrellas),1),global.gmlsf_superados) );
+_inst.gmlreq_fin=gml_Script_online_request( _inst , _other , "POST", "/api/endless/record", __yy_gml_object_create( _inst, (global.gml___struct___34 = __yy_method( _inst, gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0)),yyfplus(__yy_gml_errCheck(global.gmlsf_estrellas),1),global.gmlsf_superados) );
 }
 }
 
@@ -1020947,16 +1020949,16 @@ if ( yyfequal(gml_nuevo,1)) {global.gmlnumber_like=yyfplus(__yy_gml_errCheck(rea
 ;
 global.gmlnm_voto=gml_nuevo;
 gml_Script_snd3dw_play( _inst , _other , ( yyfequal(gml_nuevo,0) ? YYASSET_REF(0x0200000F) : YYASSET_REF(0x02000008)), 0, false );
-_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___34 = __yy_method( _inst, gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0)),gml_nuevo) );
+_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___35 = __yy_method( _inst, gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0)),gml_nuevo) );
 }
 ;}
 ;
 }
-function gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0( _inst, _other){ 
+function gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___34@gml_Object_obj_superado_bg_Step_0"; }
-if (gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0.prototype.__type === undefined) { gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0.prototype.__type = "gml_Script____struct___34@gml_Object_obj_superado_bg_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___35@gml_Object_obj_superado_bg_Step_0"; }
+if (gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0.prototype.__type === undefined) { gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0.prototype.__type = "gml_Script____struct___35@gml_Object_obj_superado_bg_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlvote=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1177206,7 +1177208,7 @@ _inst.gmlestilos=(__yy_gml_array_create(["SMB","SMB3","SMW","NSMBU"]));
 _inst.gmltemas=(__yy_gml_array_create([gml_Script_scr_language( _inst , _other , 52 ),gml_Script_scr_language( _inst , _other , 53 ),gml_Script_scr_language( _inst , _other , 54 ),gml_Script_scr_language( _inst , _other , 55 ),gml_Script_scr_language( _inst , _other , 56 ),gml_Script_scr_language( _inst , _other , 57 ),gml_Script_scr_language( _inst , _other , 58 ),gml_Script_scr_language( _inst , _other , 59 ),gml_Script_scr_language( _inst , _other , 60 ),gml_Script_scr_language( _inst , _other , 61 ),gml_Script_scr_language( _inst , _other , 62 ),gml_Script_scr_language( _inst , _other , 63 ),gml_Script_scr_language( _inst , _other , 64 ),gml_Script_scr_language( _inst , _other , 65 )]));
 _inst.gmlnombres_tema=(__yy_gml_array_create(["Overworld","Underground","Underwater","Desert","Snow","Sky","Forest","Ghost House","Airship","Castle","Autumn","Beach","Mountain","Volcano"]));
 _inst.gmlpestanas_api=(__yy_gml_array_create(["promising","popular","recent"]));
-_inst.gmltxt=__yy_gml_object_create( _inst, (global.gml___struct___35 = __yy_method( _inst, gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 108 ),gml_Script_scr_language( _inst , _other , 109 ),gml_Script_scr_language( _inst , _other , 110 ),gml_Script_scr_language( _inst , _other , 111 ),gml_Script_scr_language( _inst , _other , 112 ),gml_Script_scr_language( _inst , _other , 113 ),gml_Script_scr_language( _inst , _other , 114 ),gml_Script_scr_language( _inst , _other , 115 ),gml_Script_scr_language( _inst , _other , 116 ),gml_Script_scr_language( _inst , _other , 117 ),gml_Script_scr_language( _inst , _other , 118 ),gml_Script_scr_language( _inst , _other , 123 ),gml_Script_scr_language( _inst , _other , 124 ),gml_Script_scr_language( _inst , _other , 147 ),gml_Script_scr_language( _inst , _other , 143 ),gml_Script_scr_language( _inst , _other , 144 ),gml_Script_scr_language( _inst , _other , 145 ),gml_Script_scr_language( _inst , _other , 146 ),gml_Script_scr_language( _inst , _other , 148 ),gml_Script_scr_language( _inst , _other , 149 ),gml_Script_scr_language( _inst , _other , 190 ),gml_Script_scr_language( _inst , _other , 107 ),gml_Script_scr_language( _inst , _other , 178 ),gml_Script_tr( _inst , _other , "Jugar", "Play", "Jogar", "Gioca", "游玩" ),gml_Script_tr( _inst , _other , "No se encontró resultados. Código: 029", "No results found. Code: 029", "Nenhum resultado encontrado. Código: 029", "Nessun risultato trovato. Codice: 029", "未找到结果。代码：029" ),gml_Script_tr( _inst , _other , "Reintentar", "Retry", "Tentar de novo", "Riprova", "重试" ),gml_Script_tr( _inst , _other , "Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出" ),gml_Script_tr( _inst , _other , "¿Quieres borrar este nivel de los Niveles Mundiales?\nNo se puede deshacer.", "Do you want to delete this course from Course World?\nThis cannot be undone.", "Quer apagar este nível dos Níveis Mundiais?\nIsso não pode ser desfeito.", "Vuoi eliminare questo livello dai Livelli Mondiali?\nNon si può annullare.", "要从世界关卡中删除这个关卡吗？\n此操作无法撤销。" ),gml_Script_tr( _inst , _other , "Nivel borrado", "Course deleted", "Nível apagado", "Livello eliminato", "关卡已删除" ),gml_Script_tr( _inst , _other , "ID copiado", "ID copied", "ID copiado", "ID copiato", "ID已复制" ));
+_inst.gmltxt=__yy_gml_object_create( _inst, (global.gml___struct___36 = __yy_method( _inst, gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 108 ),gml_Script_scr_language( _inst , _other , 109 ),gml_Script_scr_language( _inst , _other , 110 ),gml_Script_scr_language( _inst , _other , 111 ),gml_Script_scr_language( _inst , _other , 112 ),gml_Script_scr_language( _inst , _other , 113 ),gml_Script_scr_language( _inst , _other , 114 ),gml_Script_scr_language( _inst , _other , 115 ),gml_Script_scr_language( _inst , _other , 116 ),gml_Script_scr_language( _inst , _other , 117 ),gml_Script_scr_language( _inst , _other , 118 ),gml_Script_scr_language( _inst , _other , 123 ),gml_Script_scr_language( _inst , _other , 124 ),gml_Script_scr_language( _inst , _other , 147 ),gml_Script_scr_language( _inst , _other , 143 ),gml_Script_scr_language( _inst , _other , 144 ),gml_Script_scr_language( _inst , _other , 145 ),gml_Script_scr_language( _inst , _other , 146 ),gml_Script_scr_language( _inst , _other , 148 ),gml_Script_scr_language( _inst , _other , 149 ),gml_Script_scr_language( _inst , _other , 190 ),gml_Script_scr_language( _inst , _other , 107 ),gml_Script_scr_language( _inst , _other , 178 ),gml_Script_tr( _inst , _other , "Jugar", "Play", "Jogar", "Gioca", "游玩" ),gml_Script_tr( _inst , _other , "No se encontró resultados. Código: 029", "No results found. Code: 029", "Nenhum resultado encontrado. Código: 029", "Nessun risultato trovato. Codice: 029", "未找到结果。代码：029" ),gml_Script_tr( _inst , _other , "Reintentar", "Retry", "Tentar de novo", "Riprova", "重试" ),gml_Script_tr( _inst , _other , "Próximamente", "Coming soon", "Em breve", "Prossimamente", "即将推出" ),gml_Script_tr( _inst , _other , "¿Quieres borrar este nivel de los Niveles Mundiales?\nNo se puede deshacer.", "Do you want to delete this course from Course World?\nThis cannot be undone.", "Quer apagar este nível dos Níveis Mundiais?\nIsso não pode ser desfeito.", "Vuoi eliminare questo livello dai Livelli Mondiali?\nNon si può annullare.", "要从世界关卡中删除这个关卡吗？\n此操作无法撤销。" ),gml_Script_tr( _inst , _other , "Nivel borrado", "Course deleted", "Nível apagado", "Livello eliminato", "关卡已删除" ),gml_Script_tr( _inst , _other , "ID copiado", "ID copied", "ID copiado", "ID copiato", "ID已复制" ));
 var gml_capas = layer_get_all(  );
 var gmli = 0 ; for (; yyfless(gmli,array_length( gml_capas )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
 var gml_els = layer_get_all_elements( gml_capas[__yy_gml_array_check_index(gmli, gml_capas)] );
@@ -1177239,7 +1177241,7 @@ var gml_cual = yyInst(_inst,_other,_inst.gmltxt).gmlcualquiera;
 var gml_temas = (__yy_gml_array_create([gml_cual]));
 var gmli = 0 ; for (; yyfless(gmli,14) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_temas, _inst.gmlnombres_tema[__yy_gml_array_check_index(gmli, _inst.gmlnombres_tema)] )};
 var gml_idiomas = (__yy_gml_array_create([gml_cual,gml_Script_tr( _inst , _other , "Español", "Spanish", "Espanhol", "Spagnolo", "西班牙语" ),gml_Script_tr( _inst , _other , "Ingles", "English", "Inglês", "Inglese", "英语" ),gml_Script_tr( _inst , _other , "Portugues", "Portuguese", "Português", "Portoghese", "葡萄牙语" ),gml_Script_tr( _inst , _other , "Italiano", "Italian", "Italiano", "Italiano", "意大利语" ),gml_Script_tr( _inst , _other , "Chino", "Chinese", "Chinês", "Cinese", "中文" )]));
-_inst.gmlfiltros=(__yy_gml_array_create([__yy_gml_object_create( _inst, (global.gml___struct___36 = __yy_method( _inst, gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 117 ),(__yy_gml_array_create([gml_cual,"SMB","SMB3","SMW","NSMBU"]))),__yy_gml_object_create( _inst, (global.gml___struct___37 = __yy_method( _inst, gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 118 ),gml_temas),__yy_gml_object_create( _inst, (global.gml___struct___38 = __yy_method( _inst, gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 119 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 125 ),gml_Script_scr_language( _inst , _other , 126 ),gml_Script_scr_language( _inst , _other , 127 ),gml_Script_scr_language( _inst , _other , 128 )]))),__yy_gml_object_create( _inst, (global.gml___struct___39 = __yy_method( _inst, gml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 120 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 129 ),gml_Script_scr_language( _inst , _other , 130 ),gml_Script_scr_language( _inst , _other , 131 ),gml_Script_scr_language( _inst , _other , 132 ),gml_Script_scr_language( _inst , _other , 133 ),gml_Script_scr_language( _inst , _other , 134 ),gml_Script_scr_language( _inst , _other , 135 ),gml_Script_scr_language( _inst , _other , 136 )]))),__yy_gml_object_create( _inst, (global.gml___struct___40 = __yy_method( _inst, gml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 121 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 137 ),gml_Script_scr_language( _inst , _other , 138 )]))),__yy_gml_object_create( _inst, (global.gml___struct___41 = __yy_method( _inst, gml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 122 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 139 ),gml_Script_scr_language( _inst , _other , 140 )]))),__yy_gml_object_create( _inst, (global.gml___struct___42 = __yy_method( _inst, gml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 123 ),(__yy_gml_array_create([gml_Script_scr_language( _inst , _other , 141 ),gml_Script_scr_language( _inst , _other , 142 )]))),__yy_gml_object_create( _inst, (global.gml___struct___43 = __yy_method( _inst, gml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 193 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 192 ),gml_Script_scr_language( _inst , _other , 195 )]))),__yy_gml_object_create( _inst, (global.gml___struct___44 = __yy_method( _inst, gml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 199 ),gml_idiomas),__yy_gml_object_create( _inst, (global.gml___struct___45 = __yy_method( _inst, gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 198 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 197 ),gml_Script_scr_language( _inst , _other , 196 )])))]));
+_inst.gmlfiltros=(__yy_gml_array_create([__yy_gml_object_create( _inst, (global.gml___struct___37 = __yy_method( _inst, gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 117 ),(__yy_gml_array_create([gml_cual,"SMB","SMB3","SMW","NSMBU"]))),__yy_gml_object_create( _inst, (global.gml___struct___38 = __yy_method( _inst, gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 118 ),gml_temas),__yy_gml_object_create( _inst, (global.gml___struct___39 = __yy_method( _inst, gml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 119 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 125 ),gml_Script_scr_language( _inst , _other , 126 ),gml_Script_scr_language( _inst , _other , 127 ),gml_Script_scr_language( _inst , _other , 128 )]))),__yy_gml_object_create( _inst, (global.gml___struct___40 = __yy_method( _inst, gml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 120 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 129 ),gml_Script_scr_language( _inst , _other , 130 ),gml_Script_scr_language( _inst , _other , 131 ),gml_Script_scr_language( _inst , _other , 132 ),gml_Script_scr_language( _inst , _other , 133 ),gml_Script_scr_language( _inst , _other , 134 ),gml_Script_scr_language( _inst , _other , 135 ),gml_Script_scr_language( _inst , _other , 136 )]))),__yy_gml_object_create( _inst, (global.gml___struct___41 = __yy_method( _inst, gml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 121 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 137 ),gml_Script_scr_language( _inst , _other , 138 )]))),__yy_gml_object_create( _inst, (global.gml___struct___42 = __yy_method( _inst, gml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 122 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 139 ),gml_Script_scr_language( _inst , _other , 140 )]))),__yy_gml_object_create( _inst, (global.gml___struct___43 = __yy_method( _inst, gml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 123 ),(__yy_gml_array_create([gml_Script_scr_language( _inst , _other , 141 ),gml_Script_scr_language( _inst , _other , 142 )]))),__yy_gml_object_create( _inst, (global.gml___struct___44 = __yy_method( _inst, gml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 193 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 192 ),gml_Script_scr_language( _inst , _other , 195 )]))),__yy_gml_object_create( _inst, (global.gml___struct___45 = __yy_method( _inst, gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 199 ),gml_idiomas),__yy_gml_object_create( _inst, (global.gml___struct___46 = __yy_method( _inst, gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_scr_language( _inst , _other , 198 ),(__yy_gml_array_create([gml_cual,gml_Script_scr_language( _inst , _other , 197 ),gml_Script_scr_language( _inst , _other , 196 )])))]));
 _inst.gmldias_filtro=(__yy_gml_array_create([0,1,2,3,4,5,6,7,30]));
 _inst.gmletiquetas_sel=(__yy_gml_array_create([]));
 _inst.gmlform_scroll=0;
@@ -1177269,7 +1177271,7 @@ instance_create_depth( 0, 0, yyfminus(__yy_gml_errCheck(_inst.depth),1), YYASSET
 ;}
 ;
 _inst.gmlhub_hover="";
-_inst.gmlmj=__yy_gml_object_create( _inst, (global.gml___struct___46 = __yy_method( _inst, gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Multijugador", "Multiplayer", "Multijogador", "Multigiocatore", "多人游戏" ),gml_Script_tr( _inst , _other , "Local", "Local", "Local", "Locale", "本地" ),gml_Script_tr( _inst , _other , "En red", "Online", "Online", "Online", "联机" ),gml_Script_tr( _inst , _other , "Multijugador local", "Local Multiplayer", "Multijogador local", "Multigiocatore locale", "本地多人" ),gml_Script_tr( _inst , _other , "Multijugador en red", "Online Multiplayer", "Multijogador online", "Multigiocatore online", "联机多人" ),gml_Script_tr( _inst , _other , "Juego en red", "Network Play", "Jogo em rede", "Gioco in rete", "网络游戏" ),gml_Script_tr( _inst , _other , "Partida rápida", "Quick Match", "Partida rápida", "Partita rapida", "快速匹配" ),gml_Script_tr( _inst , _other , "Con amigos", "With Friends", "Com amigos", "Con amici", "与好友" ),gml_Script_tr( _inst , _other , "Cooperativo", "Co-op", "Cooperativo", "Cooperativa", "合作" ),gml_Script_tr( _inst , _other , "Competitivo", "Versus", "Competitivo", "Sfida", "对战" ),gml_Script_tr( _inst , _other , "Crear sala", "Make a Room", "Criar sala", "Crea stanza", "创建房间" ),gml_Script_tr( _inst , _other , "Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间" ));
+_inst.gmlmj=__yy_gml_object_create( _inst, (global.gml___struct___47 = __yy_method( _inst, gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Multijugador", "Multiplayer", "Multijogador", "Multigiocatore", "多人游戏" ),gml_Script_tr( _inst , _other , "Local", "Local", "Local", "Locale", "本地" ),gml_Script_tr( _inst , _other , "En red", "Online", "Online", "Online", "联机" ),gml_Script_tr( _inst , _other , "Multijugador local", "Local Multiplayer", "Multijogador local", "Multigiocatore locale", "本地多人" ),gml_Script_tr( _inst , _other , "Multijugador en red", "Online Multiplayer", "Multijogador online", "Multigiocatore online", "联机多人" ),gml_Script_tr( _inst , _other , "Juego en red", "Network Play", "Jogo em rede", "Gioco in rete", "网络游戏" ),gml_Script_tr( _inst , _other , "Partida rápida", "Quick Match", "Partida rápida", "Partita rapida", "快速匹配" ),gml_Script_tr( _inst , _other , "Con amigos", "With Friends", "Com amigos", "Con amici", "与好友" ),gml_Script_tr( _inst , _other , "Cooperativo", "Co-op", "Cooperativo", "Cooperativa", "合作" ),gml_Script_tr( _inst , _other , "Competitivo", "Versus", "Competitivo", "Sfida", "对战" ),gml_Script_tr( _inst , _other , "Crear sala", "Make a Room", "Criar sala", "Crea stanza", "创建房间" ),gml_Script_tr( _inst , _other , "Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间" ));
 _inst.gmlmj_hover="";
 _inst.gmlmj_aviso_t=0;
 _inst.gmlmj_naranja=31966;
@@ -1177294,7 +1177296,7 @@ _inst.gmlmj_cabecera=__yy_method( _inst, gml_Script_anon_40_21850_40_gml_Object_
 _inst.gmlmj_cols=(__yy_gml_array_create([2105572,2011156,14570520,10507502]));
 _inst.gmlmj_cols_osc=(__yy_gml_array_create([658030,806408,7216650,4921725]));
 _inst.gmlmj_nombres_pj=(__yy_gml_array_create(["MARIO","LUIGI","TOAD","TOADETTE"]));
-_inst.gmlmj_txt=__yy_gml_object_create( _inst, (global.gml___struct___47 = __yy_method( _inst, gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Jugador", "Player", "Jogador", "Giocatore", "玩家" ),gml_Script_tr( _inst , _other , "Esperando mando", "Waiting for controller", "Aguardando controle", "In attesa del controller", "等待手柄" ),gml_Script_tr( _inst , _other , "Esperando mando o teclado", "Waiting for controller or keyboard", "Aguardando controle ou teclado", "In attesa di controller o tastiera", "等待手柄或键盘" ),gml_Script_tr( _inst , _other , "Pulsa un botón del mando o una tecla", "Press a controller button or a key", "Aperte um botão do controle ou uma tecla", "Premi un pulsante del controller o un tasto", "按手柄按钮或键盘按键" ),gml_Script_tr( _inst , _other , "Elegid personaje con las flechas", "Choose your character with the arrows", "Escolham o personagem com as setas", "Scegliete il personaggio con le frecce", "用方向键选择角色" ),gml_Script_tr( _inst , _other , "Teclado", "Keyboard", "Teclado", "Tastiera", "键盘" ),gml_Script_tr( _inst , _other , "Mando", "Controller", "Controle", "Controller", "手柄" ),gml_Script_tr( _inst , _other , "Elige un nivel", "Choose a course", "Escolha um nível", "Scegli un livello", "选择关卡" ),gml_Script_tr( _inst , _other , "Niveles Mundiales", "Course World", "Níveis Mundiais", "Livelli Mondiali", "世界关卡" ),gml_Script_tr( _inst , _other , "Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人" ),gml_Script_tr( _inst , _other , "Nivel guardado", "Saved course", "Nível salvo", "Livello salvato", "已保存的关卡" ),gml_Script_tr( _inst , _other , "Buscar nivel...", "Search course...", "Procurar nível...", "Cerca livello...", "搜索关卡..." ),gml_Script_tr( _inst , _other , "Elige el nivel con el ratón", "Choose the course with the mouse", "Escolha o nível com o mouse", "Scegli il livello con il mouse", "用鼠标选择关卡" ),gml_Script_tr( _inst , _other , "Pantalla", "Screen", "Tela", "Schermo", "屏幕" ),gml_Script_tr( _inst , _other , "Esperando mando o pantalla", "Waiting for controller or screen", "Aguardando controle ou tela", "In attesa di controller o schermo", "等待手柄或屏幕" ),gml_Script_tr( _inst , _other , "Pulsa un botón del mando o toca una tarjeta", "Press a controller button or tap a card", "Aperte um botão do controle ou toque num cartão", "Premi un pulsante del controller o tocca una scheda", "按手柄按钮或点击卡片" ),gml_Script_tr( _inst , _other , "Toca el nivel para jugarlo", "Tap a course to play it", "Toque no nível para jogar", "Tocca un livello per giocarlo", "点击关卡开始游戏" ),gml_Script_tr( _inst , _other , "No tienes niveles guardados", "You have no saved courses", "Você não tem níveis salvos", "Non hai livelli salvati", "你没有保存的关卡" ));
+_inst.gmlmj_txt=__yy_gml_object_create( _inst, (global.gml___struct___48 = __yy_method( _inst, gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Jugador", "Player", "Jogador", "Giocatore", "玩家" ),gml_Script_tr( _inst , _other , "Esperando mando", "Waiting for controller", "Aguardando controle", "In attesa del controller", "等待手柄" ),gml_Script_tr( _inst , _other , "Esperando mando o teclado", "Waiting for controller or keyboard", "Aguardando controle ou teclado", "In attesa di controller o tastiera", "等待手柄或键盘" ),gml_Script_tr( _inst , _other , "Pulsa un botón del mando o una tecla", "Press a controller button or a key", "Aperte um botão do controle ou uma tecla", "Premi un pulsante del controller o un tasto", "按手柄按钮或键盘按键" ),gml_Script_tr( _inst , _other , "Elegid personaje con las flechas", "Choose your character with the arrows", "Escolham o personagem com as setas", "Scegliete il personaggio con le frecce", "用方向键选择角色" ),gml_Script_tr( _inst , _other , "Teclado", "Keyboard", "Teclado", "Tastiera", "键盘" ),gml_Script_tr( _inst , _other , "Mando", "Controller", "Controle", "Controller", "手柄" ),gml_Script_tr( _inst , _other , "Elige un nivel", "Choose a course", "Escolha um nível", "Scegli un livello", "选择关卡" ),gml_Script_tr( _inst , _other , "Niveles Mundiales", "Course World", "Níveis Mundiais", "Livelli Mondiali", "世界关卡" ),gml_Script_tr( _inst , _other , "Guardabot", "Coursebot", "Guardabot", "Guardabot", "关卡机器人" ),gml_Script_tr( _inst , _other , "Nivel guardado", "Saved course", "Nível salvo", "Livello salvato", "已保存的关卡" ),gml_Script_tr( _inst , _other , "Buscar nivel...", "Search course...", "Procurar nível...", "Cerca livello...", "搜索关卡..." ),gml_Script_tr( _inst , _other , "Elige el nivel con el ratón", "Choose the course with the mouse", "Escolha o nível com o mouse", "Scegli il livello con il mouse", "用鼠标选择关卡" ),gml_Script_tr( _inst , _other , "Pantalla", "Screen", "Tela", "Schermo", "屏幕" ),gml_Script_tr( _inst , _other , "Esperando mando o pantalla", "Waiting for controller or screen", "Aguardando controle ou tela", "In attesa di controller o schermo", "等待手柄或屏幕" ),gml_Script_tr( _inst , _other , "Pulsa un botón del mando o toca una tarjeta", "Press a controller button or tap a card", "Aperte um botão do controle ou toque num cartão", "Premi un pulsante del controller o tocca una scheda", "按手柄按钮或点击卡片" ),gml_Script_tr( _inst , _other , "Toca el nivel para jugarlo", "Tap a course to play it", "Toque no nível para jogar", "Tocca un livello per giocarlo", "点击关卡开始游戏" ),gml_Script_tr( _inst , _other , "No tienes niveles guardados", "You have no saved courses", "Você não tem níveis salvos", "Non hai livelli salvati", "你没有保存的关卡" ));
 _inst.gmlmj_slots=(__yy_gml_array_create([]));
 _inst.gmlmj_ejes=array_create( 16, 0 );
 _inst.gmlmj_pend_jug=g_pBuiltIn.undefined;
@@ -1177322,7 +1177324,7 @@ _inst.gmlmj_leer_locales=__yy_method( _inst, gml_Script_anon_40_33091_40_gml_Obj
 _inst.gmlmj_abrir_niveles=__yy_method( _inst, gml_Script_anon_40_33560_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlmj_start_x=330;
 _inst.gmlmj_start_y=190;
-_inst.gmlrt=__yy_gml_object_create( _inst, (global.gml___struct___49 = __yy_method( _inst, gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间" ),gml_Script_tr( _inst , _other , "Sala", "Room", "Sala", "Stanza", "房间" ),gml_Script_tr( _inst , _other , "Código de sala", "Room code", "Código da sala", "Codice stanza", "房间代码" ),gml_Script_tr( _inst , _other , "Unirse", "Join", "Entrar", "Entra", "加入" ),gml_Script_tr( _inst , _other , "Elegir nivel", "Choose level", "Escolher nível", "Scegli livello", "选择关卡" ),gml_Script_tr( _inst , _other , "Editor", "Editor", "Editor", "Editor", "编辑器" ),gml_Script_tr( _inst , _other , "Editar", "Edit", "Editar", "Modifica", "编辑" ),gml_Script_tr( _inst , _other , "Esperando a que el anfitrión empiece a editar", "Waiting for the host to start editing", "Esperando o anfitrião começar a editar", "In attesa che l'host inizi a modificare", "等待房主开始编辑" ),gml_Script_tr( _inst , _other , "Pública", "Public", "Pública", "Pubblica", "公开" ),gml_Script_tr( _inst , _other , "Privada", "Private", "Privada", "Privata", "私密" ),gml_Script_tr( _inst , _other , "Conectando", "Connecting", "Conectando", "Connessione", "连接中" ),gml_Script_tr( _inst , _other , "Buscando jugadores", "Looking for players", "Procurando jogadores", "Ricerca giocatori", "正在寻找玩家" ),gml_Script_tr( _inst , _other , "Esperando jugadores", "Waiting for players", "Esperando jogadores", "In attesa di giocatori", "等待玩家" ),gml_Script_tr( _inst , _other , "Esperando a que el anfitrión elija nivel", "Waiting for the host to choose a level", "Esperando o anfitrião escolher o nível", "In attesa che l'host scelga il livello", "等待房主选择关卡" ),gml_Script_tr( _inst , _other , "Cargando nivel", "Loading level", "Carregando nível", "Caricamento livello", "正在加载关卡" ),gml_Script_tr( _inst , _other , "No hay salas públicas. ¡Crea una!", "No public rooms. Make one!", "Não há salas públicas. Crie uma!", "Nessuna stanza pubblica. Creane una!", "没有公开房间，创建一个吧！" ),gml_Script_tr( _inst , _other , "Anfitrión", "Host", "Anfitrião", "Host", "房主" ),gml_Script_tr( _inst , _other , "Tú", "You", "Você", "Tu", "你" ),gml_Script_tr( _inst , _other , "Hacen falta 2 jugadores", "You need 2 players", "São precisos 2 jogadores", "Servono 2 giocatori", "需要 2 名玩家" ),gml_Script_tr( _inst , _other , "Buscando jugadores para el modo cooperativo.", "Looking for players for co-op mode.", "Procurando jogadores para o modo cooperativo.", "Ricerca giocatori per la modalità cooperativa.", "正在寻找合作模式的玩家。" ),gml_Script_tr( _inst , _other , "Buscando jugadores para el modo competitivo.", "Looking for players for versus mode.", "Procurando jogadores para o modo competitivo.", "Ricerca giocatori per la modalità competitiva.", "正在寻找对战模式的玩家。" ),gml_Script_tr( _inst , _other , "Espera un momento", "Please wait", "Espere um momento", "Attendi un momento", "请稍候" ),gml_Script_tr( _inst , _other , "¡Jugadores encontrados! Cargando nivel", "Players found! Loading level", "Jogadores encontrados! Carregando nível", "Giocatori trovati! Caricamento livello", "已找到玩家！正在加载关卡" ),gml_Script_tr( _inst , _other , "La conexión a internet no es lo suficientemente rápida\ny podrían producirse dificultades durante la partida.", "Your internet connection is not fast enough\nand there may be problems during the game.", "A conexão à internet não é rápida o suficiente\ne podem ocorrer problemas durante a partida.", "La connessione a internet non è abbastanza veloce\ne potrebbero esserci problemi durante la partita.", "网络连接速度不够快，\n游戏中可能会出现问题。" ),gml_Script_tr( _inst , _other , "Izquierda/derecha: cambiar personaje", "Left/right: change character", "Esquerda/direita: trocar personagem", "Sinistra/destra: cambia personaggio", "左/右：更换角色" ));
+_inst.gmlrt=__yy_gml_object_create( _inst, (global.gml___struct___50 = __yy_method( _inst, gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Buscar sala", "Find a Room", "Procurar sala", "Cerca stanza", "寻找房间" ),gml_Script_tr( _inst , _other , "Sala", "Room", "Sala", "Stanza", "房间" ),gml_Script_tr( _inst , _other , "Código de sala", "Room code", "Código da sala", "Codice stanza", "房间代码" ),gml_Script_tr( _inst , _other , "Unirse", "Join", "Entrar", "Entra", "加入" ),gml_Script_tr( _inst , _other , "Elegir nivel", "Choose level", "Escolher nível", "Scegli livello", "选择关卡" ),gml_Script_tr( _inst , _other , "Editor", "Editor", "Editor", "Editor", "编辑器" ),gml_Script_tr( _inst , _other , "Editar", "Edit", "Editar", "Modifica", "编辑" ),gml_Script_tr( _inst , _other , "Esperando a que el anfitrión empiece a editar", "Waiting for the host to start editing", "Esperando o anfitrião começar a editar", "In attesa che l'host inizi a modificare", "等待房主开始编辑" ),gml_Script_tr( _inst , _other , "Pública", "Public", "Pública", "Pubblica", "公开" ),gml_Script_tr( _inst , _other , "Privada", "Private", "Privada", "Privata", "私密" ),gml_Script_tr( _inst , _other , "Conectando", "Connecting", "Conectando", "Connessione", "连接中" ),gml_Script_tr( _inst , _other , "Buscando jugadores", "Looking for players", "Procurando jogadores", "Ricerca giocatori", "正在寻找玩家" ),gml_Script_tr( _inst , _other , "Esperando jugadores", "Waiting for players", "Esperando jogadores", "In attesa di giocatori", "等待玩家" ),gml_Script_tr( _inst , _other , "Esperando a que el anfitrión elija nivel", "Waiting for the host to choose a level", "Esperando o anfitrião escolher o nível", "In attesa che l'host scelga il livello", "等待房主选择关卡" ),gml_Script_tr( _inst , _other , "Cargando nivel", "Loading level", "Carregando nível", "Caricamento livello", "正在加载关卡" ),gml_Script_tr( _inst , _other , "No hay salas públicas. ¡Crea una!", "No public rooms. Make one!", "Não há salas públicas. Crie uma!", "Nessuna stanza pubblica. Creane una!", "没有公开房间，创建一个吧！" ),gml_Script_tr( _inst , _other , "Anfitrión", "Host", "Anfitrião", "Host", "房主" ),gml_Script_tr( _inst , _other , "Tú", "You", "Você", "Tu", "你" ),gml_Script_tr( _inst , _other , "Hacen falta 2 jugadores", "You need 2 players", "São precisos 2 jogadores", "Servono 2 giocatori", "需要 2 名玩家" ),gml_Script_tr( _inst , _other , "Buscando jugadores para el modo cooperativo.", "Looking for players for co-op mode.", "Procurando jogadores para o modo cooperativo.", "Ricerca giocatori per la modalità cooperativa.", "正在寻找合作模式的玩家。" ),gml_Script_tr( _inst , _other , "Buscando jugadores para el modo competitivo.", "Looking for players for versus mode.", "Procurando jogadores para o modo competitivo.", "Ricerca giocatori per la modalità competitiva.", "正在寻找对战模式的玩家。" ),gml_Script_tr( _inst , _other , "Espera un momento", "Please wait", "Espere um momento", "Attendi un momento", "请稍候" ),gml_Script_tr( _inst , _other , "¡Jugadores encontrados! Cargando nivel", "Players found! Loading level", "Jogadores encontrados! Carregando nível", "Giocatori trovati! Caricamento livello", "已找到玩家！正在加载关卡" ),gml_Script_tr( _inst , _other , "La conexión a internet no es lo suficientemente rápida\ny podrían producirse dificultades durante la partida.", "Your internet connection is not fast enough\nand there may be problems during the game.", "A conexão à internet não é rápida o suficiente\ne podem ocorrer problemas durante a partida.", "La connessione a internet non è abbastanza veloce\ne potrebbero esserci problemi durante la partita.", "网络连接速度不够快，\n游戏中可能会出现问题。" ),gml_Script_tr( _inst , _other , "Izquierda/derecha: cambiar personaje", "Left/right: change character", "Esquerda/direita: trocar personagem", "Sinistra/destra: cambia personaggio", "左/右：更换角色" ));
 _inst.gmlred_error_txt=__yy_method( _inst, gml_Script_anon_40_37375_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlred_codigo="";
 _inst.gmlred_busca_modo="coop";
@@ -1177351,11 +1177353,11 @@ __yyg_call_method(_inst.gmlmj_pedir_mundo)( _inst , _other  );
 ;
 (_inst.gmlred_modo_txt = __yy_method( _inst, gml_Script_red_modo_txt_40_gml_Object_obj_online_mundo_Create_0));
 }
-function gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___35@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___35@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlexplorar=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1177575,23 +1177577,6 @@ draw_sprite_ext( _inst , YYASSET_REF(0x0100057C), _inst.gmlanim_hover, yyfplus(_
 }
 }
 
-function gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.x=42;
-_inst.y=99;
-_inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-_inst.gmlvalor=0;
-}
-}
-}
-}
-
 function gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___37@gml_Object_obj_online_mundo_Create_0"; }
@@ -1177599,7 +1177584,7 @@ if (gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=208;
+_inst.x=42;
 _inst.y=99;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
@@ -1177616,8 +1177601,8 @@ if (gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=42;
-_inst.y=130;
+_inst.x=208;
+_inst.y=99;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 _inst.gmlvalor=0;
@@ -1177633,7 +1177618,7 @@ if (gml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=208;
+_inst.x=42;
 _inst.y=130;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
@@ -1177650,8 +1177635,8 @@ if (gml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=42;
-_inst.y=160;
+_inst.x=208;
+_inst.y=130;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 _inst.gmlvalor=0;
@@ -1177667,7 +1177652,7 @@ if (gml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=208;
+_inst.x=42;
 _inst.y=160;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
@@ -1177684,8 +1177669,8 @@ if (gml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=42;
-_inst.y=190;
+_inst.x=208;
+_inst.y=160;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 _inst.gmlvalor=0;
@@ -1177701,7 +1177686,7 @@ if (gml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=208;
+_inst.x=42;
 _inst.y=190;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
@@ -1177718,8 +1177703,8 @@ if (gml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.x=42;
-_inst.y=220;
+_inst.x=208;
+_inst.y=190;
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 _inst.gmlvalor=0;
@@ -1177733,6 +1177718,23 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___45@gml_Object_obj_online_mundo_Create_0"; }
 if (gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___45@gml_Object_obj_online_mundo_Create_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.x=42;
+_inst.y=220;
+_inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlopciones=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+_inst.gmlvalor=0;
+}
+}
+}
+}
+
+function gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___46@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___46@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.x=208;
@@ -1177757,11 +1177759,11 @@ _inst.gmlreq_clasif=gml_Script_online_request( _inst , _other , "GET", gml_q, g_
 }
 }
 
-function gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___46@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___46@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltitulo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1177977,11 +1177979,11 @@ if ( (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , argument2, 
 }
 }
 
-function gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___48@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___48@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmljugador=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1178008,11 +1178010,11 @@ _inst.gmlsin_locales=$$args[__yy_gml_array_check_index(2+ (17), $$args)];
 }
 }
 
-function gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___48@anon@26402@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___48@anon@26402@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___49@anon@26402@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___49@anon@26402@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlpad=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1178026,7 +1178028,7 @@ function gml_Script_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0( _inst
 {
 _inst.gmlmj_slots=(__yy_gml_array_create([]));
 var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {_inst.gmlmj_slots = __yy_gml_array_check( _inst.gmlmj_slots, 3957349739 );
-_inst.gmlmj_slots[__yy_gml_array_check_index_set(gmlk)]=__yy_gml_object_create( _inst, (global.gml___struct___48 = __yy_method( _inst, gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0)),(-1),gmlk)};
+_inst.gmlmj_slots[__yy_gml_array_check_index_set(gmlk)]=__yy_gml_object_create( _inst, (global.gml___struct___49 = __yy_method( _inst, gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0)),(-1),gmlk)};
 _inst.gmlmj_entrada_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),600);
 }
 }
@@ -1178247,11 +1178249,11 @@ if ( yyfequal(_inst.gmlmj_tab,0)) {__yyg_call_method(_inst.gmlmj_pedir_mundo)( _
 }
 }
 
-function gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___49@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___49@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___50@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___50@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlbuscar_t=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1179155,7 +1179157,7 @@ if ( (yyGetBool(!yyGetBool(is_undefined( global.gmlmp_empezar )))) && (yyGetBool
 var gml_e = global.gmlmp_empezar;
 global.gmlmp_empezar=g_pBuiltIn.undefined;
 if ( !yyGetBool(is_undefined( global.gmlmp_sala ))) {{
-_inst.gmlsel=( yyGetBool(is_struct( yyInst(_inst,_other,gml_e).gmlinfo )) ? yyInst(_inst,_other,gml_e).gmlinfo : __yy_gml_object_create( _inst, (global.gml___struct___50 = __yy_method( _inst, gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0))));
+_inst.gmlsel=( yyGetBool(is_struct( yyInst(_inst,_other,gml_e).gmlinfo )) ? yyInst(_inst,_other,gml_e).gmlinfo : __yy_gml_object_create( _inst, (global.gml___struct___51 = __yy_method( _inst, gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0))));
 yyInst(_inst,_other,_inst.gmlsel).gmlcode=yyInst(_inst,_other,gml_e).gmlnivel;
 _inst.gmlmj_pend_red=gml_e;
 _inst.gmlred_cargando=true;
@@ -1179485,7 +1179487,7 @@ if ( yyfnotequal(_inst.gmlreq_datos,(-1))) {return;}
 if ( yyGetBool(_inst.gmlmj_red_niv)) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 var gml_info = gml_lista[__yy_gml_array_check_index(gmli, gml_lista)];
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___51 = __yy_method( _inst, gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___52 = __yy_method( _inst, gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
 _inst.gmlmj_red_niv=false;
 _inst.gmlpantalla="red_sala";
 return;
@@ -1179493,7 +1179495,7 @@ return;
 ;}
 ;
 var gml_jug = (__yy_gml_array_create([]));
-var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyfgreaterequal(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,0)) {array_push( gml_jug, __yy_gml_object_create( _inst, (global.gml___struct___53 = __yy_method( _inst, gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpj) );}
+var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyfgreaterequal(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,0)) {array_push( gml_jug, __yy_gml_object_create( _inst, (global.gml___struct___54 = __yy_method( _inst, gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpj) );}
 };
 if ( yyfless(array_length( gml_jug ),2)) {{
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020002FB) );
@@ -1179580,7 +1179582,7 @@ return;
 if ( (yyGetBool(yyfequal(gml_accion,"coop"))) || (yyGetBool(yyfequal(gml_accion,"comp")))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___54 = __yy_method( _inst, gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0)),gml_accion) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___55 = __yy_method( _inst, gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0)),gml_accion) );
 _inst.gmlred_busca_modo=gml_accion;
 _inst.gmlred_busca_t=0;
 _inst.gmlmj_busca="";
@@ -1179593,7 +1179595,7 @@ return;
 if ( yyfequal(gml_accion,"crear")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___55 = __yy_method( _inst, gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___56 = __yy_method( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0))) );
 __yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_13542_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
@@ -1179617,7 +1179619,7 @@ return;
 if ( yyfequal(_inst.gmlpantalla,"red_buscar")) {{
 if ( yyfgreater(g_pBuiltIn.get_current_time(),_inst.gmlred_lista_t)) {{
 _inst.gmlred_lista_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),3000);
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___56 = __yy_method( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___57 = __yy_method( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0))) );
 }
 ;}
 ;
@@ -1179664,7 +1179666,7 @@ if ( yyfequal(gml_hh,"unir")) {gml_unir=true;}
 var gml_s = gml_l[__yy_gml_array_check_index(real( string_delete( gml_hh, 1, 1 ) ), gml_l)];
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___57 = __yy_method( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_s).gmlcodigo) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___58 = __yy_method( _inst, gml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_s).gmlcodigo) );
 __yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
@@ -1179684,7 +1179686,7 @@ return;
 _inst.gmlfoco="";
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___58 = __yy_method( _inst, gml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlred_codigo) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___59 = __yy_method( _inst, gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlred_codigo) );
 __yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0) );
 }
 ;}
@@ -1179696,7 +1179698,7 @@ return;
 if ( yyfequal(_inst.gmlpantalla,"red_busca")) {{
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 185, 23, 23 )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___59 = __yy_method( _inst, gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___60 = __yy_method( _inst, gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0))) );
 gml_Script_mp_desconectar( _inst , _other  );
 _inst.gmlred_cargando=false;
 __yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_16243_40_gml_Object_obj_online_mundo_Step_0) );
@@ -1179767,7 +1179769,7 @@ return;
 ;
 _inst.gmlred_quiere=false;
 var gml_info = _inst.gmlmj_mundo[__yy_gml_array_check_index(irandom( yyfminus(__yy_gml_errCheck(array_length( _inst.gmlmj_mundo )),1) ), _inst.gmlmj_mundo)];
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___60 = __yy_method( _inst, gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___61 = __yy_method( _inst, gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
 _inst.gmlred_busca_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),100000);
 _inst.gmlred_cuenta_t=0;
 return;
@@ -1179790,7 +1179792,7 @@ if ( yyfequal(_inst.gmlpantalla,"red_sala")) {{
 var gml_s = global.gmlmp_sala;
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 185, 23, 23 )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___62 = __yy_method( _inst, gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___63 = __yy_method( _inst, gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0))) );
 gml_Script_mp_desconectar( _inst , _other  );
 _inst.gmlred_cargando=false;
 __yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_18994_40_gml_Object_obj_online_mundo_Step_0) );
@@ -1179814,7 +1179816,7 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 ;
 if ( yyfnotequal(gml_h,0)) {{
 global.gmljugador=yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(global.gmljugador),__yy_gml_errCheck(sign( gml_h ))),4)),4);
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___63 = __yy_method( _inst, gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___64 = __yy_method( _inst, gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador) );
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020001FB) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020001FB), 0, false );
 }
@@ -1179838,18 +1179840,18 @@ if ( !yyGetBool(gmlclic)) {return;}
 ;
 if ( yyfequal(gml_hh,"publica")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___64 = __yy_method( _inst, gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0)),!yyGetBool(yyInst(_inst,_other,gml_s).gmlpublica)) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___65 = __yy_method( _inst, gml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0)),!yyGetBool(yyInst(_inst,_other,gml_s).gmlpublica)) );
 }
 ;}
  else {if ( yyfequal(gml_hh,"modo")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___65 = __yy_method( _inst, gml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0)),( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"coop") ? "comp" : ( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"comp") ? "edit" : "coop"))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___66 = __yy_method( _inst, gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0)),( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"coop") ? "comp" : ( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"comp") ? "edit" : "coop"))) );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(gml_hh,"elegir"))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"edit")))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 _inst.gmlred_cargando=true;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___66 = __yy_method( _inst, gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___67 = __yy_method( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0))) );
 }
 ;}
  else {if ( yyfequal(gml_hh,"elegir")) {{
@@ -1180198,11 +1180200,11 @@ return;
 ;}
 ;
 }
-function gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___50@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___50@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlname="";
 _inst.gmlauthor="";
@@ -1180270,11 +1180272,11 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___52@___struct___51@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___52@___struct___51@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___53@___struct___52@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___53@___struct___52@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlcode=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1180290,27 +1180292,27 @@ _inst.gmlstyle=$$args[__yy_gml_array_check_index(2+ (7), $$args)];
 }
 }
 
-function gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___52@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___52@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="empezar";
 _inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___52 = __yy_method( _inst, gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
+_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___53 = __yy_method( _inst, gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
 }
 }
 }
 }
 
-function gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___53@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___53@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlpad=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1180346,11 +1180348,11 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___55@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___55@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="rapida";
@@ -1180367,11 +1180369,11 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___55@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___55@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="crear";
 _inst.gmlpublica=false;
@@ -1180394,11 +1180396,11 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="lista";
 }
@@ -1180408,27 +1180410,6 @@ _inst.gmlt="lista";
 function gml_Script_anon_40_14475_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red";
-_inst.gmlmj_hover="";
-}
-}
-
-function gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlt="unir";
-_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
-}
-}
-}
-
-function gml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-{
-_inst.gmlpantalla="red_sala";
 _inst.gmlmj_hover="";
 }
 }
@@ -1180447,7 +1180428,7 @@ _inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red_sala";
 _inst.gmlmj_hover="";
@@ -1180459,6 +1180440,27 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___59@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___59@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.gmlt="unir";
+_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
+}
+}
+}
+
+function gml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+{
+_inst.gmlpantalla="red_sala";
+_inst.gmlmj_hover="";
+}
+}
+
+function gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___60@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___60@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="salir";
 }
@@ -1180472,11 +1180474,11 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___61@___struct___60@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___61@___struct___60@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___62@___struct___61@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___62@___struct___61@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlcode=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1180492,27 +1180494,27 @@ _inst.gmlstyle=$$args[__yy_gml_array_check_index(2+ (7), $$args)];
 }
 }
 
-function gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___60@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___60@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___61@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___61@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="empezar";
 _inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___61 = __yy_method( _inst, gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
+_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___62 = __yy_method( _inst, gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
 }
 }
 }
 }
 
-function gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___62@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___62@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___63@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___63@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="salir";
 }
@@ -1180526,21 +1180528,6 @@ _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___63@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___63@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlt="yo";
-_inst.gmlnombre=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-}
-}
-}
-}
-
 function gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___64@gml_Object_obj_online_mundo_Step_0"; }
@@ -1180548,8 +1180535,9 @@ if (gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0.prototype.__
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="ajustes";
-_inst.gmlpublica=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlt="yo";
+_inst.gmlnombre=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 }
 }
 }
@@ -1180563,7 +1180551,7 @@ if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="ajustes";
-_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlpublica=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 }
@@ -1180574,6 +1180562,20 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___66@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___66@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.gmlt="ajustes";
+_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
+}
+}
+}
+
+function gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="empezar";
 }
@@ -1180831,7 +1180833,7 @@ _inst.gmlmj_pend_jug=g_pBuiltIn.undefined;
 if ( !yyGetBool(is_undefined( _inst.gmlmj_pend_red ))) {{
 _inst.gmlmj_pend_red=g_pBuiltIn.undefined;
 _inst.gmlred_cargando=false;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___67 = __yy_method( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___68 = __yy_method( _inst, gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62))) );
 global.gmlmp_sala=g_pBuiltIn.undefined;
 _inst.gmlpantalla="red";
 }
@@ -1180855,11 +1180857,11 @@ __yyg_call_method(_inst.gmlusar_datos)( _inst , _other , gmlr );
 ;}
 ;};};
 }
-function gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
+function gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Other_62"; }
-if (gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___68@gml_Object_obj_online_mundo_Other_62"; }
+if (gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___68@gml_Object_obj_online_mundo_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62.prototype);
 {
 _inst.gmlt="salir";
 }
@@ -1207266,7 +1207268,7 @@ if ( yyfequal(gml_nuevo,1)) {global.gmlnumber_like=yyfplus(__yy_gml_errCheck(rea
 ;
 global.gmlnm_voto=gml_nuevo;
 gml_Script_snd3dw_play( _inst , _other , ( yyfequal(gml_nuevo,0) ? YYASSET_REF(0x0200000F) : YYASSET_REF(0x02000008)), 0, false );
-_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___68 = __yy_method( _inst, gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0)),gml_nuevo) );
+_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___69 = __yy_method( _inst, gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0)),gml_nuevo) );
 return;
 }
 ;}
@@ -1207285,11 +1207287,11 @@ __yy__v9865.gmlcodigo=global.gmllevel_id;}
 ;}
 ;
 }
-function gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0( _inst, _other){ 
+function gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___68@gml_Object_obj_menu_pausa_Step_0"; }
-if (gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type === undefined) { gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type = "gml_Script____struct___68@gml_Object_obj_menu_pausa_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___69@gml_Object_obj_menu_pausa_Step_0"; }
+if (gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type === undefined) { gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type = "gml_Script____struct___69@gml_Object_obj_menu_pausa_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlvote=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1233895,7 +1233897,7 @@ var __yy__v10933 = GetWithArray(YYASSET_REF(0x000000C9) );
 for( var __yy__v10934 in __yy__v10933 ) {
  if (!__yy__v10933.hasOwnProperty(__yy__v10934)) continue;
  var __yy__v10935 = __yy__v10933[__yy__v10934];
-if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3488 );
+if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3489 );
 gml_c[__yy_gml_array_check_index_set(__yy__v10935.gmlvalue)]=__yy__v10935.id;}
 ;}
 }
@@ -1237869,16 +1237871,16 @@ if ( yyfequal(gml_tn,0)) {gml_Script_scr_toast( _inst , _other , 1, gml_Script_t
 ;
 if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(gml_Script_aj_api_externo( _inst , _other  ),""))) && (yyGetBool(yyfgreaterequal(yyfminus(__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(get_timer(  )),1000)),__yy_gml_errCheck(_inst.gmlonline_ping_t)),15000)))) {{
 _inst.gmlonline_ping_t=yyfdivide(__yy_gml_errCheck(get_timer(  )),1000);
-_inst.gmlonline_ping_id=gml_Script_online_request( _inst , _other , "POST", "/api/me/ping", __yy_gml_object_create( _inst, (global.gml___struct___69 = __yy_method( _inst, gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0)),gml_Script_online_menu( _inst , _other  )) );
+_inst.gmlonline_ping_id=gml_Script_online_request( _inst , _other , "POST", "/api/me/ping", __yy_gml_object_create( _inst, (global.gml___struct___70 = __yy_method( _inst, gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0)),gml_Script_online_menu( _inst , _other  )) );
 }
 ;}
 ;
 }
-function gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0( _inst, _other){ 
+function gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___69@gml_Object_obj_persistent_Step_0"; }
-if (gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0.prototype.__type === undefined) { gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0.prototype.__type = "gml_Script____struct___69@gml_Object_obj_persistent_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___70@gml_Object_obj_persistent_Step_0"; }
+if (gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0.prototype.__type === undefined) { gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0.prototype.__type = "gml_Script____struct___70@gml_Object_obj_persistent_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlmenu=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1238775,16 +1238777,16 @@ if ( (yyGetBool(!yyGetBool(yyInst(_inst,_other,gml_r).gmlok))) || (yyGetBool(!yy
 ;
 var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,gml_r).gmlmensajes )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
 var gml_m = yyInst(_inst,_other,gml_r).gmlmensajes[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,gml_r).gmlmensajes)];
-if ( yyGetBool(is_struct( gml_m ))) {array_push( _inst.gmladmin_msgs, __yy_gml_object_create( _inst, (global.gml___struct___70 = __yy_method( _inst, gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62)),string( yyInst(_inst,_other,gml_m).gmlde ),string( yyInst(_inst,_other,gml_m).gmltexto )) );}
+if ( yyGetBool(is_struct( gml_m ))) {array_push( _inst.gmladmin_msgs, __yy_gml_object_create( _inst, (global.gml___struct___71 = __yy_method( _inst, gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62)),string( yyInst(_inst,_other,gml_m).gmlde ),string( yyInst(_inst,_other,gml_m).gmltexto )) );}
 ;
 }
 };
 }
-function gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62( _inst, _other){ 
+function gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___70@gml_Object_obj_persistent_Other_62"; }
-if (gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62.prototype.__type === undefined) { gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62.prototype.__type = "gml_Script____struct___70@gml_Object_obj_persistent_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___71@gml_Object_obj_persistent_Other_62"; }
+if (gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62.prototype.__type === undefined) { gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62.prototype.__type = "gml_Script____struct___71@gml_Object_obj_persistent_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlde=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1300827,7 +1300829,7 @@ io_clear(  );
 ;}
 ;
 var gml_cx = web_chat_leer(  );
-if ( yyfnotequal(gml_cx,"")) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___71 = __yy_method( _inst, gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1)),gml_cx) );}
+if ( yyfnotequal(gml_cx,"")) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___72 = __yy_method( _inst, gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1)),gml_cx) );}
 ;
 }
 ;}
@@ -1300851,11 +1300853,11 @@ _inst.gmlstart_pulsado=true;
 }
 };
 }
-function gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1( _inst, _other){ 
+function gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___71@gml_Object_obj_mj_control_Step_1"; }
-if (gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1.prototype.__type === undefined) { gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1.prototype.__type = "gml_Script____struct___71@gml_Object_obj_mj_control_Step_1"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___72@gml_Object_obj_mj_control_Step_1"; }
+if (gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1.prototype.__type === undefined) { gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1.prototype.__type = "gml_Script____struct___72@gml_Object_obj_mj_control_Step_1"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="chat";
@@ -1317273,6 +1317275,7 @@ global.gml___struct___68 = 0;
 global.gml___struct___69 = 0;
 global.gml___struct___70 = 0;
 global.gml___struct___71 = 0;
+global.gml___struct___72 = 0;
 
 gml_GlobalScript_scr_backgrounds( global, global );
 gml_GlobalScript_scr_texturas( global, global );
@@ -1318530,9 +1318533,9 @@ JSON_game.ScriptNames = [
 "gml_Script_mj_congelado", 
 "gml_Script_mj_fuera", 
 "gml_Script_mj_crear_jugador", 
-"gml_Script____struct___19@mj_muerte@scr_multijugador", 
+"gml_Script____struct___20@mj_muerte@scr_multijugador", 
 "gml_Script_mj_muerte", 
-"gml_Script____struct___20@mj_empezar@scr_multijugador", 
+"gml_Script____struct___21@mj_empezar@scr_multijugador", 
 "gml_Script_mj_empezar", 
 "gml_Script_mj_terminar", 
 "gml_Script_mj_split_tam", 
@@ -1318543,26 +1318546,26 @@ JSON_game.ScriptNames = [
 "gml_Script_mp_mi_mario", 
 "gml_Script_mp_init", 
 "gml_Script_mp_url", 
-"gml_Script____struct___21@mp_conectar@scr_multijugador", 
+"gml_Script____struct___22@mp_conectar@scr_multijugador", 
 "gml_Script_mp_conectar", 
 "gml_Script_mp_enviar", 
 "gml_Script_mp_desconectar", 
-"gml_Script____struct___22@mp_procesar@scr_multijugador", 
 "gml_Script____struct___23@mp_procesar@scr_multijugador", 
+"gml_Script____struct___24@mp_procesar@scr_multijugador", 
 "gml_Script_mp_procesar", 
-"gml_Script____struct___24@mp_jugadores@scr_multijugador", 
+"gml_Script____struct___25@mp_jugadores@scr_multijugador", 
 "gml_Script_mp_jugadores", 
 "gml_Script_mp_empezar_partida", 
-"gml_Script____struct___25@mp_nivel_listo@scr_multijugador", 
+"gml_Script____struct___26@mp_nivel_listo@scr_multijugador", 
 "gml_Script_mp_nivel_listo", 
-"gml_Script____struct___26@mp_salir_partida@scr_multijugador", 
+"gml_Script____struct___27@mp_salir_partida@scr_multijugador", 
 "gml_Script_mp_salir_partida", 
-"gml_Script____struct___27@mp_fin_nivel@scr_multijugador", 
+"gml_Script____struct___28@mp_fin_nivel@scr_multijugador", 
 "gml_Script_mp_fin_nivel", 
 "gml_Script_mp_actualizar_entrada", 
 "gml_Script_mp_pausa_alternar", 
 "gml_Script_mp_pausa_cerrar", 
-"gml_Script____struct___28@mp_pausa_paso@scr_multijugador", 
+"gml_Script____struct___29@mp_pausa_paso@scr_multijugador", 
 "gml_Script_mp_pausa_paso", 
 "gml_Script_mp_icono_mj", 
 "gml_Script_mp_titulo_pausa", 
@@ -1318585,8 +1318588,8 @@ JSON_game.ScriptNames = [
 "gml_GlobalScript_turn_towards_direction", 
 "gml_Script_turn_towards_direction", 
 "gml_Script_anon@145@gml_Object_obj_nm_reportar_Step_0", 
-"gml_Script____struct___29@gml_Object_obj_nm_reportar_Step_0", 
-"gml_Script____struct___30@gml_Object_obj_sinfin_Create_0", 
+"gml_Script____struct___30@gml_Object_obj_nm_reportar_Step_0", 
+"gml_Script____struct___31@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@2206@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@2387@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@2445@gml_Object_obj_sinfin_Create_0", 
@@ -1318596,7 +1318599,7 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@3857@anon@3320@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@3320@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@4088@gml_Object_obj_sinfin_Create_0", 
-"gml_Script____struct___33@anon@4325@gml_Object_obj_sinfin_Create_0", 
+"gml_Script____struct___34@anon@4325@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@4325@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@4573@gml_Object_obj_sinfin_Create_0", 
 "gml_Script_anon@5107@gml_Object_obj_sinfin_Create_0", 
@@ -1318606,7 +1318609,7 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@1846@gml_Object_obj_sinfin_Step_0", 
 "gml_Script_anon@2953@gml_Object_obj_sinfin_Step_0", 
 "gml_Script_anon@4664@gml_Object_obj_sinfin_Step_0", 
-"gml_Script____struct___34@gml_Object_obj_superado_bg_Step_0", 
+"gml_Script____struct___35@gml_Object_obj_superado_bg_Step_0", 
 "gml_Script_anon@1293@gml_Object_obj_publicar_nivel_Create_0", 
 "gml_Script_anon@242@gml_Object_obj_btn_import_Create_0", 
 "gml_Script__prepare@gml_Object_obj_dcw_Create_0", 
@@ -1318617,7 +1318620,7 @@ JSON_game.ScriptNames = [
 "gml_Script_change_urlID@gml_Object_obj_dcw_Create_0", 
 "gml_Script_change_urlToken@gml_Object_obj_dcw_Create_0", 
 "gml_Script_execute@gml_Object_obj_dcw_Create_0", 
-"gml_Script____struct___35@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@4031@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@4156@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@4414@gml_Object_obj_online_mundo_Create_0", 
@@ -1318630,7 +1318633,6 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@8311@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@8572@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@9130@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___36@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___37@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___38@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___39@gml_Object_obj_online_mundo_Create_0", 
@@ -1318640,8 +1318642,9 @@ JSON_game.ScriptNames = [
 "gml_Script____struct___43@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___44@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___45@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@12626@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___46@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@12626@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@14877@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@15186@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@16116@gml_Object_obj_online_mundo_Create_0", 
@@ -1318656,8 +1318659,8 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@20940@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@21562@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@21850@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___47@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___48@anon@26402@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___48@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___49@anon@26402@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@26402@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@26668@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@26853@gml_Object_obj_online_mundo_Create_0", 
@@ -1318668,11 +1318671,11 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@32823@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@33091@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@33560@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___49@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___50@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@37375@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@38684@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_red_modo_txt@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___50@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@5210@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@5362@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@5611@gml_Object_obj_online_mundo_Step_0", 
@@ -1318681,48 +1318684,48 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@7039@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@8103@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@8180@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___52@___struct___51@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___51@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___53@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___53@___struct___52@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___52@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@11855@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@11912@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@12615@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@12766@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___54@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@13269@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___55@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@13269@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@13542@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@13817@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___56@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@14475@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___57@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@15394@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@14475@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___58@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@15788@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@15394@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___59@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@16243@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___61@___struct___60@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@15788@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___60@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___62@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@18994@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@16243@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___62@___struct___61@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___61@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___63@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@18994@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___64@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___65@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___66@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@21408@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@21632@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@22919@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@23430@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@24691@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script_anon@29633@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___67@gml_Object_obj_online_mundo_Other_62", 
+"gml_Script____struct___68@gml_Object_obj_online_mundo_Other_62", 
 "gml_Script_anon@290@gml_Object_obj_btn_borrar_datos_Create_0", 
 "gml_Script_anon@233@gml_Object_obj_btn_borrar_datos_Step_1", 
 "gml_Script_anon@263@gml_Object_obj_btn_borrar_datos_Draw_0", 
-"gml_Script____struct___68@gml_Object_obj_menu_pausa_Step_0", 
-"gml_Script____struct___69@gml_Object_obj_persistent_Step_0", 
-"gml_Script____struct___70@gml_Object_obj_persistent_Other_62", 
-"gml_Script____struct___71@gml_Object_obj_mj_control_Step_1", 
+"gml_Script____struct___69@gml_Object_obj_menu_pausa_Step_0", 
+"gml_Script____struct___70@gml_Object_obj_persistent_Step_0", 
+"gml_Script____struct___71@gml_Object_obj_persistent_Other_62", 
+"gml_Script____struct___72@gml_Object_obj_mj_control_Step_1", 
 "gml_Script_anon@910@gml_Object_obj_aj_textura_Mouse_4"	];
 JSON_game.Scripts = [
 gml_GlobalScript_scr_backgrounds, 
@@ -1319502,9 +1319505,9 @@ gml_Script_mj_cargar,
 gml_Script_mj_congelado, 
 gml_Script_mj_fuera, 
 gml_Script_mj_crear_jugador, 
-gml_Script____struct___19_40_mj_muerte_40_scr_multijugador, 
+gml_Script____struct___20_40_mj_muerte_40_scr_multijugador, 
 gml_Script_mj_muerte, 
-gml_Script____struct___20_40_mj_empezar_40_scr_multijugador, 
+gml_Script____struct___21_40_mj_empezar_40_scr_multijugador, 
 gml_Script_mj_empezar, 
 gml_Script_mj_terminar, 
 gml_Script_mj_split_tam, 
@@ -1319515,26 +1319518,26 @@ gml_Script_mj_activar_vistas,
 gml_Script_mp_mi_mario, 
 gml_Script_mp_init, 
 gml_Script_mp_url, 
-gml_Script____struct___21_40_mp_conectar_40_scr_multijugador, 
+gml_Script____struct___22_40_mp_conectar_40_scr_multijugador, 
 gml_Script_mp_conectar, 
 gml_Script_mp_enviar, 
 gml_Script_mp_desconectar, 
-gml_Script____struct___22_40_mp_procesar_40_scr_multijugador, 
 gml_Script____struct___23_40_mp_procesar_40_scr_multijugador, 
+gml_Script____struct___24_40_mp_procesar_40_scr_multijugador, 
 gml_Script_mp_procesar, 
-gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador, 
+gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador, 
 gml_Script_mp_jugadores, 
 gml_Script_mp_empezar_partida, 
-gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador, 
+gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador, 
 gml_Script_mp_nivel_listo, 
-gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador, 
+gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador, 
 gml_Script_mp_salir_partida, 
-gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador, 
+gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador, 
 gml_Script_mp_fin_nivel, 
 gml_Script_mp_actualizar_entrada, 
 gml_Script_mp_pausa_alternar, 
 gml_Script_mp_pausa_cerrar, 
-gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador, 
+gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador, 
 gml_Script_mp_pausa_paso, 
 gml_Script_mp_icono_mj, 
 gml_Script_mp_titulo_pausa, 
@@ -1319557,8 +1319560,8 @@ gml_Script_tile_layer_find,
 gml_GlobalScript_turn_towards_direction, 
 gml_Script_turn_towards_direction, 
 gml_Script_anon_40_145_40_gml_Object_obj_nm_reportar_Step_0, 
-gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0, 
-gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0, 
+gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0, 
+gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_2206_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_2387_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_2445_40_gml_Object_obj_sinfin_Create_0, 
@@ -1319568,7 +1319571,7 @@ gml_Script_anon_40_3127_40_gml_Object_obj_sinfin_Create_0,
 gml_Script_anon_40_3857_40_anon_40_3320_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_3320_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_4088_40_gml_Object_obj_sinfin_Create_0, 
-gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0, 
+gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_4325_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_4573_40_gml_Object_obj_sinfin_Create_0, 
 gml_Script_anon_40_5107_40_gml_Object_obj_sinfin_Create_0, 
@@ -1319578,7 +1319581,7 @@ gml_Script_anon_40_6695_40_gml_Object_obj_sinfin_Create_0,
 gml_Script_anon_40_1846_40_gml_Object_obj_sinfin_Step_0, 
 gml_Script_anon_40_2953_40_gml_Object_obj_sinfin_Step_0, 
 gml_Script_anon_40_4664_40_gml_Object_obj_sinfin_Step_0, 
-gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0, 
+gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0, 
 gml_Script_anon_40_1293_40_gml_Object_obj_publicar_nivel_Create_0, 
 gml_Script_anon_40_242_40_gml_Object_obj_btn_import_Create_0, 
 gml_Script__prepare_40_gml_Object_obj_dcw_Create_0, 
@@ -1319589,7 +1319592,7 @@ gml_Script_destroy_40_gml_Object_obj_dcw_Create_0,
 gml_Script_change_urlID_40_gml_Object_obj_dcw_Create_0, 
 gml_Script_change_urlToken_40_gml_Object_obj_dcw_Create_0, 
 gml_Script_execute_40_gml_Object_obj_dcw_Create_0, 
-gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_4031_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_4156_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_4414_40_gml_Object_obj_online_mundo_Create_0, 
@@ -1319602,7 +1319605,6 @@ gml_Script_anon_40_7895_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script_anon_40_8311_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_8572_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_9130_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0, 
@@ -1319612,8 +1319614,9 @@ gml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_12626_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_12626_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_14877_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_15186_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_16116_40_gml_Object_obj_online_mundo_Create_0, 
@@ -1319628,8 +1319631,8 @@ gml_Script_anon_40_20127_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script_anon_40_20940_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_21562_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_21850_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_26668_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_26853_40_gml_Object_obj_online_mundo_Create_0, 
@@ -1319640,11 +1319643,11 @@ gml_Script_anon_40_32422_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script_anon_40_32823_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_33091_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_33560_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_37375_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_38684_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_red_modo_txt_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_5210_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_5362_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_5611_40_gml_Object_obj_online_mundo_Step_0, 
@@ -1319653,48 +1319656,48 @@ gml_Script_anon_40_6468_40_gml_Object_obj_online_mundo_Step_0,
 gml_Script_anon_40_7039_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_8103_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_8180_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_11855_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_11912_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_12615_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_12766_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_13269_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_13269_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_13542_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_13817_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_14475_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_14475_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_16243_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_18994_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_16243_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_18994_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_21408_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_21632_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_22919_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_23430_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_24691_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script_anon_40_29633_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62, 
+gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62, 
 gml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0, 
 gml_Script_anon_40_233_40_gml_Object_obj_btn_borrar_datos_Step_1, 
 gml_Script_anon_40_263_40_gml_Object_obj_btn_borrar_datos_Draw_0, 
-gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0, 
-gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0, 
-gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62, 
-gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1, 
+gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0, 
+gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0, 
+gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62, 
+gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1, 
 gml_Script_anon_40_910_40_gml_Object_obj_aj_textura_Mouse_4	];
 const kgml_GlobalScript_scr_backgrounds = 100000;
 const kgml_Script_scr_bg_capas = 100001;
@@ -1320473,9 +1320476,9 @@ const kgml_Script_mj_cargar = 100773;
 const kgml_Script_mj_congelado = 100774;
 const kgml_Script_mj_fuera = 100775;
 const kgml_Script_mj_crear_jugador = 100776;
-const kgml_Script____struct___19_40_mj_muerte_40_scr_multijugador = 100777;
+const kgml_Script____struct___20_40_mj_muerte_40_scr_multijugador = 100777;
 const kgml_Script_mj_muerte = 100778;
-const kgml_Script____struct___20_40_mj_empezar_40_scr_multijugador = 100779;
+const kgml_Script____struct___21_40_mj_empezar_40_scr_multijugador = 100779;
 const kgml_Script_mj_empezar = 100780;
 const kgml_Script_mj_terminar = 100781;
 const kgml_Script_mj_split_tam = 100782;
@@ -1320486,26 +1320489,26 @@ const kgml_Script_mj_activar_vistas = 100786;
 const kgml_Script_mp_mi_mario = 100787;
 const kgml_Script_mp_init = 100788;
 const kgml_Script_mp_url = 100789;
-const kgml_Script____struct___21_40_mp_conectar_40_scr_multijugador = 100790;
+const kgml_Script____struct___22_40_mp_conectar_40_scr_multijugador = 100790;
 const kgml_Script_mp_conectar = 100791;
 const kgml_Script_mp_enviar = 100792;
 const kgml_Script_mp_desconectar = 100793;
-const kgml_Script____struct___22_40_mp_procesar_40_scr_multijugador = 100794;
-const kgml_Script____struct___23_40_mp_procesar_40_scr_multijugador = 100795;
+const kgml_Script____struct___23_40_mp_procesar_40_scr_multijugador = 100794;
+const kgml_Script____struct___24_40_mp_procesar_40_scr_multijugador = 100795;
 const kgml_Script_mp_procesar = 100796;
-const kgml_Script____struct___24_40_mp_jugadores_40_scr_multijugador = 100797;
+const kgml_Script____struct___25_40_mp_jugadores_40_scr_multijugador = 100797;
 const kgml_Script_mp_jugadores = 100798;
 const kgml_Script_mp_empezar_partida = 100799;
-const kgml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador = 100800;
+const kgml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador = 100800;
 const kgml_Script_mp_nivel_listo = 100801;
-const kgml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador = 100802;
+const kgml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador = 100802;
 const kgml_Script_mp_salir_partida = 100803;
-const kgml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador = 100804;
+const kgml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador = 100804;
 const kgml_Script_mp_fin_nivel = 100805;
 const kgml_Script_mp_actualizar_entrada = 100806;
 const kgml_Script_mp_pausa_alternar = 100807;
 const kgml_Script_mp_pausa_cerrar = 100808;
-const kgml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador = 100809;
+const kgml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador = 100809;
 const kgml_Script_mp_pausa_paso = 100810;
 const kgml_Script_mp_icono_mj = 100811;
 const kgml_Script_mp_titulo_pausa = 100812;
@@ -1320528,8 +1320531,8 @@ const kgml_Script_tile_layer_find = 100828;
 const kgml_GlobalScript_turn_towards_direction = 100829;
 const kgml_Script_turn_towards_direction = 100830;
 const kgml_Script_anon_40_145_40_gml_Object_obj_nm_reportar_Step_0 = 100831;
-const kgml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0 = 100832;
-const kgml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0 = 100833;
+const kgml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0 = 100832;
+const kgml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0 = 100833;
 const kgml_Script_anon_40_2206_40_gml_Object_obj_sinfin_Create_0 = 100834;
 const kgml_Script_anon_40_2387_40_gml_Object_obj_sinfin_Create_0 = 100835;
 const kgml_Script_anon_40_2445_40_gml_Object_obj_sinfin_Create_0 = 100836;
@@ -1320539,7 +1320542,7 @@ const kgml_Script_anon_40_3127_40_gml_Object_obj_sinfin_Create_0 = 100839;
 const kgml_Script_anon_40_3857_40_anon_40_3320_40_gml_Object_obj_sinfin_Create_0 = 100840;
 const kgml_Script_anon_40_3320_40_gml_Object_obj_sinfin_Create_0 = 100841;
 const kgml_Script_anon_40_4088_40_gml_Object_obj_sinfin_Create_0 = 100842;
-const kgml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0 = 100843;
+const kgml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0 = 100843;
 const kgml_Script_anon_40_4325_40_gml_Object_obj_sinfin_Create_0 = 100844;
 const kgml_Script_anon_40_4573_40_gml_Object_obj_sinfin_Create_0 = 100845;
 const kgml_Script_anon_40_5107_40_gml_Object_obj_sinfin_Create_0 = 100846;
@@ -1320549,7 +1320552,7 @@ const kgml_Script_anon_40_6695_40_gml_Object_obj_sinfin_Create_0 = 100849;
 const kgml_Script_anon_40_1846_40_gml_Object_obj_sinfin_Step_0 = 100850;
 const kgml_Script_anon_40_2953_40_gml_Object_obj_sinfin_Step_0 = 100851;
 const kgml_Script_anon_40_4664_40_gml_Object_obj_sinfin_Step_0 = 100852;
-const kgml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0 = 100853;
+const kgml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0 = 100853;
 const kgml_Script_anon_40_1293_40_gml_Object_obj_publicar_nivel_Create_0 = 100854;
 const kgml_Script_anon_40_242_40_gml_Object_obj_btn_import_Create_0 = 100855;
 const kgml_Script__prepare_40_gml_Object_obj_dcw_Create_0 = 100856;
@@ -1320560,7 +1320563,7 @@ const kgml_Script_destroy_40_gml_Object_obj_dcw_Create_0 = 100860;
 const kgml_Script_change_urlID_40_gml_Object_obj_dcw_Create_0 = 100861;
 const kgml_Script_change_urlToken_40_gml_Object_obj_dcw_Create_0 = 100862;
 const kgml_Script_execute_40_gml_Object_obj_dcw_Create_0 = 100863;
-const kgml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0 = 100864;
+const kgml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0 = 100864;
 const kgml_Script_anon_40_4031_40_gml_Object_obj_online_mundo_Create_0 = 100865;
 const kgml_Script_anon_40_4156_40_gml_Object_obj_online_mundo_Create_0 = 100866;
 const kgml_Script_anon_40_4414_40_gml_Object_obj_online_mundo_Create_0 = 100867;
@@ -1320573,18 +1320576,18 @@ const kgml_Script_anon_40_7895_40_gml_Object_obj_online_mundo_Create_0 = 100873;
 const kgml_Script_anon_40_8311_40_gml_Object_obj_online_mundo_Create_0 = 100874;
 const kgml_Script_anon_40_8572_40_gml_Object_obj_online_mundo_Create_0 = 100875;
 const kgml_Script_anon_40_9130_40_gml_Object_obj_online_mundo_Create_0 = 100876;
-const kgml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0 = 100877;
-const kgml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0 = 100878;
-const kgml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0 = 100879;
-const kgml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0 = 100880;
-const kgml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0 = 100881;
-const kgml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0 = 100882;
-const kgml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0 = 100883;
-const kgml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0 = 100884;
-const kgml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0 = 100885;
-const kgml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0 = 100886;
+const kgml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0 = 100877;
+const kgml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0 = 100878;
+const kgml_Script____struct___39_40_gml_Object_obj_online_mundo_Create_0 = 100879;
+const kgml_Script____struct___40_40_gml_Object_obj_online_mundo_Create_0 = 100880;
+const kgml_Script____struct___41_40_gml_Object_obj_online_mundo_Create_0 = 100881;
+const kgml_Script____struct___42_40_gml_Object_obj_online_mundo_Create_0 = 100882;
+const kgml_Script____struct___43_40_gml_Object_obj_online_mundo_Create_0 = 100883;
+const kgml_Script____struct___44_40_gml_Object_obj_online_mundo_Create_0 = 100884;
+const kgml_Script____struct___45_40_gml_Object_obj_online_mundo_Create_0 = 100885;
+const kgml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0 = 100886;
 const kgml_Script_anon_40_12626_40_gml_Object_obj_online_mundo_Create_0 = 100887;
-const kgml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0 = 100888;
+const kgml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0 = 100888;
 const kgml_Script_anon_40_14877_40_gml_Object_obj_online_mundo_Create_0 = 100889;
 const kgml_Script_anon_40_15186_40_gml_Object_obj_online_mundo_Create_0 = 100890;
 const kgml_Script_anon_40_16116_40_gml_Object_obj_online_mundo_Create_0 = 100891;
@@ -1320599,8 +1320602,8 @@ const kgml_Script_anon_40_20127_40_gml_Object_obj_online_mundo_Create_0 = 100899
 const kgml_Script_anon_40_20940_40_gml_Object_obj_online_mundo_Create_0 = 100900;
 const kgml_Script_anon_40_21562_40_gml_Object_obj_online_mundo_Create_0 = 100901;
 const kgml_Script_anon_40_21850_40_gml_Object_obj_online_mundo_Create_0 = 100902;
-const kgml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0 = 100903;
-const kgml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0 = 100904;
+const kgml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0 = 100903;
+const kgml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0 = 100904;
 const kgml_Script_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0 = 100905;
 const kgml_Script_anon_40_26668_40_gml_Object_obj_online_mundo_Create_0 = 100906;
 const kgml_Script_anon_40_26853_40_gml_Object_obj_online_mundo_Create_0 = 100907;
@@ -1320611,11 +1320614,11 @@ const kgml_Script_anon_40_32422_40_gml_Object_obj_online_mundo_Create_0 = 100911
 const kgml_Script_anon_40_32823_40_gml_Object_obj_online_mundo_Create_0 = 100912;
 const kgml_Script_anon_40_33091_40_gml_Object_obj_online_mundo_Create_0 = 100913;
 const kgml_Script_anon_40_33560_40_gml_Object_obj_online_mundo_Create_0 = 100914;
-const kgml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0 = 100915;
+const kgml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0 = 100915;
 const kgml_Script_anon_40_37375_40_gml_Object_obj_online_mundo_Create_0 = 100916;
 const kgml_Script_anon_40_38684_40_gml_Object_obj_online_mundo_Create_0 = 100917;
 const kgml_Script_red_modo_txt_40_gml_Object_obj_online_mundo_Create_0 = 100918;
-const kgml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0 = 100919;
+const kgml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0 = 100919;
 const kgml_Script_anon_40_5210_40_gml_Object_obj_online_mundo_Step_0 = 100920;
 const kgml_Script_anon_40_5362_40_gml_Object_obj_online_mundo_Step_0 = 100921;
 const kgml_Script_anon_40_5611_40_gml_Object_obj_online_mundo_Step_0 = 100922;
@@ -1320624,48 +1320627,48 @@ const kgml_Script_anon_40_6468_40_gml_Object_obj_online_mundo_Step_0 = 100924;
 const kgml_Script_anon_40_7039_40_gml_Object_obj_online_mundo_Step_0 = 100925;
 const kgml_Script_anon_40_8103_40_gml_Object_obj_online_mundo_Step_0 = 100926;
 const kgml_Script_anon_40_8180_40_gml_Object_obj_online_mundo_Step_0 = 100927;
-const kgml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0 = 100928;
-const kgml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0 = 100929;
-const kgml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0 = 100930;
+const kgml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0 = 100928;
+const kgml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0 = 100929;
+const kgml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0 = 100930;
 const kgml_Script_anon_40_11855_40_gml_Object_obj_online_mundo_Step_0 = 100931;
 const kgml_Script_anon_40_11912_40_gml_Object_obj_online_mundo_Step_0 = 100932;
 const kgml_Script_anon_40_12615_40_gml_Object_obj_online_mundo_Step_0 = 100933;
 const kgml_Script_anon_40_12766_40_gml_Object_obj_online_mundo_Step_0 = 100934;
-const kgml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0 = 100935;
+const kgml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0 = 100935;
 const kgml_Script_anon_40_13269_40_gml_Object_obj_online_mundo_Step_0 = 100936;
-const kgml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0 = 100937;
+const kgml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0 = 100937;
 const kgml_Script_anon_40_13542_40_gml_Object_obj_online_mundo_Step_0 = 100938;
 const kgml_Script_anon_40_13817_40_gml_Object_obj_online_mundo_Step_0 = 100939;
-const kgml_Script____struct___56_40_gml_Object_obj_online_mundo_Step_0 = 100940;
+const kgml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0 = 100940;
 const kgml_Script_anon_40_14475_40_gml_Object_obj_online_mundo_Step_0 = 100941;
-const kgml_Script____struct___57_40_gml_Object_obj_online_mundo_Step_0 = 100942;
+const kgml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0 = 100942;
 const kgml_Script_anon_40_15394_40_gml_Object_obj_online_mundo_Step_0 = 100943;
-const kgml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0 = 100944;
+const kgml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0 = 100944;
 const kgml_Script_anon_40_15788_40_gml_Object_obj_online_mundo_Step_0 = 100945;
-const kgml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0 = 100946;
+const kgml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0 = 100946;
 const kgml_Script_anon_40_16243_40_gml_Object_obj_online_mundo_Step_0 = 100947;
-const kgml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0 = 100948;
-const kgml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0 = 100949;
-const kgml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0 = 100950;
+const kgml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0 = 100948;
+const kgml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0 = 100949;
+const kgml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0 = 100950;
 const kgml_Script_anon_40_18994_40_gml_Object_obj_online_mundo_Step_0 = 100951;
-const kgml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0 = 100952;
-const kgml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0 = 100953;
-const kgml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0 = 100954;
-const kgml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0 = 100955;
+const kgml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0 = 100952;
+const kgml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0 = 100953;
+const kgml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0 = 100954;
+const kgml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0 = 100955;
 const kgml_Script_anon_40_21408_40_gml_Object_obj_online_mundo_Step_0 = 100956;
 const kgml_Script_anon_40_21632_40_gml_Object_obj_online_mundo_Step_0 = 100957;
 const kgml_Script_anon_40_22919_40_gml_Object_obj_online_mundo_Step_0 = 100958;
 const kgml_Script_anon_40_23430_40_gml_Object_obj_online_mundo_Step_0 = 100959;
 const kgml_Script_anon_40_24691_40_gml_Object_obj_online_mundo_Step_0 = 100960;
 const kgml_Script_anon_40_29633_40_gml_Object_obj_online_mundo_Step_0 = 100961;
-const kgml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62 = 100962;
+const kgml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62 = 100962;
 const kgml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0 = 100963;
 const kgml_Script_anon_40_233_40_gml_Object_obj_btn_borrar_datos_Step_1 = 100964;
 const kgml_Script_anon_40_263_40_gml_Object_obj_btn_borrar_datos_Draw_0 = 100965;
-const kgml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0 = 100966;
-const kgml_Script____struct___69_40_gml_Object_obj_persistent_Step_0 = 100967;
-const kgml_Script____struct___70_40_gml_Object_obj_persistent_Other_62 = 100968;
-const kgml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1 = 100969;
+const kgml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0 = 100966;
+const kgml_Script____struct___70_40_gml_Object_obj_persistent_Step_0 = 100967;
+const kgml_Script____struct___71_40_gml_Object_obj_persistent_Other_62 = 100968;
+const kgml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1 = 100969;
 const kgml_Script_anon_40_910_40_gml_Object_obj_aj_textura_Mouse_4 = 100970;
  var __yyg__SetImageIndexGML = function( frame ) { this.image_index = frame; }; 
 gml_Script____struct___1_40_tex_leer_objetos_40_scr_texturas.__yyg__is_constructor = true;
@@ -1320690,36 +1320693,34 @@ gml_Script____struct___17_40_ed_paso_40_scr_editor_red.__yyg__is_constructor = t
 gml_Script____struct___17_40_ed_paso_40_scr_editor_red.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___18_40_ed_paso_40_scr_editor_red.__yyg__is_constructor = true;
 gml_Script____struct___18_40_ed_paso_40_scr_editor_red.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___19_40_mj_muerte_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___19_40_mj_muerte_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___20_40_mj_empezar_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___20_40_mj_empezar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___21_40_mp_conectar_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___21_40_mp_conectar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___22_40_mp_procesar_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___22_40_mp_procesar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___20_40_mj_muerte_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___20_40_mj_muerte_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___21_40_mj_empezar_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___21_40_mj_empezar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___22_40_mp_conectar_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___22_40_mp_conectar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.__yyg__is_constructor = true;
 gml_Script____struct___23_40_mp_procesar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___24_40_mp_jugadores_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___25_40_mp_nivel_listo_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___26_40_mp_salir_partida_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___27_40_mp_fin_nivel_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador.__yyg__is_constructor = true;
-gml_Script____struct___28_40_mp_pausa_paso_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___29_40_gml_Object_obj_nm_reportar_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___30_40_gml_Object_obj_sinfin_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___33_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___34_40_gml_Object_obj_superado_bg_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___35_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___24_40_mp_procesar_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___24_40_mp_procesar_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___25_40_mp_jugadores_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___26_40_mp_nivel_listo_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___27_40_mp_salir_partida_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___28_40_mp_fin_nivel_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador.__yyg__is_constructor = true;
+gml_Script____struct___29_40_mp_pausa_paso_40_scr_multijugador.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___30_40_gml_Object_obj_nm_reportar_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___31_40_gml_Object_obj_sinfin_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___34_40_anon_40_4325_40_gml_Object_obj_sinfin_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___35_40_gml_Object_obj_superado_bg_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
 gml_Script____struct___36_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___37_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
@@ -1320744,18 +1320745,18 @@ gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_cons
 gml_Script____struct___46_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
 gml_Script____struct___47_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___48_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___49_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___50_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___52_40____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___48_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___49_40_anon_40_26402_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___50_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___51_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___53_40____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___52_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___54_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___55_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
@@ -1320768,12 +1320769,12 @@ gml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constr
 gml_Script____struct___58_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___59_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___61_40____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___60_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___62_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___62_40____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___61_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___64_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
@@ -1320782,16 +1320783,18 @@ gml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constr
 gml_Script____struct___65_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___66_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___68_40_gml_Object_obj_menu_pausa_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___69_40_gml_Object_obj_persistent_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___70_40_gml_Object_obj_persistent_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1.__yyg__is_constructor = true;
-gml_Script____struct___71_40_gml_Object_obj_mj_control_Step_1.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___68_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___69_40_gml_Object_obj_menu_pausa_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___70_40_gml_Object_obj_persistent_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___71_40_gml_Object_obj_persistent_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1.__yyg__is_constructor = true;
+gml_Script____struct___72_40_gml_Object_obj_mj_control_Step_1.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 var g_instance_names={"x": [true, true, true, null, null],"y": [true, true, true, null, null],"xprevious": [true, true, true, null, null],"yprevious": [true, true, true, null, null],"xstart": [true, true, true, null, null],"ystart": [true, true, true, null, null],"hspeed": [true, true, true, null, null],"vspeed": [true, true, true, null, null],"direction": [true, true, true, null, null],"speed": [true, true, true, null, null],"friction": [true, true, true, null, null],"gravity": [true, true, true, null, null],"gravity_direction": [true, true, true, null, null],"in_collision_tree": [true, false, true, null, null],"object_index": [true, false, false, null, null],"id": [true, false, false, null, null],"alarm": [true, true, true, null, null],"solid": [true, true, true, null, null],"visible": [true, true, true, null, null],"persistent": [true, true, true, null, null],"managed": [true, false, true, null, null],"depth": [true, true, true, null, null],"bbox_left": [true, false, false, null, null],"collision_space": [true, false, false, null, null],"bbox_right": [true, false, false, null, null],"bbox_top": [true, false, false, null, null],"bbox_bottom": [true, false, false, null, null],"sprite_index": [true, true, true, null, null],"image_index": [true, true, true, null, "SetImageIndexGML"],"image_single": [true, true, true, null, null],"image_number": [true, false, false, null, null],"sprite_width": [true, false, false, null, null],"sprite_height": [true, false, false, null, null],"sprite_xoffset": [true, false, false, null, null],"sprite_yoffset": [true, false, false, null, null],"image_xscale": [true, true, true, null, null],"image_yscale": [true, true, true, null, null],"image_angle": [true, true, true, null, null],"image_alpha": [true, true, true, null, null],"image_blend": [true, true, true, null, null],"image_speed": [true, true, true, null, null],"mask_index": [true, true, true, null, null],"path_index": [true, false, false, null, null],"path_position": [true, true, true, null, null],"path_positionprevious": [true, true, true, null, null],"path_speed": [true, true, true, null, null],"path_scale": [true, true, true, null, null],"path_orientation": [true, true, true, null, null],"path_endaction": [true, true, true, null, null],"timeline_index": [true, true, true, null, null],"timeline_position": [true, true, true, null, null],"timeline_speed": [true, true, true, null, null],"timeline_running": [true, true, true, null, null],"timeline_loop": [true, true, true, null, null],"phy_rotation": [true, true, true, null, null],"phy_position_x": [true, true, true, null, null],"phy_position_y": [true, true, true, null, null],"phy_angular_velocity": [true, true, true, null, null],"phy_linear_velocity_x": [true, true, true, null, null],"phy_linear_velocity_y": [true, true, true, null, null],"phy_speed_x": [true, true, true, null, null],"phy_speed_y": [true, true, true, null, null],"phy_speed": [true, false, true, null, null],"phy_angular_damping": [true, true, true, null, null],"phy_linear_damping": [true, true, true, null, null],"phy_bullet": [true, true, true, null, null],"phy_fixed_rotation": [true, true, true, null, null],"phy_active": [true, true, true, null, null],"phy_mass": [true, false, true, null, null],"phy_inertia": [true, false, true, null, null],"phy_com_x": [true, false, true, null, null],"phy_com_y": [true, false, true, null, null],"phy_dynamic": [true, false, true, null, null],"phy_kinematic": [true, false, true, null, null],"phy_sleeping": [true, false, true, null, null],"phy_position_xprevious": [true, true, true, null, null],"phy_position_yprevious": [true, true, true, null, null],"phy_collision_points": [true, false, true, null, null],"layer": [true, true, true, null, null],"in_sequence": [true, false, true, null, null],"sequence_instance": [true, false, true, null, null],"drawn_by_sequence": [true, false, true, null, null],"on_ui_layer": [true, false, true, null, null],"phy_collision_x": [true, false, true, null, null],"phy_collision_y": [true, false, true, null, null],"phy_col_normal_x": [true, false, true, null, null],"phy_col_normal_y": [true, false, true, null, null]};
 var g_global_names={"argument_relative": [true, false, false, "get_argument_relative", null],"argument_count": [true, false, false, null, null],"argument": [true, true, true, null, null],"argument0": [true, true, true, null, null],"argument1": [true, true, true, null, null],"argument2": [true, true, true, null, null],"argument3": [true, true, true, null, null],"argument4": [true, true, true, null, null],"argument5": [true, true, true, null, null],"argument6": [true, true, true, null, null],"argument7": [true, true, true, null, null],"argument8": [true, true, true, null, null],"argument9": [true, true, true, null, null],"argument10": [true, true, true, null, null],"argument11": [true, true, true, null, null],"argument12": [true, true, true, null, null],"argument13": [true, true, true, null, null],"argument14": [true, true, true, null, null],"argument15": [true, true, true, null, null],"debug_mode": [true, false, true, null, null],"pointer_invalid": [true, false, false, null, null],"pointer_null": [true, false, false, null, null],"undefined": [true, false, false, null, null],"NaN": [true, false, false, null, null],"infinity": [true, false, false, null, null],"room": [true, true, true, "get_current_room", "set_current_room"],"room_first": [true, false, false, null, null],"room_last": [true, false, false, null, null],"transition_kind": [true, true, true, null, null],"transition_steps": [true, true, true, null, null],"score": [true, true, true, null, null],"lives": [true, true, true, null, "set_lives_function"],"health": [true, true, true, null, "set_health_function"],"game_id": [true, false, false, null, null],"game_display_name": [true, false, true, null, null],"game_project_name": [true, false, true, null, null],"game_save_id": [true, false, true, null, null],"working_directory": [true, false, false, null, null],"temp_directory": [true, false, false, null, null],"cache_directory": [true, false, false, null, null],"program_directory": [true, false, false, null, null],"instance_count": [true, false, false, "get_instance_count", null],"instance_id": [true, false, false, null, null],"room_width": [true, true, false, null, "set_room_width"],"room_height": [true, true, false, null, "set_room_height"],"room_caption": [true, true, true, null, "set_room_caption"],"room_speed": [true, true, true, "get_room_speed", "set_room_speed"],"room_persistent": [true, true, true, null, "set_room_persistent"],"view_enabled": [true, true, true, "get_view_enable", "set_view_enable"],"view_current": [true, false, false, null, null],"view_visible": [true, true, true, null, null],"mouse_x": [true, false, false, "get_mouse_x", null],"mouse_y": [true, false, false, "get_mouse_y", null],"mouse_button": [true, true, true, null, null],"mouse_lastbutton": [true, true, true, null, null],"keyboard_key": [true, true, true, null, null],"keyboard_lastkey": [true, true, true, null, null],"keyboard_lastchar": [true, true, true, null, null],"keyboard_string": [true, true, true, null, null],"show_score": [true, true, true, null, null],"show_lives": [true, true, true, null, null],"show_health": [true, true, true, null, null],"caption_score": [true, true, true, null, null],"caption_lives": [true, true, true, null, null],"caption_health": [true, true, true, null, null],"fps": [true, false, false, null, null],"fps_real": [true, false, false, null, null],"current_time": [true, false, false, "get_current_time", null],"current_year": [true, false, false, "get_current_year", null],"current_month": [true, false, false, "get_current_month", null],"current_day": [true, false, false, "get_current_day", null],"current_weekday": [true, false, false, "get_current_weekday", null],"current_hour": [true, false, false, "get_current_hour", null],"current_minute": [true, false, false, "get_current_minute", null],"current_second": [true, false, false, "get_current_second", null],"event_type": [true, false, false, "get_current_event_type", null],"event_number": [true, false, false, "get_current_event_number", null],"event_object": [true, false, false, "get_current_event_object", null],"event_action": [true, false, false, null, null],"error_occurred": [true, true, true, null, null],"error_last": [true, true, true, null, null],"gamemaker_registered": [true, false, false, null, null],"gamemaker_pro": [true, false, false, null, null],"application_surface": [true, false, false, null, null],"font_texture_page_size": [true, true, false, null, null],"os_type": [true, false, false, "get_os_type", null],"os_device": [true, false, false, "get_os_device", null],"os_browser": [true, false, false, "get_os_browser", null],"os_version": [true, false, false, "get_os_version", null],"browser_width": [true, false, false, "get_browser_width", null],"browser_height": [true, false, false, "get_browser_height", null],"async_load": [true, false, false, "get_async_load", null],"event_data": [true, false, false, "get_event_data", null],"display_aa": [true, false, false, "get_display_aa", null],"iap_data": [true, false, false, "get_iap_data", null],"cursor_sprite": [true, true, false, "get_cursor_sprite", "set_cursor_sprite"],"delta_time": [true, true, false, "get_delta_time", null],"webgl_enabled": [true, false, false, null, null],"audio_bus_main": [true, true, true, null, null],"rollback_current_frame": [true, false, false, null, null],"rollback_confirmed_frame": [true, false, false, null, null],"rollback_event_id": [true, false, false, null, null],"rollback_event_param": [true, false, false, null, null],"rollback_game_running": [true, false, false, null, null],"rollback_api_server": [true, false, false, null, null],"wallpaper_config": [true, false, false, null, null],"wallpaper_subscription_data": [true, false, false, null, null],"view_xview": [true, true, true, null, null],"view_yview": [true, true, true, null, null],"view_wview": [true, true, true, null, null],"view_hview": [true, true, true, null, null],"view_angle": [true, true, true, null, null],"view_hborder": [true, true, true, null, null],"view_vborder": [true, true, true, null, null],"view_hspeed": [true, true, true, null, null],"view_vspeed": [true, true, true, null, null],"view_object": [true, true, true, null, null],"view_xport": [true, true, true, null, null],"view_yport": [true, true, true, null, null],"view_wport": [true, true, true, null, null],"view_hport": [true, true, true, null, null],"view_surface_id": [true, true, true, null, null],"view_camera": [true, true, true, null, null],"marked": [false, false, false, null, null],"active": [false, false, false, null, null]};
 
