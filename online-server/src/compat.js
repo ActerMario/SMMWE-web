@@ -149,7 +149,7 @@ export async function compatRoute(request, url, path, env, h) {
 		return {
 			name: l.name, likes: String(l.likes | 0), comments: "0", dislikes: String(l.boos | 0),
 			intentos: String(l.plays | 0), muertes: "0", victorias: String(l.clears | 0),
-			apariencia: String(l.style | 0), entorno: String(temaAApi(l.theme)),
+			apariencia: String(Math.min(l.style | 0, 3)),   // 4 = 3D World, que 3.5.1 no tiene: va como NSMBU entorno: String(temaAApi(l.theme)),
 			etiquetas: `${l.tag1 >= 0 ? tagName(l.tag1) : "---"},${l.tag2 >= 0 ? tagName(l.tag2) : "---"}`,
 			featured: l.promising ? "1" : "0",
 			user_data: { completed: clear ? "yes" : "no", liked: vote === 1 ? "0" : vote === -1 ? "1" : "3" },

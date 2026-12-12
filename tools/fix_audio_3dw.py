@@ -1,0 +1,30 @@
+# Música y sonidos del estilo 3D World: cuando está activo (global.e3dw_activo, scr_estilo_3dw), al
+# reproducir un sonido que tiene versión s3dw_<nombre> (tools/importar_3dw_musica.py) el runtime carga
+# el audio de esa versión. Solo se cambia de dónde sale el audio dentro de play(): la voz conserva el
+# número del sonido original, así que audio_is_playing, audio_stop_sound, etc. siguen funcionando
+# con el original (la música del nivel, por ejemplo) sin tocar el código GML.
+import sys, re
+p = sys.argv[1]
+s = open(p, encoding='utf-8').read()
+if '__s3dwJ' in s:
+    print('audio 3dw: ya parcheado')
+    sys.exit(0)
+m = re.search(r'(\w+)\.prototype\.play=function\(\)\{if\(g_WebAudioContext===null\)return;this\.\w+=true;const \w+=\w+\(this\.(\w+)\);', s)
+if not m:
+    print('audio 3dw: NO encontrado (revisar el runtime)')
+    sys.exit(1)
+clase, campo = m.group(1), m.group(2)
+ini = m.start()
+fin = s.index(clase + '.prototype.', ini + 10)
+cuerpo = s[ini:fin]
+nuevo, n = re.subn(r'\(this\.' + campo + r'\)', '(__s3dwJ(this.' + campo + '))', cuerpo)
+if n < 3:
+    print('audio 3dw: esperaba 3 llamadas y hay', n)
+    sys.exit(1)
+ayuda = ('function __s3dwJ(j){if(typeof global==="undefined"||global.gmle3dw_activo!==true)return j;'
+         'var m=window.__s3dwM||(window.__s3dwM={});if(m[j]===undefined){var k=-1;'
+         'try{var nm=audio_get_name(j);if(typeof nm==="string")k=asset_get_index("s3dw_"+nm);}catch(e){}'
+         'm[j]=(k>=0)?k:j;}return m[j];}')
+s = s[:ini] + ayuda + nuevo + s[fin:]
+open(p, 'w', encoding='utf-8').write(s)
+print('audio 3dw: parcheado (%d llamadas)' % n)

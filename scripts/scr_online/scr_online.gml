@@ -122,10 +122,14 @@ function online_level_payload(_file, _name) {
 	if (_mundos == 0)
 		return undefined
 	var _map = ds_list_find_value(ds_map_find_value(ds_map_find_value(_mundos, "MAIN"), "AJUSTES"), 0)
+	// Estilo en Niveles Mundiales: 4 = 3D World (en el nivel es apariencia 3 + estilo_3dw, scr_estilo_3dw)
+	var _estilo = ds_map_find_value(_map, "apariencia")
+	if (_estilo == 3 && estilo_3dw_de(_map) == 1)
+		_estilo = 4
 	var _payload = {
 		name: _name,
 		description: ds_map_exists(_map, "description") ? string(ds_map_find_value(_map, "description")) : "",
-		style: ds_map_find_value(_map, "apariencia"),
+		style: _estilo,
 		theme: online_theme_index(ds_map_find_value(_map, "entorno"), ds_map_find_value(_map, "modo_noche")),
 		tag1: ds_map_find_value(_map, "etiqueta1"),
 		tag2: ds_map_find_value(_map, "etiqueta2"),

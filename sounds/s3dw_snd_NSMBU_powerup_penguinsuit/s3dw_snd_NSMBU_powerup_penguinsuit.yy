@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"s3dw_snd_NSMBU_powerup_penguinsuit",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":6,
+  "conversionMode":0,
+  "duration":1.799292,
+  "exportDir":"",
+  "name":"s3dw_snd_NSMBU_powerup_penguinsuit",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"s3dw_snd_NSMBU_powerup_penguinsuit",
+  "volume":0.46,
+}

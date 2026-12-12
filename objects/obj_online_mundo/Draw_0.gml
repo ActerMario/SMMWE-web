@@ -172,7 +172,7 @@ if (pantalla == "mj_niveles")
         if (mj_tab == 0)
         {
             var n = _lista[i]
-            draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1)
+            draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), x0 + 2, y0 + 1)
             draw_text(x0 + 31, y0 + 6, recortar(n.name, 190))
             draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), x0 + 2, y0 + 13)
             draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18)
@@ -738,7 +738,7 @@ if (pantalla == "lista")
         if (!variable_struct_exists(n, "hov")) n.hov = 0
         n.hov = lerp(n.hov, hov_card ? 1 : 0, 0.25)
         draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, 1 + 0.03 * n.hov, 1, 0, c_white, 1)
-        draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1)
+        draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), x0 + 2, y0 + 1)
         // Textos centrados en vertical con su icono (posiciones medidas sobre SMM:WE 3.5.1)
         draw_set_valign(fa_middle)
         draw_set_color(col_oscuro)
@@ -842,7 +842,7 @@ if (pantalla == "detalle" && is_struct(sel))
     var dx = cx + det_x, dy = cy + det_y
     var alterna = (current_time div 2500) mod 2
     draw_sprite(spr_nm_card_expand, 0, dx, dy)
-    draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), dx + 3, dy + 1)
+    draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), dx + 3, dy + 1)
     draw_set_color(col_oscuro)
     draw_text(dx + 36, dy + 2, recortar(n.name, 205))
     draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), dx + 3, dy + 14)
