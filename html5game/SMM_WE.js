@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797065979"]
+		jsFiles:["tph_web_import.js?v=1797069418"]
 ,		initfuncs:[]
 }
 ],
@@ -804540,7 +804540,7 @@ momentsKeystore: [
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797065979", "SMM_WE_texture_1.png?v=1797065979", "SMM_WE_texture_2.png?v=1797065979", "SMM_WE_texture_3.png?v=1797065979", "SMM_WE_texture_4.png?v=1797065979", "SMM_WE_texture_5.png?v=1797065979", "SMM_WE_texture_6.png?v=1797065979", "SMM_WE_texture_7.png?v=1797065979", "SMM_WE_texture_8.png?v=1797065979", "SMM_WE_texture_9.png?v=1797065979", "SMM_WE_texture_10.png?v=1797065979", "SMM_WE_texture_11.png?v=1797065979", "SMM_WE_texture_12.png?v=1797065979", "SMM_WE_texture_13.png?v=1797065979", "SMM_WE_texture_14.png?v=1797065979", "SMM_WE_texture_15.png?v=1797065979", "SMM_WE_texture_16.png?v=1797065979", "SMM_WE_texture_17.png?v=1797065979", "SMM_WE_texture_18.png?v=1797065979", "SMM_WE_texture_19.png?v=1797065979", "SMM_WE_texture_20.png?v=1797065979", "SMM_WE_texture_21.png?v=1797065979"],
+	Textures: ["SMM_WE_texture_0.png?v=1797069418", "SMM_WE_texture_1.png?v=1797069418", "SMM_WE_texture_2.png?v=1797069418", "SMM_WE_texture_3.png?v=1797069418", "SMM_WE_texture_4.png?v=1797069418", "SMM_WE_texture_5.png?v=1797069418", "SMM_WE_texture_6.png?v=1797069418", "SMM_WE_texture_7.png?v=1797069418", "SMM_WE_texture_8.png?v=1797069418", "SMM_WE_texture_9.png?v=1797069418", "SMM_WE_texture_10.png?v=1797069418", "SMM_WE_texture_11.png?v=1797069418", "SMM_WE_texture_12.png?v=1797069418", "SMM_WE_texture_13.png?v=1797069418", "SMM_WE_texture_14.png?v=1797069418", "SMM_WE_texture_15.png?v=1797069418", "SMM_WE_texture_16.png?v=1797069418", "SMM_WE_texture_17.png?v=1797069418", "SMM_WE_texture_18.png?v=1797069418", "SMM_WE_texture_19.png?v=1797069418", "SMM_WE_texture_20.png?v=1797069418", "SMM_WE_texture_21.png?v=1797069418"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -804639,7 +804639,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797065978
+		tm : 1797069417
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -881916,6 +881916,8 @@ return gml_wrapper;
 //  
 // #macro IS_WEB (os_browser != browser_not_a_browser) 
 // #macro WEB_LEVEL_INDEX "levels_index.txt" 
+// // APK de Android: de aquí se saca el último release para avisar de actualizaciones (ver folderPick/PickMe.java) 
+// #macro APK_URL_ACTUALIZACION "https://api.github.com/repos/ActerMario/SMMWE-web/releases/latest" 
 //  
 // function web_index_read() { 
 // 	var _list = ds_list_create() 
@@ -1121661,7 +1121663,7 @@ _inst.image_speed=0.5;
 // global.levelmusic = snd_gameover
 // global.drez = "2559F35097-2021"
 // global.ctor = "2026 | SMMWE WEB" // 
-// global.ver = "V1.4.1"   // versión de la web (la del último release)
+// global.ver = "V1.4.2"   // versión de la web (la del último release)
 // global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 // online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 // admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
@@ -1121855,7 +1121857,7 @@ global.gmlfont_google=font_add( "fontcjk.ttf", 12, 0, 0, 32, 128 );
 global.gmllevelmusic=YYASSET_REF(0x0200007C);
 global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
-global.gmlver="V1.4.1";
+global.gmlver="V1.4.2";
 global.gmldescver=yyfplus(yyfplus("Build ver. 3.5.1 Web ",__yy_gml_errCheck(global.gmlver))," - 07122026");
 _inst.gmlonline_ping_id=(-1);
 _inst.gmladmin_msgs=(__yy_gml_array_create([]));
@@ -1123460,6 +1123462,8 @@ event_user( _inst , _other , 7 );
 // alarm[11] = 1
 // if (os_type == os_android && !IS_WEB)
 // {
+//     // ¿Hay un release más nuevo en GitHub? Si lo hay, la extensión pregunta, descarga el APK y lo instala
+//     apkBuscarActualizacion(string_replace(global.ver, "V", ""), global.idioma, APK_URL_ACTUALIZACION)
 //     if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
 //     {
 //         os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE");
@@ -1123555,6 +1123559,7 @@ audio_play_sound( YYASSET_REF(0x0200003E), 0, false );
 _inst.alarm[__yy_gml_array_check_index_set(4)]=260;
 _inst.alarm[__yy_gml_array_check_index_set(11)]=1;
 if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(!yyGetBool(yyfnotequal(g_pBuiltIn.get_os_browser(),(-1)))))) {{
+extension_stubfunc_real( string_replace( global.gmlver, "V", "" ), global.gmlidioma, "https://api.github.com/repos/ActerMario/SMMWE-web/releases/latest" );
 if ( yyfequal(os_check_permission( "android.permission.WRITE_EXTERNAL_STORAGE" ),0)) {{
 os_request_permission( "android.permission.WRITE_EXTERNAL_STORAGE" );
 }
@@ -1206689,7 +1206694,7 @@ _Pd1.yOrigin=yyGetInt32(_Td1);_Pd1._Fm=false;_Pd1._m7=_3e1;_Pd1._2e1=0;_Pd1._Zd1
 _em,_fm,_Sd1,_Td1){_d5=yyGetInt32(_d5);_6l=yyGetString(_6l);_3e1=yyGetInt32(_3e1);if(_3e1<0)return -1;if(_3e1==0)_3e1=1;var _Pd1=_m6._n6(_d5);_Pd1._5e1=true;if(_6l.substring(0,5)=="file:")return -1;var _bn=_6l;if(_6l.endsWith('.json')){_Pd1._6e1(_6l,function(err){var _sl=_Zf.__f(_d5,_6l,_7e1,{});_sl._3g=true;_sl._2g=err?_ux:_qx;});return _d5;}var _B5=_t9(_bn);_p5[_B5].onload=_cn;_p5[_B5].onerror=_dn;_Zf.__f(_d5,_6l,_7e1,_p5[_B5]);_Pd1.width=0;_Pd1.height=0;_Pd1._nI=new _Nx();_Pd1._nI.right=0;_Pd1._nI.bottom=0;
 _Pd1.transparent=yyGetBool(_em);_Pd1.smooth=yyGetBool(_fm);_Pd1.preload=true;_Pd1._Bd1=0;_Pd1._Wd1=_Xd1._Yd1;_Pd1.xOrigin=yyGetInt32(_Sd1);_Pd1.yOrigin=yyGetInt32(_Td1);_Pd1._Fm=false;_Pd1._m7=_3e1;_Pd1._2e1=0;_Pd1._Zd1=false;_Pd1.__d1=false;_Pd1._n7=[];_Pd1._m5=[];_Pd1.Masks=[];for(var i=0;i<_3e1;i++){var _l5=new _nm();_Pd1._m5[i]=_l5;_l5.x=0;_l5.y=0;_l5.w=0;_l5.h=0;_l5.XOffset=0;_l5.YOffset=0;_l5.CropWidth=0;_l5.CropHeight=0;_l5.ow=_l5.w;_l5.oh=_l5.h;_l5.tp=_B5;_l5.texture=_p5[_l5.tp];}return _d5;
 }function sprite_merge(_6k,_5j){_6k=yyGetInt32(_6k);var _ok=_m6._n6(_6k);var _pk=_m6._n6(yyGetInt32(_5j));var w=_ok.width;var h=_ok.height;var _8e1=_Qa;for(var i=0;i<_pk._m7;i++){var _Md1=document.createElement(_dx);var _Nd1=_Md1.getContext('2d');_Od1(_Nd1);_Md1.width=w;_Md1.height=h;_Qa=_Nd1;_Nd1._Qd1(_pk._m5[i].texture,0,0,w,h,0,0,_Md1.width,_Md1.height);_Md1.complete=true;var _l5=new _nm();_ok._m5[_ok._m5.length]=_l5;_l5.x=0;_l5.y=0;_l5.w=w;_l5.h=h;_l5.XOffset=0;_l5.YOffset=0;_l5.CropWidth=w;_l5.CropHeight=h;
-_l5.ow=_l5.w;_l5.oh=_l5.h;_l5.tp=_Gm(_Md1);_l5.texture=_p5[_l5.tp];_l5.texture.complete=true;_ok._m7++;}_Qa=_8e1;return _6k;}function sprite_assign(_UW,_57){_UW=yyGetInt32(_UW);var _ok=_m6._n6(_UW);var _pk=_m6._n6(yyGetInt32(_57));_ok.width=_pk.width;_ok.height=_pk.height;_ok._nI=new _Nx();_ok._nI._4j(_pk);_ok.transparent=_pk.transparent;_ok.smooth=_pk.smooth;_ok.preload=_pk.preload;_ok._Bd1=_pk._Bd1;_ok._Wd1=_pk._Wd1;_ok.xOrigin=_pk.xOrigin;_ok.yOrigin=_pk.yOrigin;_ok._Fm=true;_ok._m7=_pk._m7;_ok._2e1=_pk._2e1;
+_l5.ow=_l5.w;_l5.oh=_l5.h;_l5.tp=_Gm(_Md1);_l5.texture=_p5[_l5.tp];_l5.texture.complete=true;_ok._m7++;}_Qa=_8e1;return _6k;}function sprite_assign(_UW,_57){_UW=yyGetInt32(_UW);var _ok=_m6._n6(_UW);var _pk=_m6._n6(yyGetInt32(_57));_ok.width=_pk.width;_ok.height=_pk.height;_ok._nI=new _Nx();_ok._nI._4j(_pk._nI);_ok.transparent=_pk.transparent;_ok.smooth=_pk.smooth;_ok.preload=_pk.preload;_ok._Bd1=_pk._Bd1;_ok._Wd1=_pk._Wd1;_ok.xOrigin=_pk.xOrigin;_ok.yOrigin=_pk.yOrigin;_ok._Fm=true;_ok._m7=_pk._m7;_ok._2e1=_pk._2e1;
 _ok._Zd1=_pk._Zd1;_ok.playbackspeedtype=_pk.playbackspeedtype;_ok.playbackspeed=_pk.playbackspeed;_ok.__d1=_pk.__d1;_ok._n7=_pk._n7.slice(0);_ok._m5=[];if(_pk.Masks){_ok.Masks=_pk.Masks.slice();}var w=_ok.width;var h=_ok.height;var _8e1=_Qa;for(var i=0;i<_pk._m7;i++){var _Jd1=_pk._m5[i];var _l5=new _nm();_ok._m5[i]=_l5;_l5.x=_Jd1.x;_l5.y=_Jd1.y;_l5.w=_Jd1.w;_l5.h=_Jd1.h;_l5.XOffset=_Jd1.XOffset;_l5.YOffset=_Jd1.YOffset;_l5.CropWidth=_Jd1.CropWidth;_l5.CropHeight=_Jd1.CropHeight;_l5.ow=_Jd1.ow;_l5.oh=_Jd1.oh;
 _l5.tp=_Jd1.tp;_l5.texture=_Jd1.texture;}_Qa=_8e1;return _UW;}function sprite_collision_mask(_d5,_9e1,_ae1,_be1,_ce1,_de1,_ee1,_1d,_fe1){var _3y=_m6._n6(yyGetInt32(_d5));if(_3y===null){return false;}_3y._Wd1=_Xd1._ge1;_9e1=yyGetInt32(_9e1);_ae1=yyGetInt32(_ae1);_be1=yyGetInt32(_be1);_de1=yyGetInt32(_de1);_ce1=yyGetInt32(_ce1);_ee1=yyGetInt32(_ee1);_1d=yyGetInt32(_1d);_fe1=yyGetInt32(_fe1);var _nI=new _Nx();_nI.left=_be1;_nI.right=_de1;_nI.top=_ce1;_nI.bottom=_ee1;if(_3y._8F){if(_ae1!=1&&_ae1!=2){yyError("sprite_collision_mask: bboxmode must be bboxmode_fullimage or bboxmode_manual for Spine sprites");
 return;}if(_1d!=1&&_1d!=4){yyError("sprite_collision_mask: kind must be bboxkind_rectangular or bboxkind_spine for Spine sprites");return;}_3y._he1(_ae1);_3y._ie1(_nI);_3y._T6(_fe1);if(_1d==1){_3y._Wd1=_Xd1._Yd1;}else if(_1d==4){_3y._Wd1=_Xd1._je1;}_3y._Hd1();}else {if(_1d==4){yyError("sprite_collision_mask: kind cannot be bboxkind_spine for bitmap sprites");}_3y._n7=[];_3y.__d1=_9e1;_3y._nI=new _Nx();if(_3y._m7==0){return;}_3y._he1(_ae1);_3y._ie1(_nI);_3y._T6(_fe1);if(_1d!=_wd1){var _m5=_3y._m5;_3y._n7=[];
