@@ -4,6 +4,8 @@
 
 #macro IS_WEB (os_browser != browser_not_a_browser)
 #macro WEB_LEVEL_INDEX "levels_index.txt"
+// APK de Android: de aquí se saca el último release para avisar de actualizaciones (ver folderPick/PickMe.java)
+#macro APK_URL_ACTUALIZACION "https://api.github.com/repos/ActerMario/SMMWE-web/releases/latest"
 
 function web_index_read() {
 	var _list = ds_list_create()

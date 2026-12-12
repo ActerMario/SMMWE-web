@@ -98,6 +98,8 @@ alarm[4] = 260
 alarm[11] = 1
 if (os_type == os_android && !IS_WEB)
 {
+    // ¿Hay un release más nuevo en GitHub? Si lo hay, la extensión pregunta, descarga el APK y lo instala
+    apkBuscarActualizacion(string_replace(global.ver, "V", ""), global.idioma, APK_URL_ACTUALIZACION)
     if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
     {
         os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE");

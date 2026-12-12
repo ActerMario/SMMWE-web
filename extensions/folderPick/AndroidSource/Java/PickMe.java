@@ -177,4 +177,157 @@ int Get_Permission = 20;
 		return(1);
 		return(0);
 	}
+
+	// ---------------------------------------------------------------------------------------
+	// Actualizador del APK (SMMWE Web): mira el último release de GitHub y, si es más nuevo que
+	// la versión instalada, pregunta si actualizar, descarga el APK de la misma variante
+	// ("bordes" o "estirado", según el paquete) y abre el instalador de Android.
+	// Desde GML: apkBuscarActualizacion(version_actual, idioma, url_api)
+	// ---------------------------------------------------------------------------------------
+	private static boolean apkBuscando = false;
+
+	public double apkBuscarActualizacion(String version, double idioma, String urlApi)
+	{
+		if (apkBuscando) return 0;
+		apkBuscando = true;
+		final String actual = version;
+		final int idi = (int) idioma;
+		final String api = urlApi;
+		new Thread(new Runnable() {
+			public void run() {
+				try { apkBuscar(actual, idi, api); }
+				catch (Throwable e) { Log.i("yoyo", "Actualizador: " + e); }
+			}
+		}).start();
+		return 1;
+	}
+
+	private static String apkTexto(int idioma, String es, String en, String pt, String it)
+	{
+		if (idioma == 0) return es;
+		if (idioma == 2) return pt;
+		if (idioma == 3) return it;
+		return en;
+	}
+
+	// >0 si a es más nueva que b ("1.4.10" > "1.4.9"; se ignora una "V" delante)
+	private static int apkComparar(String a, String b)
+	{
+		String[] x = a.replaceAll("[^0-9.]", "").split("\\.");
+		String[] y = b.replaceAll("[^0-9.]", "").split("\\.");
+		for (int i = 0; i < Math.max(x.length, y.length); i++)
+		{
+			int p = 0, q = 0;
+			try { if (i < x.length && x[i].length() > 0) p = Integer.parseInt(x[i]); } catch (Exception e) {}
+			try { if (i < y.length && y[i].length() > 0) q = Integer.parseInt(y[i]); } catch (Exception e) {}
+			if (p != q) return p - q;
+		}
+		return 0;
+	}
+
+	private static void apkBuscar(String actual, final int idioma, String api) throws Exception
+	{
+		final Activity act = RunnerActivity.CurrentActivity;
+		if (act == null) return;
+		java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(api).openConnection();
+		c.setRequestProperty("User-Agent", "SMMWE-Web-Android");
+		c.setRequestProperty("Accept", "application/vnd.github+json");
+		c.setConnectTimeout(10000);
+		c.setReadTimeout(15000);
+		if (c.getResponseCode() != 200) { Log.i("yoyo", "Actualizador: HTTP " + c.getResponseCode()); return; }
+		StringBuilder sb = new StringBuilder();
+		BufferedReader br = new BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+		String linea;
+		while ((linea = br.readLine()) != null) sb.append(linea).append('\n');
+		br.close();
+		org.json.JSONObject j = new org.json.JSONObject(sb.toString());
+		final String tag = j.optString("tag_name", "");
+		Log.i("yoyo", "Actualizador: instalada " + actual + ", última " + tag);
+		if (tag.length() == 0 || apkComparar(tag, actual) <= 0) return;
+		String variante = act.getPackageName().endsWith("bordes") ? "bordes" : "estirado";
+		org.json.JSONArray assets = j.optJSONArray("assets");
+		String url = null;
+		if (assets != null)
+			for (int i = 0; i < assets.length(); i++)
+			{
+				org.json.JSONObject a = assets.getJSONObject(i);
+				String n = a.optString("name", "").toLowerCase();
+				if (n.endsWith(".apk") && n.contains(variante)) { url = a.optString("browser_download_url", null); break; }
+			}
+		if (url == null) { Log.i("yoyo", "Actualizador: el release " + tag + " no tiene APK '" + variante + "'"); return; }
+		final String urlApk = url;
+		act.runOnUiThread(new Runnable() {
+			public void run() {
+				new android.app.AlertDialog.Builder(act)
+					.setTitle(apkTexto(idioma, "Nueva versión", "New version", "Nova versão", "Nuova versione") + " " + tag)
+					.setMessage(apkTexto(idioma,
+						"Hay una versión nueva de SMMWE Web. ¿Descargarla e instalarla ahora? Tus niveles y ajustes se conservan.",
+						"A new version of SMMWE Web is available. Download and install it now? Your levels and settings are kept.",
+						"Há uma nova versão do SMMWE Web. Baixar e instalar agora? Seus níveis e ajustes são mantidos.",
+						"È disponibile una nuova versione di SMMWE Web. Scaricarla e installarla ora? Livelli e impostazioni restano."))
+					.setPositiveButton(apkTexto(idioma, "Actualizar", "Update", "Atualizar", "Aggiorna"), new android.content.DialogInterface.OnClickListener() {
+						public void onClick(android.content.DialogInterface d, int w) { apkDescargar(act, urlApk, tag, idioma, 1); }
+					})
+					.setNegativeButton(apkTexto(idioma, "Ahora no", "Not now", "Agora não", "Non ora"), null)
+					.show();
+			}
+		});
+	}
+
+	private static void apkDescargar(final Activity act, final String url, final String tag, final int idioma, final int intento)
+	{
+		try
+		{
+			final android.app.DownloadManager dm = (android.app.DownloadManager) act.getSystemService(Context.DOWNLOAD_SERVICE);
+			String nombre = "SMMWE-Web-" + tag.replaceAll("[^0-9A-Za-z.]", "") + ".apk";
+			File dir = act.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+			if (dir != null)
+			{
+				File[] viejos = dir.listFiles();
+				if (viejos != null) for (File f : viejos) if (f.getName().endsWith(".apk")) f.delete();
+			}
+			android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(Uri.parse(url));
+			r.setTitle("SMMWE Web " + tag);
+			r.setMimeType("application/vnd.android.package-archive");
+			r.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+			r.setDestinationInExternalFilesDir(act, Environment.DIRECTORY_DOWNLOADS, nombre);
+			final long id = dm.enqueue(r);
+			if (intento == 1) android.widget.Toast.makeText(act, apkTexto(idioma, "Descargando la actualización...", "Downloading the update...",
+				"Baixando a atualização...", "Download dell'aggiornamento..."), android.widget.Toast.LENGTH_LONG).show();
+			BroadcastReceiver rec = new BroadcastReceiver() {
+				public void onReceive(Context ctx, Intent in) {
+					if (in.getLongExtra(android.app.DownloadManager.EXTRA_DOWNLOAD_ID, -1) != id) return;
+					try { ctx.unregisterReceiver(this); } catch (Exception e) {}
+					android.database.Cursor cur = dm.query(new android.app.DownloadManager.Query().setFilterById(id));
+					boolean ok = false;
+					if (cur != null)
+					{
+						if (cur.moveToFirst())
+							ok = cur.getInt(cur.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_STATUS)) == android.app.DownloadManager.STATUS_SUCCESSFUL;
+						cur.close();
+					}
+					if (!ok)
+					{
+						Log.i("yoyo", "Actualizador: la descarga falló (intento " + intento + ")");
+						dm.remove(id);
+						if (intento < 3) apkDescargar(act, url, tag, idioma, intento + 1);
+						else android.widget.Toast.makeText(act, apkTexto(idioma, "No se pudo descargar la actualización. Se volverá a intentar al abrir el juego.",
+							"The update could not be downloaded. It will be tried again next time you open the game.",
+							"Não foi possível baixar a atualização. Será tentado de novo ao abrir o jogo.",
+							"Impossibile scaricare l'aggiornamento. Si riproverà alla prossima apertura."), android.widget.Toast.LENGTH_LONG).show();
+						return;
+					}
+					Uri uri = dm.getUriForDownloadedFile(id);
+					Intent inst = new Intent(Intent.ACTION_VIEW);
+					inst.setDataAndType(uri, "application/vnd.android.package-archive");
+					inst.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+					act.startActivity(inst);
+				}
+			};
+			android.content.IntentFilter f = new android.content.IntentFilter(android.app.DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+			if (Build.VERSION.SDK_INT >= 33) act.getApplicationContext().registerReceiver(rec, f, Context.RECEIVER_EXPORTED);
+			else act.getApplicationContext().registerReceiver(rec, f);
+		}
+		catch (Throwable e) { Log.i("yoyo", "Actualizador: " + e); }
+	}
 }

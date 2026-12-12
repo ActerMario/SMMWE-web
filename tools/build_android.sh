@@ -1,0 +1,104 @@
+#!/bin/bash
+# Compila los dos APK nativos de Android (GameMaker, VM) para subirlos al release de GitHub:
+#   SMMWE-Web-<versión>-estirado.apk  (imagen estirada a toda la pantalla, paquete com.heiring.smmweweb)
+#   SMMWE-Web-<versión>-bordes.apk    (16:9 con bandas negras, paquete com.heiring.smmwewebbordes)
+# Las apps instaladas buscan al arrancar el último release de ActerMario/SMMWE-web y, si es más nuevo,
+# descargan el .apk cuyo nombre contiene "estirado" o "bordes" (el de su variante). Por eso hay que
+# subir los dos .apk a cada release, con esas palabras en el nombre.
+#
+# Uso: bash tools/build_android.sh [carpeta_salida]     (desde la carpeta del proyecto)
+# Variables opcionales:
+#   APK_KEYSTORE, APK_KEYSTORE_PASS, APK_KEY_ALIAS, APK_KEY_PASS  (por defecto, la clave del empaquetador web;
+#       SIEMPRE la misma, o Android no deja actualizar encima)
+#   APK_TRUSTSTORE=archivo.jks  si un antivirus intercepta HTTPS (Avast) y Gradle falla con PKIX
+# OJO: nada de --debug aquí: en Android el juego se queda esperando al depurador.
+set -u
+PROY="$(cd "$(dirname "$0")/.." && pwd)"
+RUNTIME="C:/ProgramData/GameMakerStudio2-LTS2026/Cache/runtimes/runtime-2026.0.0.23"
+USUARIO="C:/Users/localuser/AppData/Roaming/GameMakerStudio2-LTS2026/actermario_5137807"
+SDK="${ANDROID_HOME:-C:/Users/localuser/AppData/Local/Android/Sdk}"
+JDK="${APK_JDK:-C:/Program Files/Android/Android Studio/jbr}"
+KS="${APK_KEYSTORE:-D:/Neizan/SMM_WE 3.5.1 Portable/empaquetador-web/claves/empaquetador.jks}"
+KS_PASS="${APK_KEYSTORE_PASS:-empaquetador}"
+KEY_ALIAS="${APK_KEY_ALIAS:-empaquetador}"
+KEY_PASS="${APK_KEY_PASS:-$KS_PASS}"
+TMP="${SMMWE_BUILD_TMP:-D:/Temp/smmwe-build-android}"
+OPC="$PROY/options/android/options_android.yy"
+
+VER=$(grep -o 'global.ver = "V[0-9.]*"' "$PROY/objects/obj_persistent/Create_0.gml" | grep -o '[0-9][0-9.]*')
+[ -n "$VER" ] || { echo "No encuentro global.ver en obj_persistent/Create_0.gml"; exit 1; }
+SALIDA="${1:-$PROY/build/android}"
+mkdir -p "$TMP/usuario" "$SALIDA"
+echo "Versión $VER -> $SALIDA"
+
+# Carpeta de usuario de GameMaker para Igor: la licencia y las rutas del SDK/JDK (sin tocar las del IDE)
+cp "$USUARIO/licence.plist" "$TMP/usuario/"
+cat > "$TMP/usuario/local_settings.json" <<EOF
+{
+    "machine.Platform Settings.Android.Paths.sdk_location": "$SDK",
+    "machine.Platform Settings.Android.Paths.jdk_location": "$JDK",
+    "machine.Platform Settings.Android.Keystore.filename": "$KS",
+    "machine.Platform Settings.Android.Keystore.alias": "$KEY_ALIAS",
+    "version": "1.1"
+}
+EOF
+
+export ANDROID_HOME="$SDK" JAVA_HOME="$JDK"
+[ -n "${APK_TRUSTSTORE:-}" ] && export JAVA_TOOL_OPTIONS="-Djavax.net.ssl.trustStore=$APK_TRUSTSTORE -Djavax.net.ssl.trustStorePassword=changeit"
+
+cp "$OPC" "$TMP/options_android.yy.orig"
+restaurar() { cp "$TMP/options_android.yy.orig" "$OPC"; }
+trap restaurar EXIT
+
+# opcion valor  -> cambia "option_android_<opcion>":<valor> en el .yy
+poner() { python -I - "$OPC" "$1" "$2" <<'EOF'
+import re, sys
+p, k, v = sys.argv[1:]
+t = open(p, 'rb').read().decode('utf-8')
+t, n = re.subn(r'("option_android_' + k + r'":)("[^"]*"|[0-9a-z]+)', lambda m: m.group(1) + v, t)
+assert n == 1, k
+open(p, 'wb').write(t.encode('utf-8'))
+EOF
+}
+
+FALLOS=0
+for VARIANTE in ${APK_VARIANTES:-estirado bordes}; do
+    restaurar
+    poner version "\"$VER\""
+    if [ $VARIANTE = estirado ]; then
+        PROD=smmweweb; NOMBRE="SMMWE Web"; poner scale 1
+    else
+        PROD=smmwewebbordes; NOMBRE="SMMWE Web (bordes)"; poner scale 0
+    fi
+    poner package_product "\"$PROD\""
+    poner display_name "\"$NOMBRE\""
+    PAQ="com.heiring.$PROD"
+    echo "== $VARIANTE ($PAQ)"
+    LOG="$TMP/build-$VARIANTE.log"
+    # Igor compila y llama a Gradle, pero firma con la contraseña mal descifrada (el IDE las guarda
+    # cifradas); se deja fallar y se relanza Gradle con la contraseña buena.
+    "$RUNTIME/bin/igor/windows/x64/Igor.exe" -j=8 --project="$PROY/SMM_WE.yyp" --user="$TMP/usuario" \
+        --runtimePath="$RUNTIME" --runtime=VM --cache="$TMP/gmcache" --temp="$TMP/gmtemp" \
+        --of="$TMP/igor-salida/SMMWE.apk" -- android Package > "$LOG" 2>&1
+    if grep -q "error :" "$LOG"; then grep -n "error :" "$LOG" | head; FALLOS=1; continue; fi
+    D="$TMP/gmcache/Android/Default"
+    [ -f "$D/$PAQ/build.gradle" ] || { echo "Igor no generó el proyecto Gradle (mira $LOG)"; FALLOS=1; continue; }
+    python -I - "$D/$PAQ/build.gradle" "$KS_PASS" "$KEY_PASS" <<'EOF'
+import re, sys
+p, sp, kp = sys.argv[1:]
+t = open(p, encoding='utf-8').read()
+t = re.sub(r'storePassword "[^"\n]*"', lambda m: 'storePassword "%s"' % sp, t)
+t = re.sub(r'keyPassword "[^"\n]*"', lambda m: 'keyPassword "%s"' % kp, t)
+open(p, 'w', encoding='utf-8').write(t)
+EOF
+    rm -f "$D/$PAQ/build/outputs/apk/release/"*.apk
+    (cd "$D" && cmd //c "gradle\\gradlew.bat :$PAQ:assembleRelease") >> "$LOG" 2>&1
+    APK="$D/$PAQ/build/outputs/apk/release/$PAQ-release.apk"
+    if [ -f "$APK" ]; then
+        cp "$APK" "$SALIDA/SMMWE-Web-$VER-$VARIANTE.apk"
+        ls -la "$SALIDA/SMMWE-Web-$VER-$VARIANTE.apk"
+    else
+        grep -A4 "What went wrong" "$LOG" | head; FALLOS=1
+    fi
+done
+exit $FALLOS
