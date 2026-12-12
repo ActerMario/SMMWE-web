@@ -82,11 +82,15 @@ function scr_backgrounds() {
 		layer_y(_c[0], 0);
 		return;
 	}
+	var _3dw = (global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1);
 	for (var i = 0; i < array_length(_s) && i < 16; i++)
 	{
 		if (_c[i] == -1) continue;
 		var _b = (i == 0) ? _b0 : layer_background_get_id(_c[i]);
 		if (_b == -1) continue;
+		// En 3D World, las capas que el pack no trae (p. ej. los arbustos y cristales de delante del
+		// fondo de tierra) no salen: serían de NSMBU
+		if (i > 0 && _3dw && asset_get_index("s3dw_" + sprite_get_name(_s[i])) < 0) continue;
 		layer_background_sprite(_b, _s[i]);
 		layer_background_htiled(_b, true);
 		layer_background_vtiled(_b, true);
@@ -141,6 +145,8 @@ function scr_bg_paralaje() {
 	if (!variable_global_exists("bg_spd")) global.bg_spd = 0;
 	if (_deriva && _ed == 0) global.bg_spd += 0.1;
 	var spd = global.bg_spd;
+	// En 3D World las capas que en NSMBU son nubes llevan otras partes del paisaje: no se desplazan solas
+	if (variable_global_exists("e3dw_activo") && global.e3dw_activo) spd = 0;
 
 	var _cx = camera_get_view_x(view_camera[0]);
 	var _cy = camera_get_view_y(view_camera[0]);

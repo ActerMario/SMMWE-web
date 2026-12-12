@@ -9,6 +9,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
 // ¿Hay suelo en la casilla de 16x16 con esquina (_px, _py)?
 function suelo_en(_px, _py, _obj) {
     if (collision_rectangle(_px + 1, _py + 1, _px + 14, _py + 14, _obj, false, true) != noone) return true
+    if (_obj == obj_ground && suelo_jugando_en(_px, _py)) return true
     // El suelo del inicio y de la meta llega por debajo del nivel: esa parte no cuenta (si no, el
     // suelo de al lado pondría una esquina, como si el de abajo a un lado sí estuviera)
     if (_obj == obj_ground && _py < room_height)
@@ -266,5 +267,19 @@ function scr_auto_tile_en(_cx, _cy, _obj)
 
 // ¿Hay suelo puesto (obj_ground) alrededor de esta casilla? (para obj_ground2/3)
 function suelo_cerca(_px, _py) {
-    return collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_ground, false, true) != noone
+    if (collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_ground, false, true) != noone) return true
+    if (instance_number(obj_ground) > 0) return false
+    return collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelsolid, false, true) != noone || collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelbgo, false, true) != noone
+}
+
+// Al jugar, el suelo puesto ya no es obj_ground: se convierte en obj_modelsolid (la fila de arriba)
+// y obj_modelbgo (el resto). Sin esto el suelo del inicio y de la meta dibujaban su borde al lado
+// del suelo puesto (una raya), aunque en el editor salieran unidos. Solo cuentan los que tienen el
+// sprite del suelo (el del que pregunta), no otros bloques.
+function suelo_jugando_en(_px, _py) {
+    if (instance_number(obj_ground) > 0) return false
+    var _i = collision_point(_px + 8, _py + 8, obj_modelsolid, false, true)
+    if (_i != noone && _i.sprite_index == sprite_index) return true
+    _i = collision_point(_px + 8, _py + 8, obj_modelbgo, false, true)
+    return (_i != noone && _i.sprite_index == sprite_index)
 }
