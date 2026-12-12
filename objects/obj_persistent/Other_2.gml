@@ -92,6 +92,30 @@ else
 aj_api_cargar()
 online_load_session()
 online_apply_session()
+// Web dentro de la APK (parte en red): la app pasa la sesión, el personaje y el idioma, y se va
+// directo al multijugador en red
+if IS_WEB
+{
+    var _apk = web_apk_datos()
+    if (_apk != "")
+    {
+        try
+        {
+            var _d = json_parse(_apk)
+            global.apk_red = true
+            global.apk_red_ir = true
+            if (variable_struct_exists(_d, "idioma")) global.idioma = real(_d.idioma)
+            if (variable_struct_exists(_d, "jugador")) global.jugador = clamp(real(_d.jugador), 0, 3)
+            if (variable_struct_exists(_d, "token") && string(_d.token) != "")
+            {
+                global.online_token = string(_d.token)
+                global.online_user = string(_d.user)
+                online_apply_session()
+            }
+        }
+        catch (_e) { }
+    }
+}
 alarm[5] = 1
 snd3dw_play(snd_coin, 0, false)
 alarm[4] = 260

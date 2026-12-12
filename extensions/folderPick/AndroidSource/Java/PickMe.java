@@ -330,4 +330,21 @@ int Get_Permission = 20;
 		}
 		catch (Throwable e) { Log.i("yoyo", "Actualizador: " + e); }
 	}
+
+	// ---------------------------------------------------------------------------------------
+	// Multijugador en red: abre la versión web integrada en la APK (WebRed, una WebView) con los
+	// datos de la sesión en JSON. Desde GML: apkAbrirRed(json)
+	// ---------------------------------------------------------------------------------------
+	public double apkAbrirRed(String datos)
+	{
+		try
+		{
+			final Activity act = RunnerActivity.CurrentActivity;
+			Intent i = new Intent(act, WebRed.class);
+			i.putExtra("datos", datos);
+			act.startActivity(i);
+			return 1;
+		}
+		catch (Throwable e) { Log.i("yoyo", "WebRed: " + e); return 0; }
+	}
 }

@@ -2,6 +2,12 @@ estilo_3dw_sync()   // sprites de 3D World si toca
 luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca
 if IS_WEB
 {
+    // Web dentro de la APK: después del logo, directo al multijugador en red
+    if (global.apk_red_ir && room != rm_logo && room != rm_course_world)
+    {
+        global.apk_red_ir = false
+        room_goto(rm_course_world)
+    }
     mp_procesar()
     ed_paso()
     web_fit_window()

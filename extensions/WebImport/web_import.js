@@ -906,3 +906,8 @@ function web_chat_abrir(ayuda) {
 function web_chat_abierto() { return __chat_in ? 1 : 0; }
 function web_chat_leer() { return __chat_cola.length ? __chat_cola.shift() : ""; }
 
+// ---------- Dentro de la APK (la parte en red va con esta web, en una WebView) ----------
+// La app Android pone window.SMMWEApk: datos() da {token, user, jugador, idioma} en JSON y cerrar()
+// vuelve al juego nativo
+function web_apk_datos() { try { return (window.SMMWEApk && String(window.SMMWEApk.datos())) || ""; } catch (e) { return ""; } }
+function web_apk_cerrar() { try { if (window.SMMWEApk) window.SMMWEApk.cerrar(); } catch (e) { } return 1; }

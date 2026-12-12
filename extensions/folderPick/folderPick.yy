@@ -31,6 +31,7 @@
         {"$GMExtensionFunction":"","%Name":"MountFile","argCount":0,"args":[],"documentation":"","externalName":"MountFile","help":"MountFile();","hidden":false,"kind":11,"name":"MountFile","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"apkBuscarActualizacion","argCount":3,"args":[1,2,1,],"documentation":"","externalName":"apkBuscarActualizacion","help":"apkBuscarActualizacion(version, idioma, url_api)","hidden":false,"kind":11,"name":"apkBuscarActualizacion","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"ChkMountFile","argCount":0,"args":[],"documentation":"","externalName":"ChkMountFile","help":"ChkMountFile();","hidden":false,"kind":11,"name":"ChkMountFile","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
+        {"$GMExtensionFunction":"","%Name":"apkAbrirRed","argCount":1,"args":[1,],"documentation":"","externalName":"apkAbrirRed","help":"apkAbrirRed(datos_json)","hidden":false,"kind":11,"name":"apkAbrirRed","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
       ],"init":"","kind":4,"name":"folderPick.ext","origname":"extensions\\folderPick.ext","ProxyFiles":[],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
   ],
   "gradleinject":"",

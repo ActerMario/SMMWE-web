@@ -10,6 +10,7 @@ col_teal_txt = make_colour_rgb(0, 150, 130)   // texto de pestañas inactivas
 
 bloqueado_antes = false
 pantalla = "hub"          // hub | lista | detalle | busqueda
+if (global.apk_red) pantalla = "red"   // web dentro de la APK: solo el multijugador en red
 popup_id = false          // ventana "IDENTIFICADOR"
 pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 jugados (estrella), 5 creados (tu icono)
 pagina = 0

@@ -91,6 +91,41 @@ t = re.sub(r'storePassword "[^"\n]*"', lambda m: 'storePassword "%s"' % sp, t)
 t = re.sub(r'keyPassword "[^"\n]*"', lambda m: 'keyPassword "%s"' % kp, t)
 open(p, 'w', encoding='utf-8').write(t)
 EOF
+    # Multijugador en red: la versión web (compilada antes con tools/build.sh) va dentro de la APK, en
+    # assets/web, y la abre WebRed.java. Sin los .mp3 (Chromium usa los .ogg) ni los archivos que ya
+    # están iguales en assets/ (WebRed los busca allí)
+    WEB="${APK_WEB:-$PROY/build/html5}"
+    [ -f "$WEB/index.html" ] || { echo "Falta la versión web en $WEB (bash tools/build.sh)"; FALLOS=1; continue; }
+    python -I - "$WEB" "$D/$PAQ/src/main/assets" <<'EOF2'
+import os, shutil, sys
+web, assets = sys.argv[1:]
+dest = os.path.join(assets, "web")
+shutil.rmtree(dest, ignore_errors=True)
+n = tam = 0
+for raiz, _, archivos in os.walk(web):
+    for a in archivos:
+        if a.endswith(".mp3"): continue
+        org = os.path.join(raiz, a)
+        rel = os.path.relpath(org, web)
+        nativo = os.path.join(assets, a)
+        if os.path.dirname(rel) and os.path.isfile(nativo) and os.path.getsize(nativo) == os.path.getsize(org):
+            continue
+        d = os.path.join(dest, rel)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        shutil.copyfile(org, d)
+        n += 1; tam += os.path.getsize(org)
+print("Web en la APK: %d archivos, %d MB" % (n, tam >> 20))
+# La actividad de la WebView (las inyecciones de la extensión no llegan al manifiesto)
+man = os.path.join(os.path.dirname(assets), "AndroidManifest.xml")
+t = open(man, encoding="utf-8").read()
+if "WebRed" not in t:
+    act = ('<activity android:name=".WebRed" android:exported="false" android:hardwareAccelerated="true"'
+           ' android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"'
+           ' android:configChanges="orientation|keyboardHidden|keyboard|screenSize|screenLayout|smallestScreenSize|uiMode|navigation" />\n')
+    assert t.count("</application>") == 1
+    t = t.replace("</application>", act + "</application>")
+    open(man, "w", encoding="utf-8").write(t)
+EOF2
     rm -f "$D/$PAQ/build/outputs/apk/release/"*.apk
     (cd "$D" && cmd //c "gradle\\gradlew.bat :$PAQ:assembleRelease") >> "$LOG" 2>&1
     APK="$D/$PAQ/build/outputs/apk/release/$PAQ-release.apk"

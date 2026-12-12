@@ -277,7 +277,8 @@ if (pantalla == "multi" || pantalla == "red")
     if (_atras)
     {
         snd3dw_play(snd_back, 0, false)
-        if (pantalla == "red") fundido(function() { pantalla = "multi" })
+        if (pantalla == "red" && global.apk_red) web_apk_cerrar()
+        else if (pantalla == "red") fundido(function() { pantalla = "multi" })
         else fundido(function() { pantalla = "hub" })
         exit
     }
@@ -296,6 +297,13 @@ if (pantalla == "multi" || pantalla == "red")
     if (_accion == "red")
     {
         snd3dw_play(snd_aceptar, 0, false)
+        // En la APK nativa el multijugador en red va con la versión web integrada (WebView): la
+        // partida en red necesita el motor web para ir igual en todos los aparatos
+        if (os_type == os_android && !IS_WEB)
+        {
+            apkAbrirRed(json_stringify({ token: online_logged_in() ? global.online_token : "", user: online_logged_in() ? global.online_user : "", jugador: global.jugador, idioma: global.idioma }))
+            exit
+        }
         fundido(function() { pantalla = "red" })
         exit
     }
