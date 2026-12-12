@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797069418"]
+		jsFiles:["tph_web_import.js?v=1797074098"]
 ,		initfuncs:[]
 }
 ],
@@ -2682,6 +2682,18 @@ var JSON_game = {
 		,duration: 0.67
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_airspin",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_airspin",
+		effects: 0,
+		volume: 0.6600000262260437,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.03
+	    },
+	    {
 		pName: "snd_NSMBU_angrysun",
 		kind: 1,
 		extension: "",
@@ -2716,6 +2728,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 27.88
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_bonus",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_bonus",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 82.64
 	    },
 	    {
 		pName: "snd_NSMBU_boo_dead",
@@ -2776,6 +2800,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 67.32
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_boss",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_boss",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 52.06
 	    },
 	    {
 		pName: "snd_NSMBU_bouncycloud",
@@ -3138,6 +3174,18 @@ var JSON_game = {
 		,duration: 5.44
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_clear_castle",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_clear_castle",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 6.67
+	    },
+	    {
 		pName: "snd_NSMBU_clear",
 		kind: 1,
 		extension: "",
@@ -3148,6 +3196,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 4.43
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_clear",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_clear",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 4.46
 	    },
 	    {
 		pName: "snd_NSMBU_clown_charge_end",
@@ -3196,6 +3256,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 0.53
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_coin",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_coin",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 0.95
 	    },
 	    {
 		pName: "snd_NSMBU_coin10",
@@ -3258,6 +3330,18 @@ var JSON_game = {
 		,duration: 2.47
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_dead_lava",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_dead_lava",
+		effects: 0,
+		volume: 0.7300000190734863,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 3.25
+	    },
+	    {
 		pName: "snd_NSMBU_dead_veneno",
 		kind: 1,
 		extension: "",
@@ -3270,6 +3354,18 @@ var JSON_game = {
 		,duration: 2.48
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_dead_veneno",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_dead_veneno",
+		effects: 0,
+		volume: 0.7300000190734863,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 3.25
+	    },
+	    {
 		pName: "snd_NSMBU_dead",
 		kind: 1,
 		extension: "",
@@ -3280,6 +3376,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 2.68
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_dead",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_dead",
+		effects: 0,
+		volume: 0.7300000190734863,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 3.25
 	    },
 	    {
 		pName: "snd_NSMBU_desllizarse_walljump",
@@ -3378,6 +3486,18 @@ var JSON_game = {
 		,duration: 0.44
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_duck",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_duck",
+		effects: 0,
+		volume: 0.25,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 0.45
+	    },
+	    {
 		pName: "snd_NSMBU_editor_airship",
 		kind: 1,
 		extension: "",
@@ -3388,6 +3508,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 62.6
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_airship",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_airship",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 68.46
 	    },
 	    {
 		pName: "snd_NSMBU_editor_castle",
@@ -3402,6 +3534,18 @@ var JSON_game = {
 		,duration: 68.12
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_editor_castle",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_castle",
+		effects: 0,
+		volume: 0.7300000190734863,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 51.2
+	    },
+	    {
 		pName: "snd_NSMBU_editor_desert",
 		kind: 1,
 		extension: "",
@@ -3412,6 +3556,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 52.31
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_desert",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_desert",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 54.01
 	    },
 	    {
 		pName: "snd_NSMBU_editor_forest",
@@ -3426,6 +3582,18 @@ var JSON_game = {
 		,duration: 60.02
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_editor_forest",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_forest",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 68.11
+	    },
+	    {
 		pName: "snd_NSMBU_editor_ghost",
 		kind: 1,
 		extension: "",
@@ -3436,6 +3604,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 52.81
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_ghost",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_ghost",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 89.68
 	    },
 	    {
 		pName: "snd_NSMBU_editor_overworld",
@@ -3450,6 +3630,18 @@ var JSON_game = {
 		,duration: 41.1
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_editor_overworld",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_overworld",
+		effects: 0,
+		volume: 0.7300000190734863,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 53.76
+	    },
+	    {
 		pName: "snd_NSMBU_editor_sky",
 		kind: 1,
 		extension: "",
@@ -3460,6 +3652,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 36.72
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_sky",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_sky",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 38.36
 	    },
 	    {
 		pName: "snd_NSMBU_editor_snow",
@@ -3474,6 +3678,18 @@ var JSON_game = {
 		,duration: 41.42
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_editor_snow",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_snow",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 49.46
+	    },
+	    {
 		pName: "snd_NSMBU_editor_underground",
 		kind: 1,
 		extension: "",
@@ -3484,6 +3700,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 34.6
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_underground",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_underground",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 55.34
 	    },
 	    {
 		pName: "snd_NSMBU_editor_underwater",
@@ -3498,6 +3726,18 @@ var JSON_game = {
 		,duration: 76.92
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_editor_underwater",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_underwater",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 59.42
+	    },
+	    {
 		pName: "snd_NSMBU_editor_volcano",
 		kind: 1,
 		extension: "",
@@ -3508,6 +3748,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 44
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_editor_volcano",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_editor_volcano",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 72.89
 	    },
 	    {
 		pName: "snd_NSMBU_editor",
@@ -3594,6 +3846,18 @@ var JSON_game = {
 		,duration: 1.04
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_flag_decender",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_flag_decender",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 0.86
+	    },
+	    {
 		pName: "snd_NSMBU_get_start1",
 		kind: 1,
 		extension: "",
@@ -3606,6 +3870,18 @@ var JSON_game = {
 		,duration: 0.95
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_get_start1",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_get_start1",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.63
+	    },
+	    {
 		pName: "snd_NSMBU_get_start2",
 		kind: 1,
 		extension: "",
@@ -3616,6 +3892,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 1.01
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_get_start2",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_get_start2",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.28
 	    },
 	    {
 		pName: "snd_NSMBU_get_vine",
@@ -3834,6 +4122,18 @@ var JSON_game = {
 		,duration: 2.55
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_hurryup",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_hurryup",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 3.16
+	    },
+	    {
 		pName: "snd_NSMBU_jump_2ND",
 		kind: 1,
 		extension: "",
@@ -3846,6 +4146,18 @@ var JSON_game = {
 		,duration: 0.26
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_jump_2ND",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_jump_2ND",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.03
+	    },
+	    {
 		pName: "snd_NSMBU_jump",
 		kind: 1,
 		extension: "",
@@ -3856,6 +4168,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 1.02
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_jump",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_jump",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 0.21
 	    },
 	    {
 		pName: "snd_NSMBU_kamek_appear",
@@ -4146,6 +4470,18 @@ var JSON_game = {
 		,duration: 29.22
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_airship",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_airship",
+		effects: 0,
+		volume: 0.5899999737739563,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 63.05
+	    },
+	    {
 		pName: "snd_NSMBU_music_autumn",
 		kind: 1,
 		extension: "",
@@ -4158,6 +4494,18 @@ var JSON_game = {
 		,duration: 63.41
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_autumn",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_autumn",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 53.36
+	    },
+	    {
 		pName: "snd_NSMBU_music_beach",
 		kind: 1,
 		extension: "",
@@ -4168,6 +4516,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 42.69
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_beach",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_beach",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 59.26
 	    },
 	    {
 		pName: "snd_NSMBU_music_castle_night",
@@ -4194,6 +4554,18 @@ var JSON_game = {
 		,duration: 68.04
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_castle",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_castle",
+		effects: 0,
+		volume: 0.6000000238418579,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 61.35
+	    },
+	    {
 		pName: "snd_NSMBU_music_desert_night",
 		kind: 1,
 		extension: "",
@@ -4216,6 +4588,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 56.75
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_desert",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_desert",
+		effects: 0,
+		volume: 0.6499999761581421,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 58.1
 	    },
 	    {
 		pName: "snd_NSMBU_music_forest_night",
@@ -4242,6 +4626,18 @@ var JSON_game = {
 		,duration: 60.03
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_forest",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_forest",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 78.95
+	    },
+	    {
 		pName: "snd_NSMBU_music_ghost_night",
 		kind: 1,
 		extension: "",
@@ -4266,6 +4662,18 @@ var JSON_game = {
 		,duration: 52.81
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_ghost",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_ghost",
+		effects: 0,
+		volume: 0.6700000166893005,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 89.68
+	    },
+	    {
 		pName: "snd_NSMBU_music_mountain",
 		kind: 1,
 		extension: "",
@@ -4276,6 +4684,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 72.21
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_mountain",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_mountain",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 63.46
 	    },
 	    {
 		pName: "snd_NSMBU_music_overworld_night",
@@ -4302,6 +4722,18 @@ var JSON_game = {
 		,duration: 41.46
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_overworld",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_overworld",
+		effects: 0,
+		volume: 0.5799999833106995,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 53.36
+	    },
+	    {
 		pName: "snd_NSMBU_music_sky_night",
 		kind: 1,
 		extension: "",
@@ -4324,6 +4756,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 36.79
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_sky",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_sky",
+		effects: 0,
+		volume: 0.6600000262260437,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 44.12
 	    },
 	    {
 		pName: "snd_NSMBU_music_snow_night",
@@ -4350,6 +4794,18 @@ var JSON_game = {
 		,duration: 82.93
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_snow",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_snow",
+		effects: 0,
+		volume: 0.6499999761581421,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 49.72
+	    },
+	    {
 		pName: "snd_NSMBU_music_underground_night",
 		kind: 1,
 		extension: "",
@@ -4372,6 +4828,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 59.4
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_underground",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_underground",
+		effects: 0,
+		volume: 0.6700000166893005,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 55.61
 	    },
 	    {
 		pName: "snd_NSMBU_music_underwater_night",
@@ -4398,6 +4866,18 @@ var JSON_game = {
 		,duration: 38.51
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_music_underwater",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_underwater",
+		effects: 0,
+		volume: 0.6600000262260437,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 59.45
+	    },
+	    {
 		pName: "snd_NSMBU_music_volcano",
 		kind: 1,
 		extension: "",
@@ -4408,6 +4888,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 75.97
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_music_volcano",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_music_volcano",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 72.89
 	    },
 	    {
 		pName: "snd_NSMBU_noteblock",
@@ -4542,6 +5034,18 @@ var JSON_game = {
 		,duration: 1.22
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_powerdown",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_powerdown",
+		effects: 0,
+		volume: 0.5899999737739563,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.1
+	    },
+	    {
 		pName: "snd_NSMBU_powerup_helice",
 		kind: 1,
 		extension: "",
@@ -4552,6 +5056,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 1.2
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_powerup_helice",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_powerup_helice",
+		effects: 0,
+		volume: 0.46000000834465027,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 1.47
 	    },
 	    {
 		pName: "snd_NSMBU_powerup_penguinsuit",
@@ -4566,6 +5082,18 @@ var JSON_game = {
 		,duration: 1.8
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_powerup_penguinsuit",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_powerup_penguinsuit",
+		effects: 0,
+		volume: 0.46000000834465027,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 1.47
+	    },
+	    {
 		pName: "snd_NSMBU_powerup_second",
 		kind: 1,
 		extension: "",
@@ -4578,6 +5106,18 @@ var JSON_game = {
 		,duration: 0.94
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_powerup_second",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_powerup_second",
+		effects: 0,
+		volume: 0.5099999904632568,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.47
+	    },
+	    {
 		pName: "snd_NSMBU_powerup",
 		kind: 1,
 		extension: "",
@@ -4588,6 +5128,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 1.39
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_powerup",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_powerup",
+		effects: 0,
+		volume: 0.46000000834465027,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.47
 	    },
 	    {
 		pName: "snd_NSMBU_rebote_1up",
@@ -4624,6 +5176,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 0.82
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_rocks_break",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_rocks_break",
+		effects: 0,
+		volume: 0.6499999761581421,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 0.7
 	    },
 	    {
 		pName: "snd_NSMBU_skid",
@@ -4708,6 +5272,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 1.01
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_spinjump",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_spinjump",
+		effects: 0,
+		volume: 0.75,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.14
 	    },
 	    {
 		pName: "snd_NSMBU_spinstomp_1",
@@ -4842,6 +5418,18 @@ var JSON_game = {
 		,duration: 0.51
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_sprout",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_sprout",
+		effects: 0,
+		volume: 0.800000011920929,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 0.59
+	    },
+	    {
 		pName: "snd_NSMBU_squirrel_imp",
 		kind: 1,
 		extension: "",
@@ -4888,6 +5476,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 10.28
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_starman",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_starman",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 14.09
 	    },
 	    {
 		pName: "snd_NSMBU_step_airship",
@@ -5082,6 +5682,18 @@ var JSON_game = {
 		,duration: 12.59
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_switchsong",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_switchsong",
+		effects: 0,
+		volume: 0.7200000286102295,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 25.91
+	    },
+	    {
 		pName: "snd_NSMBU_throw1",
 		kind: 1,
 		extension: "",
@@ -5142,6 +5754,18 @@ var JSON_game = {
 		,duration: 1.3
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_triplejump_1",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_triplejump_1",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.65
+	    },
+	    {
 		pName: "snd_NSMBU_triplejump_2",
 		kind: 1,
 		extension: "",
@@ -5154,6 +5778,18 @@ var JSON_game = {
 		,duration: 1.08
 	    },
 	    {
+		pName: "s3dw_snd_NSMBU_triplejump_2",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_triplejump_2",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.65
+	    },
+	    {
 		pName: "snd_NSMBU_triplejump_3",
 		kind: 1,
 		extension: "",
@@ -5164,6 +5800,18 @@ var JSON_game = {
 		preload: true,
 		groupId: 0
 		,duration: 0.95
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_triplejump_3",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_triplejump_3",
+		effects: 0,
+		volume: 1,
+		pan: 0,
+		preload: true,
+		groupId: 0
+		,duration: 1.65
 	    },
 	    {
 		pName: "snd_NSMBU_vine_up",
@@ -5188,6 +5836,18 @@ var JSON_game = {
 		preload: false,
 		groupId: 0
 		,duration: 0.72
+	    },
+	    {
+		pName: "s3dw_snd_NSMBU_volcanic_rocks",
+		kind: 1,
+		extension: "",
+		origName: "s3dw_snd_NSMBU_volcanic_rocks",
+		effects: 0,
+		volume: 0.7200000286102295,
+		pan: 0,
+		preload: false,
+		groupId: 0
+		,duration: 0.63
 	    },
 	    {
 		pName: "snd_NSMBU_walljump1",
@@ -804540,7 +805200,7 @@ momentsKeystore: [
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1787, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797069418", "SMM_WE_texture_1.png?v=1797069418", "SMM_WE_texture_2.png?v=1797069418", "SMM_WE_texture_3.png?v=1797069418", "SMM_WE_texture_4.png?v=1797069418", "SMM_WE_texture_5.png?v=1797069418", "SMM_WE_texture_6.png?v=1797069418", "SMM_WE_texture_7.png?v=1797069418", "SMM_WE_texture_8.png?v=1797069418", "SMM_WE_texture_9.png?v=1797069418", "SMM_WE_texture_10.png?v=1797069418", "SMM_WE_texture_11.png?v=1797069418", "SMM_WE_texture_12.png?v=1797069418", "SMM_WE_texture_13.png?v=1797069418", "SMM_WE_texture_14.png?v=1797069418", "SMM_WE_texture_15.png?v=1797069418", "SMM_WE_texture_16.png?v=1797069418", "SMM_WE_texture_17.png?v=1797069418", "SMM_WE_texture_18.png?v=1797069418", "SMM_WE_texture_19.png?v=1797069418", "SMM_WE_texture_20.png?v=1797069418", "SMM_WE_texture_21.png?v=1797069418"],
+	Textures: ["SMM_WE_texture_0.png?v=1797074098", "SMM_WE_texture_1.png?v=1797074098", "SMM_WE_texture_2.png?v=1797074098", "SMM_WE_texture_3.png?v=1797074098", "SMM_WE_texture_4.png?v=1797074098", "SMM_WE_texture_5.png?v=1797074098", "SMM_WE_texture_6.png?v=1797074098", "SMM_WE_texture_7.png?v=1797074098", "SMM_WE_texture_8.png?v=1797074098", "SMM_WE_texture_9.png?v=1797074098", "SMM_WE_texture_10.png?v=1797074098", "SMM_WE_texture_11.png?v=1797074098", "SMM_WE_texture_12.png?v=1797074098", "SMM_WE_texture_13.png?v=1797074098", "SMM_WE_texture_14.png?v=1797074098", "SMM_WE_texture_15.png?v=1797074098", "SMM_WE_texture_16.png?v=1797074098", "SMM_WE_texture_17.png?v=1797074098", "SMM_WE_texture_18.png?v=1797074098", "SMM_WE_texture_19.png?v=1797074098", "SMM_WE_texture_20.png?v=1797074098", "SMM_WE_texture_21.png?v=1797074098"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -804639,7 +805299,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797069417
+		tm : 1797074098
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -827307,33 +827967,33 @@ ___swc247___ = 5;
 }
 switch( ___swc247___ ) {
 case 0: {
-return YYASSET_REF(0x020001F1);
+return YYASSET_REF(0x02000228);
 }
 case 1: {
-return YYASSET_REF(0x020001F1);
+return YYASSET_REF(0x02000228);
 }
 case 2: {
-return YYASSET_REF(0x0200020E);
+return YYASSET_REF(0x02000245);
 }
 case 3: {
-return YYASSET_REF(0x0200020F);
+return YYASSET_REF(0x02000246);
 }
 case 4: {
-return YYASSET_REF(0x0200020C);
+return YYASSET_REF(0x02000243);
 }
 case 5: {
-return YYASSET_REF(0x0200021B);
+return YYASSET_REF(0x02000252);
 }
 default: {
-return YYASSET_REF(0x02000243);
+return YYASSET_REF(0x0200027A);
 }
 }
 ;
 }
 ;}
- else {if ( yyfequal(global.gmlapariencia,1)) {return YYASSET_REF(0x0200027E);}
+ else {if ( yyfequal(global.gmlapariencia,1)) {return YYASSET_REF(0x020002B5);}
  else {if ( yyfequal(global.gmlapariencia,2)) {return YYASSET_REF(0x0200008F);}
- else {if ( yyfequal(global.gmlapariencia,3)) {return YYASSET_REF(0x0200013F);}
+ else {if ( yyfequal(global.gmlapariencia,3)) {return YYASSET_REF(0x02000159);}
 ;};};};
 }
 }
@@ -854731,19 +855391,19 @@ ___swc1583___ = 3;
 }
 switch( ___swc1583___ ) {
 case 0: {
-return YYASSET_REF(0x02000223);
+return YYASSET_REF(0x0200025A);
 }
 case 1: {
-return YYASSET_REF(0x02000223);
+return YYASSET_REF(0x0200025A);
 }
 case 2: {
-return YYASSET_REF(0x02000222);
+return YYASSET_REF(0x02000259);
 }
 case 3: {
-return YYASSET_REF(0x02000222);
+return YYASSET_REF(0x02000259);
 }
 default: {
-return YYASSET_REF(0x02000224);
+return YYASSET_REF(0x0200025B);
 }
 }
 ;
@@ -854908,13 +855568,13 @@ ___swc1591___ = 2;
 }
 switch( ___swc1591___ ) {
 case 0: {
-var gmlkick = YYASSET_REF(0x02000280);
-var gmlkick_1up = YYASSET_REF(0x020002AC);
+var gmlkick = YYASSET_REF(0x020002B7);
+var gmlkick_1up = YYASSET_REF(0x020002E3);
 break;
 }
 case 1: {
-gmlkick=YYASSET_REF(0x02000280);
-gmlkick_1up=YYASSET_REF(0x020002AC);
+gmlkick=YYASSET_REF(0x020002B7);
+gmlkick_1up=YYASSET_REF(0x020002E3);
 break;
 }
 case 2: {
@@ -854950,7 +855610,7 @@ ___swc1593___ = 6;
 }
 switch( ___swc1593___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000142), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200015D), 0, false );}
 ;
 {
 var __yy__v857 = GetWithArray(gmlscoreobject );
@@ -854963,7 +855623,7 @@ event_user( __yy__v859 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000144), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200015F), 0, false );}
 ;
 {
 var __yy__v860 = GetWithArray(gmlscoreobject );
@@ -854976,7 +855636,7 @@ event_user( __yy__v862 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000145), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000160), 0, false );}
 ;
 {
 var __yy__v863 = GetWithArray(gmlscoreobject );
@@ -854989,7 +855649,7 @@ event_user( __yy__v865 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000146), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000161), 0, false );}
 ;
 {
 var __yy__v866 = GetWithArray(gmlscoreobject );
@@ -855002,7 +855662,7 @@ event_user( __yy__v868 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000147), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000162), 0, false );}
 ;
 {
 var __yy__v869 = GetWithArray(gmlscoreobject );
@@ -855015,7 +855675,7 @@ event_user( __yy__v871 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000148), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000163), 0, false );}
 ;
 {
 var __yy__v872 = GetWithArray(gmlscoreobject );
@@ -855028,7 +855688,7 @@ event_user( __yy__v874 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000149), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000164), 0, false );}
 ;
 {
 var __yy__v875 = GetWithArray(gmlscoreobject );
@@ -855042,8 +855702,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x02000143) );
-audio_play_sound( YYASSET_REF(0x02000143), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200015E) );
+audio_play_sound( YYASSET_REF(0x0200015E), 0, false );
 {
 var __yy__v878 = GetWithArray(gmlscoreobject );
 for( var __yy__v879 in __yy__v878 ) {
@@ -855296,7 +855956,7 @@ ___swc1599___ = 6;
 }
 switch( ___swc1599___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v905 = GetWithArray(gmlscoreobject );
@@ -855309,7 +855969,7 @@ event_user( __yy__v907 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v908 = GetWithArray(gmlscoreobject );
@@ -855322,7 +855982,7 @@ event_user( __yy__v910 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v911 = GetWithArray(gmlscoreobject );
@@ -855335,7 +855995,7 @@ event_user( __yy__v913 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v914 = GetWithArray(gmlscoreobject );
@@ -855348,7 +856008,7 @@ event_user( __yy__v916 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v917 = GetWithArray(gmlscoreobject );
@@ -855361,7 +856021,7 @@ event_user( __yy__v919 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v920 = GetWithArray(gmlscoreobject );
@@ -855374,7 +856034,7 @@ event_user( __yy__v922 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v923 = GetWithArray(gmlscoreobject );
@@ -855388,8 +856048,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x02000256) );
-audio_play_sound( YYASSET_REF(0x02000256), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200028D) );
+audio_play_sound( YYASSET_REF(0x0200028D), 0, false );
 {
 var __yy__v926 = GetWithArray(gmlscoreobject );
 for( var __yy__v927 in __yy__v926 ) {
@@ -855503,7 +856163,7 @@ ___swc1603___ = 6;
 }
 switch( ___swc1603___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v929 = GetWithArray(gmlscoreobject );
@@ -855516,7 +856176,7 @@ event_user( __yy__v931 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v932 = GetWithArray(gmlscoreobject );
@@ -855529,7 +856189,7 @@ event_user( __yy__v934 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v935 = GetWithArray(gmlscoreobject );
@@ -855542,7 +856202,7 @@ event_user( __yy__v937 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v938 = GetWithArray(gmlscoreobject );
@@ -855555,7 +856215,7 @@ event_user( __yy__v940 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v941 = GetWithArray(gmlscoreobject );
@@ -855568,7 +856228,7 @@ event_user( __yy__v943 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v944 = GetWithArray(gmlscoreobject );
@@ -855581,7 +856241,7 @@ event_user( __yy__v946 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
 ;
 {
 var __yy__v947 = GetWithArray(gmlscoreobject );
@@ -855595,8 +856255,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x02000256) );
-audio_play_sound( YYASSET_REF(0x02000256), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200028D) );
+audio_play_sound( YYASSET_REF(0x0200028D), 0, false );
 {
 var __yy__v950 = GetWithArray(gmlscoreobject );
 for( var __yy__v951 in __yy__v950 ) {
@@ -855935,7 +856595,7 @@ ___swc1615___ = 6;
 }
 switch( ___swc1615___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v953 = GetWithArray(gmlscoreobject );
@@ -855948,7 +856608,7 @@ event_user( __yy__v955 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v956 = GetWithArray(gmlscoreobject );
@@ -855961,7 +856621,7 @@ event_user( __yy__v958 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v959 = GetWithArray(gmlscoreobject );
@@ -855974,7 +856634,7 @@ event_user( __yy__v961 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v962 = GetWithArray(gmlscoreobject );
@@ -855987,7 +856647,7 @@ event_user( __yy__v964 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v965 = GetWithArray(gmlscoreobject );
@@ -856000,7 +856660,7 @@ event_user( __yy__v967 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v968 = GetWithArray(gmlscoreobject );
@@ -856013,7 +856673,7 @@ event_user( __yy__v970 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v971 = GetWithArray(gmlscoreobject );
@@ -856027,8 +856687,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x020002AC) );
-audio_play_sound( YYASSET_REF(0x020002AC), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E3) );
+audio_play_sound( YYASSET_REF(0x020002E3), 0, false );
 {
 var __yy__v974 = GetWithArray(gmlscoreobject );
 for( var __yy__v975 in __yy__v974 ) {
@@ -856047,8 +856707,8 @@ event_user( __yy__v976 , _inst , 7 );}
 ;}
  else {if ( yyfequal(global.gmlapariencia,1)) {{
 if ( yyfless(yyInst(_inst,_other,argument0).gmlhitpoint,7)) {{
-if ( (yyGetBool(yyfequal(yyInst(_inst,_other,argument1).object_index,YYASSET_REF(0x00000052)))) || (yyGetBool(yyfequal(yyInst(_inst,_other,argument1).object_index,YYASSET_REF(0x00000050))))) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );};
+if ( (yyGetBool(yyfequal(yyInst(_inst,_other,argument1).object_index,YYASSET_REF(0x00000052)))) || (yyGetBool(yyfequal(yyInst(_inst,_other,argument1).object_index,YYASSET_REF(0x00000050))))) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );};
 }
 ;}
 ;
@@ -856155,8 +856815,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x020002AC) );
-audio_play_sound( YYASSET_REF(0x020002AC), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E3) );
+audio_play_sound( YYASSET_REF(0x020002E3), 0, false );
 {
 var __yy__v998 = GetWithArray(gmlscoreobject );
 for( var __yy__v999 in __yy__v998 ) {
@@ -856335,7 +856995,7 @@ ___swc1621___ = 6;
 }
 switch( ___swc1621___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1025 = GetWithArray(gmlscoreobject );
@@ -856348,7 +857008,7 @@ event_user( __yy__v1027 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1028 = GetWithArray(gmlscoreobject );
@@ -856361,7 +857021,7 @@ event_user( __yy__v1030 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1031 = GetWithArray(gmlscoreobject );
@@ -856374,7 +857034,7 @@ event_user( __yy__v1033 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1034 = GetWithArray(gmlscoreobject );
@@ -856387,7 +857047,7 @@ event_user( __yy__v1036 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1037 = GetWithArray(gmlscoreobject );
@@ -856400,7 +857060,7 @@ event_user( __yy__v1039 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1040 = GetWithArray(gmlscoreobject );
@@ -856413,7 +857073,7 @@ event_user( __yy__v1042 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000165), 0, false );}
 ;
 {
 var __yy__v1043 = GetWithArray(gmlscoreobject );
@@ -856427,8 +857087,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x0200014A) );
-audio_play_sound( YYASSET_REF(0x0200014A), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000165) );
+audio_play_sound( YYASSET_REF(0x02000165), 0, false );
 audio_stop_sound( YYASSET_REF(0x020000DC) );
 audio_play_sound( YYASSET_REF(0x020000DC), 0, false );
 {
@@ -856473,7 +857133,7 @@ ___swc1623___ = 6;
 }
 switch( ___swc1623___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1049 = GetWithArray(gmlscoreobject );
@@ -856486,7 +857146,7 @@ event_user( __yy__v1051 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1052 = GetWithArray(gmlscoreobject );
@@ -856499,7 +857159,7 @@ event_user( __yy__v1054 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1055 = GetWithArray(gmlscoreobject );
@@ -856512,7 +857172,7 @@ event_user( __yy__v1057 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1058 = GetWithArray(gmlscoreobject );
@@ -856525,7 +857185,7 @@ event_user( __yy__v1060 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1061 = GetWithArray(gmlscoreobject );
@@ -856538,7 +857198,7 @@ event_user( __yy__v1063 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1064 = GetWithArray(gmlscoreobject );
@@ -856551,7 +857211,7 @@ event_user( __yy__v1066 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
 ;
 {
 var __yy__v1067 = GetWithArray(gmlscoreobject );
@@ -856565,8 +857225,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x020002AC) );
-audio_play_sound( YYASSET_REF(0x020002AC), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E3) );
+audio_play_sound( YYASSET_REF(0x020002E3), 0, false );
 {
 var __yy__v1070 = GetWithArray(gmlscoreobject );
 for( var __yy__v1071 in __yy__v1070 ) {
@@ -858714,7 +859374,7 @@ ___swc1743___ = 6;
 }
 switch( ___swc1743___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200014F), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016A), 0, false );}
 ;
 {
 var __yy__v1073 = GetWithArray(gmlscoreobject );
@@ -858727,7 +859387,7 @@ event_user( __yy__v1075 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000150), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016B), 0, false );}
 ;
 {
 var __yy__v1076 = GetWithArray(gmlscoreobject );
@@ -858740,7 +859400,7 @@ event_user( __yy__v1078 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000151), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016C), 0, false );}
 ;
 {
 var __yy__v1079 = GetWithArray(gmlscoreobject );
@@ -858753,7 +859413,7 @@ event_user( __yy__v1081 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000152), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016D), 0, false );}
 ;
 {
 var __yy__v1082 = GetWithArray(gmlscoreobject );
@@ -858766,7 +859426,7 @@ event_user( __yy__v1084 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000153), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016E), 0, false );}
 ;
 {
 var __yy__v1085 = GetWithArray(gmlscoreobject );
@@ -858779,7 +859439,7 @@ event_user( __yy__v1087 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000154), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016F), 0, false );}
 ;
 {
 var __yy__v1088 = GetWithArray(gmlscoreobject );
@@ -858792,7 +859452,7 @@ event_user( __yy__v1090 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000154), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200016F), 0, false );}
 ;
 {
 var __yy__v1091 = GetWithArray(gmlscoreobject );
@@ -858806,8 +859466,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x02000155) );
-audio_play_sound( YYASSET_REF(0x02000155), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000170) );
+audio_play_sound( YYASSET_REF(0x02000170), 0, false );
 {
 var __yy__v1094 = GetWithArray(gmlscoreobject );
 for( var __yy__v1095 in __yy__v1094 ) {
@@ -858922,7 +859582,7 @@ ___swc1747___ = 6;
 }
 switch( ___swc1747___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1097 = GetWithArray(gmlscoreobject );
@@ -858935,7 +859595,7 @@ event_user( __yy__v1099 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1100 = GetWithArray(gmlscoreobject );
@@ -858948,7 +859608,7 @@ event_user( __yy__v1102 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1103 = GetWithArray(gmlscoreobject );
@@ -858961,7 +859621,7 @@ event_user( __yy__v1105 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1106 = GetWithArray(gmlscoreobject );
@@ -858974,7 +859634,7 @@ event_user( __yy__v1108 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1109 = GetWithArray(gmlscoreobject );
@@ -858987,7 +859647,7 @@ event_user( __yy__v1111 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1112 = GetWithArray(gmlscoreobject );
@@ -859000,7 +859660,7 @@ event_user( __yy__v1114 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200017E), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001AC), 0, false );}
 ;
 {
 var __yy__v1115 = GetWithArray(gmlscoreobject );
@@ -859014,8 +859674,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x0200017D) );
-audio_play_sound( YYASSET_REF(0x0200017D), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001AB) );
+audio_play_sound( YYASSET_REF(0x020001AB), 0, false );
 {
 var __yy__v1118 = GetWithArray(gmlscoreobject );
 for( var __yy__v1119 in __yy__v1118 ) {
@@ -859468,13 +860128,13 @@ ___swc1775___ = 2;
 }
 switch( ___swc1775___ ) {
 case 0: {
-return YYASSET_REF(0x0200010F);
+return YYASSET_REF(0x02000117);
 }
 case 1: {
-return YYASSET_REF(0x0200010E);
+return YYASSET_REF(0x02000115);
 }
 case 2: {
-return YYASSET_REF(0x0200010D);
+return YYASSET_REF(0x02000113);
 }
 }
 ;
@@ -859731,7 +860391,7 @@ ___swc1787___ = 6;
 }
 switch( ___swc1787___ ) {
 case 0: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000187), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001B7), 0, false );}
 ;
 {
 var __yy__v1121 = GetWithArray(gmlscoreobject );
@@ -859744,7 +860404,7 @@ event_user( __yy__v1123 , _inst , 0 );}
 break;
 }
 case 1: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000188), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001B8), 0, false );}
 ;
 {
 var __yy__v1124 = GetWithArray(gmlscoreobject );
@@ -859757,7 +860417,7 @@ event_user( __yy__v1126 , _inst , 1 );}
 break;
 }
 case 2: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x02000189), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001B9), 0, false );}
 ;
 {
 var __yy__v1127 = GetWithArray(gmlscoreobject );
@@ -859770,7 +860430,7 @@ event_user( __yy__v1129 , _inst , 2 );}
 break;
 }
 case 3: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200018A), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001BA), 0, false );}
 ;
 {
 var __yy__v1130 = GetWithArray(gmlscoreobject );
@@ -859783,7 +860443,7 @@ event_user( __yy__v1132 , _inst , 3 );}
 break;
 }
 case 4: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200018B), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001BB), 0, false );}
 ;
 {
 var __yy__v1133 = GetWithArray(gmlscoreobject );
@@ -859796,7 +860456,7 @@ event_user( __yy__v1135 , _inst , 4 );}
 break;
 }
 case 5: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200018C), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001BC), 0, false );}
 ;
 {
 var __yy__v1136 = GetWithArray(gmlscoreobject );
@@ -859809,7 +860469,7 @@ event_user( __yy__v1138 , _inst , 5 );}
 break;
 }
 case 6: {
-if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x0200018D), 0, false );}
+if ( yyGetBool(argument2)) {audio_play_sound( YYASSET_REF(0x020001BD), 0, false );}
 ;
 {
 var __yy__v1139 = GetWithArray(gmlscoreobject );
@@ -859823,8 +860483,8 @@ break;
 }
 default: {
 if ( yyGetBool(argument2)) {{
-audio_stop_sound( YYASSET_REF(0x0200018E) );
-audio_play_sound( YYASSET_REF(0x0200018E), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001BE) );
+audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
 {
 var __yy__v1142 = GetWithArray(gmlscoreobject );
 for( var __yy__v1143 in __yy__v1142 ) {
@@ -865453,13 +866113,13 @@ ___swc1955___ = 3;
 }
 switch( ___swc1955___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000226);}
- else {return YYASSET_REF(0x02000225);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200025D);}
+ else {return YYASSET_REF(0x0200025C);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000283);}
- else {return YYASSET_REF(0x02000282);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002BA);}
+ else {return YYASSET_REF(0x020002B9);};
 break;
 }
 case 2: {
@@ -865468,8 +866128,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000C0);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000157);}
- else {return YYASSET_REF(0x02000156);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000172);}
+ else {return YYASSET_REF(0x02000171);};
 break;
 }
 }
@@ -865532,13 +866192,13 @@ ___swc1959___ = 3;
 }
 switch( ___swc1959___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000230);}
- else {return YYASSET_REF(0x0200022F);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000267);}
+ else {return YYASSET_REF(0x02000266);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000257);}
- else {return YYASSET_REF(0x02000289);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028E);}
+ else {return YYASSET_REF(0x020002C0);};
 break;
 }
 case 2: {
@@ -865547,8 +866207,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000CD);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000158);}
- else {return YYASSET_REF(0x02000163);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000174);}
+ else {return YYASSET_REF(0x02000186);};
 break;
 }
 }
@@ -865611,13 +866271,13 @@ ___swc1963___ = 3;
 }
 switch( ___swc1963___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000230);}
- else {return YYASSET_REF(0x0200022F);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000267);}
+ else {return YYASSET_REF(0x02000266);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000284);}
- else {return YYASSET_REF(0x02000289);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002BB);}
+ else {return YYASSET_REF(0x020002C0);};
 break;
 }
 case 2: {
@@ -865626,8 +866286,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000C2);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000159);}
- else {return YYASSET_REF(0x02000163);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000176);}
+ else {return YYASSET_REF(0x02000186);};
 break;
 }
 }
@@ -865685,7 +866345,7 @@ case 2: {
 return YYASSET_REF(0x0200001C);
 }
 case 3: {
-return YYASSET_REF(0x020000F7);
+return YYASSET_REF(0x020000FA);
 }
 }
 ;
@@ -865733,16 +866393,16 @@ ___swc1971___ = 3;
 }
 switch( ___swc1971___ ) {
 case 0: {
-return YYASSET_REF(0x0200025C);
+return YYASSET_REF(0x02000293);
 }
 case 1: {
-return YYASSET_REF(0x0200025C);
+return YYASSET_REF(0x02000293);
 }
 case 2: {
 return YYASSET_REF(0x0200001D);
 }
 case 3: {
-return YYASSET_REF(0x020000F9);
+return YYASSET_REF(0x020000FC);
 }
 }
 ;
@@ -865790,16 +866450,16 @@ ___swc1975___ = 3;
 }
 switch( ___swc1975___ ) {
 case 0: {
-return YYASSET_REF(0x0200025D);
+return YYASSET_REF(0x02000294);
 }
 case 1: {
-return YYASSET_REF(0x0200025D);
+return YYASSET_REF(0x02000294);
 }
 case 2: {
 return YYASSET_REF(0x0200001F);
 }
 case 3: {
-return YYASSET_REF(0x020000FB);
+return YYASSET_REF(0x020000FE);
 }
 }
 ;
@@ -865864,13 +866524,13 @@ ___swc1979___ = 3;
 }
 switch( ___swc1979___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000228);}
- else {return YYASSET_REF(0x02000227);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200025F);}
+ else {return YYASSET_REF(0x0200025E);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000286);}
- else {return YYASSET_REF(0x02000285);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002BD);}
+ else {return YYASSET_REF(0x020002BC);};
 break;
 }
 case 2: {
@@ -865879,8 +866539,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000C4);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200015B);}
- else {return YYASSET_REF(0x0200015A);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000179);}
+ else {return YYASSET_REF(0x02000178);};
 break;
 }
 }
@@ -865929,10 +866589,10 @@ ___swc1983___ = 3;
 }
 switch( ___swc1983___ ) {
 case 0: {
-return YYASSET_REF(0x02000262);
+return YYASSET_REF(0x02000299);
 }
 case 1: {
-return YYASSET_REF(0x02000262);
+return YYASSET_REF(0x02000299);
 }
 case 2: {
 return YYASSET_REF(0x0200003A);
@@ -865986,16 +866646,16 @@ ___swc1987___ = 3;
 }
 switch( ___swc1987___ ) {
 case 0: {
-return YYASSET_REF(0x02000263);
+return YYASSET_REF(0x0200029A);
 }
 case 1: {
-return YYASSET_REF(0x02000263);
+return YYASSET_REF(0x0200029A);
 }
 case 2: {
 return YYASSET_REF(0x0200003B);
 }
 case 3: {
-return YYASSET_REF(0x02000106);
+return YYASSET_REF(0x0200010B);
 }
 }
 ;
@@ -866043,16 +866703,16 @@ ___swc1991___ = 3;
 }
 switch( ___swc1991___ ) {
 case 0: {
-return YYASSET_REF(0x02000264);
+return YYASSET_REF(0x0200029B);
 }
 case 1: {
-return YYASSET_REF(0x02000264);
+return YYASSET_REF(0x0200029B);
 }
 case 2: {
 return YYASSET_REF(0x0200003E);
 }
 case 3: {
-return YYASSET_REF(0x02000108);
+return YYASSET_REF(0x0200010D);
 }
 }
 ;
@@ -866104,19 +866764,19 @@ ___swc1995___ = 3;
 }
 switch( ___swc1995___ ) {
 case 0: {
-if ( yyfequal(global.gmlpowerup,(-85))) {return YYASSET_REF(0x02000215);}
- else {if ( yyfequal(global.gmlpowerup,(-50))) {return YYASSET_REF(0x02000246);}
- else {return YYASSET_REF(0x020001FE);};};
+if ( yyfequal(global.gmlpowerup,(-85))) {return YYASSET_REF(0x0200024C);}
+ else {if ( yyfequal(global.gmlpowerup,(-50))) {return YYASSET_REF(0x0200027D);}
+ else {return YYASSET_REF(0x02000235);};};
 break;
 }
 case 1: {
-return YYASSET_REF(0x02000268);
+return YYASSET_REF(0x0200029F);
 }
 case 2: {
 return YYASSET_REF(0x02000048);
 }
 case 3: {
-return YYASSET_REF(0x0200010F);
+return YYASSET_REF(0x02000117);
 }
 }
 ;
@@ -866178,13 +866838,13 @@ ___swc1999___ = 3;
 }
 switch( ___swc1999___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200022A);}
- else {return YYASSET_REF(0x02000229);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000261);}
+ else {return YYASSET_REF(0x02000260);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028A);}
- else {return YYASSET_REF(0x02000289);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C1);}
+ else {return YYASSET_REF(0x020002C0);};
 break;
 }
 case 2: {
@@ -866193,8 +866853,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000C6);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200015D);}
- else {return YYASSET_REF(0x0200015C);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200017C);}
+ else {return YYASSET_REF(0x0200017B);};
 break;
 }
 }
@@ -866243,16 +866903,16 @@ ___swc2003___ = 3;
 }
 switch( ___swc2003___ ) {
 case 0: {
-return YYASSET_REF(0x02000269);
+return YYASSET_REF(0x020002A0);
 }
 case 1: {
-return YYASSET_REF(0x02000269);
+return YYASSET_REF(0x020002A0);
 }
 case 2: {
 return YYASSET_REF(0x0200004D);
 }
 case 3: {
-return YYASSET_REF(0x02000111);
+return YYASSET_REF(0x0200011A);
 }
 }
 ;
@@ -866300,16 +866960,16 @@ ___swc2007___ = 3;
 }
 switch( ___swc2007___ ) {
 case 0: {
-return YYASSET_REF(0x0200026A);
+return YYASSET_REF(0x020002A1);
 }
 case 1: {
-return YYASSET_REF(0x0200026A);
+return YYASSET_REF(0x020002A1);
 }
 case 2: {
 return YYASSET_REF(0x0200004E);
 }
 case 3: {
-return YYASSET_REF(0x02000112);
+return YYASSET_REF(0x0200011B);
 }
 }
 ;
@@ -866357,16 +867017,16 @@ ___swc2011___ = 3;
 }
 switch( ___swc2011___ ) {
 case 0: {
-return YYASSET_REF(0x020001FF);
+return YYASSET_REF(0x02000236);
 }
 case 1: {
-return YYASSET_REF(0x0200026C);
+return YYASSET_REF(0x020002A3);
 }
 case 2: {
 return YYASSET_REF(0x02000051);
 }
 case 3: {
-return YYASSET_REF(0x02000118);
+return YYASSET_REF(0x02000122);
 }
 }
 ;
@@ -866414,16 +867074,16 @@ ___swc2015___ = 3;
 }
 switch( ___swc2015___ ) {
 case 0: {
-return YYASSET_REF(0x02000208);
+return YYASSET_REF(0x0200023F);
 }
 case 1: {
-return YYASSET_REF(0x02000276);
+return YYASSET_REF(0x020002AD);
 }
 case 2: {
 return YYASSET_REF(0x02000056);
 }
 case 3: {
-return YYASSET_REF(0x0200011D);
+return YYASSET_REF(0x0200012C);
 }
 }
 ;
@@ -866471,16 +867131,16 @@ ___swc2019___ = 3;
 }
 switch( ___swc2019___ ) {
 case 0: {
-return YYASSET_REF(0x02000200);
+return YYASSET_REF(0x02000237);
 }
 case 1: {
-return YYASSET_REF(0x0200026D);
+return YYASSET_REF(0x020002A4);
 }
 case 2: {
 return YYASSET_REF(0x02000052);
 }
 case 3: {
-return YYASSET_REF(0x02000119);
+return YYASSET_REF(0x02000124);
 }
 }
 ;
@@ -866528,16 +867188,16 @@ ___swc2023___ = 3;
 }
 switch( ___swc2023___ ) {
 case 0: {
-return YYASSET_REF(0x02000201);
+return YYASSET_REF(0x02000238);
 }
 case 1: {
-return YYASSET_REF(0x0200026E);
+return YYASSET_REF(0x020002A5);
 }
 case 2: {
 return YYASSET_REF(0x02000053);
 }
 case 3: {
-return YYASSET_REF(0x0200011A);
+return YYASSET_REF(0x02000126);
 }
 }
 ;
@@ -866585,16 +867245,16 @@ ___swc2027___ = 3;
 }
 switch( ___swc2027___ ) {
 case 0: {
-return YYASSET_REF(0x02000202);
+return YYASSET_REF(0x02000239);
 }
 case 1: {
-return YYASSET_REF(0x02000270);
+return YYASSET_REF(0x020002A7);
 }
 case 2: {
 return YYASSET_REF(0x02000054);
 }
 case 3: {
-return YYASSET_REF(0x0200011B);
+return YYASSET_REF(0x02000128);
 }
 }
 ;
@@ -866642,16 +867302,16 @@ ___swc2031___ = 3;
 }
 switch( ___swc2031___ ) {
 case 0: {
-return YYASSET_REF(0x02000203);
+return YYASSET_REF(0x0200023A);
 }
 case 1: {
-return YYASSET_REF(0x02000271);
+return YYASSET_REF(0x020002A8);
 }
 case 2: {
 return YYASSET_REF(0x02000055);
 }
 case 3: {
-return YYASSET_REF(0x0200011C);
+return YYASSET_REF(0x0200012A);
 }
 }
 ;
@@ -866699,16 +867359,16 @@ ___swc2035___ = 3;
 }
 switch( ___swc2035___ ) {
 case 0: {
-return YYASSET_REF(0x02000208);
+return YYASSET_REF(0x0200023F);
 }
 case 1: {
-return YYASSET_REF(0x02000276);
+return YYASSET_REF(0x020002AD);
 }
 case 2: {
 return YYASSET_REF(0x02000056);
 }
 case 3: {
-return YYASSET_REF(0x0200011D);
+return YYASSET_REF(0x0200012C);
 }
 }
 ;
@@ -866785,22 +867445,22 @@ ___swc2039___ = 3;
 switch( ___swc2039___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,0)) {{
-return YYASSET_REF(0x02000204);
+return YYASSET_REF(0x0200023B);
 }
 ;}
  else {if ( yyfequal(global.gmlmodo_noche,1)) {{
-return YYASSET_REF(0x02000200);
+return YYASSET_REF(0x02000237);
 }
 ;}
 ;};
 }
 case 1: {
 if ( yyfequal(global.gmlmodo_noche,0)) {{
-return YYASSET_REF(0x02000272);
+return YYASSET_REF(0x020002A9);
 }
 ;}
  else {if ( yyfequal(global.gmlmodo_noche,1)) {{
-return YYASSET_REF(0x0200026D);
+return YYASSET_REF(0x020002A4);
 }
 ;}
 ;};
@@ -866818,11 +867478,11 @@ return YYASSET_REF(0x0200005B);
 }
 case 3: {
 if ( yyfequal(global.gmlmodo_noche,0)) {{
-return YYASSET_REF(0x0200011E);
+return YYASSET_REF(0x0200012E);
 }
 ;}
  else {if ( yyfequal(global.gmlmodo_noche,1)) {{
-return YYASSET_REF(0x02000122);
+return YYASSET_REF(0x02000136);
 }
 ;}
 ;};
@@ -866873,16 +867533,16 @@ ___swc2043___ = 3;
 }
 switch( ___swc2043___ ) {
 case 0: {
-return YYASSET_REF(0x02000204);
+return YYASSET_REF(0x0200023B);
 }
 case 1: {
-return YYASSET_REF(0x02000272);
+return YYASSET_REF(0x020002A9);
 }
 case 2: {
 return YYASSET_REF(0x02000057);
 }
 case 3: {
-return YYASSET_REF(0x0200011E);
+return YYASSET_REF(0x0200012E);
 }
 }
 ;
@@ -866930,16 +867590,16 @@ ___swc2047___ = 3;
 }
 switch( ___swc2047___ ) {
 case 0: {
-return YYASSET_REF(0x02000205);
+return YYASSET_REF(0x0200023C);
 }
 case 1: {
-return YYASSET_REF(0x02000273);
+return YYASSET_REF(0x020002AA);
 }
 case 2: {
 return YYASSET_REF(0x02000058);
 }
 case 3: {
-return YYASSET_REF(0x0200011F);
+return YYASSET_REF(0x02000130);
 }
 }
 ;
@@ -866987,16 +867647,16 @@ ___swc2051___ = 3;
 }
 switch( ___swc2051___ ) {
 case 0: {
-return YYASSET_REF(0x02000206);
+return YYASSET_REF(0x0200023D);
 }
 case 1: {
-return YYASSET_REF(0x02000274);
+return YYASSET_REF(0x020002AB);
 }
 case 2: {
 return YYASSET_REF(0x02000059);
 }
 case 3: {
-return YYASSET_REF(0x02000120);
+return YYASSET_REF(0x02000132);
 }
 }
 ;
@@ -867044,16 +867704,16 @@ ___swc2055___ = 3;
 }
 switch( ___swc2055___ ) {
 case 0: {
-return YYASSET_REF(0x02000207);
+return YYASSET_REF(0x0200023E);
 }
 case 1: {
-return YYASSET_REF(0x02000275);
+return YYASSET_REF(0x020002AC);
 }
 case 2: {
 return YYASSET_REF(0x0200005A);
 }
 case 3: {
-return YYASSET_REF(0x02000121);
+return YYASSET_REF(0x02000134);
 }
 }
 ;
@@ -867101,16 +867761,16 @@ ___swc2059___ = 3;
 }
 switch( ___swc2059___ ) {
 case 0: {
-return YYASSET_REF(0x02000208);
+return YYASSET_REF(0x0200023F);
 }
 case 1: {
-return YYASSET_REF(0x02000276);
+return YYASSET_REF(0x020002AD);
 }
 case 2: {
 return YYASSET_REF(0x02000056);
 }
 case 3: {
-return YYASSET_REF(0x02000122);
+return YYASSET_REF(0x02000136);
 }
 }
 ;
@@ -867158,16 +867818,16 @@ ___swc2063___ = 3;
 }
 switch( ___swc2063___ ) {
 case 0: {
-return YYASSET_REF(0x0200027A);
+return YYASSET_REF(0x020002B1);
 }
 case 1: {
-return YYASSET_REF(0x0200027A);
+return YYASSET_REF(0x020002B1);
 }
 case 2: {
 return YYASSET_REF(0x02000077);
 }
 case 3: {
-return YYASSET_REF(0x02000127);
+return YYASSET_REF(0x0200013C);
 }
 }
 ;
@@ -867219,18 +867879,18 @@ ___swc2067___ = 3;
 }
 switch( ___swc2067___ ) {
 case 0: {
-if ( yyfequal(global.gmlpowerup,(-50))) {return YYASSET_REF(0x02000247);}
- else {return YYASSET_REF(0x02000209);};
+if ( yyfequal(global.gmlpowerup,(-50))) {return YYASSET_REF(0x0200027E);}
+ else {return YYASSET_REF(0x02000240);};
 break;
 }
 case 1: {
-return YYASSET_REF(0x0200027B);
+return YYASSET_REF(0x020002B2);
 }
 case 2: {
 return YYASSET_REF(0x02000078);
 }
 case 3: {
-return YYASSET_REF(0x02000128);
+return YYASSET_REF(0x0200013D);
 }
 }
 ;
@@ -867296,13 +867956,13 @@ ___swc2071___ = 3;
 }
 switch( ___swc2071___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200022C);}
- else {return YYASSET_REF(0x0200022B);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000263);}
+ else {return YYASSET_REF(0x02000262);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028A);}
- else {return YYASSET_REF(0x02000289);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C1);}
+ else {return YYASSET_REF(0x020002C0);};
 break;
 }
 case 2: {
@@ -867311,8 +867971,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000C9);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200015F);}
- else {return YYASSET_REF(0x0200015E);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200017F);}
+ else {return YYASSET_REF(0x0200017E);};
 break;
 }
 }
@@ -867361,16 +868021,16 @@ ___swc2075___ = 3;
 }
 switch( ___swc2075___ ) {
 case 0: {
-return YYASSET_REF(0x020002A1);
+return YYASSET_REF(0x020002D8);
 }
 case 1: {
-return YYASSET_REF(0x020002A1);
+return YYASSET_REF(0x020002D8);
 }
 case 2: {
-return YYASSET_REF(0x020002C3);
+return YYASSET_REF(0x020002FA);
 }
 case 3: {
-return YYASSET_REF(0x020001B2);
+return YYASSET_REF(0x020001E9);
 }
 }
 ;
@@ -867432,13 +868092,13 @@ ___swc2079___ = 3;
 }
 switch( ___swc2079___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200022E);}
- else {return YYASSET_REF(0x0200022D);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000265);}
+ else {return YYASSET_REF(0x02000264);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000288);}
- else {return YYASSET_REF(0x02000287);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002BF);}
+ else {return YYASSET_REF(0x020002BE);};
 break;
 }
 case 2: {
@@ -867447,8 +868107,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000CB);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000161);}
- else {return YYASSET_REF(0x02000160);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000182);}
+ else {return YYASSET_REF(0x02000181);};
 break;
 }
 }
@@ -867515,13 +868175,13 @@ ___swc2083___ = 3;
 }
 switch( ___swc2083___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000230);}
- else {return YYASSET_REF(0x0200022F);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000267);}
+ else {return YYASSET_REF(0x02000266);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028A);}
- else {return YYASSET_REF(0x02000289);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C1);}
+ else {return YYASSET_REF(0x020002C0);};
 break;
 }
 case 2: {
@@ -867530,8 +868190,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000CD);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000164);}
- else {return YYASSET_REF(0x02000163);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000187);}
+ else {return YYASSET_REF(0x02000186);};
 break;
 }
 }
@@ -867580,16 +868240,16 @@ ___swc2087___ = 3;
 }
 switch( ___swc2087___ ) {
 case 0: {
-return YYASSET_REF(0x0200020D);
+return YYASSET_REF(0x02000244);
 }
 case 1: {
-return YYASSET_REF(0x0200027D);
+return YYASSET_REF(0x020002B4);
 }
 case 2: {
 return YYASSET_REF(0x02000088);
 }
 case 3: {
-return YYASSET_REF(0x0200013D);
+return YYASSET_REF(0x02000155);
 }
 }
 ;
@@ -867637,16 +868297,16 @@ ___swc2091___ = 3;
 }
 switch( ___swc2091___ ) {
 case 0: {
-return YYASSET_REF(0x02000210);
+return YYASSET_REF(0x02000247);
 }
 case 1: {
-return YYASSET_REF(0x02000280);
+return YYASSET_REF(0x020002B7);
 }
 case 2: {
 return YYASSET_REF(0x0200009B);
 }
 case 3: {
-return YYASSET_REF(0x0200014B);
+return YYASSET_REF(0x02000166);
 }
 }
 ;
@@ -867694,10 +868354,10 @@ ___swc2095___ = 3;
 }
 switch( ___swc2095___ ) {
 case 0: {
-return YYASSET_REF(0x0200025C);
+return YYASSET_REF(0x02000293);
 }
 case 1: {
-return YYASSET_REF(0x0200025C);
+return YYASSET_REF(0x02000293);
 }
 case 2: {
 return YYASSET_REF(0x0200001D);
@@ -867767,13 +868427,13 @@ ___swc2099___ = 3;
 }
 switch( ___swc2099___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000231);}
- else {return YYASSET_REF(0x0200023A);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000268);}
+ else {return YYASSET_REF(0x02000271);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028B);}
- else {return YYASSET_REF(0x02000294);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C2);}
+ else {return YYASSET_REF(0x020002CB);};
 break;
 }
 case 2: {
@@ -867782,8 +868442,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000CF);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000162);}
- else {return YYASSET_REF(0x0200016D);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000184);}
+ else {return YYASSET_REF(0x02000195);};
 break;
 }
 }
@@ -867832,16 +868492,16 @@ ___swc2103___ = 3;
 }
 switch( ___swc2103___ ) {
 case 0: {
-return YYASSET_REF(0x02000295);
+return YYASSET_REF(0x020002CC);
 }
 case 1: {
-return YYASSET_REF(0x02000295);
+return YYASSET_REF(0x020002CC);
 }
 case 2: {
-return YYASSET_REF(0x020001B3);
+return YYASSET_REF(0x020001EA);
 }
 case 3: {
-return YYASSET_REF(0x0200016F);
+return YYASSET_REF(0x02000198);
 }
 }
 ;
@@ -867866,9 +868526,9 @@ function gml_GlobalScript_scr_snd_pink_coin5( _inst, _other ){
 }
 function gml_Script_scr_snd_pink_coin5( _inst, _other){ 
 {
-if ( yyfequal(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020001D1), 0, false );}
- else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000175), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200023F), 0, false );};};
+if ( yyfequal(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x02000208), 0, false );}
+ else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200019E), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x02000276), 0, false );};};
 }
 }
 
@@ -867964,23 +868624,23 @@ ___swc2111___ = 4;
 }
 switch( ___swc2111___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020001CD), 0, false );
+audio_play_sound( YYASSET_REF(0x02000204), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020001CE), 0, false );
+audio_play_sound( YYASSET_REF(0x02000205), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x020001CF), 0, false );
+audio_play_sound( YYASSET_REF(0x02000206), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x020001D0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000207), 0, false );
 break;
 }
 case 4: {
-audio_play_sound( YYASSET_REF(0x020001D1), 0, false );
+audio_play_sound( YYASSET_REF(0x02000208), 0, false );
 break;
 }
 }
@@ -868007,23 +868667,23 @@ ___swc2113___ = 4;
 }
 switch( ___swc2113___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x02000171), 0, false );
+audio_play_sound( YYASSET_REF(0x0200019A), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x02000172), 0, false );
+audio_play_sound( YYASSET_REF(0x0200019B), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x02000173), 0, false );
+audio_play_sound( YYASSET_REF(0x0200019C), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x02000174), 0, false );
+audio_play_sound( YYASSET_REF(0x0200019D), 0, false );
 break;
 }
 case 4: {
-audio_play_sound( YYASSET_REF(0x02000175), 0, false );
+audio_play_sound( YYASSET_REF(0x0200019E), 0, false );
 break;
 }
 }
@@ -868050,23 +868710,23 @@ ___swc2115___ = 4;
 }
 switch( ___swc2115___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x0200023B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000272), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x0200023C), 0, false );
+audio_play_sound( YYASSET_REF(0x02000273), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x0200023D), 0, false );
+audio_play_sound( YYASSET_REF(0x02000274), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x0200023E), 0, false );
+audio_play_sound( YYASSET_REF(0x02000275), 0, false );
 break;
 }
 case 4: {
-audio_play_sound( YYASSET_REF(0x0200023F), 0, false );
+audio_play_sound( YYASSET_REF(0x02000276), 0, false );
 break;
 }
 }
@@ -868117,16 +868777,16 @@ ___swc2119___ = 3;
 }
 switch( ___swc2119___ ) {
 case 0: {
-return YYASSET_REF(0x02000297);
+return YYASSET_REF(0x020002CE);
 }
 case 1: {
-return YYASSET_REF(0x02000297);
+return YYASSET_REF(0x020002CE);
 }
 case 2: {
-return YYASSET_REF(0x020002C2);
+return YYASSET_REF(0x020002F9);
 }
 case 3: {
-return YYASSET_REF(0x02000297);
+return YYASSET_REF(0x020002CE);
 }
 }
 ;
@@ -868178,18 +868838,18 @@ ___swc2123___ = 3;
 }
 switch( ___swc2123___ ) {
 case 0: {
-return YYASSET_REF(0x02000297);
+return YYASSET_REF(0x020002CE);
 }
 case 1: {
 if ( yyfequal(global.gmlpowerup,(-29))) {return YYASSET_REF(0x02000083);}
- else {return YYASSET_REF(0x02000297);};
+ else {return YYASSET_REF(0x020002CE);};
 break;
 }
 case 2: {
-return YYASSET_REF(0x020002C2);
+return YYASSET_REF(0x020002F9);
 }
 case 3: {
-return YYASSET_REF(0x02000178);
+return YYASSET_REF(0x020001A1);
 }
 }
 ;
@@ -868243,18 +868903,18 @@ ___swc2127___ = 3;
 }
 switch( ___swc2127___ ) {
 case 0: {
-return YYASSET_REF(0x02000298);
+return YYASSET_REF(0x020002CF);
 }
 case 1: {
-return YYASSET_REF(0x02000298);
+return YYASSET_REF(0x020002CF);
 }
 case 2: {
-return YYASSET_REF(0x020001D7);
+return YYASSET_REF(0x0200020E);
 }
 case 3: {
-if ( yyfequal(_inst.object_index,YYASSET_REF(0x0000027C))) {return YYASSET_REF(0x02000179);}
- else {if ( yyfequal(_inst.object_index,YYASSET_REF(0x00000252))) {return YYASSET_REF(0x0200017A);}
- else {return YYASSET_REF(0x0200017C);};};
+if ( yyfequal(_inst.object_index,YYASSET_REF(0x0000027C))) {return YYASSET_REF(0x020001A3);}
+ else {if ( yyfequal(_inst.object_index,YYASSET_REF(0x00000252))) {return YYASSET_REF(0x020001A5);}
+ else {return YYASSET_REF(0x020001A9);};};
 break;
 }
 }
@@ -868300,13 +868960,13 @@ ___swc2131___ = 2;
 }
 switch( ___swc2131___ ) {
 case 0: {
-return YYASSET_REF(0x0200027A);
+return YYASSET_REF(0x020002B1);
 }
 case 1: {
-return YYASSET_REF(0x0200027A);
+return YYASSET_REF(0x020002B1);
 }
 case 2: {
-return YYASSET_REF(0x020001A3);
+return YYASSET_REF(0x020001D5);
 }
 default: {
 return YYASSET_REF(0x0200004D);
@@ -868357,16 +869017,16 @@ ___swc2135___ = 3;
 }
 switch( ___swc2135___ ) {
 case 0: {
-return YYASSET_REF(0x02000299);
+return YYASSET_REF(0x020002D0);
 }
 case 1: {
-return YYASSET_REF(0x02000299);
+return YYASSET_REF(0x020002D0);
 }
 case 2: {
-return YYASSET_REF(0x020001F0);
+return YYASSET_REF(0x02000227);
 }
 case 3: {
-return YYASSET_REF(0x02000180);
+return YYASSET_REF(0x020001AF);
 }
 }
 ;
@@ -868428,13 +869088,13 @@ ___swc2139___ = 3;
 }
 switch( ___swc2139___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000233);}
- else {return YYASSET_REF(0x02000232);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200026A);}
+ else {return YYASSET_REF(0x02000269);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028D);}
- else {return YYASSET_REF(0x0200028C);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C4);}
+ else {return YYASSET_REF(0x020002C3);};
 break;
 }
 case 2: {
@@ -868443,8 +869103,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000D1);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000166);}
- else {return YYASSET_REF(0x02000165);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200018A);}
+ else {return YYASSET_REF(0x02000189);};
 break;
 }
 }
@@ -868507,13 +869167,13 @@ ___swc2143___ = 3;
 }
 switch( ___swc2143___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000235);}
- else {return YYASSET_REF(0x02000234);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200026C);}
+ else {return YYASSET_REF(0x0200026B);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200028F);}
- else {return YYASSET_REF(0x0200028E);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C6);}
+ else {return YYASSET_REF(0x020002C5);};
 break;
 }
 case 2: {
@@ -868522,8 +869182,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000D3);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000168);}
- else {return YYASSET_REF(0x02000167);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200018D);}
+ else {return YYASSET_REF(0x0200018C);};
 break;
 }
 }
@@ -868546,8 +869206,8 @@ function gml_GlobalScript_scr_snd_soplete( _inst, _other ){
 }
 function gml_Script_scr_snd_soplete( _inst, _other){ 
 {
-if ( yyfequal(global.gmlapariencia,3)) {return YYASSET_REF(0x02000185);}
- else {return YYASSET_REF(0x020002A5);};
+if ( yyfequal(global.gmlapariencia,3)) {return YYASSET_REF(0x020001B4);}
+ else {return YYASSET_REF(0x020002DC);};
 }
 }
 
@@ -868582,10 +869242,10 @@ ___swc2147___ = 1;
 }
 switch( ___swc2147___ ) {
 case 0: {
-return YYASSET_REF(0x020002A6);
+return YYASSET_REF(0x020002DD);
 }
 case 1: {
-return YYASSET_REF(0x02000186);
+return YYASSET_REF(0x020001B5);
 }
 }
 ;
@@ -868633,16 +869293,16 @@ ___swc2151___ = 3;
 }
 switch( ___swc2151___ ) {
 case 0: {
-return YYASSET_REF(0x0200029A);
+return YYASSET_REF(0x020002D1);
 }
 case 1: {
-return YYASSET_REF(0x0200029A);
+return YYASSET_REF(0x020002D1);
 }
 case 2: {
-return YYASSET_REF(0x020002A9);
+return YYASSET_REF(0x020002E0);
 }
 case 3: {
-return YYASSET_REF(0x02000190);
+return YYASSET_REF(0x020001C0);
 }
 }
 ;
@@ -868690,16 +869350,16 @@ ___swc2155___ = 3;
 }
 switch( ___swc2155___ ) {
 case 0: {
-return YYASSET_REF(0x0200029B);
+return YYASSET_REF(0x020002D2);
 }
 case 1: {
-return YYASSET_REF(0x0200029B);
+return YYASSET_REF(0x020002D2);
 }
 case 2: {
-return YYASSET_REF(0x020002AA);
+return YYASSET_REF(0x020002E1);
 }
 case 3: {
-return YYASSET_REF(0x02000191);
+return YYASSET_REF(0x020001C1);
 }
 }
 ;
@@ -868747,16 +869407,16 @@ ___swc2159___ = 3;
 }
 switch( ___swc2159___ ) {
 case 0: {
-return YYASSET_REF(0x02000245);
+return YYASSET_REF(0x0200027C);
 }
 case 1: {
-return YYASSET_REF(0x0200029C);
+return YYASSET_REF(0x020002D3);
 }
 case 2: {
-return YYASSET_REF(0x020002AB);
+return YYASSET_REF(0x020002E2);
 }
 case 3: {
-return YYASSET_REF(0x02000195);
+return YYASSET_REF(0x020001C6);
 }
 }
 ;
@@ -868803,16 +869463,16 @@ ___swc2163___ = 3;
 }
 switch( ___swc2163___ ) {
 case 0: {
-return YYASSET_REF(0x020002AD);
+return YYASSET_REF(0x020002E4);
 }
 case 1: {
-return YYASSET_REF(0x020002AD);
+return YYASSET_REF(0x020002E4);
 }
 case 2: {
-return YYASSET_REF(0x020002AE);
+return YYASSET_REF(0x020002E5);
 }
 case 3: {
-return YYASSET_REF(0x0200019F);
+return YYASSET_REF(0x020001D1);
 }
 }
 ;
@@ -868860,16 +869520,16 @@ ___swc2167___ = 3;
 }
 switch( ___swc2167___ ) {
 case 0: {
-return YYASSET_REF(0x020002B1);
+return YYASSET_REF(0x020002E8);
 }
 case 1: {
-return YYASSET_REF(0x020002B1);
+return YYASSET_REF(0x020002E8);
 }
 case 2: {
-return YYASSET_REF(0x020002B1);
+return YYASSET_REF(0x020002E8);
 }
 case 3: {
-return YYASSET_REF(0x020001A4);
+return YYASSET_REF(0x020001D6);
 }
 }
 ;
@@ -868917,16 +869577,16 @@ ___swc2171___ = 3;
 }
 switch( ___swc2171___ ) {
 case 0: {
-return YYASSET_REF(0x0200029E);
+return YYASSET_REF(0x020002D5);
 }
 case 1: {
-return YYASSET_REF(0x0200029E);
+return YYASSET_REF(0x020002D5);
 }
 case 2: {
-return YYASSET_REF(0x020002B2);
+return YYASSET_REF(0x020002E9);
 }
 case 3: {
-return YYASSET_REF(0x020001A5);
+return YYASSET_REF(0x020001D7);
 }
 }
 ;
@@ -868974,16 +869634,16 @@ ___swc2175___ = 3;
 }
 switch( ___swc2175___ ) {
 case 0: {
-return YYASSET_REF(0x0200029F);
+return YYASSET_REF(0x020002D6);
 }
 case 1: {
-return YYASSET_REF(0x0200029F);
+return YYASSET_REF(0x020002D6);
 }
 case 2: {
-return YYASSET_REF(0x020002B3);
+return YYASSET_REF(0x020002EA);
 }
 case 3: {
-return YYASSET_REF(0x020001A8);
+return YYASSET_REF(0x020001DB);
 }
 }
 ;
@@ -869047,13 +869707,13 @@ ___swc2179___ = 3;
 }
 switch( ___swc2179___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000237);}
- else {return YYASSET_REF(0x02000236);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200026E);}
+ else {return YYASSET_REF(0x0200026D);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000291);}
- else {return YYASSET_REF(0x02000290);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002C8);}
+ else {return YYASSET_REF(0x020002C7);};
 break;
 }
 case 2: {
@@ -869062,8 +869722,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000D5);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200016A);}
- else {return YYASSET_REF(0x02000169);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000190);}
+ else {return YYASSET_REF(0x0200018F);};
 break;
 }
 }
@@ -869126,13 +869786,13 @@ ___swc2183___ = 3;
 }
 switch( ___swc2183___ ) {
 case 0: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000239);}
- else {return YYASSET_REF(0x02000238);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000270);}
+ else {return YYASSET_REF(0x0200026F);};
 break;
 }
 case 1: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000293);}
- else {return YYASSET_REF(0x02000292);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020002CA);}
+ else {return YYASSET_REF(0x020002C9);};
 break;
 }
 case 2: {
@@ -869141,8 +869801,8 @@ if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x020000D7);}
 break;
 }
 case 3: {
-if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x0200016C);}
- else {return YYASSET_REF(0x0200016B);};
+if ( yyfequal(global.gmlmodo_noche,0)) {return YYASSET_REF(0x02000193);}
+ else {return YYASSET_REF(0x02000192);};
 break;
 }
 }
@@ -877807,18 +878467,18 @@ ___swc2271___ = 2;
 }
 switch( ___swc2271___ ) {
 case 0: {
-if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x0200019A), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200019B), 0, false );};
+if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x020001CC), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020001CD), 0, false );};
 break;
 }
 case 1: {
-if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x02000198), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x02000199), 0, false );};
+if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x020001CA), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020001CB), 0, false );};
 break;
 }
 case 2: {
-if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x02000196), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x02000197), 0, false );};
+if ( yyfequal(argument1,0)) {audio_play_sound( YYASSET_REF(0x020001C8), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020001C9), 0, false );};
 break;
 }
 }
@@ -877921,44 +878581,44 @@ audio_stop_sound( YYASSET_REF(0x02000066) );
 audio_stop_sound( YYASSET_REF(0x02000071) );
 audio_stop_sound( YYASSET_REF(0x0200006B) );
 audio_stop_sound( YYASSET_REF(0x020000D9) );
-audio_stop_sound( YYASSET_REF(0x020001F5) );
-audio_stop_sound( YYASSET_REF(0x020001F4) );
-audio_stop_sound( YYASSET_REF(0x02000259) );
-audio_stop_sound( YYASSET_REF(0x020002A4) );
-audio_stop_sound( YYASSET_REF(0x020000E5) );
-audio_stop_sound( YYASSET_REF(0x020001F3) );
-audio_stop_sound( YYASSET_REF(0x020001F2) );
-audio_stop_sound( YYASSET_REF(0x02000258) );
-audio_stop_sound( YYASSET_REF(0x020002A3) );
-audio_stop_sound( YYASSET_REF(0x020000E0) );
+audio_stop_sound( YYASSET_REF(0x0200022C) );
+audio_stop_sound( YYASSET_REF(0x0200022B) );
+audio_stop_sound( YYASSET_REF(0x02000290) );
+audio_stop_sound( YYASSET_REF(0x020002DB) );
+audio_stop_sound( YYASSET_REF(0x020000E7) );
+audio_stop_sound( YYASSET_REF(0x0200022A) );
+audio_stop_sound( YYASSET_REF(0x02000229) );
+audio_stop_sound( YYASSET_REF(0x0200028F) );
+audio_stop_sound( YYASSET_REF(0x020002DA) );
+audio_stop_sound( YYASSET_REF(0x020000E1) );
 audio_stop_sound( YYASSET_REF(0x020000CE) );
-audio_stop_sound( YYASSET_REF(0x02000224) );
-audio_stop_sound( YYASSET_REF(0x02000223) );
-audio_stop_sound( YYASSET_REF(0x02000222) );
-audio_stop_sound( YYASSET_REF(0x020001FD) );
-audio_stop_sound( YYASSET_REF(0x02000266) );
-audio_stop_sound( YYASSET_REF(0x02000103) );
+audio_stop_sound( YYASSET_REF(0x0200025B) );
+audio_stop_sound( YYASSET_REF(0x0200025A) );
+audio_stop_sound( YYASSET_REF(0x02000259) );
+audio_stop_sound( YYASSET_REF(0x02000234) );
+audio_stop_sound( YYASSET_REF(0x0200029D) );
+audio_stop_sound( YYASSET_REF(0x02000106) );
 audio_stop_sound( YYASSET_REF(0x02000004) );
-audio_stop_sound( YYASSET_REF(0x02000267) );
+audio_stop_sound( YYASSET_REF(0x0200029E) );
 audio_stop_sound( YYASSET_REF(0x02000003) );
-audio_stop_sound( YYASSET_REF(0x020001FA) );
-audio_stop_sound( YYASSET_REF(0x020001F9) );
-audio_stop_sound( YYASSET_REF(0x020001AD) );
-audio_stop_sound( YYASSET_REF(0x02000104) );
-audio_stop_sound( YYASSET_REF(0x02000193) );
-audio_stop_sound( YYASSET_REF(0x020002B1) );
-audio_stop_sound( YYASSET_REF(0x020001A2) );
-audio_stop_sound( YYASSET_REF(0x020001EB) );
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_stop_sound( YYASSET_REF(0x020001EE) );
-audio_stop_sound( YYASSET_REF(0x020001EF) );
-audio_stop_sound( YYASSET_REF(0x0200014C) );
-audio_stop_sound( YYASSET_REF(0x0200010B) );
-audio_stop_sound( YYASSET_REF(0x0200010C) );
+audio_stop_sound( YYASSET_REF(0x02000231) );
+audio_stop_sound( YYASSET_REF(0x02000230) );
+audio_stop_sound( YYASSET_REF(0x020001E3) );
+audio_stop_sound( YYASSET_REF(0x02000108) );
+audio_stop_sound( YYASSET_REF(0x020001C4) );
+audio_stop_sound( YYASSET_REF(0x020002E8) );
+audio_stop_sound( YYASSET_REF(0x020001D4) );
+audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_stop_sound( YYASSET_REF(0x02000225) );
+audio_stop_sound( YYASSET_REF(0x02000226) );
+audio_stop_sound( YYASSET_REF(0x02000167) );
+audio_stop_sound( YYASSET_REF(0x02000111) );
+audio_stop_sound( YYASSET_REF(0x02000112) );
 audio_stop_sound( YYASSET_REF(0x02000043) );
 audio_stop_sound( YYASSET_REF(0x02000044) );
-audio_stop_sound( YYASSET_REF(0x020001FC) );
+audio_stop_sound( YYASSET_REF(0x02000233) );
 audio_stop_sound( YYASSET_REF(0x02000045) );
 audio_stop_sound( gml_Script_scr_snd_soplete( _inst , _other  ) );
 audio_stop_sound( gml_Script_scr_snd_skid( _inst , _other  ) );
@@ -878009,16 +878669,16 @@ ___swc2275___ = 3;
 }
 switch( ___swc2275___ ) {
 case 0: {
-return YYASSET_REF(0x020002AD);
+return YYASSET_REF(0x020002E4);
 }
 case 1: {
-return YYASSET_REF(0x020002AD);
+return YYASSET_REF(0x020002E4);
 }
 case 2: {
-return YYASSET_REF(0x020002B0);
+return YYASSET_REF(0x020002E7);
 }
 case 3: {
-return YYASSET_REF(0x020001A1);
+return YYASSET_REF(0x020001D3);
 }
 }
 ;
@@ -880155,10 +880815,14 @@ global.gmlcount_cull=1;
 // 	if (_mundos == 0) 
 // 		return undefined 
 // 	var _map = ds_list_find_value(ds_map_find_value(ds_map_find_value(_mundos, "MAIN"), "AJUSTES"), 0) 
+// 	// Estilo en Niveles Mundiales: 4 = 3D World (en el nivel es apariencia 3 + estilo_3dw, scr_estilo_3dw) 
+// 	var _estilo = ds_map_find_value(_map, "apariencia") 
+// 	if (_estilo == 3 && estilo_3dw_de(_map) == 1) 
+// 		_estilo = 4 
 // 	var _payload = { 
 // 		name: _name, 
 // 		description: ds_map_exists(_map, "description") ? string(ds_map_find_value(_map, "description")) : "", 
-// 		style: ds_map_find_value(_map, "apariencia"), 
+// 		style: _estilo, 
 // 		theme: online_theme_index(ds_map_find_value(_map, "entorno"), ds_map_find_value(_map, "modo_noche")), 
 // 		tag1: ds_map_find_value(_map, "etiqueta1"), 
 // 		tag2: ds_map_find_value(_map, "etiqueta2"), 
@@ -880685,7 +881349,10 @@ var gml_mundos = gml_Script_LoadJSONFromFile( _inst , _other , argument0 );
 if ( yyfequal(gml_mundos,0)) {return g_pBuiltIn.undefined;}
 ;
 var gml_map = ds_list_find_value( ds_map_find_value( ds_map_find_value( gml_mundos, "MAIN" ), "AJUSTES" ), 0 );
-var gml_payload = __yy_gml_object_create( _inst, (global.gml___struct___5 = __yy_method( _inst, gml_Script____struct___5_40_online_level_payload_40_scr_online)),argument1,( yyGetBool(ds_map_exists( gml_map, "description" )) ? string( ds_map_find_value( gml_map, "description" ) ) : ""),ds_map_find_value( gml_map, "apariencia" ),gml_Script_online_theme_index( _inst , _other , ds_map_find_value( gml_map, "entorno" ), ds_map_find_value( gml_map, "modo_noche" ) ),ds_map_find_value( gml_map, "etiqueta1" ),ds_map_find_value( gml_map, "etiqueta2" ),global.gmlidioma,gml_data);
+var gml_estilo = ds_map_find_value( gml_map, "apariencia" );
+if ( (yyGetBool(yyfequal(gml_estilo,3))) && (yyGetBool(yyfequal(gml_Script_estilo_3dw_de( _inst , _other , gml_map ),1)))) {gml_estilo=4;}
+;
+var gml_payload = __yy_gml_object_create( _inst, (global.gml___struct___5 = __yy_method( _inst, gml_Script____struct___5_40_online_level_payload_40_scr_online)),argument1,( yyGetBool(ds_map_exists( gml_map, "description" )) ? string( ds_map_find_value( gml_map, "description" ) ) : ""),gml_estilo,gml_Script_online_theme_index( _inst , _other , ds_map_find_value( gml_map, "entorno" ), ds_map_find_value( gml_map, "modo_noche" ) ),ds_map_find_value( gml_map, "etiqueta1" ),ds_map_find_value( gml_map, "etiqueta2" ),global.gmlidioma,gml_data);
 ds_map_destroy( gml_mundos );
 return gml_payload;
 }
@@ -880817,7 +881484,7 @@ for( var __yy__v1359 in __yy__v1358 ) {
 {
 if ( (yyGetBool(yyfequal(gml_u,""))) || (yyGetBool(yyfequal(gml_p,"")))) {{
 __yy__v1360.gmlmensaje=gml_Script_tr( __yy__v1360 , _inst , "Escribe usuario y contraseña", "Enter username and password", "Digite usuário e senha", "Inserisci utente e password", "请输入用户名和密码" );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
@@ -885496,8 +886163,8 @@ gml_y=yyfplus(gml_y,sign( yyfminus(__yy_gml_errCheck(gml_cy),__yy_gml_errCheck(g
 global.gmlriel_ult=(__yy_gml_array_create([gml_cx,gml_cy]));
 if ( yyGetBool(gml_puesto)) {{
 global.gmlriel_pulsado=g_pBuiltIn.undefined;
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 }
 ;}
 ;
@@ -888256,7 +888923,7 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000002A8) ))) || (yyGetBool(insta
 if ( yyfgreater(global.gmlmp_pausa,0)) {gml_Script_mp_pausa_cerrar( _inst , _other  );}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x00000268) ))) {{
 global.gmlmp_pausa=1;
-audio_play_sound( YYASSET_REF(0x020001C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000200), 0, false );
 {
 var __yy__v1480 = GetWithArray(YYASSET_REF(0x00000311) );
 for( var __yy__v1481 in __yy__v1480 ) {
@@ -888289,7 +888956,7 @@ if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x00000253)).gmlmodo_android,0)
 function gml_Script_mp_pausa_cerrar( _inst, _other){ 
 {
 global.gmlmp_pausa=0;
-audio_play_sound( YYASSET_REF(0x020001C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000200), 0, false );
 {
 var __yy__v1483 = GetWithArray(YYASSET_REF(0x00000109) );
 for( var __yy__v1484 in __yy__v1483 ) {
@@ -888370,8 +889037,8 @@ if ( yyfless(point_distance( gml_mx, gml_my, 281, 71 ),27)) {_inst.gmlpausa_voto
 _inst.gmlpausa_rep=(yyGetBool(gml_libre)) && (yyGetBool((yyGetBool(yyfgreaterequal(gml_mx,329))) && (yyGetBool(yyfgreaterequal(gml_my,183))) && (yyGetBool(yyfless(gml_mx,350))) && (yyGetBool(yyfless(gml_my,204)))));
 _inst.gmlpausa_aj=(yyGetBool(gml_libre)) && (yyGetBool((yyGetBool(yyfgreaterequal(gml_mx,352))) && (yyGetBool(yyfgreaterequal(gml_my,183))) && (yyGetBool(yyfless(gml_mx,yyfplus(352,__yy_gml_errCheck(sprite_get_width( YYASSET_REF(0x01000AC3) )))))) && (yyGetBool(yyfless(gml_my,yyfplus(183,__yy_gml_errCheck(sprite_get_height( YYASSET_REF(0x01000AC3) ))))))));
 if ( (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlpausa_hover,0))) && (yyGetBool(yyfnotequal(_inst.gmlpausa_hover,gml_a[__yy_gml_array_check_index(0, gml_a)]))))) || (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlpausa_voto,0))) && (yyGetBool(yyfnotequal(_inst.gmlpausa_voto,gml_a[__yy_gml_array_check_index(1, gml_a)]))))) || (yyGetBool((yyGetBool(_inst.gmlpausa_rep)) && (yyGetBool(!yyGetBool(gml_a[__yy_gml_array_check_index(2, gml_a)])))))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -888391,7 +889058,7 @@ return;
 ;}
 ;
 if ( (yyGetBool(yyfequal(_inst.gmlpausa_hover,3))) && (yyGetBool(gml_clic))) {{
-audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000217), 0, false );
 _inst.gmlpausa_pulsado=6;
 return;
 }
@@ -888432,13 +889099,13 @@ return;
 ;
 if ( yyfnotequal(_inst.gmlpausa_voto,0)) {{
 if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(string_lower( string( global.gmlauthor ) ),string_lower( global.gmlonline_user ))))) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
 ;
 if ( !yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_tr( _inst , _other , "Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录" ) );
 return;
 }
@@ -890675,7 +891342,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v1528 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v1529 in __yy__v1528 ) {
@@ -891274,8 +891941,8 @@ audio_play_sound( YYASSET_REF(0x020000DC), 0, false );
 break;
 }
 default: {
-audio_stop_sound( YYASSET_REF(0x02000256) );
-audio_play_sound( YYASSET_REF(0x02000256), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200028D) );
+audio_play_sound( YYASSET_REF(0x0200028D), 0, false );
 break;
 }
 }
@@ -891399,14 +892066,14 @@ event_user( __yy__v1554 , _inst , 0 );
 if ( (yyGetBool(yyfequal(_inst.gmldelay,0))) && (yyGetBool(yyfequal(_inst.gravity,0)))) {{
 if ( yyfequal(_inst.gmlswimming,1)) {{
 _inst.vspeed=(-2.4);
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 }
 ;}
  else {{
 _inst.vspeed=(-4.8);
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 }
 ;};
 _inst.gmldelay=6;
@@ -892129,8 +892796,8 @@ _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(4)]=200;
 motion_set( _inst , 270, 3 );
 if ( yyfequal(global.gmlapariencia,3)) {{
-if ( yyfequal(global.gmlmodo_noche,0)) {audio_play_sound( YYASSET_REF(0x020000DE), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x02000135), 0, false );};
+if ( yyfequal(global.gmlmodo_noche,0)) {audio_play_sound( YYASSET_REF(0x020000DF), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x0200014D), 0, false );};
 }
 ;}
 ;
@@ -893992,7 +894659,7 @@ function gml_Object_obj_angrysun_Collision_obj_mario( _inst, _other )
 gml_Script_mj_ctx_otro( _inst , _other  );
 var gmla, gmlb;
 if ( (yyGetBool(yyfequal(_inst.gmlhappy,1))) && (yyGetBool(yyfequal(_inst.gmlready,2)))) {{
-audio_play_sound( YYASSET_REF(0x020001E1), 0, false );
+audio_play_sound( YYASSET_REF(0x02000218), 0, false );
 {
 var __yy__v1606 = GetWithArray(YYASSET_REF(0x00000140) );
 for( var __yy__v1607 in __yy__v1606 ) {
@@ -894404,7 +895071,7 @@ function gml_Object_obj_apariencia_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(yyfequal(_inst.image_index,4))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),156)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),166)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),40)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),50))))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 event_user( _inst , _other , 0 );
 }
 ;}
@@ -895332,7 +895999,7 @@ function gml_Object_obj_autoavance_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(yyfequal(_inst.image_index,4))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),201)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),212)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),40)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),50))))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 event_user( _inst , _other , 0 );
 }
 ;}
@@ -896141,7 +896808,7 @@ if ( yyfequal(global.gmllevel_g,1)) {{
 //     alarm[3] = 10
 function gml_Object_obj_axe_smw_Alarm_3( _inst, _other )
 {
-if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001FD) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001F9) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000266) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000004) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000103) ))))) {{
+if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000234) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000230) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200029D) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000004) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000106) ))))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000012D) ))) {{
 {
 var __yy__v1782 = GetWithArray(YYASSET_REF(0x00000104) );
@@ -896436,7 +897103,7 @@ function gml_Object_obj_axe_smw_Step_0( _inst, _other )
 if ( yyfequal(_inst.gmlcaer,1)) {{
 if ( yyfgreaterequal(_inst.image_angle,90)) {{
 _inst.image_angle=90;
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000133), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200014B), 0, false );}
  else {audio_play_sound( gml_Script_scr_snd_thwomp( _inst , _other  ), 0, false );};
 gml_Script_init_shake( _inst , _other , 1 );
 _inst.gmlcadena=1;
@@ -899277,7 +899944,7 @@ function gml_Object_obj_bg_selection_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(yyfequal(_inst.image_index,4))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),201)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),212)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),40)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),50))))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 event_user( _inst , _other , 0 );
 }
 ;}
@@ -899756,8 +900423,8 @@ function gml_Object_obj_bg1_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmlactive,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -899908,7 +900575,7 @@ function gml_Object_obj_bg1_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-audio_play_sound( YYASSET_REF(0x020001E2), 0, false );
+audio_play_sound( YYASSET_REF(0x02000219), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000026E) ))) {{
 {
 var __yy__v2019 = GetWithArray(YYASSET_REF(0x0000026E) );
@@ -903808,7 +904475,7 @@ var gmlwx = yyfplus(__yy_gml_errCheck(gmlvx),__yy_gml_errCheck(yyfdiv(__yy_gml_e
 var gmlwy = yyfplus(__yy_gml_errCheck(gmlvy),__yy_gml_errCheck(yyfdiv(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(camera_get_view_height( view_get_camera( 0 ) )),__yy_gml_errCheck(_inst.gmlwh))),2)));
 _inst.gmlcierre_hover=(yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfminus(yyfplus(__yy_gml_errCheck(gmlwx),__yy_gml_errCheck(_inst.gmlww)),20)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfminus(yyfplus(__yy_gml_errCheck(gmlwx),__yy_gml_errCheck(_inst.gmlww)),5)))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),3)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),18))));
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(_inst.gmlcierre_hover)) && (yyGetBool(mouse_check_button_pressed( 1 )))))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 instance_destroy( _inst  );
 return;
 }
@@ -903816,7 +904483,7 @@ return;
 ;
 _inst.gmlcodigo_hover=(yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(gmlwx),6)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(yyfplus(__yy_gml_errCheck(gmlwx),6),__yy_gml_errCheck(string_width( _inst.gmltxt_codigo )))))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),4)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(gmlwy),17))));
 if ( (yyGetBool(_inst.gmlcodigo_hover)) && (yyGetBool(mouse_check_button_pressed( 1 )))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {web_open_url( "https://github.com/ActerMario/SMMWE-web" );}
  else {url_open( "https://github.com/ActerMario/SMMWE-web" );};
 }
@@ -904050,8 +904717,8 @@ var gmli = 0 ; for (; yyfless(gmli,4) ; gmli = (gmli instanceof Long ? gmli.add(
 if ( yyGetBool(__yyg_call_method(gmldentro)( _inst , _other , gmlmx, gmlmy, 135, 172, 112, 22 ))) {_inst.gmlhover=4;}
 ;
 if ( (yyGetBool(yyfnotequal(_inst.gmlhover,_inst.gmlhover_antes))) && (yyGetBool(yyfnotequal(_inst.gmlhover,(-2))))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -904067,19 +904734,19 @@ if ( (yyGetBool(!yyGetBool(mouse_check_button_pressed( 1 )))) || (yyGetBool(yyfn
 ;
 if ( (yyGetBool(yyfgreaterequal(_inst.gmlhover,0))) && (yyGetBool(yyflessequal(_inst.gmlhover,3)))) {{
 _inst.gmlmotivo=_inst.gmlhover;
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 }
 ;}
  else {if ( yyfequal(_inst.gmlhover,4)) {{
 if ( yyfless(_inst.gmlmotivo,0)) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, _inst.gmltxt_elige );
 return;
 }
 ;}
 ;
 if ( !yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_tr( _inst , _other , "Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录" ) );
 return;
 }
@@ -904142,7 +904809,7 @@ instance_destroy( _inst  );
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -904505,7 +905172,7 @@ _inst.gmlbloqueado_antes=false;
 _inst.gmlmusica=(-1);
 _inst.gmlparar_musica=__yy_method( _inst, gml_Script_anon_40_5389_40_gml_Object_obj_sinfin_Create_0);
 _inst.gmlponer_musica=__yy_method( _inst, gml_Script_anon_40_5538_40_gml_Object_obj_sinfin_Create_0);
-audio_stop_sound( YYASSET_REF(0x020002AF) );
+audio_stop_sound( YYASSET_REF(0x020002E6) );
 __yyg_call_method(_inst.gmlponer_musica)( _inst , _other  );
 __yyg_call_method(_inst.gmlpedir_record)( _inst , _other  );
 if ( yyfequal(_inst.gmlpantalla,"mapa")) {{
@@ -904711,16 +905378,16 @@ __yyg_call_method(_inst.gmlpedir_record)( _inst , _other  );
 
 function gml_Script_anon_40_5389_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
 {
-audio_stop_sound( YYASSET_REF(0x020001B5) );
-audio_stop_sound( YYASSET_REF(0x020001B6) );
-audio_stop_sound( YYASSET_REF(0x020001B7) );
-audio_stop_sound( YYASSET_REF(0x020001B8) );
+audio_stop_sound( YYASSET_REF(0x020001EC) );
+audio_stop_sound( YYASSET_REF(0x020001ED) );
+audio_stop_sound( YYASSET_REF(0x020001EE) );
+audio_stop_sound( YYASSET_REF(0x020001EF) );
 }
 }
 
 function gml_Script_anon_40_5538_40_gml_Object_obj_sinfin_Create_0( _inst, _other){ 
 {
-var gml_m = (array_get( __yy_gml_array_create([YYASSET_REF(0x020001B5),YYASSET_REF(0x020001B6),YYASSET_REF(0x020001B7),YYASSET_REF(0x020001B8)]), global.gmlsf_estrellas ));
+var gml_m = (array_get( __yy_gml_array_create([YYASSET_REF(0x020001EC),YYASSET_REF(0x020001ED),YYASSET_REF(0x020001EE),YYASSET_REF(0x020001EF)]), global.gmlsf_estrellas ));
 if ( (yyGetBool(yyfequal(gml_m,_inst.gmlmusica))) && (yyGetBool(audio_is_playing( _inst.gmlmusica )))) {return ;}
 ;
 __yyg_call_method(_inst.gmlparar_musica)( _inst , _other  );
@@ -904943,8 +905610,8 @@ if ( (yyGetBool(_inst.gmllisto)) && (yyGetBool((yyGetBool(__yyg_call_method(_ins
 ;}
 ;};
 if ( (yyGetBool(yyfnotequal(_inst.gmlhover,_inst.gmlhover_antes))) && (yyGetBool(yyfnotequal(_inst.gmlhover,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -904953,7 +905620,7 @@ if ( yyfequal(_inst.gmlpantalla,"menu")) {{
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(yyfequal(_inst.gmlhover,"volver")))))) {{
 audio_play_sound( YYASSET_REF(0x0200000F), 0, false );
 __yyg_call_method(_inst.gmlparar_musica)( _inst , _other  );
-audio_play_sound( YYASSET_REF(0x020002AF), 99, true );
+audio_play_sound( YYASSET_REF(0x020002E6), 99, true );
 {
 var __yy__v2109 = GetWithArray(YYASSET_REF(0x000001E2) );
 for( var __yy__v2110 in __yy__v2109 ) {
@@ -904976,7 +905643,7 @@ gml_Script_instance_create( _inst , _other , gmlcx, gmlcy, YYASSET_REF(0x0000012
  else {if ( yyfequal(string_char_at( _inst.gmlhover, 1 ),"d")) {{
 var gml_nd = real( string_delete( _inst.gmlhover, 1, 1 ) );
 if ( yyfnotequal(gml_nd,global.gmlsf_estrellas)) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 global.gmlsf_estrellas=gml_nd;
 _inst.gmlrecord=0;
 __yyg_call_method(_inst.gmlpedir_record)( _inst , _other  );
@@ -905768,8 +906435,8 @@ var gml_puede = (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (
 if ( !yyGetBool(gml_puede)) {_inst.gmlvoto_hover=0;}
 ;
 if ( (yyGetBool(yyfnotequal(_inst.gmlvoto_hover,0))) && (yyGetBool(yyfnotequal(_inst.gmlvoto_hover,gml_antes)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -906159,8 +906826,8 @@ var gmlmx = yyfminus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),__yy_gml_errChe
 var gmlantes = _inst.gmlhover;
 _inst.gmlhover=(yyGetBool(yyfgreaterequal(gmlmx,136))) && (yyGetBool(yyfgreaterequal(gmlmy,130))) && (yyGetBool(yyfless(gmlmx,248))) && (yyGetBool(yyfless(gmlmy,152)));
 if ( (yyGetBool(_inst.gmlhover)) && (yyGetBool(!yyGetBool(gmlantes)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -906217,7 +906884,7 @@ _inst.gmlfase=2;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 _inst.gmlerror_txt=gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror );
 _inst.gmlfase=3;
 }
@@ -906418,8 +907085,8 @@ if ( (yyGetBool(yyfgreaterequal(gmlmx,310))) && (yyGetBool(yyfgreaterequal(gmlmy
  else {if ( (yyGetBool(yyfgreaterequal(gmlmx,136))) && (yyGetBool(yyfgreaterequal(gmlmy,132))) && (yyGetBool(yyfless(gmlmx,248))) && (yyGetBool(yyfless(gmlmy,154)))) {_inst.gmlhover=1;}
 ;};
 if ( (yyGetBool(yyfnotequal(_inst.gmlhover,_inst.gmlhover_antes))) && (yyGetBool(yyfnotequal(_inst.gmlhover,(-2))))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -906611,7 +907278,7 @@ event_user( __yy__v2138 , _inst , 7 );}
 room_goto( YYASSET_REF(0x03000002) );
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );};
 }
 
 // #####################################################################################################
@@ -907061,8 +907728,8 @@ function gml_Object_obj_block_gold_Alarm_1( _inst, _other )
 _inst.vspeed=0;
 _inst.y=_inst.ystart;
 if ( yyfequal(_inst.gmlcointime,2)) {{
-audio_stop_sound( YYASSET_REF(0x0200010A) );
-audio_play_sound( YYASSET_REF(0x0200010A), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000110) );
+audio_play_sound( YYASSET_REF(0x02000110), 0, false );
 {
 var __yy__v2145 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000000F0) ) );
 for( var __yy__v2146 in __yy__v2145 ) {
@@ -908173,26 +908840,26 @@ ___swc2559___ = 3;
 switch( ___swc2559___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01000D34);
-audio_stop_sound( YYASSET_REF(0x02000296) );
-audio_play_sound( YYASSET_REF(0x02000296), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002CD) );
+audio_play_sound( YYASSET_REF(0x020002CD), 0, false );
 break;
 }
 case 1: {
 _inst.sprite_index=YYASSET_REF(0x010010DC);
-audio_stop_sound( YYASSET_REF(0x02000296) );
-audio_play_sound( YYASSET_REF(0x02000296), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002CD) );
+audio_play_sound( YYASSET_REF(0x020002CD), 0, false );
 break;
 }
 case 2: {
 _inst.sprite_index=YYASSET_REF(0x01000A96);
-audio_stop_sound( YYASSET_REF(0x020001D5) );
-audio_play_sound( YYASSET_REF(0x020001D5), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200020C) );
+audio_play_sound( YYASSET_REF(0x0200020C), 0, false );
 break;
 }
 case 3: {
 _inst.sprite_index=YYASSET_REF(0x01000910);
-audio_stop_sound( YYASSET_REF(0x02000177) );
-audio_play_sound( YYASSET_REF(0x02000177), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001A0) );
+audio_play_sound( YYASSET_REF(0x020001A0), 0, false );
 {
 var __yy__v2184 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002EB) ) );
 for( var __yy__v2185 in __yy__v2184 ) {
@@ -908922,7 +909589,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=2;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v2230 = GetWithArray(_other.id );
 for( var __yy__v2231 in __yy__v2230 ) {
@@ -909800,7 +910467,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=0;
 ;}
  else {{
 _inst.gmlexplode=1;
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001A6), YYASSET_REF(0x020001A7) ), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001D9), YYASSET_REF(0x020001DA) ), 0, false );}
  else {{
 audio_play_sound( gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
 {
@@ -912418,7 +913085,7 @@ _inst.gmls_scaley=gml_min_scale;
 // instance_destroy(other)
 function gml_Object_obj_blockparent_Collision_obj_meteorites( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};
 instance_destroy( _inst  );
 {
@@ -912684,7 +913351,7 @@ instance_destroy( _inst , _other );
 //     }
 function gml_Object_obj_blockparent_Collision_obj_meteorites_big( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};
 instance_destroy( _inst  );
 {
@@ -913571,7 +914238,7 @@ break;
 }
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-_inst.gmlsonido_antibomb=audio_play_sound( YYASSET_REF(0x020000DF), 0, false );
+_inst.gmlsonido_antibomb=audio_play_sound( YYASSET_REF(0x020000E0), 0, false );
 _inst.image_speed=0.5;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(4)]=1;
@@ -913775,8 +914442,8 @@ for( var __yy__v2399 in __yy__v2398 ) {
 event_user( __yy__v2400 , _inst , 1 );}
 }
 ;
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200019F), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AE), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001D1), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E5), 0, false );};
 {
 var __yy__v2401 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, yyfplus(__yy_gml_errCheck(_other.y),22), YYASSET_REF(0x000002EB) ) );
 for( var __yy__v2402 in __yy__v2401 ) {
@@ -913896,7 +914563,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v2404 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v2405 in __yy__v2404 ) {
@@ -914109,7 +914776,7 @@ break;
 }
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {_inst.gmlsonido_antibomb=audio_play_sound( YYASSET_REF(0x020000DF), 0, false );}
+if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {_inst.gmlsonido_antibomb=audio_play_sound( YYASSET_REF(0x020000E0), 0, false );}
  else {_inst.gmlsonido_antibomb=(-4);};
 _inst.image_speed=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -916104,7 +916771,7 @@ _inst.visible=0;
 function gml_Object_obj_bonus_or_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
-if ( (yyGetBool(yyfequal(global.gmlbonus_music,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001F3) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000258) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020002A3) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020000E0) )))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) || (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) && (yyGetBool(!yyGetBool(instance_exists( _inst.gmlmy_object )))))))) && (yyGetBool(yyfless(instance_number( YYASSET_REF(0x0000012F) ),1)))) {event_user( _inst , _other , 0 );}
+if ( (yyGetBool(yyfequal(global.gmlbonus_music,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200022A) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200028F) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020002DA) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020000E1) )))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) || (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) && (yyGetBool(!yyGetBool(instance_exists( _inst.gmlmy_object )))))))) && (yyGetBool(yyfless(instance_number( YYASSET_REF(0x0000012F) ),1)))) {event_user( _inst , _other , 0 );}
 ;
 }
 
@@ -918274,8 +918941,8 @@ if ( yyfless(_inst.image_index,1)) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.sprite_index=YYASSET_REF(0x010005C4);
 _inst.image_speed=0.5;
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_play_sound( YYASSET_REF(0x020000E3), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_play_sound( YYASSET_REF(0x020000E5), 0, false );
 }
 ;}
  else {{
@@ -918605,9 +919272,9 @@ if ( yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,yyfplus(__yy_gml_
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldirect,1)) {{
 _inst.gmlmovenow=0;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,1)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( (yyGetBool(yyfequal(choose( 0, 1, 0, 1, 0, 1 ),1))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {audio_play_sound( YYASSET_REF(0x020000E3), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( (yyGetBool(yyfequal(choose( 0, 1, 0, 1, 0, 1 ),1))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {audio_play_sound( YYASSET_REF(0x020000E5), 0, false );}
 ;
 _inst.gmlmove_sound=0;
 }
@@ -918618,9 +919285,9 @@ _inst.gmlmove_sound=0;
  else {{
 _inst.gmlmovenow=1;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,0)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E2), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E4), 0, false );}
 ;
 _inst.gmlmove_sound=1;
 }
@@ -918634,9 +919301,9 @@ _inst.gmlmove_sound=1;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldirect,(-1))) {{
 _inst.gmlmovenow=0;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,1)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( (yyGetBool(yyfequal(choose( 0, 1, 0, 1, 0, 1 ),1))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {audio_play_sound( YYASSET_REF(0x020000E3), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( (yyGetBool(yyfequal(choose( 0, 1, 0, 1, 0, 1 ),1))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {audio_play_sound( YYASSET_REF(0x020000E5), 0, false );}
 ;
 _inst.gmlmove_sound=0;
 }
@@ -918647,9 +919314,9 @@ _inst.gmlmove_sound=0;
  else {{
 _inst.gmlmovenow=1;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,0)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E2), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E4), 0, false );}
 ;
 _inst.gmlmove_sound=1;
 }
@@ -918662,9 +919329,9 @@ _inst.gmlmove_sound=1;
  else {{
 _inst.gmlmovenow=1;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,0)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E2), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E4), 0, false );}
 ;
 _inst.gmlmove_sound=1;
 }
@@ -918677,9 +919344,9 @@ _inst.gmlmove_sound=1;
  else {{
 _inst.gmlmovenow=1;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmlmove_sound,0)))) {{
-audio_stop_sound( YYASSET_REF(0x020000E3) );
-audio_stop_sound( YYASSET_REF(0x020000E2) );
-if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E2), 0, false );}
+audio_stop_sound( YYASSET_REF(0x020000E5) );
+audio_stop_sound( YYASSET_REF(0x020000E4) );
+if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {audio_play_sound( YYASSET_REF(0x020000E4), 0, false );}
 ;
 _inst.gmlmove_sound=1;
 }
@@ -918794,8 +919461,8 @@ yyInst(_inst,_other,_inst.gmlimdead).sprite_index=_inst.sprite_index;
 yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( _inst.image_index );
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020000E1) );
-audio_play_sound( YYASSET_REF(0x020000E1), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000E3) );
+audio_play_sound( YYASSET_REF(0x020000E3), 0, false );
 }
 ;}
 ;
@@ -921256,8 +921923,8 @@ _inst.hspeed=0;
 function gml_Object_obj_boomerangbro_Alarm_3( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000134) );
-audio_play_sound( YYASSET_REF(0x02000134), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200014C) );
+audio_play_sound( YYASSET_REF(0x0200014C), 0, false );
 }
 ;}
 ;
@@ -921904,7 +922571,7 @@ _inst.visible=0;
 function gml_Object_obj_boss_or_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
-if ( (yyGetBool(yyfequal(global.gmlboss_music,0))) && (yyGetBool(yyfequal(global.gmlef_repeat,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001F5) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000259) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020002A4) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020000E5) )))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) || (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) && (yyGetBool(!yyGetBool(instance_exists( _inst.gmlmy_object )))))))) && (yyGetBool(yyfless(instance_number( YYASSET_REF(0x0000012F) ),1)))) {event_user( _inst , _other , 0 );}
+if ( (yyGetBool(yyfequal(global.gmlboss_music,0))) && (yyGetBool(yyfequal(global.gmlef_repeat,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200022C) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000290) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020002DB) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020000E7) )))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) || (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlmy_object,YYASSET_REF(0x000001D3)))) && (yyGetBool(!yyGetBool(instance_exists( _inst.gmlmy_object )))))))) && (yyGetBool(yyfless(instance_number( YYASSET_REF(0x0000012F) ),1)))) {event_user( _inst , _other , 0 );}
 ;
 }
 
@@ -922992,10 +923659,10 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001B7) ))) {return;}
 if ( (yyGetBool(yyfnotequal(_inst.gmlstomp,(-1)))) || (yyGetBool(yyfequal(_other.gmlinvincible,(-1))))) {{
 if ( yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5))) {{
 if ( (yyGetBool(yyfnotequal(_inst.gmlstomp,3))) && (yyGetBool(yyfnotequal(_inst.gmlstomp,5))) && (yyGetBool((yyGetBool(yyfequal(_other.gmlstompstyle,1))) || (yyGetBool(yyfgreater(global.gmlyoshi,0)))))) {{
-if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
  else {{
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 }
 ;};
 {
@@ -923027,10 +923694,10 @@ event_user( _inst , _other , 1 );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(_inst.gmlstomp,0))) || (yyGetBool(yyfequal(_inst.gmlstomp,4))) || (yyGetBool(yyfequal(_inst.gmlstomp,5)))) {{
-if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );}
+if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );}
  else {{
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 }
 ;};
 if ( yyfless(_inst.vspeed,0)) {{
@@ -923128,23 +923795,23 @@ ___swc2815___ = 3;
 }
 switch( ___swc2815___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x0200029F) );
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002D6) );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x0200029F) );
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002D6) );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 break;
 }
 case 2: {
-audio_stop_sound( YYASSET_REF(0x020002BE) );
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002F5) );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x020000EB) );
-audio_play_sound( YYASSET_REF(0x020000EB), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EE) );
+audio_play_sound( YYASSET_REF(0x020000EE), 0, false );
 break;
 }
 }
@@ -923660,7 +924327,7 @@ break;
 }
 }
 ;
-_inst.gmlsound=YYASSET_REF(0x0200029A);
+_inst.gmlsound=YYASSET_REF(0x020002D1);
 break;
 }
 case 1: {
@@ -923712,18 +924379,18 @@ break;
 }
 }
 ;
-_inst.gmlsound=YYASSET_REF(0x0200029A);
+_inst.gmlsound=YYASSET_REF(0x020002D1);
 break;
 }
 case 2: {
 if ( yyfequal(global.gmlbg_level,"underwater")) {_inst.gmlsprite=YYASSET_REF(0x01000206);}
  else {_inst.gmlsprite=YYASSET_REF(0x01000207);};
-_inst.gmlsound=YYASSET_REF(0x020002A9);
+_inst.gmlsound=YYASSET_REF(0x020002E0);
 break;
 }
 case 3: {
 _inst.gmlsprite=YYASSET_REF(0x010005E2);
-_inst.gmlsound=YYASSET_REF(0x020000E6);
+_inst.gmlsound=YYASSET_REF(0x020000E9);
 break;
 }
 }
@@ -923945,13 +924612,13 @@ ___swc2843___ = 3;
 }
 switch( ___swc2843___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x0200025A) );
-audio_play_sound( YYASSET_REF(0x0200025A), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000291) );
+audio_play_sound( YYASSET_REF(0x02000291), 0, false );
 break;
 }
 case 2: {
@@ -923960,10 +924627,10 @@ audio_play_sound( YYASSET_REF(0x0200001B), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x020000E8) );
-audio_play_sound( YYASSET_REF(0x020000E8), 0, false );
-audio_stop_sound( YYASSET_REF(0x020000E9) );
-audio_play_sound( YYASSET_REF(0x020000E9), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EB) );
+audio_play_sound( YYASSET_REF(0x020000EB), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EC) );
+audio_play_sound( YYASSET_REF(0x020000EC), 0, false );
 break;
 }
 }
@@ -924034,8 +924701,8 @@ break;
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.image_speed=1;
-audio_stop_sound( YYASSET_REF(0x020000E7) );
-audio_play_sound( YYASSET_REF(0x020000E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EA) );
+audio_play_sound( YYASSET_REF(0x020000EA), 0, false );
 }
 ;}
  else {_inst.image_speed=0.15;};
@@ -925163,13 +925830,13 @@ ___swc2867___ = 3;
 }
 switch( ___swc2867___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 break;
 }
 case 2: {
@@ -925178,8 +925845,8 @@ audio_play_sound( YYASSET_REF(0x0200005C), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x020000E8) );
-audio_play_sound( YYASSET_REF(0x020000E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EB) );
+audio_play_sound( YYASSET_REF(0x020000EB), 0, false );
 break;
 }
 }
@@ -925250,8 +925917,8 @@ break;
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.image_speed=1;
-audio_stop_sound( YYASSET_REF(0x020000E7) );
-audio_play_sound( YYASSET_REF(0x020000E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EA) );
+audio_play_sound( YYASSET_REF(0x020000EA), 0, false );
 }
 ;}
  else {_inst.image_speed=0.15;};
@@ -925566,7 +926233,7 @@ function gml_Object_obj_bowserjr_shell_Alarm_1( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,yyfminus(__yy_gml_errCheck(_inst.x),184)))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,yyfplus(__yy_gml_errCheck(_inst.x),184))))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( YYASSET_REF(0x020000F6), 0, false );
+audio_play_sound( YYASSET_REF(0x020000F9), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005F6);
 _inst.SetImageIndexGML( 0 );
 _inst.image_speed=0.5;
@@ -926741,8 +927408,8 @@ function gml_Object_obj_bowserjr_Alarm_8( _inst, _other )
 {
 if ( yyfnotequal(_inst.gmlfire,3)) {{
 if ( yyfequal(global.gmlapariencia,1)) {{
-audio_stop_sound( YYASSET_REF(0x0200025B) );
-audio_play_sound( YYASSET_REF(0x0200025B), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000292) );
+audio_play_sound( YYASSET_REF(0x02000292), 0, false );
 }
 ;}
  else {{
@@ -926901,7 +927568,7 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=1;};
 function gml_Object_obj_bowserjr_Alarm_2( _inst, _other )
 {
 if ( yyfnotequal(_inst.gmlfire,3)) {{
-audio_play_sound( YYASSET_REF(0x0200025B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000292), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),13), yyfplus(__yy_gml_errCheck(_inst.y),3), YYASSET_REF(0x00000077) );}
  else {gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),13), yyfplus(__yy_gml_errCheck(_inst.y),3), YYASSET_REF(0x00000077) );};
 }
@@ -930447,7 +931114,7 @@ function gml_Object_obj_bt_close_water_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlmove,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_water=0;
 {
 var __yy__v2841 = GetWithArray(YYASSET_REF(0x00000109) );
@@ -930636,8 +931303,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000197)).gmlactive,1)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -930770,8 +931437,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000197)).gmlactive,1))) && (yyGetBool(yyfequal(_inst.image_index,0)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -930859,8 +931526,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000197)).gmlactive,1)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -930977,8 +931644,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 if ( yyfequal(_inst.gmldisabled,0)) {{
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000197)).gmlactive,1)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -931167,8 +931834,8 @@ __yy__v2861.gmlready=1;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
 ;
@@ -931186,8 +931853,8 @@ function gml_Object_obj_btn_header_1_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.visible,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 _inst.gmleffect_hover=1;
 }
 ;}
@@ -931334,8 +932001,8 @@ __yy__v2870.gmlready=1;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
 ;
@@ -931353,8 +932020,8 @@ function gml_Object_obj_btn_header_2_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.visible,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 _inst.gmleffect_hover=1;
 }
 ;}
@@ -931508,8 +932175,8 @@ __yy__v2879.gmlready=1;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
 ;
@@ -931527,8 +932194,8 @@ function gml_Object_obj_btn_header_3_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.visible,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 _inst.gmleffect_hover=1;
 }
 ;}
@@ -931673,8 +932340,8 @@ __yy__v2888.gmlready=1;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
 ;
@@ -931692,8 +932359,8 @@ function gml_Object_obj_btn_header_4_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.visible,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 _inst.gmleffect_hover=1;
 }
 ;}
@@ -931788,8 +932455,8 @@ function gml_Object_obj_btn_header_parent_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.visible,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 _inst.gmleffect_hover=1;
 }
 ;}
@@ -932056,7 +932723,7 @@ var gml_datos = string_trim( string_delete( gml_r, 1, gml_salto ) );
 if ( yyfnotequal(string_pos( ".swe", string_lower( gml_nombre ) ),yyfminus(__yy_gml_errCheck(string_length( gml_nombre )),3))) {gml_nombre=yyfplus(gml_nombre,".swe");}
 ;
 if ( yyfless(string_length( gml_datos ),41)) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 103 ) );
 return;
 }
@@ -932065,7 +932732,7 @@ return;
 gml_Script_SaveStringToFile( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)), gml_datos );
 if ( yyfequal(gml_Script_LoadJSONFromFile( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)) ),0)) {{
 gml_Script_web_file_delete( _inst , _other , yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(gml_nombre)) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 103 ) );
 return;
 }
@@ -932215,8 +932882,8 @@ function gml_Object_obj_btn_settings_hd_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -932559,8 +933226,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -932570,8 +933237,8 @@ _inst.gmlcrecer_v=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -933234,11 +933901,11 @@ audio_play_sound( YYASSET_REF(0x02000076), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020000FA), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FD), 0, false );
 break;
 }
 default: {
-audio_play_sound( YYASSET_REF(0x02000279), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B0), 0, false );
 }
 }
 ;
@@ -933291,11 +933958,11 @@ audio_play_sound( YYASSET_REF(0x02000077), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020000FA), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FD), 0, false );
 break;
 }
 default: {
-audio_play_sound( YYASSET_REF(0x0200027A), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B1), 0, false );
 }
 }
 ;
@@ -934048,8 +934715,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -934059,8 +934726,8 @@ _inst.gmlcrecer_v=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -934715,11 +935382,11 @@ audio_play_sound( YYASSET_REF(0x02000077), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020000FA), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FD), 0, false );
 break;
 }
 default: {
-audio_play_sound( YYASSET_REF(0x0200027A), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B1), 0, false );
 }
 }
 ;
@@ -934766,11 +935433,11 @@ audio_play_sound( YYASSET_REF(0x02000077), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020000FA), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FD), 0, false );
 break;
 }
 default: {
-audio_play_sound( YYASSET_REF(0x0200027A), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B1), 0, false );
 }
 }
 ;
@@ -936769,7 +937436,7 @@ _inst.gmlready=0;
 function gml_Object_obj_bumper_Collision_obj_clown( _inst, _other )
 {
 if ( yyfequal(_inst.gmlready,0)) {{
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025E), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000295), 0, false );}
  else {if ( yyfequal(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x02000020), 0, false );}
 ;};
 _inst.gmlready=1;
@@ -936848,9 +937515,9 @@ function gml_Object_obj_bumper_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( yyfequal(_inst.gmlready,0)) {{
-if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x0200025E), 0, false );}
+if ( yyfless(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x02000295), 0, false );}
  else {if ( yyfequal(global.gmlapariencia,2)) {audio_play_sound( YYASSET_REF(0x02000020), 0, false );}
- else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020000FC), 0, false );}
+ else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020000FF), 0, false );}
 ;};};
 _inst.gmlready=1;
 }
@@ -936868,8 +937535,8 @@ event_user( __yy__v3076 , _inst , 1 );}
 ;
 if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) || (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar_spin )))) {{
 if ( yyfless(global.gmlapariencia,2)) {{
-audio_stop_sound( YYASSET_REF(0x0200025E) );
-audio_play_sound( YYASSET_REF(0x0200025F), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000295) );
+audio_play_sound( YYASSET_REF(0x02000296), 0, false );
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,2)) {{
@@ -936878,8 +937545,8 @@ audio_play_sound( YYASSET_REF(0x02000021), 0, false );
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020000FC) );
-audio_play_sound( YYASSET_REF(0x020000FD), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000FF) );
+audio_play_sound( YYASSET_REF(0x02000100), 0, false );
 }
 ;}
 ;};};
@@ -936967,8 +937634,8 @@ function gml_Object_obj_button_autoavance_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -937023,8 +937690,8 @@ _inst.gmlc_button=16777215;
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 }
 ;};
 }
@@ -937284,9 +937951,9 @@ function gml_Object_obj_button_creditos_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -937588,21 +938255,21 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 if ( (yyGetBool(yyfequal(_inst.gmldisabled,0))) && (yyGetBool(yyfequal(_inst.gmlpress,1))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002A8) )))) && (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x0100025C))))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000104) ))) {audio_stop_sound( yyInst(_inst,_other,YYASSET_REF(0x00000104)).gmlmusic_editor );}
 ;
-audio_stop_sound( YYASSET_REF(0x020002B9) );
-audio_stop_sound( YYASSET_REF(0x020002B6) );
-audio_stop_sound( YYASSET_REF(0x020002B7) );
-audio_stop_sound( YYASSET_REF(0x020002B8) );
-audio_stop_sound( YYASSET_REF(0x020002BA) );
-audio_stop_sound( YYASSET_REF(0x020002AF) );
-audio_stop_sound( YYASSET_REF(0x020001B5) );
-audio_stop_sound( YYASSET_REF(0x020001B6) );
-audio_stop_sound( YYASSET_REF(0x020001B7) );
-audio_stop_sound( YYASSET_REF(0x020001B8) );
+audio_stop_sound( YYASSET_REF(0x020002F0) );
+audio_stop_sound( YYASSET_REF(0x020002ED) );
+audio_stop_sound( YYASSET_REF(0x020002EE) );
+audio_stop_sound( YYASSET_REF(0x020002EF) );
+audio_stop_sound( YYASSET_REF(0x020002F1) );
+audio_stop_sound( YYASSET_REF(0x020002E6) );
+audio_stop_sound( YYASSET_REF(0x020001EC) );
+audio_stop_sound( YYASSET_REF(0x020001ED) );
+audio_stop_sound( YYASSET_REF(0x020001EE) );
+audio_stop_sound( YYASSET_REF(0x020001EF) );
 audio_stop_sound( YYASSET_REF(0x02000080) );
 audio_stop_sound( YYASSET_REF(0x020000CE) );
-audio_stop_sound( YYASSET_REF(0x02000224) );
-audio_stop_sound( YYASSET_REF(0x02000223) );
-audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_stop_sound( YYASSET_REF(0x0200025B) );
+audio_stop_sound( YYASSET_REF(0x0200025A) );
+audio_stop_sound( YYASSET_REF(0x02000259) );
 gml_Script_scr_stop_effect_sounds( _inst , _other  );
 _inst.gmlpress=0;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000109) ))) {yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlactive_menu=1;}
@@ -937876,8 +938543,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfnotequal(_inst.image_index,2)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -937906,7 +938573,7 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000104)).image_speed,0)))) {{
 if ( yyfnotequal(_inst.image_index,2)) {{
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 if ( yyfequal(global.gmlmeteoritos,0)) {global.gmlmeteoritos=1;}
  else {global.gmlmeteoritos=0;};
 }
@@ -938039,7 +938706,7 @@ function gml_Object_obj_button_notification_aceptar_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001B5)).gmlnew_texto,""))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001B3)).gmlnew_texto,"")))) {{
-if ( (yyGetBool(yyfequal(global.gmletiqueta1,(-1)))) && (yyGetBool(yyfequal(global.gmletiqueta2,(-1))))) {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmletiqueta1,(-1)))) && (yyGetBool(yyfequal(global.gmletiqueta2,(-1))))) {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x000001DE) ))) {{
 audio_play_sound( YYASSET_REF(0x02000008), 0, false );
 if ( yyGetBool(file_exists( yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(global.gmldirectorio),__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001B5)).gmlnew_texto))),".swe") ))) {gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 93 ) );}
@@ -938063,12 +938730,12 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=12;
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001B5)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 94 ) );
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001B3)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 200 ) );
 }
 ;}
@@ -938725,8 +939392,8 @@ function gml_Object_obj_button_ok_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmlpress,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C0) );
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F7) );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
 {
 var __yy__v3140 = GetWithArray(YYASSET_REF(0x0000030B) );
@@ -938826,8 +939493,8 @@ gml_Script_scr_anim_hover( _inst , _other , _inst.x, _inst.y, _inst.gmlanim, 1 )
 function gml_Object_obj_button_ok_KeyPress_13( _inst, _other )
 {
 if ( yyfequal(_inst.gmlpress,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001C0) );
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F7) );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
 {
 var __yy__v3149 = GetWithArray(YYASSET_REF(0x0000030B) );
@@ -938926,8 +939593,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmltime,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -939072,8 +939739,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.image_index,1)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -939106,7 +939773,7 @@ function gml_Object_obj_button_save_changes_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_index,1))) && (yyGetBool(yyfnotequal(global.gmlsave_changes,0))) && (yyGetBool(yyfequal(_inst.gmlpress,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x0000023F) )))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000292) ))) {{
 {
 var __yy__v3164 = GetWithArray(YYASSET_REF(0x00000292) );
@@ -939315,8 +939982,8 @@ function gml_Object_obj_button_save_load_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -939354,7 +940021,7 @@ function gml_Object_obj_button_save_load_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000254))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000023F) ))) {{
 {
@@ -939540,8 +940207,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -939882,8 +940549,8 @@ function gml_Object_obj_button_settings_controls_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -940005,8 +940672,8 @@ function gml_Object_obj_button_settings_estrella_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -940129,8 +940796,8 @@ function gml_Object_obj_button_settings_idioma_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -940238,8 +940905,8 @@ function gml_Object_obj_button_settings_sm4j_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -940460,9 +941127,9 @@ function gml_Object_obj_button_sombras_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -940788,11 +941455,11 @@ ___swc3001___ = 1;
 }
 switch( ___swc3001___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020002BF), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F6), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000217), 0, false );
 break;
 }
 }
@@ -940814,11 +941481,11 @@ ___swc3003___ = 1;
 }
 switch( ___swc3003___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020002BF), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F6), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000217), 0, false );
 break;
 }
 }
@@ -940924,7 +941591,7 @@ if ( (yyGetBool(mouse_check_button( 1 ))) && (yyGetBool(yyfequal(yyInst(_inst,_o
 if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000259))) {{
 if ( yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime,500)) {{
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime=yyfplus(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime,10);
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002B5) ))) {audio_play_sound( YYASSET_REF(0x020002B5), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002EC) ))) {audio_play_sound( YYASSET_REF(0x020002EC), 0, false );}
 ;
 }
 ;}
@@ -940934,7 +941601,7 @@ if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002B5) ))) {audio_play_sound(
  else {if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000258))) {{
 if ( yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime,10)) {{
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime=yyfminus(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlleveltime,10);
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002B4) ))) {audio_play_sound( YYASSET_REF(0x020002B4), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002EB) ))) {audio_play_sound( YYASSET_REF(0x020002EB), 0, false );}
 ;
 }
 ;}
@@ -941079,8 +941746,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -941316,7 +941983,7 @@ __yy__v3226.gmlparacaidas=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 gml_Script_instance_create( __yy__v3226 , _inst , yyfplus(__yy_gml_errCheck(__yy__v3226.x),__yy_gml_errCheck(__yy__v3226.gmlpara_x)), yyfminus(__yy_gml_errCheck(__yy__v3226.y),__yy_gml_errCheck(__yy__v3226.gmlpara_y)), YYASSET_REF(0x00000243) );
 __yy__v3226.gmlparacaidas=0;
 }
@@ -945303,8 +945970,8 @@ function gml_Object_obj_call_mario_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001EC) ))) && (yyGetBool(yyfequal(_inst.gmlpress,1)))) {{
-audio_stop_sound( YYASSET_REF(0x020002BD) );
-audio_play_sound( YYASSET_REF(0x020002BD), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002F4) );
+audio_play_sound( YYASSET_REF(0x020002F4), 0, false );
 _inst.gmlcal_x=yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x00000103)).x),__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )));
 _inst.gmlcal_y=yyfminus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x00000103)).y),16)),__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )));
 {
@@ -948920,7 +949587,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v3429 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v3430 in __yy__v3429 ) {
@@ -949009,7 +949676,7 @@ _inst.gmlprogresivo=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001D9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000210), 0, false );
 _inst.gmlprogresivo=0;
 {
 var __yy__v3441 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
@@ -949570,7 +950237,7 @@ for( var __yy__v3463 in __yy__v3462 ) {
 __yy__v3464.gmlc_powerup=1;
 __yy__v3464.gmlcap=1;
 __yy__v3464.gmlsprite_powerup=_inst.sprite_index;
-audio_play_sound( YYASSET_REF(0x020001D6), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020D), 0, false );
 }
 }
 }
@@ -949595,7 +950262,7 @@ for( var __yy__v3466 in __yy__v3465 ) {
 __yy__v3467.gmlc_powerup=1;
 __yy__v3467.gmlcap=1;
 __yy__v3467.gmlsprite_powerup=YYASSET_REF(0x01000277);
-audio_play_sound( YYASSET_REF(0x020001D6), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020D), 0, false );
 }
 }
 }
@@ -949619,7 +950286,7 @@ for( var __yy__v3469 in __yy__v3468 ) {
  var __yy__v3470 = __yy__v3468[__yy__v3469];
 {
 __yy__v3470.gmlcap=1;
-audio_play_sound( YYASSET_REF(0x020001D6), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020D), 0, false );
 }
 }
 }
@@ -949629,7 +950296,7 @@ audio_play_sound( YYASSET_REF(0x020001D6), 0, false );
 ;
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020001D7), 0, false );};};};
+ else {audio_play_sound( YYASSET_REF(0x0200020E), 0, false );};};};
 }
 ;}
 ;};
@@ -949694,8 +950361,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -949776,7 +950443,7 @@ __yy__v3473.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x0000001C) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000001C)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 {
 var __yy__v3474 = GetWithArray(YYASSET_REF(0x0000001C) );
 for( var __yy__v3475 in __yy__v3474 ) {
@@ -949789,7 +950456,7 @@ event_user( __yy__v3476 , _inst , 0 );}
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000001C) ))) {{
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x0000001C) );
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
@@ -950095,8 +950762,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -950177,7 +950844,7 @@ __yy__v3494.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x00000027) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000027)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 {
 var __yy__v3495 = GetWithArray(YYASSET_REF(0x00000027) );
 for( var __yy__v3496 in __yy__v3495 ) {
@@ -950190,7 +950857,7 @@ event_user( __yy__v3497 , _inst , 0 );}
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x00000027) ))) {{
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x00000027) );
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
@@ -950351,8 +951018,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,1))))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C6) );
-audio_play_sound( YYASSET_REF(0x020001C6), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FD) );
+audio_play_sound( YYASSET_REF(0x020001FD), 0, false );
 }
 ;}
 ;
@@ -950380,7 +951047,7 @@ function gml_Object_obj_card_block_sounds_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000324) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000012) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000027) )))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000104)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001E4), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021B), 0, false );
 {
 var __yy__v3513 = GetWithArray(YYASSET_REF(0x000000C9) );
 for( var __yy__v3514 in __yy__v3513 ) {
@@ -951133,8 +951800,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 var gml_usable = (yyGetBool(yyfequal(global.gmlbg_level,"forest"))) || (yyGetBool(yyfequal(global.gmlbg_level,"beach"))) || (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))));
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(gml_usable))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -951171,7 +951838,7 @@ function gml_Object_obj_card_bout_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool((yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"forest"))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"beach"))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1))))))))))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,0))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlzoom,0))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000324) )))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000012) )))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000027) )))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000104)).image_speed,0)))))))))))))))))) {{
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=2;
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_water=1;
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x0000032C) );
@@ -951742,7 +952409,7 @@ __yy__v3575.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020001E5), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021C), 0, false );
 {
 var __yy__v3576 = GetWithArray(YYASSET_REF(0x00000109) );
 for( var __yy__v3577 in __yy__v3576 ) {
@@ -951773,10 +952440,10 @@ instance_destroy( __yy__v3581  );}
 ;
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );};
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );};
 }
 
 // #####################################################################################################
@@ -951906,8 +952573,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -951988,7 +952655,7 @@ __yy__v3584.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000000FC) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000000FC)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 {
 var __yy__v3585 = GetWithArray(YYASSET_REF(0x000000FC) );
 for( var __yy__v3586 in __yy__v3585 ) {
@@ -952001,7 +952668,7 @@ event_user( __yy__v3587 , _inst , 0 );}
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x000000FC) ))) {{
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x000000FC) );
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000027) ))) {{
@@ -952410,8 +953077,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,1))))) && (yyGetBool(yyfequal(_inst.gmldisabled,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000012B) ))))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C8) );
-audio_play_sound( YYASSET_REF(0x020001C8), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FF) );
+audio_play_sound( YYASSET_REF(0x020001FF), 0, false );
 }
 ;}
 ;
@@ -952475,13 +953142,13 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000141) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000141)).gmlactive,0))) && (yyGetBool(yyfequal(_inst.gmldisabled,0)))) {{
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,1))))) && (yyGetBool(yyfequal(_inst.gmlobj_draw,YYASSET_REF(0x000002DC)))) && (yyGetBool(yyfequal(instance_number( YYASSET_REF(0x00000259) ),5)))) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) || (yyGetBool((yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,1))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000012B) ))))))))) {{
 if ( yyfequal(_inst.gmlactive,0)) {{
-audio_play_sound( YYASSET_REF(0x020001E5), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021C), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x00000141)).gmlactive=0;
 _inst.SetImageIndexGML( 0 );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000027) ))) {{
@@ -952511,7 +953178,7 @@ if ( yyfnotequal(_inst.gmlobj,YYASSET_REF(0x00000010))) {_inst.gmlcont=1;}
 }
 ;}
  else {if ( yyfequal(_inst.gmlactive,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001E5) );
+audio_stop_sound( YYASSET_REF(0x0200021C) );
 audio_play_sound( YYASSET_REF(0x0200008A), 0, false );
 {
 var __yy__v3618 = GetWithArray(YYASSET_REF(0x000000C9) );
@@ -952531,7 +953198,7 @@ _inst.gmlactive=0;
 ;};
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );};
 if ( (yyGetBool(yyfless(_inst.gmlvalue,11))) && (yyGetBool(yyfnotequal(_inst.gmldisabled,1)))) {global.gmlselected_card=_inst.gmlvalue;}
  else {global.gmlselected_card=(-1);};
 }
@@ -952668,8 +953335,8 @@ function gml_Object_obj_card_logo_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmlactive,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -953025,7 +953692,7 @@ gml_Script___background_set( _inst , _other , 0, 5, 0 );
 gml_Script___background_set( _inst , _other , 0, 6, 0 );
 gml_Script___background_set( _inst , _other , 0, 7, 0 );
 gml_Script___background_set( _inst , _other , 7, 3, 1 );
-audio_play_sound( YYASSET_REF(0x020001E2), 0, false );
+audio_play_sound( YYASSET_REF(0x02000219), 0, false );
 var ___sw3158___ = global.gmlbg_level; 
 var ___swc3159___ = -1;
 if (yyCompareVal(___sw3158___,"ground",g_GMLMathEpsilon, false)==0) {
@@ -954339,7 +955006,7 @@ if ( yyfequal(_inst.gmlcounter_draw,1)) {_inst.gmlcounter_anim=yyfplus(_inst.gml
 ;
 if ( (yyGetBool(mouse_check_button( 1 ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)))) {{
 if ( yyfgreaterequal(_inst.gmlcounter_anim,11.85)) {{
-audio_play_sound( YYASSET_REF(0x020001DE), 0, false );
+audio_play_sound( YYASSET_REF(0x02000215), 0, false );
 _inst.sprite_index=YYASSET_REF(0x01000AB4);
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
@@ -954365,7 +955032,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=2;
 }
 ;}
  else {if ( (yyGetBool(mouse_check_button_released( 1 ))) && (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000AB3))))) {{
-audio_stop_sound( YYASSET_REF(0x020001DD) );
+audio_stop_sound( YYASSET_REF(0x02000214) );
 _inst.sprite_index=YYASSET_REF(0x01000AB4);
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
@@ -954415,8 +955082,8 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000AB4))) {_inst.SetImageIndexGML( 1 );}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -954443,7 +955110,7 @@ function gml_Object_obj_card_rocket_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlitem_add,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlmove,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000141)).gmlactive,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000104)).image_speed,0))) && (yyGetBool(yyfequal(_inst.gmlready,0)))) {{
-if ( (yyGetBool(yyfequal(_inst.gmlcounter_draw,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001DD) ))))) {audio_play_sound( YYASSET_REF(0x020001DD), 0, false );}
+if ( (yyGetBool(yyfequal(_inst.gmlcounter_draw,0))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000214) ))))) {audio_play_sound( YYASSET_REF(0x02000214), 0, false );}
 ;
 _inst.gmlcounter_draw=1;
 _inst.sprite_index=YYASSET_REF(0x01000AB3);
@@ -955360,8 +956027,8 @@ if ( yyfnotequal(global.gmlapariencia,3)) {return;}
 ;
 if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {{
 if ( yyfequal(_inst.gmlsound,0)) {{
-audio_stop_sound( YYASSET_REF(0x020000FF) );
-audio_play_sound( YYASSET_REF(0x020000FF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000102) );
+audio_play_sound( YYASSET_REF(0x02000102), 0, false );
 _inst.gmlsound=1;
 }
 ;}
@@ -956268,8 +956935,8 @@ function gml_Object_obj_charginchuck_Other_11( _inst, _other )
 audio_stop_sound( gml_Script_scr_snd_stomp( _inst , _other  ) );
 audio_play_sound( gml_Script_scr_snd_stomp( _inst , _other  ), 0, false );
 if ( yyfequal(global.gmlapariencia,2)) {{
-audio_stop_sound( YYASSET_REF(0x020002BE) );
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002F5) );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 }
 ;}
 ;
@@ -959946,8 +960613,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {_inst.sprite_index=YYASSET_REF(0x0100063F);}
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -959955,8 +960622,8 @@ _inst.gmlcrecer_h=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -960637,8 +961304,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {_inst.sprite_index=YYASSET_REF(0x01000640);}
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -960646,8 +961313,8 @@ _inst.gmlcrecer_h=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -963855,13 +964522,13 @@ ___swc3259___ = 3;
 }
 switch( ___swc3259___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x020001F8) );
-audio_play_sound( YYASSET_REF(0x020001F8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022F) );
+audio_play_sound( YYASSET_REF(0x0200022F), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000261) );
-audio_play_sound( YYASSET_REF(0x02000261), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000298) );
+audio_play_sound( YYASSET_REF(0x02000298), 0, false );
 break;
 }
 case 2: {
@@ -963870,8 +964537,8 @@ audio_play_sound( YYASSET_REF(0x02000037), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000101) );
-audio_play_sound( YYASSET_REF(0x02000101), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000104) );
+audio_play_sound( YYASSET_REF(0x02000104), 0, false );
 break;
 }
 }
@@ -963918,13 +964585,13 @@ ___swc3263___ = 3;
 }
 switch( ___swc3263___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x020001F7) );
-audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022E) );
+audio_play_sound( YYASSET_REF(0x0200022E), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000260) );
-audio_play_sound( YYASSET_REF(0x02000260), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000297) );
+audio_play_sound( YYASSET_REF(0x02000297), 0, false );
 break;
 }
 case 2: {
@@ -963933,8 +964600,8 @@ audio_play_sound( YYASSET_REF(0x02000036), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000100) );
-audio_play_sound( YYASSET_REF(0x02000100), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000103) );
+audio_play_sound( YYASSET_REF(0x02000103), 0, false );
 break;
 }
 }
@@ -964498,7 +965165,7 @@ for( var __yy__v4019 in __yy__v4018 ) {
 for( var __yy__v4021=0, __yy__v4022=yyGetReal(gml_Script_mj_cargar( __yy__v4020 , _inst  )); __yy__v4021<__yy__v4022; __yy__v4021++) {{
 if ( yyfequal(__yy__v4020.gmlisswim,1)) {__yy__v4020.vspeed=(-2);}
  else {__yy__v4020.vspeed=(-3);};
-audio_play_sound( YYASSET_REF(0x020002A6), 0, false );
+audio_play_sound( YYASSET_REF(0x020002DD), 0, false );
 __yy__v4020.gmljumpnow=1;
 __yy__v4020.gmlstate=2;
 __yy__v4020.gmlisduck=0;
@@ -965445,7 +966112,7 @@ function gml_Object_obj_clown_fire_Step_1( _inst, _other )
 if ( yyfequal(_inst.gmlcarga,1)) {_inst.gmlanim_fire_charge=yyfplus(_inst.gmlanim_fire_charge,0.15);}
 ;
 if ( (yyGetBool(yyfequal(_inst.gmlinmario,1))) && (yyGetBool(yyfequal(_inst.gmlcarga,0))) && (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar )))) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000106), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200010B), 0, false );}
  else {audio_play_sound( gml_Script_scr_snd_clown_fire_charge( _inst , _other  ), 0, false );};
 _inst.gmlcarga=1;
 }
@@ -965455,7 +966122,7 @@ if ( yyfequal(_inst.gmlinmario,1)) {{
 if ( yyfequal(_inst.gmlcarga,1)) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 if ( yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar ))) {{
-if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000106) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000105) ))))) {audio_play_sound( YYASSET_REF(0x02000105), 1, true );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200010B) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200010A) ))))) {audio_play_sound( YYASSET_REF(0x0200010A), 1, true );}
 ;
 if ( yyfgreater(_inst.gmlfire,120)) {_inst.sprite_index=_inst.gmls_clown_evil;}
  else {{
@@ -965479,8 +966146,8 @@ _inst.gmlcarga=0;
 _inst.gmlaudio_charge=0;
 _inst.sprite_index=_inst.gmls_clown;
 audio_stop_sound( gml_Script_scr_snd_clown_fire_charge( _inst , _other  ) );
-audio_stop_sound( YYASSET_REF(0x02000106) );
-audio_stop_sound( YYASSET_REF(0x02000105) );
+audio_stop_sound( YYASSET_REF(0x0200010B) );
+audio_stop_sound( YYASSET_REF(0x0200010A) );
 if ( yyfgreater(_inst.gmlfire,120)) {{
 if ( yyfequal(global.gmlpowerup,2)) {{
 if ( yyfless(instance_number( YYASSET_REF(0x00000151) ),3)) {{
@@ -965997,8 +966664,8 @@ _inst.gmlrot_angle=0;
 function gml_Object_obj_clown_Destroy_0( _inst, _other )
 {
 _inst.gmlinmario=0;
-audio_stop_sound( YYASSET_REF(0x02000107) );
-audio_stop_sound( YYASSET_REF(0x02000105) );
+audio_stop_sound( YYASSET_REF(0x0200010C) );
+audio_stop_sound( YYASSET_REF(0x0200010A) );
 }
 
 // #####################################################################################################
@@ -966631,7 +967298,7 @@ __yy__v4115.gmlinclown=0;
 ;};
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-85)))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001D7) )))) && (yyGetBool(yyfnotequal(_inst.object_index,YYASSET_REF(0x000000EC)))) && (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar )))) {{
 if ( yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlabajo ))) {{
-audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
+audio_play_sound( YYASSET_REF(0x02000256), 0, false );
 _inst.sprite_index=_inst.gmls_clown_link;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(4)]=30;
@@ -966676,8 +967343,8 @@ if ( yyfless(_inst.y,yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camer
  else {if ( yyfequal(_inst.gmlinenemy,1)) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 if ( (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bottom, _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000001F1), 0, 0 ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).vspeed,0)))) {{
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 _inst.vspeed=(-2);
 }
 ;}
@@ -966765,11 +967432,11 @@ if ( yyfequal(_inst.object_index,YYASSET_REF(0x000000EC))) {{
 _inst.gmlcarga=0;
 _inst.gmlaudio_charge=0;
 audio_stop_sound( gml_Script_scr_snd_clown_fire_charge( _inst , _other  ) );
-audio_stop_sound( YYASSET_REF(0x02000105) );
+audio_stop_sound( YYASSET_REF(0x0200010A) );
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x02000107) );
+audio_stop_sound( YYASSET_REF(0x0200010C) );
 _inst.depth=0;
 if ( yyfnotequal(_inst.sprite_index,_inst.gmls_clown_damage)) {{
 if ( yyfnotequal(_inst.sprite_index,_inst.gmls_clown_eyes)) {_inst.sprite_index=_inst.gmls_clown;}
@@ -966801,8 +967468,8 @@ event_inherited( _inst , _other  );
 function gml_Object_obj_clown_Collision_obj_clown( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,0)) {{
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 if ( yyfequal(_inst.gmlrot,0)) {_inst.gmlrot=1;}
 ;
 _inst.hspeed=lengthdir_x( 3, point_direction( _other.x, _other.y, _inst.x, _inst.y ) );
@@ -966917,8 +967584,8 @@ function gml_Object_obj_clown_Collision_obj_boomboom( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,0)) {{
 if ( yyfequal(_inst.gmlinmario,1)) {{
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 if ( yyfless(yyfplus(__yy_gml_errCheck(_other.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_inst.bbox_right),2))),yyfplus(__yy_gml_errCheck(_inst.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_inst.bbox_right),2))))) {_inst.hspeed=1.5;}
  else {if ( yyfgreater(yyfplus(__yy_gml_errCheck(_other.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_inst.bbox_right),2))),yyfplus(__yy_gml_errCheck(_inst.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_inst.bbox_right),2))))) {_inst.hspeed=(-1.5);}
 ;};
@@ -966977,8 +967644,8 @@ function gml_Object_obj_clown_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( yyfequal(_inst.gmlinenemy,1)) {{
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 _inst.gmlenablecontrol=0;
 if ( yyfnotequal(_inst.sprite_index,_inst.gmls_clown_damage)) {_inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=30;}
@@ -966992,7 +967659,7 @@ _other.gmlinclown=1;
 _inst.gmlinmario=1;
 if ( yyfequal(global.gmlapariencia,3)) {{
 audio_play_sound( YYASSET_REF(0x0200000C), 0, false );
-audio_play_sound( YYASSET_REF(0x02000107), 1, true );
+audio_play_sound( YYASSET_REF(0x0200010C), 1, true );
 }
 ;}
  else {audio_play_sound( YYASSET_REF(0x0200003D), 0, false );};
@@ -967150,8 +967817,8 @@ if ( yyfgreater(_inst.vspeed,0)) {{
 if ( (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x000002D7), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x00000255), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x00000093), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),1), yyfminus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_top),1), YYASSET_REF(0x00000230), 1, 0 ))))) {{
 _inst.vspeed=(-0.5);
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020002CA) );
-audio_play_sound( YYASSET_REF(0x020002CA), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000301) );
+audio_play_sound( YYASSET_REF(0x02000301), 0, false );
 }
 ;}
 ;
@@ -967903,13 +968570,13 @@ audio_play_sound( YYASSET_REF(0x0200003F), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000109) );
-audio_play_sound( YYASSET_REF(0x02000109), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200010F) );
+audio_play_sound( YYASSET_REF(0x0200010F), 0, false );
 break;
 }
 default: {
-audio_stop_sound( YYASSET_REF(0x02000265) );
-audio_play_sound( YYASSET_REF(0x02000265), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200029C) );
+audio_play_sound( YYASSET_REF(0x0200029C), 0, false );
 }
 }
 ;
@@ -968334,7 +969001,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v4166 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v4167 in __yy__v4166 ) {
@@ -970065,13 +970732,13 @@ audio_play_sound( YYASSET_REF(0x0200003F), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000109) );
-audio_play_sound( YYASSET_REF(0x02000109), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200010F) );
+audio_play_sound( YYASSET_REF(0x0200010F), 0, false );
 break;
 }
 default: {
-audio_stop_sound( YYASSET_REF(0x02000265) );
-audio_play_sound( YYASSET_REF(0x02000265), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200029C) );
+audio_play_sound( YYASSET_REF(0x0200029C), 0, false );
 }
 }
 ;
@@ -971228,7 +971895,7 @@ function gml_Object_obj_coinchain_Create_0( _inst, _other )
 _inst.vspeed=(-1);
 _inst.image_speed=0.15;
 _inst.gmlnextdir=90;
-audio_play_sound( YYASSET_REF(0x020002AA), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E1), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(0)]=16;
 _inst.alarm[__yy_gml_array_check_index_set(1)]=16;
@@ -971511,7 +972178,7 @@ function gml_Object_obj_condiciones_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(yyfequal(_inst.image_index,3))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),326)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),337)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),40)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),50))))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 event_user( _inst , _other , 0 );
 }
 ;}
@@ -971817,8 +972484,8 @@ function gml_Object_obj_configurar_controles_reset_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -973471,7 +974138,7 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(global.gmleditor_activity,1))) && (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000109) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x0000012D) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlzoom,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlcont_panel_creator,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000012) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000027) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F0) )))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlmove,0)))) {{
 if ( yyfequal(global.gmlplay_lock,0)) {event_user( _inst , _other , 2 );}
- else {audio_play_sound( YYASSET_REF(0x020002C4), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002FB), 0, false );};
 }
 ;}
 ;
@@ -974037,7 +974704,7 @@ instance_destroy( __yy__v4380  );}
 }
 ;}
 ;
-audio_play_sound( YYASSET_REF(0x020001D2), 0, false );
+audio_play_sound( YYASSET_REF(0x02000209), 0, false );
 if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020000A0), 0, false );}
  else {{
 var ___sw3472___ = global.gmljugador; 
@@ -974076,12 +974743,12 @@ break;
 }
 ;};
 audio_stop_sound( _inst.gmlmusic_editor );
-audio_stop_sound( YYASSET_REF(0x020001FE) );
-audio_stop_sound( YYASSET_REF(0x02000268) );
+audio_stop_sound( YYASSET_REF(0x02000235) );
+audio_stop_sound( YYASSET_REF(0x0200029F) );
 audio_stop_sound( YYASSET_REF(0x02000048) );
-audio_stop_sound( YYASSET_REF(0x0200010F) );
-audio_stop_sound( YYASSET_REF(0x0200010D) );
-audio_stop_sound( YYASSET_REF(0x0200010E) );
+audio_stop_sound( YYASSET_REF(0x02000117) );
+audio_stop_sound( YYASSET_REF(0x02000113) );
+audio_stop_sound( YYASSET_REF(0x02000115) );
 global.gmlpink_coins_total=instance_number( YYASSET_REF(0x00000259) );
 gml_Script_scr_pink_lista( _inst , _other  );
 if ( yyfnotequal(global.gmlpink_coins_total,0)) {{
@@ -974253,7 +974920,7 @@ event_user( __yy__v4410 , _inst , 4 );}
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(5)]=10;
 gml_Script_scr_reset_variables( _inst , _other  );
-audio_play_sound( YYASSET_REF(0x020001D2), 0, false );
+audio_play_sound( YYASSET_REF(0x02000209), 0, false );
 {
 var __yy__v4411 = GetWithArray(YYASSET_REF(0x00000253) );
 for( var __yy__v4412 in __yy__v4411 ) {
@@ -974294,7 +974961,7 @@ __yy__v4422.gmllevelmusic=__yy__v4422.gmllevelmusic_original;
 }
 ;
 audio_stop_sound( YYASSET_REF(0x020000CE) );
-if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlsound_effect,YYASSET_REF(0x02000230))) {{
+if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlsound_effect,YYASSET_REF(0x02000267))) {{
 audio_stop_sound( yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlsound_effect );
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlsound_effect=0;
 }
@@ -974597,8 +975264,8 @@ _inst.gmlapilar=0;
 _inst.gmldirect=1;
 _inst.gmlshake=0;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000116) );
-audio_play_sound( YYASSET_REF(0x02000116), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011F) );
+audio_play_sound( YYASSET_REF(0x0200011F), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(1)]=240;
 }
@@ -974669,8 +975336,8 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=5;
 function gml_Object_obj_crumblebones_Alarm_1( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000115) );
-audio_play_sound( YYASSET_REF(0x02000115), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011E) );
+audio_play_sound( YYASSET_REF(0x0200011E), 0, false );
 _inst.sprite_index=YYASSET_REF(0x0100068D);
 _inst.SetImageIndexGML( 0 );
 _inst.image_speed=0.5;
@@ -974972,8 +975639,8 @@ _inst.gmlapilar=0;
 _inst.gmldirect=1;
 _inst.gmlshake=0;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000116) );
-audio_play_sound( YYASSET_REF(0x02000116), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011F) );
+audio_play_sound( YYASSET_REF(0x0200011F), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(1)]=240;
 }
@@ -975031,8 +975698,8 @@ instance_destroy( _inst  );
 function gml_Object_obj_crumblebony_b_Alarm_1( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000115) );
-audio_play_sound( YYASSET_REF(0x02000115), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011E) );
+audio_play_sound( YYASSET_REF(0x0200011E), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005A8);
 _inst.image_speed=(-0.25);
 return;
@@ -975327,8 +975994,8 @@ _inst.gmlapilar=0;
 _inst.gmldirect=1;
 _inst.gmlshake=0;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000116) );
-audio_play_sound( YYASSET_REF(0x02000116), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011F) );
+audio_play_sound( YYASSET_REF(0x0200011F), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(1)]=240;
 }
@@ -975386,8 +976053,8 @@ instance_destroy( _inst  );
 function gml_Object_obj_crumblebony_Alarm_1( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000115) );
-audio_play_sound( YYASSET_REF(0x02000115), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200011E) );
+audio_play_sound( YYASSET_REF(0x0200011E), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005AE);
 _inst.image_speed=(-0.25);
 return;
@@ -976191,7 +976858,7 @@ if ( yyfless(_inst.gmlanim_right,33)) {_inst.gmlanim_right=yyfplus(_inst.gmlanim
 if ( yyfgreater(_inst.gmlanim_right,0)) {_inst.gmlanim_right=yyfminus(_inst.gmlanim_right,5.5);}
  else {{
 _inst.gmlanim_right=0;
-audio_play_sound( YYASSET_REF(0x020001C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F8), 0, false );
 }
 ;};
 }
@@ -977840,15 +978507,15 @@ audio_stop_sound( gml_Script_scr_snd_starman( _inst , _other  ) );
 audio_stop_sound( gml_Script_scr_music_link( _inst , _other  ) );
 audio_stop_sound( YYASSET_REF(0x020000D9) );
 audio_stop_sound( gml_Script_scr_snd_skid( _inst , _other  ) );
-audio_stop_sound( YYASSET_REF(0x020001D3) );
-audio_stop_sound( YYASSET_REF(0x020001AD) );
+audio_stop_sound( YYASSET_REF(0x0200020A) );
+audio_stop_sound( YYASSET_REF(0x020001E3) );
 audio_stop_sound( YYASSET_REF(0x0200003A) );
-audio_stop_sound( YYASSET_REF(0x02000262) );
-audio_stop_sound( YYASSET_REF(0x02000263) );
+audio_stop_sound( YYASSET_REF(0x02000299) );
+audio_stop_sound( YYASSET_REF(0x0200029A) );
 audio_stop_sound( YYASSET_REF(0x0200003B) );
-audio_stop_sound( YYASSET_REF(0x02000107) );
-audio_stop_sound( YYASSET_REF(0x02000106) );
-audio_stop_sound( YYASSET_REF(0x02000105) );
+audio_stop_sound( YYASSET_REF(0x0200010C) );
+audio_stop_sound( YYASSET_REF(0x0200010B) );
+audio_stop_sound( YYASSET_REF(0x0200010A) );
 if ( (yyGetBool(yyfequal(global.gmlcheckpointroom,(-4)))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlpink_coins_draw,0)))) {{
 {
 var __yy__v4541 = GetWithArray(YYASSET_REF(0x000001D2) );
@@ -981087,8 +981754,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -981288,7 +981955,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v4736 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v4737 in __yy__v4736 ) {
@@ -983085,11 +983752,11 @@ _inst.gmlrot=0;
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlarriba ))) && (yyGetBool(yyfequal(global.gmlkeys,0))) && (yyGetBool(yyfequal(_inst.gmllock,1))) && (yyGetBool(yyfequal(_inst.gmlget,0))) && (yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlinclown,0))) && (yyGetBool(yyfequal(_inst.visible,true))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),10)))) && (yyGetBool(yyfless(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),17)))) && (yyGetBool(yyfgreaterequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.x))) && (yyGetBool(yyflessequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,yyfplus(__yy_gml_errCheck(_inst.x),16))))) {{
 _inst.gmlrot=1;
 if ( yyfequal(global.gmlapariencia,3)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000114) ))) {audio_play_sound( YYASSET_REF(0x02000114), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x0200011D) ))) {audio_play_sound( YYASSET_REF(0x0200011D), 0, false );}
 ;
 }
 ;}
- else {if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+ else {if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;};
 }
 ;}
@@ -983217,11 +983884,11 @@ ___swc3575___ = 3;
 }
 switch( ___swc3575___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x0200026B), 0, false );
+audio_play_sound( YYASSET_REF(0x020002A2), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x0200026B), 0, false );
+audio_play_sound( YYASSET_REF(0x020002A2), 0, false );
 break;
 }
 case 2: {
@@ -983229,7 +983896,7 @@ audio_play_sound( YYASSET_REF(0x0200004F), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x02000113), 0, false );
+audio_play_sound( YYASSET_REF(0x0200011C), 0, false );
 break;
 }
 }
@@ -984327,11 +984994,11 @@ _inst.gmlrot=0;
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlarriba ))) && (yyGetBool(yyfequal(global.gmlkeys,0))) && (yyGetBool(yyfequal(_inst.gmllock,1))) && (yyGetBool(yyfequal(_inst.gmlget,0))) && (yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlinclown,0))) && (yyGetBool(yyfequal(_inst.visible,true))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),10)))) && (yyGetBool(yyfless(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),17)))) && (yyGetBool(yyfgreaterequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.x))) && (yyGetBool(yyflessequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,yyfplus(__yy_gml_errCheck(_inst.x),16))))) {{
 _inst.gmlrot=1;
 if ( yyfequal(global.gmlapariencia,3)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000114) ))) {audio_play_sound( YYASSET_REF(0x02000114), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x0200011D) ))) {audio_play_sound( YYASSET_REF(0x0200011D), 0, false );}
 ;
 }
 ;}
- else {if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+ else {if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;};
 }
 ;}
@@ -984459,11 +985126,11 @@ ___swc3587___ = 3;
 }
 switch( ___swc3587___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x0200026B), 0, false );
+audio_play_sound( YYASSET_REF(0x020002A2), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x0200026B), 0, false );
+audio_play_sound( YYASSET_REF(0x020002A2), 0, false );
 break;
 }
 case 2: {
@@ -984471,7 +985138,7 @@ audio_play_sound( YYASSET_REF(0x0200004F), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x02000113), 0, false );
+audio_play_sound( YYASSET_REF(0x0200011C), 0, false );
 break;
 }
 }
@@ -988757,15 +989424,15 @@ _inst.alarm[__yy_gml_array_check_index_set(2)]=2;
 //     
 function gml_Object_obj_editor_screen_Other_12( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x020001D2), 0, false );
-audio_stop_sound( YYASSET_REF(0x020002B9) );
-audio_stop_sound( YYASSET_REF(0x020002B6) );
-audio_stop_sound( YYASSET_REF(0x020002B7) );
-audio_stop_sound( YYASSET_REF(0x020002B8) );
+audio_play_sound( YYASSET_REF(0x02000209), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002F0) );
+audio_stop_sound( YYASSET_REF(0x020002ED) );
+audio_stop_sound( YYASSET_REF(0x020002EE) );
+audio_stop_sound( YYASSET_REF(0x020002EF) );
 audio_stop_sound( YYASSET_REF(0x020000CE) );
-audio_stop_sound( YYASSET_REF(0x02000224) );
-audio_stop_sound( YYASSET_REF(0x02000223) );
-audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_stop_sound( YYASSET_REF(0x0200025B) );
+audio_stop_sound( YYASSET_REF(0x0200025A) );
+audio_stop_sound( YYASSET_REF(0x02000259) );
 gml_Script_scr_stop_effect_sounds( _inst , _other  );
 audio_play_sound( YYASSET_REF(0x02000024), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030D) ))) {{
@@ -994259,8 +994926,8 @@ return;
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020002C9) );
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000300) );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 _inst.gmlcolour=0;
 _inst.gmlcolor=0;
 _inst.gmlready=0;
@@ -994339,8 +995006,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {var gmlyosh = YYASSET_REF(0x0000033C);}
  else {if ( yyfequal(_inst.gmlcolor,2)) {gmlyosh=YYASSET_REF(0x00000337);}
 ;};};
 gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),1), yyfplus(__yy_gml_errCheck(_inst.y),16), gmlyosh );
-audio_stop_sound( YYASSET_REF(0x020002C9) );
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000300) );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -994604,7 +995271,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v5864 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v5865 in __yy__v5864 ) {
@@ -994664,7 +995331,7 @@ _inst.gmlwings=0;
 function gml_Object_obj_egg_red_res_Other_13( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,2)) {{
-audio_play_sound( YYASSET_REF(0x020001D8), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020F), 0, false );
 {
 var __yy__v5870 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
 for( var __yy__v5871 in __yy__v5870 ) {
@@ -995130,7 +995797,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v5897 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v5898 in __yy__v5897 ) {
@@ -996931,13 +997598,13 @@ ___swc3679___ = 3;
 }
 switch( ___swc3679___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 break;
 }
 case 2: {
@@ -996946,8 +997613,8 @@ audio_play_sound( YYASSET_REF(0x0200005C), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x020000E8) );
-audio_play_sound( YYASSET_REF(0x020000E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EB) );
+audio_play_sound( YYASSET_REF(0x020000EB), 0, false );
 break;
 }
 }
@@ -996973,8 +997640,8 @@ function gml_Object_obj_enemy_dead_castle_Alarm_0( _inst, _other )
 if ( (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000DB1)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000AB6)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000AB7)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000AB9)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000DB0)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100115F)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100115E)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x010012FF)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x010012FC)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000A10)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000A0E)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x010003F2)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100129D)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100023D)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x010001C4)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x010001C0)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100058A)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000EA0)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000B1A)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000EE5)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000EE6)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000B5D)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000B5C)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000B6E)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000EF5)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000269)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000615))))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.image_speed=1;
-audio_stop_sound( YYASSET_REF(0x020000E7) );
-audio_play_sound( YYASSET_REF(0x020000E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EA) );
+audio_play_sound( YYASSET_REF(0x020000EA), 0, false );
 }
 ;}
  else {_inst.image_speed=0.25;};
@@ -997588,8 +998255,8 @@ if ( yyfequal(_inst.gmlswimming,1)) {return;}
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000026F) ))) {_inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(5)]=240;}
  else {{
-audio_stop_sound( YYASSET_REF(0x02000125) );
-audio_play_sound( YYASSET_REF(0x02000125), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013A) );
+audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
 {
 var __yy__v6017 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v6018 in __yy__v6017 ) {
@@ -997945,7 +998612,7 @@ _inst.gmlmytop=YYASSET_REF(0x000001D3);
 ;
 yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=2;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v6043 = GetWithArray(_other.id );
 for( var __yy__v6044 in __yy__v6043 ) {
@@ -998538,13 +999205,13 @@ ___swc3683___ = 3;
 }
 switch( ___swc3683___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 2: {
@@ -998553,8 +999220,8 @@ audio_play_sound( YYASSET_REF(0x02000074), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000125) );
-audio_play_sound( YYASSET_REF(0x02000125), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013A) );
+audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
 break;
 }
 }
@@ -999113,7 +999780,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=2;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v6082 = GetWithArray(_other.id );
 for( var __yy__v6083 in __yy__v6082 ) {
@@ -1001091,8 +1001758,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1001603,8 +1002270,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmldisabled,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1002103,8 +1002770,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1002156,7 +1002823,7 @@ function gml_Object_obj_expand_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000104)).image_speed,0))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000009B) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000032F) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000023D) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000012) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000322) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000324) )))) && (yyGetBool(yyfequal(global.gmlcursor,0))) && (yyGetBool(yyfequal(_inst.gmlcan_press,1)))) {{
-audio_play_sound( YYASSET_REF(0x020001BA), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F1), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).hspeed=0;
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).vspeed=0;
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=2;
@@ -1002290,8 +1002957,8 @@ _inst.image_speed=0.5;
  else {_inst.image_speed=0.45;};};};
 if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {{
 if ( yyfequal(global.gmlpowerup,(-85))) {{
-audio_stop_sound( YYASSET_REF(0x02000216) );
-audio_play_sound( YYASSET_REF(0x02000216), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024D) );
+audio_play_sound( YYASSET_REF(0x0200024D), 0, false );
 }
 ;}
  else {{
@@ -1002490,7 +1003157,7 @@ function gml_Object_obj_explosion_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( (yyGetBool(yyfequal(_other.sprite_index,YYASSET_REF(0x01000C43)))) && (yyGetBool(yyfequal(_inst.gmlready,0))) && (yyGetBool((yyGetBool((yyGetBool(yyfequal(_other.gmldirect,1))) && (yyGetBool(yyfgreater(yyfplus(__yy_gml_errCheck(_inst.x),8),_other.x))))) || (yyGetBool((yyGetBool(yyfequal(_other.gmldirect,(-1)))) && (yyGetBool(yyfless(yyfplus(__yy_gml_errCheck(_inst.x),8),_other.x)))))))) {{
-audio_play_sound( YYASSET_REF(0x02000219), 0, false );
+audio_play_sound( YYASSET_REF(0x02000250), 0, false );
 {
 var __yy__v6276 = GetWithArray(_other.id );
 for( var __yy__v6277 in __yy__v6276 ) {
@@ -1004444,8 +1005111,8 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_firebar_res_Other_15( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 }
 
 // #####################################################################################################
@@ -1005153,8 +1005820,8 @@ _inst.hspeed=0;
 function gml_Object_obj_firebro_Alarm_3( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000128) );
-audio_play_sound( YYASSET_REF(0x02000128), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013D) );
+audio_play_sound( YYASSET_REF(0x0200013D), 0, false );
 }
 ;}
 ;
@@ -1005532,7 +1006199,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v6431 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v6432 in __yy__v6431 ) {
@@ -1005603,7 +1006270,7 @@ _inst.gmlprogresivo=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001D9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000210), 0, false );
 _inst.gmlprogresivo=0;
 {
 var __yy__v6440 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
@@ -1006191,11 +1006858,11 @@ _inst.gmlready2=0;
 _inst.gmlready3=0;
 _inst.gmlapariencia=global.gmlapariencia;
 _inst.gmlcount = __yy_gml_array_check( _inst.gmlcount, 2123069861 );
-_inst.gmlcount[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x020001FC);
-_inst.gmlcount[__yy_gml_array_check_index_set(3)]=YYASSET_REF(0x0200010B);
+_inst.gmlcount[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x02000233);
+_inst.gmlcount[__yy_gml_array_check_index_set(3)]=YYASSET_REF(0x02000111);
 _inst.gmlcount_end = __yy_gml_array_check( _inst.gmlcount_end, 2812254133 );
 _inst.gmlcount_end[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x02000044);
-_inst.gmlcount_end[__yy_gml_array_check_index_set(3)]=YYASSET_REF(0x0200010C);
+_inst.gmlcount_end[__yy_gml_array_check_index_set(3)]=YYASSET_REF(0x02000112);
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x000002C6) ))) {{
 if ( yyfequal(global.gmlapariencia,3)) {_inst.gmlflag=gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),12), yyfplus(__yy_gml_errCheck(_inst.y),9), YYASSET_REF(0x000002C6) );}
  else {_inst.gmlflag=gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),12), yyfplus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x000002C6) );};
@@ -1006394,7 +1007061,7 @@ if ( yyfequal(_inst.gmlapariencia,3)) {audio_play_sound( _inst.gmlcount_end[__yy
  else {if ( (yyGetBool(yyfless(global.gmltimer,1))) && (yyGetBool(yyfequal(_inst.gmlready3,1)))) {{
 _inst.gmlready3=2;
 if ( yyfequal(_inst.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x0200010B) );
+audio_stop_sound( YYASSET_REF(0x02000111) );
 audio_play_sound( _inst.gmlcount_end[__yy_gml_array_check_index(_inst.gmlapariencia, _inst.gmlcount_end)], 0, false );
 }
 ;}
@@ -1007777,7 +1008444,7 @@ __yy__v6597.sprite_index=YYASSET_REF(0x01000ADE);
 ;}
 ;
 if ( (yyGetBool(yyfequal(_inst.gmlready,0))) && (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F4) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F4)).gmlhelice_fly,4))) && (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F4)).vspeed,1))) && (yyGetBool(place_meeting( _inst , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),__yy_gml_errCheck(yyftime(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F4)).vspeed),2.5))), YYASSET_REF(0x000001F4) )))) {{
-audio_play_sound( YYASSET_REF(0x020000F9), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FC), 0, false );
 {
 var __yy__v6598 = GetWithArray(YYASSET_REF(0x000001F4) );
 for( var __yy__v6599 in __yy__v6598 ) {
@@ -1008634,13 +1009301,13 @@ switch( ___swc3751___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01000BE0);
 _inst.gmlsprite_wings=YYASSET_REF(0x01000E4C);
-_inst.gmls_jump_floruga=YYASSET_REF(0x020002AD);
+_inst.gmls_jump_floruga=YYASSET_REF(0x020002E4);
 break;
 }
 case 1: {
 _inst.sprite_index=YYASSET_REF(0x01000F69);
 _inst.gmlsprite_wings=YYASSET_REF(0x01001255);
-_inst.gmls_jump_floruga=YYASSET_REF(0x020002AD);
+_inst.gmls_jump_floruga=YYASSET_REF(0x020002E4);
 break;
 }
 case 2: {
@@ -1010422,7 +1011089,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v6714 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v6715 in __yy__v6714 ) {
@@ -1010494,7 +1011161,7 @@ _inst.gmlprogresivo=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001D9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000210), 0, false );
 _inst.gmlprogresivo=0;
 {
 var __yy__v6723 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
@@ -1011253,13 +1011920,13 @@ ___swc3791___ = 3;
 }
 switch( ___swc3791___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 2: {
@@ -1011268,8 +1011935,8 @@ audio_play_sound( YYASSET_REF(0x02000074), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000125) );
-audio_play_sound( YYASSET_REF(0x02000125), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013A) );
+audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
 break;
 }
 }
@@ -1011556,7 +1012223,7 @@ break;
 }
 case 3: {
 _inst.sprite_index=YYASSET_REF(0x010006C1);
-_inst.gmlgoomba_stomped=YYASSET_REF(0x02000130);
+_inst.gmlgoomba_stomped=YYASSET_REF(0x02000148);
 break;
 }
 case 4: {
@@ -1014791,8 +1015458,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmlpress,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1015592,7 +1016259,7 @@ if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding
 _inst.x=yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x;
 _inst.y=yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),16);
 yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=3;
-audio_play_sound( YYASSET_REF(0x020002AD), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E4), 0, false );
 if ( (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000C23)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000440))))) {gml_Script_instance_create( _inst , _other , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y, YYASSET_REF(0x000001C8) );}
  else {gml_Script_instance_create( _inst , _other , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y, YYASSET_REF(0x000001C7) );};
 {
@@ -1015725,19 +1016392,19 @@ global.gmltimer = (global.gmltimer instanceof Long ? global.gmltimer.subtract(1)
 if ( yyfequal(_inst.gmlready3,0)) {{
 if ( yyfgreater(global.gmltimer,0)) {{
 _inst.gmlready3=1;
-audio_play_sound( YYASSET_REF(0x020001FC), 0, true );
+audio_play_sound( YYASSET_REF(0x02000233), 0, true );
 }
 ;}
  else {{
 _inst.gmlready3=2;
-audio_stop_sound( YYASSET_REF(0x020001FC) );
+audio_stop_sound( YYASSET_REF(0x02000233) );
 }
 ;};
 }
 ;}
  else {if ( (yyGetBool(yyfless(global.gmltimer,1))) && (yyGetBool(yyfequal(_inst.gmlready3,1)))) {{
 _inst.gmlready3=2;
-audio_stop_sound( YYASSET_REF(0x020001FC) );
+audio_stop_sound( YYASSET_REF(0x02000233) );
 }
 ;}
 ;};
@@ -1016009,7 +1016676,7 @@ for( var __yy__v7003=0, __yy__v7004=yyGetReal(gml_Script_mj_cargar( __yy__v7002 
 // 
 function gml_Object_obj_goalcard_Other_12( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x02000267), 0, false );
+audio_play_sound( YYASSET_REF(0x0200029E), 0, false );
 if ( yyfequal(_inst.image_index,3)) {{
 {
 var __yy__v7005 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),16), _inst.y, YYASSET_REF(0x0000029C) ) );
@@ -1017490,7 +1018157,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v7137 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v7138 in __yy__v7137 ) {
@@ -1017870,7 +1018537,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v7164 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v7165 in __yy__v7164 ) {
@@ -1018125,7 +1018792,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v7185 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v7186 in __yy__v7185 ) {
@@ -1018435,7 +1019102,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v7209 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v7210 in __yy__v7209 ) {
@@ -1019029,8 +1019696,8 @@ if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000010F) ))) {_inst.image_angle=
 // 
 function gml_Object_obj_grinder_Collision_obj_clown( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 {
 var __yy__v7233 = GetWithArray(_other.id );
 for( var __yy__v7234 in __yy__v7233 ) {
@@ -1019107,8 +1019774,8 @@ function gml_Object_obj_grinder_Collision_obj_mario( _inst, _other )
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( (yyGetBool(yyfgreater(global.gmlyoshi,0))) && (yyGetBool(yyfless(yyfplus(__yy_gml_errCheck(_other.y),16),yyfminus(__yy_gml_errCheck(_inst.y),12))))) {{
 if ( yyfequal(_inst.gmleffect_helmet,0)) {{
-audio_stop_sound( YYASSET_REF(0x020002AE) );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002E5) );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 {
 var __yy__v7236 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),2), yyfminus(__yy_gml_errCheck(_inst.y),25), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v7237 in __yy__v7236 ) {
@@ -1019903,7 +1020570,7 @@ yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlmove_tuberia=0;
 _inst.gmlpos_cal=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=5;
-audio_stop_sound( YYASSET_REF(0x020001DB) );
+audio_stop_sound( YYASSET_REF(0x02000212) );
 audio_play_sound( YYASSET_REF(0x02000041), 0, false );
 }
 ;}
@@ -1019989,8 +1020656,8 @@ global.gmlselect_resource=YYASSET_REF(0x0000028F);
 // 
 function gml_Object_obj_ground2_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 }
 
 // #####################################################################################################
@@ -1020332,7 +1020999,7 @@ yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlmove_tuberia=0;
 _inst.gmlpos_cal=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=5;
-audio_stop_sound( YYASSET_REF(0x020001DB) );
+audio_stop_sound( YYASSET_REF(0x02000212) );
 audio_play_sound( YYASSET_REF(0x02000041), 0, false );
 }
 ;}
@@ -1020419,8 +1021086,8 @@ global.gmlselect_resource=YYASSET_REF(0x0000028F);
 // 
 function gml_Object_obj_ground3_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 }
 
 // #####################################################################################################
@@ -1020969,8 +1021636,8 @@ instance_destroy( __yy__v7290  );}
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x02000132) );
-audio_play_sound( YYASSET_REF(0x02000132), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200014A) );
+audio_play_sound( YYASSET_REF(0x0200014A), 0, false );
 }
 ;};
 }
@@ -1024143,8 +1024810,8 @@ __yy__v7467.alarm[__yy_gml_array_check_index_set(0)]=1;}
 function gml_Object_obj_hammer_b_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(_other.visible,true))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x0000018A)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x00000062)))) && (yyGetBool(yyfnotequal(_other.gmlhardness,101)))) {{
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v7468 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v7469 in __yy__v7468 ) {
@@ -1024181,8 +1024848,8 @@ event_user( __yy__v7473 , _inst , 0 );}
 // 
 function gml_Object_obj_hammer_Create_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x0200027B) );
-audio_play_sound( YYASSET_REF(0x0200027B), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B2) );
+audio_play_sound( YYASSET_REF(0x020002B2), 0, false );
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
 _inst.gravity=0.15;
@@ -1024272,8 +1024939,8 @@ if ( (yyGetBool(yyfless(_inst.x,yyfminus(__yy_gml_errCheck(camera_get_view_x( vi
 // 
 function gml_Object_obj_hammer_Collision_obj_brohammer( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v7474 = GetWithArray(_other.id );
 for( var __yy__v7475 in __yy__v7474 ) {
@@ -1024296,8 +1024963,8 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_hammer_Collision_obj_enemyparent_held( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v7477 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v7478 in __yy__v7477 ) {
@@ -1024333,8 +1025000,8 @@ event_user( __yy__v7482 , _inst , 0 );}
 function gml_Object_obj_hammer_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(_other.visible,true))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x0000018A)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x00000062)))) && (yyGetBool(yyfnotequal(_other.gmlhardness,101)))) {{
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v7483 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v7484 in __yy__v7483 ) {
@@ -1024399,8 +1025066,8 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_hammer_Collision_obj_bowserjr_shell( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 event_user( _inst , _other , 0 );
 }
 
@@ -1024416,8 +1025083,8 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_hammer_Collision_obj_spike_ball( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000280) );
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B7) );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v7492 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v7493 in __yy__v7492 ) {
@@ -1025068,8 +1025735,8 @@ _inst.gmlthroughsolid=1;
 function gml_Object_obj_hammerbro_Alarm_3( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000134) );
-audio_play_sound( YYASSET_REF(0x02000134), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200014C) );
+audio_play_sound( YYASSET_REF(0x0200014C), 0, false );
 }
 ;}
 ;
@@ -1026927,7 +1027594,7 @@ audio_play_sound( YYASSET_REF(0x02000044), 0, false );
 function gml_Object_obj_hawmask_Alarm_0( _inst, _other )
 {
 _inst.image_speed=0.5;
-audio_play_sound( YYASSET_REF(0x0200024D), 0, false );
+audio_play_sound( YYASSET_REF(0x02000284), 0, false );
 }
 
 // #####################################################################################################
@@ -1027346,7 +1028013,7 @@ for( var __yy__v7601 in __yy__v7600 ) {
  var __yy__v7602 = __yy__v7600[__yy__v7601];
 {
 if ( yyfless(__yy__v7602.gmlhardness,2)) {{
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 {
 var __yy__v7603 = GetWithArray(gml_Script_instance_create( __yy__v7602 , _inst , yyfdivide(__yy_gml_errCheck(round( yyfplus(__yy_gml_errCheck(__yy__v7602.bbox_left),__yy_gml_errCheck(__yy__v7602.bbox_right)) )),2), yyfminus(__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(round( yyfplus(__yy_gml_errCheck(__yy__v7602.bbox_top),__yy_gml_errCheck(__yy__v7602.bbox_bottom)) )),2)),8), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v7604 in __yy__v7603 ) {
@@ -1030574,7 +1031241,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v7738 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v7739 in __yy__v7738 ) {
@@ -1030645,7 +1031312,7 @@ _inst.gmlprogresivo=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001D9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000210), 0, false );
 _inst.gmlprogresivo=0;
 {
 var __yy__v7747 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
@@ -1030985,9 +1031652,9 @@ event_user( __yy__v7764 , _inst , 3 );}
 }
 ;
 audio_stop_sound( YYASSET_REF(0x02000087) );
-audio_stop_sound( YYASSET_REF(0x02000241) );
-audio_stop_sound( YYASSET_REF(0x02000242) );
-audio_stop_sound( YYASSET_REF(0x02000298) );
+audio_stop_sound( YYASSET_REF(0x02000278) );
+audio_stop_sound( YYASSET_REF(0x02000279) );
+audio_stop_sound( YYASSET_REF(0x020002CF) );
 if ( yyfequal(global.gmlpowerup,(-50))) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlmchange=3;}
 ;
 if ( yyfequal(global.gmlpowerup,(-78))) {audio_play_sound( gml_Script_scr_snd_powerup( _inst , _other  ), 0, false );}
@@ -1032118,7 +1032785,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=2;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v7782 = GetWithArray(_other.id );
 for( var __yy__v7783 in __yy__v7782 ) {
@@ -1032876,7 +1033543,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=0;
 }
 ;}
  else {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001A6), YYASSET_REF(0x020001A7), YYASSET_REF(0x020001A6) ), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001D9), YYASSET_REF(0x020001DA), YYASSET_REF(0x020001D9) ), 0, false );}
  else {{
 audio_play_sound( gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
 {
@@ -1033653,8 +1034320,8 @@ _inst.hspeed=0;
 function gml_Object_obj_icebro_Alarm_3( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000184) );
-audio_play_sound( YYASSET_REF(0x02000184), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B3) );
+audio_play_sound( YYASSET_REF(0x020001B3), 0, false );
 }
 ;}
 ;
@@ -1034774,13 +1035441,13 @@ ___swc3947___ = 3;
 }
 switch( ___swc3947___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000278) );
-audio_play_sound( YYASSET_REF(0x02000278), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AF) );
+audio_play_sound( YYASSET_REF(0x020002AF), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000278) );
-audio_play_sound( YYASSET_REF(0x02000278), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AF) );
+audio_play_sound( YYASSET_REF(0x020002AF), 0, false );
 break;
 }
 case 2: {
@@ -1034789,8 +1035456,8 @@ audio_play_sound( YYASSET_REF(0x02000075), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000126) );
-audio_play_sound( YYASSET_REF(0x02000126), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013B) );
+audio_play_sound( YYASSET_REF(0x0200013B), 0, false );
 break;
 }
 }
@@ -1035093,13 +1035760,13 @@ ___swc3951___ = 3;
 }
 switch( ___swc3951___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 2: {
@@ -1035108,8 +1035775,8 @@ audio_play_sound( YYASSET_REF(0x02000074), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000125) );
-audio_play_sound( YYASSET_REF(0x02000125), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013A) );
+audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
 break;
 }
 }
@@ -1035766,12 +1036433,12 @@ var gmltxt_enlace = ( yyGetBool(_inst.gmlmodo_registro) ? _inst.gmltxt_iniciar :
 if ( (yyGetBool(!yyGetBool(_inst.gmlmodo_registro))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),12)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(yyfplus(__yy_gml_errCheck(_inst.x),28),__yy_gml_errCheck(string_width( _inst.gmltxt_guardar )))))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),143)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),155))))) {{
 _inst.gmlguardar_clave=!yyGetBool(_inst.gmlguardar_clave);
 gml_Script_online_guardar_casilla( _inst , _other , _inst.gmlguardar_clave );
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 }
 ;}
  else {if ( (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),14)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(yyfplus(__yy_gml_errCheck(_inst.x),14),__yy_gml_errCheck(string_width( gmltxt_enlace )))))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),170)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),184))))) {event_user( _inst , _other , 2 );}
  else {if ( (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),yyfminus(yyfplus(__yy_gml_errCheck(_inst.x),146),__yy_gml_errCheck(string_width( _inst.gmltxt_terminos )))))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),146)))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),170)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),184))))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 instance_create_depth( 0, 0, (-100), YYASSET_REF(0x00000034) );
 }
 ;}
@@ -1035805,7 +1036472,7 @@ function gml_Object_obj_iname_control2_Other_11( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( _inst.gmlcampo_repetir ))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlcampo_repetir).gmlnew_texto,yyInst(_inst,_other,_inst.gmlcampo_clave).gmlnew_texto)))) {{
 _inst.gmlmensaje=gml_Script_tr( _inst , _other , "Las contraseñas no coinciden", "Passwords do not match", "As senhas não coincidem", "Le password non coincidono", "两次密码不一致" );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
@@ -1035865,7 +1036532,7 @@ __yy__v7955.gmlwrite=0;}
 }
 ;
 _inst.gmlmensaje="";
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 if ( yyGetBool(_inst.gmlmodo_registro)) {{
 yyInst(_inst,_other,_inst.gmlcampo_user).y=yyfplus(__yy_gml_errCheck(_inst.y),80);
 yyInst(_inst,_other,_inst.gmlcampo_clave).y=yyfplus(__yy_gml_errCheck(_inst.y),104);
@@ -1035926,7 +1036593,7 @@ if ( yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000001))) {room_goto
 ;}
  else {{
 _inst.gmlmensaje=gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 }
 ;};
 }
@@ -1036852,7 +1037519,7 @@ sprite_prefetch( YYASSET_REF(0x01000453) );
 // 
 function gml_Object_obj_intro_controller_Alarm_1( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020002A2) );
+audio_stop_sound( YYASSET_REF(0x020002D9) );
 {
 var __yy__v7965 = GetWithArray(YYASSET_REF(0x000001ED) );
 for( var __yy__v7966 in __yy__v7965 ) {
@@ -1036972,7 +1037639,7 @@ __yy__v7982.alarm = __yy_gml_array_check( __yy__v7982.alarm, 4249322832 );
 __yy__v7982.alarm[__yy_gml_array_check_index_set(4)]=220;}
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002A2), 0, false );
+audio_play_sound( YYASSET_REF(0x020002D9), 0, false );
 _inst.gmlready=2;
 }
 ;};
@@ -1038810,8 +1039477,8 @@ function gml_Object_obj_key_appear_Other_11( _inst, _other )
 {
 if ( yyfless(global.gmlkeys,instance_number( YYASSET_REF(0x00000120) ))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200012D), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200027C), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000145), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002B3), 0, false );};
 {
 var __yy__v8035 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_other.x),7), yyfplus(__yy_gml_errCheck(_inst.y),10), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8036 in __yy__v8035 ) {
@@ -1038884,8 +1039551,8 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_key_appear_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x0200027F) );
-audio_play_sound( YYASSET_REF(0x0200027F), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B6) );
+audio_play_sound( YYASSET_REF(0x020002B6), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),8), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=1;
@@ -1039454,8 +1040121,8 @@ function gml_Object_obj_key_Collision_obj_mario( _inst, _other )
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( yyfequal(_inst.gmlready,0)) {{
 if ( yyfless(global.gmlkeys,instance_number( YYASSET_REF(0x00000120) ))) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200012D), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200027C), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000145), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002B3), 0, false );};
 {
 var __yy__v8053 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8054 in __yy__v8053 ) {
@@ -1039529,8 +1040196,8 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_key_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x0200027F) );
-audio_play_sound( YYASSET_REF(0x0200027F), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B6) );
+audio_play_sound( YYASSET_REF(0x020002B6), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),8), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=1;
@@ -1044461,7 +1045128,7 @@ _inst.gmlinvincible=1;
 ;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000002F8), 0, 0 )))) && (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlabajo )))) {{
-audio_play_sound( YYASSET_REF(0x020001E9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000220), 0, false );
 _inst.gmlgran_golpe=1;
 yyInst(_inst,_other,YYASSET_REF(0x000001F1)).vspeed=2;
 }
@@ -1045422,8 +1046089,8 @@ _inst.gmloffsetnext = (_inst.gmloffsetnext instanceof Long ? _inst.gmloffsetnext
 if ( yyfequal(_inst.gmloffsetnext,10)) {{
 _inst.gmloffsetnext=0;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x000001C5)))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),8), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),__yy_gml_errCheck(_inst.vspeed)), YYASSET_REF(0x000001CE), 0, 0 ))))) {{
-audio_stop_sound( YYASSET_REF(0x02000198) );
-audio_play_sound( YYASSET_REF(0x02000199), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001CA) );
+audio_play_sound( YYASSET_REF(0x020001CB), 0, false );
 }
 ;}
  else {if ( yyfequal(_inst.object_index,YYASSET_REF(0x000001C8))) {{
@@ -1045854,7 +1046521,7 @@ __yy__v8317.gmldirect=(-1);
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 var gmlblock = collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000004A), 0, 0 );
 if ( yyGetBool(gmlblock)) {{
 {
@@ -1046306,7 +1046973,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v8343 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v8344 in __yy__v8343 ) {
@@ -1047761,7 +1048428,7 @@ for( var __yy__v8398 in __yy__v8397 ) {
 instance_destroy( __yy__v8399  );}
 }
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x0200014C) ))) {audio_stop_sound( YYASSET_REF(0x0200014C) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000167) ))) {audio_stop_sound( YYASSET_REF(0x02000167) );}
 ;
 }
 
@@ -1048970,7 +1049637,7 @@ _inst.gmlnopause=0;
 _inst.gmlmodo_noche=0;
 _inst.gmlangrysun=0;
 _inst.gmlleveltime=( yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000009)) ? 300 : 0);
-_inst.gmllevelmusic=YYASSET_REF(0x02000230);
+_inst.gmllevelmusic=YYASSET_REF(0x02000267);
 _inst.gmllevelmusic_original=YYASSET_REF(0x020000D1);
 _inst.gmllevelmusic_temp=YYASSET_REF(0x020000CE);
 _inst.gmlmchange=0;
@@ -1049230,7 +1049897,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=2;};
 function gml_Object_obj_levelmanager_Alarm_9( _inst, _other )
 {
 if ( (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyflessequal(abs( yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed ),yyfplus(2.1,__yy_gml_errCheck(abs( yyftime(1,__yy_gml_errCheck(instance_number( YYASSET_REF(0x000001B7) ))) )))))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlskidnow,0))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(yyfnotequal(global.gmlapariencia,3))))) || (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyflessequal(abs( yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed ),yyfplus(1.5,__yy_gml_errCheck(abs( yyftime(1,__yy_gml_errCheck(instance_number( YYASSET_REF(0x000001B7) ))) )))))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlskidnow,0))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstate,2))) && (yyGetBool(yyfequal(global.gmlapariencia,3))))) || (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlstompstyle,1))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlcanfly,1))) && (yyGetBool(yyflessequal(abs( yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed ),yyfplus(2.1,__yy_gml_errCheck(abs( yyftime(1,__yy_gml_errCheck(instance_number( YYASSET_REF(0x000001B7) ))) ))))))))) {{
-audio_stop_sound( YYASSET_REF(0x020001D3) );
+audio_stop_sound( YYASSET_REF(0x0200020A) );
 _inst.gmlpmeter=5;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(7)]=15;
@@ -1049322,7 +1049989,7 @@ if ( yyfequal(_inst.gmlslowdown,3)) {_inst.gmlslowdown=0;}
  else {if ( yyfgreater(_inst.gmlpmeter,0)) {_inst.gmlpmeter = (_inst.gmlpmeter instanceof Long ? _inst.gmlpmeter.subtract(1) : --_inst.gmlpmeter);}
 ;};
 if ( yyfequal(_inst.gmlpmeter,6)) {{
-if ( (yyGetBool(yyfequal(global.gmlapariencia,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) {audio_play_sound( YYASSET_REF(0x020001D3), 1, true );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,1))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) {audio_play_sound( YYASSET_REF(0x0200020A), 1, true );}
 ;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(8)]=300;
@@ -1050079,8 +1050746,8 @@ if ( yyfequal(global.gmlapariencia,3)) {_inst.gmlbanim=yyfplus(_inst.gmlbanim,0.
 if ( yyfequal(global.gmlapariencia,3)) {_inst.gmlbanim2=yyfplus(_inst.gmlbanim2,0.2);}
  else {_inst.gmlbanim2=yyfplus(_inst.gmlbanim2,0.1);};
 _inst.gmlbanim3=yyfplus(_inst.gmlbanim3,0.1);
-if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldash_atack,2))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000213) ))))) {audio_play_sound( YYASSET_REF(0x02000213), 1, true );}
- else {if ( (yyGetBool(audio_is_playing( YYASSET_REF(0x02000213) ))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) || (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldash_atack,2)))))))) {audio_stop_sound( YYASSET_REF(0x02000213) );}
+if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldash_atack,2))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200024A) ))))) {audio_play_sound( YYASSET_REF(0x0200024A), 1, true );}
+ else {if ( (yyGetBool(audio_is_playing( YYASSET_REF(0x0200024A) ))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) || (yyGetBool((yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldash_atack,2)))))))) {audio_stop_sound( YYASSET_REF(0x0200024A) );}
 ;};
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x00000079) ))) && (yyGetBool(!yyGetBool(audio_is_playing( gml_Script_scr_snd_bowserjr_shell( _inst , _other  ) ))))) {audio_play_sound( gml_Script_scr_snd_bowserjr_shell( _inst , _other  ), 1, true );}
  else {if ( (yyGetBool(audio_is_playing( gml_Script_scr_snd_bowserjr_shell( _inst , _other  ) ))) && (yyGetBool((yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000079) )))) || (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))))))) {audio_stop_sound( gml_Script_scr_snd_bowserjr_shell( _inst , _other  ) );}
@@ -1050110,7 +1050777,7 @@ if ( yyfequal(global.gmlkey_br,0)) {global.gmlkey_br=1;}
 }
 ;}
 ;
-if ( (yyGetBool(yyfless(_inst.gmlpmeter,6))) || (yyGetBool(yyfequal(_inst.gmleditor,1))) || (yyGetBool(instance_exists( YYASSET_REF(0x00000268) )))) {audio_stop_sound( YYASSET_REF(0x020001D3) );}
+if ( (yyGetBool(yyfless(_inst.gmlpmeter,6))) || (yyGetBool(yyfequal(_inst.gmleditor,1))) || (yyGetBool(instance_exists( YYASSET_REF(0x00000268) )))) {audio_stop_sound( YYASSET_REF(0x0200020A) );}
 ;
 event_user( _inst , _other , 6 );
 if ( (yyGetBool(global.gmlmj_activo)) && (yyGetBool(yyfequal(_inst.gmlfollow,YYASSET_REF(0x000001F1)))) && (yyGetBool(instance_exists( YYASSET_REF(0x0000014D) )))) {_inst.gmlfollow=instance_find( YYASSET_REF(0x0000014D), 0 );}
@@ -1050579,7 +1051246,7 @@ global.gmlbonus_music=0;
 }
 ;}
  else {if ( yyfequal(global.gmlbonus_music,1)) {{
-if ( (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x020000CE)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000224)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000223)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000222)))) && (yyGetBool(yyfequal(global.gmlboss_music,0)))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic;}
+if ( (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x020000CE)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025B)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025A)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000259)))) && (yyGetBool(yyfequal(global.gmlboss_music,0)))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic;}
  else {_inst.gmllevelmusic_temp=_inst.gmllevelmusic_original;};
 audio_stop_sound( _inst.gmllevelmusic );
 var ___sw4212___ = global.gmlapariencia; 
@@ -1050598,20 +1051265,20 @@ ___swc4213___ = 3;
 }
 switch( ___swc4213___ ) {
 case 0: {
-if ( yyfequal(global.gmlpowerup,(-85))) {_inst.gmllevelmusic=YYASSET_REF(0x020001F2);}
- else {_inst.gmllevelmusic=YYASSET_REF(0x020001F3);};
+if ( yyfequal(global.gmlpowerup,(-85))) {_inst.gmllevelmusic=YYASSET_REF(0x02000229);}
+ else {_inst.gmllevelmusic=YYASSET_REF(0x0200022A);};
 break;
 }
 case 1: {
-_inst.gmllevelmusic=YYASSET_REF(0x02000258);
+_inst.gmllevelmusic=YYASSET_REF(0x0200028F);
 break;
 }
 case 2: {
-_inst.gmllevelmusic=YYASSET_REF(0x020002A3);
+_inst.gmllevelmusic=YYASSET_REF(0x020002DA);
 break;
 }
 case 3: {
-_inst.gmllevelmusic=YYASSET_REF(0x020000E0);
+_inst.gmllevelmusic=YYASSET_REF(0x020000E1);
 break;
 }
 }
@@ -1050663,7 +1051330,7 @@ global.gmlboss_music=0;
 }
 ;}
  else {if ( yyfequal(global.gmlboss_music,1)) {{
-if ( (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x020000CE)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000224)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000223)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000222)))) && (yyGetBool(yyfequal(global.gmlbonus_music,0)))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic;}
+if ( (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x020000CE)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025B)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025A)))) && (yyGetBool(yyfnotequal(_inst.gmllevelmusic,YYASSET_REF(0x02000259)))) && (yyGetBool(yyfequal(global.gmlbonus_music,0)))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic;}
  else {_inst.gmllevelmusic_temp=_inst.gmllevelmusic_original;};
 audio_stop_sound( _inst.gmllevelmusic );
 var ___sw4216___ = global.gmlapariencia; 
@@ -1050682,20 +1051349,20 @@ ___swc4217___ = 3;
 }
 switch( ___swc4217___ ) {
 case 0: {
-if ( yyfequal(global.gmlpowerup,(-85))) {_inst.gmllevelmusic=YYASSET_REF(0x020001F4);}
- else {_inst.gmllevelmusic=YYASSET_REF(0x020001F5);};
+if ( yyfequal(global.gmlpowerup,(-85))) {_inst.gmllevelmusic=YYASSET_REF(0x0200022B);}
+ else {_inst.gmllevelmusic=YYASSET_REF(0x0200022C);};
 break;
 }
 case 1: {
-_inst.gmllevelmusic=YYASSET_REF(0x02000259);
+_inst.gmllevelmusic=YYASSET_REF(0x02000290);
 break;
 }
 case 2: {
-_inst.gmllevelmusic=YYASSET_REF(0x020002A4);
+_inst.gmllevelmusic=YYASSET_REF(0x020002DB);
 break;
 }
 case 3: {
-_inst.gmllevelmusic=YYASSET_REF(0x020000E5);
+_inst.gmllevelmusic=YYASSET_REF(0x020000E7);
 break;
 }
 }
@@ -1050753,7 +1051420,7 @@ switch( ___swc4219___ ) {
 case 0: {
 if ( (yyGetBool(yyfgreater(global.gmlbonus_music,0))) || (yyGetBool(yyfgreater(global.gmlboss_music,0))) || (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x020000D9))))) {_inst.gmllevelmusic_temp=YYASSET_REF(0x020000CE);}
  else {{
-if ( (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x02000224)))) || (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x02000223)))) || (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x02000222))))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic_original;}
+if ( (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025B)))) || (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x0200025A)))) || (yyGetBool(yyfequal(_inst.gmllevelmusic,YYASSET_REF(0x02000259))))) {_inst.gmllevelmusic_temp=_inst.gmllevelmusic_original;}
  else {_inst.gmllevelmusic_temp=_inst.gmllevelmusic;};
 audio_stop_sound( _inst.gmllevelmusic );
 _inst.gmllevelmusic=YYASSET_REF(0x020000CE);
@@ -1051630,7 +1052297,7 @@ audio_stop_sound( YYASSET_REF(0x020000D9) );
 audio_stop_sound( gml_Script_scr_music_link( _inst , _other  ) );
 }
 ;}
- else {if ( yyfnotequal(_inst.gmlpswitch_music,YYASSET_REF(0x02000230))) {audio_sound_set_track_position( _inst.gmlpswitch_music, 0 );}
+ else {if ( yyfnotequal(_inst.gmlpswitch_music,YYASSET_REF(0x02000267))) {audio_sound_set_track_position( _inst.gmlpswitch_music, 0 );}
 ;};
 }
 
@@ -1051704,7 +1052371,7 @@ function gml_Object_obj_levelmanager_Other_5( _inst, _other )
 {
 if ( yyfequal(_inst.gmlswitchon,1)) {global.gmlpswitch=_inst.alarm[__yy_gml_array_check_index(10, _inst.alarm)];}
 ;
-audio_stop_sound( YYASSET_REF(0x020001D3) );
+audio_stop_sound( YYASSET_REF(0x0200020A) );
 audio_stop_sound( gml_Script_scr_snd_soplete( _inst , _other  ) );
 {
 var __yy__v8476 = GetWithArray(YYASSET_REF(0x00000286) );
@@ -1051723,13 +1052390,13 @@ instance_destroy( __yy__v8481  );}
 }
 ;
 audio_stop_sound( YYASSET_REF(0x02000003) );
-audio_stop_sound( YYASSET_REF(0x020001FD) );
-audio_stop_sound( YYASSET_REF(0x02000267) );
-audio_stop_sound( YYASSET_REF(0x02000266) );
+audio_stop_sound( YYASSET_REF(0x02000234) );
+audio_stop_sound( YYASSET_REF(0x0200029E) );
+audio_stop_sound( YYASSET_REF(0x0200029D) );
 audio_stop_sound( YYASSET_REF(0x02000005) );
 audio_stop_sound( YYASSET_REF(0x02000004) );
-audio_stop_sound( YYASSET_REF(0x02000104) );
-audio_stop_sound( YYASSET_REF(0x02000103) );
+audio_stop_sound( YYASSET_REF(0x02000108) );
+audio_stop_sound( YYASSET_REF(0x02000106) );
 audio_stop_sound( gml_Script_scr_snd_switchsong( _inst , _other  ) );
 audio_stop_sound( gml_Script_scr_snd_starman( _inst , _other  ) );
 audio_stop_sound( YYASSET_REF(0x020000D9) );
@@ -1052960,8 +1053627,8 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {yyInst(_inst,_other
 // 
 function gml_Object_obj_link_arrow_anim_Destroy_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000212) );
-audio_play_sound( YYASSET_REF(0x02000212), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000249) );
+audio_play_sound( YYASSET_REF(0x02000249), 0, false );
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 {
 var __yy__v8649 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
@@ -1053080,8 +1053747,8 @@ shader_reset(  );
 // 
 function gml_Object_obj_link_arrow_Create_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000218) );
-audio_play_sound( YYASSET_REF(0x02000218), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024F) );
+audio_play_sound( YYASSET_REF(0x0200024F), 0, false );
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
 _inst.gmlspd=6.5;
@@ -1053667,8 +1054334,8 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_link_arrow_Other_11( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000219) );
-audio_play_sound( YYASSET_REF(0x02000219), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000250) );
+audio_play_sound( YYASSET_REF(0x02000250), 0, false );
 {
 var __yy__v8681 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8682 in __yy__v8681 ) {
@@ -1053693,8 +1054360,8 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_link_arrow_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000219) );
-audio_play_sound( YYASSET_REF(0x02000219), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000250) );
+audio_play_sound( YYASSET_REF(0x02000250), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=_inst.sprite_index;
@@ -1053724,7 +1054391,7 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, round( _inst.x )
 // 
 function gml_Object_obj_link_atack_Create_0( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
+audio_play_sound( YYASSET_REF(0x02000255), 0, false );
 _inst.image_speed=0.5;
 _inst.gmlready=0;
 _inst.gmlready_boss=0;
@@ -1053878,8 +1054545,8 @@ _inst.gmlready=1;
 function gml_Object_obj_link_atack_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfless(_other.gmlhardness,99))) && (yyGetBool(yyfgreaterequal(_other.vspeed,0)))) {{
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 if ( (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000001C4)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000001C2)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000001BE)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000001C0)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000000B8)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000000B6)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000002D1)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x000002AF))))) {{
 {
 var __yy__v8687 = GetWithArray(_other.id );
@@ -1054841,7 +1055508,7 @@ while ( yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml
 // 
 function gml_Object_obj_link_bomb_Other_12( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
+audio_play_sound( YYASSET_REF(0x02000256), 0, false );
 {
 var __yy__v8737 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
 for( var __yy__v8738 in __yy__v8737 ) {
@@ -1055051,8 +1055718,8 @@ _inst.gmlready=1;
 function gml_Object_obj_link_dash_atack_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfless(_other.gmlhardness,99))) && (yyGetBool(yyfequal(_other.visible,true)))) {{
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 if ( (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000052)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000050))))) {{
 {
 var __yy__v8745 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_other.x),8), _other.y, YYASSET_REF(0x0000004E) ) );
@@ -1055283,7 +1055950,7 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 var gmloneway_left = collision_rectangle( _inst , _inst.bbox_right, _inst.bbox_top, yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), _inst.bbox_bottom, YYASSET_REF(0x00000231), 0, 0 );
 var gmloneway_right = collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), _inst.bbox_top, _inst.bbox_left, _inst.bbox_bottom, YYASSET_REF(0x00000232), 0, 0 );
 if ( (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,0))) && (yyGetBool((yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_right),4), _inst.bbox_top, yyfminus(__yy_gml_errCheck(_inst.bbox_right),3), _inst.bbox_bottom, YYASSET_REF(0x000002D7), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_right),4), _inst.bbox_top, yyfminus(__yy_gml_errCheck(_inst.bbox_right),3), _inst.bbox_bottom, YYASSET_REF(0x00000255), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_right),4), _inst.bbox_top, yyfminus(__yy_gml_errCheck(_inst.bbox_right),3), _inst.bbox_bottom, YYASSET_REF(0x00000093), 0, 0 ))) || (yyGetBool((yyGetBool(gmloneway_left)) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmloneway_left).object_index,YYASSET_REF(0x000002B3))))))))) {{
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 {
 var __yy__v8780 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
 for( var __yy__v8781 in __yy__v8780 ) {
@@ -1055301,7 +1055968,7 @@ __yy__v8782.gmldash_cont=0;
 }
 ;}
  else {if ( (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,0))) && (yyGetBool((yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),3), _inst.bbox_top, yyfplus(__yy_gml_errCheck(_inst.bbox_left),4), _inst.bbox_bottom, YYASSET_REF(0x000002D7), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),3), _inst.bbox_top, yyfplus(__yy_gml_errCheck(_inst.bbox_left),4), _inst.bbox_bottom, YYASSET_REF(0x00000255), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),3), _inst.bbox_top, yyfplus(__yy_gml_errCheck(_inst.bbox_left),4), _inst.bbox_bottom, YYASSET_REF(0x00000093), 0, 0 ))) || (yyGetBool((yyGetBool(gmloneway_right)) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmloneway_right).object_index,YYASSET_REF(0x000002B4))))))))) {{
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 {
 var __yy__v8785 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
 for( var __yy__v8786 in __yy__v8785 ) {
@@ -1055546,8 +1056213,8 @@ __yy__v8798.gmldown_cont=0;
 function gml_Object_obj_link_down_atack_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool((yyGetBool(yyfless(_other.gmlhardness,99))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x0000001F)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000031)))))) && (yyGetBool(yyfequal(_other.visible,true)))) {{
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 if ( (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000052)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000050))))) {{
 {
 var __yy__v8801 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_other.x),8), _other.y, YYASSET_REF(0x0000004E) ) );
@@ -1055606,8 +1056273,8 @@ event_user( __yy__v8809 , _inst , 0 );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000309)))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x00000196))))) {{
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 {
 var __yy__v8813 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),34), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8814 in __yy__v8813 ) {
@@ -1055689,8 +1056356,8 @@ event_user( __yy__v8823 , _inst , 6 );
 function gml_Object_obj_link_down_atack_Collision_obj_grinder( _inst, _other )
 {
 if ( yyfgreater(yyfminus(__yy_gml_errCheck(_other.y),16),yyfplus(__yy_gml_errCheck(_inst.y),32))) {{
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 {
 var __yy__v8824 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),34), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8825 in __yy__v8824 ) {
@@ -1055736,8 +1056403,8 @@ __yy__v8829.gmldown_cont=0;
 // 
 function gml_Object_obj_link_down_atack_Collision_obj_spike_ball( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000214) );
-audio_play_sound( YYASSET_REF(0x02000214), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024B) );
+audio_play_sound( YYASSET_REF(0x0200024B), 0, false );
 {
 var __yy__v8832 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),34), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v8833 in __yy__v8832 ) {
@@ -1055781,8 +1056448,8 @@ function gml_Object_obj_link_down_atack_Other_10( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).vspeed,1))) && (yyGetBool(yyfequal(_inst.gmltime,0)))) {{
 if ( (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000002DA), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x00000255), 0, 0 )))) {{
-audio_stop_sound( YYASSET_REF(0x0200029F) );
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002D6) );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 _inst.gmltime=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(0)]=10;
@@ -1055851,7 +1056518,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v8840 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v8841 in __yy__v8840 ) {
@@ -1056210,15 +1056877,15 @@ __yy__v8854.visible=false;
 }
 ;
 audio_stop_sound( YYASSET_REF(0x02000087) );
-audio_stop_sound( YYASSET_REF(0x02000241) );
-audio_stop_sound( YYASSET_REF(0x02000242) );
-audio_stop_sound( YYASSET_REF(0x02000298) );
-audio_stop_sound( YYASSET_REF(0x02000240) );
+audio_stop_sound( YYASSET_REF(0x02000278) );
+audio_stop_sound( YYASSET_REF(0x02000279) );
+audio_stop_sound( YYASSET_REF(0x020002CF) );
+audio_stop_sound( YYASSET_REF(0x02000277) );
 if ( yyfequal(global.gmlpowerup,(-50))) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlmchange=3;}
 ;
-if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x02000217), 0, false );}
+if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x0200024E), 0, false );}
  else {{
-audio_play_sound( YYASSET_REF(0x02000240), 0, false );
+audio_play_sound( YYASSET_REF(0x02000277), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlmchange=4;
 global.gmlef_repeat=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
@@ -1057279,11 +1057946,11 @@ break;
 ;
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic_original=yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic;
 if ( yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000002))) {{
-if ( yyfequal(g_pBuiltIn.get_current_month(),12)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002BA);}
- else {if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002B7);}
- else {if ( yyfequal(global.gmlapariencia,3)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002B6);}
- else {if ( yyfequal(global.gmlapariencia,2)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002B8);}
- else {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002B9);};};};};
+if ( yyfequal(g_pBuiltIn.get_current_month(),12)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002F1);}
+ else {if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002EE);}
+ else {if ( yyfequal(global.gmlapariencia,3)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002ED);}
+ else {if ( yyfequal(global.gmlapariencia,2)) {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002EF);}
+ else {yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmllevelmusic=YYASSET_REF(0x020002F0);};};};};
 }
 ;}
 ;
@@ -1061056,8 +1061723,8 @@ var gmlantes = _inst.gmlhover;
 var gml_bloq = (yyGetBool(yyfequal(_inst.gmlmodo,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x00000177) ))) && (yyGetBool(!yyGetBool(gml_Script_autor_es_propio( _inst , _other , yyInst(_inst,_other,YYASSET_REF(0x00000177)).gmluser ))));
 _inst.gmlhover=(yyGetBool(!yyGetBool(gml_bloq))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000197)).gmlactive,1))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_x(),_inst.x))) && (yyGetBool(yyfgreaterequal(g_pBuiltIn.get_mouse_y(),_inst.y))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),109)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),21))));
 if ( (yyGetBool(_inst.gmlhover)) && (yyGetBool(!yyGetBool(gmlantes)))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1061136,7 +1061803,7 @@ gml_Script_scr_toast( _inst , _other , 0, yyfplus(__yy_gml_errCheck(gml_Script_t
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -1062062,12 +1062729,12 @@ _inst.gmlfundido=__yy_method( _inst, gml_Script_anon_40_8311_40_gml_Object_obj_o
 _inst.gmlbarra=__yy_method( _inst, gml_Script_anon_40_8572_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlanim_hover=0;
 _inst.gmlesquinas=__yy_method( _inst, gml_Script_anon_40_9130_40_gml_Object_obj_online_mundo_Create_0);
-audio_stop_sound( YYASSET_REF(0x020002B9) );
-audio_stop_sound( YYASSET_REF(0x020002B6) );
-audio_stop_sound( YYASSET_REF(0x020002B7) );
-audio_stop_sound( YYASSET_REF(0x020002B8) );
-audio_stop_sound( YYASSET_REF(0x020002BA) );
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002AF) ))) {audio_play_sound( YYASSET_REF(0x020002AF), 99, true );}
+audio_stop_sound( YYASSET_REF(0x020002F0) );
+audio_stop_sound( YYASSET_REF(0x020002ED) );
+audio_stop_sound( YYASSET_REF(0x020002EE) );
+audio_stop_sound( YYASSET_REF(0x020002EF) );
+audio_stop_sound( YYASSET_REF(0x020002F1) );
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002E6) ))) {audio_play_sound( YYASSET_REF(0x020002E6), 99, true );}
 ;
 var gml_cual = yyInst(_inst,_other,_inst.gmltxt).gmlcualquiera;
 var gml_temas = (__yy_gml_array_create([gml_cual]));
@@ -1062097,7 +1062764,7 @@ _inst.gmlform_scroll_max=155;
 if ( (yyGetBool(global.gmlsf_activo)) || (yyGetBool((yyGetBool(variable_global_exists( "sf_abrir" ))) && (yyGetBool(global.gmlsf_abrir))))) {{
 global.gmlsf_abrir=0;
 _inst.gmlpantalla="sinfin";
-audio_stop_sound( YYASSET_REF(0x020002AF) );
+audio_stop_sound( YYASSET_REF(0x020002E6) );
 instance_create_depth( 0, 0, yyfminus(__yy_gml_errCheck(_inst.depth),1), YYASSET_REF(0x00000036) );
 }
 ;}
@@ -1062957,16 +1063624,16 @@ audio_play_sound( YYASSET_REF(0x02000008), 0, false );
 ;}
  else {if ( (yyGetBool(yyfgreaterequal(gml_kb,0))) && (yyGetBool(yyfequal(gml_tq,gml_kb))) && (yyGetBool(yyfnotequal(gml_tdir,0)))) {{
 yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_kb, _inst.gmlmj_slots)]).gmlpj=__yyg_call_method(_inst.gmlmj_pj_libre)( _inst , _other , yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_kb, _inst.gmlmj_slots)]).gmlpj),__yy_gml_errCheck(gml_tdir)),4)),4), gml_tdir, gml_kb );
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
  else {if ( yyfgreaterequal(gml_kb,0)) {{
 var gml_hk = ( yyfnotequal(_inst.gmlfoco,"") ? 0 : yyfminus((yyGetBool(keyboard_check_pressed( 39 ))) || (yyGetBool(keyboard_check_pressed( global.gmlderecha ))),(yyGetBool(keyboard_check_pressed( 37 ))) || (yyGetBool(keyboard_check_pressed( global.gmlizquierda )))));
 if ( yyfnotequal(gml_hk,0)) {{
 yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_kb, _inst.gmlmj_slots)]).gmlpj=__yyg_call_method(_inst.gmlmj_pj_libre)( _inst , _other , yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_kb, _inst.gmlmj_slots)]).gmlpj),__yy_gml_errCheck(gml_hk)),4)),4), gml_hk, gml_kb );
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1063017,8 +1063684,8 @@ _inst.gmlmj_ejes[__yy_gml_array_check_index_set(gmlg)]=gml_est;
 ;
 if ( yyfnotequal(gml_h,0)) {{
 yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_k, _inst.gmlmj_slots)]).gmlpj=__yyg_call_method(_inst.gmlmj_pj_libre)( _inst , _other , yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gml_k, _inst.gmlmj_slots)]).gmlpj),__yy_gml_errCheck(gml_h)),4)),4), gml_h, gml_k );
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064007,8 +1064674,8 @@ _inst.gmlreq_datos=gml_Script_online_request( _inst , _other , "GET", yyfplus(yy
 ;}
 ;
 if ( yyfnotequal(global.gmlmp_error,"")) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, __yyg_call_method(_inst.gmlred_error_txt)( _inst , _other , global.gmlmp_error ) );
 global.gmlmp_error="";
 if ( (yyGetBool(is_undefined( global.gmlmp_sala ))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlpantalla,"red_sala"))) || (yyGetBool(yyfequal(_inst.gmlpantalla,"red_busca")))))) {_inst.gmlpantalla="red";}
@@ -1064143,8 +1064810,8 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 ;}
 ;
 if ( (yyGetBool(yyfnotequal(gml_hh,_inst.gmlhub_hover))) && (yyGetBool(yyfnotequal(gml_hh,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064212,8 +1064879,8 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
  else {if ( (yyGetBool(yyfgreaterequal(gml_nj,2))) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, _inst.gmlmj_start_x, _inst.gmlmj_start_y, 44, 16 )))) {gml_hh="start";}
 ;};
 if ( (yyGetBool(yyfnotequal(gml_hh,_inst.gmlmj_hover))) && (yyGetBool(yyfnotequal(gml_hh,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064298,13 +1064965,13 @@ return;
 ;
 var gmlt = 0 ; for (; yyfless(gmlt,2) ; gmlt = (gmlt instanceof Long ? gmlt.add(1) : ++gmlt)) {if ( (yyGetBool(yyfnotequal(_inst.gmlmj_tab,gmlt))) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, yyfplus(72,__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gmlt),124))), 31, 118, 18 )))) {{
 if ( yyGetBool(_inst.gmlmj_red_niv)) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
 ;
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 _inst.gmlmj_tab=gmlt;
 _inst.gmlmj_scroll=0;
 if ( yyfequal(gmlt,0)) {__yyg_call_method(_inst.gmlmj_pedir_mundo)( _inst , _other  );}
@@ -1064330,8 +1064997,8 @@ var gml_jug = (__yy_gml_array_create([]));
 var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyfgreaterequal(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,0)) {array_push( gml_jug, __yy_gml_object_create( _inst, (global.gml___struct___53 = __yy_method( _inst, gml_Script____struct___53_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpj) );}
 };
 if ( yyfless(array_length( gml_jug ),2)) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
@@ -1064382,8 +1065049,8 @@ gml_accion=gml_bs[__yy_gml_array_check_index(gmli, gml_bs)][__yy_gml_array_check
 ;}
 };
 if ( (yyGetBool(yyfnotequal(gml_hh,_inst.gmlmj_hover))) && (yyGetBool(yyfnotequal(gml_hh,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064478,8 +1065145,8 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 var gmli = 0 ; for (; yyfless(gmli,min( 6, array_length( gml_l ) )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 14, yyfplus(50,__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gmli),23))), 220, 20 ))) {gml_hh=yyfplus("s",__yy_gml_errCheck(string( gmli )));}
 };
 if ( (yyGetBool(yyfnotequal(gml_hh,_inst.gmlmj_hover))) && (yyGetBool(yyfnotequal(gml_hh,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064509,8 +1065176,8 @@ return;
 ;
 if ( yyGetBool(gml_unir)) {{
 if ( yyfnotequal(string_length( _inst.gmlred_codigo ),4)) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
@@ -1064574,8 +1065241,8 @@ if ( (yyGetBool(yyfgreater(_inst.gmlred_cuenta_t,0))) && (yyGetBool(yyfgreatereq
  else {if ( yyGetBool(gml_quieto)) {{
 var gml_hj = (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 337, 170, 44, 16 ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000012B) ))));
 if ( (yyGetBool(gml_hj)) && (yyGetBool(yyfnotequal(_inst.gmlmj_hover,"jugar")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064649,8 +1065316,8 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 if ( yyfnotequal(gml_h,0)) {{
 global.gmljugador=yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(global.gmljugador),__yy_gml_errCheck(sign( gml_h ))),4)),4);
 gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___63 = __yy_method( _inst, gml_Script____struct___63_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador) );
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064662,8 +1065329,8 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
  else {if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 266, 186, 112, 22 ))) {gml_hh="elegir";}
 ;};};
 if ( (yyGetBool(yyfnotequal(gml_hh,_inst.gmlmj_hover))) && (yyGetBool(yyfnotequal(gml_hh,"")))) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1064691,8 +1065358,8 @@ var gml_n = 0;
 var gmlk = 0 ; for (; yyfless(gmlk,array_length( yyInst(_inst,_other,gml_s).gmljugadores )) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyGetBool(is_struct( yyInst(_inst,_other,gml_s).gmljugadores[__yy_gml_array_check_index(gmlk, yyInst(_inst,_other,gml_s).gmljugadores)] ))) {gml_n = (gml_n instanceof Long ? gml_n.add(1) : ++gml_n);}
 };
 if ( yyfless(gml_n,2)) {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, yyInst(_inst,_other,_inst.gmlrt).gmlfaltan );
 return;
 }
@@ -1064741,7 +1065408,7 @@ return;
 ;}
 ;
 var gml_t = 0 ; for (; yyfless(gml_t,2) ; gml_t = (gml_t instanceof Long ? gml_t.add(1) : ++gml_t)) {if ( (yyGetBool(yyfnotequal(_inst.gmlclasif_tab,gml_t))) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, yyftime(__yy_gml_errCheck(gml_t),193), 30, 191, 18 )))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 _inst.gmlclasif_tab=gml_t;
 __yyg_call_method(_inst.gmlpedir_clasif)( _inst , _other  );
 return;
@@ -1064749,7 +1065416,7 @@ return;
 ;}
 };
 if ( (yyGetBool(yyfequal(_inst.gmlclasif_tab,1))) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 0, 93, 29, 35 )))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 _inst.gmldificultad=yyfmod(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.gmldificultad),1)),4);
 __yyg_call_method(_inst.gmlpedir_clasif)( _inst , _other  );
 return;
@@ -1064839,7 +1065506,7 @@ return;
 ;}
 ;
 if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 4, 5, 20, 20 ))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 if ( yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {__yyg_call_method(_inst.gmlcambiar_pestana)( _inst , _other , 5 );}
 ;
 return;
@@ -1064882,7 +1065549,7 @@ return;
 ;}
 ;
 if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 0, 136, 29, 34 ))) {{
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 _inst.gmlfoco="";
 if ( yyfequal(_inst.gmlpantalla,"busqueda")) {{
 _inst.gmlpagina=0;
@@ -1064949,7 +1065616,7 @@ if ( yyfnotequal(gmld,0)) {{
 var gmlnuevo = clamp( yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,gmlfl).gmlvalor),__yy_gml_errCheck(gmld)), 0, yyfminus(__yy_gml_errCheck(array_length( yyInst(_inst,_other,gmlfl).gmlopciones )),1) );
 if ( yyfnotequal(gmlnuevo,yyInst(_inst,_other,gmlfl).gmlvalor)) {{
 yyInst(_inst,_other,gmlfl).gmlvalor=gmlnuevo;
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 }
 ;}
 ;
@@ -1064966,7 +1065633,7 @@ var gmlpos = array_get_index( _inst.gmletiquetas_sel, gmle );
 if ( yyfgreaterequal(gmlpos,0)) {array_delete( _inst.gmletiquetas_sel, gmlpos, 1 );}
  else {if ( yyfless(array_length( _inst.gmletiquetas_sel ),2)) {array_push( _inst.gmletiquetas_sel, gmle );}
  else {return;};};
-audio_play_sound( YYASSET_REF(0x020001E3), 0, false );
+audio_play_sound( YYASSET_REF(0x0200021A), 0, false );
 return;
 }
 ;}
@@ -1065593,7 +1066260,7 @@ if ( yyfequal(_inst.gmlpantalla,"lista")) {__yyg_call_method(_inst.gmlpedir_list
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -1065636,7 +1066303,7 @@ _inst.gmlpantalla="detalle";
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 }
 ;};
@@ -1065671,7 +1066338,7 @@ _inst.gmlpantalla="red";
 }
 ;}
 ;
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ) );
 return;
 }
@@ -1065876,7 +1066543,7 @@ _inst.gmlt="salir";
 //         if (mj_tab == 0) 
 //         { 
 //             var n = _lista[i] 
-//             draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1) 
+//             draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), x0 + 2, y0 + 1) 
 //             draw_text(x0 + 31, y0 + 6, recortar(n.name, 190)) 
 //             draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), x0 + 2, y0 + 13) 
 //             draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18) 
@@ -1066442,7 +1067109,7 @@ _inst.gmlt="salir";
 //         if (!variable_struct_exists(n, "hov")) n.hov = 0 
 //         n.hov = lerp(n.hov, hov_card ? 1 : 0, 0.25) 
 //         draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, 1 + 0.03 * n.hov, 1, 0, c_white, 1) 
-//         draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), x0 + 2, y0 + 1) 
+//         draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), x0 + 2, y0 + 1) 
 //         // Textos centrados en vertical con su icono (posiciones medidas sobre SMM:WE 3.5.1) 
 //         draw_set_valign(fa_middle) 
 //         draw_set_color(col_oscuro) 
@@ -1066546,7 +1067213,7 @@ _inst.gmlt="salir";
 //     var dx = cx + det_x, dy = cy + det_y 
 //     var alterna = (current_time div 2500) mod 2 
 //     draw_sprite(spr_nm_card_expand, 0, dx, dy) 
-//     draw_sprite(spr_carteles_small, clamp(n.style, 0, 3), dx + 3, dy + 1) 
+//     draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), dx + 3, dy + 1) 
 //     draw_set_color(col_oscuro) 
 //     draw_text(dx + 36, dy + 2, recortar(n.name, 205)) 
 //     draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), dx + 3, dy + 14) 
@@ -1066845,7 +1067512,7 @@ draw_set_valign( 1 );
 draw_set_colour( _inst.gmlcol_oscuro );
 if ( yyfequal(_inst.gmlmj_tab,0)) {{
 var gmln = gml_lista[__yy_gml_array_check_index(gmli, gml_lista)];
-draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 3 ), yyfplus(__yy_gml_errCheck(gmlx0),2), yyfplus(__yy_gml_errCheck(gmly0),1) );
+draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 4 ), yyfplus(__yy_gml_errCheck(gmlx0),2), yyfplus(__yy_gml_errCheck(gmly0),1) );
 draw_text( yyfplus(__yy_gml_errCheck(gmlx0),31), yyfplus(__yy_gml_errCheck(gmly0),6), __yyg_call_method(_inst.gmlrecortar)( _inst , _other , yyInst(_inst,_other,gmln).gmlname, 190 ) );
 draw_sprite( _inst , YYASSET_REF(0x0100005F), gml_Script_online_theme_imagen( _inst , _other , yyInst(_inst,_other,gmln).gmltheme ), yyfplus(__yy_gml_errCheck(gmlx0),2), yyfplus(__yy_gml_errCheck(gmly0),13) );
 draw_sprite( _inst , YYASSET_REF(0x0100005C), 0, yyfplus(__yy_gml_errCheck(gmlx0),81), yyfplus(__yy_gml_errCheck(gmly0),18) );
@@ -1067483,7 +1068150,7 @@ if ( !yyGetBool(variable_struct_exists( gmln, "hov" ))) {yyInst(_inst,_other,gml
 ;
 yyInst(_inst,_other,gmln).gmlhov=lerp( yyInst(_inst,_other,gmln).gmlhov, ( yyGetBool(gmlhov_card) ? 1 : 0), 0.25 );
 draw_sprite_ext( _inst , YYASSET_REF(0x01000059), 0, yyfplus(__yy_gml_errCheck(gmlx0),126), gmly0, yyfplus(1,__yy_gml_errCheck(yyftime(0.03,__yy_gml_errCheck(yyInst(_inst,_other,gmln).gmlhov)))), 1, 0, 16777215, 1 );
-draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 3 ), yyfplus(__yy_gml_errCheck(gmlx0),2), yyfplus(__yy_gml_errCheck(gmly0),1) );
+draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 4 ), yyfplus(__yy_gml_errCheck(gmlx0),2), yyfplus(__yy_gml_errCheck(gmly0),1) );
 draw_set_valign( 1 );
 draw_set_color( _inst.gmlcol_oscuro );
 draw_text( yyfplus(__yy_gml_errCheck(gmlx0),31), yyfplus(__yy_gml_errCheck(gmly0),6), __yyg_call_method(_inst.gmlrecortar)( _inst , _other , yyInst(_inst,_other,gmln).gmlname, 190 ) );
@@ -1067593,7 +1068260,7 @@ var gmln = _inst.gmlsel;
 var gmldx = yyfplus(__yy_gml_errCheck(gmlcx),__yy_gml_errCheck(_inst.gmldet_x)), gmldy = yyfplus(__yy_gml_errCheck(gmlcy),__yy_gml_errCheck(_inst.gmldet_y));
 var gmlalterna = yyfmod(__yy_gml_errCheck(yyfdiv(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),2500)),2);
 draw_sprite( _inst , YYASSET_REF(0x01000078), 0, gmldx, gmldy );
-draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 3 ), yyfplus(__yy_gml_errCheck(gmldx),3), yyfplus(__yy_gml_errCheck(gmldy),1) );
+draw_sprite( _inst , YYASSET_REF(0x01000298), clamp( yyInst(_inst,_other,gmln).gmlstyle, 0, 4 ), yyfplus(__yy_gml_errCheck(gmldx),3), yyfplus(__yy_gml_errCheck(gmldy),1) );
 draw_set_color( _inst.gmlcol_oscuro );
 draw_text( yyfplus(__yy_gml_errCheck(gmldx),36), yyfplus(__yy_gml_errCheck(gmldy),2), __yyg_call_method(_inst.gmlrecortar)( _inst , _other , yyInst(_inst,_other,gmln).gmlname, 205 ) );
 draw_sprite( _inst , YYASSET_REF(0x0100005F), gml_Script_online_theme_imagen( _inst , _other , yyInst(_inst,_other,gmln).gmltheme ), yyfplus(__yy_gml_errCheck(gmldx),3), yyfplus(__yy_gml_errCheck(gmldy),14) );
@@ -1067720,7 +1068387,7 @@ draw_set_color( 16777215 );
 // 
 function gml_Object_obj_online_mundo_CleanUp_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020002AF) );
+audio_stop_sound( YYASSET_REF(0x020002E6) );
 global.gmlmj_sala=false;
 }
 
@@ -1067942,9 +1068609,9 @@ if ( !yyGetBool(_inst.gmlconfirmando)) {{
 if ( yyGetBool(_inst.gmlen_ajustes)) {_inst.gmlhover=( yyGetBool(__yyg_call_method(gmldentro)( _inst , _other , gmlmxv, gmlmyv, _inst.gmlabx, _inst.gmlaby, _inst.gmlabw, _inst.gmlabh )) ? 1 : 0);}
  else {_inst.gmlhover=( yyGetBool(__yyg_call_method(gmldentro)( _inst , _other , gmlmxv, gmlmyv, _inst.gmlbx, _inst.gmlby, _inst.gmlbw, _inst.gmlbh )) ? 1 : 0);};
 if ( (yyGetBool(yyfequal(_inst.gmlhover,1))) && (yyGetBool(!yyGetBool(_inst.gmlhover_antes))) && (yyGetBool(_inst.gmlen_ajustes))) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -1067976,8 +1068643,8 @@ if ( yyGetBool(__yyg_call_method(gmldentro)( _inst , _other , gmlmxv, gmlmyv, _i
  else {if ( yyGetBool(__yyg_call_method(gmldentro)( _inst , _other , gmlmxv, gmlmyv, _inst.gmlnx, _inst.gmloy, _inst.gmlow, _inst.gmloh ))) {_inst.gmlhover=3;}
 ;};
 if ( (yyGetBool(yyfnotequal(_inst.gmlhover,0))) && (yyGetBool(yyfnotequal(_inst.gmlhover,gml_hover_antes)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -1068355,8 +1069022,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -1068437,7 +1069104,7 @@ __yy__v9004.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x00000012) ))) && (yyGetBool(instance_exists( YYASSET_REF(0x000000CA) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000012)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 {
 var __yy__v9005 = GetWithArray(YYASSET_REF(0x00000012) );
 for( var __yy__v9006 in __yy__v9005 ) {
@@ -1068450,7 +1069117,7 @@ event_user( __yy__v9007 , _inst , 0 );}
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x00000012) ))) {{
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x00000012) );
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
@@ -1070561,8 +1071228,8 @@ if ( (yyGetBool((yyGetBool(yyfless(_inst.hspeed,0))) && (yyGetBool(collision_rec
 function gml_Object_obj_magic_Other_10( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x0200014D) );
-audio_play_sound( YYASSET_REF(0x0200014D), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000168) );
+audio_play_sound( YYASSET_REF(0x02000168), 0, false );
 }
 ;}
 ;
@@ -1070865,13 +1071532,13 @@ ___swc4331___ = 3;
 }
 switch( ___swc4331___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000281) );
-audio_play_sound( YYASSET_REF(0x02000281), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B8) );
+audio_play_sound( YYASSET_REF(0x020002B8), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000281) );
-audio_play_sound( YYASSET_REF(0x02000281), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002B8) );
+audio_play_sound( YYASSET_REF(0x020002B8), 0, false );
 break;
 }
 case 2: {
@@ -1070880,8 +1071547,8 @@ audio_play_sound( YYASSET_REF(0x020000A5), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x0200014E) );
-audio_play_sound( YYASSET_REF(0x0200014E), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000169) );
+audio_play_sound( YYASSET_REF(0x02000169), 0, false );
 break;
 }
 }
@@ -1070958,8 +1071625,8 @@ function gml_Object_obj_magikoopa_Step_0( _inst, _other )
 if ( yyfequal(_inst.gmlready,0)) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.gmlxmin))) && (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.gmlxmax)))) {{
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {{
-audio_stop_sound( YYASSET_REF(0x02000141) );
-audio_play_sound( YYASSET_REF(0x02000141), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200015C) );
+audio_play_sound( YYASSET_REF(0x0200015C), 0, false );
 }
 ;}
 ;
@@ -1070989,8 +1071656,8 @@ _inst.gmlready=1;
 ;}
  else {if ( yyfequal(_inst.gmlready,2)) {{
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(!yyGetBool(gml_Script_outside_view( _inst , _other  ))))) {{
-audio_stop_sound( YYASSET_REF(0x02000140) );
-audio_play_sound( YYASSET_REF(0x02000140), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200015B) );
+audio_play_sound( YYASSET_REF(0x0200015B), 0, false );
 }
 ;}
 ;
@@ -1072218,7 +1072885,7 @@ function gml_Object_obj_mario_intro_Collision_obj_shell_intro( _inst, _other )
 if ( yyfequal(_inst.gmlready,0)) {{
 _inst.gmlready=1;
 _inst.vspeed=(-6);
-audio_play_sound( YYASSET_REF(0x02000210), 0, false );
+audio_play_sound( YYASSET_REF(0x02000247), 0, false );
 }
 ;}
 ;
@@ -1072365,7 +1073032,7 @@ _inst.gmlfallow=(-4);
 // 
 function gml_Object_obj_mario_pballon_Destroy_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001CA) );
+audio_stop_sound( YYASSET_REF(0x02000201) );
 _inst.gmlready=0;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 if ( (yyGetBool(yyfnotequal(global.gmlpowerup,0))) && (yyGetBool((yyGetBool(collision_rectangle( _inst , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_left, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top),16), yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_right, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top, YYASSET_REF(0x000002D7), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_left, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top),16), yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_right, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top, YYASSET_REF(0x00000255), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_left, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top),16), yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_right, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top, YYASSET_REF(0x000002D9), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_left, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top),16), yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_right, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).bbox_top, YYASSET_REF(0x00000093), 1, 0 )))))) {{
@@ -1072740,11 +1073407,11 @@ event_user( _inst , _other , 1 );
 event_user( _inst , _other , 3 );
 event_user( _inst , _other , 4 );
 if ( (yyGetBool(yyfequal(_inst.gmlready,2))) && (yyGetBool(yyfnotequal(_inst.speed,0)))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001CA) ))) {audio_play_sound( YYASSET_REF(0x020001CA), 1, true );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000201) ))) {audio_play_sound( YYASSET_REF(0x02000201), 1, true );}
 ;
 }
 ;}
- else {audio_stop_sound( YYASSET_REF(0x020001CA) );};
+ else {audio_stop_sound( YYASSET_REF(0x02000201) );};
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) || (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar )))) {_inst.gmlready=2;}
  else {_inst.gmlready=0;};
@@ -1075978,8 +1076645,8 @@ if ( (yyGetBool(yyfequal(global.gmlpowerup,3))) && (yyGetBool(yyfequal(global.gm
 var gmlclown_col = collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000000EE), 0, 0 );
 if ( (yyGetBool(gmlclown_col)) && (yyGetBool(yyfequal(yyInst(_inst,_other,gmlclown_col).gmlinmario,1)))) {return;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002A6) );
-audio_play_sound( YYASSET_REF(0x020002A6), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002DD) );
+audio_play_sound( YYASSET_REF(0x020002DD), 0, false );
 _inst.gmlcaped=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(11)]=25;
@@ -1077394,8 +1078061,8 @@ if ( yyfequal(global.gmlkey_br,1)) {_inst.image_speed=yyfplus(0.1,__yy_gml_errCh
 ;}
  else {{
 if ( yyfequal(_inst.gmlfrog_jump,0)) {{
-audio_stop_sound( YYASSET_REF(0x02000243) );
-audio_play_sound( YYASSET_REF(0x02000243), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200027A) );
+audio_play_sound( YYASSET_REF(0x0200027A), 0, false );
 _inst.gmlfrog_jump=1;
 }
 ;}
@@ -1077582,7 +1078249,7 @@ if ( yyfequal(global.gmlpowerup,(-78))) {_inst.image_speed=0.2;}
 if ( yyfnotequal(global.gmlpowerup,(-39))) {{
 if ( (yyGetBool(yyfgreater(_inst.vspeed,0))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) {{
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-78)))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) && (yyGetBool(yyfnotequal(_inst.gmljumpnow,0))) && (yyGetBool(yyfequal(_inst.gmls_hen,1)))) {{
-audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000242), 0, false );
 _inst.gmls_hen=0;
 _inst.sprite_index=gml_Script_scr_mariodrop( _inst , _other  );
 }
@@ -1077627,7 +1078294,7 @@ _inst.SetImageIndexGML( 0 );
 if ( yyfequal(global.gmlapariencia,0)) {{
 if ( (yyGetBool((yyGetBool(place_free( _inst , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),1) ))) && (yyGetBool(yyfgreater(_inst.vspeed,0))))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) {{
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-78)))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) && (yyGetBool(yyfnotequal(_inst.gmljumpnow,0))) && (yyGetBool(yyfequal(_inst.gmls_hen,1)))) {{
-audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000242), 0, false );
 _inst.gmls_hen=0;
 _inst.sprite_index=gml_Script_scr_mariodrop( _inst , _other  );
 }
@@ -1078927,8 +1079594,8 @@ if ( (yyGetBool(yyfnotequal(_inst.gmlstate,2))) && (yyGetBool(yyfequal(_inst.gml
 if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlabajo ))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlholding,0))) || (yyGetBool(yyfequal(_inst.gmlholding,3))))) && (yyGetBool(yyfequal(_inst.gmlnoisy,0))) && (yyGetBool(yyfequal(_inst.gmldown_atack,0))) && (yyGetBool(yyfequal(_inst.gmldash_atack,0))) && (yyGetBool(yyfequal(_inst.gmlarrow,0)))) {{
 _inst.gmlisduck=1;
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-85)))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002B4) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002B3) ))))) {{
-audio_stop_sound( YYASSET_REF(0x02000218) );
-audio_play_sound( YYASSET_REF(0x02000218), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200024F) );
+audio_play_sound( YYASSET_REF(0x0200024F), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002B4) );}
  else {gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002B3) );};
 }
@@ -1079058,7 +1079725,7 @@ _inst.vspeed=(-4.5);
 _inst.y=yyfminus(_inst.y,8);
 _inst.gmljumpnow=1;
 audio_play_sound( YYASSET_REF(0x0200008F), 0, false );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 }
 ;}
  else {{
@@ -1079119,7 +1079786,7 @@ __yy__v9595.depth=(-10);
 ;
 _inst.gmlisfloating=0;
 if ( yyfequal(_inst.gmlfloatnow,1)) {{
-audio_stop_sound( YYASSET_REF(0x020002A6) );
+audio_stop_sound( YYASSET_REF(0x020002DD) );
 _inst.gmlfloatnow=0;
 }
 ;}
@@ -1079250,10 +1079917,10 @@ if ( yyfequal(_inst.gmlskidnow,1)) {audio_stop_sound( gml_Script_scr_snd_skid( _
 ;
 if ( yyfequal(_inst.gmlnoisy,1)) {audio_stop_sound( gml_Script_scr_swim( _inst , _other  ) );}
 ;
-audio_stop_sound( YYASSET_REF(0x02000110) );
-audio_stop_sound( YYASSET_REF(0x02000138) );
-audio_stop_sound( YYASSET_REF(0x02000193) );
-audio_stop_sound( YYASSET_REF(0x020001AD) );
+audio_stop_sound( YYASSET_REF(0x02000119) );
+audio_stop_sound( YYASSET_REF(0x02000150) );
+audio_stop_sound( YYASSET_REF(0x020001C4) );
+audio_stop_sound( YYASSET_REF(0x020001E3) );
 }
 
 // #####################################################################################################
@@ -1079302,7 +1079969,7 @@ audio_stop_sound( YYASSET_REF(0x020001AD) );
 function gml_Object_obj_mario_Other_18( _inst, _other )
 {
 gml_Script_mj_cargar( _inst , _other  );
-audio_play_sound( YYASSET_REF(0x020002B3), 0, false );
+audio_play_sound( YYASSET_REF(0x020002EA), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) {{
 {
 var __yy__v9596 = GetWithArray(YYASSET_REF(0x000001D2) );
@@ -1080148,28 +1080815,28 @@ _inst.gmlenemigo=collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bottom
 _inst.gmlhold=collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bottom, _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000001A3), 0, 0 );
 _inst.gmlnube=collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bottom, _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000022E), 0, 0 );
 if ( yyGetBool(_inst.gmlnube)) {{
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_nube=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_nube).gmlcloud=1;
 yyInst(_inst,_other,_inst.gmlc_nube).gmlobj=yyInst(_inst,_other,_inst.gmlnube).id;
 }
 ;}
  else {if ( (yyGetBool(_inst.gmlenemigo)) && (yyGetBool((yyGetBool(yyfless(yyInst(_inst,_other,_inst.gmlenemigo).gmlhardness,99))) || (yyGetBool(yyfequal(yyInst(_inst,_other,_inst.gmlenemigo).object_index,YYASSET_REF(0x0000001F))))))) {{
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_enemy=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlenemy=1;
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlenemigo).id;
 }
 ;}
  else {if ( (yyGetBool(_inst.gmlhold)) && (yyGetBool((yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlhold).object_index,YYASSET_REF(0x0000027F)))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlhold).object_index,YYASSET_REF(0x000002F8))))))) {{
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_enemy=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlheld=1;
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlhold).id;
 }
 ;}
  else {if ( yyfequal(global.gmlbg_level,"snow")) {{
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 {
 var __yy__v9608 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) ) );
 for( var __yy__v9609 in __yy__v9608 ) {
@@ -1080401,7 +1081068,7 @@ if ( yyfless(abs( _inst.hspeed ),0.05)) {_inst.hspeed=0;}
 if ( yyfequal(global.gmlpowerup,(-85))) {{
 if ( yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar ))) {{
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlarriba ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001D7) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000126) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000011C) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000125) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000123) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000120) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000011E) )))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfless(_inst.gmlstate,3))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(yyfnotequal(_inst.gmlinclown,1))) && (yyGetBool(yyfequal(_inst.gmldown_atack,0))) && (yyGetBool(yyfequal(_inst.gmldash_atack,0))) && (yyGetBool(yyfequal(_inst.gmlarrow,0)))) {{
-audio_play_sound( YYASSET_REF(0x0200021D), 0, false );
+audio_play_sound( YYASSET_REF(0x02000254), 0, false );
 _inst.gmlholding=2;
 gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),1), YYASSET_REF(0x000001D7) );
 }
@@ -1081436,7 +1082103,7 @@ _inst.gmlstart_nieve=collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bo
 _inst.gmlgoal_nieve=collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_bottom, _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000018E), 0, 0 );
 if ( yyGetBool(_inst.gmlnube)) {{
 _inst.speed=0;
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_nube=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_nube).gmlcloud=1;
 yyInst(_inst,_other,_inst.gmlc_nube).gmlobj=yyInst(_inst,_other,_inst.gmlnube).id;
@@ -1081444,7 +1082111,7 @@ yyInst(_inst,_other,_inst.gmlc_nube).gmlobj=yyInst(_inst,_other,_inst.gmlnube).i
 ;}
  else {if ( (yyGetBool(_inst.gmlenemigo)) && (yyGetBool((yyGetBool(yyfless(yyInst(_inst,_other,_inst.gmlenemigo).gmlhardness,99))) || (yyGetBool(yyfequal(yyInst(_inst,_other,_inst.gmlenemigo).object_index,YYASSET_REF(0x0000001F))))))) {{
 _inst.speed=0;
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_enemy=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlenemy=1;
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlenemigo).id;
@@ -1081452,7 +1082119,7 @@ yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlenemig
 ;}
  else {if ( (yyGetBool(_inst.gmlhold)) && (yyGetBool((yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlhold).object_index,YYASSET_REF(0x0000027F)))) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,_inst.gmlhold).object_index,YYASSET_REF(0x000002F8))))))) {{
 _inst.speed=0;
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 _inst.gmlc_enemy=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) );
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlheld=1;
 yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlhold).id;
@@ -1081461,7 +1082128,7 @@ yyInst(_inst,_other,_inst.gmlc_enemy).gmlobj=yyInst(_inst,_other,_inst.gmlhold).
  else {if ( yyfequal(global.gmlbg_level,"snow")) {{
 if ( (yyGetBool(_inst.gmlsuelo_nieve)) || (yyGetBool((yyGetBool(_inst.gmlstart_nieve)) || (yyGetBool(_inst.gmlgoal_nieve))))) {{
 _inst.speed=0;
-audio_play_sound( YYASSET_REF(0x02000250), 0, false );
+audio_play_sound( YYASSET_REF(0x02000287), 0, false );
 {
 var __yy__v9623 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000281) ) );
 for( var __yy__v9624 in __yy__v9623 ) {
@@ -1081891,7 +1082558,7 @@ if ( yyfequal(_inst.gmldirect,(-1))) {__yy__v9640.mask_index=YYASSET_REF(0x01000
 ;}
 ;
 if ( yyfequal(_inst.gmldash_cont,40)) {{
-audio_play_sound( YYASSET_REF(0x02000211), 0, false );
+audio_play_sound( YYASSET_REF(0x02000248), 0, false );
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x00000131) ))) {{
 {
 var __yy__v9641 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x00000131) ) );
@@ -1081925,7 +1082592,7 @@ _inst.gmldown_atack=1;
 _inst.hspeed=0;
 _inst.vspeed=0;
 _inst.gmldisablecontrols=2;
-audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
+audio_play_sound( YYASSET_REF(0x02000255), 0, false );
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x000001D8) ))) {gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000001D9) );}
 ;
 }
@@ -1081952,7 +1082619,7 @@ _inst.vspeed=1.5;
 ;
 if ( yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar ))) {{
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlarriba ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001D7) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000126) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000011C) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000125) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000123) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x00000120) )))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, _inst.y, YYASSET_REF(0x0000011E) )))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool(yyfless(_inst.gmlstate,3))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(yyfnotequal(_inst.gmlinclown,1))) && (yyGetBool(yyfequal(_inst.gmldown_atack,0))) && (yyGetBool(yyfequal(_inst.gmldash_atack,0))) && (yyGetBool(yyfequal(_inst.gmlarrow,0)))) {{
-audio_play_sound( YYASSET_REF(0x0200021D), 0, false );
+audio_play_sound( YYASSET_REF(0x02000254), 0, false );
 _inst.gmlholding=2;
 gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),1), YYASSET_REF(0x000001D7) );
 }
@@ -1082590,7 +1083257,7 @@ __yy__v9667.gmlpowerdown=1;
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x0200021C), 0, false );
+audio_play_sound( YYASSET_REF(0x02000253), 0, false );
 global.gmlpowerup=0;
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlmchange=3;
 global.gmlef_repeat=1;
@@ -1082610,7 +1083277,7 @@ gml_Script_scr_lose_condition( _inst , _other  );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x0200021C), 0, false );
+audio_play_sound( YYASSET_REF(0x02000253), 0, false );
 global.gmlpowerup=0;
 yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlmchange=3;
 global.gmlef_repeat=1;
@@ -1083202,11 +1083869,11 @@ ___swc4395___ = 3;
 }
 switch( ___swc4395___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x02000243), 0, false );
+audio_play_sound( YYASSET_REF(0x0200027A), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x0200027E), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B5), 0, false );
 break;
 }
 case 2: {
@@ -1083214,7 +1083881,7 @@ audio_play_sound( YYASSET_REF(0x0200008F), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x0200013F), 0, false );
+audio_play_sound( YYASSET_REF(0x02000159), 0, false );
 break;
 }
 }
@@ -1085166,7 +1085833,7 @@ if ( yyfgreaterequal(_inst.gmlairspin,11.7)) {_inst.gmlairspin=0;}
 }
 ;}
 ;
-if ( (yyGetBool(yyfequal(_inst.gmlisswim,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001A2) )))) {audio_stop_sound( YYASSET_REF(0x020001A2) );}
+if ( (yyGetBool(yyfequal(_inst.gmlisswim,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001D4) )))) {audio_stop_sound( YYASSET_REF(0x020001D4) );}
 ;
 if ( (yyGetBool(yyfgreater(_inst.gmltriple_jump,0))) && (yyGetBool(yyfequal(_inst.gmlstate,2))) && (yyGetBool(yyfequal(_inst.gmljumpnow,0)))) {_inst.gmltriple_jump=0;}
 ;
@@ -1085396,7 +1086063,7 @@ __yy__v9718.depth=(-10);
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x02000132), 0, false );
+audio_play_sound( YYASSET_REF(0x0200014A), 0, false );
 _inst.gmlgroundpount=3;
 }
 ;}
@@ -1085521,7 +1086188,7 @@ _inst.SetImageIndexGML( 0 );
  else {{
 if ( yyfequal(_inst.gmljumpnow_temp,0)) {_inst.SetImageIndexGML( 5 );}
  else {{
-audio_play_sound( YYASSET_REF(0x02000194), 0, false );
+audio_play_sound( YYASSET_REF(0x020001C5), 0, false );
 _inst.gmljumpnow_temp=0;
 _inst.SetImageIndexGML( 0 );
 }
@@ -1085685,7 +1086352,7 @@ if ( yyfgreater(_inst.image_speed,0.5)) {_inst.image_speed=yyfminus(_inst.image_
  else {_inst.image_speed=0.5;};
 if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) && (yyGetBool(yyfgreater(_inst.image_index,7))) && (yyGetBool(yyfless(_inst.image_index,8)))) {{
 _inst.gmlnew_swim=1;
-audio_play_sound( YYASSET_REF(0x020001A2), 1, true );
+audio_play_sound( YYASSET_REF(0x020001D4), 1, true );
 }
 ;}
 ;
@@ -1086283,7 +1086950,7 @@ if ( (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_NSMBU_hold_jump( _
  else {{
 _inst.SetImageIndexGML( 0 );
 if ( yyfequal(_inst.gravity,0)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000194) ))) {audio_play_sound( YYASSET_REF(0x02000194), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001C5) ))) {audio_play_sound( YYASSET_REF(0x020001C5), 0, false );}
 ;
 }
 ;}
@@ -1086542,14 +1087209,14 @@ if ( yyfequal(_inst.sprite_index,gml_Script_scr_marioclimb( _inst , _other  ))) 
 if ( yyfequal(_inst.speed,0)) {{
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020001AD) ))) {audio_stop_sound( YYASSET_REF(0x020001AD) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020001E3) ))) {audio_stop_sound( YYASSET_REF(0x020001E3) );}
 ;
 }
 ;}
  else {{
 if ( yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar ))) {_inst.image_speed=0.6;}
  else {_inst.image_speed=0.5;};
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001AD) ))) {audio_play_sound( YYASSET_REF(0x020001AD), 1, true );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001E3) ))) {audio_play_sound( YYASSET_REF(0x020001E3), 1, true );}
 ;
 }
 ;};
@@ -1086703,8 +1087370,8 @@ _inst.gmlskidnow=0;
 ;
 if ( (yyGetBool(audio_is_playing( gml_Script_scr_snd_skid( _inst , _other  ) ))) && (yyGetBool(yyfequal(_inst.gmlskidnow,0)))) {audio_stop_sound( gml_Script_scr_snd_skid( _inst , _other  ) );}
 ;
-if ( (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_marioclimb( _inst , _other  )))) && (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_NSMBU_marioclimb_start( _inst , _other  )))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001AD) ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))))) {{
-audio_stop_sound( YYASSET_REF(0x020001AD) );
+if ( (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_marioclimb( _inst , _other  )))) && (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_NSMBU_marioclimb_start( _inst , _other  )))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001E3) ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))))) {{
+audio_stop_sound( YYASSET_REF(0x020001E3) );
 _inst.gmlskidnow=0;
 }
 ;}
@@ -1087205,7 +1087872,7 @@ if ( (yyGetBool((yyGetBool(yyfequal(global.gmlmodo_noche,1))) && (yyGetBool(yyfe
  else {_inst.gmlsnow=0;};
 if ( (yyGetBool((yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),5), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),5), YYASSET_REF(0x00000264), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),5), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),5), YYASSET_REF(0x00000044), 0, 0 ))))) && (yyGetBool(yyfless(_inst.gmlstate,2)))) {_inst.gmlplatform_m=1;}
  else {_inst.gmlplatform_m=0;};
-if ( (yyGetBool(yyfequal(_inst.gmlwalljump,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x02000110) )))) {audio_stop_sound( YYASSET_REF(0x02000110) );}
+if ( (yyGetBool(yyfequal(_inst.gmlwalljump,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x02000119) )))) {audio_stop_sound( YYASSET_REF(0x02000119) );}
 ;
 if ( yyfgreater(_inst.gmlboostme,0)) {{
 _inst.gmlboostme = (_inst.gmlboostme instanceof Long ? _inst.gmlboostme.subtract(1) : --_inst.gmlboostme);
@@ -1087292,7 +1087959,7 @@ event_user( _inst , _other , 3 );
 ;
 }
 ;};
-if ( (yyGetBool(yyfequal(_inst.gmlnew_swim,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001A2) )))) {audio_stop_sound( YYASSET_REF(0x020001A2) );}
+if ( (yyGetBool(yyfequal(_inst.gmlnew_swim,0))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001D4) )))) {audio_stop_sound( YYASSET_REF(0x020001D4) );}
 ;
 if ( yyGetBool(collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x000002D7), 1, 0 ))) {{
 if ( yyfgreater(_inst.hspeed,0)) {_inst.hspeed=0;}
@@ -1087568,8 +1088235,8 @@ if ( (yyGetBool(yyfnotequal(_inst.gmlstate,2))) && (yyGetBool(yyfequal(_inst.gml
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-38)))) && (yyGetBool(yyfequal(_inst.gmlisswim,1)))) {_inst.gmlisduck=0;}
  else {if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlabajo ))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlholding,0))) || (yyGetBool(yyfequal(_inst.gmlholding,3))))) && (yyGetBool(yyfequal(_inst.gmlnoisy,0)))) {{
 if ( (yyGetBool(yyfequal(_inst.gravity,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0)))) {{
-audio_stop_sound( YYASSET_REF(0x02000117) );
-audio_play_sound( YYASSET_REF(0x02000117), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000120) );
+audio_play_sound( YYASSET_REF(0x02000120), 0, false );
 }
 ;}
 ;
@@ -1087660,7 +1088327,7 @@ _inst.vspeed=(-4.5);
 _inst.y=yyfminus(_inst.y,8);
 _inst.gmljumpnow=1;
 audio_play_sound( YYASSET_REF(0x0200008F), 0, false );
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 }
 ;}
  else {{
@@ -1087725,7 +1088392,7 @@ __yy__v9754.depth=(-10);
 ;
 _inst.gmlisfloating=0;
 if ( yyfequal(_inst.gmlfloatnow,1)) {{
-audio_stop_sound( YYASSET_REF(0x020002A6) );
+audio_stop_sound( YYASSET_REF(0x020002DD) );
 _inst.gmlfloatnow=0;
 }
 ;}
@@ -1087858,8 +1088525,8 @@ return;
 ;}
 ;
 if ( yyfequal(global.gmlpowerup,(-38))) {{
-if ( yyfequal(_inst.gmlstep_inter,0)) {audio_play_sound( YYASSET_REF(0x0200019C), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200019D), 0, false );};
+if ( yyfequal(_inst.gmlstep_inter,0)) {audio_play_sound( YYASSET_REF(0x020001CE), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020001CF), 0, false );};
 }
 ;}
  else {{
@@ -1088227,7 +1088894,7 @@ _inst.gravity=0.03;
 ;};
 _inst.gmlflip=0;
 _inst.gmlhelice_fly=0;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000138) ))) {audio_stop_sound( YYASSET_REF(0x02000138) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000150) ))) {audio_stop_sound( YYASSET_REF(0x02000150) );}
 ;
 if ( yyfequal(global.gmlpowerup,(-38))) {{
 _inst.gravity=0;
@@ -1088502,8 +1089169,8 @@ audio_stop_sound( gml_Script_scr_swim( _inst , _other  ) );
 ;};
 var gmlclimb1 = collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_top, _inst.bbox_right, _inst.bbox_bottom, YYASSET_REF(0x000000E8), 0, 0 );
 if ( (yyGetBool(gmlclimb1)) && (yyGetBool((yyGetBool((yyGetBool(yyfgreater(yyfplus(__yy_gml_errCheck(_inst.y),19),yyInst(_inst,_other,gmlclimb1).y))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gmlclimb1).object_index,YYASSET_REF(0x00000326)))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gmlclimb1).image_index,0))))) || (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlclimb1).object_index,YYASSET_REF(0x00000326)))) || (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlclimb1).image_index,0))))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool((yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlarriba ))) || (yyGetBool((yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlabajo ))) && (yyGetBool(yyfequal(_inst.gmlstate,2))))))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0)))) {{
-audio_stop_sound( YYASSET_REF(0x0200012C) );
-audio_play_sound( YYASSET_REF(0x0200012C), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000144) );
+audio_play_sound( YYASSET_REF(0x02000144), 0, false );
 _inst.gmlstate=3;
 _inst.gravity=0;
 _inst.speed=0;
@@ -1089468,7 +1090135,7 @@ _inst.gmltriple_jump=0;
 _inst.gmltriple_count=0;
 _inst.hspeed=0;
 _inst.gmldisablecontrols=2;
-audio_play_sound( YYASSET_REF(0x02000131), 0, false );
+audio_play_sound( YYASSET_REF(0x02000149), 0, false );
 }
 ;}
 ;
@@ -1089520,7 +1090187,7 @@ if ( yyfequal(round( yyfdivide(__yy_gml_errCheck(_inst.hspeed),2) ),0)) {_inst.v
  else {_inst.vspeed=(-4.05);};};};};
 audio_play_sound( gml_Script_scr_jump( _inst , _other  ), 0, false );
 if ( yyfequal(_inst.gmltriple_jump,2)) {{
-audio_play_sound( YYASSET_REF(0x020001A9), 0, false );
+audio_play_sound( YYASSET_REF(0x020001DC), 0, false );
 {
 var __yy__v9764 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),32), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9765 in __yy__v9764 ) {
@@ -1089540,7 +1090207,7 @@ for( var __yy__v9768 in __yy__v9767 ) {
 __yy__v9769.sprite_index=YYASSET_REF(0x01000970);}
 }
 ;
-audio_play_sound( choose( YYASSET_REF(0x020001AA), YYASSET_REF(0x020001AB), YYASSET_REF(0x020001AC) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x020001DD), YYASSET_REF(0x020001DF), YYASSET_REF(0x020001E1) ), 0, false );
 }
 ;}
 ;};
@@ -1089634,8 +1090301,8 @@ if ( yyfequal(round( yyfdivide(__yy_gml_errCheck(_inst.hspeed),2) ),0)) {_inst.v
  else {if ( yyfequal(round( yyfdivide(__yy_gml_errCheck(_inst.hspeed),2) ),0)) {_inst.vspeed=(-3.95);}
  else {_inst.vspeed=(-4.05);};};};};
 audio_play_sound( gml_Script_scr_jump( _inst , _other  ), 0, false );
-if ( yyfequal(_inst.gmltriple_jump,2)) {audio_play_sound( YYASSET_REF(0x020001A9), 0, false );}
- else {if ( yyfequal(_inst.gmltriple_jump,3)) {audio_play_sound( choose( YYASSET_REF(0x020001AA), YYASSET_REF(0x020001AB), YYASSET_REF(0x020001AC) ), 0, false );}
+if ( yyfequal(_inst.gmltriple_jump,2)) {audio_play_sound( YYASSET_REF(0x020001DC), 0, false );}
+ else {if ( yyfequal(_inst.gmltriple_jump,3)) {audio_play_sound( choose( YYASSET_REF(0x020001DD), YYASSET_REF(0x020001DF), YYASSET_REF(0x020001E1) ), 0, false );}
 ;};
 if ( yyfequal(_inst.gmlstate,2)) {{
 if ( yyfequal(global.gmlyoshi,2)) {{
@@ -1089688,7 +1090355,7 @@ if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlabajo ))) && (yyGet
 _inst.gmlslide=1;
 _inst.SetImageIndexGML( 0 );
 _inst.hspeed=yyfplus(_inst.hspeed,yyftime(0.5,__yy_gml_errCheck(_inst.gmldirect)));
-audio_play_sound( YYASSET_REF(0x02000170), 0, false );
+audio_play_sound( YYASSET_REF(0x02000199), 0, false );
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x00000251) ))) {gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),5), yyfplus(__yy_gml_errCheck(_inst.y),12), YYASSET_REF(0x00000251) );}
 ;
 }
@@ -1089715,13 +1090382,13 @@ _inst.gmljumpnow=1;
 _inst.gmlstate=2;
 _inst.gmlisduck=0;
 _inst.y = (_inst.y instanceof Long ? _inst.y.subtract(1) : --_inst.y);
-audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
-audio_play_sound( YYASSET_REF(0x02000139), 0, false );
+audio_play_sound( YYASSET_REF(0x02000152), 0, false );
+audio_play_sound( YYASSET_REF(0x02000151), 0, false );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(_inst.gmlhelice_fly,2))) || (yyGetBool((yyGetBool(yyfequal(_inst.gmlhelice_fly,3))) && (yyGetBool(yyfequal(_inst.gmlhelice_fly_temp,1)))))) {{
 _inst.gmlhelice_fly=3;
-audio_play_sound( YYASSET_REF(0x02000136), 0, false );
+audio_play_sound( YYASSET_REF(0x0200014E), 0, false );
 }
 ;}
 ;};
@@ -1089749,8 +1090416,8 @@ _inst.gmljumpnow=1;
 ;
 if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlabajo ))) && (yyGetBool(yyfequal(global.gmlpowerup,(-30)))) && (yyGetBool((yyGetBool((yyGetBool(yyfgreater(_inst.gmlhelice_fly,1))) && (yyGetBool(yyfnotequal(_inst.gmlhelice_fly,5))))) || (yyGetBool((yyGetBool(yyfequal(_inst.gmlhelice_fly,1))) && (yyGetBool(yyfgreater(_inst.gmlfly_cap,15)))))))) {{
 if ( yyfnotequal(_inst.gmlhelice_fly,4)) {{
-audio_stop_sound( YYASSET_REF(0x02000137) );
-audio_play_sound( YYASSET_REF(0x02000137), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200014F) );
+audio_play_sound( YYASSET_REF(0x0200014F), 0, false );
 }
 ;}
 ;
@@ -1089765,11 +1090432,11 @@ _inst.gmlhelice_fly=4;
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.vspeed,0.5))) && (yyGetBool(yyfequal(_inst.gmlhelice_fly,4))) && (yyGetBool(yyfequal(global.gmlpowerup,(-30))))) {_inst.gmlhelice_fly=2;}
 ;};
-if ( (yyGetBool((yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x010007EF)))) || (yyGetBool(YYASSET_REF(0x010007EE))))) && (yyGetBool(yyfgreater(_inst.image_index,9))) && (yyGetBool(yyfequal(_inst.gmlhelice_fly,2))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000138) ))))) {audio_play_sound( YYASSET_REF(0x02000138), 1, true );}
- else {if ( (yyGetBool(yyfnotequal(_inst.gmlhelice_fly,2))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x02000138) )))) {audio_stop_sound( YYASSET_REF(0x02000138) );}
+if ( (yyGetBool((yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x010007EF)))) || (yyGetBool(YYASSET_REF(0x010007EE))))) && (yyGetBool(yyfgreater(_inst.image_index,9))) && (yyGetBool(yyfequal(_inst.gmlhelice_fly,2))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000150) ))))) {audio_play_sound( YYASSET_REF(0x02000150), 1, true );}
+ else {if ( (yyGetBool(yyfnotequal(_inst.gmlhelice_fly,2))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x02000150) )))) {audio_stop_sound( YYASSET_REF(0x02000150) );}
 ;};
-if ( (yyGetBool(yyfequal(global.gmlpowerup,(-43)))) && (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000738)))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000193) ))))) {audio_play_sound( YYASSET_REF(0x02000193), 1, true );}
- else {if ( (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000738)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100072B)))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x02000193) )))) {audio_stop_sound( YYASSET_REF(0x02000193) );}
+if ( (yyGetBool(yyfequal(global.gmlpowerup,(-43)))) && (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000738)))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001C4) ))))) {audio_play_sound( YYASSET_REF(0x020001C4), 1, true );}
+ else {if ( (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x01000738)))) && (yyGetBool(yyfnotequal(_inst.sprite_index,YYASSET_REF(0x0100072B)))) && (yyGetBool(audio_is_playing( YYASSET_REF(0x020001C4) )))) {audio_stop_sound( YYASSET_REF(0x020001C4) );}
 ;};
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlsaltar_spin ))) && (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlstate,2))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(yyfequal(_inst.gmlairspin,0))) && (yyGetBool(yyfnotequal(_inst.gmlwalljump,1))) && (yyGetBool(yyfequal(_inst.gmlinclown,0))) && (yyGetBool(yyfnotequal(_inst.gmlgroundpount,1))) && (yyGetBool(yyfequal(_inst.gmlstompstyle,0))) && (yyGetBool((yyGetBool(yyfnotequal(global.gmlpowerup,(-43)))) || (yyGetBool(yyfequal(_inst.gmldoublejump,2))) || (yyGetBool(yyfequal(_inst.gmlholding,2))))) && (yyGetBool((yyGetBool(yyfnotequal(global.gmlpowerup,(-30)))) || (yyGetBool(yyfequal(_inst.gmlhelice_fly,5)))))) {{
 if ( yyfequal(_inst.gmltriple_jump,0)) {_inst.SetImageIndexGML( 0 );}
@@ -1089914,7 +1090581,7 @@ _inst.gmltriple_count=0;
 if ( (yyGetBool(yyfequal(_inst.gmldoublejump,1))) || (yyGetBool(yyfequal(_inst.gmldoublejump,2)))) {_inst.gmldisable_doublejump=1;}
 ;
 _inst.gmldoublejump=0;
-if ( yyfnotequal(global.gmlpowerup,(-43))) {audio_play_sound( YYASSET_REF(0x02000110), 1, true );}
+if ( yyfnotequal(global.gmlpowerup,(-43))) {audio_play_sound( YYASSET_REF(0x02000119), 1, true );}
 ;
 }
 ;}
@@ -1089936,14 +1090603,14 @@ _inst.gmltriple_count=0;
 if ( (yyGetBool(yyfequal(_inst.gmldoublejump,1))) || (yyGetBool(yyfequal(_inst.gmldoublejump,2)))) {_inst.gmldisable_doublejump=1;}
 ;
 _inst.gmldoublejump=0;
-if ( yyfnotequal(global.gmlpowerup,(-43))) {audio_play_sound( YYASSET_REF(0x02000110), 1, true );}
+if ( yyfnotequal(global.gmlpowerup,(-43))) {audio_play_sound( YYASSET_REF(0x02000119), 1, true );}
 ;
 }
 ;}
  else {{
 _inst.gmlwalljump=0;
 _inst.gmlarcon_slide=0;
-audio_stop_sound( YYASSET_REF(0x02000110) );
+audio_stop_sound( YYASSET_REF(0x02000119) );
 }
 ;};
 }
@@ -1089951,7 +1090618,7 @@ audio_stop_sound( YYASSET_REF(0x02000110) );
  else {{
 _inst.gmlwalljump=0;
 _inst.gmlarcon_slide=0;
-audio_stop_sound( YYASSET_REF(0x02000110) );
+audio_stop_sound( YYASSET_REF(0x02000119) );
 }
 ;};};
 }
@@ -1089964,7 +1090631,7 @@ if ( (yyGetBool((yyGetBool(yyfless(_inst.gmldirect,0))) && (yyGetBool(!yyGetBool
 _inst.gmlwalljump=0;
 if ( yyfequal(_inst.gmlstate,2)) {_inst.SetImageIndexGML( 23 );}
 ;
-audio_stop_sound( YYASSET_REF(0x02000110) );
+audio_stop_sound( YYASSET_REF(0x02000119) );
 }
 ;}
 ;
@@ -1090034,7 +1090701,7 @@ if ( yyfgreater(_inst.gmldirect,0)) {{
 _inst.hspeed=(-2.625);
 _inst.gmlwalljump=2;
 _inst.gmldirect=(-1);
-audio_play_sound( choose( YYASSET_REF(0x020001AF), YYASSET_REF(0x020001B0) ), 1, false );
+audio_play_sound( choose( YYASSET_REF(0x020001E6), YYASSET_REF(0x020001E7) ), 1, false );
 {
 var __yy__v9788 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.bbox_right, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9789 in __yy__v9788 ) {
@@ -1090053,7 +1090720,7 @@ __yy__v9790.gmldirect=(-1);
 _inst.hspeed=2.625;
 _inst.gmlwalljump=2;
 _inst.gmldirect=1;
-audio_play_sound( choose( YYASSET_REF(0x020001AF), YYASSET_REF(0x020001B0) ), 1, false );
+audio_play_sound( choose( YYASSET_REF(0x020001E6), YYASSET_REF(0x020001E7) ), 1, false );
 {
 var __yy__v9791 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.bbox_left, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9792 in __yy__v9791 ) {
@@ -1090084,7 +1090751,7 @@ if ( yyfgreater(_inst.gmldirect,0)) {{
 _inst.hspeed=(-2.625);
 _inst.gmlwalljump=2;
 _inst.gmldirect=(-1);
-audio_play_sound( YYASSET_REF(0x02000186), 1, false );
+audio_play_sound( YYASSET_REF(0x020001B5), 1, false );
 {
 var __yy__v9794 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.bbox_right, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9795 in __yy__v9794 ) {
@@ -1090103,7 +1090770,7 @@ __yy__v9796.gmldirect=(-1);
 _inst.hspeed=2.625;
 _inst.gmlwalljump=2;
 _inst.gmldirect=1;
-audio_play_sound( YYASSET_REF(0x02000186), 1, false );
+audio_play_sound( YYASSET_REF(0x020001B5), 1, false );
 {
 var __yy__v9797 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.bbox_left, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9798 in __yy__v9797 ) {
@@ -1090279,7 +1090946,7 @@ _inst.gmltriple_count=0;
 ;
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-43)))) && (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlsaltar_spin ))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001C5) )))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlgroundpount,0))) && (yyGetBool(yyfequal(_inst.gmldoublejump,0))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfequal(_inst.gmlinclown,0))) && (yyGetBool(yyfequal(_inst.gmlstompstyle,0))) && (yyGetBool(yyfequal(_inst.gmlairspin,0))) && (yyGetBool(yyfequal(_inst.gmlwalljump,0))) && (yyGetBool(yyfnotequal(_inst.gmlholding,3))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool(yyfequal(_inst.gmldisable_doublejump,0)))) {{
 _inst.gmldoublejump=1;
-audio_play_sound( YYASSET_REF(0x02000192), 0, false );
+audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
 {
 var __yy__v9800 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),32), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v9801 in __yy__v9800 ) {
@@ -1090321,8 +1090988,8 @@ _inst.gmljumpnow=1;
 ;
 var gmlclimb1 = collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_top, _inst.bbox_right, _inst.bbox_bottom, YYASSET_REF(0x000000E8), 0, 0 );
 if ( (yyGetBool(gmlclimb1)) && (yyGetBool((yyGetBool((yyGetBool(yyfgreater(yyfplus(__yy_gml_errCheck(_inst.y),19),yyInst(_inst,_other,gmlclimb1).y))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gmlclimb1).object_index,YYASSET_REF(0x00000326)))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gmlclimb1).image_index,0))))) || (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlclimb1).object_index,YYASSET_REF(0x00000326)))) || (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlclimb1).image_index,0))))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool((yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlarriba ))) || (yyGetBool((yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlabajo ))) && (yyGetBool(yyfequal(_inst.gmlstate,2))))))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0)))) {{
-audio_stop_sound( YYASSET_REF(0x0200012C) );
-audio_play_sound( YYASSET_REF(0x0200012C), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000144) );
+audio_play_sound( YYASSET_REF(0x02000144), 0, false );
 _inst.gmlstate=3;
 _inst.gravity=0;
 _inst.speed=0;
@@ -1090421,12 +1091088,12 @@ _inst.gmltriple_count=0;
 ;}
  else {_inst.gmltriple_jump=0;};
 if ( yyfequal(_inst.gmltriple_jump,2)) {{
-audio_play_sound( YYASSET_REF(0x020001A9), 0, false );
+audio_play_sound( YYASSET_REF(0x020001DC), 0, false );
 _inst.gmltriple_number=33;
 }
 ;}
  else {if ( yyfequal(_inst.gmltriple_jump,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x020001AA), YYASSET_REF(0x020001AB), YYASSET_REF(0x020001AC) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x020001DD), YYASSET_REF(0x020001DF), YYASSET_REF(0x020001E1) ), 0, false );
 _inst.gmltriple_number=35;
 }
 ;}
@@ -1090802,8 +1091469,8 @@ for( var __yy__v9807 in __yy__v9806 ) {
 event_user( __yy__v9808 , _inst , 1 );}
 }
 ;
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200019F), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AE), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001D1), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E5), 0, false );};
 {
 var __yy__v9809 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, yyfplus(__yy_gml_errCheck(_other.y),22), YYASSET_REF(0x000002EB) ) );
 for( var __yy__v9810 in __yy__v9809 ) {
@@ -1091413,8 +1092080,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000012B) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002A8) ))))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1091567,8 +1092234,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1091800,35 +1092467,35 @@ if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000003) ))) {audio_pause_sound(
 ;
 if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020000D9) ))) {audio_pause_sound( YYASSET_REF(0x020000D9) );}
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020001FB) ))) {audio_pause_sound( YYASSET_REF(0x020001FB) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000232) ))) {audio_pause_sound( YYASSET_REF(0x02000232) );}
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000267) ))) {audio_pause_sound( YYASSET_REF(0x02000267) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x0200029E) ))) {audio_pause_sound( YYASSET_REF(0x0200029E) );}
 ;
 if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000005) ))) {audio_pause_sound( YYASSET_REF(0x02000005) );}
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020001FD) ))) {audio_pause_sound( YYASSET_REF(0x020001FD) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000234) ))) {audio_pause_sound( YYASSET_REF(0x02000234) );}
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000266) ))) {audio_pause_sound( YYASSET_REF(0x02000266) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x0200029D) ))) {audio_pause_sound( YYASSET_REF(0x0200029D) );}
 ;
 if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000004) ))) {audio_pause_sound( YYASSET_REF(0x02000004) );}
 ;
 if ( yyGetBool(audio_is_playing( gml_Script_scr_snd_skid( _inst , _other  ) ))) {audio_pause_sound( gml_Script_scr_snd_skid( _inst , _other  ) );}
 ;
-if ( yyGetBool(audio_is_playing( YYASSET_REF(0x020001D3) ))) {audio_pause_sound( YYASSET_REF(0x020001D3) );}
+if ( yyGetBool(audio_is_playing( YYASSET_REF(0x0200020A) ))) {audio_pause_sound( YYASSET_REF(0x0200020A) );}
 ;
 if ( yyGetBool(audio_is_playing( YYASSET_REF(0x02000018) ))) {audio_pause_sound( YYASSET_REF(0x02000018) );}
 ;
 audio_stop_sound( gml_Script_scr_snd_bowserjr_shell( _inst , _other  ) );
-audio_stop_sound( YYASSET_REF(0x020001EB) );
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_stop_sound( YYASSET_REF(0x020001EE) );
-audio_stop_sound( YYASSET_REF(0x020001EF) );
-audio_stop_sound( YYASSET_REF(0x02000110) );
-audio_stop_sound( YYASSET_REF(0x02000138) );
-audio_stop_sound( YYASSET_REF(0x02000193) );
-audio_stop_sound( YYASSET_REF(0x020001AD) );
-audio_play_sound( YYASSET_REF(0x020001C9), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_stop_sound( YYASSET_REF(0x02000225) );
+audio_stop_sound( YYASSET_REF(0x02000226) );
+audio_stop_sound( YYASSET_REF(0x02000119) );
+audio_stop_sound( YYASSET_REF(0x02000150) );
+audio_stop_sound( YYASSET_REF(0x020001C4) );
+audio_stop_sound( YYASSET_REF(0x020001E3) );
+audio_play_sound( YYASSET_REF(0x02000200), 0, false );
 _inst.gmlpausa_nm=(yyGetBool(yyfnotequal(global.gmlnm_play,0))) && (yyGetBool(yyfequal(global.gmlpostnivel,0)));
 var gml_bdy = ( yyGetBool(_inst.gmlpausa_nm) ? 24 : 0);
 _inst.gmlvoto_hover=0;
@@ -1092043,13 +1092710,13 @@ if ( (yyGetBool(yyfequal(global.gmldsm,1))) && (yyGetBool(!yyGetBool(instance_ex
 var gml_sa = _inst.gmlskip_hover;
 _inst.gmlskip_hover=(yyGetBool(yyfgreaterequal(gmlmx,255))) && (yyGetBool(yyfgreaterequal(gmlmy,183))) && (yyGetBool(yyfless(gmlmx,321))) && (yyGetBool(yyfless(gmlmy,204)));
 if ( (yyGetBool(_inst.gmlskip_hover)) && (yyGetBool(!yyGetBool(gml_sa)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
 if ( (yyGetBool(_inst.gmlskip_hover)) && (yyGetBool(mouse_check_button_pressed( 1 )))) {{
-audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000217), 0, false );
 global.gmlsf_resultado="skip";
 event_user( _inst , _other , 2 );
 return;
@@ -1092072,8 +1092739,8 @@ _inst.gmlreporte_hover=(yyGetBool(yyfgreaterequal(gmlmx,329))) && (yyGetBool(yyf
 ;}
 ;
 if ( (yyGetBool((yyGetBool(yyfnotequal(_inst.gmlvoto_hover,0))) && (yyGetBool(yyfnotequal(_inst.gmlvoto_hover,gml_antes))))) || (yyGetBool((yyGetBool(_inst.gmlreporte_hover)) && (yyGetBool(!yyGetBool(gml_antes_r)))))) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -1092081,13 +1092748,13 @@ if ( (yyGetBool(!yyGetBool(gml_libre))) || (yyGetBool(!yyGetBool(mouse_check_but
 ;
 if ( yyfnotequal(_inst.gmlvoto_hover,0)) {{
 if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(string_lower( string( global.gmlauthor ) ),string_lower( global.gmlonline_user ))))) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 return;
 }
 ;}
 ;
 if ( !yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_tr( _inst , _other , "Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录" ) );
 return;
 }
@@ -1092205,14 +1092872,14 @@ audio_stop_sound( gml_Script_scr_snd_switchsong( _inst , _other  ) );
 audio_stop_sound( gml_Script_scr_snd_dead( _inst , _other  ) );
 audio_stop_sound( gml_Script_scr_snd_hurryup( _inst , _other  ) );
 audio_stop_sound( YYASSET_REF(0x02000003) );
-audio_stop_sound( YYASSET_REF(0x020001FB) );
-audio_stop_sound( YYASSET_REF(0x02000267) );
+audio_stop_sound( YYASSET_REF(0x02000232) );
+audio_stop_sound( YYASSET_REF(0x0200029E) );
 audio_stop_sound( YYASSET_REF(0x02000005) );
-audio_stop_sound( YYASSET_REF(0x020001FD) );
-audio_stop_sound( YYASSET_REF(0x02000266) );
+audio_stop_sound( YYASSET_REF(0x02000234) );
+audio_stop_sound( YYASSET_REF(0x0200029D) );
 audio_stop_sound( YYASSET_REF(0x02000004) );
 audio_stop_sound( gml_Script_scr_snd_skid( _inst , _other  ) );
-audio_stop_sound( YYASSET_REF(0x020001D3) );
+audio_stop_sound( YYASSET_REF(0x0200020A) );
 audio_stop_sound( YYASSET_REF(0x02000018) );
 if ( yyfequal(global.gmldsm,1)) {{
 if ( yyfnotequal(global.gmlsf_resultado,"skip")) {global.gmlsf_resultado="salir";}
@@ -1092399,21 +1093066,21 @@ if ( yyGetBool(audio_is_paused( gml_Script_scr_snd_hurryup( _inst , _other  ) ))
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000003) ))) {audio_stop_sound( YYASSET_REF(0x02000003) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001FB) ))) {audio_stop_sound( YYASSET_REF(0x020001FB) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000232) ))) {audio_stop_sound( YYASSET_REF(0x02000232) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000267) ))) {audio_stop_sound( YYASSET_REF(0x02000267) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200029E) ))) {audio_stop_sound( YYASSET_REF(0x0200029E) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000005) ))) {audio_stop_sound( YYASSET_REF(0x02000005) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001FD) ))) {audio_stop_sound( YYASSET_REF(0x020001FD) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000234) ))) {audio_stop_sound( YYASSET_REF(0x02000234) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000266) ))) {audio_stop_sound( YYASSET_REF(0x02000266) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200029D) ))) {audio_stop_sound( YYASSET_REF(0x0200029D) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000004) ))) {audio_stop_sound( YYASSET_REF(0x02000004) );}
 ;
 if ( yyGetBool(audio_is_paused( gml_Script_scr_snd_skid( _inst , _other  ) ))) {audio_stop_sound( gml_Script_scr_snd_skid( _inst , _other  ) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001D3) ))) {audio_stop_sound( YYASSET_REF(0x020001D3) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200020A) ))) {audio_stop_sound( YYASSET_REF(0x0200020A) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000018) ))) {audio_stop_sound( YYASSET_REF(0x02000018) );}
 ;
@@ -1092519,21 +1093186,21 @@ if ( yyGetBool(audio_is_paused( gml_Script_scr_snd_hurryup( _inst , _other  ) ))
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000003) ))) {audio_resume_sound( YYASSET_REF(0x02000003) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001FB) ))) {audio_resume_sound( YYASSET_REF(0x020001FB) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000232) ))) {audio_resume_sound( YYASSET_REF(0x02000232) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000267) ))) {audio_resume_sound( YYASSET_REF(0x02000267) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200029E) ))) {audio_resume_sound( YYASSET_REF(0x0200029E) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000005) ))) {audio_resume_sound( YYASSET_REF(0x02000005) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001FD) ))) {audio_resume_sound( YYASSET_REF(0x020001FD) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000234) ))) {audio_resume_sound( YYASSET_REF(0x02000234) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000266) ))) {audio_resume_sound( YYASSET_REF(0x02000266) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200029D) ))) {audio_resume_sound( YYASSET_REF(0x0200029D) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000004) ))) {audio_resume_sound( YYASSET_REF(0x02000004) );}
 ;
 if ( yyGetBool(audio_is_paused( gml_Script_scr_snd_skid( _inst , _other  ) ))) {audio_resume_sound( gml_Script_scr_snd_skid( _inst , _other  ) );}
 ;
-if ( yyGetBool(audio_is_paused( YYASSET_REF(0x020001D3) ))) {audio_resume_sound( YYASSET_REF(0x020001D3) );}
+if ( yyGetBool(audio_is_paused( YYASSET_REF(0x0200020A) ))) {audio_resume_sound( YYASSET_REF(0x0200020A) );}
 ;
 if ( yyGetBool(audio_is_paused( YYASSET_REF(0x02000018) ))) {audio_resume_sound( YYASSET_REF(0x02000018) );}
 ;
@@ -1093112,8 +1093779,8 @@ if ( (yyGetBool(gmlblock_col)) || (yyGetBool(gmlrock_col))) {event_user( _inst ,
 // 
 function gml_Object_obj_meteorites_big_Other_11( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
- else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200017F), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
+ else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AD), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};};
 {
 var __yy__v9890 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),4), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002AA) ) );
@@ -1093327,8 +1093994,8 @@ motion_set( __yy__v9901 , 135, 6 );
 // instance_destroy()
 function gml_Object_obj_meteorites_big_Other_12( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
- else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200017F), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
+ else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AD), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};};
 {
 var __yy__v9902 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),4), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002AA) ) );
@@ -1093481,8 +1094148,8 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=80;
 // audio_stop_sound(snd_NSMBU_volcanic_rocks);
 function gml_Object_obj_meteorites_maker_Destroy_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000124) );
-audio_stop_sound( YYASSET_REF(0x020001AE) );
+audio_stop_sound( YYASSET_REF(0x02000139) );
+audio_stop_sound( YYASSET_REF(0x020001E4) );
 }
 
 // #####################################################################################################
@@ -1093493,7 +1094160,7 @@ audio_stop_sound( YYASSET_REF(0x020001AE) );
 // alarm[2] = 30
 function gml_Object_obj_meteorites_maker_Alarm_1( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093507,7 +1094174,7 @@ _inst.alarm[__yy_gml_array_check_index_set(2)]=30;
 // alarm[1] = 100
 function gml_Object_obj_meteorites_maker_Alarm_0( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000124), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000139), 0, false );}
 ;
 gml_Script_init_shake( _inst , _other , 2 );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093521,7 +1094188,7 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=100;
 // alarm[3] = 38
 function gml_Object_obj_meteorites_maker_Alarm_2( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093536,7 +1094203,7 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=38;
 // 
 function gml_Object_obj_meteorites_maker_Alarm_3( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),108) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093551,7 +1094218,7 @@ _inst.alarm[__yy_gml_array_check_index_set(4)]=45;
 // 
 function gml_Object_obj_meteorites_maker_Alarm_4( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093565,7 +1094232,7 @@ _inst.alarm[__yy_gml_array_check_index_set(5)]=49;
 // alarm[6] = 54
 function gml_Object_obj_meteorites_maker_Alarm_5( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FC) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093579,7 +1094246,7 @@ _inst.alarm[__yy_gml_array_check_index_set(6)]=54;
 // alarm[7] = 58
 function gml_Object_obj_meteorites_maker_Alarm_6( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093593,7 +1094260,7 @@ _inst.alarm[__yy_gml_array_check_index_set(7)]=58;
 // alarm[8] = 62
 function gml_Object_obj_meteorites_maker_Alarm_7( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093607,7 +1094274,7 @@ _inst.alarm[__yy_gml_array_check_index_set(8)]=62;
 // alarm[9] = 66
 function gml_Object_obj_meteorites_maker_Alarm_8( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),108) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093621,7 +1094288,7 @@ _inst.alarm[__yy_gml_array_check_index_set(9)]=66;
 // alarm[10] = 70
 function gml_Object_obj_meteorites_maker_Alarm_9( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FE) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093635,7 +1094302,7 @@ _inst.alarm[__yy_gml_array_check_index_set(10)]=70;
 // alarm[0] = 500
 function gml_Object_obj_meteorites_maker_Alarm_10( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AE), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001E4), 0, false );}
 ;
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 0, 0 )),__yy_gml_errCheck(random( yyfplus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 2, 0 )),54) ))), yyfminus(__yy_gml_errCheck(gml_Script___view_get( _inst , _other , 1, 0 )),16), YYASSET_REF(0x000001FC) );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1093938,8 +1094605,8 @@ if ( (yyGetBool(gmlblock_col)) || (yyGetBool(gmlrock_col)) || (yyGetBool(gmlsoli
 // 
 function gml_Object_obj_meteorites_Other_11( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
- else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200017F), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
+ else {if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001AD), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};};
 {
 var __yy__v9923 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002AA) ) );
@@ -1094381,13 +1095048,13 @@ ___swc4547___ = 3;
 }
 switch( ___swc4547___ ) {
 case 0: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 1: {
-audio_stop_sound( YYASSET_REF(0x02000277) );
-audio_play_sound( YYASSET_REF(0x02000277), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002AE) );
+audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
 break;
 }
 case 2: {
@@ -1094396,8 +1095063,8 @@ audio_play_sound( YYASSET_REF(0x02000074), 0, false );
 break;
 }
 case 3: {
-audio_stop_sound( YYASSET_REF(0x02000125) );
-audio_play_sound( YYASSET_REF(0x02000125), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200013A) );
+audio_play_sound( YYASSET_REF(0x0200013A), 0, false );
 break;
 }
 }
@@ -1096696,8 +1097363,8 @@ function gml_Object_obj_muncher_Collision_obj_shield_right( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfequal(global.gmlpowerup,(-85))))) {{
 if ( yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,1)) {{
-audio_stop_sound( YYASSET_REF(0x02000219) );
-audio_play_sound( YYASSET_REF(0x02000219), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000250) );
+audio_play_sound( YYASSET_REF(0x02000250), 0, false );
 var gmlphy = collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000255), 1, 0 );
 if ( (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,2))) && (yyGetBool(gmlphy)) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlphy).id,_inst.id)))) {_inst.hspeed=0;}
  else {if ( (yyGetBool(yyfgreater(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,2))) && (yyGetBool(yyfequal(_inst.gmlmebelow,(-4)))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x000002D7), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000093), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x000002D9), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000231), 1, 0 ))))) {_inst.hspeed=2;}
@@ -1096742,8 +1097409,8 @@ function gml_Object_obj_muncher_Collision_obj_shield_left( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfequal(global.gmlpowerup,(-85))))) {{
 if ( yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,(-1))) {{
-audio_stop_sound( YYASSET_REF(0x02000219) );
-audio_play_sound( YYASSET_REF(0x02000219), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000250) );
+audio_play_sound( YYASSET_REF(0x02000250), 0, false );
 var gmlphy = collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000255), 1, 0 );
 if ( (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,(-2)))) && (yyGetBool(gmlphy)) && (yyGetBool(yyfnotequal(yyInst(_inst,_other,gmlphy).id,_inst.id)))) {_inst.hspeed=0;}
  else {if ( (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed,(-2)))) && (yyGetBool(yyfequal(_inst.gmlmebelow,(-4)))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x000002D7), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000093), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x000002D9), 1, 0 )))) && (yyGetBool(!yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000232), 1, 0 ))))) {_inst.hspeed=(-2);}
@@ -1097561,8 +1098228,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {_inst.sprite_index=gml_Script_scr_mushroom_pla
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1097571,8 +1098238,8 @@ event_user( _inst , _other , 5 );
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1097582,8 +1098249,8 @@ event_user( _inst , _other , 5 );
 ;}
 ;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1097593,8 +1098260,8 @@ event_user( _inst , _other , 5 );
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1098108,7 +1098775,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v10055 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v10056 in __yy__v10055 ) {
@@ -1098438,8 +1099105,8 @@ if ( yyfgreater(_inst.hspeed,(-1))) {_inst.hspeed=(-1);}
 if ( (yyGetBool(yyfequal(global.gmlmodo_noche,1))) && (yyGetBool(yyfequal(global.gmlbg_level,"ground"))) && (yyGetBool(yyfequal(_inst.gmlwings,0))) && (yyGetBool(yyfequal(_inst.gravity,0)))) {{
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) || (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.x)))) {{
 if ( (yyGetBool(yyfequal(_inst.gmljump,0))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x000002D7) ))))) {{
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-2);
 _inst.y = (_inst.y instanceof Long ? _inst.y.subtract(1) : --_inst.y);
 _inst.gmljump=1;
@@ -1098452,8 +1099119,8 @@ _inst.hspeed=1;
 ;}
  else {{
 if ( (yyGetBool(yyfequal(_inst.gmljump2,0))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x000002D7) ))))) {{
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-2);
 _inst.y = (_inst.y instanceof Long ? _inst.y.subtract(1) : --_inst.y);
 _inst.gmljump2=1;
@@ -1098464,8 +1099131,8 @@ _inst.gmljump=0;
 _inst.hspeed=(-1);
 }
 ;};
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-3);
 if ( yyfgreater(_inst.gmldelay,0)) {_inst.gmldelay = (_inst.gmldelay instanceof Long ? _inst.gmldelay.subtract(1) : --_inst.gmldelay);}
 ;
@@ -1098683,8 +1099350,8 @@ __yy__v10075.gmlsprite_powerup=_inst.sprite_index;
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x0200017B) );
-audio_play_sound( YYASSET_REF(0x0200017B), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001A7) );
+audio_play_sound( YYASSET_REF(0x020001A7), 0, false );
 }
 ;}
  else {{
@@ -1099236,7 +1099903,7 @@ break;
 }
 }
 ;
-_inst.gmlsound_block=YYASSET_REF(0x0200016E);
+_inst.gmlsound_block=YYASSET_REF(0x02000197);
 _inst.gmlup=0;
 _inst.gmldown=0;
 _inst.gmlsprout=(-1);
@@ -1099333,8 +1100000,8 @@ __yy__v10096.gmlstate=2;
 __yy__v10096.gmlhelice_fly=0;
 if ( yyGetBool(gml_Script_mj_k( __yy__v10096 , _inst , global.gmlsaltar ))) {__yy__v10096.gmljumpnow=1;}
  else {if ( (yyGetBool(gml_Script_mj_k( __yy__v10096 , _inst , global.gmlsaltar_spin ))) && (yyGetBool(yyfequal(__yy__v10096.gmlholding,0))) && (yyGetBool(yyfgreater(global.gmlapariencia,1)))) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000186), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002A6), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001B5), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002DD), 0, false );};
 __yy__v10096.gmlstompstyle=1;
 }
 ;}
@@ -1099797,13 +1100464,13 @@ function gml_Object_obj_next_before_Other_10( _inst, _other )
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
 if ( yyfequal(_inst.image_index,0)) {{
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,10))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,4))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,3)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
  else {if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001BD) );
-audio_play_sound( YYASSET_REF(0x020001BD), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F4) );
+audio_play_sound( YYASSET_REF(0x020001F4), 0, false );
 }
 ;}
 ;};
@@ -1099861,13 +1100528,13 @@ __yy__v10118.gmlready=1;
 ;}
  else {if ( yyfequal(_inst.image_index,1)) {{
 if ( (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,2))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,3))) || (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,9)))) {{
-audio_stop_sound( YYASSET_REF(0x020001BE) );
-audio_play_sound( YYASSET_REF(0x020001BE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F5) );
+audio_play_sound( YYASSET_REF(0x020001F5), 0, false );
 }
 ;}
  else {if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x0000023D)).gmlvalue,14)) {{
-audio_stop_sound( YYASSET_REF(0x020001BC) );
-audio_play_sound( YYASSET_REF(0x020001BC), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F3) );
+audio_play_sound( YYASSET_REF(0x020001F3), 0, false );
 }
 ;}
 ;};
@@ -1100037,8 +1100704,8 @@ function gml_Object_obj_night_change_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1102657,15 +1103324,15 @@ ___swc4639___ = 1;
 }
 switch( ___swc4639___ ) {
 case 0: {
-_inst.gmlsound_block=YYASSET_REF(0x020002A9);
+_inst.gmlsound_block=YYASSET_REF(0x020002E0);
 break;
 }
 case 1: {
-_inst.gmlsound_block=YYASSET_REF(0x0200016E);
+_inst.gmlsound_block=YYASSET_REF(0x02000197);
 break;
 }
 default: {
-_inst.gmlsound_block=YYASSET_REF(0x0200029A);
+_inst.gmlsound_block=YYASSET_REF(0x020002D1);
 }
 }
 ;
@@ -1102744,8 +1103411,8 @@ __yy__v10199.gmlstate=2;
 __yy__v10199.gmlhelice_fly=0;
 if ( yyGetBool(gml_Script_mj_k( __yy__v10199 , _inst , global.gmlsaltar ))) {__yy__v10199.gmljumpnow=1;}
  else {if ( (yyGetBool(gml_Script_mj_k( __yy__v10199 , _inst , global.gmlsaltar_spin ))) && (yyGetBool(yyfequal(__yy__v10199.gmlholding,0))) && (yyGetBool(yyfgreater(global.gmlapariencia,1)))) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000186), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002A6), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001B5), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002DD), 0, false );};
 __yy__v10199.gmlstompstyle=1;
 }
 ;}
@@ -1103005,7 +1103672,7 @@ case 0: {
 _inst.sprite_index=YYASSET_REF(0x01000D0D);
 _inst.image_speed=0;
 _inst.gmlsprite_wings=YYASSET_REF(0x01000E49);
-_inst.gmlsound_block=YYASSET_REF(0x0200029A);
+_inst.gmlsound_block=YYASSET_REF(0x020002D1);
 var ___sw4648___ = global.gmlbg_level; 
 var ___swc4649___ = -1;
 if (yyCompareVal(___sw4648___,"snow",g_GMLMathEpsilon, false)==0) {
@@ -1103095,21 +1103762,21 @@ break;
 ;
 _inst.image_speed=0.15;
 _inst.gmlsprite_wings=YYASSET_REF(0x01001256);
-_inst.gmlsound_block=YYASSET_REF(0x0200029A);
+_inst.gmlsound_block=YYASSET_REF(0x020002D1);
 break;
 }
 case 2: {
 _inst.sprite_index=YYASSET_REF(0x0100057E);
 _inst.image_speed=0.15;
 _inst.gmlsprite_wings=YYASSET_REF(0x010013F5);
-_inst.gmlsound_block=YYASSET_REF(0x020002A9);
+_inst.gmlsound_block=YYASSET_REF(0x020002E0);
 break;
 }
 case 3: {
 _inst.sprite_index=YYASSET_REF(0x010008D3);
 _inst.image_speed=0.25;
 _inst.gmlsprite_wings=YYASSET_REF(0x01000A3B);
-_inst.gmlsound_block=YYASSET_REF(0x0200016E);
+_inst.gmlsound_block=YYASSET_REF(0x02000197);
 break;
 }
 }
@@ -1103212,13 +1103879,13 @@ __yy__v10212.gmlhelice_fly=0;
 if ( yyGetBool(gml_Script_mj_k( __yy__v10212 , _inst , global.gmlsaltar ))) {__yy__v10212.gmljumpnow=1;}
  else {if ( (yyGetBool(gml_Script_mj_k( __yy__v10212 , _inst , global.gmlsaltar_spin ))) && (yyGetBool(yyfequal(__yy__v10212.gmlholding,0))) && (yyGetBool(yyfgreater(global.gmlapariencia,1)))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000186) );
-audio_play_sound( YYASSET_REF(0x02000186), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B5) );
+audio_play_sound( YYASSET_REF(0x020001B5), 0, false );
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002A6) );
-audio_play_sound( YYASSET_REF(0x020002A6), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002DD) );
+audio_play_sound( YYASSET_REF(0x020002DD), 0, false );
 }
 ;};
 __yy__v10212.gmlstompstyle=1;
@@ -1104709,7 +1105376,7 @@ _inst.gravity=0;
 if ( yyfgreater(_inst.vspeed,0)) {{
 _inst.vspeed=0;
 if ( yyfequal(_inst.gmlfly,2)) {{
-audio_play_sound( YYASSET_REF(0x020001A8), 0, false );
+audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005D7);
 _inst.SetImageIndexGML( 0 );
 _inst.image_speed=0.5;
@@ -1105482,7 +1106149,7 @@ _inst.gravity=0;
 if ( yyfgreater(_inst.vspeed,0)) {{
 _inst.vspeed=0;
 if ( yyfequal(_inst.gmlfly,2)) {{
-audio_play_sound( YYASSET_REF(0x020001A8), 0, false );
+audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005D8);
 _inst.SetImageIndexGML( 0 );
 _inst.image_speed=0.5;
@@ -1106198,8 +1106865,8 @@ _inst.alarm[__yy_gml_array_check_index_set(11)]=20;
 function gml_Object_obj_NSMBU_bowser_Alarm_4( _inst, _other )
 {
 var gmlfireball;
-audio_stop_sound( YYASSET_REF(0x020000EA) );
-audio_play_sound( YYASSET_REF(0x020000EA), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000ED) );
+audio_play_sound( YYASSET_REF(0x020000ED), 0, false );
 var ___sw4678___ = _inst.gmlmulti_cont; 
 var ___swc4679___ = -1;
 if (yyCompareVal(___sw4678___,0,g_GMLMathEpsilon, false)==0) {
@@ -1106429,8 +1107096,8 @@ return;
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020000EE) );
-audio_play_sound( YYASSET_REF(0x020000EE), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F1) );
+audio_play_sound( YYASSET_REF(0x020000F1), 0, false );
 _inst.gmlmulti_fire=1;
 }
 ;}
@@ -1106449,8 +1107116,8 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=60;};
 // 
 function gml_Object_obj_NSMBU_bowser_Alarm_2( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020000EA) );
-audio_play_sound( YYASSET_REF(0x020000EA), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000ED) );
+audio_play_sound( YYASSET_REF(0x020000ED), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),24), yyfminus(__yy_gml_errCheck(_inst.y),10), YYASSET_REF(0x00000225) );}
  else {gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),24), yyfminus(__yy_gml_errCheck(_inst.y),10), YYASSET_REF(0x00000225) );};
 }
@@ -1106557,7 +1107224,7 @@ _inst.gmlfire_jump=choose( 0, 0, 1, 0, 1 );
  else {{
 _inst.gmlstate=2;
 _inst.gmljump=2;
-var gmlsonido_jump = choose( YYASSET_REF(0x020000EC), YYASSET_REF(0x020000ED) );
+var gmlsonido_jump = choose( YYASSET_REF(0x020000EF), YYASSET_REF(0x020000F0) );
 audio_stop_sound( gmlsonido_jump );
 audio_play_sound( gmlsonido_jump, 0, false );
 if ( yyfequal(_inst.gmlfire_jump,1)) {_inst.vspeed=__yy_gml_errCheck( - __yy_gml_errCheck(yyfminus(3,__yy_gml_errCheck(yyftime(2.5,__yy_gml_errCheck(gmlmini))))));}
@@ -1106896,13 +1107563,13 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfgr
  else {_inst.image_speed=0.5;};};
 if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {{
 if ( (yyGetBool((yyGetBool(yyfgreaterequal(_inst.image_index,17))) && (yyGetBool(yyfless(_inst.image_index,18))))) || (yyGetBool((yyGetBool(yyfgreaterequal(_inst.image_index,(-18)))) && (yyGetBool(yyfless(_inst.image_index,(-17))))))) {{
-audio_stop_sound( YYASSET_REF(0x020000EF) );
-audio_play_sound( YYASSET_REF(0x020000EF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F2) );
+audio_play_sound( YYASSET_REF(0x020000F2), 0, false );
 }
 ;}
  else {if ( (yyGetBool((yyGetBool(yyfgreaterequal(_inst.image_index,0))) && (yyGetBool(yyfless(_inst.image_index,1))))) || (yyGetBool((yyGetBool(yyflessequal(_inst.image_index,0))) && (yyGetBool(yyfgreater(_inst.image_index,(-1))))))) {{
-audio_stop_sound( YYASSET_REF(0x020000F0) );
-audio_play_sound( YYASSET_REF(0x020000F0), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F3) );
+audio_play_sound( YYASSET_REF(0x020000F3), 0, false );
 }
 ;}
 ;};
@@ -1107144,7 +1107811,7 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001B7) ))) {return;}
 ;
 if ( (yyGetBool(yyfgreater(global.gmlyoshi,0))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5))))) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001C5)).gmlgran_golpe,1)))) {{
-audio_play_sound( YYASSET_REF(0x0200014B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000166), 0, false );
 {
 var __yy__v10316 = GetWithArray(_other.id );
 for( var __yy__v10317 in __yy__v10316 ) {
@@ -1107340,7 +1108007,7 @@ if ( yyfgreater(_inst.vspeed,0)) {{
 _inst.vspeed=0;
 gmlcol_one_top=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x00000233), 0, 0 );
 if ( yyGetBool(gmlcol_one_top)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v10328 = GetWithArray(gmlcol_one_top );
@@ -1107435,8 +1108102,8 @@ __yy__v10336.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020000E9) );
-audio_play_sound( YYASSET_REF(0x020000E9), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EC) );
+audio_play_sound( YYASSET_REF(0x020000EC), 0, false );
 {
 var __yy__v10337 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) ) );
 for( var __yy__v10338 in __yy__v10337 ) {
@@ -1107461,8 +1108128,8 @@ __yy__v10342.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020000E9) );
-audio_play_sound( YYASSET_REF(0x020000E9), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EC) );
+audio_play_sound( YYASSET_REF(0x020000EC), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) {{
 {
 var __yy__v10343 = GetWithArray(YYASSET_REF(0x000001D2) );
@@ -1107647,8 +1108314,8 @@ __yy__v10354.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020000E9) );
-audio_play_sound( YYASSET_REF(0x020000E9), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000EC) );
+audio_play_sound( YYASSET_REF(0x020000EC), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) );
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-3.5);
@@ -1107972,8 +1108639,8 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=choose( 240, 300, 240, 300 );
 function gml_Object_obj_NSMBU_bowserjr_Alarm_8( _inst, _other )
 {
 if ( yyfnotequal(_inst.gmlfire,3)) {{
-audio_stop_sound( YYASSET_REF(0x020000F2) );
-audio_play_sound( YYASSET_REF(0x020000F2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F5) );
+audio_play_sound( YYASSET_REF(0x020000F5), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),13), yyfplus(__yy_gml_errCheck(_inst.y),3), YYASSET_REF(0x00000228) );}
  else {gml_Script_instance_create( _inst , _other , yyfminus(__yy_gml_errCheck(_inst.x),13), yyfplus(__yy_gml_errCheck(_inst.y),3), YYASSET_REF(0x00000228) );};
 }
@@ -1108017,9 +1108684,9 @@ _inst.gmlgroundpount=1;
 if ( (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x000002D7), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000255), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x000002D9), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000093), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000093), 1, 0 )))) {_inst.vspeed=(-0.5);}
  else {_inst.vspeed=(-6);};
 _inst.hspeed=0;
-audio_stop_sound( YYASSET_REF(0x020000F5) );
-audio_play_sound( YYASSET_REF(0x020000F5), 0, false );
-audio_play_sound( YYASSET_REF(0x020000F3), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F8) );
+audio_play_sound( YYASSET_REF(0x020000F8), 0, false );
+audio_play_sound( YYASSET_REF(0x020000F6), 0, false );
 }
 
 // #####################################################################################################
@@ -1108073,7 +1108740,7 @@ function gml_Object_obj_NSMBU_bowserjr_Alarm_2( _inst, _other )
 {
 if ( yyfequal(_inst.gmlhitpoints,0)) {event_user( _inst , _other , 0 );}
  else {{
-audio_play_sound( YYASSET_REF(0x020000F4), 0, false );
+audio_play_sound( YYASSET_REF(0x020000F7), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005F5);
 _inst.SetImageIndexGML( 0 );
 _inst.SetImageIndexGML( 0 );
@@ -1108145,8 +1108812,8 @@ _inst.gmljump=2;
 _inst.gmlgroundpount=0;
 if ( (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x000002D7), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000255), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x000002D9), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000093), 1, 0 ))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, _inst.bbox_top, YYASSET_REF(0x00000093), 1, 0 )))) {_inst.vspeed=(-0.5);}
  else {_inst.vspeed=(-3.5);};
-audio_stop_sound( YYASSET_REF(0x020000F5) );
-audio_play_sound( YYASSET_REF(0x020000F5), 0, false );
+audio_stop_sound( YYASSET_REF(0x020000F8) );
+audio_play_sound( YYASSET_REF(0x020000F8), 0, false );
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfgreater(_inst.x,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x),64)))) && (yyGetBool(yyfequal(_inst.gmldirect,(-1))))) {_inst.hspeed=(-2);}
  else {if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfless(_inst.x,yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x),64)))) && (yyGetBool(yyfequal(_inst.gmldirect,1)))) {_inst.hspeed=2;}
  else {_inst.hspeed=choose( (-2), 2 );};};
@@ -1108751,7 +1109418,7 @@ for( var __yy__v10365 in __yy__v10364 ) {
  if (!__yy__v10364.hasOwnProperty(__yy__v10365)) continue;
  var __yy__v10366 = __yy__v10364[__yy__v10365];
 for( var __yy__v10367=0, __yy__v10368=yyGetReal(gml_Script_mj_cargar( __yy__v10366 , _inst  )); __yy__v10367<__yy__v10368; __yy__v10367++) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001A0), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001D2), 0, false );}
  else {{
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x000002A9) ))) {gml_Script_instance_create( __yy__v10366 , _inst , __yy__v10366.x, yyfplus(__yy_gml_errCheck(__yy__v10366.y),5), YYASSET_REF(0x000002A9) );}
 ;
@@ -1109014,7 +1109681,7 @@ __yy__v10395.depth=(-3);
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020000F1), 0, false );
+audio_play_sound( YYASSET_REF(0x020000F4), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005F2);
 _inst.SetImageIndexGML( 0 );
 _inst.gmlhitpoints=0;
@@ -1109031,7 +1109698,7 @@ _inst.alarm[__yy_gml_array_check_index_set(2)]=30;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020000F8), 0, false );
+audio_play_sound( YYASSET_REF(0x020000FB), 0, false );
 _inst.sprite_index=YYASSET_REF(0x010005F2);
 _inst.SetImageIndexGML( 0 );
 _inst.gmlhitpoints = (_inst.gmlhitpoints instanceof Long ? _inst.gmlhitpoints.subtract(1) : --_inst.gmlhitpoints);
@@ -1111884,19 +1112551,19 @@ ___swc4715___ = 3;
 }
 switch( ___swc4715___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x02000248), 0, false );
+audio_play_sound( YYASSET_REF(0x0200027F), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x0200029D), 0, false );
+audio_play_sound( YYASSET_REF(0x020002D4), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x020002C1), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F8), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x020001A3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001D5), 0, false );
 break;
 }
 }
@@ -1117090,8 +1117757,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C2) );
-audio_play_sound( YYASSET_REF(0x020001C2), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F9) );
+audio_play_sound( YYASSET_REF(0x020001F9), 0, false );
 }
 ;}
 ;
@@ -1117172,7 +1117839,7 @@ __yy__v10868.alarm[__yy_gml_array_check_index_set(0)]=15;
 }
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000030B)).image_speed,0)))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 {
 var __yy__v10869 = GetWithArray(YYASSET_REF(0x0000030B) );
 for( var __yy__v10870 in __yy__v10869 ) {
@@ -1117185,7 +1117852,7 @@ event_user( __yy__v10871 , _inst , 0 );}
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000030B) ))) {{
 gml_Script_instance_create( _inst , _other , camera_get_view_x( view_get_camera( 0 ) ), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x0000030B) );
-audio_play_sound( YYASSET_REF(0x020001C3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001FA), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000027) ))) {{
@@ -1118110,7 +1118777,7 @@ function gml_Object_obj_parcarry_Step_0( _inst, _other )
 if ( yyGetBool(_inst.gmlheld)) {{
 if ( (yyGetBool(!yyGetBool(gml_Script_mj_k( _inst , _other , global.gmllanzar_agarrar )))) && (yyGetBool(yyfequal(_inst.gmlready,1))) && (yyGetBool(yyfequal(_inst.gmlcloud,0)))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
-audio_play_sound( YYASSET_REF(0x02000255), 0, false );
+audio_play_sound( YYASSET_REF(0x0200028C), 0, false );
 _inst.ystart=_inst.y;
 {
 var __yy__v10899 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
@@ -1118729,7 +1119396,7 @@ var __yy__v10933 = GetWithArray(YYASSET_REF(0x000000C9) );
 for( var __yy__v10934 in __yy__v10933 ) {
  if (!__yy__v10933.hasOwnProperty(__yy__v10934)) continue;
  var __yy__v10935 = __yy__v10933[__yy__v10934];
-if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3469 );
+if ( (yyGetBool(yyfgreaterequal(__yy__v10935.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v10935.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -3470 );
 gml_c[__yy_gml_array_check_index_set(__yy__v10935.gmlvalue)]=__yy__v10935.id;}
 ;}
 }
@@ -1119253,7 +1119920,7 @@ function gml_Object_obj_parent_resource_Collision_obj_key_res( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(_inst.gmldrag,0))) && (yyGetBool(yyfequal(_other.gmldrag,0)))) {{
 if ( (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000074)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000078)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x000001C3)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x000001C1)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x000001BD)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x000001BF)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000183)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000181)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000186)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000065)))) || (yyGetBool(yyfequal(_inst.object_index,YYASSET_REF(0x00000063))))) {{
-audio_play_sound( YYASSET_REF(0x0200027C), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B3), 0, false );
 {
 var __yy__v10948 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v10949 in __yy__v10948 ) {
@@ -1119521,7 +1120188,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v10966 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),__yy_gml_errCheck(_inst.gmlwings_x)), yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.y),__yy_gml_errCheck(_inst.gmlwings_y))),16), YYASSET_REF(0x00000334) ) );
 for( var __yy__v10967 in __yy__v10966 ) {
@@ -1120187,14 +1120854,14 @@ ___swc4771___ = 2;
 switch( ___swc4771___ ) {
 case 0: {
 _inst.SetImageIndexGML( 1 );
-audio_play_sound( YYASSET_REF(0x020001C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000200), 0, false );
 _inst.gmlc_button=16777215;
 break;
 }
 case 1: {
 if ( !yyGetBool(_inst.gmlbloqueado)) {{
 _inst.SetImageIndexGML( 1 );
-audio_play_sound( YYASSET_REF(0x020002BF), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F6), 0, false );
 _inst.gmlc_button=16777215;
 }
 ;}
@@ -1120204,7 +1120871,7 @@ break;
 case 2: {
 if ( (yyGetBool(yyfgreater(global.gmllives,0))) || (yyGetBool(yyfequal(global.gmldsm,0)))) {{
 _inst.SetImageIndexGML( 1 );
-audio_play_sound( YYASSET_REF(0x020001E0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000217), 0, false );
 if ( yyfnotequal(global.gmlpostnivel,0)) {global.gmlpostnivel=0;}
 ;
 _inst.gmlc_button=16777215;
@@ -1120283,7 +1120950,7 @@ if ( (yyGetBool(!yyGetBool(_inst.gmlbloqueado))) && (yyGetBool(yyfnotequal(globa
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002A8) )))) && (yyGetBool(yyfequal(_inst.gmlcanpress,1))) && (yyGetBool(yyfequal(_inst.gmltype,1))) && (yyGetBool(yyfequal(_inst.image_index,0)))) {{
 _inst.SetImageIndexGML( 1 );
 _inst.gmlc_button=16777215;
-audio_play_sound( YYASSET_REF(0x020002BF), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F6), 0, false );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=6;
 }
@@ -1120547,15 +1121214,15 @@ __yy__v10992.gmlsprite_powerup=_inst.sprite_index;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020001CB), 0, false );
+audio_play_sound( YYASSET_REF(0x02000202), 0, false );
 }
 ;}
 ;
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020001D7) );
-audio_play_sound( YYASSET_REF(0x020001D7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200020E) );
+audio_play_sound( YYASSET_REF(0x0200020E), 0, false );
 }
 ;};
 instance_destroy( _inst  );
@@ -1121663,7 +1122330,7 @@ _inst.image_speed=0.5;
 // global.levelmusic = snd_gameover
 // global.drez = "2559F35097-2021"
 // global.ctor = "2026 | SMMWE WEB" // 
-// global.ver = "V1.4.2"   // versión de la web (la del último release)
+// global.ver = "V1.4.3"   // versión de la web (la del último release)
 // global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 07122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 // online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 // admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
@@ -1121857,7 +1122524,7 @@ global.gmlfont_google=font_add( "fontcjk.ttf", 12, 0, 0, 32, 128 );
 global.gmllevelmusic=YYASSET_REF(0x0200007C);
 global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
-global.gmlver="V1.4.2";
+global.gmlver="V1.4.3";
 global.gmldescver=yyfplus(yyfplus("Build ver. 3.5.1 Web ",__yy_gml_errCheck(global.gmlver))," - 07122026");
 _inst.gmlonline_ping_id=(-1);
 _inst.gmladmin_msgs=(__yy_gml_array_create([]));
@@ -1125555,7 +1126222,7 @@ function gml_Object_obj_pink_coin_Other_10( _inst, _other )
 {
 global.gmlpink_coins = (global.gmlpink_coins instanceof Long ? global.gmlpink_coins.add(1) : ++global.gmlpink_coins);
 _inst.gmlcogida=true;
-if ( yyfequal(global.gmlpink_coins,global.gmlpink_coins_total)) {audio_play_sound( YYASSET_REF(0x020001D1), 0, false );}
+if ( yyfequal(global.gmlpink_coins,global.gmlpink_coins_total)) {audio_play_sound( YYASSET_REF(0x02000208), 0, false );}
  else {{
 var ___sw4814___ = global.gmlpink_coins; 
 var ___swc4815___ = -1;
@@ -1125573,19 +1126240,19 @@ ___swc4815___ = 3;
 }
 switch( ___swc4815___ ) {
 case 0: {
-audio_play_sound( YYASSET_REF(0x020001CD), 0, false );
+audio_play_sound( YYASSET_REF(0x02000204), 0, false );
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x020001CE), 0, false );
+audio_play_sound( YYASSET_REF(0x02000205), 0, false );
 break;
 }
 case 2: {
-audio_play_sound( YYASSET_REF(0x020001CF), 0, false );
+audio_play_sound( YYASSET_REF(0x02000206), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x020001D0), 0, false );
+audio_play_sound( YYASSET_REF(0x02000207), 0, false );
 break;
 }
 }
@@ -1126534,7 +1127201,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v11149 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v11150 in __yy__v11149 ) {
@@ -1126920,8 +1127587,8 @@ _inst.alarm[__yy_gml_array_check_index_set(2)]=100;
 function gml_Object_obj_plant_fire_Alarm_3( _inst, _other )
 {
 var gmlshoot;
-audio_stop_sound( YYASSET_REF(0x020001D4) );
-audio_play_sound( YYASSET_REF(0x020001D4), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200020B) );
+audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
 if ( yyfnotequal(global.gmlapariencia,3)) {_inst.SetImageIndexGML( 0 );}
 ;
 if ( (yyGetBool(yyfequal(_inst.sprite_index,_inst.gmls_up))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01000919))))) {_inst.gmlposy_fire=yyfminus(__yy_gml_errCheck(_inst.y),11);}
@@ -1127925,8 +1128592,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1127934,8 +1128601,8 @@ _inst.gmlcrecer_h=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1128099,7 +1128766,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v11194 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.x),__yy_gml_errCheck(yyftime(__yy_gml_errCheck(_inst.gmlsize_x),16)))),8), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v11195 in __yy__v11194 ) {
@@ -1128597,8 +1129264,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1128606,8 +1129273,8 @@ _inst.gmlcrecer_h=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1129110,7 +1129777,7 @@ _inst.gmleffect_hover=0;
 // 
 function gml_Object_obj_play_screen_Other_12( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x020001D2), 0, false );
+audio_play_sound( YYASSET_REF(0x02000209), 0, false );
 {
 var __yy__v11236 = GetWithArray(YYASSET_REF(0x00000266) );
 for( var __yy__v11237 in __yy__v11236 ) {
@@ -1129388,7 +1130055,7 @@ __yy__v11250.gmltemp_ready=0;}
 ;
 _inst.sprite_index=gml_Script_scr_NSMBU_climb_pole( _inst , _other  );
 _inst.image_speed=0.5;
-audio_play_sound( YYASSET_REF(0x0200012C), 0, false );
+audio_play_sound( YYASSET_REF(0x02000144), 0, false );
 _inst.gmlanim_pole=1;
 _inst.gmlmoverse=0;
 _inst.gmlready_move=0;
@@ -1129646,7 +1130313,7 @@ function gml_Object_obj_player_goal_nsmbu_Alarm_5( _inst, _other )
 if ( yyfequal(_inst.gmlready4,1)) {{
 _inst.gmlready=2;
 _inst.gmlanim_pole=0;
-audio_play_sound( YYASSET_REF(0x02000104), 0, false );
+audio_play_sound( YYASSET_REF(0x02000108), 0, false );
 _inst.sprite_index=gml_Script_scr_NSMBU_goal_pole( _inst , _other  );
 _inst.image_speed=0.5;
 _inst.SetImageIndexGML( 0 );
@@ -1130099,7 +1130766,7 @@ _inst.SetImageIndexGML( 0 );
 _inst.image_speed=1.2;
 _inst.gmlmoverse=1;
 _inst.hspeed=1.5;
-audio_play_sound( choose( YYASSET_REF(0x0200012E), YYASSET_REF(0x0200012F) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000146), YYASSET_REF(0x02000147) ), 0, false );
 }
 ;}
  else {{
@@ -1131062,8 +1131729,8 @@ event_inherited( _inst , _other  );
 // 
 function gml_Object_obj_player_goal_smb1_Alarm_11( _inst, _other )
 {
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000129), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x0200020A), 0, false );};
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x0200013E), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x02000241), 0, false );};
 _inst.vspeed=1.5;
 }
 
@@ -1131152,7 +1131819,7 @@ _inst.depth=14;
 // 
 function gml_Object_obj_player_goal_smb1_Alarm_2( _inst, _other )
 {
-if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000003) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001FB) ))))) {{
+if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000003) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000232) ))))) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x0000012D) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,0)))) {{
 {
 var __yy__v11350 = GetWithArray(YYASSET_REF(0x00000104) );
@@ -1131386,8 +1132053,8 @@ event_user( _inst , _other , 13 );
 function gml_Object_obj_player_goal_smb1_Collision_obj_flagpole( _inst, _other )
 {
 if ( (yyGetBool((yyGetBool(yyfequal(_inst.gmlready,0))) && (yyGetBool(yyfequal(_inst.gmlready4,0))) && (yyGetBool(instance_exists( YYASSET_REF(0x000002C6) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000002C6)).gmlready,1))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(_other.y),128)))) && (yyGetBool(yyfequal(_inst.gmlin_solid,0))))) || (yyGetBool((yyGetBool(yyfequal(_inst.gmlready,0))) && (yyGetBool(yyfequal(_inst.gmlready4,0))) && (yyGetBool(yyfequal(_inst.gmlin_solid,1)))))) {{
-if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x020001FA), 0, false );}
- else {if ( yyfequal(global.gmlpowerup,(-50))) {audio_play_sound( YYASSET_REF(0x020001FB), 0, false );}
+if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x02000231), 0, false );}
+ else {if ( yyfequal(global.gmlpowerup,(-50))) {audio_play_sound( YYASSET_REF(0x02000232), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x02000003), 0, false );};};
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
@@ -1132257,7 +1132924,7 @@ event_user( __yy__v11364 , _inst , 5 );
 // 
 function gml_Object_obj_player_goal_smw_castle_Alarm_6( _inst, _other )
 {
-if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001F6) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200025A) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200001B) ))))) {{
+if ( (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200022D) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x02000291) )))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200001B) ))))) {{
 var ___sw4898___ = global.gmlapariencia; 
 var ___swc4899___ = -1;
 if (yyCompareVal(___sw4898___,0,g_GMLMathEpsilon, false)==0) {
@@ -1132274,12 +1132941,12 @@ ___swc4899___ = 3;
 }
 switch( ___swc4899___ ) {
 case 0: {
-if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x020001F9), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020001FD), 0, false );};
+if ( yyfequal(global.gmlpowerup,(-85))) {audio_play_sound( YYASSET_REF(0x02000230), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x02000234), 0, false );};
 break;
 }
 case 1: {
-audio_play_sound( YYASSET_REF(0x02000266), 0, false );
+audio_play_sound( YYASSET_REF(0x0200029D), 0, false );
 break;
 }
 case 2: {
@@ -1132287,7 +1132954,7 @@ audio_play_sound( YYASSET_REF(0x02000004), 0, false );
 break;
 }
 case 3: {
-audio_play_sound( YYASSET_REF(0x02000103), 0, false );
+audio_play_sound( YYASSET_REF(0x02000106), 0, false );
 break;
 }
 }
@@ -1132319,7 +1132986,7 @@ __yy__v11370.alarm[__yy_gml_array_check_index_set(0)]=60;}
 ;}
 ;
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-85)))) && (yyGetBool(yyfequal(_inst.gmllink_mode,0))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000007B) ))))) {{
-audio_play_sound( YYASSET_REF(0x02000220), 0, false );
+audio_play_sound( YYASSET_REF(0x02000257), 0, false );
 _inst.gmllink_mode=1;
 }
 ;}
@@ -1132372,7 +1133039,7 @@ __yy__v11373.gmlmov=1;}
 }
 ;}
  else {_inst.hspeed=1.5;};
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000102), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x02000105), 0, false );}
 ;
 _inst.gmllink_mode=2;
 }
@@ -1135154,8 +1135821,8 @@ _inst.alarm[__yy_gml_array_check_index_set(10)]=1;
 // 
 function gml_Object_obj_podoboo_Alarm_2( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001D4) );
-audio_play_sound( YYASSET_REF(0x020001D4), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200020B) );
+audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) && (yyGetBool(yyfgreater(yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8),yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),12)))) && (yyGetBool(yyfnotequal(global.gmlapariencia,0))) && (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"forest"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1))))) || (yyGetBool((yyGetBool(yyfequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))))))) {{
 if ( yyfequal(global.gmlbg_level,"forest")) {gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),26), YYASSET_REF(0x000002F4) );}
  else {gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),26), YYASSET_REF(0x000002F3) );};
@@ -1135657,8 +1136324,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1135668,8 +1136335,8 @@ _inst.gmlcrecer_v=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1135680,8 +1136347,8 @@ _inst.gmlcrecer_v=0;
 ;}
 ;};
 if ( yyfequal(_inst.gmlcrecer_v2,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.image_yscale=_inst.gmlsize_y;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1135689,8 +1136356,8 @@ _inst.gmlcrecer_v2=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v2,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.image_yscale=_inst.gmlsize_y;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1136627,7 +1137294,7 @@ if ( (yyGetBool((yyGetBool(yyfless(_inst.hspeed,0))) && (yyGetBool(collision_rec
 gmlcol_one_left=collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000231), 0, 0 );
 gmlcol_one_right=collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.gmla)), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),8), YYASSET_REF(0x00000232), 0, 0 );
 if ( (yyGetBool(yyfgreater(_inst.hspeed,0))) && (yyGetBool(gmlcol_one_left))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v11472 = GetWithArray(gmlcol_one_left );
@@ -1136641,7 +1137308,7 @@ __yy__v11474.gmlrot=1;}
 ;}
 ;
 if ( (yyGetBool(yyfless(_inst.hspeed,0))) && (yyGetBool(gmlcol_one_right))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v11475 = GetWithArray(gmlcol_one_right );
@@ -1137345,13 +1138012,13 @@ __yy__v11501.gmlsprite_powerup=_inst.sprite_index;
 }
 ;
 if ( yyfequal(_inst.object_index,YYASSET_REF(0x00000303))) {{
-audio_stop_sound( YYASSET_REF(0x02000241) );
-audio_play_sound( YYASSET_REF(0x02000241), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000278) );
+audio_play_sound( YYASSET_REF(0x02000278), 0, false );
 }
 ;}
  else {if ( yyfequal(_inst.object_index,YYASSET_REF(0x000001F8))) {{
-audio_stop_sound( YYASSET_REF(0x02000242) );
-audio_play_sound( YYASSET_REF(0x02000242), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000279) );
+audio_play_sound( YYASSET_REF(0x02000279), 0, false );
 }
 ;}
  else {{
@@ -1137419,8 +1138086,8 @@ __yy__v11510.gmlsprite_powerup=_inst.sprite_index;
 }
 ;
 if ( yyfequal(_inst.object_index,YYASSET_REF(0x000001F8))) {{
-audio_stop_sound( YYASSET_REF(0x02000242) );
-audio_play_sound( YYASSET_REF(0x02000242), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000279) );
+audio_play_sound( YYASSET_REF(0x02000279), 0, false );
 }
 ;}
  else {{
@@ -1137436,8 +1138103,8 @@ audio_play_sound( gml_Script_scr_snd_powerup( _inst , _other  ), 0, false );
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x0200017B) );
-audio_play_sound( YYASSET_REF(0x0200017B), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001A7) );
+audio_play_sound( YYASSET_REF(0x020001A7), 0, false );
 }
 ;}
  else {{
@@ -1137962,7 +1138629,7 @@ _inst.gmltype=1;
 }
 }
 ;
-if ( yyfequal(_inst.gmls_sprout,(-50))) {audio_play_sound( YYASSET_REF(0x02000244), 0, false );}
+if ( yyfequal(_inst.gmls_sprout,(-50))) {audio_play_sound( YYASSET_REF(0x0200027B), 0, false );}
  else {audio_play_sound( gml_Script_scr_snd_sprout( _inst , _other  ), 0, false );};
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(1)]=1;
@@ -1138377,8 +1139044,8 @@ _inst.gmltype=1;
 }
 }
 ;
-if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000C4E))) {audio_play_sound( YYASSET_REF(0x0200021A), 0, false );}
- else {if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000DAD))) {audio_play_sound( YYASSET_REF(0x02000244), 0, false );}
+if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000C4E))) {audio_play_sound( YYASSET_REF(0x02000251), 0, false );}
+ else {if ( yyfequal(_inst.sprite_index,YYASSET_REF(0x01000DAD))) {audio_play_sound( YYASSET_REF(0x0200027B), 0, false );}
  else {audio_play_sound( gml_Script_scr_snd_sprout( _inst , _other  ), 0, false );};};
 if ( yyfequal(_inst.gmltype,0)) {{
 _inst.visible=true;
@@ -1138503,7 +1139170,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v11538 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v11539 in __yy__v11538 ) {
@@ -1138759,8 +1139426,8 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x00000109) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlactive_menu,0)))) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001BF) );
-audio_play_sound( YYASSET_REF(0x020001BF), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001F6) );
+audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
 }
 ;}
 ;
@@ -1139295,7 +1139962,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v11565 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v11566 in __yy__v11565 ) {
@@ -1139750,7 +1140417,7 @@ _inst.gmlwings=0;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)))) {yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v11586 = GetWithArray(_other.id );
 for( var __yy__v11587 in __yy__v11586 ) {
@@ -1140131,7 +1140798,7 @@ function gml_Object_obj_pswitch_Other_16( _inst, _other )
 {
 if ( yyfequal(_inst.gmlpress,0)) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( YYASSET_REF(0x020001A3), 0, false );
+audio_play_sound( YYASSET_REF(0x020001D5), 0, false );
 {
 var __yy__v11610 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v11611 in __yy__v11610 ) {
@@ -1140142,7 +1140809,7 @@ __yy__v11612.sprite_index=YYASSET_REF(0x0100091C);}
 ;
 }
 ;}
- else {audio_play_sound( YYASSET_REF(0x020002C1), 0, false );};
+ else {audio_play_sound( YYASSET_REF(0x020002F8), 0, false );};
 _inst.sprite_index=YYASSET_REF(0x01000A9C);
 _inst.SetImageIndexGML( global.gmlapariencia );
 _inst.image_speed=0;
@@ -1141044,8 +1141711,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1141053,8 +1141720,8 @@ _inst.gmlcrecer_h=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1142347,7 +1143014,7 @@ room_restart(  );
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000028D)).gmlnew_texto,"")) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 gml_Script_scr_toast( _inst , _other , 1, gml_Script_scr_language( _inst , _other , 94 ) );
 }
 ;}
@@ -1143179,8 +1143846,8 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0)) {{
 if ( yyfequal(_inst.gmlactive,0)) {_inst.SetImageIndexGML( 1 );}
 ;
 if ( yyfequal(_inst.gmlactive,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1143250,7 +1143917,7 @@ event_user( __yy__v11739 , _inst , 0 );}
 }
 ;}
  else {if ( !yyGetBool(instance_exists( YYASSET_REF(0x0000023F) ))) {{
-audio_play_sound( YYASSET_REF(0x020001B9), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F0), 0, false );
 gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),198), camera_get_view_y( view_get_camera( 0 ) ), YYASSET_REF(0x0000023F) );
 yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open=1;
 _inst.gmlactive=1;
@@ -1143486,8 +1144153,8 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=180;
 function gml_Object_obj_rocangrejo_Alarm_2( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001DC) );
-audio_play_sound( YYASSET_REF(0x020001DC), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000213) );
+audio_play_sound( YYASSET_REF(0x02000213), 0, false );
 {
 var __yy__v11752 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),__yy_gml_errCheck(yyftime(8,__yy_gml_errCheck(_inst.gmldirect)))), yyfminus(__yy_gml_errCheck(_inst.y),12), YYASSET_REF(0x00000299) ) );
 for( var __yy__v11753 in __yy__v11752 ) {
@@ -1144594,7 +1145261,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v11782 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v11783 in __yy__v11782 ) {
@@ -1144867,7 +1145534,7 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;}
 // 
 function gml_Object_obj_rockparent_Collision_obj_meteorites( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};
 instance_destroy( _inst  );
 {
@@ -1145082,7 +1145749,7 @@ instance_destroy( _inst , _other );
 // 
 function gml_Object_obj_rockparent_Collision_obj_meteorites_big( _inst, _other )
 {
-if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x0200025C), 0, false );}
+if ( (yyGetBool(yyfequal(global.gmlapariencia,0))) || (yyGetBool(yyfequal(global.gmlapariencia,1)))) {audio_play_sound( YYASSET_REF(0x02000293), 0, false );}
  else {audio_play_sound( YYASSET_REF(0x0200001D), 0, false );};
 instance_destroy( _inst  );
 {
@@ -1147036,9 +1147703,9 @@ function gml_Object_obj_selecting_fps_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -1147143,9 +1147810,9 @@ if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfnotequal(_inst.gmlactive,2)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -1147215,9 +1147882,9 @@ if ( yyfequal(__yy__v11867.gmlactive,1)) {__yy__v11867.gmlactive=0;}
 _inst.gmlactive=1;
 audio_stop_sound( YYASSET_REF(0x020000A7) );
 audio_stop_sound( YYASSET_REF(0x020000A3) );
-audio_stop_sound( YYASSET_REF(0x020002BB) );
+audio_stop_sound( YYASSET_REF(0x020002F2) );
 audio_stop_sound( YYASSET_REF(0x0200009F) );
-audio_stop_sound( YYASSET_REF(0x020002BC) );
+audio_stop_sound( YYASSET_REF(0x020002F3) );
 var ___sw5086___ = _inst.gmlvalue; 
 var ___swc5087___ = -1;
 if (yyCompareVal(___sw5086___,0,g_GMLMathEpsilon, false)==0) {
@@ -1147245,12 +1147912,12 @@ break;
 }
 case 2: {
 yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlcursor=YYASSET_REF(0x01000321);
-audio_play_sound( YYASSET_REF(0x020002BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F2), 0, false );
 break;
 }
 case 3: {
 yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlcursor=YYASSET_REF(0x01000322);
-audio_play_sound( choose( YYASSET_REF(0x0200009F), YYASSET_REF(0x020002BC) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x0200009F), YYASSET_REF(0x020002F3) ), 0, false );
 break;
 }
 }
@@ -1147584,8 +1148251,8 @@ if ( yyfequal(_inst.gmlcolor,0)) {_inst.sprite_index=gml_Script_scr_semisolid_pl
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_h,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.add(1) : ++_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1147594,8 +1148261,8 @@ event_user( _inst , _other , 5 );
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_h,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_x = (_inst.gmlsize_x instanceof Long ? _inst.gmlsize_x.subtract(1) : --_inst.gmlsize_x);
 _inst.image_xscale=_inst.gmlsize_x;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1147605,8 +1148272,8 @@ event_user( _inst , _other , 5 );
 ;}
 ;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1147616,8 +1148283,8 @@ event_user( _inst , _other , 5 );
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1148530,8 +1149197,8 @@ function gml_Object_obj_settings_controls_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -1148723,8 +1149390,8 @@ function gml_Object_obj_settings_custom_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -1150914,7 +1151581,7 @@ _other.gmlholding=2;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(_other.gmlisduck,1)))) {_inst.gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 _other.gmltriple_jump=0;
 _other.gmltriple_count=0;
@@ -1150950,8 +1151617,8 @@ event_user( _inst , _other , 0 );
  else {if ( (yyGetBool(yyfequal(global.gmlyoshi,2))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5)))) && (yyGetBool(yyfgreater(_other.vspeed,0)))) {{
 event_user( _other , _inst , 1 );;
 if ( yyfless(global.gmlapariencia,2)) {{
-if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );};
+if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );};
 }
 ;}
  else {audio_play_sound( YYASSET_REF(0x02000094), 0, false );};
@@ -1151401,7 +1152068,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=0;
 }
 ;}
  else {if ( yyfgreaterequal(_inst.vspeed,0)) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001A6), YYASSET_REF(0x020001A7), YYASSET_REF(0x020001A6) ), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001D9), YYASSET_REF(0x020001DA), YYASSET_REF(0x020001D9) ), 0, false );}
  else {{
 audio_play_sound( gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
 {
@@ -1151498,7 +1152165,7 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).visible,true)) {{
 _inst.x=yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x;
 _inst.y=yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y),16);
 yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=3;
-audio_play_sound( YYASSET_REF(0x020001EA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000221), 0, false );
 gml_Script_instance_create( _inst , _other , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x, yyInst(_inst,_other,YYASSET_REF(0x000001F1)).y, YYASSET_REF(0x000001C5) );
 {
 var __yy__v12136 = GetWithArray(gml_Script_mj_cual( _inst , _other , true ) );
@@ -1152658,7 +1153325,7 @@ if ( !yyGetBool(variable_instance_exists( _inst.object_index, "bouncy" ))) {_ins
  else {_inst.vspeed=0;};};
 gmlcol_one_top=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x00000233), 0, 0 );
 if ( yyGetBool(gmlcol_one_top)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v12191 = GetWithArray(gmlcol_one_top );
@@ -1152948,7 +1153615,7 @@ for( var __yy__v12207 in __yy__v12206 ) {
 event_user( __yy__v12208 , _inst , 1 );}
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002AE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E5), 0, false );
 gml_Script_instance_create( _inst , _other , _other.x, yyfplus(__yy_gml_errCheck(_other.y),22), YYASSET_REF(0x000002EB) );
 }
 ;}
@@ -1154738,7 +1155405,7 @@ _other.gmlholding=2;
 if ( (yyGetBool(yyfequal(global.gmlapariencia,2))) && (yyGetBool(yyfequal(_other.gmlisduck,1)))) {_inst.gmlisduckhold=1;}
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_play_sound( choose( YYASSET_REF(0x0200013B), YYASSET_REF(0x0200013C) ), 0, false );
+audio_play_sound( choose( YYASSET_REF(0x02000153), YYASSET_REF(0x02000154) ), 0, false );
 {
 var __yy__v12271 = GetWithArray(_other.id );
 for( var __yy__v12272 in __yy__v12271 ) {
@@ -1154855,8 +1155522,8 @@ event_user( __yy__v12287 , _inst , 1 );}
 }
 ;
 if ( yyfless(global.gmlapariencia,2)) {{
-if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );};
+if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );};
 }
 ;}
  else {audio_play_sound( YYASSET_REF(0x02000094), 0, false );};
@@ -1154872,7 +1155539,7 @@ for( var __yy__v12289 in __yy__v12288 ) {
 event_user( __yy__v12290 , _inst , 1 );}
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002AD), 0, false );
+audio_play_sound( YYASSET_REF(0x020002E4), 0, false );
 gml_Script_instance_create( _inst , _other , _other.x, yyfplus(__yy_gml_errCheck(_other.y),22), YYASSET_REF(0x000002EB) );
 event_user( _inst , _other , 0 );
 }
@@ -1155310,7 +1155977,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduckhold=0;
 }
 ;}
  else {if ( yyfgreaterequal(_inst.vspeed,0)) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001A6), YYASSET_REF(0x020001A7), YYASSET_REF(0x020001A6) ), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001D9), YYASSET_REF(0x020001DA), YYASSET_REF(0x020001D9) ), 0, false );}
  else {{
 audio_play_sound( gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
 {
@@ -1156140,7 +1156807,7 @@ event_user( __yy__v12346 , _inst , 0 );}
 // 
 function gml_Object_obj_shield_left_Other_10( _inst, _other )
 {
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000219) ))) {audio_play_sound( YYASSET_REF(0x02000219), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000250) ))) {audio_play_sound( YYASSET_REF(0x02000250), 0, false );}
 ;
 }
 
@@ -1156330,7 +1156997,7 @@ event_user( __yy__v12364 , _inst , 0 );}
 // 
 function gml_Object_obj_shield_right_Other_10( _inst, _other )
 {
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000219) ))) {audio_play_sound( YYASSET_REF(0x02000219), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x02000250) ))) {audio_play_sound( YYASSET_REF(0x02000250), 0, false );}
 ;
 }
 
@@ -1156926,11 +1157593,11 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=60;
 // 
 function gml_Object_obj_skewertrunk_Destroy_0( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x020001EB) );
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_stop_sound( YYASSET_REF(0x020001EE) );
-audio_stop_sound( YYASSET_REF(0x020001EF) );
+audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_stop_sound( YYASSET_REF(0x02000225) );
+audio_stop_sound( YYASSET_REF(0x02000226) );
 }
 
 // #####################################################################################################
@@ -1156996,9 +1157663,9 @@ break;
 }
 ;
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001EE) );
-audio_play_sound( YYASSET_REF(0x020001EE), 1, true );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000225) );
+audio_play_sound( YYASSET_REF(0x02000225), 1, true );
 }
 ;}
 ;
@@ -1157023,8 +1157690,8 @@ _inst.gmlready=3;
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.gmlvuelta=2;
 _inst.image_speed=0.6;
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_play_sound( YYASSET_REF(0x020001EC), 1, true );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_play_sound( YYASSET_REF(0x02000223), 1, true );
 }
 ;}
 ;
@@ -1157096,8 +1157763,8 @@ break;
 if ( yyfequal(global.gmlapariencia,3)) {{
 _inst.gmlvuelta=1;
 _inst.image_speed=0.5;
-audio_stop_sound( YYASSET_REF(0x020001EB) );
-audio_play_sound( YYASSET_REF(0x020001EB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000222) );
+audio_play_sound( YYASSET_REF(0x02000222), 0, false );
 }
 ;}
 ;
@@ -1157518,9 +1158185,9 @@ event_user( __yy__v12385 , _inst , 0 );}
 function gml_Object_obj_skewertrunk_Other_16( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EE) );
-audio_stop_sound( YYASSET_REF(0x020001EF) );
-audio_play_sound( YYASSET_REF(0x020001EF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000225) );
+audio_stop_sound( YYASSET_REF(0x02000226) );
+audio_play_sound( YYASSET_REF(0x02000226), 0, false );
 }
 ;}
 ;
@@ -1157546,9 +1158213,9 @@ audio_play_sound( YYASSET_REF(0x020001EF), 0, false );
 function gml_Object_obj_skewertrunk_Other_15( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
  else {{
@@ -1157709,9 +1158376,9 @@ _inst.gmlready=4;
 ;}
  else {if ( (yyGetBool(yyfless(_inst.x,yyfminus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),16)))) && (yyGetBool(yyflessequal(_inst.x,_inst.xstart)))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1157723,9 +1158390,9 @@ _inst.gmlready=4;
 ;}
  else {if ( (yyGetBool(yyflessequal(_inst.x,yyfminus(__yy_gml_errCheck(_inst.xstart),128)))) || (yyGetBool((yyGetBool(yyfless(_inst.x,yyfminus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),16)))) && (yyGetBool(yyflessequal(_inst.x,_inst.xstart)))))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1157897,9 +1158564,9 @@ _inst.gmlready=4;
 ;}
  else {if ( (yyGetBool(yyfless(_inst.y,(-16)))) && (yyGetBool(yyflessequal(_inst.y,_inst.ystart)))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1157911,9 +1158578,9 @@ _inst.gmlready=4;
 ;}
  else {if ( yyflessequal(_inst.y,yyfminus(__yy_gml_errCheck(_inst.ystart),128))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1158078,9 +1158745,9 @@ _inst.gmlready=4;
 ;}
  else {if ( (yyGetBool(yyfless(_inst.x,yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),16)))) && (yyGetBool(yyflessequal(_inst.x,_inst.xstart)))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1158092,9 +1158759,9 @@ _inst.gmlready=4;
 ;}
  else {if ( yyfgreaterequal(_inst.x,yyfplus(__yy_gml_errCheck(_inst.xstart),128))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1158254,9 +1158921,9 @@ _inst.gmlready=4;
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(g_pBuiltIn.room_height),16)))) && (yyGetBool(yyfgreaterequal(_inst.y,_inst.ystart)))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1158268,9 +1158935,9 @@ _inst.gmlready=4;
 ;}
  else {if ( yyfgreaterequal(_inst.y,yyfplus(__yy_gml_errCheck(_inst.ystart),128))) {{
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x020001EC) );
-audio_stop_sound( YYASSET_REF(0x020001ED) );
-audio_play_sound( YYASSET_REF(0x020001ED), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000223) );
+audio_stop_sound( YYASSET_REF(0x02000224) );
+audio_play_sound( YYASSET_REF(0x02000224), 0, false );
 }
 ;}
 ;
@@ -1158892,8 +1159559,8 @@ _inst.hspeed=_inst.gmlprev_hspeed;
 function gml_Object_obj_sledgebro_Alarm_4( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000134) );
-audio_play_sound( YYASSET_REF(0x02000134), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200014C) );
+audio_play_sound( YYASSET_REF(0x0200014C), 0, false );
 }
 ;}
 ;
@@ -1159497,7 +1160164,7 @@ for( var __yy__v12447 in __yy__v12446 ) {
  if (!__yy__v12446.hasOwnProperty(__yy__v12447)) continue;
  var __yy__v12448 = __yy__v12446[__yy__v12447];
 for( var __yy__v12449=0, __yy__v12450=yyGetReal(gml_Script_mj_cargar( __yy__v12448 , _inst  )); __yy__v12449<__yy__v12450; __yy__v12449++) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001A0), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( YYASSET_REF(0x020001D2), 0, false );}
  else {{
 if ( !yyGetBool(instance_exists( YYASSET_REF(0x000002A9) ))) {gml_Script_instance_create( __yy__v12448 , _inst , __yy__v12448.x, yyfplus(__yy_gml_errCheck(__yy__v12448.y),5), YYASSET_REF(0x000002A9) );}
 ;
@@ -1159970,7 +1160637,7 @@ __yy__v12471.gmlskidnow=2;
 ;
 _inst.hspeed=yyInst(_inst,_other,YYASSET_REF(0x000001F1)).hspeed;
 _inst.gmldirect=yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldirect;
-audio_stop_sound( YYASSET_REF(0x020001F0) );
+audio_stop_sound( YYASSET_REF(0x02000227) );
 _inst.gmlhitpoint=0;
 _inst.sprite_index=gml_Script_scr_marioslide( _inst , _other  );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1160592,7 +1161259,7 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=90;
 // 
 function gml_Object_obj_SMB_bowser_Alarm_2( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x0200025B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000292), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {{
 {
 var __yy__v12499 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),29), yyfminus(__yy_gml_errCheck(_inst.y),2), YYASSET_REF(0x00000073) ) );
@@ -1160867,7 +1161534,7 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001B7) ))) {return;}
 ;
 if ( (yyGetBool(yyfgreater(global.gmlyoshi,0))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5))))) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001C5)).gmlgran_golpe,1)))) {{
-audio_play_sound( YYASSET_REF(0x02000210), 0, false );
+audio_play_sound( YYASSET_REF(0x02000247), 0, false );
 {
 var __yy__v12505 = GetWithArray(_other.id );
 for( var __yy__v12506 in __yy__v12505 ) {
@@ -1161049,7 +1161716,7 @@ if ( yyfgreater(_inst.vspeed,0)) {{
 _inst.vspeed=0;
 gmlcol_one_top=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x00000233), 0, 0 );
 if ( yyGetBool(gmlcol_one_top)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v12517 = GetWithArray(gmlcol_one_top );
@@ -1161123,8 +1161790,8 @@ __yy__v12525.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 {
 var __yy__v12526 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) ) );
 for( var __yy__v12527 in __yy__v12526 ) {
@@ -1161149,8 +1161816,8 @@ __yy__v12531.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x020001F6) );
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200022D) );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) {{
 {
 var __yy__v12532 = GetWithArray(YYASSET_REF(0x000001D2) );
@@ -1161334,7 +1162001,7 @@ __yy__v12543.vspeed=(-4);}
 }
 ;}
 ;
-audio_play_sound( YYASSET_REF(0x020001F6), 0, false );
+audio_play_sound( YYASSET_REF(0x0200022D), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) );
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-3.5);
@@ -1161942,7 +1162609,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v12562 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v12563 in __yy__v12562 ) {
@@ -1162380,8 +1163047,8 @@ if ( yyfgreater(_inst.hspeed,(-1))) {_inst.hspeed=(-1);}
 if ( (yyGetBool(yyfequal(global.gmlmodo_noche,1))) && (yyGetBool(yyfequal(global.gmlbg_level,"ground"))) && (yyGetBool(yyfequal(_inst.gmlwings,0))) && (yyGetBool(yyfequal(_inst.gravity,0)))) {{
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) || (yyGetBool(yyfless(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).x,_inst.x)))) {{
 if ( (yyGetBool(yyfequal(_inst.gmljump,0))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x000002D7) ))))) {{
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-2);
 _inst.y = (_inst.y instanceof Long ? _inst.y.subtract(1) : --_inst.y);
 _inst.gmljump=1;
@@ -1162394,8 +1163061,8 @@ _inst.hspeed=1;
 ;}
  else {{
 if ( (yyGetBool(yyfequal(_inst.gmljump2,0))) && (yyGetBool(!yyGetBool(place_meeting( _inst , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),16), YYASSET_REF(0x000002D7) ))))) {{
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-2);
 _inst.y = (_inst.y instanceof Long ? _inst.y.subtract(1) : --_inst.y);
 _inst.gmljump2=1;
@@ -1162406,8 +1163073,8 @@ _inst.gmljump=0;
 _inst.hspeed=(-1);
 }
 ;};
-audio_stop_sound( YYASSET_REF(0x020001DF) );
-audio_play_sound( YYASSET_REF(0x020001DF), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000216) );
+audio_play_sound( YYASSET_REF(0x02000216), 0, false );
 _inst.vspeed=(-3);
 if ( yyfgreater(_inst.gmldelay,0)) {_inst.gmldelay = (_inst.gmldelay instanceof Long ? _inst.gmldelay.subtract(1) : --_inst.gmldelay);}
 ;
@@ -1162936,7 +1163603,7 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=2;};
 // 
 function gml_Object_obj_SMB3_bowser_Alarm_2( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x0200025B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000292), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {{
 {
 var __yy__v12595 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),20), yyfminus(__yy_gml_errCheck(_inst.y),14), YYASSET_REF(0x00000073) ) );
@@ -1163286,7 +1163953,7 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001B7) ))) {return;}
 ;
 if ( (yyGetBool(yyfgreater(global.gmlyoshi,0))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5))))) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001C5)).gmlgran_golpe,1)))) {{
-audio_play_sound( YYASSET_REF(0x02000210), 0, false );
+audio_play_sound( YYASSET_REF(0x02000247), 0, false );
 {
 var __yy__v12607 = GetWithArray(_other.id );
 for( var __yy__v12608 in __yy__v12607 ) {
@@ -1163643,8 +1164310,8 @@ __yy__v12635.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x0200025A) );
-audio_play_sound( YYASSET_REF(0x0200025A), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000291) );
+audio_play_sound( YYASSET_REF(0x02000291), 0, false );
 {
 var __yy__v12636 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) ) );
 for( var __yy__v12637 in __yy__v12636 ) {
@@ -1163669,8 +1164336,8 @@ __yy__v12641.vspeed=(-4);}
 }
 ;}
 ;
-audio_stop_sound( YYASSET_REF(0x0200025A) );
-audio_play_sound( YYASSET_REF(0x0200025A), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000291) );
+audio_play_sound( YYASSET_REF(0x02000291), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) {{
 {
 var __yy__v12642 = GetWithArray(YYASSET_REF(0x000001D2) );
@@ -1163863,7 +1164530,7 @@ __yy__v12653.vspeed=(-4);}
 }
 ;}
 ;
-audio_play_sound( YYASSET_REF(0x0200025A), 0, false );
+audio_play_sound( YYASSET_REF(0x02000291), 0, false );
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000071) );
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-3.5);
@@ -1164658,7 +1165325,7 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=choose( 120, 220, 90, 120 );
 // 
 function gml_Object_obj_SMW_bowser_Alarm_2( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x0200025B), 0, false );
+audio_play_sound( YYASSET_REF(0x02000292), 0, false );
 if ( yyfequal(_inst.gmldirect,1)) {{
 {
 var __yy__v12669 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),20), yyfminus(__yy_gml_errCheck(_inst.y),11), YYASSET_REF(0x00000073) ) );
@@ -1165165,7 +1165832,7 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001B7) ))) {return;}
 ;
 if ( (yyGetBool(yyfgreater(global.gmlyoshi,0))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5))))) {{
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001C5)).gmlgran_golpe,1)))) {{
-audio_play_sound( YYASSET_REF(0x02000210), 0, false );
+audio_play_sound( YYASSET_REF(0x02000247), 0, false );
 {
 var __yy__v12675 = GetWithArray(_other.id );
 for( var __yy__v12676 in __yy__v12675 ) {
@@ -1165358,7 +1166025,7 @@ if ( yyfgreater(_inst.vspeed,0)) {{
 _inst.vspeed=0;
 gmlcol_one_top=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x00000233), 0, 0 );
 if ( yyGetBool(gmlcol_one_top)) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v12687 = GetWithArray(gmlcol_one_top );
@@ -1165826,8 +1166493,8 @@ if ( yyfequal(_inst.gmlheld,0)) {{
 if ( yyfequal(_inst.gmlinmune,0)) {{
 if ( (yyGetBool((yyGetBool(yyfequal(_other.gmlstompstyle,1))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5)))))) || (yyGetBool((yyGetBool(yyfequal(global.gmlyoshi,2))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5)))) && (yyGetBool(yyfgreater(_other.vspeed,0)))))) {{
 if ( yyfless(global.gmlapariencia,2)) {{
-if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );};
+if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );};
 }
 ;}
  else {audio_play_sound( YYASSET_REF(0x02000094), 0, false );};
@@ -1167222,8 +1167889,8 @@ _inst.speed=0;
  else {if ( yyfequal(_inst.gmlinmune,0)) {{
 if ( (yyGetBool((yyGetBool(yyfequal(_other.gmlstompstyle,1))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5)))))) || (yyGetBool((yyGetBool(yyfequal(global.gmlyoshi,2))) && (yyGetBool(yyfless(_other.bbox_bottom,yyfplus(__yy_gml_errCheck(yyfminus(__yy_gml_errCheck(_inst.bbox_top),__yy_gml_errCheck(_inst.vspeed))),5)))) && (yyGetBool(yyfgreater(_other.vspeed,0)))))) {{
 if ( yyfless(global.gmlapariencia,2)) {{
-if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x02000280), 0, false );}
- else {audio_play_sound( YYASSET_REF(0x020002AD), 0, false );};
+if ( yyGetBool(instance_exists( YYASSET_REF(0x000001C5) ))) {audio_play_sound( YYASSET_REF(0x020002B7), 0, false );}
+ else {audio_play_sound( YYASSET_REF(0x020002E4), 0, false );};
 }
 ;}
  else {audio_play_sound( YYASSET_REF(0x02000094), 0, false );};
@@ -1167665,7 +1168332,7 @@ if ( yyGetBool(collision_rectangle( _inst , _inst.bbox_left, _inst.bbox_top, _in
 }
 ;}
  else {if ( yyfgreaterequal(_inst.vspeed,0)) {{
-if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001A6), YYASSET_REF(0x020001A7), YYASSET_REF(0x020001A6) ), 0, false );}
+if ( yyfequal(global.gmlapariencia,3)) {audio_play_sound( choose( YYASSET_REF(0x020001D9), YYASSET_REF(0x020001DA), YYASSET_REF(0x020001D9) ), 0, false );}
  else {{
 audio_play_sound( gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
 {
@@ -1167980,8 +1168647,8 @@ function gml_Object_obj_snowball_bro_Collision_obj_mario( _inst, _other )
 {
 gml_Script_mj_ctx_otro( _inst , _other  );
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000016A) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001B7) )))) && (yyGetBool(yyfequal(_other.gmlinvincible,0)))) {{
-audio_stop_sound( YYASSET_REF(0x02000183) );
-audio_play_sound( YYASSET_REF(0x02000183), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B2) );
+audio_play_sound( YYASSET_REF(0x020001B2), 0, false );
 {
 var __yy__v12842 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v12843 in __yy__v12842 ) {
@@ -1168076,8 +1168743,8 @@ return;
 function gml_Object_obj_snowball_bro_Other_10( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x02000182) );
-audio_play_sound( YYASSET_REF(0x02000182), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B1) );
+audio_play_sound( YYASSET_REF(0x020001B1), 0, false );
 {
 var __yy__v12848 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v12849 in __yy__v12848 ) {
@@ -1168109,8 +1168776,8 @@ function gml_Object_obj_snowball_Create_0( _inst, _other )
 _inst.gmlswimming=0;
 _inst.gmlcont=0;
 _inst.gmlready=1;
-audio_stop_sound( YYASSET_REF(0x02000184) );
-audio_play_sound( YYASSET_REF(0x02000184), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B3) );
+audio_play_sound( YYASSET_REF(0x020001B3), 0, false );
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1168260,8 +1168927,8 @@ function gml_Object_obj_snowball_Collision_obj_shell( _inst, _other )
 {
 var gmlfrozen = gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000013D) );
 if ( (yyGetBool(yyfless(_other.sprite_height,30))) && (yyGetBool(yyfequal(_other.visible,true)))) {{
-audio_stop_sound( YYASSET_REF(0x02000183) );
-audio_play_sound( YYASSET_REF(0x02000183), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B2) );
+audio_play_sound( YYASSET_REF(0x020001B2), 0, false );
 {
 var __yy__v12854 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v12855 in __yy__v12854 ) {
@@ -1168538,8 +1169205,8 @@ function gml_Object_obj_snowball_Collision_obj_enemyparent( _inst, _other )
 var gmlxy, gmlfrozen;
 if ( (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x0000018A)))) && (yyGetBool(yyfequal(_other.visible,true))) && (yyGetBool(yyfequal(_inst.gmlready,1)))) {{
 if ( (yyGetBool((yyGetBool(yyfless(_other.gmlhardness,99))) || (yyGetBool(yyfequal(_other.object_index,YYASSET_REF(0x0000012A)))))) && (yyGetBool(yyflessequal(_other.sprite_height,36))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000000B6)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000001CA)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x00000164)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x00000162)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000000D3)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000000D2))))) {{
-audio_stop_sound( YYASSET_REF(0x02000183) );
-audio_play_sound( YYASSET_REF(0x02000183), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B2) );
+audio_play_sound( YYASSET_REF(0x020001B2), 0, false );
 {
 var __yy__v12878 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v12879 in __yy__v12878 ) {
@@ -1168947,8 +1169614,8 @@ if ( yyfgreater(yyfminus(__yy_gml_errCheck(_inst.bbox_top),16),g_pBuiltIn.room_h
 // 
 function gml_Object_obj_snowball_Other_10( _inst, _other )
 {
-audio_stop_sound( YYASSET_REF(0x02000182) );
-audio_play_sound( YYASSET_REF(0x02000182), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001B1) );
+audio_play_sound( YYASSET_REF(0x020001B1), 0, false );
 {
 var __yy__v12899 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002CE) ) );
 for( var __yy__v12900 in __yy__v12899 ) {
@@ -1174833,7 +1175500,7 @@ _inst.image_speed=0.25;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020002A7), 0, false );
+audio_play_sound( YYASSET_REF(0x020002DE), 0, false );
 _inst.image_speed=0.3;
 }
 ;};
@@ -1176987,7 +1177654,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v13248 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v13249 in __yy__v13248 ) {
@@ -1178318,7 +1178985,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v13301 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v13302 in __yy__v13301 ) {
@@ -1178599,10 +1179266,10 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(yyfeq
 if ( yyfgreaterequal(_inst.image_index,2.7)) {{
 _inst.gmlready2=2;
 if ( yyfequal(global.gmlapariencia,3)) {{
-if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) || (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar_spin )))) {audio_play_sound( YYASSET_REF(0x0200018F), 0, false );}
+if ( (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) || (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar_spin )))) {audio_play_sound( YYASSET_REF(0x020001BF), 0, false );}
  else {{
-audio_stop_sound( YYASSET_REF(0x02000190) );
-audio_play_sound( YYASSET_REF(0x02000190), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001C0) );
+audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
 }
 ;};
 }
@@ -1179101,7 +1179768,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v13327 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v13328 in __yy__v13327 ) {
@@ -1179417,9 +1180084,9 @@ __yy__v13344.alarm[__yy_gml_array_check_index_set(1)]=1;}
 ;};
 audio_play_sound( gml_Script_scr_snd_powerup( _inst , _other  ), 0, false );
 if ( yyfequal(global.gmlapariencia,3)) {{
-audio_stop_sound( YYASSET_REF(0x0200012A) );
-audio_stop_sound( YYASSET_REF(0x0200012B) );
-audio_play_sound( choose( YYASSET_REF(0x0200012A), YYASSET_REF(0x0200012B) ), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000140) );
+audio_stop_sound( YYASSET_REF(0x02000142) );
+audio_play_sound( choose( YYASSET_REF(0x02000140), YYASSET_REF(0x02000142) ), 0, false );
 }
 ;}
 ;
@@ -1179831,7 +1180498,7 @@ if ( (yyGetBool((yyGetBool(yyfgreater(_inst.hspeed,0))) && (yyGetBool(collision_
 gmlcol_one_left=collision_rectangle( _inst , _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_top),1), yyfplus(__yy_gml_errCheck(_inst.bbox_right),1), yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),4), YYASSET_REF(0x00000231), 0, 0 );
 gmlcol_one_right=collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),1), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),4), YYASSET_REF(0x00000232), 0, 0 );
 if ( (yyGetBool(yyfgreater(_inst.hspeed,0))) && (yyGetBool(gmlcol_one_left))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v13354 = GetWithArray(gmlcol_one_left );
@@ -1179845,7 +1180512,7 @@ __yy__v13356.gmlrot=1;}
 ;}
 ;
 if ( (yyGetBool(yyfless(_inst.hspeed,0))) && (yyGetBool(gmlcol_one_right))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v13357 = GetWithArray(gmlcol_one_right );
@@ -1179895,7 +1180562,7 @@ gmlcol_pow=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errChe
 gmlcol_one_down=collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),__yy_gml_errCheck(_inst.vspeed)), _inst.bbox_right, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),__yy_gml_errCheck(_inst.vspeed)), YYASSET_REF(0x00000230), 0, 0 );
 gmlcol_one_up=collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.bbox_left),1), yyfplus(__yy_gml_errCheck(_inst.bbox_top),1), _inst.bbox_left, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),4), YYASSET_REF(0x00000233), 0, 0 );
 if ( (yyGetBool(yyfgreater(_inst.vspeed,0))) && (yyGetBool(gmlcol_one_up))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v13366 = GetWithArray(gmlcol_one_up );
@@ -1179909,7 +1180576,7 @@ __yy__v13368.gmlrot=1;}
 ;}
 ;
 if ( (yyGetBool(yyfless(_inst.hspeed,0))) && (yyGetBool(gmlcol_one_down))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001B3) ))) {audio_play_sound( YYASSET_REF(0x020001B3), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020001EA) ))) {audio_play_sound( YYASSET_REF(0x020001EA), 0, false );}
 ;
 {
 var __yy__v13369 = GetWithArray(gmlcol_one_down );
@@ -1180046,7 +1180713,7 @@ if ( yyGetBool(gml_Script_outside_view( _inst , _other  ))) {instance_destroy( _
 function gml_Object_obj_superball_Collision_obj_enemyparent_held( _inst, _other )
 {
 if ( yyfequal(_other.object_index,YYASSET_REF(0x0000004E))) {{
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 if ( yyfless(yyfplus(__yy_gml_errCheck(_inst.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_other.bbox_right),2))),yyfplus(__yy_gml_errCheck(_other.bbox_left),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(_other.bbox_right),2))))) {{
 _other.hspeed=1.2;
 _other.gmldirect=1;
@@ -1180067,7 +1180734,7 @@ event_user( _inst , _other , 0 );
 }
 ;}
  else {if ( yyfless(_other.gmlhardness,99)) {{
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v13381 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v13382 in __yy__v13381 ) {
@@ -1180110,7 +1180777,7 @@ function gml_Object_obj_superball_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x0000018A)))) && (yyGetBool(yyfequal(_other.visible,true)))) {{
 if ( (yyGetBool(yyfequal(_other.gmlhardness,0))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000000B8)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x00000052)))) && (yyGetBool(yyfnotequal(_other.object_index,YYASSET_REF(0x000000D3))))) {{
-audio_play_sound( YYASSET_REF(0x02000280), 0, false );
+audio_play_sound( YYASSET_REF(0x020002B7), 0, false );
 {
 var __yy__v13387 = GetWithArray(gml_Script_instance_create( _inst , _other , _other.x, _other.y, YYASSET_REF(0x0000029C) ) );
 for( var __yy__v13388 in __yy__v13387 ) {
@@ -1180353,7 +1181020,7 @@ _inst.gmlwings=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001DA), 0, false );
+audio_play_sound( YYASSET_REF(0x02000211), 0, false );
 {
 var __yy__v13405 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),17), yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x00000334) ) );
 for( var __yy__v13406 in __yy__v13405 ) {
@@ -1180424,7 +1181091,7 @@ _inst.gmlprogresivo=1;
 }
 ;}
  else {{
-audio_play_sound( YYASSET_REF(0x020001D9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000210), 0, false );
 _inst.gmlprogresivo=0;
 {
 var __yy__v13414 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) ) );
@@ -1180673,8 +1181340,8 @@ __yy__v13434.gmlsprite_powerup=_inst.sprite_index;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x02000241) );
-audio_play_sound( YYASSET_REF(0x02000241), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000278) );
+audio_play_sound( YYASSET_REF(0x02000278), 0, false );
 }
 ;}
 ;
@@ -1180694,8 +1181361,8 @@ __yy__v13437.gmlsprite_powerup=_inst.sprite_index;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x02000241) );
-audio_play_sound( YYASSET_REF(0x02000241), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000278) );
+audio_play_sound( YYASSET_REF(0x02000278), 0, false );
 }
 ;}
 ;};
@@ -1180784,8 +1181451,8 @@ function gml_Object_obj_tabs_condiciones_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1182210,7 +1182877,7 @@ function gml_Object_obj_thwomp_intro_Alarm_1( _inst, _other )
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(0)]=(-1);
 _inst.vspeed=0;
-audio_play_sound( YYASSET_REF(0x0200029F), 0, false );
+audio_play_sound( YYASSET_REF(0x020002D6), 0, false );
 _inst.alarm[__yy_gml_array_check_index_set(2)]=100;
 }
 
@@ -1182729,7 +1183396,7 @@ var gmlsprite_l;
 if ( yyfequal(_inst.gmlsalpicadura,1)) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) {{
 if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).vspeed,0)) {{
-if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"forest"))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x020001D4) ))))) {audio_play_sound( YYASSET_REF(0x020001D4), 0, false );}
+if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"forest"))) && (yyGetBool(!yyGetBool(audio_is_playing( YYASSET_REF(0x0200020B) ))))) {audio_play_sound( YYASSET_REF(0x0200020B), 0, false );}
 ;
 var ___sw5482___ = global.gmlbg_level; 
 var ___swc5483___ = -1;
@@ -1184204,7 +1184871,7 @@ function gml_Object_obj_time_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(yyfequal(_inst.image_speed,0))) && (yyGetBool(yyfequal(_inst.image_index,4))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),161)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(camera_get_view_x( view_get_camera( 0 ) )),172)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),40)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),50))))) {{
-audio_play_sound( YYASSET_REF(0x020001C0), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F7), 0, false );
 event_user( _inst , _other , 0 );
 }
 ;}
@@ -1185042,7 +1185709,7 @@ var gmlnewKey, gmli;
 if ( yyfequal(_inst.gmlready,1)) {{
 gmlnewKey=g_pBuiltIn.keyboard_key;
 if ( yyfequal(gmlnewKey,27)) {{
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 var ___sw5508___ = _inst.gmlkey; 
 var ___swc5509___ = -1;
 if (yyCompareVal(___sw5508___,0,g_GMLMathEpsilon, false)==0) {
@@ -1186437,8 +1187104,8 @@ function gml_Object_obj_aj_fps_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -1186516,8 +1187183,8 @@ function gml_Object_obj_aj_api_set_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -1186681,8 +1187348,8 @@ function gml_Object_obj_aj_api_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_play_sound( YYASSET_REF(0x020001E7), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_play_sound( YYASSET_REF(0x0200021E), 0, false );
 }
 ;}
 ;
@@ -1186791,8 +1187458,8 @@ function gml_Object_obj_aj_textura_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001C4) );
-audio_play_sound( YYASSET_REF(0x020001C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020001FB) );
+audio_play_sound( YYASSET_REF(0x020001FB), 0, false );
 }
 ;}
 ;
@@ -1187099,19 +1187766,19 @@ yyInst(_inst,_other,YYASSET_REF(0x00000337)).alarm = __yy_gml_array_check( yyIns
 yyInst(_inst,_other,YYASSET_REF(0x00000337)).alarm[__yy_gml_array_check_index_set(1)]=5;
 if ( yyGetBool(_inst.gmlhunger)) {{
 if ( yyfnotequal(_inst.gmlpowerup,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x00000337)).gmlpowerup=_inst.gmlpowerup;
 _inst.gmlpowerup=(-4);
 }
 ;}
  else {if ( yyfnotequal(_inst.gmlberry,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x00000337)).gmlberry=_inst.gmlberry;
 _inst.gmlberry=(-4);
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000337)).gmlmouthholder,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 audio_play_sound( YYASSET_REF(0x0200003E), 0, false );
 global.gmlcoins = (global.gmlcoins instanceof Long ? global.gmlcoins.add(1) : ++global.gmlcoins);
 }
@@ -1188060,19 +1188727,19 @@ yyInst(_inst,_other,YYASSET_REF(0x0000033C)).alarm = __yy_gml_array_check( yyIns
 yyInst(_inst,_other,YYASSET_REF(0x0000033C)).alarm[__yy_gml_array_check_index_set(1)]=5;
 if ( yyGetBool(_inst.gmlhunger)) {{
 if ( yyfnotequal(_inst.gmlpowerup,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000033C)).gmlpowerup=_inst.gmlpowerup;
 _inst.gmlpowerup=(-4);
 }
 ;}
  else {if ( yyfnotequal(_inst.gmlberry,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 yyInst(_inst,_other,YYASSET_REF(0x0000033C)).gmlberry=_inst.gmlberry;
 _inst.gmlberry=(-4);
 }
 ;}
  else {if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000033C)).gmlmouthholder,(-4))) {{
-audio_play_sound( YYASSET_REF(0x020002C5), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FC), 0, false );
 audio_play_sound( YYASSET_REF(0x0200003E), 0, false );
 global.gmlcoins = (global.gmlcoins instanceof Long ? global.gmlcoins.add(1) : ++global.gmlcoins);
 }
@@ -1190020,8 +1190687,8 @@ if ( yyfgreater(_inst.gmlwarp,0)) {event_user( _inst , _other , 5 );}
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 var ___sw5546___ = _inst.gmldirect_t; 
 var ___swc5547___ = -1;
 if (yyCompareVal(___sw5546___,0,g_GMLMathEpsilon, false)==0) {
@@ -1190069,8 +1190736,8 @@ if ( yyfgreater(_inst.gmlwarp,0)) {event_user( _inst , _other , 5 );}
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 var ___sw5548___ = _inst.gmldirect_t; 
 var ___swc5549___ = -1;
 if (yyCompareVal(___sw5548___,0,g_GMLMathEpsilon, false)==0) {
@@ -1192241,7 +1192908,7 @@ function gml_Object_obj_ventana_mario_Create_0( _inst, _other )
 {
 if ( yyfnotequal(global.gmlapariencia,2)) {_inst.sprite_index=YYASSET_REF(0x010013EB);}
 ;
-audio_play_sound( YYASSET_REF(0x020001BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F2), 0, false );
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000000C9) ))) {{
 {
 var __yy__v13864 = GetWithArray(YYASSET_REF(0x000000C9) );
@@ -1192945,7 +1193612,7 @@ function gml_Object_obj_ventana_water_Create_0( _inst, _other )
 _inst.gmlcan_anim=1;
 _inst.gmlcan_anim2=0;
 _inst.gmlanim=0.6;
-audio_play_sound( YYASSET_REF(0x020001BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F2), 0, false );
 }
 
 // #####################################################################################################
@@ -1193157,7 +1193824,7 @@ _inst.gmls_contorno_1=0;
 _inst.gmls_paracaidas=0;
 _inst.gmls_hongo_1=0;
 _inst.gmlnumber=5;
-audio_play_sound( YYASSET_REF(0x020001BB), 0, false );
+audio_play_sound( YYASSET_REF(0x020001F2), 0, false );
 _inst.gmlno_enable_move=0;
 }
 
@@ -1194882,8 +1195549,8 @@ break;
 if ( yyfequal(_inst.gmlpoder_girar,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.06);}
  else {_inst.gmlanim=0;};
 if ( yyfequal(_inst.gmlcrecer_v,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1194893,8 +1195560,8 @@ _inst.gmlcrecer_v=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=_inst.y;
@@ -1194905,8 +1195572,8 @@ _inst.gmlcrecer_v=0;
 ;}
 ;};
 if ( yyfequal(_inst.gmlcrecer_v2,1)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.add(1) : ++_inst.gmlsize_y);
 _inst.image_yscale=_inst.gmlsize_y;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1194914,8 +1195581,8 @@ _inst.gmlcrecer_v2=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlcrecer_v2,2)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlsize_y = (_inst.gmlsize_y instanceof Long ? _inst.gmlsize_y.subtract(1) : --_inst.gmlsize_y);
 _inst.image_yscale=_inst.gmlsize_y;
 _inst.mask_index=YYASSET_REF(0x010012AB);
@@ -1195296,9 +1195963,9 @@ function gml_Object_obj_vsync_Mouse_10( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -1196913,8 +1197580,8 @@ _inst.gmlcont=0;
 ;}
 ;
 if ( yyfnotequal(_inst.y,_inst.gmlprev_y)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlprev_y=_inst.y;
 _inst.gmlcan_cont=0;
 _inst.gmlcont=0;
@@ -1197118,8 +1197785,8 @@ _inst.y=yyInst(_inst,_other,YYASSET_REF(0x0000032D)).y;
 ;}
  else {_inst.y=yyftime(__yy_gml_errCheck(floor( yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),16) )),16);};
 if ( yyfnotequal(_inst.y,_inst.gmlprev_y)) {{
-audio_stop_sound( YYASSET_REF(0x020001DB) );
-audio_play_sound( YYASSET_REF(0x020001DB), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000212) );
+audio_play_sound( YYASSET_REF(0x02000212), 0, false );
 _inst.gmlprev_y=_inst.y;
 }
 ;}
@@ -1197901,8 +1198568,8 @@ __yy__v14277.gmlcan_anim2=1;}
 }
 ;}
  else {{
-audio_stop_sound( YYASSET_REF(0x020002C4) );
-audio_play_sound( YYASSET_REF(0x020002C4), 0, false );
+audio_stop_sound( YYASSET_REF(0x020002FB) );
+audio_play_sound( YYASSET_REF(0x020002FB), 0, false );
 }
 ;};
 }
@@ -1197984,9 +1198651,9 @@ if ( yyfnotequal(g_pBuiltIn.get_os_browser(),(-1))) {return;}
 ;
 if ( yyfnotequal(_inst.gmlactive,2)) {{
 if ( yyfequal(_inst.gmleffect_hover,0)) {{
-audio_stop_sound( YYASSET_REF(0x020001E7) );
-audio_stop_sound( YYASSET_REF(0x020001E8) );
-audio_play_sound( YYASSET_REF(0x020001E8), 0, false );
+audio_stop_sound( YYASSET_REF(0x0200021E) );
+audio_stop_sound( YYASSET_REF(0x0200021F) );
+audio_play_sound( YYASSET_REF(0x0200021F), 0, false );
 }
 ;}
 ;
@@ -1198990,8 +1199657,8 @@ __yy__v14303.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_stop_sound( YYASSET_REF(0x020002C9) );
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_stop_sound( YYASSET_REF(0x02000300) );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1199530,7 +1200197,7 @@ __yy__v14332.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1199602,7 +1200269,7 @@ __yy__v14340.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1199677,7 +1200344,7 @@ _inst.hspeed=yyftime(__yy_gml_errCheck(_inst.gmldirect),2);
 global.gmlyoshi=0;
 _inst.gmlmouthholder=(-4);
 _inst.gmlmouthsprite=(-4);
-audio_play_sound( YYASSET_REF(0x020002C6), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FD), 0, false );
 _inst.gmlready=0;
 _inst.gmlmodo_lava=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1199809,7 +1200476,7 @@ __yy__v14353.gmlmouthsprite=_inst.gmlmouthsprite;
 }
 }
 ;
-audio_play_sound( YYASSET_REF(0x020002C9), 0, false );
+audio_play_sound( YYASSET_REF(0x02000300), 0, false );
 instance_destroy( _inst  );
 }
 ;}
@@ -1200072,7 +1200739,7 @@ _inst.gmls_yoshi_fm_jump=YYASSET_REF(0x010013FE);
 function gml_Object_obj_yoshi2_Destroy_0( _inst, _other )
 {
 global.gmlyoshi=0;
-audio_stop_sound( YYASSET_REF(0x020002C7) );
+audio_stop_sound( YYASSET_REF(0x020002FE) );
 {
 var __yy__v14360 = GetWithArray(YYASSET_REF(0x00000318) );
 for( var __yy__v14361 in __yy__v14360 ) {
@@ -1200463,7 +1201130,7 @@ yyInst(_inst,_other,YYASSET_REF(0x000001F1)).visible=false;
 yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlholding=3;
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmllanzar_agarrar ))) && (yyGetBool(yyfequal(_inst.gmllicking,0))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldisablecontrols,0))) && (yyGetBool(yyfequal(_inst.gmlturning,0)))) {{
 if ( (yyGetBool(yyfequal(_inst.gmlmouthholder,(-4)))) && (yyGetBool(yyfnotequal(_inst.gmlcolor,1)))) {{
-if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002C7) ))) {audio_play_sound( YYASSET_REF(0x020002C7), 0, false );}
+if ( !yyGetBool(audio_is_playing( YYASSET_REF(0x020002FE) ))) {audio_play_sound( YYASSET_REF(0x020002FE), 0, false );}
 ;
 _inst.gmllicking=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1201122,7 +1201789,7 @@ instance_destroy( _inst  );
 function gml_Object_obj_yoshi2_Other_10( _inst, _other )
 {
 var gmlvall;
-audio_play_sound( YYASSET_REF(0x020002C8), 0, false );
+audio_play_sound( YYASSET_REF(0x020002FF), 0, false );
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)) {{
 if ( yyfequal(_inst.gmlmouthholder,YYASSET_REF(0x00000273))) {_inst.gmlmouthholder=YYASSET_REF(0x0000033F);}
 ;
@@ -1201656,7 +1202323,7 @@ _inst.gmldirect=yyftime(1,__yy_gml_errCheck(sign( _inst.hspeed )));
 function gml_Object_obj_yoshifire_Step_2( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),16)))) && (yyGetBool(yyfequal(global.gmlbg_level,"castle")))) {{
-audio_play_sound( YYASSET_REF(0x020001D4), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
 {
 var __yy__v14437 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v14438 in __yy__v14437 ) {
@@ -1201676,7 +1202343,7 @@ instance_destroy( _inst  );
 ;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),16)))) && (yyGetBool(yyfequal(global.gmlbg_level,"forest"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {{
-audio_play_sound( YYASSET_REF(0x020001D4), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
 {
 var __yy__v14440 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v14441 in __yy__v14440 ) {
@@ -1201696,7 +1202363,7 @@ instance_destroy( _inst  );
 ;}
 ;
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) && (yyGetBool(yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).y),16)))) && (yyGetBool(yyfequal(global.gmlbg_level,"mountain"))) && (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {{
-audio_play_sound( YYASSET_REF(0x020001D4), 0, false );
+audio_play_sound( YYASSET_REF(0x0200020B), 0, false );
 {
 var __yy__v14443 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x000002CE) ) );
 for( var __yy__v14444 in __yy__v14443 ) {
@@ -1201849,7 +1202516,7 @@ event_user( __yy__v14460 , _inst , 0 );}
 // 
 function gml_Object_obj_yoshifire_Collision_obj_boomboom( _inst, _other )
 {
-audio_play_sound( YYASSET_REF(0x020002BE), 0, false );
+audio_play_sound( YYASSET_REF(0x020002F5), 0, false );
 event_user( _inst , _other , 0 );
 }
 
@@ -1206585,8 +1207252,8 @@ return(_b71._Oe===true)?_h81:_i81;}function _j81(){try{return new(_g81())();}cat
 }/* @constructor */function _o81(){this.buffer=null;this.gain=new _p81(1);this._q81=1.0;this.pitch=1.0;this.duration=0.0;this._r81=0.0;this.loopStart=0.0;this.loopEnd=0.0;this.groupId=0;this.kind=_r71._s71;this.state=_u71._v71;this._s81=[];}_o81.prototype._t81=function(){for(var i=0;i<this._s81.length;++i){var _u81=this._s81[i];switch(_u81[0]){case _H71._I71:_u81[1].play();break;}}this._s81.length=0;};_o81.prototype._v81=function(_w81,_x81){if(this.state!=_u71._x71||!_w81)return false;var _y81=this;_y81.state=_u71._y71;
 g_WebAudioContext.decodeAudioData(_w81.response,function(buffer){_y81.buffer=buffer;_y81.state=_u71._z71;if(_x81)_y81._t81();},function(err){_y81.state=_u71._x71;debug("ERROR: Failed to decode audio data: "+err);});return true;};/* @constructor */function _z81(_A81){this._B81=_X71(g_WebAudioContext);this._C81=null;this._P61=0;this._yM(_A81);}_z81.prototype._yM=function(_A81){this._D81=false;this._E81={_F81:0.0,_G81:0.0};this._H81=null;this._B81.disconnect();this.gain=new _p81(_A81.gain);this._I81=_A81.offset;
 this.pitch=_A81.pitch;this._C81=_A81.emitter;this.paused=false;this._J81=_A81.asset_index;this.loop=_A81.loop;this.loopStart=_A81.loopStart;this.loopEnd=_A81.loopEnd;this._K81=false;this.priority=_A81.priority;this._L81=false;this._M81=false;this._N81=false;this._B81.gain.value=_O81._P81(this);this._Q81=undefined;if(this._J81>=0){this._L81=_R81(this._J81);this._M81=_S81(this._J81);this._N81=_T81(this._J81);if(this._N81===false){if(this._P61>=_V61){_971[this._P61-_V61]=null;}this._P61=_W61;_971[_W61-_V61]=this;
-++_W61;}}};_z81.prototype.start=function(_bl){const _U81=_O81._V81(this);const _W81=(this.loopEnd>0.0)?this.loopEnd:_bl.duration;const _X81=(this.loop===true)&&(_U81<_W81);const options={buffer:_bl,loop:_X81,loopStart:this.loopStart,loopEnd:_W81,playbackRate:_O81._Y81(this)};if(typeof AudioBufferSourceNode!=="undefined"){this._H81=new AudioBufferSourceNode(g_WebAudioContext,options);}else {this._H81=g_WebAudioContext.createBufferSource();for(const _5l in options){this._H81[_5l]=options[_5l];}}const __src=this._H81;this._H81.onended=(_Z3)=>{if(this._H81!==__src)return;this._D81=false;this._H81=null;if(this._B81!==null)this._B81.disconnect();this._C81=null;this._Z81(false);};this._H81.connect(this._B81);this._E81={_F81:g_WebAudioContext.currentTime,_G81:_U81};this._H81.start(0,_U81);if(this.paused===true)this.pause();};_z81.prototype.play=function(){if(g_WebAudioContext===null)return;this._D81=true;const __81=_091(this._J81);if(__81.state!==_u71._z71){const _191=_XC._n6(this._J81);if(__81.state==_u71._x71&&!this._L81&&_191){const _291=_391[_191.pName];if(_291)__81._v81(_291,
-true);}__81._s81.push([_H71._I71,this]);return;}if(this._L81){this._I81=_O81._V81(this);const _491=_591(this._J81);var __c=window.__sndCache||(window.__sndCache={_b:0});const __tk=this.__tk=(this.__tk||0)+1;if(__c['u'+_491]){this.start(__c['u'+_491]);}else{const _Q81=new XMLHttpRequest();_Q81.open("GET",_491,true);_Q81.responseType="arraybuffer";_Q81.onload=()=>{const _691=_Q81.response;if(_Q81.status<200||_Q81.status>=300){console.log("Request for "+_491+" failed - sound will not play.");this.stop();return;}g_WebAudioContext.decodeAudioData(_691).then((_bl)=>{if(_bl.duration<20&&__c._b<80e6){__c['u'+_491]=_bl;__c._b+=_bl.length*_bl.numberOfChannels*4;}if(this.__tk===__tk&&this._D81===true)this.start(_bl);});};_Q81.send();this._Q81=_Q81;}}else {if(this._N81){const _791=this._J81-_371;
+++_W61;}}};_z81.prototype.start=function(_bl){const _U81=_O81._V81(this);const _W81=(this.loopEnd>0.0)?this.loopEnd:_bl.duration;const _X81=(this.loop===true)&&(_U81<_W81);const options={buffer:_bl,loop:_X81,loopStart:this.loopStart,loopEnd:_W81,playbackRate:_O81._Y81(this)};if(typeof AudioBufferSourceNode!=="undefined"){this._H81=new AudioBufferSourceNode(g_WebAudioContext,options);}else {this._H81=g_WebAudioContext.createBufferSource();for(const _5l in options){this._H81[_5l]=options[_5l];}}const __src=this._H81;this._H81.onended=(_Z3)=>{if(this._H81!==__src)return;this._D81=false;this._H81=null;if(this._B81!==null)this._B81.disconnect();this._C81=null;this._Z81(false);};this._H81.connect(this._B81);this._E81={_F81:g_WebAudioContext.currentTime,_G81:_U81};this._H81.start(0,_U81);if(this.paused===true)this.pause();};function __s3dwJ(j){if(typeof global==="undefined"||global.gmle3dw_activo!==true)return j;var m=window.__s3dwM||(window.__s3dwM={});if(m[j]===undefined){var k=-1;try{var nm=audio_get_name(j);if(typeof nm==="string")k=asset_get_index("s3dw_"+nm);}catch(e){}m[j]=(k>=0)?k:j;}return m[j];}_z81.prototype.play=function(){if(g_WebAudioContext===null)return;this._D81=true;const __81=_091(__s3dwJ(this._J81));if(__81.state!==_u71._z71){const _191=_XC._n6(__s3dwJ(this._J81));if(__81.state==_u71._x71&&!this._L81&&_191){const _291=_391[_191.pName];if(_291)__81._v81(_291,
+true);}__81._s81.push([_H71._I71,this]);return;}if(this._L81){this._I81=_O81._V81(this);const _491=_591(__s3dwJ(this._J81));var __c=window.__sndCache||(window.__sndCache={_b:0});const __tk=this.__tk=(this.__tk||0)+1;if(__c['u'+_491]){this.start(__c['u'+_491]);}else{const _Q81=new XMLHttpRequest();_Q81.open("GET",_491,true);_Q81.responseType="arraybuffer";_Q81.onload=()=>{const _691=_Q81.response;if(_Q81.status<200||_Q81.status>=300){console.log("Request for "+_491+" failed - sound will not play.");this.stop();return;}g_WebAudioContext.decodeAudioData(_691).then((_bl)=>{if(_bl.duration<20&&__c._b<80e6){__c['u'+_491]=_bl;__c._b+=_bl.length*_bl.numberOfChannels*4;}if(this.__tk===__tk&&this._D81===true)this.start(_bl);});};_Q81.send();this._Q81=_Q81;}}else {if(this._N81){const _791=this._J81-_371;
 const _891=_471[_791];if(_891._991.sourceBuffers.length===0){console.log("Error: Audio queue has no queued buffers");this._D81=false;return;}_891.gainnode=this._B81;_891._991.connect(this._B81);_891._991.onended=(_Z3)=>{this._D81=false;};this._E81._F81=g_WebAudioContext.currentTime;}else {this.start(__81.buffer);}}};_z81.prototype.stop=function(){if(this._D81===false)return;if(this._J81>=_371&&this._J81<(_371+_671)){var _a91=this._J81-_371;_471[_a91]._991.onended=null;_471[_a91]._991.disconnect();}
 else if(this._H81!==null){this._H81.onended=null;this._H81.loop=false;this._H81.stop(0);this._H81.disconnect();}if(this._B81!==null)this._B81.disconnect();if(this._Q81!==undefined){this._Q81.abort();this._Q81=undefined;}this._C81=null;this._D81=false;this._Z81(true);};_z81.prototype.pause=function(){if(this._D81===false)return;if(this._N81){const _a91=this._J81-_371;_471[_a91]._991.onended=null;_471[_a91]._991.disconnect(0);}else if(this._H81!==null){this._H81.onended=null;this._H81.stop(0);this._H81.disconnect();
 this._b91();}this.paused=true;};_z81.prototype.resume=function(){if(this._D81===false||this.paused===false)return;this.paused=false;if(this._J81>=_371&&this._J81<(_371+_671)){const _a91=this._J81-_371;_471[_a91]._991.connect(this._B81);_471[_a91]._991.onended=(_Z3)=>{this._D81=false;};}else {this._I81=this._E81._G81;if(this._H81===null){return;}this.start(this._H81.buffer);}};_z81.prototype._c91=function(){if(this._D81===false)return false;if(this._N81){var _d91=_471[this._J81-_371];if(!_d91||!_d91._991||!_d91._991.onended||_d91._991.sourceBuffers.length<=0)return false;
