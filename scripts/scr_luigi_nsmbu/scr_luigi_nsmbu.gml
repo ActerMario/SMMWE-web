@@ -14,6 +14,7 @@ function luigi_nsmbu_sync() {
 	if (variable_global_exists("mj_activo") && global.mj_activo) _pj = global.mj_jugador_orig
 	var _quiero = (_pj == 1 && global.apariencia == 3)
 	if (_quiero == global.lui_activo) exit
+	luigi_gato_sync(true)   // (primero se quita el gato de Luigi, para que se recupere lo de antes)
 	var _l = luigi_nsmbu_lista()
 	var _n = array_length(_l)
 	if (array_length(global.lui_copias) == 0)
@@ -43,6 +44,8 @@ function luigi_nsmbu_sync() {
 			sprite_assign(_s, global.lui_copias[i])
 	}
 	global.lui_activo = _quiero
+	// Al quitar a Luigi vuelven los originales: si toca, que se vuelva a poner el Mario de 3D World
+	if (!_quiero && variable_global_exists("e3dw_mario")) global.e3dw_mario = false
 }
 
 // Sprites de Mario NSMBU que cambian con Luigi
@@ -173,4 +176,54 @@ function luigi_nsmbu_lista() {
 		"spr_NSMBU_mario_small_caught", "spr_NSMBU_mario_small_ride", "spr_NSMBU_mario_small_ride_run",
 		"spr_NSMBU_mario_small_slide"
 	]
+}
+
+// Luigi gato en 3D World: con Luigi puesto, los sprites de la campana (spr_NSMBU_mario_arcon_* y
+// spr_NSMBU_mario_cat_*) toman su s3dl_<nombre>; al quitar el estilo o a Luigi vuelven los de antes
+function luigi_gato_sync(_quitar = false) {
+	if (!variable_global_exists("lui_gato")) { global.lui_gato = false; global.lui_gcopias = [] }
+	var _quiero = !_quitar && variable_global_exists("lui_activo") && global.lui_activo && variable_global_exists("e3dw_activo") && global.e3dw_activo
+	if (_quiero == global.lui_gato) exit
+	var _l = luigi_gato_lista(), _n = array_length(_l)
+	for (var i = 0; i < _n; i++)
+	{
+		var _s = asset_get_index(_l[i])
+		if (_s < 0) continue
+		if (_quiero)
+		{
+			// (copia de lo que había: el propulsor de Luigi o el gato de Mario)
+			if (array_length(global.lui_gcopias) <= i || global.lui_gcopias[i] < 0) global.lui_gcopias[i] = sprite_duplicate(spr_firemaker)
+			sprite_assign(global.lui_gcopias[i], _s)
+			var _p = asset_get_index("s3dl_" + _l[i])
+			if (_p >= 0) sprite_assign(_s, _p)
+		}
+		else if (array_length(global.lui_gcopias) > i && global.lui_gcopias[i] >= 0)
+			sprite_assign(_s, global.lui_gcopias[i])
+	}
+	global.lui_gato = _quiero
+}
+function luigi_gato_lista() {
+	return [
+		"spr_NSMBU_mario_cat_arana", "spr_NSMBU_mario_cat_pared", "spr_NSMBU_mario_cat_picado",
+		"spr_NSMBU_mario_cat_tumbado", "spr_NSMBU_mario_arcon_acrouch", "spr_NSMBU_mario_arcon_airspin",
+		"spr_NSMBU_mario_arcon_climb", "spr_NSMBU_mario_arcon_climb_pole", "spr_NSMBU_mario_arcon_crouch",
+		"spr_NSMBU_mario_arcon_crouch_fall", "spr_NSMBU_mario_arcon_crouch_idle", "spr_NSMBU_mario_arcon_crouch_jump",
+		"spr_NSMBU_mario_arcon_dead1", "spr_NSMBU_mario_arcon_dead2", "spr_NSMBU_mario_arcon_doblejump",
+		"spr_NSMBU_mario_arcon_drybones", "spr_NSMBU_mario_arcon_flip", "spr_NSMBU_mario_arcon_flip_start",
+		"spr_NSMBU_mario_arcon_fly", "spr_NSMBU_mario_arcon_fly_d", "spr_NSMBU_mario_arcon_fly_fall",
+		"spr_NSMBU_mario_arcon_fly_start", "spr_NSMBU_mario_arcon_fly_turn", "spr_NSMBU_mario_arcon_flyhold",
+		"spr_NSMBU_mario_arcon_flyhold_start", "spr_NSMBU_mario_arcon_goalpole", "spr_NSMBU_mario_arcon_ground_idle",
+		"spr_NSMBU_mario_arcon_groundpound_canceled", "spr_NSMBU_mario_arcon_groundpount", "spr_NSMBU_mario_arcon_hold",
+		"spr_NSMBU_mario_arcon_hold_airspin", "spr_NSMBU_mario_arcon_hold_ground", "spr_NSMBU_mario_arcon_hold_jump",
+		"spr_NSMBU_mario_arcon_hold_spinjump", "spr_NSMBU_mario_arcon_idle", "spr_NSMBU_mario_arcon_jump1",
+		"spr_NSMBU_mario_arcon_jump2", "spr_NSMBU_mario_arcon_jump3", "spr_NSMBU_mario_arcon_jump_star",
+		"spr_NSMBU_mario_arcon_kick", "spr_NSMBU_mario_arcon_run", "spr_NSMBU_mario_arcon_runmax",
+		"spr_NSMBU_mario_arcon_skid", "spr_NSMBU_mario_arcon_skid_left", "spr_NSMBU_mario_arcon_skid_right",
+		"spr_NSMBU_mario_arcon_spinjump", "spr_NSMBU_mario_arcon_standup", "spr_NSMBU_mario_arcon_standup_pole",
+		"spr_NSMBU_mario_arcon_stun", "spr_NSMBU_mario_arcon_swim", "spr_NSMBU_mario_arcon_swim_fall",
+		"spr_NSMBU_mario_arcon_swim_float", "spr_NSMBU_mario_arcon_swim_ground", "spr_NSMBU_mario_arcon_swim_hold",
+		"spr_NSMBU_mario_arcon_swim_idle", "spr_NSMBU_mario_arcon_swim_walk", "spr_NSMBU_mario_arcon_triple_jump0",
+		"spr_NSMBU_mario_arcon_triple_jump1", "spr_NSMBU_mario_arcon_triple_jump2", "spr_NSMBU_mario_arcon_triple_jump3",
+		"spr_NSMBU_mario_arcon_walk", "spr_NSMBU_mario_arcon_walkhold", "spr_NSMBU_mario_arcon_walkhome",
+		"spr_NSMBU_mario_arcon_walkpipes", "spr_NSMBU_mario_arcon_wallslide_l", "spr_NSMBU_mario_arcon_wallslide_r"]
 }

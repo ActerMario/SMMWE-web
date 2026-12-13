@@ -18,7 +18,7 @@ function suelo_en(_px, _py, _obj) {
     if (_obj == obj_ground && suelo_jugando_en(_px, _py)) return true
     // El suelo del inicio y de la meta llega por debajo del nivel: esa parte no cuenta (si no, el
     // suelo de al lado pondría una esquina, como si el de abajo a un lado sí estuviera)
-    if (_obj == obj_ground && _py < room_height)
+    if (_obj == obj_ground && _py < room_height && suelo_inicio_se_une())
     {
         var _r = false
         with (obj_ground2) if (_px >= x && _px < x + size_x * 16 && _py >= y && _py < y + size_y * 16) { _r = true; break }
@@ -275,8 +275,14 @@ function scr_auto_tile_en(_cx, _cy, _obj)
     return tile;
 }
 
+// En el Barco volador el suelo del inicio y de la meta va aparte (como en el original): no se une
+function suelo_inicio_se_une() {
+    return !(variable_global_exists("bg_level") && global.bg_level == "airship")
+}
+
 // ¿Hay suelo puesto (obj_ground) alrededor de esta casilla? (para obj_ground2/3)
 function suelo_cerca(_px, _py) {
+    if (!suelo_inicio_se_une()) return false
     if (collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_ground, false, true) != noone) return true
     if (instance_number(obj_ground) > 0) return false
     return collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelsolid, false, true) != noone || collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelbgo, false, true) != noone

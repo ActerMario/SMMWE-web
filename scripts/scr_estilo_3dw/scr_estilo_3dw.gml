@@ -14,6 +14,7 @@ function estilo_3dw_sync() {
 		global.e3dw_copias = []
 	}
 	var _quiero = (global.estilo_3dw == 1 && global.apariencia == 3)
+	estilo_3dw_mario_sync(_quiero)
 	if (_quiero == global.e3dw_activo) exit
 	var _l = estilo_3dw_lista()
 	var _n = array_length(_l)
@@ -47,6 +48,42 @@ function estilo_3dw_sync() {
 			sprite_assign(_s, global.e3dw_copias[i])
 	}
 	global.e3dw_activo = _quiero
+}
+
+// Mario de 3D World (aparte: si juegas con Luigi, Luigi manda; ver luigi_nsmbu_sync, que al
+// quitarse pone global.e3dw_mario = false para que aquí se vuelva a poner)
+function estilo_3dw_mario_sync(_estilo) {
+	if (!variable_global_exists("e3dw_mario")) { global.e3dw_mario = false; global.e3dw_mcopias = [] }
+	var _pj = global.jugador
+	if (variable_global_exists("mj_activo") && global.mj_activo) _pj = global.mj_jugador_orig
+	var _quiero = _estilo && !(_pj == 1 && global.apariencia == 3)
+	var _l = estilo_3dw_mario_lista()
+	var _n = array_length(_l)
+	// Los originales se guardan la primera vez (al arrancar, antes de que Luigi cambie nada)
+	if (array_length(global.e3dw_mcopias) == 0)
+		for (var i = 0; i < _n; i++)
+		{
+			var _s0 = asset_get_index(_l[i])
+			var _c = -1
+			if (_s0 >= 0) { _c = sprite_duplicate(spr_firemaker); sprite_assign(_c, _s0) }
+			global.e3dw_mcopias[i] = _c
+		}
+	if (_quiero == global.e3dw_mario) exit
+	// Con Luigi aún puesto se espera a que lo quite (si no, se mezclarían)
+	if (_quiero && variable_global_exists("lui_activo") && global.lui_activo) exit
+	for (var i = 0; i < _n; i++)
+	{
+		var _s = asset_get_index(_l[i])
+		if (_s < 0) continue
+		if (_quiero)
+		{
+			var _p = asset_get_index("s3dw_" + _l[i])
+			if (_p >= 0) sprite_assign(_s, _p)
+		}
+		else if (global.e3dw_mcopias[i] >= 0)
+			sprite_assign(_s, global.e3dw_mcopias[i])
+	}
+	global.e3dw_mario = _quiero
 }
 
 // Estilo 3D World guardado en un nivel (0 si no lo tiene)
@@ -96,7 +133,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_bumper", "spr_NSMBU_cannonball", "spr_NSMBU_cannon_anim", "spr_NSMBU_cannon_red_anim",
 		"spr_NSMBU_cannon_red", "spr_NSMBU_cannon_smoke", "spr_NSMBU_cannon", "spr_NSMBU_castle_front",
 		"spr_NSMBU_castle", "spr_NSMBU_chainchomp_b", "spr_NSMBU_chainchomp_deads", "spr_NSMBU_chainchomp",
-		"spr_NSMBU_chain_b", "spr_NSMBU_chain", "spr_NSMBU_champicoptero_res", "spr_NSMBU_champicoptero",
+		"spr_NSMBU_chain_b", "spr_NSMBU_chain", "spr_NSMBU_champicoptero_res", "spr_NSMBU_champicoptero", "spr_NSMBU_superacorn", "spr_NSMBU_superacorn_res",
 		"spr_NSMBU_charginchuck_damage", "spr_NSMBU_charginchuck_jump", "spr_NSMBU_charginchuck_stop", "spr_NSMBU_charginchuck",
 		"spr_NSMBU_charginchuck_wakeup", "spr_NSMBU_charginchuck_walk", "spr_NSMBU_claw_chain", "spr_NSMBU_claw",
 		"spr_NSMBU_coin", "spr_NSMBU_decoracion_1_night", "spr_NSMBU_decoracion_1", "spr_NSMBU_decoracion_2_night",
@@ -150,36 +187,536 @@ function estilo_3dw_lista() {
 // Relieve del suelo en 3D World (ver obj_relieve_3dw). Como si la cámara estuviera un poco por
 // arriba: el fondo de cada bloque se va hacia un punto de fuga en el centro, cerca de lo alto de
 // la pantalla. Lo de abajo enseña más la cara de arriba y lo de arriba se ve casi plano; lo de los
-// lados enseña un poco el lateral que mira al centro
-#macro RELIEVE_FY 0.05      // cuánto se ve la cara de arriba por cada píxel por debajo del horizonte
+// lados enseña un poco el lateral que mira al centro.
+// Jugando, el frente del suelo se dibuja medio relieve hacia delante y el fondo medio hacia atrás:
+// así Mario, los enemigos y las decoraciones (que no se mueven) quedan pisando en medio de la cara
+// de arriba, como en 3D World. global.rel_a/rel_vx/rel_vy los pone obj_relieve_3dw al empezar a dibujar
+#macro RELIEVE_FY 0.07      // cuánto se ve la cara de arriba por cada píxel por debajo del horizonte
 #macro RELIEVE_FX 0.03      // y el lateral por cada píxel de separación del centro
-#macro RELIEVE_HORIZONTE 40 // píxeles desde lo alto de la pantalla
-function relieve_3dw_pieza(_x1, _y1, _x2, _y2, _vx, _vy, _a) {
+#macro RELIEVE_HORIZONTE 16 // píxeles desde lo alto de la pantalla
+
+// Hay relieve ahora mismo (jugando)
+function relieve_3dw_on() {
+	return variable_global_exists("rel_juego") && global.rel_juego == true && global.rel_a > 0
+}
+// En el editor, mientras sale o se va el relieve (el suelo va adelantado igual que jugando, para que
+// al cambiar entre jugar y editar no pegue un salto)
+function relieve_3dw_ed() {
+	return variable_global_exists("rel_juego") && global.rel_juego == false && global.rel_a > 0
+}
+// Desplazamiento entero del fondo de un bloque con centro (_cx, _cy)
+function relieve_3dw_dx(_cx) { return (global.rel_vx - _cx) * RELIEVE_FX * global.rel_a }
+function relieve_3dw_dy(_cy) { return min(0, (global.rel_vy - _cy) * RELIEVE_FY) * global.rel_a }
+
+// Dibuja una pieza desplazada t veces su relieve (t = -0.5 el frente jugando, hasta 0.5 el fondo).
+// Se calculan las esquinas (no el centro) y la pieza se estira hasta ellas: dos piezas vecinas
+// comparten borde y no quedan rendijas de 1 píxel entre ellas al redondear
+function relieve_3dw_pinta(_spr, _img, _x, _y, _t, _col, _alpha) {
+	var _w = sprite_get_width(_spr), _h = sprite_get_height(_spr)
+	var _xo = sprite_get_xoffset(_spr), _yo = sprite_get_yoffset(_spr)
+	var _l = _x - _xo, _tp = _y - _yo
+	// De lado solo se va hacia el fondo (el frente no se mueve de lado: si no, se despegaba del
+	// borde de la pantalla) y lo que toca el borde del nivel tampoco
+	var _tx = max(_t, 0)
+	var _L = round(_l + ((_l <= 0) ? 0 : relieve_3dw_dx(_l) * _tx)), _R = round(_l + _w + ((_l + _w >= room_width) ? 0 : relieve_3dw_dx(_l + _w) * _tx))
+	var _T = round(_tp + relieve_3dw_dy(_tp) * _t), _B = round(_tp + _h + relieve_3dw_dy(_tp + _h) * _t)
+	var _sx = (_R - _L) / _w, _sy = (_B - _T) / _h
+	draw_sprite_ext(_spr, _img, _L + _xo * _sx, _T + _yo * _sy, _sx, _sy, 0, _col, _alpha)
+}
+
+// Dibuja una pieza de suelo con su relieve detrás. _t0 = dónde va el frente (en fracciones del
+// relieve: -0.5 jugando, 0 en el editor) ; _frente = dibujar también el frente
+function relieve_3dw_dibujar(_spr, _img, _x, _y, _xs, _ys, _alpha, _t0, _frente) {
+	var _w = sprite_get_width(_spr), _h = sprite_get_height(_spr)
+	var _cx = _x - sprite_get_xoffset(_spr) + _w / 2, _cy = _y - sprite_get_yoffset(_spr) + _h / 2
+	// Una capa cada 2 píxeles (como mucho 5): se ve igual y se dibuja la mitad
+	var _n = min(5, ceil(max(abs(relieve_3dw_dx(_cx)), abs(relieve_3dw_dy(_cy))) / 2))
+	for (var k = _n; k >= 1; k--)
+	{
+		var _v = round(215 - (k / _n) * 70)
+		relieve_3dw_pinta(_spr, _img, _x, _y, _t0 + k / _n, make_color_rgb(_v, _v, _v), _alpha)
+	}
+	if (_frente) relieve_3dw_pinta(_spr, _img, _x, _y, _t0, c_white, _alpha)
+}
+
+// ¿Es una pieza de suelo? (las decoraciones, obj_modelbgo_dec, también salen del suelo, pero solo
+// las rampas llevan rel_suelo)
+function relieve_3dw_es_suelo() {
+	return object_index == obj_modelbgo || object_index == obj_modelsolid || variable_instance_exists(id, "rel_suelo")
+}
+// Dibujo normal de una pieza (obj_modelsolid / obj_modelbgo): con relieve, el frente va adelantado
+function relieve_3dw_frente() {
+	// Solo las piezas de suelo: las decoraciones (obj_modelbgo_dec, hija de obj_modelbgo) se quedan
+	// donde están, encima del suelo
+	if (!relieve_3dw_on()) { draw_self(); exit }
+	// (las decoraciones las dibuja obj_relieve_3dw después del relieve: si no, quedaban detrás)
+	if (!relieve_3dw_es_suelo()) exit
+	relieve_3dw_pinta(sprite_index, image_index, x, y, -0.5, image_blend, image_alpha)
+}
+
+// Relieve de una pieza (lo dibuja obj_relieve_3dw por detrás de todo el suelo)
+function relieve_3dw_pieza(_x1, _y1, _x2, _y2, _t0) {
+	if (!relieve_3dw_es_suelo() && object_index != obj_ground) exit   // las decoraciones no tienen relieve
 	if (x < _x1 || x > _x2 || y < _y1 || y > _y2 || !visible || sprite_index < 0) exit
 	var _w = sprite_get_width(sprite_index), _h = sprite_get_height(sprite_index)
 	var _xo = x - sprite_get_xoffset(sprite_index), _yo = y - sprite_get_yoffset(sprite_index)
 	// ¿Tiene algún hueco arriba o a los lados? (se mira una vez; las de dentro las tapan sus vecinas)
 	// (las del editor se pueden mover, así que esas no se apuntan)
 	if (object_index == obj_ground || !variable_instance_exists(id, "rel_borde"))
+		relieve_3dw_borde(_xo, _yo, _w, _h)
+	if (!rel_borde) exit
+	relieve_3dw_dibujar(sprite_index, image_index, x, y, image_xscale, image_yscale, image_alpha, _t0, false)
+}
+// ¿La pieza tiene algún hueco arriba o a los lados? (si no, el relieve lo tapan sus vecinas)
+// ¿Hay una pieza de suelo (obj_modelbgo) en ese punto? Las decoraciones encima no cuentan: si no,
+// la pieza de debajo no se tomaba por borde y salía un agujero en el relieve
+function relieve_3dw_tapa(_px, _py) {
+	var _l = ds_list_create(), _n = instance_position_list(_px, _py, obj_modelbgo, _l, false), _r = false
+	for (var i = 0; i < _n; i++)
+		with (_l[| i]) if (relieve_3dw_es_suelo()) _r = true
+	ds_list_destroy(_l)
+	return _r
+}
+function relieve_3dw_borde(_xo, _yo, _w, _h) {
 	{
 		var _o1 = object_index
 		rel_borde = false
 		var _px = [_xo + _w / 2, _xo + _w + 2, _xo - 2, _xo + _w + 2, _xo - 2], _py = [_yo - 2, _yo + _h / 2, _yo + _h / 2, _yo - 2, _yo - 2]
 		for (var i = 0; i < 5; i++)
-			if (!position_meeting(_px[i], _py[i], _o1) && !position_meeting(_px[i], _py[i], obj_modelsolid) && !position_meeting(_px[i], _py[i], obj_modelbgo) && !position_meeting(_px[i], _py[i], obj_ground))
+			if (!position_meeting(_px[i], _py[i], _o1) && !position_meeting(_px[i], _py[i], obj_modelsolid) && !relieve_3dw_tapa(_px[i], _py[i]) && !position_meeting(_px[i], _py[i], obj_ground) && !position_meeting(_px[i], _py[i], obj_ground2))
 				rel_borde = true
 	}
-	if (!rel_borde) exit
-	// Desplazamiento del fondo del bloque hacia el punto de fuga
-	var _cx = _xo + _w / 2, _cy = _yo + _h / 2
-	var _dx = (_vx - _cx) * RELIEVE_FX * _a
-	var _dy = min(0, (_vy - _cy) * RELIEVE_FY) * _a
-	var _n = min(10, ceil(max(abs(_dx), abs(_dy))))
-	if (_n < 1) exit
-	for (var k = _n; k >= 1; k--)
+}
+
+// Relieve de un obj_ground2 (el suelo de la salida/meta): solo las piezas del borde
+function relieve_3dw_suelo2(_x1, _x2, _t0) {
+	if (x + size_x * 16 < _x1 || x > _x2 || !visible) exit
+	for (var v = 0; v < size_y; v++)
+		for (var h = 0; h < size_x; h++)
+		{
+			if (v != 0 && h != 0 && h != size_x - 1) continue
+			var _i = (v == 0) ? ((h == size_x - 1) ? 10 : 21) : ((h == size_x - 1) ? 24 : 47)
+			if (suelo_cerca(x + (h * 16), y + (v * 16)))
+				_i = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
+			relieve_3dw_dibujar(sprite_index, _i, x + (h * 16), y + (v * 16), 1, 1, 1, _t0, false)
+		}
+}
+
+// Bloques con relieve. Los que se dibujan con draw_sprite_custom_origin llevan el frente adelantado
+// como el suelo (rel_b, ver ese script); los que usan el dibujo normal no se mueven
+function relieve_3dw_bloque_adelanta(_o) {
+	return (_o == obj_block || _o == obj_block_gold || _o == obj_block_multicoin || _o == obj_flipblock || _o == obj_musicblock || _o == obj_noteblock || _o == obj_onoffblock)
+}
+function relieve_3dw_es_bloque(_o) {
+	return relieve_3dw_bloque_adelanta(_o) || _o == obj_blockcoin || _o == obj_block_ice || _o == obj_block_rock || _o == obj_pblock || _o == obj_anti_pblock || _o == obj_block_coinchain
+}
+function relieve_3dw_bloque(_x1, _y1, _x2, _y2) {
+	if (x < _x1 || x > _x2 || y < _y1 || y > _y2 || !visible || sprite_index < 0) exit
+	var _ad = relieve_3dw_bloque_adelanta(object_index)
+	rel_b = _ad
+	// Los bloques se rompen y se mueven: el hueco se vuelve a mirar cada 20 pasos
+	if (!variable_instance_exists(id, "rel_borde_t") || rel_borde_t != (current_time div 333))
 	{
-		var _t = k / _n
-		var _v = round(215 - _t * 70)
-		draw_sprite_ext(sprite_index, image_index, round(x + _dx * _t), round(y + _dy * _t), image_xscale, image_yscale, 0, make_color_rgb(_v, _v, _v), image_alpha)
+		rel_borde_t = current_time div 333
+		var _w = sprite_get_width(sprite_index), _h = sprite_get_height(sprite_index)
+		var _xo = x - sprite_get_xoffset(sprite_index), _yo = y - sprite_get_yoffset(sprite_index)
+		rel_borde = false
+		var _px = [_xo + _w / 2, _xo + _w + 2, _xo - 2, _xo + _w + 2, _xo - 2], _py = [_yo - 2, _yo + _h / 2, _yo + _h / 2, _yo - 2, _yo - 2]
+		for (var i = 0; i < 5; i++)
+			if (!position_meeting(_px[i], _py[i], obj_solid)) rel_borde = true
 	}
+	if (!rel_borde) exit
+	relieve_3dw_dibujar(sprite_index, image_index, x, y, 1, 1, image_alpha, _ad ? -0.5 : 0, false)
+}
+
+// ── Árbol de 3D World ───────────────────────────────────────────────────────────────────────────
+// En 3D World la enredadera puesta en el editor (obj_vine_res / obj_vine_green) es un árbol: tronco
+// que se trepa como la enredadera y copa de campana a rayas arriba. Dentro de la copa Mario queda
+// detrás y se ve gris con puntitos; al llegar arriba del todo se queda encima, se gira con los
+// lados y al saltar sale disparado dando vueltas hacia donde mira
+#macro ARBOL_COPA_H 44
+function arbol_3dw() {
+	return global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1
+}
+// Tronco (el último trozo con la base) y, si _copa, la copa encima
+function arbol_dibujar(_x, _y, _n, _copa) {
+	for (var v = 0; v < _n; v++)
+		draw_sprite(spr_3dw_arbol_tronco, (v == _n - 1) ? 1 : 0, _x, _y + v * 16)
+	if (_copa) draw_sprite(spr_3dw_arbol_copa, 0, _x + 8, _y)
+}
+// (en un obj_vine_green, en Fin de dibujo) la copa por delante de Mario y los que están dentro de
+// ella, en gris con puntitos
+function arbol_copa_dibujar() {
+	var _cx = x + 8
+	draw_sprite(spr_3dw_arbol_copa, 0, _cx, y)
+	var _x1 = _cx - 24, _y1 = y, _x2 = _cx + 24, _y2 = y + ARBOL_COPA_H
+	with (obj_marioU)
+		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
+	with (obj_mario)
+		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
+}
+// ¿El dibujo (no la máscara, que en Mario va más abajo) toca el rectángulo?
+function arbol_toca(_x1, _y1, _x2, _y2) {
+	if (sprite_index < 0) return false
+	var _t = y - sprite_get_yoffset(sprite_index) + sprite_get_bbox_top(sprite_index)
+	var _b = y - sprite_get_yoffset(sprite_index) + sprite_get_bbox_bottom(sprite_index)
+	return (x + 6 > _x1 && x - 6 < _x2 && _b > _y1 && _t < _y2)
+}
+function arbol_suelto() {
+	return !variable_instance_exists(id, "arbol") || arbol == noone
+}
+// (en un Mario) se dibuja otra vez encima de la copa en gris, con un punto sí y otro no
+function arbol_silueta(_copa_x, _copa_y) {
+	if (!variable_global_exists("arbol_sup") || !surface_exists(global.arbol_sup)) global.arbol_sup = surface_create(96, 96)
+	if (!variable_global_exists("arbol_puntos"))
+	{
+		var _p = surface_create(2, 2)
+		surface_set_target(_p)
+		draw_clear_alpha(c_black, 0)
+		draw_set_color(c_white)
+		draw_rectangle(0, 0, 0, 0, false)
+		draw_rectangle(1, 1, 1, 1, false)
+		surface_reset_target()
+		global.arbol_puntos = sprite_create_from_surface(_p, 0, 0, 2, 2, false, false, 0, 0)
+		surface_free(_p)
+	}
+	var _xs = variable_instance_exists(id, "direct") ? direct : image_xscale
+	surface_set_target(global.arbol_sup)
+	draw_clear_alpha(c_black, 0)
+	shader_set(sha_blendreplace)   // todo del mismo gris (como el parpadeo de la estrella)
+	draw_sprite_ext(sprite_index, image_index, 48, 64, _xs, 1, 0, make_color_rgb(175, 175, 175), 1)
+	shader_reset()
+	// Deja solo los píxeles que caen en los puntos y dentro de la copa (multiplica por la
+	// transparencia del damero y de la copa)
+	gpu_set_blendmode_ext(bm_zero, bm_src_alpha)
+	draw_sprite_tiled(global.arbol_puntos, 0, (round(x) + round(y)) mod 2, 0)
+	draw_sprite(spr_3dw_arbol_copa, 0, _copa_x - round(x) + 48, _copa_y - round(y) - 1 + 64)
+	// y lo que queda fuera de la caja de la copa se borra (multiplicar por transparencia 0)
+	var _l = _copa_x - 24 - round(x) + 48, _t = _copa_y - round(y) - 1 + 64
+	draw_set_alpha(0)
+	draw_rectangle(-1, -1, 97, _t - 1, false)
+	draw_rectangle(-1, _t + ARBOL_COPA_H, 97, 97, false)
+	draw_rectangle(-1, -1, _l - 1, 97, false)
+	draw_rectangle(_l + 48, -1, 97, 97, false)
+	draw_set_alpha(1)
+	gpu_set_blendmode(bm_normal)
+	surface_reset_target()
+	draw_surface(global.arbol_sup, round(x) - 48, round(y) + 1 - 64)
+}
+// (en un obj_vine_green, en su Step) quien llega trepando a lo alto del árbol se queda encima
+function arbol_step() {
+	var _a = id
+	with (obj_marioU)
+		if (state == 3 && arbol_suelto() && place_meeting(x, y, _a) && bbox_top <= _a.y + 2 && mj_k(global.arriba))
+			arbol_subir(_a)
+}
+function arbol_ini() {
+	if (!variable_instance_exists(id, "arbol"))
+	{
+		arbol = noone; arbol_ang = 0; arbol_giro = 0; arbol_vuelta = 0; arbol_dir = 1
+	}
+}
+function arbol_subir(_a) {
+	arbol_ini()
+	arbol = _a
+	state = 0; jumpnow = 0; vspeed = 0; hspeed = 0; gravity = 0
+	if (snd3dw_playing(snd_NSMBU_vine_up)) snd3dw_stop(snd_NSMBU_vine_up)
+}
+// Sprite con el que se dibuja Mario: el del gato si hace algo suyo; al salir disparado del árbol, el
+// del salto girando (va cambiando de dibujo, sin girar la imagen) hasta que toca el suelo
+function mario_spr() {
+	var _g = gato_spr()
+	if (_g >= 0) return _g
+	if (variable_instance_exists(id, "arbol_giro") && arbol_giro > 0) return scr_NSMBU_spinjump()
+	return sprite_index
+}
+function mario_img() {
+	if (gato_spr() >= 0) return gato_img()
+	if (variable_instance_exists(id, "arbol_giro") && arbol_giro > 0) return arbol_giro div 2
+	return image_index
+}
+// (al empezar el Step de obj_marioU) true = está encima de un árbol y el resto del Step no toca
+function arbol_paso() {
+	arbol_ini()
+	// Salió disparado: un poco hacia donde mira, girando (ver mario_spr) hasta que toca el suelo
+	if (arbol_giro > 0)
+	{
+		arbol_giro++
+		if (arbol_giro < 18) hspeed = 2.6 * arbol_dir
+		// (en el suelo para: state < 2, o pisando algo aunque aún no haya cambiado state)
+		var _suelo = vspeed >= 0 && (place_meeting(x, y + 1, obj_solid) || collision_rectangle(bbox_left, bbox_bottom + 1, bbox_right, bbox_bottom + 1, obj_solidtop, false, true))
+		if ((arbol_giro > 6 && (state < 2 || _suelo)) || state == 3 || arbol_giro > 300) arbol_giro = 0
+	}
+	if (arbol == noone) return false
+	if (!instance_exists(arbol)) { arbol = noone; return false }
+	hspeed = 0; vspeed = 0; gravity = 0; state = 0
+	// Arriba del todo, agachado encima (como en 3D World)
+	sprite_index = scr_NSMBU_crouch_idle()
+	image_speed = 0
+	image_index = 0
+	x = arbol.x + 8
+	y += (arbol.y + 1) - bbox_bottom
+	// A los lados: solo mira hacia ese lado
+	if (mj_kp(global.izquierda)) direct = -1
+	else if (mj_kp(global.derecha)) direct = 1
+	// Saltar: sale disparado girando hacia donde mira
+	if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
+	{
+		arbol = noone
+		state = 2
+		jumpnow = 1
+		vspeed = -4.5
+		arbol_dir = direct
+		hspeed = 2.6 * direct
+		arbol_giro = 1
+		y -= 2
+		snd3dw_play(scr_jump(), 0, false)
+	}
+	return true
+}
+
+// (en obj_lava_water) la superficie de la lava o el agua hacia el fondo: se repite su borde de
+// arriba (con su animación, sin oscurecer) hasta medio relieve por detrás. Lo dibuja obj_relieve_3dw
+// antes que el relieve del suelo, así solo se ve donde no hay suelo ni bloques
+function relieve_3dw_lava(_x1, _x2) {
+	if (instance_exists(obj_water_move) || !visible || sprite_index < 0) exit
+	if (global.apariencia == 3 && global.bg_level == "forest" && global.modo_noche == 1) exit
+	var _rd = relieve_3dw_dy(y)
+	var _n = min(10, ceil(abs(_rd)))
+	if (_n < 1) exit
+	var _w = num_tile_ancho
+	var _i1 = max(0, floor(_x1 / _w)), _i2 = ceil(_x2 / _w)
+	for (var k = _n; k >= 1; k--)
+		for (var i = _i1; i < _i2; i++)
+			draw_sprite_ext(sprite_index, image_index, i * _w, round(y - 12 + _rd * (k / _n - 0.5)), 1, 1, 0, c_white, image_alpha)
+}
+
+// Sprites de Mario NSMBU que cambian en 3D World (del pack 3DW[WE] (1).zip; lo que no trae, sacado
+// de lo más parecido del pack, y el de fuego recoloreado: tools/importar_3dw.py)
+function estilo_3dw_mario_lista() {
+	return [
+		"spr_NSMBU_mario_big_acrouch", "spr_NSMBU_mario_big_airspin1", "spr_NSMBU_mario_big_climb",
+		"spr_NSMBU_mario_big_climb_pole", "spr_NSMBU_mario_big_climb_start", "spr_NSMBU_mario_big_crouch",
+		"spr_NSMBU_mario_big_crouch_fall", "spr_NSMBU_mario_big_crouch_idle", "spr_NSMBU_mario_big_crouch_jump",
+		"spr_NSMBU_mario_big_dead1", "spr_NSMBU_mario_big_dead2", "spr_NSMBU_mario_big_drill_spin",
+		"spr_NSMBU_mario_big_drybones", "spr_NSMBU_mario_big_flip", "spr_NSMBU_mario_big_flip_start",
+		"spr_NSMBU_mario_big_goalpole", "spr_NSMBU_mario_big_ground_idle", "spr_NSMBU_mario_big_groundpound",
+		"spr_NSMBU_mario_big_groundpound_canceled", "spr_NSMBU_mario_big_hold", "spr_NSMBU_mario_big_hold_airspin",
+		"spr_NSMBU_mario_big_hold_ground", "spr_NSMBU_mario_big_hold_jump", "spr_NSMBU_mario_big_hold_spinjump",
+		"spr_NSMBU_mario_big_idle", "spr_NSMBU_mario_big_jump1", "spr_NSMBU_mario_big_jump2",
+		"spr_NSMBU_mario_big_jump3", "spr_NSMBU_mario_big_jump_star", "spr_NSMBU_mario_big_kick",
+		"spr_NSMBU_mario_big_run", "spr_NSMBU_mario_big_runmax", "spr_NSMBU_mario_big_skid",
+		"spr_NSMBU_mario_big_skid_left", "spr_NSMBU_mario_big_skid_right", "spr_NSMBU_mario_big_spincrouch",
+		"spr_NSMBU_mario_big_spinjump", "spr_NSMBU_mario_big_standup", "spr_NSMBU_mario_big_standup_pole",
+		"spr_NSMBU_mario_big_stun", "spr_NSMBU_mario_big_swim", "spr_NSMBU_mario_big_swim_fall",
+		"spr_NSMBU_mario_big_swim_float", "spr_NSMBU_mario_big_swim_ground", "spr_NSMBU_mario_big_swim_hold",
+		"spr_NSMBU_mario_big_swim_idle", "spr_NSMBU_mario_big_swim_kick", "spr_NSMBU_mario_big_swim_walk",
+		"spr_NSMBU_mario_big_triple_jump0", "spr_NSMBU_mario_big_triple_jump1", "spr_NSMBU_mario_big_triple_jump2",
+		"spr_NSMBU_mario_big_triple_jump3", "spr_NSMBU_mario_big_walk", "spr_NSMBU_mario_big_walkhold",
+		"spr_NSMBU_mario_big_walkhome", "spr_NSMBU_mario_big_walkpipes", "spr_NSMBU_mario_big_wall_slide",
+		"spr_NSMBU_mario_arcon_acrouch", "spr_NSMBU_mario_arcon_airspin", "spr_NSMBU_mario_arcon_climb",
+		"spr_NSMBU_mario_arcon_climb_pole", "spr_NSMBU_mario_arcon_crouch", "spr_NSMBU_mario_arcon_crouch_fall",
+		"spr_NSMBU_mario_arcon_crouch_idle", "spr_NSMBU_mario_arcon_crouch_jump", "spr_NSMBU_mario_arcon_dead1",
+		"spr_NSMBU_mario_arcon_dead2", "spr_NSMBU_mario_arcon_doblejump", "spr_NSMBU_mario_arcon_drybones",
+		"spr_NSMBU_mario_arcon_flip", "spr_NSMBU_mario_arcon_flip_start", "spr_NSMBU_mario_arcon_fly",
+		"spr_NSMBU_mario_arcon_fly_d", "spr_NSMBU_mario_arcon_fly_fall", "spr_NSMBU_mario_arcon_fly_start",
+		"spr_NSMBU_mario_arcon_fly_turn", "spr_NSMBU_mario_arcon_flyhold", "spr_NSMBU_mario_arcon_flyhold_start",
+		"spr_NSMBU_mario_arcon_goalpole", "spr_NSMBU_mario_arcon_ground_idle", "spr_NSMBU_mario_arcon_groundpound_canceled",
+		"spr_NSMBU_mario_arcon_groundpount", "spr_NSMBU_mario_arcon_hold", "spr_NSMBU_mario_arcon_hold_airspin",
+		"spr_NSMBU_mario_arcon_hold_ground", "spr_NSMBU_mario_arcon_hold_jump", "spr_NSMBU_mario_arcon_hold_spinjump",
+		"spr_NSMBU_mario_arcon_idle", "spr_NSMBU_mario_arcon_jump1", "spr_NSMBU_mario_arcon_jump2",
+		"spr_NSMBU_mario_arcon_jump3", "spr_NSMBU_mario_arcon_jump_star", "spr_NSMBU_mario_arcon_kick",
+		"spr_NSMBU_mario_arcon_run", "spr_NSMBU_mario_arcon_runmax", "spr_NSMBU_mario_arcon_skid",
+		"spr_NSMBU_mario_arcon_skid_left", "spr_NSMBU_mario_arcon_skid_right", "spr_NSMBU_mario_arcon_spinjump",
+		"spr_NSMBU_mario_arcon_standup", "spr_NSMBU_mario_arcon_standup_pole", "spr_NSMBU_mario_arcon_stun",
+		"spr_NSMBU_mario_arcon_swim", "spr_NSMBU_mario_arcon_swim_fall", "spr_NSMBU_mario_arcon_swim_float",
+		"spr_NSMBU_mario_arcon_swim_ground", "spr_NSMBU_mario_arcon_swim_hold", "spr_NSMBU_mario_arcon_swim_idle",
+		"spr_NSMBU_mario_arcon_swim_walk", "spr_NSMBU_mario_arcon_triple_jump0", "spr_NSMBU_mario_arcon_triple_jump1",
+		"spr_NSMBU_mario_arcon_triple_jump2", "spr_NSMBU_mario_arcon_triple_jump3", "spr_NSMBU_mario_arcon_walk",
+		"spr_NSMBU_mario_arcon_walkhold", "spr_NSMBU_mario_arcon_walkhome", "spr_NSMBU_mario_arcon_walkpipes",
+		"spr_NSMBU_mario_arcon_wallslide_l", "spr_NSMBU_mario_arcon_wallslide_r",
+		"spr_NSMBU_mario_editor", "spr_NSMBU_mario_fire_acrouch", "spr_NSMBU_mario_fire_airspin1",
+		"spr_NSMBU_mario_fire_climb", "spr_NSMBU_mario_fire_climb_pole", "spr_NSMBU_mario_fire_climb_start",
+		"spr_NSMBU_mario_fire_crouch", "spr_NSMBU_mario_fire_crouch_fall", "spr_NSMBU_mario_fire_crouch_idle",
+		"spr_NSMBU_mario_fire_crouch_jump", "spr_NSMBU_mario_fire_dead1", "spr_NSMBU_mario_fire_dead2",
+		"spr_NSMBU_mario_fire_drybones", "spr_NSMBU_mario_fire_flip", "spr_NSMBU_mario_fire_flip_start",
+		"spr_NSMBU_mario_fire_goalpole", "spr_NSMBU_mario_fire_ground_idle", "spr_NSMBU_mario_fire_groundpound",
+		"spr_NSMBU_mario_fire_groundpound_canceled", "spr_NSMBU_mario_fire_hold", "spr_NSMBU_mario_fire_hold_airspin",
+		"spr_NSMBU_mario_fire_hold_ground", "spr_NSMBU_mario_fire_hold_jump", "spr_NSMBU_mario_fire_hold_spinjump",
+		"spr_NSMBU_mario_fire_idle", "spr_NSMBU_mario_fire_jump1", "spr_NSMBU_mario_fire_jump2",
+		"spr_NSMBU_mario_fire_jump3", "spr_NSMBU_mario_fire_jump_star", "spr_NSMBU_mario_fire_kick",
+		"spr_NSMBU_mario_fire_run", "spr_NSMBU_mario_fire_runmax", "spr_NSMBU_mario_fire_shoot",
+		"spr_NSMBU_mario_fire_skid", "spr_NSMBU_mario_fire_skid_left", "spr_NSMBU_mario_fire_skid_right",
+		"spr_NSMBU_mario_fire_spincrouch", "spr_NSMBU_mario_fire_spinjump", "spr_NSMBU_mario_fire_standup",
+		"spr_NSMBU_mario_fire_standup_pole", "spr_NSMBU_mario_fire_stun", "spr_NSMBU_mario_fire_swim",
+		"spr_NSMBU_mario_fire_swim_fall", "spr_NSMBU_mario_fire_swim_float", "spr_NSMBU_mario_fire_swim_ground",
+		"spr_NSMBU_mario_fire_swim_hold", "spr_NSMBU_mario_fire_swim_idle", "spr_NSMBU_mario_fire_swim_kick",
+		"spr_NSMBU_mario_fire_swim_shoot", "spr_NSMBU_mario_fire_swim_walk", "spr_NSMBU_mario_fire_triple_jump0",
+		"spr_NSMBU_mario_fire_triple_jump1", "spr_NSMBU_mario_fire_triple_jump2", "spr_NSMBU_mario_fire_triple_jump3",
+		"spr_NSMBU_mario_fire_walk", "spr_NSMBU_mario_fire_walkhold", "spr_NSMBU_mario_fire_walkhome",
+		"spr_NSMBU_mario_fire_walkpipes", "spr_NSMBU_mario_fire_wall_slide", "spr_NSMBU_mario_helice_acrouch",
+		"spr_NSMBU_mario_helice_airspin1", "spr_NSMBU_mario_helice_climb", "spr_NSMBU_mario_helice_climb_idle",
+		"spr_NSMBU_mario_helice_climb_pole", "spr_NSMBU_mario_helice_climb_start", "spr_NSMBU_mario_helice_crouch",
+		"spr_NSMBU_mario_helice_crouch_fall", "spr_NSMBU_mario_helice_crouch_idle", "spr_NSMBU_mario_helice_crouch_jump",
+		"spr_NSMBU_mario_helice_dead1", "spr_NSMBU_mario_helice_dead2", "spr_NSMBU_mario_helice_down_spin",
+		"spr_NSMBU_mario_helice_down_spin_hold", "spr_NSMBU_mario_helice_drill_spin", "spr_NSMBU_mario_helice_drill_spin_end",
+		"spr_NSMBU_mario_helice_drybones", "spr_NSMBU_mario_helice_fall", "spr_NSMBU_mario_helice_fall_hold",
+		"spr_NSMBU_mario_helice_flip", "spr_NSMBU_mario_helice_flip_start", "spr_NSMBU_mario_helice_fly",
+		"spr_NSMBU_mario_helice_goalpole", "spr_NSMBU_mario_helice_ground_idle", "spr_NSMBU_mario_helice_groundpound",
+		"spr_NSMBU_mario_helice_groundpound_canceled", "spr_NSMBU_mario_helice_hold", "spr_NSMBU_mario_helice_hold_airspin",
+		"spr_NSMBU_mario_helice_hold_fly", "spr_NSMBU_mario_helice_hold_ground", "spr_NSMBU_mario_helice_hold_jump",
+		"spr_NSMBU_mario_helice_hold_spinjump", "spr_NSMBU_mario_helice_idle", "spr_NSMBU_mario_helice_jump1",
+		"spr_NSMBU_mario_helice_jump2", "spr_NSMBU_mario_helice_jump3", "spr_NSMBU_mario_helice_jump_star",
+		"spr_NSMBU_mario_helice_kick", "spr_NSMBU_mario_helice_remolino", "spr_NSMBU_mario_helice_run",
+		"spr_NSMBU_mario_helice_runmax", "spr_NSMBU_mario_helice_skid", "spr_NSMBU_mario_helice_skid_left",
+		"spr_NSMBU_mario_helice_skid_right", "spr_NSMBU_mario_helice_spinjump", "spr_NSMBU_mario_helice_standup",
+		"spr_NSMBU_mario_helice_standup_pole", "spr_NSMBU_mario_helice_stun", "spr_NSMBU_mario_helice_swim",
+		"spr_NSMBU_mario_helice_swim_fall", "spr_NSMBU_mario_helice_swim_float", "spr_NSMBU_mario_helice_swim_ground",
+		"spr_NSMBU_mario_helice_swim_hold", "spr_NSMBU_mario_helice_swim_idle", "spr_NSMBU_mario_helice_swim_kick",
+		"spr_NSMBU_mario_helice_swim_walk", "spr_NSMBU_mario_helice_transform", "spr_NSMBU_mario_helice_triple_jump0",
+		"spr_NSMBU_mario_helice_triple_jump1", "spr_NSMBU_mario_helice_triple_jump2", "spr_NSMBU_mario_helice_triple_jump3",
+		"spr_NSMBU_mario_helice_walk", "spr_NSMBU_mario_helice_walkhold", "spr_NSMBU_mario_helice_walkhome",
+		"spr_NSMBU_mario_helice_walkpipes", "spr_NSMBU_mario_helice_wall_slide", "spr_NSMBU_mario_small_acrouch",
+		"spr_NSMBU_mario_small_airspin1", "spr_NSMBU_mario_small_caught", "spr_NSMBU_mario_small_climb",
+		"spr_NSMBU_mario_small_climb_pole", "spr_NSMBU_mario_small_climb_start", "spr_NSMBU_mario_small_crouch",
+		"spr_NSMBU_mario_small_crouch_fall", "spr_NSMBU_mario_small_crouch_idle", "spr_NSMBU_mario_small_crouch_jump",
+		"spr_NSMBU_mario_small_dead1", "spr_NSMBU_mario_small_dead2", "spr_NSMBU_mario_small_drybones",
+		"spr_NSMBU_mario_small_flip", "spr_NSMBU_mario_small_flip_start", "spr_NSMBU_mario_small_goalpole",
+		"spr_NSMBU_mario_small_ground_idle", "spr_NSMBU_mario_small_groundpound", "spr_NSMBU_mario_small_groundpound_canceled",
+		"spr_NSMBU_mario_small_groundpound_stop", "spr_NSMBU_mario_small_hold", "spr_NSMBU_mario_small_hold_airspin",
+		"spr_NSMBU_mario_small_hold_ground", "spr_NSMBU_mario_small_hold_jump_right", "spr_NSMBU_mario_small_hold_spinjump",
+		"spr_NSMBU_mario_small_idle", "spr_NSMBU_mario_small_jump1", "spr_NSMBU_mario_small_jump2",
+		"spr_NSMBU_mario_small_jump3", "spr_NSMBU_mario_small_jump_star", "spr_NSMBU_mario_small_kick",
+		"spr_NSMBU_mario_small_ride", "spr_NSMBU_mario_small_ride_run", "spr_NSMBU_mario_small_run",
+		"spr_NSMBU_mario_small_runmax", "spr_NSMBU_mario_small_skid", "spr_NSMBU_mario_small_skid_left",
+		"spr_NSMBU_mario_small_skid_right", "spr_NSMBU_mario_small_slide", "spr_NSMBU_mario_small_spincrouch",
+		"spr_NSMBU_mario_small_spinjump", "spr_NSMBU_mario_small_standup", "spr_NSMBU_mario_small_standup_pole",
+		"spr_NSMBU_mario_small_stun", "spr_NSMBU_mario_small_swim", "spr_NSMBU_mario_small_swim_fall",
+		"spr_NSMBU_mario_small_swim_float", "spr_NSMBU_mario_small_swim_ground", "spr_NSMBU_mario_small_swim_hold",
+		"spr_NSMBU_mario_small_swim_idle", "spr_NSMBU_mario_small_swim_kick", "spr_NSMBU_mario_small_swim_walk",
+		"spr_NSMBU_mario_small_triple_jump0", "spr_NSMBU_mario_small_triple_jump1", "spr_NSMBU_mario_small_triple_jump2",
+		"spr_NSMBU_mario_small_triple_jump3", "spr_NSMBU_mario_small_walk", "spr_NSMBU_mario_small_walkhold",
+		"spr_NSMBU_mario_small_walkhome", "spr_NSMBU_mario_small_walkpipes", "spr_NSMBU_mario_small_wall_slide",
+		"spr_NSMBU_mario_turn"
+	]
+}
+
+// ── Mario gato (3D World) ───────────────────────────────────────────────────────────────────────
+// En 3D World la Súper Campana ocupa el hueco del champiñón hélice (como en Mario Maker 2): es el
+// mismo poder (global.powerup == -30) y sus sprites (s3dw_spr_NSMBU_mario_helice_*) son los del gato,
+// pero en vez de volar con la hélice: con correr araña (rompe bloques y daña enemigos, con
+// obj_penguin_attack), saltando contra una pared trepa por ella un rato y abajo en el aire se tira
+// en picado (y al caer sigue deslizándose)
+function gato_3dw() {
+	return global.powerup == -43 && variable_global_exists("e3dw_activo") && global.e3dw_activo
+}
+function gato_ini() {
+	if (!variable_instance_exists(id, "gato_arana"))
+	{
+		gato_arana = 0; gato_pared = 0; gato_picado = 0; gato_t = 0; gato_cd = 0; gato_pared_usada = false
+	}
+}
+function gato_muro(_d) {
+	if (_d > 0)
+		return collision_line(bbox_right, bbox_top + 4, bbox_right + 2, bbox_bottom - 4, obj_solid, false, true)
+	return collision_line(bbox_left - 2, bbox_top + 4, bbox_left, bbox_bottom - 4, obj_solid, false, true)
+}
+function gato_ocupado() {
+	return variable_instance_exists(id, "gato_pared") && (gato_pared > 0)
+}
+// (al empezar el Step de obj_marioU) true = está trepando por una pared y el resto del Step no toca
+function gato_paso() {
+	gato_ini()
+	if (!gato_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0)
+	{
+		gato_arana = 0; gato_pared = 0; gato_picado = 0
+		return false
+	}
+	if (gato_cd > 0) gato_cd--
+	if (state < 2) gato_pared_usada = false
+	var _ataque = false
+	// Arañazo
+	if (gato_arana > 0)
+	{
+		gato_arana++
+		if (gato_arana > 16) gato_arana = 0
+		else _ataque = true
+	}
+	else if (mj_kp(global.lanzar_agarrar) && holding == 0 && gato_pared == 0 && gato_picado == 0 && gato_cd == 0 && isduck == 0)
+	{
+		gato_arana = 1; gato_cd = 22; _ataque = true
+		snd3dw_play(snd_NSMBU_airspin, 0, false)
+	}
+	// En picado: en el aire va hacia abajo y adelante; al tocar el suelo sigue deslizándose
+	if (gato_picado == 0 && mj_kp(global.abajo) && state == 2 && gato_pared == 0 && holding == 0 && groundpount == 0 && walljump == 0)
+	{
+		gato_picado = 1; gato_arana = 0
+		snd3dw_play(snd_NSMBU_spinjump, 0, false)
+	}
+	if (gato_picado == 1)
+	{
+		hspeed = 3.2 * direct
+		if (vspeed < 3.4) vspeed = 3.4
+		if (state < 2) { gato_picado = 2; gato_t = 0; snd3dw_play(snd_NSMBU_penguin_slide, 0, false) }
+		_ataque = true
+	}
+	else if (gato_picado == 2)
+	{
+		gato_t++
+		hspeed *= 0.965
+		_ataque = true
+		if (abs(hspeed) < 0.4 || gato_t > 45 || state == 2 || mj_kp(global.saltar)) { gato_picado = 0; if (abs(hspeed) < 0.4) hspeed = 0 }
+	}
+	if (_ataque && !instance_exists(obj_penguin_attack))
+		instance_create(x + 5, y + 12, obj_penguin_attack)
+	// Trepar por la pared: saltando contra ella (una vez por salto)
+	if (gato_pared == 0 && state == 2 && !gato_pared_usada && gato_picado == 0 && holding == 0 && groundpount == 0
+		&& ((direct == 1 && mj_k(global.derecha)) || (direct == -1 && mj_k(global.izquierda))) && gato_muro(direct))
+	{
+		gato_pared = 1; gato_pared_usada = true; gato_arana = 0; walljump = 0
+		snd3dw_stop(snd_NSMBU_desllizarse_walljump)
+	}
+	if (gato_pared > 0)
+	{
+		gato_pared++
+		var _hacia = (direct == 1) ? mj_k(global.derecha) : mj_k(global.izquierda)
+		if (mj_kp(global.saltar))
+		{
+			// salta hacia el otro lado
+			gato_pared = 0; direct = -direct; hspeed = 2.4 * direct; vspeed = -4.3; state = 2; jumpnow = 1
+			snd3dw_play(scr_jump(), 0, false)
+			return false
+		}
+		if (!_hacia) { gato_pared = 0; return false }
+		if (!gato_muro(direct))
+		{
+			// arriba del todo: se sube al borde
+			gato_pared = 0; vspeed = -3.2; hspeed = 1.2 * direct; state = 2
+			return false
+		}
+		gravity = 0; hspeed = 0; vspeed = 0; state = 2; walljump = 0
+		// (Mario se mueve con su propio código en el Fin de paso, que aquí no se hace: se mueve a mano)
+		var _v = (gato_pared < 80) ? -1.3 : 0.7
+		if (_v < 0 && collision_line(bbox_left + 1, bbox_top - 2, bbox_right - 1, bbox_top - 2, obj_solid, false, true)) _v = 0
+		if (_v > 0 && collision_line(bbox_left + 1, bbox_bottom + 1, bbox_right - 1, bbox_bottom + 2, obj_solid, false, true)) { gato_pared = 0; state = 0; return false }
+		y += _v
+		return true
+	}
+	return false
+}
+// Sprite del gato encima del normal (ver mario_spr)
+function gato_spr() {
+	if (!variable_instance_exists(id, "gato_arana") || !gato_3dw()) return -1
+	if (gato_pared > 0) return spr_NSMBU_mario_cat_pared
+	if (gato_picado == 1) return spr_NSMBU_mario_cat_picado
+	if (gato_picado == 2) return spr_NSMBU_mario_cat_tumbado
+	if (gato_arana > 0) return spr_NSMBU_mario_cat_arana
+	return -1
+}
+function gato_img() {
+	if (gato_pared > 0) return (gato_pared div 6) mod 4
+	if (gato_picado == 1) return (current_time div 80) mod 4
+	if (gato_picado == 2) return (gato_t div 8) mod 2
+	if (gato_arana > 0) return min(3, gato_arana div 4)
+	return 0
 }

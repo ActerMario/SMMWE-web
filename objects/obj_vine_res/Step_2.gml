@@ -80,3 +80,12 @@ else if (mouse_check_button_released(mb_left) && obj_levelmanager.editor == 1 &&
     snd3dw_play(snd_colocar_objectos, 0, false)
 }
 
+
+// 3D World (árbol): también se coge pinchando en los lados de la copa, no solo en el tronco
+if (arbol_3dw() && mouse_check_button_pressed(mb_left) && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
+{
+	var _dentro = (mouse_x > x - 16 && mouse_x < x + 32 && mouse_y > y && mouse_y < y + ARBOL_COPA_H)
+	if (_dentro && !(mouse_x > bbox_left && mouse_x < bbox_right + 1 && mouse_y > bbox_top && mouse_y < bbox_bottom + 1)
+		&& collision_point(mouse_x, mouse_y, obj_parent_resource, false, true) == noone)
+		event_perform(ev_mouse, ev_left_press)
+}

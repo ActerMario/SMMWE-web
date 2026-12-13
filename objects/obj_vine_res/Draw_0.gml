@@ -4,6 +4,10 @@ if (drag == 1)
     draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1)
 else if (mouse_up == 1 && global.cursor == 0)
     draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
+// 3D World: árbol
+if (arbol_3dw())
+    arbol_dibujar(x_draw, y_draw, size_y, true)
+else
 for (v = 0; v < size_y; v++)
 {
     if (v == 0)

@@ -367,7 +367,7 @@ function scr_sprite_get_constant(argument0) {
 	        case spr_NSMBU_penguin:
 	            return -38;
 	        case spr_NSMBU_superacorn:
-	            return -43;
+	            return -43;   // (en 3D World es la Súper Campana: el gato)
 	        case spr_SMB_megamushroom_res:
 	            return -30;
 	        case spr_SMB_hen_mushroom:

@@ -1,3 +1,5 @@
+// 3D World: árbol (la copa va en Fin de dibujo, por delante de Mario)
+if (arbol_3dw()) { arbol_dibujar(x, y, size_y, false); exit }
 for (v = 0; v < size_y; v++)
 {
     if (v == 0)

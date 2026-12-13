@@ -48,7 +48,7 @@ else if (vspeed > 4)
     vspeed = 4
 if (gp_limit > 0)
     gp_limit--
-if (mj_kp(global.abajo) && (helice_fly == 0 || helice_fly == 5) && global.apariencia == 3 && disablecontrols == 0 && (!(place_meeting(x, y, obj_bortice))) && state == 2 && isduck == 0 && holding == 0 && iamkicking == 0 && global.yoshi == 0 && inclown == 0 && airspin != 1 && groundpount == 0 && gp_limit == 0 && walljump == 0 && stompstyle == 0 && doublejump == 0)
+if (mj_kp(global.abajo) && (helice_fly == 0 || helice_fly == 5) && global.apariencia == 3 && !gato_3dw() && disablecontrols == 0 && (!(place_meeting(x, y, obj_bortice))) && state == 2 && isduck == 0 && holding == 0 && iamkicking == 0 && global.yoshi == 0 && inclown == 0 && airspin != 1 && groundpount == 0 && gp_limit == 0 && walljump == 0 && stompstyle == 0 && doublejump == 0)
 {
     image_index = 0
     groundpount = 1
@@ -146,12 +146,12 @@ if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding < 3 && isduck 
     image_index = 0
     if (global.bg_level == "sky" && global.modo_noche == 1)
     {
-        if (global.powerup == -43)
+        if ((global.powerup == -43 && !gato_3dw()))
             vspeed = -3.625
         else
             vspeed = -2.3
     }
-    else if (global.powerup == -43)
+    else if ((global.powerup == -43 && !gato_3dw()))
         vspeed = -4.625
     else
         vspeed = -3.3
@@ -277,7 +277,7 @@ if (slide > 1)
     if (slide > 10)
         slide = 0
 }
-if (mj_kp(global.saltar_spin) && disablecontrols == 0 && global.powerup == -30 && global.yoshi == 0 && isduck == 0 && walljump == 0 && holding != 3 && inclown == 0 && (helice_fly == 0 || helice_fly == 2))
+if (mj_kp(global.saltar_spin) && disablecontrols == 0 && global.powerup == -30 && !gato_3dw() && global.yoshi == 0 && isduck == 0 && walljump == 0 && holding != 3 && inclown == 0 && (helice_fly == 0 || helice_fly == 2))
 {
     triple_jump = 0
     triple_count = 0
@@ -325,7 +325,7 @@ if (fly_cap > 0)
         jumpnow = 1
     }
 }
-if (mj_k(global.abajo) && global.powerup == -30 && ((helice_fly > 1 && helice_fly != 5) || (helice_fly == 1 && fly_cap > 15)))
+if (mj_k(global.abajo) && global.powerup == -30 && !gato_3dw() && ((helice_fly > 1 && helice_fly != 5) || (helice_fly == 1 && fly_cap > 15)))
 {
     if (helice_fly != 4)
     {
@@ -548,7 +548,7 @@ if (state == 2 || statedelay > 0)
         }
         if (stompstyle == 0)
         {
-            if (global.powerup == -43 && arcon_slide < 120)
+            if ((global.powerup == -43 && !gato_3dw()) && arcon_slide < 120)
             {
                 gravity = 0
                 vspeed = 0
@@ -782,7 +782,7 @@ if (state == 2 || statedelay > 0)
             gravity = 0.2
         else
             gravity = 0.1
-        if (global.powerup == -43)
+        if ((global.powerup == -43 && !gato_3dw()))
         {
             if (doublejump > 0 || (mj_k(global.saltar) && vspeed > 0 && (holding == 0 || holding == 2) && stompstyle == 0 && airspin == 0 && isduck == 0 && groundpount == 0 && walljump == 0))
             {
@@ -795,7 +795,7 @@ if (state == 2 || statedelay > 0)
         }
     }
 }
-if (global.powerup == -43 && mj_kp(global.saltar_spin) && (!instance_exists(obj_kuribo_drybones)) && disablecontrols == 0 && groundpount == 0 && doublejump == 0 && holding == 0 && inclown == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && holding != 3 && isduck == 0 && disable_doublejump == 0)
+if ((global.powerup == -43 && !gato_3dw()) && mj_kp(global.saltar_spin) && (!instance_exists(obj_kuribo_drybones)) && disablecontrols == 0 && groundpount == 0 && doublejump == 0 && holding == 0 && inclown == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && holding != 3 && isduck == 0 && disable_doublejump == 0)
 {
     doublejump = 1
     snd3dw_play(snd_NSMBU_squirrel_imp, 0, false)

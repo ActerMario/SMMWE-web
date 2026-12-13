@@ -7,6 +7,7 @@ if (rampa_es(sprite_index, image_index))
 	var _rk = round(image_index - rampa_base(sprite_index))
 	with (instance_create_depth(x, y, 5, obj_modelbgo_dec))
 	{
+		rel_suelo = true   // pieza de suelo (rampa): con relieve en 3D World
 		image_speed = 0
 		sprite_index = other.sprite_index
 		image_index = other.image_index
@@ -37,6 +38,7 @@ repeat (2)
 	{
 		with (instance_create_depth(x, y, 4, obj_modelbgo_dec))
 		{
+			rel_suelo = true
 			image_speed = 0
 			sprite_index = other.sprite_index
 			image_index = _ov

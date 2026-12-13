@@ -45,7 +45,7 @@ def crear(orig, imgs):
             n = len(imgs)
             dif = lambda a, b: sum(abs(x - y) for x, y in zip(a.tobytes(), b.tobytes()))
             imgs = imgs + [imgs[min(range(n), key=lambda j: dif(ofr[i], ofr[j]))] for i in range(n, n_o)]
-        elif (pw, ph) == (w, h):
+        elif (pw, ph) == (w, h) and 'mario' not in orig:
             imgs = imgs + ofr[len(imgs):]
         else:
             imgs = [imgs[k % len(imgs)] for k in range(n_o)]
@@ -113,8 +113,9 @@ for info in z.infolist():
     imgs = [im.crop((k * fw, 0, (k + 1) * fw, im.height)) for k in range(n)]
     if solo is not None:
         if nom in solo:
-            shutil.rmtree(os.path.join(proj, 'sprites', 's3dw_' + nom))
-            print('rehecho', crear(nom, imgs))
+            shutil.rmtree(os.path.join(proj, 'sprites', 's3dw_' + nom), ignore_errors=True)
+            creados.append((nom, crear(nom, imgs)))
+            print('rehecho', creados[-1][1])
         continue
     if nom in NO:
         logos[nom] = imgs[3]
@@ -125,7 +126,7 @@ for info in z.infolist():
     creados.append((nom, crear(nom, imgs)))
 
 if solo is not None:
-    sys.exit(0)
+    logos = {}
 
 # Logo de 3D World como fotograma nuevo (el del NSMBU del pack)
 for nom, im in sorted(logos.items()):
@@ -143,5 +144,6 @@ for orig, nuevo in creados:
 open(p, 'w', encoding='utf8', newline='').write(y)
 
 # Lista para el script del estilo
-open(sys.argv[2], 'w', encoding='utf8').write('\n'.join(o for o, _ in creados))
+if sys.argv[2] != '-':
+    open(sys.argv[2], 'w', encoding='utf8').write('\n'.join(o for o, _ in creados))
 print('creados', len(creados))

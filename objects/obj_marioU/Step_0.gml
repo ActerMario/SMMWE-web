@@ -1,5 +1,7 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
+if (arbol_paso()) exit   // 3D World: encima de un árbol
+if (gato_paso()) exit   // 3D World: Mario gato trepando por una pared
 if (flashAlpha > 0)
     flashAlpha -= 0.03
 var pblock = collision_rectangle((bbox_right - 5), (bbox_top + 5), (bbox_left + 5), (bbox_bottom - 5), obj_enabledsolid, 1, 0)

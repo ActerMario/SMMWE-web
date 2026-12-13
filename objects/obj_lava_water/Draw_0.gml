@@ -3,6 +3,11 @@ if (camera_get_view_y(view_get_camera(0)) >= (y + 16))
     pos = camera_get_view_y(view_get_camera(0))
 else
     pos = (y + 4)
+// 3D World con relieve: la superficie se ve desde arriba como el suelo (el frente baja medio
+// relieve y por detrás se repite hacia el fondo)
+var _rel = relieve_3dw_on() && !instance_exists(obj_water_move)
+var _rd = _rel ? relieve_3dw_dy(y) : 0
+if (_rel && pos == y + 4) pos = round(pos - _rd / 2)
 if (global.apariencia == 3 && global.bg_level == "forest" && global.modo_noche == 1)
 {
     num_tile_ancho_d = 21
@@ -37,7 +42,8 @@ if instance_exists(obj_water_move)
 }
 else
 {
+    // (la superficie hacia el fondo la dibuja obj_relieve_3dw por detrás del suelo: relieve_3dw_lava)
     for (i = 0; i < num_ancho; i++)
-        draw_sprite_ext(sprite_index, image_index, (i * num_tile_ancho), (y - 12), 1, 1, 0, c_white, image_alpha)
+        draw_sprite_ext(sprite_index, image_index, (i * num_tile_ancho), round(y - 12 - _rd / 2), 1, 1, 0, c_white, image_alpha)
 }
 

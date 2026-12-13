@@ -1,5 +1,7 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
+if (!arbol_suelto()) exit   // 3D World: encima de un árbol
+if (gato_ocupado()) exit   // 3D World: Mario gato trepando por una pared
 if instance_exists(obj_levelmanager)
     pmeter = obj_levelmanager.pmeter
 if (airspin > 1 && (!instance_exists(obj_mario_transform2)))
@@ -883,7 +885,7 @@ else if (isduck == 0)
 			}
             else if (inclown == 0 && vspeed > 0 || collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_bortice, 0, 0))
             {
-                if (global.powerup == -43 && mj_k(global.saltar) && holding == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
+                if ((global.powerup == -43 && !gato_3dw()) && mj_k(global.saltar) && holding == 0 && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
                 {
                     switch sprite_index
                     {
@@ -1092,7 +1094,7 @@ else if (isduck == 0)
                 sprite_index = scr_NSMBU_swim_hold()
                 image_speed = 0.5
             }
-            else if (global.powerup == -43 && mj_k(global.saltar) && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
+            else if ((global.powerup == -43 && !gato_3dw()) && mj_k(global.saltar) && stompstyle == 0 && airspin == 0 && walljump == 0 && isduck == 0 && vspeed > 0)
             {
                 if (sprite_index == spr_NSMBU_mario_arcon_flyhold)
                     image_speed = 0.5

@@ -22,3 +22,4 @@ mask_index = spr_square
 index = 0
 size_y = 3
 image_speed = 0
+if (arbol_3dw()) depth = 240   // 3D World: árbol, delante del relieve del suelo
