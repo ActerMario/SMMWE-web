@@ -1,4 +1,5 @@
 mj_cargar()
+if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 if (flashAlpha > 0)
     flashAlpha -= 0.03
 var pblock = collision_rectangle((bbox_right - 5), (bbox_top + 5), (bbox_left + 5), (bbox_bottom - 5), obj_enabledsolid, 1, 0)

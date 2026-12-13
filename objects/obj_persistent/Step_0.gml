@@ -1,4 +1,5 @@
 estilo_3dw_sync()   // sprites de 3D World si toca
+if (global.e3dw_activo && !instance_exists(obj_relieve_3dw)) instance_create_depth(0, 0, 6, obj_relieve_3dw)   // relieve del suelo
 luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca
 if IS_WEB
 {

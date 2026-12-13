@@ -12,6 +12,11 @@ if (split) mj_split_quitar()
 pend_inicio = true
 global.mp_cuenta = -1
 resp_t = array_create(4, 0)
+muerto_en = array_create(4, undefined)
+reponer = []
+reponer_vistos = {}
+reponer_tope = 0
+reponer_cuenta = 0
 sin_nadie = 0
 muertes = []
 global.mj_dueno = noone

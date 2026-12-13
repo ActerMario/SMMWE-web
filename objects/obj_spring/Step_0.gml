@@ -34,9 +34,13 @@ if (instance_exists(obj_mario) && held == 0 && ready2 == 1)
     }
     if (ready2 == 1)
     {
-        obj_mario.state = 0
-        obj_mario.jumpnow = 0
-        obj_mario.y = ((y + (image_index * 4)) - 31)
+        var _sy = ((y + (image_index * 4)) - 31)
+        with (mj_cual(true))
+        {
+            state = 0
+            jumpnow = 0
+            y = _sy
+        }
     }
 }
 

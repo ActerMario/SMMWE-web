@@ -23,7 +23,9 @@ if (pend_inicio)
 	with (_p1) mj_cargar()
 	// En red, si el jugador 1 ya se fue de la partida su Mario no sale
 	if (mj_fuera(0) && instance_number(obj_mario) > 1) with (_p1) instance_destroy()
+	mj_reponer_iniciar()
 }
+if (!instance_exists(obj_player_goal_parent)) mj_reponer_paso()
 
 // Líder: el que va más a la derecha (lo sigue la cámara)
 var _lider = noone, _mx = -100000
@@ -57,6 +59,7 @@ for (var j = 0; j < _n; j++)
 		if (current_time >= resp_t[j] && !instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2))
 		{
 			resp_t[j] = 0
+			muerto_en[j] = undefined
 			// En red se vuelve al inicio del nivel, como jugando solo; en local, encima del líder
 			var _m = global.mp_red ? mj_crear_jugador(j, inicio_x - 12 * j, inicio_y) : mj_crear_jugador(j, _lider.x, _lider.y - 24)
 			_m.vspeed = 0

@@ -146,3 +146,40 @@ function estilo_3dw_lista() {
 		"spr_spring_land_res", "spr_tile_grid", "spr_water_beach_down", "spr_water_down"
 	]
 }
+
+// Relieve del suelo en 3D World (ver obj_relieve_3dw). Como si la cámara estuviera un poco por
+// arriba: el fondo de cada bloque se va hacia un punto de fuga en el centro, cerca de lo alto de
+// la pantalla. Lo de abajo enseña más la cara de arriba y lo de arriba se ve casi plano; lo de los
+// lados enseña un poco el lateral que mira al centro
+#macro RELIEVE_FY 0.05      // cuánto se ve la cara de arriba por cada píxel por debajo del horizonte
+#macro RELIEVE_FX 0.03      // y el lateral por cada píxel de separación del centro
+#macro RELIEVE_HORIZONTE 40 // píxeles desde lo alto de la pantalla
+function relieve_3dw_pieza(_x1, _y1, _x2, _y2, _vx, _vy, _a) {
+	if (x < _x1 || x > _x2 || y < _y1 || y > _y2 || !visible || sprite_index < 0) exit
+	var _w = sprite_get_width(sprite_index), _h = sprite_get_height(sprite_index)
+	var _xo = x - sprite_get_xoffset(sprite_index), _yo = y - sprite_get_yoffset(sprite_index)
+	// ¿Tiene algún hueco arriba o a los lados? (se mira una vez; las de dentro las tapan sus vecinas)
+	// (las del editor se pueden mover, así que esas no se apuntan)
+	if (object_index == obj_ground || !variable_instance_exists(id, "rel_borde"))
+	{
+		var _o1 = object_index
+		rel_borde = false
+		var _px = [_xo + _w / 2, _xo + _w + 2, _xo - 2, _xo + _w + 2, _xo - 2], _py = [_yo - 2, _yo + _h / 2, _yo + _h / 2, _yo - 2, _yo - 2]
+		for (var i = 0; i < 5; i++)
+			if (!position_meeting(_px[i], _py[i], _o1) && !position_meeting(_px[i], _py[i], obj_modelsolid) && !position_meeting(_px[i], _py[i], obj_modelbgo) && !position_meeting(_px[i], _py[i], obj_ground))
+				rel_borde = true
+	}
+	if (!rel_borde) exit
+	// Desplazamiento del fondo del bloque hacia el punto de fuga
+	var _cx = _xo + _w / 2, _cy = _yo + _h / 2
+	var _dx = (_vx - _cx) * RELIEVE_FX * _a
+	var _dy = min(0, (_vy - _cy) * RELIEVE_FY) * _a
+	var _n = min(10, ceil(max(abs(_dx), abs(_dy))))
+	if (_n < 1) exit
+	for (var k = _n; k >= 1; k--)
+	{
+		var _t = k / _n
+		var _v = round(215 - _t * 70)
+		draw_sprite_ext(sprite_index, image_index, round(x + _dx * _t), round(y + _dy * _t), image_xscale, image_yscale, 0, make_color_rgb(_v, _v, _v), image_alpha)
+	}
+}

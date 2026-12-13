@@ -1,5 +1,5 @@
 mj_cargar()
-if (mj_congelado()) exit
+if (mj_congelar()) exit
 /// @description Handles Mario's physics and movements
 if (global.pp == 0)
 {

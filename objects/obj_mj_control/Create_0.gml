@@ -1,6 +1,11 @@
 // Controla una partida de multijugador local (ver scr_multijugador)
 persistent = true
 resp_t = array_create(4, 0)     // cuándo reaparece cada jugador muerto (0 = no está esperando)
+muerto_en = array_create(4, undefined)  // dónde murió cada jugador que espera para reaparecer
+reponer = []
+reponer_vistos = {}
+reponer_tope = 0
+reponer_cuenta = 0                    // cosas del nivel que se gastaron y vuelven a salir al rato
 pend_inicio = true              // falta repartir los Marios al empezar el nivel
 start_pulsado = false
 pausa_hover = 0; pausa_pulsado = 0; pausa_bits = 0; pausa_anim = 0; pausa_voto = 0; pausa_rep = 0; pausa_aj = 0; pausa_req = -1

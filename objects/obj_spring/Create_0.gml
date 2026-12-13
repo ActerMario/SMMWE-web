@@ -25,4 +25,4 @@ ready3 = 0
 object_jump = 0
 object_jump2 = 0
 event_inherited()
-
+mj_fijo = noone   // multijugador: el Mario que ha caído encima

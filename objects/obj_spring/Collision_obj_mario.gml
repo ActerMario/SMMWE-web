@@ -43,6 +43,7 @@ if (!held)
         }
         ready = 1
         ready2 = 1
+        mj_fijo = other.id   // multijugador: el trampolín mueve a este Mario, no a otro
     }
 }
 

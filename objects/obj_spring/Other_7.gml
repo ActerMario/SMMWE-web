@@ -3,4 +3,4 @@ image_index = 0
 ready = 0
 ready2 = 0
 ready3 = 0
-
+mj_fijo = noone

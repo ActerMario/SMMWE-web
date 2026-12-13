@@ -134,6 +134,12 @@ function mj_cual(_todos = false) {
 	try
 	{
 		if (mj_es_mario(object_index)) return id
+		// Objetos que saben con qué Mario están (el trampolín: el que ha caído encima)
+		if (variable_instance_exists(id, "mj_fijo") && mj_fijo != noone && instance_exists(mj_fijo))
+		{
+			if (!_todos) with (mj_fijo) mj_cargar()
+			return mj_fijo
+		}
 		var _o = other
 		var _om = noone
 		try { if (instance_exists(_o) && mj_es_mario(_o.object_index)) _om = _o.id } catch (_e) { }
@@ -225,6 +231,29 @@ function mj_congelado() {
 	return false
 }
 
+// (en el contexto de un Mario, al principio de su Step y End Step) si otro se está transformando,
+// este se queda quieto de verdad: durante la transformación el nivel está desactivado (el suelo
+// también) y con solo saltarse su código la gravedad lo seguía moviendo y se caía muy abajo.
+// Al acabar recupera la velocidad que llevaba. Devuelve true mientras está congelado.
+function mj_congelar() {
+	if (mj_congelado())
+	{
+		if (!variable_instance_exists(id, "mj_cong") || !is_array(mj_cong))
+			mj_cong = [x, y, hspeed, vspeed, gravity, image_speed]
+		x = mj_cong[0]; y = mj_cong[1]
+		hspeed = 0; vspeed = 0; gravity = 0
+		image_speed = 0
+		return true
+	}
+	if (variable_instance_exists(id, "mj_cong") && is_array(mj_cong))
+	{
+		hspeed = mj_cong[2]; vspeed = mj_cong[3]; gravity = mj_cong[4]
+		image_speed = mj_cong[5]
+		mj_cong = undefined
+	}
+	return false
+}
+
 // En red: el jugador _j se ha ido de la partida (su Mario ya no reaparece)
 function mj_fuera(_j) {
 	return variable_struct_exists(global.mj_jug[_j], "fuera") && global.mj_jug[_j].fuera
@@ -260,7 +289,12 @@ function mj_muerte() {
 	with (obj_mario) if (id != _yo) _vivos++
 	if (_vivos == 0) return false
 	if (instance_exists(obj_mj_control) && _yo != noone && variable_instance_exists(_yo, "mj_j"))
+	{
 		obj_mj_control.resp_t[_yo.mj_j] = current_time + 3000
+		// Su cámara se queda donde murió: esa zona sigue activa hasta que reaparezca (si no,
+		// desaparecían el suelo y los objetos de su pantalla)
+		obj_mj_control.muerto_en[_yo.mj_j] = [_yo.x, _yo.y]
+	}
 	// Animación y sonido de muerte (los dibuja obj_mj_control)
 	if (instance_exists(obj_mj_control))
 	{
@@ -387,11 +421,22 @@ function mj_activar_vistas() {
 	// En red cada uno ve a su personaje (la cámara de la lógica es la misma en todos): se activa la
 	// zona de cada jugador, igual en todos los navegadores
 	if (global.mp_red)
+	{
 		with (obj_mario)
 		{
 			instance_activate_region(x - 192 - 128, -96, 384 + 256, room_height + 192, true)
 			instance_activate_region(x - 192 - 32, y - 108 - 32, 384 + 64, 216 + 64, true)
 		}
+		// Y donde murió quien espera para reaparecer (su cámara sigue ahí)
+		if (instance_exists(obj_mj_control))
+			for (var j = 0; j < array_length(obj_mj_control.muerto_en); j++)
+			{
+				var _p = obj_mj_control.muerto_en[j]
+				if (!is_array(_p)) continue
+				instance_activate_region(_p[0] - 192 - 128, -96, 384 + 256, room_height + 192, true)
+				instance_activate_region(_p[0] - 192 - 32, _p[1] - 108 - 32, 384 + 64, 216 + 64, true)
+			}
+	}
 }
 
 // En red: el Mario del jugador de este navegador (noone si no está)
@@ -797,4 +842,58 @@ function mp_pausa_esquinas(_x, _y, _w, _h) {
 	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y, 1, 1, 270, c_white, 1)
 	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x, _y + _h, 1, 1, 90, c_white, 1)
 	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+}
+
+// Multijugador: el botón P, el POW y los power-ups colocados en el nivel vuelven a salir en su
+// sitio unos segundos después de gastarlos (si no, el primero que los coge deja a los demás sin
+// ellos). Se apuntan al empezar el nivel; solo cuentan como gastados si no existen estando cerca
+// de algún Mario (lejos pueden estar solo desactivados)
+#macro MJ_REPONER_T 5000
+function mj_reponible(_o) {
+	if (_o == obj_pswitch || _o == obj_block_pow_hold) return true
+	if (!object_is_ancestor(_o, obj_powerupparent)) return false
+	return string_pos("coin", object_get_name(_o)) == 0
+}
+function mj_reponer_iniciar() {
+	reponer = []
+	reponer_vistos = {}
+	reponer_cuenta = 0
+	// Lo que se cree a partir de ahora (lo que sale de los bloques...) tiene un id mayor y no cuenta
+	var _d = instance_create_depth(-1000, -1000, 0, obj_smoke)
+	reponer_tope = real(_d)
+	instance_destroy(_d)
+	mj_reponer_buscar()
+}
+// Los que están lejos al empezar están desactivados: se apuntan cuando se activan
+function mj_reponer_buscar() {
+	with (all)
+		if (real(id) < other.reponer_tope && mj_reponible(object_index) && !variable_struct_exists(other.reponer_vistos, string(real(id))))
+		{
+			other.reponer_vistos[$ string(real(id))] = true
+			array_push(other.reponer, { id: id, o: object_index, x: x, y: y, xs: image_xscale,
+				wings: variable_instance_exists(id, "wings") ? wings : 0, t: 0 })
+		}
+}
+function mj_reponer_paso() {
+	reponer_cuenta++
+	if (reponer_cuenta mod 30 == 0) mj_reponer_buscar()
+	for (var i = 0; i < array_length(reponer); i++)
+	{
+		var _r = reponer[i]
+		if (instance_exists(_r.id)) { _r.t = 0; continue }
+		var _cerca = false
+		with (obj_mario) if (abs(x - _r.x) < 280) _cerca = true
+		if (!_cerca && _r.t == 0) continue
+		if (_r.t == 0) { _r.t = current_time + MJ_REPONER_T; continue }
+		if (current_time < _r.t) continue
+		// Sin nadie encima ni el botón P aún pulsado
+		if (collision_rectangle(_r.x - 8, _r.y - 8, _r.x + 24, _r.y + 24, obj_mario, false, false)) continue
+		if (_r.o == obj_pswitch && instance_exists(obj_pswitch_press)) continue
+		var _n = instance_create(_r.x, _r.y, _r.o)
+		_n.image_xscale = _r.xs
+		if (variable_instance_exists(_n, "wings")) _n.wings = _r.wings
+		instance_create(_r.x + 8, _r.y + 8, obj_smoke)
+		_r.id = _n
+		_r.t = 0
+	}
 }

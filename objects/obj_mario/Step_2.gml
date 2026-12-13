@@ -1,4 +1,5 @@
 mj_cargar()
+if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 // Rampas del suelo: pegarse a la diagonal (ver scr_auto_tile_slope)
 if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
     rampa_pegar()

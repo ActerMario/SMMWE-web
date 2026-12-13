@@ -1328,6 +1328,7 @@
     {"id":{"name":"obj_titlemenu_key","path":"objects/obj_titlemenu_key/obj_titlemenu_key.yy",},},
     {"id":{"name":"obj_toast","path":"objects/obj_toast/obj_toast.yy",},},
     {"id":{"name":"obj_mj_control","path":"objects/obj_mj_control/obj_mj_control.yy",},},
+    {"id":{"name":"obj_relieve_3dw","path":"objects/obj_relieve_3dw/obj_relieve_3dw.yy",},},
     {"id":{"name":"obj_aj_fps","path":"objects/obj_aj_fps/obj_aj_fps.yy",},},
     {"id":{"name":"obj_aj_api_set","path":"objects/obj_aj_api_set/obj_aj_api_set.yy",},},
     {"id":{"name":"obj_aj_api","path":"objects/obj_aj_api/obj_aj_api.yy",},},
