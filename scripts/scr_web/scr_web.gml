@@ -286,10 +286,18 @@ function thwomp_hielo_mario(_m)
 {
 	if (_m.bbox_bottom <= (bbox_top + 4))
 		exit
+	// Bajando encima de Mario: lo empuja hacia abajo (contra el suelo lo aplasta)
+	if ((y - yprevious) > 0 && _m.y > y && _m.x > (bbox_left - 4) && _m.x < (bbox_right + 4))
+	{
+		_m.y += ((bbox_bottom + 1) - _m.bbox_top)
+		thwomp_aplasta(_m)
+		exit
+	}
 	if (_m.bbox_top >= (bbox_bottom - 6) && _m.vspeed < 0)
 	{
 		_m.vspeed = 0
 		_m.y += ((bbox_bottom + 1) - _m.bbox_top)
+		thwomp_aplasta(_m)
 		exit
 	}
 	if (_m.x < x)
@@ -297,6 +305,36 @@ function thwomp_hielo_mario(_m)
 	else
 		_m.x += ((bbox_right - _m.bbox_left) + 1)
 	_m.hspeed = 0
+	thwomp_aplasta(_m)
+}
+
+// Mario empujado por un Thwomp de hielo / morado: si queda metido en una pared, el suelo o el techo
+// (entre el Thwomp y lo sólido), muere aplastado
+function thwomp_aplasta(_m)
+{
+	if (!instance_exists(_m))
+		exit
+	var _yo = id
+	var _dentro = false
+	with (_m)
+	{
+		var _l = bbox_left + 1, _t = bbox_top + 2, _r = bbox_right - 1, _b = bbox_bottom - 1
+		if (collision_rectangle(_l, _t, _r, _b, obj_solid, 0, 1) || collision_rectangle(_l, _t, _r, _b, obj_physicssolid, 0, 1) || collision_rectangle(_l, _t, _r, _b, obj_bullebill_base, 0, 1))
+			_dentro = true
+		var _o = collision_rectangle(_l, _t, _r, _b, obj_thwomp, 0, 1)
+		if (_o != noone && _o != _yo)
+			_dentro = true
+	}
+	if (_dentro)
+		thwomp_mario_muere(_m)
+}
+function thwomp_mario_muere(_m)
+{
+	if (!instance_exists(_m) || instance_exists(obj_deadmario))
+		exit
+	instance_create(_m.x, _m.y, obj_deadmario)
+	with (_m)
+		instance_destroy()
 }
 
 // Editor: fuego (-> rojo) o hielo (-> de hielo) soltado encima de un Thwomp (self = obj_thwomp_res)
@@ -368,6 +406,12 @@ function thwomp_tope_llevar()
 					x += _dx
 				if (_dy > 0 || (_dy < 0 && (!collision_rectangle(bbox_left, (bbox_top + _dy), bbox_right, (bbox_top - 1), obj_solid, 0, 0))))
 					y += _dy
+				else if (_dy < 0)
+				{
+					// subiendo contra el techo: aplastado
+					with (_yo)
+						thwomp_mario_muere(other)
+				}
 			}
 		}
 		with (obj_physicsparent)

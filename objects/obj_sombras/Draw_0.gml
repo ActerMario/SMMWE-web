@@ -15,6 +15,16 @@ with (all)
     var _vale = _ed ? (object_is_ancestor(object_index, obj_parent_resource) || object_index == obj_ground2 || object_index == obj_mario_editor) : (object_index != obj_levelmanager && object_index != obj_editormanager)
     if (object_is_ancestor(object_index, obj_decoracion_parent))
         _vale = false
+    // Llaves detrás de Mario: se dibujan en las posiciones guardadas (como en su Draw), no en x/y
+    if (_vale && object_index == obj_key_fallow)
+    {
+        _vale = false
+        if (global.keys > 0 && global.keys < 6)
+        {
+            for (var _k = 1; _k < followers; _k++)
+                draw_sprite_ext(sprite_index, image_index, oldx[(_k * closeness)] + 3, oldy[(_k * closeness)] + 3, 1, 1, 0, c_black, 0.4)
+        }
+    }
     // Mario del editor: se dibuja con su propio sprite y posición (como en su Draw)
     if (_vale && object_index == obj_mario_editor && visible)
     {
