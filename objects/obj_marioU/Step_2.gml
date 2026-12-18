@@ -2,6 +2,11 @@ mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 if (!arbol_suelto()) exit   // 3D World: encima de un árbol
 if (gato_ocupado()) exit   // 3D World: Mario gato trepando por una pared
+// Rampas del suelo: pegarse a la diagonal (como obj_mario; ver scr_auto_tile_slope)
+if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
+    rampa_pegar()
+else
+    en_rampa = 0
 if instance_exists(obj_levelmanager)
     pmeter = obj_levelmanager.pmeter
 if (airspin > 1 && (!instance_exists(obj_mario_transform2)))
@@ -223,7 +228,7 @@ else if (isduck == 0)
             }
             else if (isswim == 1)
             {
-                if (global.powerup == -38)
+                if ((global.powerup == -38 && !martillo_3dw()))
                 {
                     if (sprite_index == spr_NSMBU_mario_penguin_swim)
                     {
@@ -375,7 +380,7 @@ else if (isduck == 0)
             }
             else if (isswim == 1)
             {
-                if (global.powerup == -38)
+                if ((global.powerup == -38 && !martillo_3dw()))
                 {
                     if (sprite_index == spr_NSMBU_mario_penguin_swim)
                     {
@@ -460,7 +465,7 @@ else if (isduck == 0)
             {
                 if (noisy == 0)
                 {
-                    if (global.powerup == -38)
+                    if ((global.powerup == -38 && !martillo_3dw()))
                     {
                         if (firing > 0)
                         {

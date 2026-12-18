@@ -1,5 +1,6 @@
 mj_cargar()
 if (mj_congelar()) exit
+camara_rampa()   // la cámara baja con Mario cuesta abajo
 /// @description Handles Mario's physics and movements
 if (global.pp == 0)
 {

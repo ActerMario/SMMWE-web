@@ -27,6 +27,8 @@ or obj_levelmanager.editor_sonidos == 1))
 		and global.select_resource != obj_coin_res
 		and global.select_resource != obj_onoffplatform_res 
 		and global.select_resource != obj_onoffplatform_blue_res 
+		and global.select_resource != obj_onoffplatform_verde_res 
+		and global.select_resource != obj_onoffplatform_rosa_res 
 		and global.select_resource != obj_pblock_res 
 		and global.select_resource != obj_pblock2_res 
 		and global.select_resource != obj_qblock_res 

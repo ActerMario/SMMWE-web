@@ -14,7 +14,7 @@ if (isswim == 0 && state == 1 && isduck == 0 && skidnow == 0)
         steps_count--
         exit
     }
-    if (global.powerup == -38)
+    if ((global.powerup == -38 && !martillo_3dw()))
     {
         if (step_inter == 0)
             snd3dw_play(snd_NSMBU_step_penguin1, 0, false)

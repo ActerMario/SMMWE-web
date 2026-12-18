@@ -21,8 +21,10 @@ if global.dsm = 0
 {
     draw_sprite_ext(spr_coinhud, global.apariencia, (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 11), 1, 1, 0, c_white, 1)
     draw_text((camera_get_view_x(view_get_camera(0)) + 32), (camera_get_view_y(view_get_camera(0)) + 11), string_hash_to_newline(string_add_zeros(global.coins, 2)))
+    hud_base_monedas(58, 11)
     if (global.apariencia == 1)
         draw_sprite(spr_pmeter, pmeter, (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 26))
+    hud_llaves(32, ((global.apariencia == 1) ? 36 : 25))
 }
 else
 {
@@ -35,8 +37,10 @@ else
     draw_sprite_ext(scr_cont_lives(), global.liveleves, (camera_get_view_x(view_get_camera(0)) + 57), (camera_get_view_y(view_get_camera(0)) + 4), 1, 1, 0, c_white, 1)
     draw_sprite(spr_dsm_coinhud, clamp(global.apariencia, 0, 2), (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 25))
     draw_text((camera_get_view_x(view_get_camera(0)) + 35), (camera_get_view_y(view_get_camera(0)) + 25), string_hash_to_newline(string_add_zeros(global.coins, 2)))
+    hud_base_monedas(61, 25)
     if (global.apariencia == 1)
         draw_sprite(spr_pmeter, pmeter, (camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 40))
+    hud_llaves(35, ((global.apariencia == 1) ? 50 : 39))
 }
 if (global.condiciones == 1 && editor == 0){
 	if global.dsm = 0

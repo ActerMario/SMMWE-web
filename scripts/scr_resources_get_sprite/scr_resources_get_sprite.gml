@@ -10,6 +10,14 @@ function scr_resources_get_sprite(argument0)
             return spr_grid_selected_32x32_2;
         case obj_thwomp_res:
             return spr_grid_selected_32x32;
+        case obj_base_res:
+        case obj_coinbase_res:
+        case obj_keybase_res:
+            return spr_grid_selected_32x32;
+        case obj_thwomp_rojo_res:
+        case obj_thwomp_hielo_res:
+        case obj_thwomp_morado_res:
+            return spr_grid_selected_32x32;
         case obj_grinder_res:
             return spr_grid_selected_48x48;
         case obj_bumper_res:

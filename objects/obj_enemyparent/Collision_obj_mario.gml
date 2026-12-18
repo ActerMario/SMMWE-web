@@ -1,4 +1,10 @@
 mj_ctx_otro()
+// Thwomp de hielo: no hace daño, se le puede tocar por cualquier lado
+if (variable_instance_exists(id, "hielo") && hielo == 1)
+{
+    thwomp_hielo_mario(other)
+    exit
+}
 if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
 {
     if (sprite_index == spr_shell_buzzy_empty || sprite_index == spr_shell_spiny_empty || sprite_index == spr_SMB3_shell_empty || sprite_index == spr_SMB3_shell_empty_night || sprite_index == spr_SMB3_shell_spiny_empty || sprite_index == spr_SMB_shell_empty || sprite_index == spr_SMB_shell_empty_spiny)

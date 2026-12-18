@@ -178,8 +178,8 @@ function luigi_nsmbu_lista() {
 	]
 }
 
-// Luigi gato en 3D World: con Luigi puesto, los sprites de la campana (spr_NSMBU_mario_arcon_* y
-// spr_NSMBU_mario_cat_*) toman su s3dl_<nombre>; al quitar el estilo o a Luigi vuelven los de antes
+// Luigi gato y obrero en 3D World: con Luigi puesto, los sprites de la campana (spr_NSMBU_mario_arcon_* y
+// spr_NSMBU_mario_cat_*) y del martillo (spr_NSMBU_mario_penguin_*) toman su s3dl_<nombre>; al quitar el estilo o a Luigi vuelven los de antes
 function luigi_gato_sync(_quitar = false) {
 	if (!variable_global_exists("lui_gato")) { global.lui_gato = false; global.lui_gcopias = [] }
 	var _quiero = !_quitar && variable_global_exists("lui_activo") && global.lui_activo && variable_global_exists("e3dw_activo") && global.e3dw_activo
@@ -225,5 +225,30 @@ function luigi_gato_lista() {
 		"spr_NSMBU_mario_arcon_swim_idle", "spr_NSMBU_mario_arcon_swim_walk", "spr_NSMBU_mario_arcon_triple_jump0",
 		"spr_NSMBU_mario_arcon_triple_jump1", "spr_NSMBU_mario_arcon_triple_jump2", "spr_NSMBU_mario_arcon_triple_jump3",
 		"spr_NSMBU_mario_arcon_walk", "spr_NSMBU_mario_arcon_walkhold", "spr_NSMBU_mario_arcon_walkhome",
-		"spr_NSMBU_mario_arcon_walkpipes", "spr_NSMBU_mario_arcon_wallslide_l", "spr_NSMBU_mario_arcon_wallslide_r"]
+		"spr_NSMBU_mario_arcon_walkpipes", "spr_NSMBU_mario_arcon_wallslide_l", "spr_NSMBU_mario_arcon_wallslide_r",
+		// Luigi obrero (Súper Martillo)
+		"spr_NSMBU_mario_penguin_acrouch", "spr_NSMBU_mario_penguin_airspin", "spr_NSMBU_mario_penguin_climb",
+		"spr_NSMBU_mario_penguin_climb_pole", "spr_NSMBU_mario_penguin_climb_start",
+		"spr_NSMBU_mario_penguin_crouch", "spr_NSMBU_mario_penguin_crouch_fall",
+		"spr_NSMBU_mario_penguin_crouch_idle", "spr_NSMBU_mario_penguin_crouch_jump",
+		"spr_NSMBU_mario_penguin_dead1", "spr_NSMBU_mario_penguin_dead2", "spr_NSMBU_mario_penguin_drybones",
+		"spr_NSMBU_mario_penguin_goalpole", "spr_NSMBU_mario_penguin_ground_idle",
+		"spr_NSMBU_mario_penguin_groundpound_canceled", "spr_NSMBU_mario_penguin_groundpount",
+		"spr_NSMBU_mario_penguin_hold", "spr_NSMBU_mario_penguin_hold_airspin",
+		"spr_NSMBU_mario_penguin_hold_ground", "spr_NSMBU_mario_penguin_hold_jump",
+		"spr_NSMBU_mario_penguin_hold_spinjump", "spr_NSMBU_mario_penguin_hurt", "spr_NSMBU_mario_penguin_idle",
+		"spr_NSMBU_mario_penguin_jump1", "spr_NSMBU_mario_penguin_jump2", "spr_NSMBU_mario_penguin_jump3",
+		"spr_NSMBU_mario_penguin_jump_star", "spr_NSMBU_mario_penguin_kick", "spr_NSMBU_mario_penguin_run",
+		"spr_NSMBU_mario_penguin_runmax", "spr_NSMBU_mario_penguin_shoot", "spr_NSMBU_mario_penguin_skid",
+		"spr_NSMBU_mario_penguin_skid_left", "spr_NSMBU_mario_penguin_skid_right", "spr_NSMBU_mario_penguin_slide",
+		"spr_NSMBU_mario_penguin_slide_airspin", "spr_NSMBU_mario_penguin_slide_jump",
+		"spr_NSMBU_mario_penguin_slide_start", "spr_NSMBU_mario_penguin_spincrouch",
+		"spr_NSMBU_mario_penguin_spinjump", "spr_NSMBU_mario_penguin_standup",
+		"spr_NSMBU_mario_penguin_standup_pole", "spr_NSMBU_mario_penguin_stun", "spr_NSMBU_mario_penguin_swim",
+		"spr_NSMBU_mario_penguin_swim_hold", "spr_NSMBU_mario_penguin_swim_idle",
+		"spr_NSMBU_mario_penguin_swim_kick", "spr_NSMBU_mario_penguin_swim_shoot",
+		"spr_NSMBU_mario_penguin_triple_jump0", "spr_NSMBU_mario_penguin_triple_jump1",
+		"spr_NSMBU_mario_penguin_triple_jump2", "spr_NSMBU_mario_penguin_triple_jump3",
+		"spr_NSMBU_mario_penguin_walk", "spr_NSMBU_mario_penguin_walkhold", "spr_NSMBU_mario_penguin_walkhome",
+		"spr_NSMBU_mario_penguin_walkpipes", "spr_NSMBU_mario_penguin_wall_slide"]
 }

@@ -197,6 +197,15 @@ function scr_edit_to_play() {
 	        event_user(3)
 	    }
 	}
+	// Coinbase / Keybase (y la base vacía)
+	global.base_monedas = 0
+	global.base_prev = global.coins
+	global.base_hud = 0
+	with (obj_base_res)
+	{
+	    visible = false
+	    event_user(3)
+	}
 	if instance_exists(obj_torpedolauncher_res)
 	{
 	    with (obj_torpedolauncher_res)
@@ -738,6 +747,17 @@ function scr_edit_to_play() {
 	        visible = false
 	        instance_create(x, y, obj_onoffplatform_blue)
 	    }
+	}
+	// Verde y rosa (interruptor verde/rosa)
+	with (obj_onoffplatform_verde_res)
+	{
+	    visible = false
+	    instance_create(x, y, obj_onoffplatform_verde)
+	}
+	with (obj_onoffplatform_rosa_res)
+	{
+	    visible = false
+	    instance_create(x, y, obj_onoffplatform_rosa)
 	}
 	if instance_exists(obj_pblock_res)
 	{
@@ -1580,6 +1600,13 @@ function scr_edit_to_play() {
 	            direct_t = other.direct_t
 	            wings = other.wings
 	            paracaidas = other.paracaidas
+	            velocidad = clamp(other.progresivo, 0, 2)
+	            if (other.object_index == obj_thwomp_rojo_res)
+	                thwomp_hacer_rojo()
+	            else if (other.object_index == obj_thwomp_hielo_res)
+	                thwomp_hacer_hielo()
+	            else if (other.object_index == obj_thwomp_morado_res)
+	                thwomp_hacer_morado()
 	        }
 	    }
 	}

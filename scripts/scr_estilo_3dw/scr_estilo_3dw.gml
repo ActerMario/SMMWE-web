@@ -133,7 +133,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_bumper", "spr_NSMBU_cannonball", "spr_NSMBU_cannon_anim", "spr_NSMBU_cannon_red_anim",
 		"spr_NSMBU_cannon_red", "spr_NSMBU_cannon_smoke", "spr_NSMBU_cannon", "spr_NSMBU_castle_front",
 		"spr_NSMBU_castle", "spr_NSMBU_chainchomp_b", "spr_NSMBU_chainchomp_deads", "spr_NSMBU_chainchomp",
-		"spr_NSMBU_chain_b", "spr_NSMBU_chain", "spr_NSMBU_champicoptero_res", "spr_NSMBU_champicoptero", "spr_NSMBU_superacorn", "spr_NSMBU_superacorn_res",
+		"spr_NSMBU_chain_b", "spr_NSMBU_chain", "spr_NSMBU_champicoptero_res", "spr_NSMBU_champicoptero", "spr_NSMBU_superacorn", "spr_NSMBU_superacorn_res", "spr_NSMBU_penguin", "spr_NSMBU_penguin_suit_res",
 		"spr_NSMBU_charginchuck_damage", "spr_NSMBU_charginchuck_jump", "spr_NSMBU_charginchuck_stop", "spr_NSMBU_charginchuck",
 		"spr_NSMBU_charginchuck_wakeup", "spr_NSMBU_charginchuck_walk", "spr_NSMBU_claw_chain", "spr_NSMBU_claw",
 		"spr_NSMBU_coin", "spr_NSMBU_decoracion_1_night", "spr_NSMBU_decoracion_1", "spr_NSMBU_decoracion_2_night",
@@ -154,7 +154,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_koopa_red_wakeup", "spr_NSMBU_koopa", "spr_NSMBU_koopa_wakeup", "spr_NSMBU_mp1_overworld",
 		"spr_NSMBU_mp2_overworld", "spr_NSMBU_mp3_overworld", "spr_NSMBU_mushroom", "spr_NSMBU_musicblock",
 		"spr_NSMBU_noteblock", "spr_NSMBU_nube", "spr_NSMBU_oneway", "spr_NSMBU_onoffblock_off",
-		"spr_NSMBU_onoffblock_on", "spr_NSMBU_onoffplatform_blue", "spr_NSMBU_onoffplatform", "spr_NSMBU_pblock",
+		"spr_NSMBU_onoffblock_on", "spr_NSMBU_onoffblock_verde", "spr_NSMBU_onoffblock_rosa", "spr_riel_bola", "spr_NSMBU_onoffplatform_blue", "spr_NSMBU_onoffplatform_verde", "spr_NSMBU_onoffplatform_rosa", "spr_NSMBU_onoffplatform", "spr_NSMBU_pblock",
 		"spr_NSMBU_pinchos_night", "spr_NSMBU_pinchos", "spr_NSMBU_pink_coin", "spr_NSMBU_pipes_part",
 		"spr_NSMBU_pipes", "spr_NSMBU_platform_blue", "spr_NSMBU_platform", "spr_NSMBU_podoboo_b",
 		"spr_NSMBU_podoboo", "spr_NSMBU_points", "spr_NSMBU_pow_explode", "spr_NSMBU_pow",
@@ -176,7 +176,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_ssp3_castle", "spr_NSMBU_ssp3_desert", "spr_NSMBU_ssp3_forest", "spr_NSMBU_ssp3_ghost",
 		"spr_NSMBU_ssp3_mountain", "spr_NSMBU_ssp3_overworld_night", "spr_NSMBU_ssp3_overworld", "spr_NSMBU_ssp3_sky",
 		"spr_NSMBU_ssp3_snow", "spr_NSMBU_ssp3_underground", "spr_NSMBU_star", "spr_NSMBU_thwomp_h",
-		"spr_NSMBU_thwomp", "spr_NSMBU_torbellino", "spr_NSMBU_water", "spr_oneway_res",
+		"spr_NSMBU_thwomp", "spr_NSMBU_thwomp_rojo", "spr_NSMBU_thwomp_h_rojo", "spr_SMW_thwomp_res_rojo", "spr_NSMBU_thwomp_hielo", "spr_NSMBU_thwomp_h_hielo", "spr_SMW_thwomp_res_hielo", "spr_NSMBU_thwomp_morado", "spr_NSMBU_thwomp_h_morado", "spr_SMW_thwomp_res_morado", "spr_NSMBU_torbellino", "spr_NSMBU_water", "spr_oneway_res",
 		"spr_pipebase", "spr_podoboo_res", "spr_pplant_res", "spr_skewer_base",
 		"spr_skewer_res", "spr_SMW_thwomp_res", "spr_spike_ball_b_res", "spr_spike_ball_night_res",
 		"spr_spike_ball_res", "spr_spike_deads", "spr_spike_res", "spr_spiny_res",
@@ -354,6 +354,10 @@ function arbol_copa_dibujar() {
 		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
 	with (obj_mario)
 		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
+	// (la copa va en el Fin de dibujo, después del cursor: si el cursor pasa por encima, se vuelve a dibujar)
+	with (obj_cursor)
+		if (visible && mouse_x > _x1 - 16 && mouse_x < _x2 + 16 && mouse_y > _y1 - 16 && mouse_y < _y2 + 16)
+			draw_sprite(cursor, i_index, (mouse_x - 1), (mouse_y - 1))
 }
 // ¿El dibujo (no la máscara, que en Mario va más abajo) toca el rectángulo?
 function arbol_toca(_x1, _y1, _x2, _y2) {
@@ -427,11 +431,14 @@ function arbol_subir(_a) {
 function mario_spr() {
 	var _g = gato_spr()
 	if (_g >= 0) return _g
+	_g = martillo_spr()
+	if (_g >= 0) return _g
 	if (variable_instance_exists(id, "arbol_giro") && arbol_giro > 0) return scr_NSMBU_spinjump()
 	return sprite_index
 }
 function mario_img() {
 	if (gato_spr() >= 0) return gato_img()
+	if (martillo_spr() >= 0) return martillo_img()
 	if (variable_instance_exists(id, "arbol_giro") && arbol_giro > 0) return arbol_giro div 2
 	return image_index
 }
@@ -597,7 +604,32 @@ function estilo_3dw_mario_lista() {
 		"spr_NSMBU_mario_small_triple_jump0", "spr_NSMBU_mario_small_triple_jump1", "spr_NSMBU_mario_small_triple_jump2",
 		"spr_NSMBU_mario_small_triple_jump3", "spr_NSMBU_mario_small_walk", "spr_NSMBU_mario_small_walkhold",
 		"spr_NSMBU_mario_small_walkhome", "spr_NSMBU_mario_small_walkpipes", "spr_NSMBU_mario_small_wall_slide",
-		"spr_NSMBU_mario_turn"
+		"spr_NSMBU_mario_turn",
+		// Mario obrero (Súper Martillo, en el hueco del pingüino: tools/crear_martillo.py)
+		"spr_NSMBU_mario_penguin_acrouch", "spr_NSMBU_mario_penguin_airspin", "spr_NSMBU_mario_penguin_climb",
+		"spr_NSMBU_mario_penguin_climb_pole", "spr_NSMBU_mario_penguin_climb_start",
+		"spr_NSMBU_mario_penguin_crouch", "spr_NSMBU_mario_penguin_crouch_fall",
+		"spr_NSMBU_mario_penguin_crouch_idle", "spr_NSMBU_mario_penguin_crouch_jump",
+		"spr_NSMBU_mario_penguin_dead1", "spr_NSMBU_mario_penguin_dead2", "spr_NSMBU_mario_penguin_drybones",
+		"spr_NSMBU_mario_penguin_goalpole", "spr_NSMBU_mario_penguin_ground_idle",
+		"spr_NSMBU_mario_penguin_groundpound_canceled", "spr_NSMBU_mario_penguin_groundpount",
+		"spr_NSMBU_mario_penguin_hold", "spr_NSMBU_mario_penguin_hold_airspin",
+		"spr_NSMBU_mario_penguin_hold_ground", "spr_NSMBU_mario_penguin_hold_jump",
+		"spr_NSMBU_mario_penguin_hold_spinjump", "spr_NSMBU_mario_penguin_hurt", "spr_NSMBU_mario_penguin_idle",
+		"spr_NSMBU_mario_penguin_jump1", "spr_NSMBU_mario_penguin_jump2", "spr_NSMBU_mario_penguin_jump3",
+		"spr_NSMBU_mario_penguin_jump_star", "spr_NSMBU_mario_penguin_kick", "spr_NSMBU_mario_penguin_run",
+		"spr_NSMBU_mario_penguin_runmax", "spr_NSMBU_mario_penguin_shoot", "spr_NSMBU_mario_penguin_skid",
+		"spr_NSMBU_mario_penguin_skid_left", "spr_NSMBU_mario_penguin_skid_right", "spr_NSMBU_mario_penguin_slide",
+		"spr_NSMBU_mario_penguin_slide_airspin", "spr_NSMBU_mario_penguin_slide_jump",
+		"spr_NSMBU_mario_penguin_slide_start", "spr_NSMBU_mario_penguin_spincrouch",
+		"spr_NSMBU_mario_penguin_spinjump", "spr_NSMBU_mario_penguin_standup",
+		"spr_NSMBU_mario_penguin_standup_pole", "spr_NSMBU_mario_penguin_stun", "spr_NSMBU_mario_penguin_swim",
+		"spr_NSMBU_mario_penguin_swim_hold", "spr_NSMBU_mario_penguin_swim_idle",
+		"spr_NSMBU_mario_penguin_swim_kick", "spr_NSMBU_mario_penguin_swim_shoot",
+		"spr_NSMBU_mario_penguin_triple_jump0", "spr_NSMBU_mario_penguin_triple_jump1",
+		"spr_NSMBU_mario_penguin_triple_jump2", "spr_NSMBU_mario_penguin_triple_jump3",
+		"spr_NSMBU_mario_penguin_walk", "spr_NSMBU_mario_penguin_walkhold", "spr_NSMBU_mario_penguin_walkhome",
+		"spr_NSMBU_mario_penguin_walkpipes", "spr_NSMBU_mario_penguin_wall_slide"
 	]
 }
 
@@ -719,4 +751,143 @@ function gato_img() {
 	if (gato_picado == 2) return (gato_t div 8) mod 2
 	if (gato_arana > 0) return min(3, gato_arana div 4)
 	return 0
+}
+
+// ── Mario obrero (3D World) ─────────────────────────────────────────────────────────────────────
+// En 3D World el traje de pingüino es el Súper Martillo (como en Mario Maker 2): mismo poder
+// (global.powerup == -38) con los sprites de Mario/Luigi obrero (s3dw_/s3dl_spr_NSMBU_mario_penguin_*,
+// tools/crear_martillo.py). En vez de bolas de nieve y deslizarse, con el botón de lanzar da un
+// martillazo delante: rompe los bloques duros, golpea los demás bloques y derrota enemigos (también
+// a los Thwomps)
+#macro MARTILLO_DURA 44
+function martillo_3dw() {
+	return global.powerup == -38 && variable_global_exists("e3dw_activo") && global.e3dw_activo
+}
+// (al empezar el Step de obj_marioU)
+function martillo_paso() {
+	if (!variable_instance_exists(id, "martillo_t")) { martillo_t = 0; martillo_golpe = false }
+	if (!martillo_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0 || isswim == 1)
+	{
+		martillo_t = 0
+		return
+	}
+	if (martillo_t > 0)
+	{
+		martillo_t++
+		if (martillo_t >= 14 && !martillo_golpe) martillo_golpear()
+		if (martillo_t > MARTILLO_DURA) martillo_t = 0
+	}
+	else if (mj_kp(global.lanzar_agarrar) && holding == 0 && isduck == 0 && walljump == 0 && groundpount == 0)
+	{
+		martillo_t = 1; martillo_golpe = false
+		snd3dw_play(snd_NSMBU_hammer_throw, 0, false)
+	}
+}
+function martillo_golpear() {
+	martillo_golpe = true
+	var _x1, _x2
+	if (direct == 1) { _x1 = bbox_right - 2; _x2 = bbox_right + 22 }
+	else { _x1 = bbox_left - 22; _x2 = bbox_left + 2 }
+	var _y1 = bbox_top - 6, _y2 = bbox_bottom - 1
+	var _l = ds_list_create(), _n, i, _o
+	// bloques duros: se rompen
+	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_block_rock, false, true, _l, false)
+	for (i = 0; i < _n; i++)
+	{
+		_o = ds_list_find_value(_l, i)
+		with (_o) if (alarm[0] < 0) alarm[0] = 1
+	}
+	ds_list_clear(_l)
+	// los demás bloques: como si los golpeara desde abajo (como el ataque del pingüino)
+	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_blockparent, false, true, _l, false)
+	for (i = 0; i < _n; i++)
+	{
+		_o = ds_list_find_value(_l, i)
+		with (_o)
+		{
+			if (ready == 0)
+			{
+				snd3dw_play(snd_bump, 0, false)
+				if (object_index == obj_flipblock && global.apariencia != 2)
+					alarm[2] = 1
+				else if (object_index == obj_noteblock)
+				{
+					ready = 1; vspeed = -1.5
+					event_user(0)
+				}
+				else
+				{
+					ready = 1; vspeed = -2; alarm[0] = 4
+					event_user(0)
+				}
+			}
+		}
+	}
+	ds_list_clear(_l)
+	// enemigos (los Thwomps también: tienen dureza 99)
+	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_enemyparent, false, true, _l, false)
+	for (i = 0; i < _n; i++)
+	{
+		_o = ds_list_find_value(_l, i)
+		if (instance_exists(_o) && _o.hardness <= 99 && _o.stomp != 1) martillo_derrota(_o)
+	}
+	ds_list_clear(_l)
+	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_enemyparent_held, false, true, _l, false)
+	for (i = 0; i < _n; i++)
+	{
+		_o = ds_list_find_value(_l, i)
+		if (instance_exists(_o) && _o.held == 0) martillo_derrota(_o)
+	}
+	ds_list_destroy(_l)
+}
+function martillo_derrota(_o) {
+	snd3dw_stop(scr_snd_kick())
+	snd3dw_play(scr_snd_kick(), 0, false)
+	with (_o)
+	{
+		with (instance_create(round((bbox_left + bbox_right) / 2), round((bbox_top + bbox_bottom) / 2) - 8, obj_smoke))
+		{
+			sprite_index = spr_NSMBU_spinthump
+			depth = -9
+		}
+		with (instance_create(x, y, obj_score)) event_user(0)
+		event_user(0)
+	}
+}
+// Sprite del martillazo encima del normal (ver mario_spr): la patada de Mario/Luigi obrero
+function martillo_spr() {
+	if (!variable_instance_exists(id, "martillo_t") || martillo_t <= 0 || !martillo_3dw()) return -1
+	return spr_NSMBU_mario_penguin_shoot
+}
+function martillo_fot() {
+	// levanta el martillo (1-2), lo baja de golpe (3-4) y vuelve poco a poco a estar de pie (5-12)
+	var t = martillo_t
+	if (t <= 4) return 1
+	if (t <= 10) return 2
+	if (t <= 13) return 3
+	if (t <= 20) return 4
+	return min(12, 5 + (t - 21) div 3)
+}
+function martillo_img() {
+	return martillo_fot()
+}
+// El martillo en la mano (en el Draw de Mario, después de dibujarlo)
+function martillo_dibujar() {
+	if (martillo_spr() < 0) return
+	// mano (desde el origen de Mario mirando a la derecha) y giro del martillo (0 = cabeza arriba)
+	var _f = martillo_fot(), _hx, _hy, _a
+	switch (_f)
+	{
+		case 1: _hx = -6; _hy = 10; _a = 40; break
+		case 2: _hx = -2; _hy = 7; _a = 70; break
+		case 3: _hx = 7; _hy = 20; _a = -40; break
+		case 4: case 5: case 6: _hx = 7; _hy = 24; _a = -100; break
+		case 7: _hx = 5; _hy = 24; _a = -80; break
+		case 8: _hx = 4; _hy = 23; _a = -60; break
+		case 9: _hx = 3; _hy = 22; _a = -45; break
+		case 10: _hx = 3; _hy = 22; _a = -30; break
+		case 11: _hx = 2; _hy = 21; _a = -20; break
+		default: _hx = 2; _hy = 21; _a = -10
+	}
+	draw_sprite_ext(spr_NSMBU_martillo_mano, 0, round(x) + _hx * direct, round(y) + 1 + _hy, direct, 1, _a * direct, c_white, image_alpha)
 }

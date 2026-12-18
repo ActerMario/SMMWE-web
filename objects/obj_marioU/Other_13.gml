@@ -1,5 +1,5 @@
 mj_cargar()
-if (gravity == 0 && collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0))
+if (gravity == 0 && (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) || (collision_rectangle(bbox_left,bbox_bottom+1,bbox_right,bbox_bottom+1.5,obj_slopeparent,1,0))))
 {
     if (vspeed >= 0 && (!instance_exists(obj_mario_transform2)))
     {
@@ -27,7 +27,7 @@ flip = 0
 helice_fly = 0
 if snd3dw_playing(snd_NSMBU_helice_planear)
     snd3dw_stop(snd_NSMBU_helice_planear)
-if (global.powerup == -38)
+if ((global.powerup == -38 && !martillo_3dw()))
 {
     gravity = 0
     if (hspeedmax > 1)
@@ -92,7 +92,7 @@ if (global.powerup == -38)
     else if mj_k(global.abajo)
     {
         swimtype = 2
-        if collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0)
+        if (collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) || collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_slopeparent, 1, 0))
             vspeed = 0
         else
             vspeed += 0.2

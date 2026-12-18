@@ -31,7 +31,7 @@ if (wings == 1)
             hspeed -= 0.085
     }
 }
-if (collision_rectangle((bbox_left - 1), (bbox_top - 5), (bbox_right + 1), (bbox_top + 4), obj_mario, 0, 0) && obj_mario.bbox_bottom < (yprevious + 5) && obj_mario.state < 2)
+if ((collision_rectangle((bbox_left - 1), (bbox_top - 5), (bbox_right + 1), (bbox_top + 4), obj_mario, 0, 0) && obj_mario.bbox_bottom < (yprevious + 5) && obj_mario.state < 2) || donut_thwomp())
 {
     if (vspeed == 0 || wings == 1)
     {

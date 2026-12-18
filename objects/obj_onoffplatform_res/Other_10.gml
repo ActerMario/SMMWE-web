@@ -1,11 +1,2 @@
-with (instance_create((x + 8), (y + 9), obj_ventana))
-{
-    sprite_index = spr_windows_2
-    id_object = other.id
-    index_object1 = 13
-    index_object2 = 14
-    selected_1 = 1
-    selected_2 = 0
-    number = 2.1
-}
-
+// Dejarlo apretado: ventana para elegir entre los bloques on/off rojo, azul, verde y rosa
+onoff_plat_ventana(0)

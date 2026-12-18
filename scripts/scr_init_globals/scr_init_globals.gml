@@ -122,6 +122,10 @@ function scr_init_globals() {
 	global.powerup = 0
 	global.reserveitem = 0
 	global.keys = 0
+	global.base_monedas = 0   // Coinbase (scr_web: base_*)
+	global.base_prev = 0
+	global.base_hud = 0
+	global.llave_base = 0
     global.carrieditem = noone
 	global.checkpoint = -4
 	global.checkpoint_x = 0

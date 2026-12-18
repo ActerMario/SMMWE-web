@@ -49,7 +49,7 @@ if (disablecontrols == 0 && (holding == 0 || (holding == 3 && global.yoshi == 2)
             else if (stompstyle == 1)
                 alarm[10] = 4
         }
-        else if (global.powerup == -38)
+        else if ((global.powerup == -38 && !martillo_3dw()))
         {
             if (instance_number(obj_snowball) < 2)
             {

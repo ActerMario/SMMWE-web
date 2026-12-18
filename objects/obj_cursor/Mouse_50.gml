@@ -32,6 +32,8 @@ if (room == rm_editor
 		|| global.select_resource == obj_ice_res 
 		|| global.select_resource == obj_onoffplatform_res 
 		|| global.select_resource == obj_onoffplatform_blue_res 
+		|| global.select_resource == obj_onoffplatform_verde_res 
+		|| global.select_resource == obj_onoffplatform_rosa_res 
 		|| global.select_resource == obj_pblock_res 
 		|| global.select_resource == obj_pblock2_res 
 		|| global.select_resource == obj_qblock_res 

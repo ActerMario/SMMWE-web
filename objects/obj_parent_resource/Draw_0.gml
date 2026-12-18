@@ -9,7 +9,7 @@ if (paracaidas == 1)
 if (object_index == obj_ground && relieve_3dw_ed() && s_scalex == 1 && s_scaley == 1 && rotacion == 0)
     relieve_3dw_pinta(sprite_index, image_index, x_draw, y_draw, -0.5, c_white, m_alpha)
 else
-    draw_sprite_ext(sprite_index, image_index, x_draw, y_draw, s_scalex, s_scaley, rotacion, c_white, m_alpha)
+    draw_sprite_ext(sprite_index, image_index, x_draw + crece_dx(), y_draw + crece_dy(), s_scalex, s_scaley, rotacion, c_white, m_alpha)
 if (wings == 1)
     draw_sprite_ext(w_sprite, global.apariencia, (x_draw + wings_x), (y_draw - wings_y), s_scalex, s_scaley, 1, c_white, m_alpha)
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)

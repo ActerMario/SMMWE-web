@@ -11,7 +11,7 @@ if (holding == 0)
         with (instance_create((x + (8 * direct)), (y + 12), o_fire))
             hspeed = -4.5
     }
-    else if (global.powerup == -38 && instance_number(obj_snowball) < 2)
+    else if ((global.powerup == -38 && !martillo_3dw()) && instance_number(obj_snowball) < 2)
     {
         with (instance_create((x + (8 * direct)), (y + 12), obj_snowball))
             hspeed = -2.6

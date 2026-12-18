@@ -34,9 +34,41 @@ function riel_registrar(_m) {
 	if (!riel_hay(_m, _cx, _cy)) ds_map_set(_m, riel_clave(_cx, _cy), id)
 }
 
-// Casillas unidas a esta: las de los lados siempre; las diagonales solo si no hay raíl en las
-// dos casillas que comparten (si no, una esquina en L haría un triángulo)
+// Casillas unidas a esta. Un extremo abierto (el circulito, compuerta 5) es el final de su raíl:
+// se une solo a una casilla (la primera de riel_vecinos_base que no sea otro circulito), así dos
+// raíles que acaban con circulito uno al lado del otro no se pegan por el circulito.
 function riel_vecinos(_m, _cx, _cy) {
+	var _v = riel_vecinos_base(_m, _cx, _cy)
+	var _yo5 = (riel_compuerta_en(_m, _cx, _cy) == 5)
+	var _r = []
+	for (var _i = 0; _i < array_length(_v); _i++)
+	{
+		var _nx = _cx + _v[_i][0], _ny = _cy + _v[_i][1]
+		if (riel_compuerta_en(_m, _nx, _ny) == 5)
+		{
+			// otro circulito: nunca se unen; una casilla normal, solo si es la que ha elegido el circulito
+			if (_yo5) continue
+			var _e = riel_circulito_une(_m, _nx, _ny)
+			if (_e == undefined || _e[0] != -_v[_i][0] || _e[1] != -_v[_i][1]) continue
+		}
+		array_push(_r, _v[_i])
+		if (_yo5) break   // el circulito se une a una sola casilla
+	}
+	return _r
+}
+
+// Hacia qué casilla va el circulito de (_cx, _cy): la primera de al lado que no sea otro circulito
+function riel_circulito_une(_m, _cx, _cy) {
+	var _v = riel_vecinos_base(_m, _cx, _cy)
+	for (var _i = 0; _i < array_length(_v); _i++)
+		if (riel_compuerta_en(_m, _cx + _v[_i][0], _cy + _v[_i][1]) != 5)
+			return _v[_i]
+	return undefined
+}
+
+// Casillas de al lado con raíl: las de los lados siempre; las diagonales solo si no hay raíl en las
+// dos casillas que comparten (si no, una esquina en L haría un triángulo)
+function riel_vecinos_base(_m, _cx, _cy) {
 	var _r = []
 	if (riel_hay(_m, _cx + 1, _cy)) array_push(_r, [1, 0])
 	if (riel_hay(_m, _cx - 1, _cy)) array_push(_r, [-1, 0])

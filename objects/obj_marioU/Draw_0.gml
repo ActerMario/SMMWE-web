@@ -7,6 +7,7 @@ if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
 }
 else
     draw_sprite_ext(mario_spr(), mario_img(), (round(x) + shake), (round(y) + 1), direct, 1, 0, c_white, image_alpha)
+martillo_dibujar()   // 3D World: el martillo en la mano de Mario obrero
 if (instance_exists(obj_invincibility) && global.effect_star == 1)
 {
 	//Make Mario flash

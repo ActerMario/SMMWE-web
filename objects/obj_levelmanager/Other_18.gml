@@ -114,7 +114,7 @@ if ((variable_instance_exists(follow, "state") && follow.state == 3) || (variabl
     real_time = 1
     view_move = 0
 }
-else if (follow.y >= ((__view_get((1 << 0), 0) + (__view_get((3 << 0), 0) / 2)) + 8) && follow.y < ((room_height - (__view_get((3 << 0), 0) / 2)) + 8) && follow.vspeed > 0)
+else if (follow.y >= ((__view_get((1 << 0), 0) + (__view_get((3 << 0), 0) / 2)) + 8) && follow.y < ((room_height - (__view_get((3 << 0), 0) / 2)) + 8) && (follow.vspeed > 0 || (variable_instance_exists(follow, "en_rampa") && follow.en_rampa == 1)))   // (o bajando una rampa, pegado al suelo)
 {
     real_time = 2
     view_move = 1

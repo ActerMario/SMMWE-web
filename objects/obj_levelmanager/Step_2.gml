@@ -1,3 +1,5 @@
+// Monedas para los Coinbase (scr_web)
+base_monedas_seguir()
 if (temp_ready == 1 && instance_exists(obj_mario) && (!instance_exists(obj_mario_transform2)))
     global.ms += (1000 / room_speed)
 if (global.apariencia == 3)

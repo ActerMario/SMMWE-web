@@ -9,6 +9,7 @@ if (drag == 1)
         drop_lock = 1
     else
         drop_lock = 0
+    editor_meter_marcar((drop_lock == 1) ? editor_meter_destino() : noone)
     depth = -19
     x_draw = (mouse_x + xx)
     y_draw = (mouse_y + yy)
@@ -58,6 +59,21 @@ else
     else
         image_speed = 0
     // Soltado encima de una tubería: se mete dentro (scr_tuberia_enemigos)
+    editor_meter_marcar(noone)
+    // Fuego / hielo / estrella soltado encima de un Thwomp: se mete en él
+    // Moneda / llave soltada encima de una base: Coinbase / Keybase
+    if (drop_lock == 1 && base_soltar_encima())
+    {
+        global.editor_lock = 0
+        global.resource_block = 0
+        exit
+    }
+    if (drop_lock == 1 && thwomp_soltar_encima())
+    {
+        global.editor_lock = 0
+        global.resource_block = 0
+        exit
+    }
     if (drop_lock == 1 && tuberia_meter())
     {
         global.editor_lock = 0

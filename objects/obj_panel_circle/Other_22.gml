@@ -14,16 +14,9 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 181), (camera_get
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 218), (camera_get_view_y(view_get_camera(0)) + 74), obj_card_circle))
 {
-    if (global.onoff == 0)
-    {
-        obj = obj_onoffplatform_res
-        image_index = 13
-    }
-    else
-    {
-        obj = obj_onoffplatform_blue_res
-        image_index = 14
-    }
+    // 0 rojo, 1 azul, 2 verde, 3 rosa: el último elegido en la ventana del bloque
+    obj = onoff_plat_res(global.onoff)
+    image_index = onoff_plat_carta(global.onoff)
     mask_index = spr_circle_mask7_2
     value = 1
 }

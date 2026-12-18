@@ -1,4 +1,9 @@
 function scr_play_to_edit() {
+	with (obj_base)
+	    instance_destroy()
+	with (obj_base_vuela)
+	    instance_destroy()
+	global.base_hud = 0
 	if instance_exists(obj_flagpole)
 	{
 	    with (obj_flagpole)
@@ -68,10 +73,13 @@ function scr_play_to_edit() {
 	}
 	if instance_exists(obj_onoffplatform)
 	{
+	    // (incluye el verde y el rosa, que son hijos suyos)
 	    with (obj_onoffplatform)
 	    {
 	        instance_destroy()
 	        instance_activate_object(obj_onoffplatform_res)
+	        instance_activate_object(obj_onoffplatform_verde_res)
+	        instance_activate_object(obj_onoffplatform_rosa_res)
 	    }
 	}
 	if instance_exists(obj_onoffplatform_blue)

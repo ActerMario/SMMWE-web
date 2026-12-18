@@ -1,7 +1,7 @@
 mj_ctx_otro()
 if (ready == 0)
 {
-    if (global.keys < instance_number(obj_door_lock))
+    if (global.keys < (instance_number(obj_door_lock) + base_llaves_faltan()))   // + las que piden los Keybase
     {
         if (global.apariencia == 3)
             snd3dw_play(snd_NSMBU_getkey, 0, false)

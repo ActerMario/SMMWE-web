@@ -1,5 +1,5 @@
 mj_cargar()
-if (gravity == 0 && (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) || collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_physicssolid, 0, 0) || (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_lava_water_drybones, 0, 0) && (instance_exists(obj_kuribo_drybones) || (global.powerup == -38 && slide == 1)))))
+if (gravity == 0 && (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) || (collision_rectangle(bbox_left,bbox_bottom+1,bbox_right,bbox_bottom+1.5,obj_slopeparent,1,0)) || collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_physicssolid, 0, 0) || (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_lava_water_drybones, 0, 0) && (instance_exists(obj_kuribo_drybones) || (global.powerup == -38 && slide == 1)))))
 {
     if (vspeed >= 0 && (!instance_exists(obj_mario_transform2)))
     {
@@ -260,7 +260,7 @@ else if ((mj_kp(global.saltar) && disablecontrols == 0 && holding == 3 && jumpno
     state = 2
     gp_limit = 8
 }
-if (mj_kp(global.abajo) && disablecontrols == 0 && global.powerup == -38 && holding == 0 && pmeter > 5 && hspeed != 0 && state < 2 && slide == 0)
+if (mj_kp(global.abajo) && disablecontrols == 0 && (global.powerup == -38 && !martillo_3dw()) && holding == 0 && pmeter > 5 && hspeed != 0 && state < 2 && slide == 0)
 {
     slide = 1
     image_index = 0

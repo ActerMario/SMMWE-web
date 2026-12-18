@@ -6,10 +6,21 @@ else if (mouse_up == 1 && global.cursor == 0)
     draw_sprite_ext(grid_selected, 0, x, y, 1, 1, 0, c_white, 1)
 if (paracaidas == 1)
     draw_sprite(p_sprite, global.apariencia, (x_draw + para_x), (y_draw - para_y))
-draw_sprite_ext(sprite_index, image_index, x_draw, y_draw, s_scalex, s_scaley, 0, c_white, m_alpha)
+draw_sprite_ext(sprite_index, image_index, x_draw + crece_dx(), y_draw + crece_dy(), s_scalex, s_scaley, 0, c_white, m_alpha)
 if (wings == 1)
     draw_sprite(w_sprite, global.apariencia, (x_draw + wings_x), (y_draw - wings_y))
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)
     draw_sprite_ext(grid_selected, 0, x, y, 1, 1, 0, c_white, 1)
 if (drag == 0)
-    draw_sprite_ext(spr_button_change_thwomp, 0, (x + 16), (y + 16), 1, 1, rotacion, c_white, 1)
+{
+    if (direct_t == 0)
+    {
+        // Todas las direcciones
+        draw_sprite(spr_button_change_thwomp_todas, 0, (x + 16), (y + 16))   // el rombo de OpenWE (Torpedo Ted) en el recuadro de la flecha
+    }
+    else
+        draw_sprite_ext(spr_button_change_thwomp, 0, (x + 16), (y + 16), 1, 1, rotacion, c_white, 1)
+}
+// Rayo de las estrellas (1 naranja, 2 azul), animado
+if (progresivo >= 1)
+    draw_sprite(((progresivo >= 2) ? spr_thwomp_rayo_azul : spr_thwomp_rayo_naranja), ((current_time div 120) mod 4), (x + 18), (y + 13))

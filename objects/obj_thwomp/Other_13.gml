@@ -10,13 +10,14 @@ if (vspeed >= 0)
         y = (physolid.bbox_top - (sprite_get_bbox_bottom(sprite_index) - sprite_get_yoffset(sprite_index)))
     if (thwomp && thwomp.id != id && bbox_bottom < (thwomp.yprevious + 5))
         y = (thwomp.bbox_top - (sprite_get_bbox_bottom(sprite_index) - sprite_get_yoffset(sprite_index)))
-    if (vspeed > 4)
-        vspeed = 4
+    if (vspeed > (4 * thw_v()))
+        vspeed = (4 * thw_v())
     if (y >= ystart)
         y = ystart
 }
 thwomp2 = collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + 1), obj_thwomp, 0, 0)
-if ((collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) && (!collision_rectangle(bbox_left, (bbox_bottom - 4), bbox_right, (bbox_bottom - 4), obj_solidtop, 0, 0))) || (collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + 1), obj_physicssolid, 0, 0) && (!collision_rectangle(bbox_left, (bbox_bottom - 4), bbox_right, (bbox_bottom - 4), obj_physicssolid, 0, 0))) || (thwomp2 && thwomp2.id != id) || y == ystart)
+var _rp = thwomp_rampa()   // rampas: se apoya en ellas
+if (_rp || (collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0) && (!collision_rectangle(bbox_left, (bbox_bottom - 4), bbox_right, (bbox_bottom - 4), obj_solidtop, 0, 0))) || (collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + 1), obj_physicssolid, 0, 0) && (!collision_rectangle(bbox_left, (bbox_bottom - 4), bbox_right, (bbox_bottom - 4), obj_physicssolid, 0, 0))) || (thwomp2 && thwomp2.id != id) || y == ystart)
 {
     gravity = 0
     if (vspeed > 0)
@@ -41,9 +42,9 @@ else if (paracaidas == 1)
 }
 else if (!swimming)
 {
-    gravity = 0.2
-    if (vspeed > 4)
-        vspeed = 4
+    gravity = (0.2 * thw_v())
+    if (vspeed > (4 * thw_v()))
+        vspeed = (4 * thw_v())
 }
 else if (swimming == 1)
 {

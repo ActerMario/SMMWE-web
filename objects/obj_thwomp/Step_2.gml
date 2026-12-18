@@ -1,7 +1,13 @@
+thwomp_tope_llevar()
 if instance_exists(obj_mario)
 {
-    switch direct_t
+    var _d = direct_t
+    if (_d == 0)
+        _d = dir_act
+    switch _d
     {
+        case 0:
+        case 4:
         case 1:
             sprite_index = s_thwomp
             if (ready == 0)

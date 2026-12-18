@@ -59,7 +59,7 @@ if (vk_saltos == 1)
         else
             draw_sprite_ext(spr_key_br_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 320), (camera_get_view_y(view_get_camera(0)) + 94), 1, 1, 0, c_white, 0.2)
         if (vk_pausa == 1)
-            draw_sprite_ext(spr_key_p_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 336), camera_get_view_y(view_get_camera(0)), 1, 1, 0, c_white, 0.2)
+            draw_sprite_ext(spr_key_p_sm4j, 0, (camera_get_view_x(view_get_camera(0)) + 176), (camera_get_view_y(view_get_camera(0)) + 184), 1, 1, 0, c_white, 0.2)
     }
     else
     {

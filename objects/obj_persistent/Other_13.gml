@@ -21,7 +21,8 @@ if (global.sm4j_style == 1)
     // La pausa no funciona ni en el editor ni en la pantalla de inicio
     if (room != rm_editor && room != rm_title)
     {
-        mobile_keys[7] = virtual_key_add((336 * s), (0 * s), (32 * s), (32 * s), 13)
+        // Abajo en el centro: arriba a la derecha lo tapaba el tiempo del marcador
+        mobile_keys[7] = virtual_key_add((176 * s), (184 * s), (32 * s), (32 * s), 13)
         vk_pausa = 1
     }
     mobile_keys[8] = virtual_key_add((320 * s), (94 * s), (64 * s), (64 * s), 17)
