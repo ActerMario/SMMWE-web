@@ -398,6 +398,14 @@ function thwomp_tope_llevar()
 		thw_tope = instance_create_depth(bbox_left, bbox_top, depth, obj_thwomp_tope)
 		thw_tope.dueno = id
 	}
+	// El suelo de arriba es para los objetos: Mario encima cuenta como tocarlo (como en 3.5.1, hace
+	// daño salvo con salto giratorio, que rebota), aunque esté de pie sin llegar a solaparse
+	var _thw = id, _tt = thw_tope.bbox_top, _tl = thw_tope.bbox_left, _tr = thw_tope.bbox_right
+	with (obj_mario)
+	{
+		if (state < 2 && vspeed >= 0 && bbox_right >= _tl && bbox_left <= _tr && bbox_bottom >= (_tt - 2) && bbox_bottom <= (_tt + 1) && !place_meeting(x, y, _thw))
+			with (_thw) event_perform(ev_collision, obj_mario)   // dentro: other = este Mario
+	}
 	var _dx = x - xprevious
 	var _dy = y - yprevious
 	if (_dx != 0 || _dy != 0)
@@ -570,13 +578,16 @@ function editor_meter_marcar(_dst)
 
 // Marcador: con 6 llaves o más sale su contador debajo del de monedas (icono de llave, "x" y número).
 // _tx es donde va el número (como el de monedas); _y la fila
-function hud_llaves(_tx, _y)
+function hud_llaves(_tx, _y, _esc = 1)
 {
 	if (global.keys < 6)
 		exit
 	var _cx = camera_get_view_x(view_get_camera(0)), _cy = camera_get_view_y(view_get_camera(0))
-	draw_sprite_ext(spr_keyhud, global.apariencia, (_cx + 15), (_cy + _y), 1, 1, 0, c_white, 1)
-	draw_text((_cx + _tx), (_cy + _y), string_hash_to_newline(string_add_zeros(global.keys, 2)))
+	if (_esc != 1)   // NSMBU / 3D World: su llave (22x16) al tamaño de la moneda de su marcador
+		draw_sprite_ext(spr_keyhud, 3, (_cx + 13), (_cy + _y - 2), 0.75, 0.75, 0, c_white, 1)
+	else
+		draw_sprite_ext(spr_keyhud, global.apariencia, (_cx + 15), (_cy + _y), 1, 1, 0, c_white, 1)
+	draw_text_transformed((_cx + _tx), (_cy + _y), string_hash_to_newline(string_add_zeros(global.keys, 2)), _esc, _esc, 0)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -750,13 +761,13 @@ function base_monedas_seguir()
 }
 
 // Marcador: contador de las monedas para los Coinbase (al lado del de monedas)
-function hud_base_monedas(_x, _y)
+function hud_base_monedas(_x, _y, _esc = 1)
 {
 	if (!variable_global_exists("base_hud") || !global.base_hud)
 		exit
 	if (global.condiciones == 1 && obj_levelmanager.editor == 0)
 		_x += 34
-	draw_text((camera_get_view_x(view_get_camera(0)) + _x), (camera_get_view_y(view_get_camera(0)) + _y), string_hash_to_newline(string_add_zeros(global.base_monedas, 3)))
+	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + _x), (camera_get_view_y(view_get_camera(0)) + _y), string_hash_to_newline(string_add_zeros(global.base_monedas, 3)), _esc, _esc, 0)
 }
 
 // Juego: moneda / llave volando de Mario a la base
@@ -806,7 +817,7 @@ function base_paso()
 	if (!instance_exists(obj_mario))
 		exit
 	var _m = instance_nearest(x + 16, y + 16, obj_mario)
-	if (_m.state >= 2 || _m.bbox_right < (x - 24) || _m.bbox_left > (x + 56) || _m.bbox_bottom < (y - 24) || _m.bbox_top > (y + 56))
+	if (_m.state > 2 || _m.bbox_right < (x - 24) || _m.bbox_left > (x + 56) || _m.bbox_bottom < (y - 24) || _m.bbox_top > (y + 56))
 		exit
 	if (tipo == 0 && global.base_monedas > 0)
 	{
@@ -957,7 +968,8 @@ function burbujas_bajo_cursor()
 	// Con un menú abierto (círculo de objetos, menú, ajustes, Guardabot, ventanas) el nivel queda
 	// detrás: las burbujas también (los menús van a la misma profundidad que los objetos)
 	if (instance_exists(obj_panel_circle) || instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel)
-		|| instance_exists(obj_ventana_verificar) || instance_exists(obj_gb_level))
+		|| instance_exists(obj_ventana_verificar) || instance_exists(obj_gb_level)
+		|| instance_exists(obj_panelparent))   // apariencia, entorno, tiempo, autoavance, condiciones, guardar
 		exit
 	with (obj_base_res) base_burbuja_editor()
 	with (obj_base) base_dibujar_burbuja()
@@ -1205,4 +1217,52 @@ function glitch_musica(_editor)
 	var _s = asset_get_index(_n)
 	if (_s < 0) _s = snd_music_glitch
 	return _s
+}
+
+// Mando de la tele: en la APK lo lleva PickMe.java (tv*) y en la web web_import.js (web_tv_*).
+// Ojo: la web en un móvil Android también da os_type == os_android, por eso el !IS_WEB.
+#macro TV_NATIVO (os_type == os_android && !IS_WEB)
+function tv_activo() {
+	if (TV_NATIVO) return true;
+	if (IS_WEB) return web_tv_activo() == 1;
+	return false;
+}
+function tv_estado() { return TV_NATIVO ? tvEstado() : web_tv_estado(); }
+function tv_pulsados() { return TV_NATIVO ? tvPulsados() : web_tv_pulsados(); }
+function tv_leer() { return TV_NATIVO ? tvLeer() : web_tv_leer(); }
+function tv_cursor(_menu) { if (TV_NATIVO) tvCursor(_menu); }
+function tv_tocar(_x, _y) { if (TV_NATIVO) tvTocar(_x, _y); else web_tv_tocar(_x, _y); }
+function tv_toque_ed(_a, _x, _y) { if (TV_NATIVO) tvToqueEd(_a, _x, _y); else web_tv_toque_ed(_a, _x, _y); }
+
+// ---- Multijugador en red de la APK (la web en la misma ventana, WebCapa.java) ----
+// Lo que la app nativa le pasa a la web: sesión, personaje e idioma
+function apk_red_json()
+{
+    return json_stringify({ token: online_logged_in() ? global.online_token : "", user: online_logged_in() ? global.online_user : "", jugador: global.jugador, idioma: global.idioma })
+}
+// (web) aplica esos datos
+function apk_red_aplicar(_apk)
+{
+    global.apk_red_datos = _apk
+    try
+    {
+        var _d = json_parse(_apk)
+        if (variable_struct_exists(_d, "idioma")) global.idioma = real(_d.idioma)
+        if (variable_struct_exists(_d, "jugador")) global.jugador = clamp(real(_d.jugador), 0, 3)
+        if (variable_struct_exists(_d, "token") && string(_d.token) != "")
+        {
+            global.online_token = string(_d.token)
+            global.online_user = string(_d.user)
+            online_apply_session()
+        }
+    }
+    catch (_e) { }
+}
+
+// ¿Se juega en una tele? (Android TV o la web en una tele): sin controles táctiles
+function tv_es_tele()
+{
+    if (TV_NATIVO) return apkEsTele() == 1
+    if (IS_WEB) return web_tv_activo() == 1
+    return false
 }

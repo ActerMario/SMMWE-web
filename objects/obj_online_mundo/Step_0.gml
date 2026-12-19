@@ -1,3 +1,4 @@
+tv_rueda = tv_rueda_pend; tv_rueda_pend = 0   // Android TV: bajar/subir la lista con el mando
 // En la sala de Multijugador local los mandos no se convierten en teclas (obj_persistent):
 // así el teclado y cada mando son jugadores distintos
 global.mj_sala = ((pantalla == "mj_local" || pantalla == "mj_niveles") && !mj_red_niv)
@@ -231,7 +232,7 @@ if (pantalla == "perfil")
     if (perfil_tab > 0)
     {
         var _max = max(0, array_length(niveles) * card_paso - 160)
-        var rueda = mouse_wheel_down() - mouse_wheel_up()
+        var rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
         // Arrastrar con el dedo o el ratón (en el móvil no hay rueda)
         if (mouse_check_button(mb_left) && !clic && dentro(mx, my, 14, 40, 356, 169) && variable_instance_exists(id, "perfil_arr_y"))
         {
@@ -452,7 +453,7 @@ if (pantalla == "mj_niveles")
     }
     var _lista = mj_lista()
     var _max = max(0, array_length(_lista) * card_paso - 132)
-    var _rueda = mouse_wheel_down() - mouse_wheel_up()
+    var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
     if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
     // Barra de desplazamiento: se arrastra la barrita o se pulsa en el carril
     if (_max > 0 && clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
@@ -549,7 +550,9 @@ if (pantalla == "multi" || pantalla == "red")
         // partida en red necesita el motor web para ir igual en todos los aparatos
         if (os_type == os_android && !IS_WEB)
         {
-            apkAbrirRed(json_stringify({ token: online_logged_in() ? global.online_token : "", user: online_logged_in() ? global.online_user : "", jugador: global.jugador, idioma: global.idioma }))
+            apkAbrirRed(apk_red_json())
+            audio_pause_all()   // la música del juego nativo, parada mientras se ve la web
+            global.red_abierta = true
             exit
         }
         fundido(function() { pantalla = "red" })
@@ -783,7 +786,7 @@ if (pantalla == "clasif")
         exit
     }
     var _max = max(0, array_length(clasif) * 30 - 150)
-    var _rueda = mouse_wheel_down() - mouse_wheel_up()
+    var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
     if (_rueda != 0) clasif_scroll = clamp(clasif_scroll + _rueda * 30, 0, _max)
     if (clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
@@ -849,7 +852,7 @@ if (keyboard_check_pressed(vk_escape))
     else fundido(function() { pantalla = "hub" })   // al volver al menú también hay fundido
     exit
 }
-var rueda = mouse_wheel_down() - mouse_wheel_up()
+var rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
 if (pantalla == "busqueda" && rueda != 0)
     form_scroll = clamp(form_scroll + rueda * 20, 0, form_scroll_max)
 if (pantalla == "lista" && rueda != 0)

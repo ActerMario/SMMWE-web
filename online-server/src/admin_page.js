@@ -250,7 +250,7 @@ let nPage = 0, nPages = 1, uPage = 0, uPages = 1;
 let yo = { username: "", blocks: [] };
 const puedo = (clave) => !(yo.blocks || []).includes(clave);
 // Orden de las imágenes de spr_nm_card_image según el tema guardado (igual que online_theme_imagen del juego)
-const TEMA_IMG = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13];
+const TEMA_IMG = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13, 14];
 const ETIQUETAS = ["Tradicional", "Puzles", "Contrarreloj", "Autoavance", "Automatismos", "Corto pero intenso", "Competitivo", "Temático", "Música", "Artístico", "Habilidad", "Disparos", "Contra jefes", "En solitario", "Link"];
 
 // Un fotograma de un sprite del juego, a escala _k
@@ -329,8 +329,8 @@ async function cargarResumen() {
 function fichaNivel(l) {
   const etq = [l.tag1, l.tag2].filter((t) => t >= 0 && t < ETIQUETAS.length).map((t) => ETIQUETAS[t]).join(" · ") || "---";
   return '<div class="ficha px">' +
-    '<div class="mini">' + spr("spr_nm_card_image", TEMA_IMG[Math.max(0, Math.min(13, l.theme))], 2, "position:absolute;left:0;top:26px") +
-      spr("spr_carteles_small", Math.max(0, Math.min(3, l.style)), 2, "position:absolute;left:0;top:0") +
+    '<div class="mini">' + spr("spr_nm_card_image", TEMA_IMG[Math.max(0, Math.min(14, l.theme))], 2, "position:absolute;left:0;top:26px") +
+      spr("spr_carteles_small", Math.max(0, Math.min(4, l.style)), 2, "position:absolute;left:0;top:0") +
       '<div class="fecha">' + fecha(l.created_at) + '</div></div>' +
     '<div class="datos"><div class="nombre">' + (l.promising ? spr("spr_nm_icons", 8, 2, "margin-right:6px") : "") + esc(l.name) + '</div>' +
       '<div class="fila"><span>' + spr("spr_nm_icons", 0) + l.likes + '</span><span>' + spr("spr_nm_icons", 6) + l.boos + '</span><span>' + spr("spr_nm_icons", 1) + l.plays + '</span><span>' + spr("spr_nm_icons", 7) + l.clears + '</span>' +

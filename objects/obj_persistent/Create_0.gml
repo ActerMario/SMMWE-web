@@ -81,7 +81,8 @@ vk_saltos = 0
 vk_pausa = 0    // el botón de pausa táctil está puesto
 vk_ancho = 0   // ancho de la ventana con el que se colocaron los botones táctiles (web)
 // En la web, desde un móvil o tableta también se usan los controles táctiles (como en la APK)
-if (os_type == os_android || (IS_WEB && web_es_tactil() == 1)){
+// (y en el navegador de una tele: así los campos de texto abren el teclado de la tele)
+if (os_type == os_android || (IS_WEB && (web_es_tactil() == 1 || web_tv_activo() == 1))){
     modo_android = 1
 	sleep_tm = 4
 }
@@ -90,12 +91,16 @@ else{
 	sleep_tm = 10
 }
 global.save_changes = 0
-global.controles_tactiles = 1
+global.controles_tactiles = tv_es_tele() ? 0 : 1   // en una tele no hay pantalla táctil
 global.sm4j_style = 0
 global.effect_star = 1
 global.idioma = 0
 global.apk_red = false      // web dentro de la APK (WebView) solo para el multijugador en red
 global.apk_red_ir = false
+global.apk_red_datos = ""
+global.apk_red_visible = false   // (web) si la web de la APK está a la vista
+global.red_abierta = false   // (APK nativa) si está abierta la web del multijugador en red
+tv_esc_soltar = false
 global.modo_noche = 0
 global.entorno = "ground"
 global.apariencia = 2
@@ -195,3 +200,152 @@ math_set_epsilon(0.00001)
 application_surface_draw_enable(false)
 global.mj_sala = false   // sala de Multijugador local abierta (ver obj_online_mundo)
 mj_init()
+tv_juego_antes = -1   // Android TV: si se está jugando un nivel
+// Teles flojas: si jugando no llega a la velocidad normal durante unos segundos, se quitan las
+// sombras (lo que más cuesta dibujar: repasa todo el nivel cada fotograma) para que no vaya a tirones
+global.tv_ligero = false
+tv_lento = 0
+
+// ---- Android TV: mando de la tele -------------------------------------------------------------
+// Fuera de un nivel las flechas van saltando de botón en botón (el elegido lleva un marco) y el
+// central lo pulsa (PickMe.java da el toque en pantalla). Jugando: flechas = Mario, central =
+// saltar, atrás corto = pausa y atrás mantenido = B.
+tv_bits_antes = 0
+tv_sel = noone
+tv_hover = noone   // al que se le ha dado el efecto de ratón encima
+tv_usado = false
+tv_atras_t = -1
+tv_atras_b = false
+tv_central_t = -1
+tv_central_salto = false
+#macro TV_MANTENER 500   // ms que hay que mantener atrás (B) o el central en Touch here (saltar)
+tv_pausa_soltar = false
+tv_es_boton = {}   // índice de objeto -> si es un botón (él o un padre tiene evento de ratón propio)
+tv_botones_nombres = ["obj_aj_api", "obj_aj_api_set", "obj_aj_flecha", "obj_aj_fps", "obj_aj_textura", "obj_alert_button", "obj_alert_close", "obj_apariencia", "obj_autoavance", "obj_bg_selection", "obj_bt_close_water", "obj_bt_gb_close", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_import", "obj_btn_iniciar", "obj_btn_invitado", "obj_btn_reload", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_back", "obj_button_close", "obj_button_close_menu", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_notification_aceptar", "obj_button_notification_cancelar", "obj_button_ok", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_close", "obj_button_settings_close2", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_superado", "obj_button_time", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_ccred", "obj_change_view", "obj_condiciones", "obj_condiciones_button", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_continue_btn", "obj_create_account", "obj_creator_jugar_editar", "obj_etiquetas", "obj_expand", "obj_expand_paneles_top", "obj_expand_panels", "obj_expand_panels_left", "obj_gb_button", "obj_iname", "obj_iname_close", "obj_input", "obj_input_desc", "obj_input_rename", "obj_load_btn_c", "obj_logo_game", "obj_lp", "obj_lun", "obj_menu_editor", "obj_menu_editor_ext", "obj_next_before", "obj_night_change", "obj_noti_load_button", "obj_panel_save_load", "obj_panel_time", "obj_pausa_button", "obj_play_screen", "obj_profile", "obj_rename", "obj_rename_button2", "obj_rename_button3", "obj_rename_close", "obj_rename_input", "obj_selecting_fps", "obj_selecting_player", "obj_semisolid_platform1", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_sm4j_jump", "obj_tabs_condiciones", "obj_time", "obj_title_oprime", "obj_vsync", "obj_window_button", "obj_window_mario_button", "obj_window_select", "obj_zoomclose"]
+tv_botones_set = {}
+tv_con_hover_set = {}   // objetos con efecto propio de ratón encima (evento Mouse Enter)
+var _tvh = ["obj_aj_api", "obj_aj_api_set", "obj_aj_fps", "obj_aj_textura", "obj_bg1", "obj_bl", "obj_bl2", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_create_account", "obj_creator_jugar_editar", "obj_dog", "obj_erase", "obj_etiquetas", "obj_expand", "obj_gb_button", "obj_logo_game", "obj_mario_editor", "obj_menu_editor", "obj_menu_editor_ext", "obj_night_change", "obj_panel_time", "obj_parent_resource", "obj_parent_sounds", "obj_play_screen", "obj_profile", "obj_rename_button3", "obj_robot", "obj_selecting_fps", "obj_selecting_player", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_tabs_condiciones", "obj_vsync", "obj_window_button", "obj_window_mario_button", "obj_window_select"]
+for (var _i = 0; _i < array_length(_tvh); _i++) tv_con_hover_set[$ _tvh[_i]] = true
+tv_con_hover = {}
+tv_tiene_hover = function(_obj)
+{
+    var _k = string(_obj)
+    if (variable_struct_exists(tv_con_hover, _k)) return tv_con_hover[$ _k]
+    var _r = false, _o = _obj
+    while (_o >= 0) { if (variable_struct_exists(tv_con_hover_set, object_get_name(_o))) { _r = true; break } _o = object_get_parent(_o) }
+    tv_con_hover[$ _k] = _r
+    return _r
+}
+for (var _i = 0; _i < array_length(tv_botones_nombres); _i++) tv_botones_set[$ tv_botones_nombres[_i]] = true
+tv_boton_ok = function(_obj)
+{
+    var _k = string(_obj)
+    if (variable_struct_exists(tv_es_boton, _k)) return tv_es_boton[$ _k]
+    var _r = false, _o = _obj
+    while (_o >= 0) { if (variable_struct_exists(tv_botones_set, object_get_name(_o))) { _r = true; break } _o = object_get_parent(_o) }
+    tv_es_boton[$ _k] = _r
+    return _r
+}
+tv_vista = function()
+{
+    if (view_enabled && view_visible[0])
+    {
+        var _cam = view_get_camera(0)
+        return [camera_get_view_x(_cam), camera_get_view_y(_cam), camera_get_view_width(_cam), camera_get_view_height(_cam)]
+    }
+    return [0, 0, room_width, room_height]
+}
+tv_sel_r = undefined   // rectángulo del botón elegido [x1, y1, x2, y2] (si no es un objeto)
+tv_candidatos = function()
+{
+    // [x1, y1, x2, y2, instancia o noone]
+    var _v = tv_vista(), _r = []
+    with (all)
+    {
+        if (visible && sprite_index >= 0 && bbox_right - bbox_left > 2 && bbox_right > _v[0] && bbox_left < _v[0] + _v[2] && bbox_bottom > _v[1] && bbox_top < _v[1] + _v[3] && other.tv_boton_ok(object_index))
+            array_push(_r, [bbox_left, bbox_top, bbox_right, bbox_bottom, id])
+    }
+    if (instance_exists(obj_online_mundo))
+    {
+        var _z = obj_online_mundo.tv_zonas
+        for (var _i = 0; _i < array_length(_z); _i++) array_push(_r, [_z[_i][0], _z[_i][1], _z[_i][2], _z[_i][3], noone])
+    }
+    return _r
+}
+tv_rect_sel = function()
+{
+    // rectángulo actual del elegido (o undefined si ya no está)
+    if (instance_exists(tv_sel)) return [tv_sel.bbox_left, tv_sel.bbox_top, tv_sel.bbox_right, tv_sel.bbox_bottom]
+    if (is_undefined(tv_sel_r) || !instance_exists(obj_online_mundo)) return undefined
+    var _z = obj_online_mundo.tv_zonas
+    for (var _i = 0; _i < array_length(_z); _i++)
+        if (_z[_i][0] == tv_sel_r[0] && _z[_i][1] == tv_sel_r[1] && _z[_i][2] == tv_sel_r[2] && _z[_i][3] == tv_sel_r[3]) return tv_sel_r
+    return undefined
+}
+tv_mover = function(_dx, _dy)
+{
+    var _c = tv_candidatos(), _n = array_length(_c)
+    if (_n == 0) { tv_sel = noone; tv_sel_r = undefined; return }
+    var _v = tv_vista()
+    var _act = tv_rect_sel()
+    if (is_undefined(_act))
+    {
+        // sin elegido: el más cercano a donde estaba (o al centro de la pantalla)
+        var _mx = _v[0] + _v[2] / 2, _my = _v[1] + _v[3] / 2, _bd = infinity, _bi = 0
+        if (!is_undefined(tv_sel_r)) { _mx = (tv_sel_r[0] + tv_sel_r[2]) / 2; _my = (tv_sel_r[1] + tv_sel_r[3]) / 2 }
+        for (var _i = 0; _i < _n; _i++)
+        {
+            var _d = point_distance(_mx, _my, (_c[_i][0] + _c[_i][2]) / 2, (_c[_i][1] + _c[_i][3]) / 2)
+            if (_d < _bd) { _bd = _d; _bi = _i }
+        }
+        tv_sel = _c[_bi][4]; tv_sel_r = [_c[_bi][0], _c[_bi][1], _c[_bi][2], _c[_bi][3]]
+        return
+    }
+    var _sx = (_act[0] + _act[2]) / 2, _sy = (_act[1] + _act[3]) / 2
+    var _mejor = -1, _bs = infinity
+    for (var _i = 0; _i < _n; _i++)
+    {
+        var _o = _c[_i]
+        if (_o[0] == _act[0] && _o[1] == _act[1] && _o[2] == _act[2] && _o[3] == _act[3]) continue
+        var _ex = (_o[0] + _o[2]) / 2 - _sx, _ey = (_o[1] + _o[3]) / 2 - _sy
+        var _a = _ex * _dx + _ey * _dy
+        if (_a <= 2) continue
+        var _p = abs(_ex * _dy - _ey * _dx)
+        var _s = _a + _p * 2.5
+        if (_s < _bs) { _bs = _s; _mejor = _i }
+    }
+    if (_mejor >= 0) { tv_sel = _c[_mejor][4]; tv_sel_r = [_c[_mejor][0], _c[_mejor][1], _c[_mejor][2], _c[_mejor][3]] }
+    else if (_dy != 0 && instance_exists(obj_online_mundo)) obj_online_mundo.tv_rueda_pend = _dy   // nada más abajo/arriba: bajar/subir la lista
+}
+tv_pulsar = function()
+{
+    var _v = tv_vista(), _px = _v[0] + _v[2] / 2, _py = _v[1] + _v[3] / 2
+    var _act = tv_rect_sel()
+    if (!is_undefined(_act)) { _px = (_act[0] + _act[2]) / 2; _py = (_act[1] + _act[3]) / 2 }
+    var _p = tv_a_ventana(_px, _py)
+    tv_tocar(_p[0], _p[1])
+}
+// Editor: cursor del juego movido con las flechas (posición relativa a la vista)
+tv_rx = -1
+tv_ry = -1
+tv_ed_t = [0, 0, 0, 0]   // cuándo se empezó a mantener cada flecha
+tv_ed_toque = false
+tv_ed_camara = false   // atrás en el editor: las flechas mueven la cámara en vez del cursor
+tv_a_ventana = function(_x, _y)
+{
+    var _v = tv_vista(), _ap = application_get_position()
+    return [_ap[0] + (_x - _v[0]) / _v[2] * (_ap[2] - _ap[0]), _ap[1] + (_y - _v[1]) / _v[3] * (_ap[3] - _ap[1])]
+}
+tv_boton_play = function()
+{
+    if (!instance_exists(obj_creator_jugar_editar)) return
+    var _o = instance_find(obj_creator_jugar_editar, 0)
+    var _p = tv_a_ventana((_o.bbox_left + _o.bbox_right) / 2, (_o.bbox_top + _o.bbox_bottom) / 2)
+    tv_tocar(_p[0], _p[1])
+}
+tv_tecla = function(_ahora, _antes, _bit, _tecla)
+{
+    var _a = (_ahora & _bit) != 0, _b = (_antes & _bit) != 0
+    if (_a && !_b) keyboard_key_press(_tecla)
+    else if (!_a && _b) keyboard_key_release(_tecla)
+}

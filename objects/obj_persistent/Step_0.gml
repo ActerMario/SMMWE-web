@@ -4,13 +4,199 @@ if (!global.e3dw_activo) { global.rel_a = 0; global.rel_juego = false }   // sin
 if (global.e3dw_activo && !instance_exists(obj_relieve_3dw)) instance_create_depth(0, 0, 250, obj_relieve_3dw)   // relieve del suelo
 luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca
 luigi_gato_sync()   // Luigi gato en 3D World si toca
+if (tv_activo())
+{
+    if (!global.tv_ligero && instance_exists(obj_levelmanager))
+    {
+        if (fps_real < game_get_speed(gamespeed_fps) * 0.9) tv_lento++ else tv_lento = max(0, tv_lento - 2)
+        if (tv_lento > 180) global.tv_ligero = true   // unos 3 segundos seguidos sin llegar
+    }
+    // Android TV: mando de la tele (ver Create). Modo 0 = menús (saltar de botón en botón),
+    // 1 = jugando un nivel, 2 = pantalla de "Touch here" con Mario
+    var _tv_modo = 0
+    if (room != rm_title && instance_exists(obj_mario) && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0 && !instance_exists(obj_menu_pausa) && !instance_exists(obj_ventana))
+        _tv_modo = 1
+    else if (room == rm_title && instance_exists(obj_mario) && instance_exists(obj_title_oprime) && obj_title_oprime.sprite_index != spr_back_button_white)   // ya abierto el menú (Crear / Jugar) es el botón de volver
+        _tv_modo = 2
+    else if (room == rm_editor && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
+        _tv_modo = 3
+    var _tv_b = tv_estado() | tv_pulsados()
+    if (_tv_b != 0) tv_usado = true
+    if (tv_pausa_soltar) { tv_pausa_soltar = false; keyboard_key_release(vk_return) }
+    if (tv_esc_soltar) { tv_esc_soltar = false; keyboard_key_release(vk_escape) }
+    if (_tv_modo != tv_juego_antes)
+    {
+        // al cambiar de modo, soltar lo que el mando tuviera pulsado en el juego
+        if (tv_juego_antes == 1 || tv_juego_antes == 2 || (tv_juego_antes == 3 && tv_ed_camara))
+        {
+            tv_tecla(0, tv_bits_antes, 1, global.arriba); tv_tecla(0, tv_bits_antes, 2, global.abajo); tv_tecla(0, tv_bits_antes, 4, global.izquierda); tv_tecla(0, tv_bits_antes, 8, global.derecha)
+            if (tv_juego_antes == 1) tv_tecla(0, tv_bits_antes, 16, global.saltar)
+            if (tv_central_salto) keyboard_key_release(global.saltar)
+            if (tv_atras_b) keyboard_key_release(global.lanzar_agarrar)
+        }
+        if (tv_ed_toque)
+        {
+            var _tvv = tv_vista()
+            var _tvp = tv_a_ventana(_tvv[0] + tv_rx, _tvv[1] + tv_ry)
+            tv_toque_ed(2, _tvp[0], _tvp[1]); tv_ed_toque = false
+        }
+        tv_atras_b = false; tv_atras_t = -1; tv_central_salto = false; tv_central_t = -1; tv_ed_camara = false
+        tv_bits_antes = (_tv_modo == 0) ? _tv_b : 0
+        tv_juego_antes = _tv_modo
+        tv_cursor((_tv_modo == 0) ? 1 : 0)
+    }
+    if (_tv_modo == 3)
+    {
+        // Editor: las flechas mueven el cursor del juego; el central toca (y arrastra si se mantiene)
+        tv_leer()
+        var _v = tv_vista()
+        if (tv_rx < 0) { tv_rx = _v[2] / 2; tv_ry = _v[3] / 2 }
+        var _antes_x = tv_rx, _antes_y = tv_ry
+        // atrás: alterna entre mover el cursor y mover la cámara (las flechas van al editor como el teclado)
+        if ((_tv_b & 32) && !(tv_bits_antes & 32))
+        {
+            if (tv_ed_camara) { tv_tecla(0, tv_bits_antes, 1, global.arriba); tv_tecla(0, tv_bits_antes, 2, global.abajo); tv_tecla(0, tv_bits_antes, 4, global.izquierda); tv_tecla(0, tv_bits_antes, 8, global.derecha) }
+            else { tv_tecla(_tv_b, 0, 1, global.arriba); tv_tecla(_tv_b, 0, 2, global.abajo); tv_tecla(_tv_b, 0, 4, global.izquierda); tv_tecla(_tv_b, 0, 8, global.derecha) }
+            tv_ed_camara = !tv_ed_camara
+        }
+        else if (tv_ed_camara)
+        {
+            tv_tecla(_tv_b, tv_bits_antes, 1, global.arriba)
+            tv_tecla(_tv_b, tv_bits_antes, 2, global.abajo)
+            tv_tecla(_tv_b, tv_bits_antes, 4, global.izquierda)
+            tv_tecla(_tv_b, tv_bits_antes, 8, global.derecha)
+        }
+        var _dirs = [1, 2, 4, 8], _dx = [0, 0, -1, 1], _dy = [-1, 1, 0, 0]
+        for (var _d = 0; _d < 4 && !tv_ed_camara; _d++)
+        {
+            var _bit = _dirs[_d]
+            // suave: un toque lo mueve un poco y mantenido va cada vez más rápido
+            if ((_tv_b & _bit) && !(tv_bits_antes & _bit)) { tv_ed_t[_d] = current_time; tv_rx += _dx[_d] * 2; tv_ry += _dy[_d] * 2 }
+            else if ((_tv_b & _bit) && current_time - tv_ed_t[_d] > 90)
+            {
+                var _vel = min(6, 1.5 + (current_time - tv_ed_t[_d] - 90) / 120)
+                tv_rx += _dx[_d] * _vel; tv_ry += _dy[_d] * _vel
+            }
+        }
+        tv_rx = clamp(tv_rx, 0, _v[2] - 1); tv_ry = clamp(tv_ry, 0, _v[3] - 1)
+        var _pp = tv_a_ventana(_v[0] + tv_rx, _v[1] + tv_ry)
+        if ((_tv_b & 16) && !(tv_bits_antes & 16)) { tv_toque_ed(0, _pp[0], _pp[1]); tv_ed_toque = true }
+        else if ((_tv_b & 16) && tv_ed_toque && (tv_rx != _antes_x || tv_ry != _antes_y)) tv_toque_ed(1, _pp[0], _pp[1])
+        else if (!(_tv_b & 16) && tv_ed_toque) { tv_toque_ed(2, _pp[0], _pp[1]); tv_ed_toque = false }
+        else if (IS_WEB && (tv_rx != _antes_x || tv_ry != _antes_y)) tv_toque_ed(1, _pp[0], _pp[1])   // web: mover el ratón
+    }
+    else if (_tv_modo != 0)
+    {
+        tv_leer()   // la cola de los menús no se usa aquí
+        tv_tecla(_tv_b, tv_bits_antes, 1, global.arriba)
+        tv_tecla(_tv_b, tv_bits_antes, 2, global.abajo)
+        tv_tecla(_tv_b, tv_bits_antes, 4, global.izquierda)
+        tv_tecla(_tv_b, tv_bits_antes, 8, global.derecha)
+        if (_tv_modo == 1) tv_tecla(_tv_b, tv_bits_antes, 16, global.saltar)
+        else
+        {
+            // Touch here: central corto = tocar la pantalla (entrar); mantenido un segundo = saltar
+            if ((_tv_b & 16) && !(tv_bits_antes & 16)) tv_central_t = current_time
+            if ((_tv_b & 16) && !tv_central_salto && tv_central_t >= 0 && current_time - tv_central_t >= TV_MANTENER) { tv_central_salto = true; keyboard_key_press(global.saltar) }
+            if (!(_tv_b & 16) && (tv_bits_antes & 16))
+            {
+                if (tv_central_salto) keyboard_key_release(global.saltar)
+                else { tv_sel = instance_find(obj_title_oprime, 0); tv_sel_r = undefined; tv_pulsar() }   // tocar «Press Here»
+                tv_central_salto = false; tv_central_t = -1
+            }
+        }
+        // atrás: mantenido medio segundo = B (correr / lanzar); suelto antes = pausa (en niveles) o volver a editar
+        if ((_tv_b & 32) && !(tv_bits_antes & 32)) tv_atras_t = current_time
+        if ((_tv_b & 32) && !tv_atras_b && tv_atras_t >= 0 && (current_time - tv_atras_t >= TV_MANTENER || _tv_modo == 2)) { tv_atras_b = true; keyboard_key_press(global.lanzar_agarrar) }   // en Press Here atrás no hace nada más: B al momento
+        if (!(_tv_b & 32) && (tv_bits_antes & 32))
+        {
+            if (tv_atras_b) keyboard_key_release(global.lanzar_agarrar)
+            else if (_tv_modo == 1 && room == rm_editor) tv_boton_play()   // probando en el editor: volver a editar
+            else if (_tv_modo == 1) { keyboard_key_press(vk_return); tv_pausa_soltar = true }
+            tv_atras_b = false; tv_atras_t = -1
+        }
+    }
+    else
+    {
+        // web: atrás en los menús = Escape (volver)
+        if (IS_WEB && (_tv_b & 32) && !(tv_bits_antes & 32)) { keyboard_key_press(vk_escape); tv_esc_soltar = true }
+        var _q = tv_leer()
+        for (var _i = 1; _i <= string_length(_q); _i++)
+        {
+            var _ch = string_char_at(_q, _i)
+            if (_ch == "U") tv_mover(0, -1)
+            else if (_ch == "D") tv_mover(0, 1)
+            else if (_ch == "L") tv_mover(-1, 0)
+            else if (_ch == "R") tv_mover(1, 0)
+            else if (_ch == "C") tv_pulsar()
+        }
+        // mando de consola conectado: la cruceta y A también van de botón en botón
+        for (var _gp = 0; _gp < 12; _gp++)
+        {
+            if (!gamepad_is_connected(_gp)) continue
+            if (gamepad_button_check_pressed(_gp, gp_padu)) tv_mover(0, -1)
+            if (gamepad_button_check_pressed(_gp, gp_padd)) tv_mover(0, 1)
+            if (gamepad_button_check_pressed(_gp, gp_padl)) tv_mover(-1, 0)
+            if (gamepad_button_check_pressed(_gp, gp_padr)) tv_mover(1, 0)
+            if (gamepad_button_check_pressed(_gp, gp_face1)) tv_pulsar()
+        }
+    }
+    // el botón elegido se ve como con el ratón encima (su propio efecto)
+    var _tvh = (_tv_modo == 0 && tv_usado && instance_exists(tv_sel)) ? tv_sel : noone
+    if (_tvh != tv_hover)
+    {
+        if (instance_exists(tv_hover)) with (tv_hover) event_perform(ev_mouse, ev_mouse_leave)
+        if (instance_exists(_tvh)) with (_tvh) event_perform(ev_mouse, ev_mouse_enter)
+        tv_hover = _tvh
+    }
+    tv_bits_antes = _tv_b
+}
+if (global.red_abierta && !IS_WEB && apkRedVisible() == 0)
+{
+    // se ha cerrado la web del multijugador en red: vuelve la música del juego nativo
+    global.red_abierta = false
+    audio_resume_all()
+}
 if IS_WEB
 {
-    // Web dentro de la APK: después del logo, directo al multijugador en red
-    if (global.apk_red_ir && room != rm_logo && room != rm_course_world)
+    // Web dentro de la APK: directo al multijugador en red, sin esperar a la advertencia
+    if (global.apk_red_ir && room != rm_course_world)
     {
         global.apk_red_ir = false
+        alarm[4] = -1   // sin la intro (la alarma de la pantalla de advertencia)
         room_goto(rm_course_world)
+    }
+    if (global.apk_red)
+    {
+        var _vis = web_apk_visible()
+        if (_vis != global.apk_red_visible)
+        {
+            global.apk_red_visible = _vis
+            audio_master_gain(_vis ? 1 : 0)   // escondida, callada
+            if (_vis)
+            {
+                // al enseñarse: la sesión de ahora (puede haber iniciado sesión después de abrir la app)
+                var _apk = web_apk_datos()
+                if (_apk != "" && _apk != global.apk_red_datos) apk_red_aplicar(_apk)
+            }
+        }
+        // Fuera del multijugador en red (atrás, el menú principal...): se vuelve a la versión nativa
+        // y la web se queda lista otra vez en el multijugador en red
+        if (_vis && !global.apk_red_ir)
+        {
+            var _fuera = (room == rm_title || room == rm_intro)
+            if (room == rm_course_world && instance_exists(obj_online_mundo) && is_undefined(obj_online_mundo.fundido_pend)
+                && string_copy(obj_online_mundo.pantalla, 1, 3) != "red")
+            {
+                _fuera = true
+                obj_online_mundo.pantalla = "red"
+            }
+            if (_fuera)
+            {
+                web_apk_cerrar()
+                if (room != rm_course_world) global.apk_red_ir = true
+            }
+        }
     }
     mp_procesar()
     ed_paso()

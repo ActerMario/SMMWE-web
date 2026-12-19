@@ -3,6 +3,7 @@
 // objetos (depth 320), así la sombra solo cae sobre el fondo. No hacen sombra las decoraciones (obj_decoracion_parent), el
 // fondo ni la interfaz (en el editor, solo los recursos del nivel), ni lo invisible o lo que está fuera de la cámara.
 // 3D World jugando: por encima del relieve del suelo (obj_relieve_3dw, depth 250) y por debajo de lo demás
+if (global.tv_ligero) exit   // tele que no puede con ellas (ver obj_persistent)
 depth = relieve_3dw_on() ? 249 : 320
 var _cam = view_get_camera(0)
 var _vx = camera_get_view_x(_cam) - 32
@@ -16,6 +17,11 @@ with (all)
     // gestores (tienen un sprite de marcador que no se dibuja)
     var _vale = _ed ? (object_is_ancestor(object_index, obj_parent_resource) || object_index == obj_ground2 || object_index == obj_mario_editor) : (object_index != obj_levelmanager && object_index != obj_editormanager)
     if (object_is_ancestor(object_index, obj_decoracion_parent))
+        _vale = false
+    // Ni el cursor ni los efectos de los sonidos (el de la N64 y demás se dibujan sobre la pantalla)
+    if (object_index == obj_cursor || object_index == obj_efecto_sonido || object_is_ancestor(object_index, obj_efecto_sonido)
+        || object_index == obj_efecto_musica || object_is_ancestor(object_index, obj_efecto_musica) || object_index == obj_efecto_musica_bonus
+        || object_index == obj_effect_touch || object_index == obj_effect_link)
         _vale = false
     // Jugando, las decoraciones son obj_modelbgo sin ser suelo: tampoco. Y en 3D World con relieve el
     // suelo se dibuja desplazado: su sombra salía donde no está (rayas oscuras raras)

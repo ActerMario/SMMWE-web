@@ -6,6 +6,8 @@ if global.dsm = 0
 {
 	draw_sprite_ext(spr_NSMBU_coinhud, 0, (camera_get_view_x(view_get_camera(0)) + 13), (camera_get_view_y(view_get_camera(0)) + 10),0.5,0.5,0,c_white,1)
 	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 29), (camera_get_view_y(view_get_camera(0)) + 12), string_hash_to_newline(string_add_zeros(global.coins, 2)),0.5,0.5,0)
+	hud_base_monedas(52, 12, 0.5)
+	hud_llaves(29, 24, 0.5)
 }
 else
 {
@@ -16,6 +18,8 @@ else
     draw_sprite_ext(spr_NSMBU_cont_lives, global.liveleves, (camera_get_view_x(view_get_camera(0)) + 47), (camera_get_view_y(view_get_camera(0)) + 7.5), 0.5, 0.5, 0, c_white, 1)
     draw_sprite_ext(spr_NSMBU_coinhud, 0, (camera_get_view_x(view_get_camera(0)) + 13), (camera_get_view_y(view_get_camera(0)) + 22),0.5,0.5,0,c_white,1)
 	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + 29), (camera_get_view_y(view_get_camera(0)) + 25), string_hash_to_newline(string_add_zeros(global.coins, 2)),0.5,0.5,0)
+	hud_base_monedas(52, 25, 0.5)
+	hud_llaves(29, 37, 0.5)
 }
 if (global.condiciones == 1 && editor == 0){
 	if global.dsm = 0

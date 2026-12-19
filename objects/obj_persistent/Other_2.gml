@@ -99,23 +99,14 @@ if IS_WEB
     var _apk = web_apk_datos()
     if (_apk != "")
     {
-        try
-        {
-            var _d = json_parse(_apk)
-            global.apk_red = true
-            global.apk_red_ir = true
-            if (variable_struct_exists(_d, "idioma")) global.idioma = real(_d.idioma)
-            if (variable_struct_exists(_d, "jugador")) global.jugador = clamp(real(_d.jugador), 0, 3)
-            if (variable_struct_exists(_d, "token") && string(_d.token) != "")
-            {
-                global.online_token = string(_d.token)
-                global.online_user = string(_d.user)
-                online_apply_session()
-            }
-        }
-        catch (_e) { }
+        global.apk_red = true
+        global.apk_red_ir = true
+        apk_red_aplicar(_apk)
+        if (!web_apk_visible()) audio_master_gain(0)   // cargada escondida: callada hasta que se vea
     }
 }
+else if (os_type == os_android)
+    apkPrecargarRed(apk_red_json())   // la web del multijugador en red se carga ya, escondida
 alarm[5] = 1
 snd3dw_play(snd_coin, 0, false)
 alarm[4] = 260

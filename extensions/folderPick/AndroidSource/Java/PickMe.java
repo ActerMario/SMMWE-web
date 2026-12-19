@@ -59,8 +59,11 @@ import static android.content.Intent.ACTION_MEDIA_SCANNER_SCAN_FILE;
 import static android.net.Uri.fromFile;
 import android.net.Uri;
 import android.app.Activity;
+import android.view.InputDevice;
+import android.view.MotionEvent;
+import android.view.KeyEvent;
 
-public class PickMe extends Activity 
+public class PickMe extends ExtensionBase 
 {
 private static String msg;// Initialize the variables
 private static String state;
@@ -358,16 +361,138 @@ int Get_Permission = 20;
 	// Multijugador en red: abre la versión web integrada en la APK (WebRed, una WebView) con los
 	// datos de la sesión en JSON. Desde GML: apkAbrirRed(json)
 	// ---------------------------------------------------------------------------------------
+	// Carga la web escondida al abrir la app (apkPrecargarRed) y dice si está a la vista (apkRedVisible)
+	public double apkPrecargarRed(String datos)
+	{
+		try { WebCapa.precargar(RunnerActivity.CurrentActivity, datos); return 1; }
+		catch (Throwable e) { Log.i("yoyo", "WebCapa: " + e); return 0; }
+	}
+	// ¿Es una tele (Android TV)? Ahí no van los controles táctiles
+	public static boolean esTele()
+	{
+		try
+		{
+			Activity act = RunnerActivity.CurrentActivity;
+			android.app.UiModeManager ui = (android.app.UiModeManager) act.getSystemService(Context.UI_MODE_SERVICE);
+			if (ui != null && ui.getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION) return true;
+			PackageManager pm = act.getPackageManager();
+			return pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) || !pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
+		}
+		catch (Throwable e) { return false; }
+	}
+	public double apkEsTele() { return esTele() ? 1 : 0; }
+	public double apkRedVisible() { return WebCapa.estaVisible() ? 1 : 0; }
+
 	public double apkAbrirRed(String datos)
 	{
 		try
 		{
-			final Activity act = RunnerActivity.CurrentActivity;
-			Intent i = new Intent(act, WebRed.class);
-			i.putExtra("datos", datos);
-			act.startActivity(i);
+			// en la misma ventana (WebCapa): ya está cargada desde que se abrió la app
+			WebCapa.mostrar(RunnerActivity.CurrentActivity, datos);
 			return 1;
 		}
 		catch (Throwable e) { Log.i("yoyo", "WebRed: " + e); return 0; }
+	}
+
+	// ---------------------------------------------------------------------------------------
+	// Mando de la tele (Android TV): fuera de un nivel, las flechas y el botón central no van al
+	// juego; se guardan y GML las lee con tvLeer() para ir seleccionando botones, y pulsa el
+	// elegido con tvTocar(x, y) (un toque de pantalla en esos píxeles). Mientras se juega un
+	// nivel (GML llama a tvCursor(0)) las teclas van al juego como siempre, y Atrás hace de
+	// Enter (pausa).
+	// ---------------------------------------------------------------------------------------
+	private static volatile boolean tvModoMenu = true;
+	private static final StringBuilder tvCola = new StringBuilder();
+	private static final android.os.Handler tvHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+
+	public double tvCursor(double activo)
+	{
+		tvModoMenu = activo > 0.5;
+		if (!tvModoMenu) synchronized (tvCola) { tvCola.setLength(0); }
+		return 1;
+	}
+
+	// Pulsaciones pendientes: U D L R (flechas) y C (central / A / Enter), en orden
+	public String tvLeer()
+	{
+		synchronized (tvCola) { String r = tvCola.toString(); tvCola.setLength(0); return r; }
+	}
+
+	private static void tvToque(Activity act, int accion, long bajada, float x, float y)
+	{
+		MotionEvent ev = MotionEvent.obtain(bajada, android.os.SystemClock.uptimeMillis(), accion, x, y, 0);
+		ev.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+		try { act.dispatchTouchEvent(ev); } catch (Throwable e) { Log.i("yoyo", "tv toque: " + e); }
+		ev.recycle();
+	}
+
+	public double tvTocar(final double x, final double y)
+	{
+		final Activity act = RunnerActivity.CurrentActivity;
+		if (act == null) return 0;
+		tvHandler.post(new Runnable() { public void run() {
+			final long bajada = android.os.SystemClock.uptimeMillis();
+			tvToque(act, MotionEvent.ACTION_DOWN, bajada, (float) x, (float) y);
+			// soltar un par de frames después para que el juego vea la pulsación y la suelta
+			tvHandler.postDelayed(new Runnable() { public void run() {
+				tvToque(act, MotionEvent.ACTION_UP, bajada, (float) x, (float) y);
+			}}, 50);
+		}});
+		return 1;
+	}
+
+	// Teclas del mando que se mantienen pulsadas ahora: 1 arriba, 2 abajo, 4 izquierda, 8 derecha,
+	// 16 central, 32 atrás. GML lo lee cada paso con tvEstado() para mover a Mario en los niveles.
+	private static volatile int tvBits = 0;
+
+	public double tvEstado() { return tvBits; }
+
+	// Teclas pulsadas desde la última lectura (para no perder toques más cortos que un frame)
+	private static volatile int tvPuls = 0;
+	public double tvPulsados() { int r = tvPuls; tvPuls = 0; return r; }
+
+	// Toque por partes para el cursor del editor: 0 = bajar, 1 = mover, 2 = soltar
+	private static long tvBajadaEd = 0;
+	public double tvToqueEd(final double accion, final double x, final double y)
+	{
+		final Activity act = RunnerActivity.CurrentActivity;
+		if (act == null) return 0;
+		tvHandler.post(new Runnable() { public void run() {
+			int a = (accion < 0.5) ? MotionEvent.ACTION_DOWN : ((accion < 1.5) ? MotionEvent.ACTION_MOVE : MotionEvent.ACTION_UP);
+			if (a == MotionEvent.ACTION_DOWN) tvBajadaEd = android.os.SystemClock.uptimeMillis();
+			tvToque(act, a, tvBajadaEd, (float) x, (float) y);
+		}});
+		return 1;
+	}
+
+	@Override
+	public boolean dispatchKeyEvent(KeyEvent ev)
+	{
+		if (WebCapa.tecla(ev)) return true;   // con la web del multijugador en red a la vista, las teclas van a ella
+		int k = ev.getKeyCode();
+		boolean baja = ev.getAction() == KeyEvent.ACTION_DOWN;
+		boolean sube = ev.getAction() == KeyEvent.ACTION_UP;
+		char c = 0; int bit = 0;
+		if (k == KeyEvent.KEYCODE_DPAD_UP) { c = 'U'; bit = 1; }
+		else if (k == KeyEvent.KEYCODE_DPAD_DOWN) { c = 'D'; bit = 2; }
+		else if (k == KeyEvent.KEYCODE_DPAD_LEFT) { c = 'L'; bit = 4; }
+		else if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { c = 'R'; bit = 8; }
+		else if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER || k == KeyEvent.KEYCODE_BUTTON_A) { c = 'C'; bit = 16; }
+		else if (k == KeyEvent.KEYCODE_BACK) { bit = 32; }
+		if (bit == 0) return false;
+		// solo el mando de la tele / teclado; los mandos de consola siguen yendo por su camino
+		int src = ev.getSource();
+		if ((src & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD || (src & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)
+			return false;
+		// teclado de verdad conectado: fuera de los menús, sus teclas van tal cual al juego
+		InputDevice dev = ev.getDevice();
+		if (!tvModoMenu && dev != null && !dev.isVirtual() && dev.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC)
+			return false;
+		if (baja) { tvBits |= bit; if (ev.getRepeatCount() == 0) tvPuls |= bit; }
+		if (sube) tvBits &= ~bit;
+		if (bit == 32) return !tvModoMenu;   // atrás: en los menús, lo de siempre; jugando, lo lleva GML (pausa / B)
+		if (tvModoMenu && c != 0 && baja && (ev.getRepeatCount() == 0 || (c != 'C' && ev.getRepeatCount() % 3 == 0)))
+			synchronized (tvCola) { if (tvCola.length() < 16) tvCola.append(c); }
+		return true;
 	}
 }

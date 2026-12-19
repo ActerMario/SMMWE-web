@@ -71,8 +71,18 @@ for (var i = 0; i < array_length(_capas); i++)
 }
 
 dentro = function(_mx, _my, _x, _y, _w, _h) {
+    // Android TV: mientras se dibuja, cada zona que se comprueba con el ratón es un botón; se
+    // apunta para que el mando pueda ir saltando entre ellas (obj_persistent)
+    if (tv_grabando && _mx == tv_gmx && _my == tv_gmy) array_push(tv_zonas_nuevas, [_x, _y, _w, _h])
     return (_mx >= _x && _my >= _y && _mx < _x + _w && _my < _y + _h)
 }
+tv_grabando = false
+tv_gmx = 0
+tv_gmy = 0
+tv_zonas_nuevas = []
+tv_zonas = []        // zonas del último dibujado, en coordenadas de la sala: [x1, y1, x2, y2]
+tv_rueda = 0         // rueda simulada por el mando (para bajar en las listas)
+tv_rueda_pend = 0
 
 recortar = function(_s, _ancho) {
     _s = string(_s)
@@ -926,6 +936,7 @@ nm_estampados = [-1, 9, 8, 2, 10, 7, -2, -3, -4]   // -1 logo de Noentiendo, -2 
 nm_chapas = [9, 8, 10, 7, 5, 2]
 // Centro del dibujo de cada fotograma de spr_nm_icons (no todos están centrados en sus 10x9)
 nm_icon_cen = [[5, 4], [5, 4], [4.5, 4], [4.5, 4], [5, 4], [6, 4], [5, 4], [4.5, 4.5], [3.5, 4.5], [5, 4], [5, 4], [3.5, 4]]
+nm_surf_base = -1   // superficie de 32x32 donde se juntan las capas del personaje
 nm_surf = -1   // superficie para recortar los accesorios por el borde de la camiseta   // fotogramas de spr_nm_icons: corazón, estrella, corazón azul, meta, bandera, calavera
 #macro NM_N_ROPA 23
 // Límites de cada valor de nm_ropa y la ropa de siempre
@@ -1008,6 +1019,14 @@ nm_el_pos = function(_pj, _el, _ropa) {
 // con su esquina en (_x, _y)
 dibujar_pj_parte = function(_pj, _l, _t, _w, _h, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel, _ey = _e) {
     _pj = clamp(_pj, 0, 3)
+    // Las capas (personaje, piel y ropa) se juntan primero a tamaño real en una superficie de 32x32 y
+    // luego se escala todo de una vez: escaladas por separado no casaban en los bordes y asomaba el
+    // rojo del sprite de debajo
+    var _fx = _x, _fy = _y, _fe = _e, _fey = _ey, _fl = _l, _ft = _t, _fw = _w, _fh = _h
+    if (!surface_exists(nm_surf_base)) nm_surf_base = surface_create(32, 32)
+    surface_set_target(nm_surf_base)
+    draw_clear_alpha(c_black, 0)
+    _x = 0; _y = 0; _e = 1; _ey = 1; _l = 0; _t = 0; _w = 32; _h = 32
     var _spr = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
     draw_sprite_part_ext(_spr, 0, _l, _t, _w, _h, _x, _y, _e, _ey, c_white, 1)
     var _cpiel = nm_cols_piel[_piel]
@@ -1045,6 +1064,9 @@ dibujar_pj_parte = function(_pj, _l, _t, _w, _h, _x, _y, _e, _ropa = global.nm_r
         if (_peto > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_peto], 1)
     }
     else if (_pant > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_pant], 1)
+    surface_reset_target()
+    draw_surface_part_ext(nm_surf_base, _fl, _ft, _fw, _fh, _fx, _fy, _fe, _fey, c_white, 1)
+    _x = _fx; _y = _fy; _e = _fe; _ey = _fey; _l = _fl; _t = _ft; _w = _fw; _h = _fh
     // Lo de encima (logo y chapas) solo si se ve esa parte del personaje
     var _dentro = function(_px, _py, _l, _t, _w, _h) { return (_px >= _l && _px <= _l + _w && _py >= _t && _py <= _t + _h) }
     // Estampado en el pecho: el logo de Noentiendo o un dibujo
