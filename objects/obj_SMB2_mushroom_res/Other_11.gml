@@ -4,7 +4,11 @@ with (instance_create(x, y, obj_smoke))
     image_speed = 0.3
 }
 global.smb2mush = 0
-instance_create(x, (y), obj_mushroom_res)
+with (instance_create(x, (y), obj_mushroom_res))
+{
+    wings = other.wings
+    paracaidas = other.paracaidas
+}
 if instance_exists(obj_card_item)
 {
     with (obj_card_item)
@@ -16,4 +20,5 @@ if instance_exists(obj_card_item)
         }
     }
 }
+if (global.select_resource == obj_SMB2_mushroom_res) global.select_resource = obj_mushroom_res
 instance_destroy()

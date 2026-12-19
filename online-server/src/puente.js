@@ -180,10 +180,21 @@ export async function puenteRoute(request, url, path, base) {
 	}
 	if (path === "/api/logout" || path === "/api/me/character" || path === "/api/me/ping") return ok({ ok: true });
 	if (path === "/api/rankings") return ok({ entries: [] });
+	// Ficha del creador: el servidor 3.5.1 no tiene estos datos
+	if (path === "/api/me/outfit") return ok({ ok: false });
+	// Amigos y chat no existen en los servidores del 3.5.1
+	if (path === "/api/notifications") return ok({ items: [], unseen: 0, chat_unread: 0 });
+	if (path === "/api/friends") return ok({ friends: [], incoming: [], outgoing: [] });
+	if (path.startsWith("/api/friends/") || path.startsWith("/api/notifications/") || path === "/api/chat") return { status: 400, body: { error: "no_disponible" } };
+	if (path === "/api/profile" && url.searchParams.get("id")) return { status: 404, body: { error: "usuario_no_encontrado" } };
+	if (path === "/api/profile") return ok({ name: "", character: 0, uploaded: 0, maker_points: 0, plays: 0, cleared: 0, played: 0, maker_rank: 0, endless: [0, 0, 0, 0], endless_rank: [0, 0, 0, 0] });
+	if (path === "/api/me/name") return { status: 400, body: { error: "no_disponible" } };
 
 	// --- Listas de niveles ---
 	if (path === "/api/levels" && method === "GET") {
 		const q = url.searchParams;
+		// "Primeros en superarlo" no existe en los servidores del 3.5.1
+		if (q.get("first") === "1") return ok({ levels: [], total: 0, page: 0, pages: 1 });
 		const f = {};
 		const sort = q.get("sort");
 		if (sort === "promising") f.featured = "promising";

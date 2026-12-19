@@ -18,7 +18,11 @@ if (salir == 1)
             mario2 = obj_marioU
         else
             mario2 = obj_mario
-        with (instance_create(x, y, mario2))
+        var _nm = instance_create(x, y, mario2)
+        // multijugador: el Mario que sale sigue siendo el mismo jugador (si no, reaparecía en el inicio)
+        if (variable_instance_exists(id, "mj_j"))
+            tuberia_mj_nuevo(_nm)
+        with (_nm)
         {
             if (other.direction == 180)
                 direct = -1

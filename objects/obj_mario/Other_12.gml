@@ -130,8 +130,8 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 &&
             else
                 vspeed = -3.55
         }
-        else if (jump_loaded == 60)
-            vspeed = -3.6
+        else if (jump_loaded == 60)   // supersalto agachado de la seta SMB2 (el doble de alto)
+            vspeed = -4.1
         else if (round((hspeed / 2)) == 0)
             vspeed = -2.85
         else
@@ -144,8 +144,8 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 &&
         else
             vspeed = -4.55
     }
-    else if (jump_loaded == 60)
-        vspeed = -4.5
+    else if (jump_loaded == 60)   // supersalto agachado de la seta SMB2 (el doble de alto)
+        vspeed = -5.5
     else if (round((hspeed / 2)) == 0)
         vspeed = -3.95
     else

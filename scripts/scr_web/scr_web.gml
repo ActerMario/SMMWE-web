@@ -188,32 +188,41 @@ function thwomp_choca(_x1, _y1, _x2, _y2, _gate)
 // 1 abajo, 2 izquierda, 3 derecha, 4 arriba (los mismos valores que direct_t)
 function thwomp_dir_mario()
 {
+	thw_alinear = false
 	if (!instance_exists(obj_mario))
 		return 0
 	var _m = instance_nearest(x, y, obj_mario)
-	// En su columna: abajo o arriba
-	if (_m.x > (bbox_left - 24) && _m.x < (bbox_right + 24))
+	// Con el cuerpo de Mario (su caja), no con su y: la y de Mario está muy por encima de sus pies y
+	// a su lado parecía que estaba encima (el Thwomp se iba para arriba)
+	var _mx = (_m.bbox_left + _m.bbox_right) / 2
+	var _my = (_m.bbox_top + _m.bbox_bottom) / 2
+	var _cx = (bbox_left + bbox_right) / 2
+	// A su altura (se tocan en vertical): izquierda o derecha
+	if (_m.bbox_bottom > (bbox_top + 2) && _m.bbox_top < (bbox_bottom - 2))
 	{
-		if (_m.y > (bbox_bottom - 7))
-			return 1
-		if (_m.y < (bbox_top + 2) && _m.y > (bbox_top - 200))
-			return 4
-	}
-	// A su altura: izquierda o derecha
-	if (_m.y > (bbox_top - 40) && _m.y < (bbox_bottom - 7))
-	{
-		if (_m.x < (bbox_left + 4) && _m.x > (bbox_left - 176))
+		if (_mx < _cx && _mx > (bbox_left - 176))
 			return 2
-		if (_m.x > (bbox_right - 4) && _m.x < (bbox_right + 176))
+		if (_mx >= _cx && _mx < (bbox_right + 176))
 			return 3
 	}
-	// En diagonal (cerca): primero en vertical hasta su altura, luego irá hacia los lados
-	if (abs(_m.x - x) < 176)
+	// En su columna: abajo o arriba
+	if (_m.bbox_right > (bbox_left - 4) && _m.bbox_left < (bbox_right + 4))
 	{
-		if (_m.y > (bbox_bottom - 7) && _m.y < (bbox_bottom + 200))
+		if (_my > bbox_bottom && _my < (bbox_bottom + 200))
 			return 1
-		if (_m.y < (bbox_top - 40) && _m.y > (bbox_top - 200))
+		if (_my < bbox_top && _my > (bbox_top - 200))
 			return 4
+	}
+	// En diagonal (cerca): primero en vertical hasta su altura (ahí se para: thwomp_alinear) y luego
+	// va hacia los lados
+	if (abs(_mx - _cx) < 176)
+	{
+		thw_alinear = true
+		if (_my > bbox_bottom && _my < (bbox_bottom + 200))
+			return 1
+		if (_my < bbox_top && _my > (bbox_top - 200))
+			return 4
+		thw_alinear = false
 	}
 	return 0
 }
@@ -838,14 +847,20 @@ function base_dibujar()
 	if (fin > 0)
 	{
 		var _a = 1 - fin / 24
-		draw_sprite_ext(_spr, 0, fx, fy, 1, 1, 0, c_white, _a * 0.6)
+		draw_sprite_ext(_spr, base_subimagen(), fx, fy, 1, 1, 0, c_white, _a * 0.6)
 		draw_set_alpha(_a * 0.5)
 		draw_set_colour(c_white)
 		draw_rectangle(fx, fy, fx + 31, fy + 31, false)
 		draw_set_alpha(1)
 		exit
 	}
-	draw_sprite(_spr, 0, x, y)
+	draw_sprite(_spr, base_subimagen(), x, y)
+	// (la burbuja va en Draw End, base_dibujar_burbuja: encima de todo)
+}
+function base_dibujar_burbuja()
+{
+	if (fin > 0)
+		exit
 	if (tipo >= 0 && cantidad > 0)
 		base_burbuja(x, y, (tipo == 1), cantidad)
 }
@@ -862,4 +877,332 @@ function crece_dy()
 	if (!variable_instance_exists(id, "crece_centro"))
 		return 0
 	return (sprite_get_height(sprite_index) / 2 - sprite_get_yoffset(sprite_index)) * (1 - s_scaley)
+}
+
+// Multijugador: un Mario entra en una tubería (self = obj_tuberia). Guarda de qué jugador es para
+// el Mario que saldrá por el otro lado (si no, ese jugador se daba por muerto y volvía al inicio)
+function tuberia_mj_entra(_m, _warp)
+{
+	mj_sal = undefined
+	if (!global.mj_activo || !instance_exists(_m) || !variable_instance_exists(_m, "mj_j"))
+		exit
+	with (_m)
+	{
+		mj_cargar()
+		mj_guardar_en(id)
+		mj_pasar_a(_warp)
+	}
+	mj_sal = _warp
+	mj_sal_d = [_m.mj_j, _m.mj_powerup, _m.mj_yoshi, _m.mj_ef, _m.mj_jugador]
+}
+// (self = el obj_player_warp que sale) copia el jugador de _de (la tubería o el warp anterior)
+function tuberia_mj_sale(_de)
+{
+	if (!global.mj_activo)
+		exit
+	if (variable_instance_exists(_de, "mj_j"))
+	{
+		mj_j = _de.mj_j; mj_powerup = _de.mj_powerup; mj_yoshi = _de.mj_yoshi; mj_ef = _de.mj_ef; mj_jugador = _de.mj_jugador
+	}
+	else if (variable_instance_exists(_de, "mj_sal_d") && is_array(_de.mj_sal_d))
+	{
+		var _d = _de.mj_sal_d
+		mj_j = _d[0]; mj_powerup = _d[1]; mj_yoshi = _d[2]; mj_ef = _d[3]; mj_jugador = _d[4]
+	}
+}
+// (self = obj_player_warp) el Mario _nm que sale de la tubería pasa a ser este jugador
+function tuberia_mj_nuevo(_nm)
+{
+	if (instance_exists(global.mj_dueno) && mj_es_mario(global.mj_dueno.object_index) && variable_instance_exists(global.mj_dueno, "mj_j"))
+		mj_guardar_en(global.mj_dueno)
+	mj_pasar_a(_nm)
+	global.mj_dueno = noone
+	with (_nm)
+		mj_cargar()
+}
+
+// Fotograma de spr_base_vacia / spr_coinbase / spr_keybase: los mismos que la caja gris de OpenWE
+// (spr_pipebase, obj_pipebase): 0 SMB (y SMB2), 1-4 SMB3 según el fondo, 5 SMW, 6 NSMBU
+function base_subimagen()
+{
+	switch global.apariencia
+	{
+		case 1:
+			var _n = (global.modo_noche == 1)
+			switch global.bg_level
+			{
+				case "underground": case "ghost": return 2;
+				case "castle": return 3;
+				case "mountain": return _n ? 3 : 1;
+				case "snow": return _n ? 4 : 1;
+			}
+			return _n ? 2 : 1;
+		case 2: return 5;
+		case 3: return 6;
+	}
+	return 0;
+}
+
+// Burbuja de una base en el editor (self = obj_base_res, obj_coinbase_res u obj_keybase_res)
+function base_burbuja_editor()
+{
+	if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0))
+		exit
+	if (object_index != obj_base_res && drag == 0)
+		base_burbuja(x_draw, y_draw, (object_index == obj_keybase_res), progresivo)
+}
+// Las burbujas de las bases encima de todos los objetos pero debajo de la mano (obj_cursor, Draw)
+function burbujas_bajo_cursor()
+{
+	// Con un menú abierto (círculo de objetos, menú, ajustes, Guardabot, ventanas) el nivel queda
+	// detrás: las burbujas también (los menús van a la misma profundidad que los objetos)
+	if (instance_exists(obj_panel_circle) || instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel)
+		|| instance_exists(obj_ventana_verificar) || instance_exists(obj_gb_level))
+		exit
+	with (obj_base_res) base_burbuja_editor()
+	with (obj_base) base_dibujar_burbuja()
+}
+
+// Thwomp rojo que va en vertical porque Mario está en diagonal: al quedar a su altura se para ahí
+// (se queda pegado, como al chocar) y ataca hacia el lado de Mario. Devuelve la dirección nueva o -1
+function thwomp_alinear(_d)
+{
+	if (!variable_instance_exists(id, "thw_alinear") || !thw_alinear || ready != 1 || (_d != 1 && _d != 4) || !instance_exists(obj_mario))
+		return -1
+	var _m = instance_nearest(x, y, obj_mario)
+	if (_m.bbox_bottom <= (bbox_top + 6) || _m.bbox_top >= (bbox_bottom - 6))
+		return -1
+	vspeed = 0
+	hspeed = 0
+	gravity = 0
+	ready = 0
+	xstart = x
+	ystart = y
+	return thwomp_dir_mario()
+}
+
+// ---------- Tu personaje del creador al jugar (sh_skin) ----------
+// global.skin_jugar: 1 = al jugar se usan los colores de tu ropa y tu piel. Se guarda en un archivo
+#macro SKIN_JUGAR_FILE "nm_skin_jugar.dat"
+function skin_cargar()
+{
+	if (!variable_global_exists("skin_jugar"))
+	{
+		global.skin_jugar = 0
+		if file_exists(working_directory + SKIN_JUGAR_FILE)
+		{
+			var _ft = file_text_open_read(working_directory + SKIN_JUGAR_FILE)
+			global.skin_jugar = (string_trim(file_text_read_string(_ft)) == "1") ? 1 : 0
+			file_text_close(_ft)
+		}
+	}
+	// La ropa (si todavía no se ha abierto el modo online): los valores del archivo del creador
+	if (!variable_global_exists("nm_ropa"))
+	{
+		global.nm_ropa = [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 4, 4, 4, 4]
+		global.nm_piel = 0
+		if file_exists(working_directory + "nm_ropa.dat")
+		{
+			var _ft = file_text_open_read(working_directory + "nm_ropa.dat")
+			var _p = string_split(file_text_read_string(_ft), ",")
+			file_text_close(_ft)
+			if (array_length(_p) >= 20)
+			{
+				try
+				{
+					for (var _i = 0; _i < 19; _i++) global.nm_ropa[_i] = real(_p[_i])
+					global.nm_piel = clamp(real(_p[19]), 0, 4)
+					for (var _i = 20; _i < min(array_length(_p), 24); _i++) global.nm_ropa[_i - 1] = real(_p[_i])
+				}
+				catch (_e) { global.nm_piel = 0 }
+			}
+		}
+	}
+}
+function skin_guardar()
+{
+	var _ft = file_text_open_write(working_directory + SKIN_JUGAR_FILE)
+	file_text_write_string(_ft, string(global.skin_jugar))
+	file_text_close(_ft)
+}
+function skin_color(_v)
+{
+	var _cols = [c_white, make_colour_rgb(228, 24, 24), make_colour_rgb(40, 170, 60), make_colour_rgb(40, 100, 230), make_colour_rgb(250, 200, 0),
+		make_colour_rgb(250, 120, 20), make_colour_rgb(250, 110, 180), make_colour_rgb(140, 60, 200), make_colour_rgb(40, 40, 48),
+		make_colour_rgb(245, 245, 245), make_colour_rgb(140, 140, 150), make_colour_rgb(130, 80, 40), make_colour_rgb(110, 200, 250)]
+	return _cols[clamp(_v, 0, 12)]
+}
+function skin_uniforme(_nombre, _col, _activo)
+{
+	shader_set_uniform_f(shader_get_uniform(sh_skin, _nombre), colour_get_red(_col) / 255, colour_get_green(_col) / 255, colour_get_blue(_col) / 255, _activo ? 1 : 0)
+}
+// Pone el shader para dibujar el sprite _spr del jugador (si es uno de los marcados por
+// tools/skin_marcar.py: cada píxel lleva qué prenda es). Devuelve true si lo ha puesto (luego hay que
+// llamar a shader_reset)
+function skin_poner(_spr, _img = 0, _ropa = true)
+{
+	skin_cargar()
+	if (!shader_is_compiled(sh_skin)) return false
+	if (!variable_global_exists("skin_marcados"))
+	{
+		// 1: Mario o Luigi; 2: Toad o Toadette
+		global.skin_marcados = ds_map_create()
+		var _l = skin_lista()
+		for (var _i = 0; _i < array_length(_l); _i++)
+		{
+			var _s = asset_get_index(_l[_i])
+			if (_s >= 0) ds_map_add(global.skin_marcados, _s, (string_pos("toad", _l[_i]) > 0) ? 2 : 1)
+		}
+	}
+	if (!ds_map_exists(global.skin_marcados, _spr)) return false
+	// En el tema glitch, Mario y Luigi van sin gorra
+	var _sin_gorra = glitch_activo() && ds_map_find_value(global.skin_marcados, _spr) == 1
+	_ropa = _ropa && global.skin_jugar == 1
+	if (!_ropa && !_sin_gorra) return false
+	shader_set(sh_skin)
+	if (_ropa)
+	{
+		var _r = global.nm_ropa
+		var _pieles = [make_colour_rgb(255, 183, 98), make_colour_rgb(255, 214, 170), make_colour_rgb(232, 160, 100), make_colour_rgb(176, 112, 64), make_colour_rgb(112, 68, 38)]
+		var _cpiel = _pieles[global.nm_piel]
+		skin_uniforme("u_gorra", skin_color(_r[0]), _r[0] > 0 && _r[0] < 13)
+		var _cami = _cpiel
+		if (_r[1] != 13) _cami = skin_color(_r[1])
+		skin_uniforme("u_cami", _cami, _r[1] > 0)
+		// Sin peto: del color de la camiseta (si se ha cambiado)
+		if (_r[2] == 13) skin_uniforme("u_peto", _cami, _r[1] > 0)
+		else skin_uniforme("u_peto", skin_color(_r[2]), _r[2] > 0)
+		skin_uniforme("u_zapa", skin_color(_r[4]), _r[4] > 0 && _r[4] < 13)
+		skin_uniforme("u_piel", _cpiel, global.nm_piel > 0)
+		skin_uniforme("u_pant", skin_color(_r[3]), _r[3] > 0 && _r[3] < 13)
+	}
+	else
+	{
+		var _no = ["u_gorra", "u_cami", "u_peto", "u_zapa", "u_piel", "u_pant"]
+		for (var _i = 0; _i < 6; _i++) skin_uniforme(_no[_i], c_white, false)
+	}
+	shader_set_uniform_f(shader_get_uniform(sh_skin, "u_sin_gorra"), _sin_gorra ? 1 : 0)
+	skin_uniforme("u_pelo", make_colour_rgb(110, 60, 24), true)
+	var _tex = sprite_get_texture(_spr, _img)
+	shader_set_uniform_f(shader_get_uniform(sh_skin, "u_tx"), texture_get_texel_width(_tex), texture_get_texel_height(_tex))
+	return true
+}
+
+// draw_sprite_ext del jugador con su ropa del creador (si está activado y el sprite está marcado)
+function skin_dibujar(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
+{
+	// En multijugador solo el jugador 1 lleva su ropa (los demás, la de siempre)
+	var _otro = (variable_global_exists("mj_activo") && global.mj_activo && variable_instance_exists(id, "mj_j") && mj_j != 0)
+	var _sk = skin_poner(_spr, _img, !_otro)
+	draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
+	if _sk
+		shader_reset()
+}
+
+// ---- Tema glitch ----
+// Por dentro el nivel es de cielo ("sky", así funciona todo igual; sus gráficos se cambian por los glitch)
+// con global.glitch = 1. En el archivo se guarda como "glitch": la 3.5.1 y las versiones viejas, que no
+// lo conocen, lo abren como suelo.
+function es_glitch()
+{
+	return variable_global_exists("glitch") && global.glitch == 1 && global.bg_level == "sky"
+}
+function entorno_guardar()
+{
+	if (es_glitch()) return "glitch"
+	return global.bg_level
+}
+function entorno_cargar(_e)
+{
+	global.glitch = 0
+	if (_e == "glitch")
+	{
+		global.glitch = 1
+		return "sky"
+	}
+	return _e
+}
+
+// El tema glitch solo cambia las cosas dentro de un nivel (en el editor o jugando), no en los menús
+function glitch_activo()
+{
+	return es_glitch() && instance_exists(obj_levelmanager)
+}
+
+// Cambia cada sprite de nivel por su versión glitch (sgl_<nombre>, de tools/glitch_sprites.py) al entrar
+// en un nivel glitch, y lo deja como estaba al salir. Como estilo_3dw_sync: sprite_assign solo copia
+// referencias; el contenido de antes (normal o de 3D World) se guarda en un sprite diminuto duplicado
+function glitch_sync()
+{
+	if (!variable_global_exists("gl_activo"))
+	{
+		global.gl_activo = false
+		global.gl_copias = []
+	}
+	var _quiero = glitch_activo()
+	if (_quiero == global.gl_activo) exit
+	if (!_quiero)
+	{
+		glitch_quitar()
+		exit
+	}
+	var _l = glitch_lista()
+	var _n = array_length(_l)
+	// (-1: sin copia; si no, al rellenar el hueco GML pondría 0, que es un sprite de verdad)
+	if (array_length(global.gl_copias) < _n) global.gl_copias = array_create(_n, -1)
+	var _3dw = variable_global_exists("e3dw_activo") && global.e3dw_activo
+	for (var i = 0; i < _n; i++)
+	{
+		var _s = asset_get_index(_l[i])
+		if (_s < 0) continue
+		var _g = -1
+		if (_3dw) _g = asset_get_index("sgl_s3dw_" + _l[i])
+		if (_g < 0) _g = asset_get_index("sgl_" + _l[i])
+		if (_g < 0) continue
+		if (global.gl_copias[i] < 0)
+			global.gl_copias[i] = sprite_duplicate(spr_firemaker)
+		sprite_assign(global.gl_copias[i], _s)
+		sprite_assign(_s, _g)
+	}
+	global.gl_activo = true
+}
+
+function glitch_quitar()
+{
+	if (!variable_global_exists("gl_activo") || !global.gl_activo) exit
+	var _l = glitch_lista()
+	var _n = min(array_length(_l), array_length(global.gl_copias))
+	for (var i = 0; i < _n; i++)
+	{
+		var _s = asset_get_index(_l[i])
+		if (_s >= 0 && global.gl_copias[i] >= 0)
+			sprite_assign(_s, global.gl_copias[i])
+	}
+	global.gl_activo = false
+}
+
+// Prefijo de los fondos glitch de cada estilo ("" es el de SMW): bg_glitch_<prefijo><capa>
+function glitch_estilo()
+{
+	if (global.apariencia == 0 || global.apariencia == 4) return "smb1_"
+	if (global.apariencia == 1) return "smb3_"
+	if (global.apariencia == 3)
+	{
+		if (variable_global_exists("estilo_3dw") && global.estilo_3dw == 1) return "3dw_"
+		return "nsmbu_"
+	}
+	return ""
+}
+
+// Música del tema glitch de cada estilo: la de Cielo a 0,6 de velocidad (tools/musica_glitch.py); la de
+// SMW es la que trajo el usuario
+function glitch_musica(_editor)
+{
+	var _e = glitch_estilo()   // "smb1_", "smb3_", "nsmbu_", "3dw_" o "" (SMW)
+	var _n = "snd_music_glitch"
+	if (_e != "") _n += "_" + string_copy(_e, 1, string_length(_e) - 1)
+	if (_editor) _n += "_editor"
+	var _s = asset_get_index(_n)
+	if (_s < 0) _s = snd_music_glitch
+	return _s
 }

@@ -10,6 +10,8 @@
 // El juego va por "lockstep": cada navegador simula el nivel entero y solo se mandan los botones
 // de cada fotograma. El servidor no simula nada.
 
+import { idsAmigosDe } from "./amigos.js";
+
 const LETRAS = "BCDFGHJKLMNPQRSTVWXZ"; // sin vocales para no formar palabras
 const MAX_JUGADORES = 4;
 const MAX_NOMBRE = 16;
@@ -74,6 +76,7 @@ export class Salas {
 			t: "sala",
 			codigo: sala.codigo,
 			publica: sala.publica,
+			amigos: sala.amigos,
 			rapida: sala.rapida,
 			modo: sala.modo,
 			host: sala.host,
@@ -87,10 +90,11 @@ export class Salas {
 		sala.jugadores.forEach((j, slot) => { if (j) this.enviar(j, { ...base, yo: slot }); });
 	}
 
-	crearSala(yo, publica, modo, rapida) {
+	crearSala(yo, publica, modo, rapida, soloAmigos = false) {
 		const sala = {
 			codigo: this.nuevoCodigo(),
 			publica: !!publica,
+			amigos: !publica && !!soloAmigos,   // "solo amigos": la ven en la lista los amigos del anfitrión
 			rapida: !!rapida,
 			modo: leerModo(modo),
 			host: 0,
@@ -151,11 +155,31 @@ export class Salas {
 		if (!token || !this.env.DB) return;
 		try {
 			const row = await this.env.DB.prepare(
-				"SELECT u.username, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+				"SELECT u.id, u.username, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
 			).bind(String(token)).first();
-			if (row && !row.banned) { yo.nombre = limpiar(row.username, MAX_NOMBRE); yo.cuenta = true; }
+			if (row && !row.banned) { yo.nombre = limpiar(row.username, MAX_NOMBRE); yo.cuenta = true; yo.uid = Number(row.id) | 0; }
 		} catch { }
 		if (yo.sala) this.avisarSala(yo.sala);
+	}
+
+	// Lista de salas: las públicas y las "solo amigos" de tus amigos (estas primero)
+	async listaSalas(yo) {
+		let amigos = new Set();
+		if (yo.uid && this.env.DB) { try { amigos = await idsAmigosDe(this.env, yo.uid); } catch { } }
+		const salas = [...this.salas.values()]
+			.filter((s) => (s.estado === "espera" || s.estado === "editando") && s.jugadores.some((j) => j === null))
+			.filter((s) => s.publica || (s.amigos && amigos.has(s.jugadores[s.host]?.uid)))
+			.sort((a, b) => (b.amigos ? 1 : 0) - (a.amigos ? 1 : 0))
+			.slice(0, 30)
+			.map((s) => ({
+				codigo: s.codigo,
+				modo: s.modo,
+				amigos: !!s.amigos,
+				host: s.jugadores[s.host]?.nombre ?? "",
+				n: s.jugadores.filter(Boolean).length,
+				max: MAX_JUGADORES,
+			}));
+		this.enviar(yo, { t: "lista", salas });
 	}
 
 	mensaje(yo, m) {
@@ -187,7 +211,7 @@ export class Salas {
 				if (sala) this.avisarSala(sala);
 				return;
 			case "crear":
-				this.crearSala(yo, m.publica, m.modo, false);
+				this.crearSala(yo, m.publica, m.modo, false, m.amigos);
 				return;
 			case "unir": {
 				const s = this.salas.get(limpiar(m.codigo, 4).toUpperCase());
@@ -195,20 +219,9 @@ export class Salas {
 				this.entrar(yo, s);
 				return;
 			}
-			case "lista": {
-				const salas = [...this.salas.values()]
-					.filter((s) => s.publica && (s.estado === "espera" || s.estado === "editando") && s.jugadores.some((j) => j === null))
-					.slice(0, 30)
-					.map((s) => ({
-						codigo: s.codigo,
-						modo: s.modo,
-						host: s.jugadores[s.host]?.nombre ?? "",
-						n: s.jugadores.filter(Boolean).length,
-						max: MAX_JUGADORES,
-					}));
-				this.enviar(yo, { t: "lista", salas });
+			case "lista":
+				this.listaSalas(yo);
 				return;
-			}
 			case "rapida": {
 				const modo = m.modo === "comp" ? "comp" : "coop";
 				const libre = [...this.salas.values()].find((s) => s.rapida && s.modo === modo && s.estado === "espera"
@@ -224,6 +237,8 @@ export class Salas {
 			case "ajustes":
 				if (!sala || sala.jugadores[sala.host] !== yo || sala.estado !== "espera") return;
 				if (m.publica !== undefined) sala.publica = !!m.publica;
+				if (m.amigos !== undefined) sala.amigos = !sala.publica && !!m.amigos;
+				else if (sala.publica) sala.amigos = false;
 				if (m.modo !== undefined) sala.modo = leerModo(m.modo);
 				this.avisarSala(sala);
 				return;

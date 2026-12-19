@@ -7,8 +7,11 @@ if (devs == 1)
 else
 {
     event_user(0)
-    with (instance_create(w_posx, w_posy, obj_curtainin))
-        fallow = 1
+    if (!global.mj_activo)
+    {
+        with (instance_create(w_posx, w_posy, obj_curtainin))
+            fallow = 1
+    }
     if instance_exists(obj_autoscroll)
     {
         with (obj_autoscroll)
@@ -65,6 +68,7 @@ else
         salir = 1
         holding = other.holding
         myitem = global.warp_item
+        tuberia_mj_sale(other)
     }
     instance_destroy()
     with (obj_levelmanager)
@@ -72,7 +76,10 @@ else
         barrier = 1
         alarm[6] = 2
     }
-    with (obj_persistent)
-        event_user(0)
+    if (!global.mj_activo)
+    {
+        with (obj_persistent)
+            event_user(0)
+    }
 }
 

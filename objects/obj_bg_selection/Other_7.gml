@@ -106,6 +106,17 @@ if (sprite_index == spr_panel_entorno_anim)
         x_pos = 170
         y_pos = 154
     }
-    instance_create((camera_get_view_x(view_get_camera(0)) + 178), (camera_get_view_y(view_get_camera(0)) + 76), obj_night_change)
+    // Glitch: por dentro es cielo (ver es_glitch)
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 170), (camera_get_view_y(view_get_camera(0)) + 82), obj_bg1))
+    {
+        bg_s = "sky"
+        es_glitch_card = 1
+        image_index = 14
+        subimage = image_index
+        x_pos = 170
+        y_pos = 82
+    }
+    // (más arriba que en la 3.5.1 para dejar sitio a la tarjeta glitch)
+    instance_create((camera_get_view_x(view_get_camera(0)) + 178), (camera_get_view_y(view_get_camera(0)) + 58), obj_night_change)
 }
 

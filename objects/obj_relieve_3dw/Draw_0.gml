@@ -17,6 +17,15 @@ if (!global.rel_juego)
 }
 else
 {
+	// Decoraciones encima del suelo (menos la valla / el arco): en la parte de atrás del relieve,
+	// por detrás de él y de Mario
+	with (obj_modelbgo) if (!relieve_3dw_es_suelo() && !variable_instance_exists(id, "dec_frente") && visible && bbox_right > _x1 && bbox_left < _x2 && bbox_bottom > _y1 && bbox_top < _y2)
+	{
+		if (image_xscale == 1 && image_yscale == 1 && image_angle == 0)
+			relieve_3dw_pinta(sprite_index, image_index, x, y, 0.5, image_blend, image_alpha)
+		else
+			draw_self()
+	}
 	with (obj_lava_water) if (variable_instance_exists(id, "num_tile_ancho")) relieve_3dw_lava(_x1, _x2)
 	// De abajo arriba: el relieve de una pieza sube hacia el fondo, y el de las de arriba tiene que
 	// tapar el de las de debajo (si no, los bordes de los lados de abajo salían como rayas en el suelo)
@@ -32,12 +41,4 @@ else
 	with (obj_anti_pblock) relieve_3dw_bloque(_x1, _y1, _x2, _y2)
 	with (obj_block_ice) relieve_3dw_bloque(_x1, _y1, _x2, _y2)
 	with (obj_block_rock) relieve_3dw_bloque(_x1, _y1, _x2, _y2)
-	// Decoraciones encima del suelo: delante del relieve y adelantadas como el frente del suelo
-	with (obj_modelbgo) if (!relieve_3dw_es_suelo() && visible && bbox_right > _x1 && bbox_left < _x2 && bbox_bottom > _y1 && bbox_top < _y2)
-	{
-		if (image_xscale == 1 && image_yscale == 1 && image_angle == 0)
-			relieve_3dw_pinta(sprite_index, image_index, x, y, -0.5, image_blend, image_alpha)
-		else
-			draw_self()
-	}
 }

@@ -3,6 +3,7 @@ import { isCompatPath, compatRoute } from "./compat.js";
 import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
 import { tieneBloqueo, leerBloqueos } from "./bloqueos.js";
 import { Salas } from "./salas.js";
+import { crearAmigos } from "./amigos.js";
 export { Salas };
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
@@ -73,6 +74,37 @@ function newLevelCode() {
 	const r = crypto.getRandomValues(new Uint8Array(9));
 	const c = [...r].map((n) => CODE_ALPHABET[n % CODE_ALPHABET.length]).join("");
 	return `${c.slice(0, 3)}-${c.slice(3, 6)}-${c.slice(6, 9)}`;
+}
+
+// ID de jugador (como el de los niveles: XXX-XXX-XXX): sale de su número de usuario, desordenado para
+// que no se vea seguido, con una letra de comprobación al final
+const MK_N = 30n ** 8n, MK_A = 2654435761n, MK_B = 123456789012n;
+function makerCode(uid) {
+	let n = (BigInt(uid) * MK_A + MK_B) % MK_N, c = "";
+	for (let i = 0; i < 8; i++) { c = CODE_ALPHABET[Number(n % 30n)] + c; n /= 30n; }
+	let k = 0;
+	for (const ch of c) k = (k * 7 + CODE_ALPHABET.indexOf(ch) + 3) % 30;
+	c += CODE_ALPHABET[k];
+	return `${c.slice(0, 3)}-${c.slice(3, 6)}-${c.slice(6, 9)}`;
+}
+function makerIdFromCode(code) {
+	const c = String(code ?? "").toUpperCase().replace(/-/g, "");
+	if (!/^[0-9BCDFGHJKLMNPQRSTVWXY]{9}$/.test(c)) return 0;
+	let n = 0n, k = 0;
+	for (let i = 0; i < 8; i++) { const d = CODE_ALPHABET.indexOf(c[i]); n = n * 30n + BigInt(d); k = (k * 7 + d + 3) % 30; }
+	if (CODE_ALPHABET[k] !== c[8]) return 0;
+	// inverso de MK_A módulo MK_N
+	let [a, m, x0, x1] = [MK_A, MK_N, 0n, 1n];
+	while (a > 1n) { const q = a / m; [a, m] = [m, a % m]; [x0, x1] = [x1 - q * x0, x0]; }
+	const inv = ((x1 % MK_N) + MK_N) % MK_N;
+	const uid = (((n - MK_B) % MK_N + MK_N) % MK_N) * inv % MK_N;
+	return uid > 0n && uid < 1000000000n ? Number(uid) : 0;
+}
+
+// Amigos, notificaciones y chat: se crea al primer uso (necesita funciones de este archivo)
+let AMIGOS = null;
+function amigos() {
+	return AMIGOS ??= crearAmigos({ HttpError, json, readJson, cleanText, now, currentUser, makerIdFromCode });
 }
 
 function cleanText(value, max) {
@@ -223,7 +255,7 @@ async function logout(request, env) {
 // --- Niveles ---
 
 const LEVEL_COLUMNS =
-	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.promising, l.created_at, u.username AS author";
+	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.promising, l.created_at, u.username AS author, u.character AS author_character, u.outfit AS author_outfit";
 
 const SORTS = {
 	recent: "l.created_at DESC",
@@ -282,8 +314,16 @@ async function listLevels(request, url, env) {
 	const pop = url.searchParams.get("popularity");
 	// Pestaña de la estrella: niveles que ha jugado el usuario, el último jugado primero
 	let playedSort = "";
+	// "of": las listas de la ficha de otro jugador (jugados, me gusta, primeros en superarlo)
+	const deOtro = cleanText(url.searchParams.get("of") || "", 20);
+	const usuarioLista = async () => {
+		if (!deOtro) return currentUser(request, env);
+		const o = await env.DB.prepare("SELECT id FROM users WHERE username = ?").bind(deOtro).first();
+		if (!o) throw new HttpError(404, "usuario_no_encontrado");
+		return o;
+	};
 	if (url.searchParams.get("played") === "1") {
-		const user = await currentUser(request, env);
+		const user = await usuarioLista();
 		const uid = Number(user.id) | 0;
 		where.push(`l.code IN (SELECT code FROM level_players WHERE user_id = ${uid})`);
 		playedSort = `(SELECT p.created_at FROM level_players p WHERE p.code = l.code AND p.user_id = ${uid}) DESC`;
@@ -301,12 +341,15 @@ async function listLevels(request, url, env) {
 	const prom = url.searchParams.get("promising");
 	if (prom === "1" || prom === "0") where.push(`l.promising = ${prom === "1" ? 1 : 0}`);
 	// Filtros "Historial" (superados / jugados sin superar) y "Reacción" (¡Genial! / ¡Así no!): necesitan sesión
-	const hist = url.searchParams.get("cleared"), reac = url.searchParams.get("reaction");
-	if (hist === "1" || hist === "0" || reac === "1" || reac === "-1") {
-		const user = await currentUser(request, env);
+	const hist = url.searchParams.get("cleared"), reac = url.searchParams.get("reaction"), prim = url.searchParams.get("first");
+	if (hist === "1" || hist === "0" || reac === "1" || reac === "-1" || prim === "1") {
+		// (el historial es siempre el tuyo)
+		const user = (deOtro && hist !== "1" && hist !== "0") ? await usuarioLista() : await currentUser(request, env);
 		const uid = Number(user.id) | 0;
 		if (hist === "1") where.push(`l.code IN (SELECT code FROM level_clears WHERE user_id = ${uid})`);
 		if (hist === "0") where.push(`l.code IN (SELECT code FROM level_players WHERE user_id = ${uid}) AND l.code NOT IN (SELECT code FROM level_clears WHERE user_id = ${uid})`);
+		// Primeros en superarlo: el primero que lo superó sin contar a su creador (y no niveles tuyos)
+		if (prim === "1") where.push(`l.user_id != ${uid} AND (SELECT c.user_id FROM level_clears c WHERE c.code = l.code AND c.user_id != l.user_id ORDER BY c.created_at, c.rowid LIMIT 1) = ${uid}`);
 		if (reac === "1" || reac === "-1") where.push(`l.code IN (SELECT code FROM level_votes WHERE user_id = ${uid} AND vote = ${reac === "1" ? 1 : -1})`);
 	}
 	const sort = playedSort ? playedSort : pop === "most" ? "l.plays DESC, l.created_at DESC"
@@ -418,6 +461,7 @@ async function publishLevel(request, env) {
 				toInt(body.style, 0), toInt(body.theme, 0), toInt(body.tag1, -1), toInt(body.tag2, -1),
 				data, now(), Math.max(-1, Math.min(4, toInt(body.lang, -1)))
 			).run();
+			await amigos().avisarNivelNuevo(env, user.id, code);   // aviso a tus amigos
 			return json({ code }, 201);
 		} catch (e) {
 			if (!String(e).includes("UNIQUE")) throw e;
@@ -452,8 +496,10 @@ async function clearLevel(request, code, env) {
 	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
 	const res = await env.DB.prepare("INSERT OR IGNORE INTO level_clears (code, user_id, created_at) VALUES (?, ?, ?)")
 		.bind(code, user.id, now()).run();
-	if (res.meta && res.meta.changes > 0)
+	if (res.meta && res.meta.changes > 0) {
 		await env.DB.prepare("UPDATE levels SET clears = clears + 1 WHERE code = ?").bind(code).run();
+		await amigos().avisarSuperado(env, user.id, code);   // aviso al creador si sois amigos
+	}
 	// "1st Clear!": tu superación acaba de entrar y es la única que hay
 	let first = false;
 	if (res.meta && res.meta.changes > 0)
@@ -536,14 +582,83 @@ async function rankings(url, env) {
 	if (type === "endless") {
 		const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
 		const { results } = await env.DB.prepare(
-			"SELECT u.username AS name, e.best AS record FROM endless_records e JOIN users u ON u.id = e.user_id WHERE e.stars = ? AND e.best > 0 ORDER BY e.best DESC, e.created_at ASC LIMIT 50"
+			"SELECT u.username AS name, u.character AS character, u.outfit AS outfit, e.best AS record FROM endless_records e JOIN users u ON u.id = e.user_id WHERE e.stars = ? AND e.best > 0 ORDER BY e.best DESC, e.created_at ASC LIMIT 50"
 		).bind(stars).all();
 		return json({ entries: results });
 	}
 	const { results } = await env.DB.prepare(
-		"SELECT u.username AS name, SUM(l.likes) AS record FROM levels l JOIN users u ON u.id = l.user_id GROUP BY u.id HAVING record > 0 ORDER BY record DESC, MIN(l.created_at) ASC LIMIT 50"
+		"SELECT u.username AS name, u.character AS character, u.outfit AS outfit, SUM(l.likes) AS record FROM levels l JOIN users u ON u.id = l.user_id GROUP BY u.id HAVING record > 0 ORDER BY record DESC, MIN(l.created_at) ASC LIMIT 50"
 	).all();
 	return json({ entries: results });
+}
+
+// Ficha del creador (Niveles Mundiales → tu icono): puntos de creador (suma de ¡Genial!), niveles
+// subidos, superados y medallas (puesto en la clasificación de creadores y en la del Desafío Sin Fin)
+async function profile(request, url, env) {
+	let u;
+	const name = cleanText(url.searchParams.get("user") || "", 20);
+	const porId = makerIdFromCode(url.searchParams.get("id"));
+	if (url.searchParams.get("id") && !porId) throw new HttpError(404, "usuario_no_encontrado");
+	if (porId) u = await env.DB.prepare("SELECT id, username, character FROM users WHERE id = ?").bind(porId).first();
+	else if (name) u = await env.DB.prepare("SELECT id, username, character FROM users WHERE username = ?").bind(name).first();
+	else u = await currentUser(request, env);
+	if (!u) throw new HttpError(404, "usuario_no_encontrado");
+	const uid = Number(u.id) | 0;
+	const [niv, sup, jug, sinfin, rank] = await env.DB.batch([
+		env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(likes), 0) AS likes, COALESCE(SUM(plays), 0) AS plays FROM levels WHERE user_id = ?").bind(uid),
+		env.DB.prepare("SELECT COUNT(*) AS n FROM level_clears WHERE user_id = ?").bind(uid),
+		env.DB.prepare("SELECT COUNT(*) AS n FROM level_players WHERE user_id = ?").bind(uid),
+		env.DB.prepare("SELECT stars, best, (SELECT COUNT(*) FROM endless_records e2 WHERE e2.stars = e.stars AND (e2.best > e.best OR (e2.best = e.best AND e2.created_at < e.created_at))) + 1 AS puesto FROM endless_records e WHERE user_id = ? AND best > 0").bind(uid),
+		env.DB.prepare("SELECT COUNT(*) + 1 AS puesto FROM (SELECT user_id, SUM(likes) AS t FROM levels GROUP BY user_id) WHERE t > (SELECT COALESCE(SUM(likes), 0) FROM levels WHERE user_id = ?)").bind(uid),
+	]);
+	const n = niv.results[0] || {};
+	const pts = Number(n.likes) | 0;
+	const endless = [0, 0, 0, 0], endlessRank = [0, 0, 0, 0];
+	for (const r of sinfin.results) {
+		const k = (Number(r.stars) | 0) - 1;
+		if (k >= 0 && k < 4) { endless[k] = Number(r.best) | 0; endlessRank[k] = Number(r.puesto) | 0; }
+	}
+	return json({
+		name: u.username, character: Number(u.character) | 0,
+		uploaded: Number(n.n) | 0, maker_points: pts, plays: Number(n.plays) | 0,
+		cleared: Number(sup.results[0]?.n) | 0, played: Number(jug.results[0]?.n) | 0,
+		maker_rank: pts > 0 ? (Number(rank.results[0]?.puesto) | 0) : 0,
+		endless, endless_rank: endlessRank,
+		maker_id: makerCode(uid), outfit: await outfitOf(uid, env),
+	});
+}
+
+// Cambiar el nombre de usuario (pantalla Maker → Cambiar nombre)
+// Ropa del personaje (pantalla del creador), para que los demás la vean en tu ficha. Si la base de datos
+// aún no tiene la columna (falta la migración de schema.sql) no se guarda, sin dar error
+async function outfitOf(uid, env) {
+	try { return (await env.DB.prepare("SELECT outfit FROM users WHERE id = ?").bind(uid).first("outfit")) || ""; }
+	catch { return ""; }
+}
+async function setOutfit(request, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const outfit = String(body.outfit ?? "");
+	if (!/^[0-9,-]{0,80}$/.test(outfit)) throw new HttpError(400, "datos_no_validos");
+	// El estampado 9 (el fantasma) es solo de Acter_Mario: a los demás se les quita
+	const partes = outfit.split(",");
+	if (partes[5] === "9" && String(user.username || "").toLowerCase() !== "acter_mario") partes[5] = "0";
+	try { await env.DB.prepare("UPDATE users SET outfit = ? WHERE id = ?").bind(partes.join(","), user.id).run(); }
+	catch { return json({ ok: false }); }
+	return json({ ok: true });
+}
+
+async function setName(request, env) {
+	const user = await currentUser(request, env);
+	const body = await readJson(request);
+	const username = cleanText(body.username, 20);
+	if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) throw new HttpError(400, "usuario_invalido");
+	if (username !== user.username) {
+		const exists = await env.DB.prepare("SELECT 1 FROM users WHERE username = ? AND id <> ?").bind(username, user.id).first();
+		if (exists) throw new HttpError(409, "usuario_ocupado");
+		await env.DB.prepare("UPDATE users SET username = ? WHERE id = ?").bind(username, user.id).run();
+	}
+	return json({ ok: true, username });
 }
 
 // --- Router ---
@@ -574,6 +689,14 @@ async function route(request, env, ctx) {
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
 	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
+	if (path === "/api/me/name" && method === "POST") return setName(request, env);
+	if (path === "/api/me/outfit" && method === "POST") return setOutfit(request, env);
+	if (path === "/api/profile" && method === "GET") return profile(request, url, env);
+	// Amigos, notificaciones y chat (amigos.js)
+	if (path.startsWith("/api/friends") || path.startsWith("/api/notifications") || path === "/api/chat") {
+		const r = await amigos().ruta(request, url, path, method, env);
+		if (r) return r;
+	}
 	// El juego lo llama cada minuto mientras hay sesión: "sigo conectado"
 	if (path === "/api/me/ping" && method === "POST") return ping(request, env);
 	if (path === "/admin") return adminPage();

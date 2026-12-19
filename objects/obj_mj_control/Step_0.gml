@@ -35,7 +35,7 @@ if (_lider == noone)
 {
 	// Nadie vivo y nada que vaya a reiniciar el nivel (p. ej. se murieron todos a la vez): se reinicia
 	// como al morir jugando solo; si no, la partida se quedaba colgada sin nadie
-	if (!instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2) && !instance_exists(obj_player_goal_parent))
+	if (!instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2) && !instance_exists(obj_player_goal_parent) && !instance_exists(obj_player_warp))
 	{
 		sin_nadie++
 		if (sin_nadie > 30) { sin_nadie = 0; instance_create(inicio_x, inicio_y, obj_deadmario) }
@@ -52,6 +52,8 @@ for (var j = 0; j < _n; j++)
 {
 	var _yo = noone
 	with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == j) _yo = id
+	// dentro de una tubería no está muerto
+	with (obj_player_warp) if (variable_instance_exists(id, "mj_j") && mj_j == j) _yo = id
 	if (_yo == noone && !mj_fuera(j))
 	{
 		// Muerto (o sin crear): reaparece encima del líder al cabo de un rato

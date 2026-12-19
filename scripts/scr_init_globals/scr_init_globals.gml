@@ -86,6 +86,7 @@ function scr_init_globals() {
 	global.cursor = 0
 	global.cursor_draw = 1
 	global.bg_level = "ground"
+	global.glitch = 0   // tema glitch (por dentro es "ground")
 	global.autoavance = 0
 	global.timer = 0
 	global.world = 1

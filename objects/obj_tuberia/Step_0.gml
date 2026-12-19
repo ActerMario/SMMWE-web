@@ -17,7 +17,8 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 35
-            with (mj_cual(true)) repeat (mj_cargar())
+            tuberia_mj_entra(player, warpme)
+            with (player)
                 instance_destroy()
         }
     }
@@ -37,7 +38,8 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 45
-            with (mj_cual(true)) repeat (mj_cargar())
+            tuberia_mj_entra(player, warpme)
+            with (player)
                 instance_destroy()
         }
     }
@@ -58,7 +60,8 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 35
-            with (mj_cual(true)) repeat (mj_cargar())
+            tuberia_mj_entra(player, warpme)
+            with (player)
                 instance_destroy()
         }
     }
@@ -78,7 +81,8 @@ if (instance_exists(obj_mario) && warp > 0)
             global.warp_x = m_posx
             global.warp_y = m_posy
             alarm[1] = 45
-            with (mj_cual(true)) repeat (mj_cargar())
+            tuberia_mj_entra(player, warpme)
+            with (player)
                 instance_destroy()
         }
     }

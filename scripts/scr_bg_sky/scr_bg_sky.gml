@@ -1,4 +1,5 @@
 function scr_bg_sky() {
+	if (es_glitch()) return bg_glitch_0;
 	switch global.apariencia
 	{
 	    case 0:

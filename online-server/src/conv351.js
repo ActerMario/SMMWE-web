@@ -11,6 +11,7 @@ const CLAVE = "2559F35097-2021";
 const WEB_A_API = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 12];
 const API_A_WEB = [0, 1, 9, 2, 7, 8, 6, 5, 3, 4, 10, 11, 12];
 export function temaAApi(t) {
+	if ((Number(t) | 0) === 14) return WEB_A_API[0];   // glitch: suelo
 	return WEB_A_API[Math.max(0, Math.min(13, Number(t) | 0))];
 }
 export function temaDeApi(e) {

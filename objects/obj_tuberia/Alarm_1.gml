@@ -1,6 +1,9 @@
 var pipe;
-with (instance_create(w_posx, w_posy, obj_curtainin))
-    fallow = 1
+if (!global.mj_activo)
+{
+    with (instance_create(w_posx, w_posy, obj_curtainin))
+        fallow = 1
+}
 if instance_exists(obj_autoscroll)
 {
     with (obj_autoscroll)
@@ -60,12 +63,16 @@ with (pipe)
     w_posx = other.m_posx
     w_posy = other.m_posy
     w_direct = other.direct_t
+    tuberia_mj_sale(other)
 }
 with (obj_levelmanager)
 {
     barrier = 1
     alarm[6] = 2
 }
-with (obj_persistent)
-    event_user(0)
+if (!global.mj_activo)   // en multijugador no se congela ni se oscurece el nivel (los demás siguen jugando)
+{
+    with (obj_persistent)
+        event_user(0)
+}
 

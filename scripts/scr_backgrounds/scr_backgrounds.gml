@@ -102,6 +102,34 @@ function scr_backgrounds() {
 		if (_c[i] != -1) { layer_set_visible(_c[i], false); layer_x(_c[i], 0); layer_y(_c[i], 0) }
 	if (_c[0] == -1) return;
 	var _b0 = layer_background_get_id(_c[0]);
+	// Tema glitch (en todos los estilos): cielo con circuitos, dos capas de lluvia de código, montañas y colinas
+	if (es_glitch())
+	{
+		var _e = glitch_estilo();
+		var _g = [];
+		for (var i = 0; i < 5; i++)
+		{
+			_g[i] = asset_get_index("bg_glitch_" + _e + string(i));
+			if (_g[i] < 0) _g[i] = asset_get_index("bg_glitch_" + string(i));
+		}
+		for (var i = 0; i < 5; i++)
+		{
+			if (_c[i] == -1) continue;
+			var _b = (i == 0) ? _b0 : layer_background_get_id(_c[i]);
+			if (_b == -1) continue;
+			layer_background_sprite(_b, _g[i]);
+			layer_background_htiled(_b, true);
+			layer_background_vtiled(_b, i <= 2);
+			layer_background_visible(_b, true);
+			layer_background_index(_b, 0);
+			layer_background_speed(_b, 0);
+			layer_background_blend(_b, c_white);
+			layer_background_alpha(_b, 1);
+			if (i > 0) layer_set_visible(_c[i], true);
+		}
+		scr_bg_paralaje();
+		return;
+	}
 	var _s = scr_bg_sprites_nsmbu();
 	if (!is_array(_s))
 	{
@@ -131,6 +159,7 @@ function scr_backgrounds() {
 /// Paralaje NSMBU (cada paso, desde obj_levelmanager Other_21). Devuelve false si no es NSMBU.
 function scr_bg_paralaje() {
 	global.lfx_on = false;
+	if (es_glitch()) { glitch_paralaje(); return true; }
 	if (global.apariencia != 3) return false;
 	var _c = scr_bg_capas();
 	if (_c[0] == -1) return true;
@@ -276,4 +305,24 @@ function scr_lfx_end() {
 	var _cam = view_camera[0];
 	draw_surface_stretched(_s, camera_get_view_x(_cam), camera_get_view_y(_cam), camera_get_view_width(_cam), camera_get_view_height(_cam));
 	shader_reset();
+}
+
+/// Paralaje del tema glitch: cada capa se mueve más despacio que la cámara y la lluvia de código cae sola
+function glitch_paralaje() {
+	var _c = scr_bg_capas();
+	if (!variable_global_exists("glitch_lluvia")) global.glitch_lluvia = 0;
+	global.glitch_lluvia += 1;
+	var _cx = camera_get_view_x(view_camera[0]);
+	var _cy = camera_get_view_y(view_camera[0]);
+	var _ch = camera_get_view_height(view_camera[0]);
+	var _sigue = !instance_exists(obj_editormanager) || obj_editormanager.zoom == 0;
+	var _fx = [0.97, 0.94, 0.9, 0.85, 0.7];
+	var _ll = [0, 0.35, 0.9, 0, 0];
+	for (var i = 0; i < 5; i++)
+	{
+		if (_c[i] == -1) continue;
+		layer_x(_c[i], _cx * _fx[i]);
+		var _arriba = _sigue ? (_cy + _ch - 432) : 0;
+		layer_y(_c[i], _arriba + (global.glitch_lluvia * _ll[i]) mod 432);
+	}
 }

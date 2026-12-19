@@ -2,7 +2,7 @@ if (global.apariencia == 3)
     var scale = 1
 else
     scale = 2
-draw_sprite_ext(sprite_index, image_index, round(x), y, scale, scale, 0, c_white, 1)
+skin_dibujar(sprite_index, image_index, round(x), y, scale, scale, 0, c_white, 1)
 if (global.dsm == 1)
 {
 	if global.apariencia = 3

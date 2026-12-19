@@ -1,5 +1,6 @@
 image_speed = 0
 bg_s = "ground"
+es_glitch_card = 0   // la tarjeta del tema glitch (bg_s es "sky")
 active = 0
 bg_other = 0
 img_ground = 72

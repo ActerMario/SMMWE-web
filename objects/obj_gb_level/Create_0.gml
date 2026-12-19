@@ -120,6 +120,9 @@ if file_exists((global.directorio + global.levelguardabot))
         case "mountain":
             entorno_image = 12+modo_noche
             break
+        case "glitch":
+            entorno_image = 14
+            break
         default:
             entorno_image = 0
     }

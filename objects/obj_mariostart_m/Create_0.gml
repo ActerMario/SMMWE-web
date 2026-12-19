@@ -12,6 +12,8 @@ else
     image_index = 0
     posyy = 83
 }
+if (s_idle != spr_NSMBU_mariojump_start && global.apariencia == 3)
+    posyy += 4   // 3D World (sus sprites tienen los pies más arriba)
 event_user(1)
 vspeed = -5.1
 draw_lives = 0

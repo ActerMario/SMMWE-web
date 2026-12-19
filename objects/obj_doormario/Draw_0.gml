@@ -50,32 +50,32 @@ if (global.yoshi > 0)
             else
                 draw_sprite_ext(spr_yoshi, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
         }
-        draw_sprite_ext(scr_marioride(), image_index, round(x), (y - 8), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(scr_marioride(), image_index, round(x), (y - 8), direct, 1, 0, c_white, image_alpha)
     }
     else if (global.yoshi == 2)
     {
         if instance_exists(obj_kuribo_drybones)
         {
             if (global.powerup == -77)
-                draw_sprite_ext(scr_mario_drybones(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_drybones(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
             else
-                draw_sprite_ext(scr_mario_drybones(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_drybones(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
             draw_sprite_ext(drybones_shell, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
         }
         else if instance_exists(obj_kuriboshoe2)
         {
             if (global.powerup == -77)
-                draw_sprite_ext(scr_mario_shoe(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
             else
-                draw_sprite_ext(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
             draw_sprite_ext(bota_roja, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
         }
         else if instance_exists(obj_kuriboshoe)
         {
             if (global.powerup == -77)
-                draw_sprite_ext(scr_mario_shoe(), 0, round(x), (y - 17), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, round(x), (y - 17), direct, 1, 0, c_white, image_alpha)
             else
-                draw_sprite_ext(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
             draw_sprite_ext(bota_verde, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
         }
     }
@@ -112,10 +112,10 @@ else
                 iindex = 0
             draw_sprite(myitem, iindex, ((x - posx) + (11 * direct)), my_y)
         }
-        draw_sprite_ext(sprite_index, 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite_index, 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
     }
     else
-        draw_sprite_ext(sprite_index, image_index, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite_index, image_index, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
 }
 
 

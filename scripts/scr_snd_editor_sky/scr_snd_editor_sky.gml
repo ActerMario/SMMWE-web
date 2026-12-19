@@ -1,4 +1,5 @@
 function scr_snd_editor_sky() {
+	if (es_glitch()) return glitch_musica(true);
 	switch global.apariencia
 	{
 	    case 0:

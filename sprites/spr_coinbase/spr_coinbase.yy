@@ -1,25 +1,31 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_coinbase",
-  "bboxMode":2,
+  "bboxMode":0,
   "bbox_bottom":31,
   "bbox_left":0,
   "bbox_right":31,
   "bbox_top":0,
-  "collisionKind":2,
+  "collisionKind":0,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"af9cf043-ccca-44b7-9139-6f7baa8c5b38","name":"af9cf043-ccca-44b7-9139-6f7baa8c5b38","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"550f184c-567a-49c6-b42d-b09b4fc9bb3e","name":"550f184c-567a-49c6-b42d-b09b4fc9bb3e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"c4baf45a-f7b5-4203-b03d-df5b348e105c","name":"c4baf45a-f7b5-4203-b03d-df5b348e105c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"30366cc7-3f2b-497e-ab23-4c62900b2d74","name":"30366cc7-3f2b-497e-ab23-4c62900b2d74","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"0edc6dd9-6a62-459f-a602-0509f7913a0b","name":"0edc6dd9-6a62-459f-a602-0509f7913a0b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"4443d0c7-44dd-4304-9c7e-9ad35ea240fe","name":"4443d0c7-44dd-4304-9c7e-9ad35ea240fe","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"1cc7d1d5-b4ab-4377-98e9-6ee84ad2ffee","name":"1cc7d1d5-b4ab-4377-98e9-6ee84ad2ffee","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"6f74f700-0d6c-4f97-bcce-8465ca10af8e","name":"6f74f700-0d6c-4f97-bcce-8465ca10af8e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":32,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"b9c5161f-4304-4a0c-9af3-6782225a6c28","blendMode":0,"displayName":"default","isLocked":false,"name":"b9c5161f-4304-4a0c-9af3-6782225a6c28","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"62cf7e3c-b24c-4f10-9fe9-c5887671b1f2","blendMode":0,"displayName":"default","isLocked":false,"name":"62cf7e3c-b24c-4f10-9fe9-c5887671b1f2","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_coinbase",
   "nineSlice":null,
@@ -49,7 +55,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":1.0,
+    "length":7.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -69,8 +75,26 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"af9cf043-ccca-44b7-9139-6f7baa8c5b38","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"70ae7e77-51db-4f33-9fd0-a14266f57f6f","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"550f184c-567a-49c6-b42d-b09b4fc9bb3e","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"5fd6cd40-a31d-4c8c-92e3-d97fd0831121","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c4baf45a-f7b5-4203-b03d-df5b348e105c","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"eae98cb6-2e90-4de9-a076-4680889d1c7c","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"30366cc7-3f2b-497e-ab23-4c62900b2d74","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"e2b98e03-469e-4bf7-adcf-c2c3bf23fa33","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"0edc6dd9-6a62-459f-a602-0509f7913a0b","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"c63c0be1-2a69-4431-892b-85e22b32eea7","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"4443d0c7-44dd-4304-9c7e-9ad35ea240fe","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"34ba814f-caee-4468-948d-d71c1511a439","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1cc7d1d5-b4ab-4377-98e9-6ee84ad2ffee","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6f45f12b-f017-44ce-846e-482d96acc57f","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6f74f700-0d6c-4f97-bcce-8465ca10af8e","path":"sprites/spr_coinbase/spr_coinbase.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"db417f1e-86ff-4dea-bc59-bf51cde144a5","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

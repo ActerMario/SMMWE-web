@@ -5,12 +5,12 @@ if (global.powerup == 3)
 if (global.apariencia == 3 && drag == 0)
 {
     if (direct == 1)
-        draw_sprite_ext(sprite, index, (x_draw + round(hspeed)), ((y_draw + 1) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite, index, (x_draw + round(hspeed)), ((y_draw + 1) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
     else
-        draw_sprite_ext(sprite, index, ((x_draw + 16) + round(hspeed)), ((y_draw + 1) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite, index, ((x_draw + 16) + round(hspeed)), ((y_draw + 1) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
 }
 else
-    draw_sprite_ext(sprite, index, ((x_draw + 8) + round(hspeed)), ((y_draw - 15) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
+    skin_dibujar(sprite, index, ((x_draw + 8) + round(hspeed)), ((y_draw - 15) + round(vspeed)), direct, 1, 0, c_white, image_alpha)
 if (global.star_flash == 1 && global.effect_star == 1)
 {
     shader_set(sha_blendreplace)

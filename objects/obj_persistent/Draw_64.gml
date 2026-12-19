@@ -11,6 +11,25 @@ if shock_enabled
     shader_set_uniform_f(uni_shock_refraction, var_shock_refraction)
     shader_set_uniform_f(uni_shock_width, var_shock_width)
 }
+// Tema glitch jugando: colores separados y "fallos" cada pocos segundos (si los efectos están activados)
+else if (es_glitch() && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0 && global.effect_star == 1 && shader_is_compiled(sh_glitch))
+{
+    if (!variable_instance_exists(id, "glitch_f"))
+    {
+        glitch_f = 0
+        glitch_t = 0
+    }
+    glitch_t += 1
+    if (glitch_f > 0)
+        glitch_f = max(0, glitch_f - 0.05)
+    else if (irandom(160) == 0)
+        glitch_f = random_range(0.5, 1)
+    var _tex = surface_get_texture(application_surface)
+    shader_set(sh_glitch)
+    shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_t"), glitch_t)
+    shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_f"), glitch_f)
+    shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_px"), texture_get_texel_width(_tex), texture_get_texel_height(_tex))
+}
 // Con la ventana muy pequeña, al reducir sin suavizado se saltaban filas y columnas de píxeles y los
 // gráficos se veían deformados: en ese caso se reduce con interpolación
 var _suave = (window_get_width() > 0 && window_get_width() < global.gw * 1.5)

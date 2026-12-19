@@ -16,6 +16,8 @@ function estilo_3dw_sync() {
 	var _quiero = (global.estilo_3dw == 1 && global.apariencia == 3)
 	estilo_3dw_mario_sync(_quiero)
 	if (_quiero == global.e3dw_activo) exit
+	// Con el tema glitch puesto, primero se quitan sus sprites (glitch_sync los vuelve a poner luego)
+	glitch_quitar()
 	var _l = estilo_3dw_lista()
 	var _n = array_length(_l)
 	// La primera vez se guardan los originales. sprite_duplicate copia cada fotograma a un canvas
@@ -177,7 +179,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_ssp3_mountain", "spr_NSMBU_ssp3_overworld_night", "spr_NSMBU_ssp3_overworld", "spr_NSMBU_ssp3_sky",
 		"spr_NSMBU_ssp3_snow", "spr_NSMBU_ssp3_underground", "spr_NSMBU_star", "spr_NSMBU_thwomp_h",
 		"spr_NSMBU_thwomp", "spr_NSMBU_thwomp_rojo", "spr_NSMBU_thwomp_h_rojo", "spr_SMW_thwomp_res_rojo", "spr_NSMBU_thwomp_hielo", "spr_NSMBU_thwomp_h_hielo", "spr_SMW_thwomp_res_hielo", "spr_NSMBU_thwomp_morado", "spr_NSMBU_thwomp_h_morado", "spr_SMW_thwomp_res_morado", "spr_NSMBU_torbellino", "spr_NSMBU_water", "spr_oneway_res",
-		"spr_pipebase", "spr_podoboo_res", "spr_pplant_res", "spr_skewer_base",
+		"spr_pipebase", "spr_base_vacia", "spr_coinbase", "spr_keybase", "spr_podoboo_res", "spr_pplant_res", "spr_skewer_base",
 		"spr_skewer_res", "spr_SMW_thwomp_res", "spr_spike_ball_b_res", "spr_spike_ball_night_res",
 		"spr_spike_ball_res", "spr_spike_deads", "spr_spike_res", "spr_spiny_res",
 		"spr_spring_land_res", "spr_tile_grid", "spr_water_beach_down", "spr_water_down"
@@ -249,7 +251,13 @@ function relieve_3dw_frente() {
 	// Solo las piezas de suelo: las decoraciones (obj_modelbgo_dec, hija de obj_modelbgo) se quedan
 	// donde están, encima del suelo
 	if (!relieve_3dw_on()) { draw_self(); exit }
-	// (las decoraciones las dibuja obj_relieve_3dw después del relieve: si no, quedaban detrás)
+	// La valla / el arco: por delante de Mario, adelantado como el frente del suelo
+	if (variable_instance_exists(id, "dec_frente"))
+	{
+		relieve_3dw_pinta(sprite_index, image_index, x, y, -0.5, image_blend, image_alpha)
+		exit
+	}
+	// (las demás decoraciones las dibuja obj_relieve_3dw, en la parte de atrás del relieve)
 	if (!relieve_3dw_es_suelo()) exit
 	relieve_3dw_pinta(sprite_index, image_index, x, y, -0.5, image_blend, image_alpha)
 }

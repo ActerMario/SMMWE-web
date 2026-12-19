@@ -1,4 +1,5 @@
 estilo_3dw_sync()   // sprites de 3D World si toca
+glitch_sync()   // sprites del tema glitch si toca
 if (!global.e3dw_activo) { global.rel_a = 0; global.rel_juego = false }   // sin relieve fuera de 3D World
 if (global.e3dw_activo && !instance_exists(obj_relieve_3dw)) instance_create_depth(0, 0, 250, obj_relieve_3dw)   // relieve del suelo
 luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca

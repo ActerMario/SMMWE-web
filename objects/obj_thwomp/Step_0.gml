@@ -24,6 +24,13 @@ if (direct_t == 0)
     if (ready == 0)
         dir_act = thwomp_dir_mario()
     _d = dir_act
+    // En diagonal: al llegar a la altura de Mario se para y va hacia él de lado (thwomp_alinear)
+    var _al = thwomp_alinear(_d)
+    if (_al >= 0)
+    {
+        dir_act = _al
+        _d = _al
+    }
 }
 var _ya = (direct_t == 0 && _d != 0)
 switch _d

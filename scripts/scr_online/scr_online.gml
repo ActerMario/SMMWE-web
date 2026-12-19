@@ -83,6 +83,7 @@ function online_parse_response() {
 		_res = {}
 	var _code = async_load[? "http_status"]
 	_res.ok = (async_load[? "status"] == 0 && _code >= 200 && _code < 300)
+	_res.status = _code
 	if (!_res.ok && !variable_struct_exists(_res, "error"))
 		_res.error = (async_load[? "status"] < 0) ? "sin_conexion" : "error_" + string(_code)
 	return _res
@@ -103,6 +104,14 @@ function online_error_text(_code) {
 		case "nivel_demasiado_grande": return tr("El nivel es demasiado grande", "The level is too big", "O nível é grande demais", "Il livello è troppo grande", "关卡太大");
 		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试");
 		case "nivel_no_encontrado": return tr("Ese nivel ya no existe", "That level no longer exists", "Esse nível não existe mais", "Questo livello non esiste più", "该关卡已不存在");
+		case "usuario_no_encontrado": return tr("No hay ningún jugador con ese ID", "No player with that ID", "Nenhum jogador com esse ID", "Nessun giocatore con questo ID", "没有该ID的玩家");
+		case "eres_tu": return tr("Ese ID es el tuyo", "That ID is yours", "Esse ID é o teu", "Questo ID è il tuo", "这是你自己的ID");
+		case "ya_amigos": return tr("Ya sois amigos", "You are already friends", "Já são amigos", "Siete già amici", "你们已经是好友了");
+		case "solicitud_enviada": return tr("Ya le has mandado una solicitud", "Request already sent", "Já enviaste um pedido", "Richiesta già inviata", "已发送过请求");
+		case "demasiados_amigos": return tr("Tienes demasiados amigos", "Too many friends", "Tens amigos demais", "Troppi amici", "好友太多了");
+		case "no_sois_amigos": return tr("Ya no sois amigos", "You are not friends", "Não são amigos", "Non siete amici", "你们不是好友");
+		case "demasiados_mensajes": return tr("Vas muy rápido; espera un poco", "Slow down a bit", "Muito rápido; espera um pouco", "Rallenta un po'", "发送太快了");
+		case "no_disponible": return tr("No disponible en este servidor", "Not available on this server", "Indisponível neste servidor", "Non disponibile su questo server", "此服务器不可用");
 		case "sin_conexion": return tr("No se pudo conectar con el servidor", "Could not reach the server", "Não foi possível conectar ao servidor", "Impossibile connettersi al server", "无法连接服务器");
 	}
 	// Algo que un administrador le ha bloqueado a esta cuenta (bloqueado_publicar, bloqueado_votar...)
@@ -157,6 +166,7 @@ function online_theme_index(_entorno, _noche) {
 		case "fall": return 10;
 		case "beach": return 11;
 		case "mountain": return 12 + ((_noche == 1) ? 1 : 0);
+		case "glitch": return 14;
 	}
 	return 0;
 }
@@ -360,8 +370,8 @@ function sinfin_num_partida()
 // Imagen de spr_nm_card_image para un tema (los fotogramas van en otro orden que online_theme_index:
 // suelo, subterráneo, castillo, agua, fantasmas, aeronave, bosque, cielo, desierto, nieve, otoño, playa, montaña, volcán)
 function online_theme_imagen(_theme) {
-	var _img = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13]
-	return _img[clamp(_theme, 0, 13)];
+	var _img = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13, 14]
+	return _img[clamp(_theme, 0, 14)];
 }
 
 // ---- Autores propios ----

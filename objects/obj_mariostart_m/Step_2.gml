@@ -21,7 +21,7 @@ if (vspeed >= 0)
         gravity = 0
         vspeed = 0
         y = ((camera_get_view_y(view_get_camera(0))) + posyy)
-        if (global.apariencia < 3)
+        if (global.apariencia < 3 || s_idle != spr_NSMBU_mariojump_start)
             sprite_index = s_idle
         if (ready == 0)
         {

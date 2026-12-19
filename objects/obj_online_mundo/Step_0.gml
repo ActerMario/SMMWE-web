@@ -44,6 +44,10 @@ if (!is_undefined(fundido_pend))
     }
     exit
 }
+// La ficha del nivel abierta desde tu ficha de creador va un poco más arriba (para caber en el marco)
+det_y = (pantalla == "detalle" && (volver_a == "perfil" || volver_a == "amigos")) ? 41 : 49
+// Notificaciones de amigos: se miran cada 30 s mientras hay sesión
+if (online_logged_in() && current_time > notifs_t && req_notifs == -1) pedir_notifs()
 // El Desafío de Mario Sin Fin (obj_sinfin) tiene su propia pantalla
 if (pantalla == "sinfin")
     exit
@@ -62,19 +66,24 @@ var clic = mouse_check_button_pressed(mb_left)
 // --- Escritura en campos de texto (búsqueda e identificador) ---
 if (foco != "")
 {
-    if (keyboard_check_pressed(vk_space) && foco == "id")
+    if (keyboard_check_pressed(vk_space) && (foco == "id" || foco == "amigo_id"))
     {
         // Como en el original: espacio pega lo copiado
         keyboard_string = string_replace_all(keyboard_string, " ", "")
         if clipboard_has_text()
             keyboard_string += string_trim(clipboard_get_text())
     }
-    var _max = (foco == "id") ? 16 : 32
+    var _max = 32
+    if (foco == "id" || foco == "amigo_id") _max = 16
+    if (foco == "chat") _max = 200
     var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
     keyboard_string = _t
     if (foco == "nombre") f_nombre = _t
     else if (foco == "creador") f_creador = _t
     else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
+    else if (foco == "maker_nombre") { nombre_nuevo = string_copy(string_replace_all(_t, " ", "_"), 1, 20); keyboard_string = nombre_nuevo }
+    else if (foco == "amigo_id") { amigo_id_texto = string_upper(string_copy(_t, 1, 16)); keyboard_string = amigo_id_texto }
+    else if (foco == "chat") { chat_texto = _t }
     else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
     else id_texto = string_upper(_t)
 }
@@ -101,7 +110,7 @@ if (popup_id)
     exit
 }
 
-// --- Menú de Niveles Mundiales ---
+// --- Menú de Niveles Mundiales (como en Mario Maker 2) ---
 if (pantalla == "hub")
 {
     if keyboard_check_pressed(vk_escape) { snd3dw_play(snd_back, 0, false); room_goto(rm_title); exit }
@@ -110,10 +119,14 @@ if (pantalla == "hub")
     if (!popup_id && !instance_exists(obj_edit_menu))
     {
         if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
-        else if dentro(mx, my, 54, 49, 128, 38) _hh = "explorar"
-        else if dentro(mx, my, 191, 49, 128, 38) _hh = "clasif"
-        else if dentro(mx, my, 54, 148, 128, 38) _hh = "multi"
-        else if dentro(mx, my, 191, 148, 128, 38) _hh = "sinfin"
+        else if dentro(mx, my, 4, 4, 24, 24) _hh = "icono"
+        else if dentro(mx, my, 61, 38, 128, 38) _hh = "explorar"
+        else if dentro(mx, my, 195, 38, 128, 38) _hh = "clasif"
+        else if dentro(mx, my, 61, 141, 128, 38) _hh = "multi"
+        else if dentro(mx, my, 195, 141, 128, 38) _hh = "sinfin"
+        else if dentro(mx, my, 336, 42, 48, 27) _hh = "id"
+        else if dentro(mx, my, 0, 42, 48, 27) _hh = "amigos"
+        else if dentro(mx, my, 340, 100, 44, 76) _hh = "maker"
     }
     if (_hh != hub_hover && _hh != "")
     {
@@ -122,17 +135,55 @@ if (pantalla == "hub")
     }
     hub_hover = _hh
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
-    if dentro(mx, my, 54, 49, 128, 38) { snd3dw_play(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
-    if dentro(mx, my, 191, 49, 128, 38)
+    if (_hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    // Tu icono y el panel Maker necesitan sesión (si no, se abre la de iniciar sesión)
+    if ((_hh == "icono" || _hh == "maker" || _hh == "amigos") && !online_logged_in())
+    {
+        snd3dw_play(snd_abrir_menu, 0, false)
+        instance_create(cx + 112, cy + 12, obj_iname_control2)
+        exit
+    }
+    // Amigos, solicitudes y notificaciones (encima del menú, sin fundido)
+    if (_hh == "amigos")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        abrir_amigos((is_struct(notifs) && notifs.unseen > 0) ? 2 : 0)
+        exit
+    }
+    if (_hh == "icono")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        perfil_de = ""
+        perfil_volver = "hub"
+        perfil_desde_hub = true
+        pantalla = "perfil"; perfil = undefined; perfil_pestana(0)   // encima del menú: sin fundido
+        exit
+    }
+    if (_hh == "maker")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        fundido(function() { pantalla = "maker"; maker_sel = ""; foco = "" })
+        exit
+    }
+    if (_hh == "id")
+    {
+        snd3dw_play(snd_abrir_menu, 0, false)
+        popup_id = true
+        id_texto = ""
+        foco = "id"
+        keyboard_string = ""
+        exit
+    }
+    if (_hh == "explorar") { snd3dw_play(snd_aceptar, 0, false); fundido(function() { cambiar_pestana(0) }); exit }
+    if (_hh == "clasif")
     {
         snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
         exit
     }
     // Multijugador (1.2.0; en 3.5.1 aquí estaba Juego Local, sin usar)
-    if dentro(mx, my, 54, 148, 128, 38) { snd3dw_play(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
-    if dentro(mx, my, 191, 148, 128, 38)
+    if (_hh == "multi") { snd3dw_play(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
+    if (_hh == "sinfin")
     {
         // Desafío de Mario Sin Fin (hace falta sesión para guardar el récord)
         if (!online_logged_in())
@@ -143,6 +194,204 @@ if (pantalla == "hub")
         }
         snd3dw_play(snd_aceptar, 0, false)
         fundido(function() { pantalla = "sinfin"; instance_create_depth(0, 0, depth - 1, obj_sinfin) })
+        exit
+    }
+    exit
+}
+
+// --- Amigos, solicitudes, notificaciones y chat (paso_amigos en Create) ---
+if (pantalla == "amigos" || pantalla == "chat")
+{
+    paso_amigos(mx, my, clic)
+    exit
+}
+// --- Nivel abierto desde una notificación: encima de la pantalla de amigos ---
+if (pantalla == "detalle" && volver_a == "amigos")
+{
+    var _fuera = clic && !dentro(mx, my, det_x, det_y, 252, 167)
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 352, 5, 18, 18)) || _fuera)
+    {
+        snd3dw_play(snd_back, 0, false)
+        pantalla = "amigos"
+        exit
+    }
+    if (!clic) exit
+}
+// --- Ficha del creador (tu icono): resumen y listas de tus niveles ---
+if (pantalla == "perfil")
+{
+    var _volver = keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 352, 5, 18, 18))   // volver está desactivado aquí
+    if (_volver)
+    {
+        snd3dw_play(snd_back, 0, false)
+        // Si se abrió desde el menú se cierra sin fundido (estaba encima); desde otra pantalla, con fundido
+        if (perfil_desde_hub) { pantalla = perfil_volver; pestana = 0; if (perfil_volver == "amigos") pedir_amigos() }
+        else fundido(function() { pantalla = "hub"; pestana = 0 })
+        exit
+    }
+    if (perfil_tab > 0)
+    {
+        var _max = max(0, array_length(niveles) * card_paso - 160)
+        var rueda = mouse_wheel_down() - mouse_wheel_up()
+        // Arrastrar con el dedo o el ratón (en el móvil no hay rueda)
+        if (mouse_check_button(mb_left) && !clic && dentro(mx, my, 14, 40, 356, 169) && variable_instance_exists(id, "perfil_arr_y"))
+        {
+            perfil_scroll = clamp(perfil_scroll + (perfil_arr_y - my), 0, _max)
+            if (abs(perfil_arr_y0 - my) > 4) perfil_arrastrado = true
+        }
+        perfil_arr_y = my
+        if (clic) { perfil_arr_y0 = my; perfil_arrastrado = false }
+        if (rueda != 0) perfil_scroll = clamp(perfil_scroll + rueda * 27, 0, _max)
+        // Al llegar abajo se pide la página siguiente
+        if (!cargando && pagina < paginas - 1 && perfil_scroll >= _max - 10 && array_length(niveles) > 0)
+        {
+            pagina += 1
+            pedir_lista(true)
+        }
+        // Abrir un nivel al soltar sin haber arrastrado
+        if (mouse_check_button_released(mb_left) && !perfil_arrastrado && my > 40 && my < 208)
+        {
+            for (var i = 0; i < array_length(niveles); i++)
+            {
+                var _y0 = 46 + i * card_paso - perfil_scroll
+                if dentro(mx, my, card_x, _y0, 252, 51)
+                {
+                    // Tu foto en tus niveles no hace nada; la de otro abre su ficha
+                    if (tarjeta_foto(card_x, _y0, mx, my) && string_lower(niveles[i].author) != string_lower((perfil_de != "") ? perfil_de : global.online_user)) { abrir_perfil_de(niveles[i].author); exit }
+                    snd3dw_play(snd_aceptar, 0, false)
+                    sel = niveles[i]
+                    volver_a = "perfil"
+                    pantalla = "detalle"
+                    exit
+                }
+            }
+        }
+    }
+    if (!clic) exit
+    for (var p = 0; p < 5; p++)
+    {
+        var _tp = perfil_tab_rect(p)
+        if (p != perfil_tab && dentro(mx, my, _tp[0], 25, _tp[1], 14))
+        {
+            snd3dw_play(snd_select_guardabot, 0, false)
+            perfil_pestana(p)
+            exit
+        }
+    }
+    exit
+}
+
+// --- Pantalla del creador (panel Maker): ropa, cara y nombre ---
+if (pantalla == "maker")
+{
+    // Escribiendo el nombre: Intro lo manda, Escape lo deja
+    if (foco == "maker_nombre")
+    {
+        if keyboard_check_pressed(vk_escape) { foco = ""; snd3dw_play(snd_back, 0, false); exit }
+        if (keyboard_check_pressed(vk_enter) || (clic && !dentro(mx, my, 37, 190, 121, 17)))
+        {
+            foco = ""
+            if (nombre_nuevo != "" && nombre_nuevo != global.online_user && req_nombre == -1)
+                req_nombre = online_request("POST", "/api/me/name", { username: nombre_nuevo })
+            exit
+        }
+        exit
+    }
+    // Barras para mover el estampado o el accesorio: se arrastra el tirador (o se pulsa en la barra o
+    // en las flechas)
+    var _ab = acc_barra()
+    if (acc_arrastrando != "" && (!mouse_check_button(mb_left) || is_undefined(_ab))) { acc_arrastrando = ""; guardar_ropa() }
+    if (!is_undefined(_ab) && foco == "")
+    {
+        if (clic && dentro(mx, my, _ab.vx - 7, _ab.v1 - 12, 14, _ab.v2 - _ab.v1 + 24)) acc_arrastrando = "v"
+        else if (clic && dentro(mx, my, _ab.h1 - 12, _ab.hy - 7, _ab.h2 - _ab.h1 + 24, 14)) acc_arrastrando = "h"
+        else if (clic && dentro(mx, my, _ab.tx - 7, _ab.t1 - 14, 14, _ab.t2 - _ab.t1 + 28)) acc_arrastrando = "t"
+        if (acc_arrastrando != "")
+        {
+            var _ix = nm_el_idx(_ab.el), _nv, _k
+            if (acc_arrastrando == "v") { _k = _ix[0]; _nv = clamp(round((my - _ab.y0) / _ab.ey - _ab.b[1]), _ab.l[0], _ab.l[1]) }
+            else if (acc_arrastrando == "t") { _k = 19 + _ab.el; _nv = clamp(round((_ab.t2 - my) * 6 / (_ab.t2 - _ab.t1)), 0, 6) }
+            else { _k = _ix[1]; _nv = clamp(round((mx - _ab.x0) / _ab.ex - _ab.b[0]), _ab.l[2], _ab.l[3]) }
+            if (_nv != global.nm_ropa[_k])
+            {
+                global.nm_ropa[_k] = _nv
+                snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false)
+            }
+            exit
+        }
+    }
+    var _hh = ""
+    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
+    else if dentro(mx, my, 200, 4, 23, 23) _hh = "volver"
+    else if (maker_sel == "")
+    {
+        if dentro(mx, my, 230, 92, 122, 22) _hh = "ropa"
+        else if dentro(mx, my, 256, 162, 96, 16) _hh = "cara"
+        else if dentro(mx, my, 256, 140, 96, 16) _hh = "skinjugar"
+        else if dentro(mx, my, 256, 184, 96, 16) _hh = "nombre"
+    }
+    else
+    {
+        var _np = array_length(maker_pest_iconos()), _pw = floor(172 / _np)
+        for (var p = 0; p < _np; p++)
+            if dentro(mx, my, 203 + p * _pw, 33, _pw - 1, 16) _hh = "p" + string(p)
+        var _n = maker_n_opciones()
+        for (var k = 0; k < _n; k++)
+            if dentro(mx, my, 210 + (k mod 4) * 40, 53 + (k div 4) * 38, 38, 37) _hh = "g" + string(k)
+    }
+    if (_hh != mm_hover && _hh != "")
+    {
+        snd3dw_stop(snd_panel_right_move)
+        snd3dw_play(snd_panel_right_move, 0, false)
+    }
+    mm_hover = _hh
+    if (keyboard_check_pressed(vk_escape) || (clic && _hh == "volver"))
+    {
+        snd3dw_play(snd_back, 0, false)
+        if (maker_sel != "") maker_sel = ""
+        else fundido(function() { pantalla = "hub" })
+        exit
+    }
+    if (!clic) exit
+    if (_hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if (_hh == "skinjugar")
+    {
+        skin_cargar()
+        global.skin_jugar = 1 - global.skin_jugar
+        skin_guardar()
+        snd3dw_play(snd_select_guardabot, 0, false)
+        exit
+    }
+    if (_hh == "ropa" || _hh == "cara") { snd3dw_play(snd_open_windows, 0, false); maker_sel = _hh; maker_pest = 0; exit }
+    if (_hh == "nombre")
+    {
+        snd3dw_play(snd_abrir_menu, 0, false)
+        foco = "maker_nombre"
+        nombre_nuevo = global.online_user
+        keyboard_string = global.online_user
+        exit
+    }
+    if (string_char_at(_hh, 1) == "p")
+    {
+        snd3dw_play(snd_select_guardabot, 0, false)
+        maker_pest = real(string_delete(_hh, 1, 1))
+        exit
+    }
+    if (string_char_at(_hh, 1) == "g")
+    {
+        var _k = real(string_delete(_hh, 1, 1))
+        snd3dw_play(snd_select_guardabot, 0, false)
+        if (maker_sel == "ropa") global.nm_ropa[maker_pest] = _k
+        else if (maker_pest == 1) global.nm_piel = _k
+        else if (maker_pest >= 2) global.nm_ropa[10 + maker_pest] = _k   // tamaño o gordura
+        else
+        {
+            // El personaje es el de siempre del juego (el mismo que en Ajustes)
+            global.jugador = _k
+            with (obj_persistent) event_user(7)
+            online_send_character()
+        }
+        guardar_ropa()
         exit
     }
     exit
@@ -495,7 +744,15 @@ if (pantalla == "red_sala")
     if (_hh != mj_hover && _hh != "") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
     mj_hover = _hh
     if (!clic) exit
-    if (_hh == "publica") { snd3dw_play(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", publica: !_s.publica }) }
+    if (_hh == "publica")
+    {
+        // Privada -> pública -> solo amigos (la ven en la lista tus amigos) -> privada
+        snd3dw_play(snd_aceptar, 0, false)
+        var _sa = variable_struct_exists(_s, "amigos") && _s.amigos
+        if (_s.publica) mp_enviar({ t: "ajustes", publica: false, amigos: true })
+        else if (_sa) mp_enviar({ t: "ajustes", publica: false, amigos: false })
+        else mp_enviar({ t: "ajustes", publica: true })
+    }
     else if (_hh == "modo") { snd3dw_play(snd_aceptar, 0, false); mp_enviar({ t: "ajustes", modo: (_s.modo == "coop") ? "comp" : ((_s.modo == "comp") ? "edit" : "coop") }) }
     // Modo editor: se edita un nivel vacío entre todos (scr_editor_red); se puede empezar solo
     else if (_hh == "elegir" && _s.modo == "edit")
@@ -534,6 +791,13 @@ if (pantalla == "clasif")
     if (arrastrando_barra) { clasif_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
     if (!clic) exit
     if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    // Foto de un jugador: su ficha
+    for (var i = 0; i < array_length(clasif); i++)
+        if (dentro(mx, my, 85, 60 + i * 30 - clasif_scroll + 2, 22, 22) && my > 48 && is_struct(clasif[i]))
+        {
+            abrir_perfil_de(clasif[i].name)
+            exit
+        }
     for (var _t = 0; _t < 2; _t++)
         if (clasif_tab != _t && dentro(mx, my, _t * 193, 30, 191, 18))
         {
@@ -564,6 +828,19 @@ if (pantalla == "clasif")
     exit
 }
 
+// --- Nivel abierto desde tu ficha de creador: se ve encima de ella; volver, la X, Escape o tocar
+// fuera lo cierran (los botones de la ficha van como en el explorador, más abajo) ---
+if (pantalla == "detalle" && volver_a == "perfil")
+{
+    var _fuera = clic && !dentro(mx, my, det_x, det_y, 252, 167)
+    if (keyboard_check_pressed(vk_escape) || (clic && (dentro(mx, my, 14, 5, 18, 18) || dentro(mx, my, 352, 5, 18, 18))) || _fuera)
+    {
+        snd3dw_play(snd_back, 0, false)
+        pantalla = "perfil"
+        exit
+    }
+    if (!clic) exit
+}
 // --- Cabecera, pestañas y columna izquierda (lista, búsqueda y ficha) ---
 if (keyboard_check_pressed(vk_escape))
 {
@@ -674,6 +951,7 @@ if (pantalla == "lista")
         var yy = card_y0 + i * card_paso - scroll
         if (yy + 51 > 48 && dentro(mx, my, card_x, yy, 252, 51) && my > 48)
         {
+            if tarjeta_foto(card_x, yy, mx, my) { abrir_perfil_de(niveles[i].author); exit }
             snd3dw_play(snd_aceptar, 0, false)
             sel = niveles[i]
             volver_a = "lista"
@@ -728,6 +1006,14 @@ if (pantalla == "busqueda")
 if (pantalla == "detalle" && is_struct(sel))
 {
     var dx = det_x, dy = det_y
+    // Foto del creador: abre su ficha (si ya estabas en ella, vuelves)
+    if dentro(mx, my, dx + 216, dy + 17, 22, 22)
+    {
+        var _quien = (online_logged_in() && string_lower(sel.author) == string_lower(global.online_user)) ? "" : sel.author
+        if (volver_a == "perfil" && string_lower(_quien) == string_lower(perfil_de)) { snd3dw_play(snd_back, 0, false); pantalla = "perfil" }
+        else abrir_perfil_de(sel.author)
+        exit
+    }
     if dentro(mx, my, dx + 233, dy + 89, 12, 12)
     {
         clipboard_set_text(sel.code)

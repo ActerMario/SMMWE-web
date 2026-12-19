@@ -25,6 +25,7 @@ switch global.bg_level
         break
     case "sky":
         image_index = 7
+        if (es_glitch()) image_index = 14
         break
     case "desert":
         image_index = 8

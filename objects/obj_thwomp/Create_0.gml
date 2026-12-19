@@ -43,6 +43,7 @@ direct = 1
 groundpount_cont = 0
 sprite_l = spr_SMB3_megasplash_lava
 dir_act = 0      // Thwomp rojo en todas las direcciones: dirección del ataque actual
+thw_alinear = false   // va en vertical porque Mario está en diagonal: se para a su altura (thwomp_alinear)
 rojo = 0
 hielo = 0
 velocidad = 0    // estrellas puestas en el editor (0-2): más rápido
