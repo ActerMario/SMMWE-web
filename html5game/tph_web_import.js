@@ -911,3 +911,89 @@ function web_chat_leer() { return __chat_cola.length ? __chat_cola.shift() : "";
 // vuelve al juego nativo
 function web_apk_datos() { try { return (window.SMMWEApk && String(window.SMMWEApk.datos())) || ""; } catch (e) { return ""; } }
 function web_apk_cerrar() { try { if (window.SMMWEApk) window.SMMWEApk.cerrar(); } catch (e) { } return 1; }
+// La web va en la misma ventana que el juego nativo (WebCapa.java): escondida hasta entrar en el
+// multijugador en red. visible() = si se ve; Atrás del teléfono llama a web_apk_atras (= Escape)
+function web_apk_visible() { try { return (window.SMMWEApk && window.SMMWEApk.visible && window.SMMWEApk.visible()) ? 1 : 0; } catch (e) { return 1; } }
+window.web_apk_atras = function () {
+	var ev = function (t) { var e = new KeyboardEvent(t, { key: "GoBack", bubbles: true }); window.dispatchEvent(e); };
+	ev("keydown"); setTimeout(function () { ev("keyup"); }, 80);
+};
+
+// ---------- Mando de la tele (navegador de una Smart TV / Android TV) ----------
+// Lo mismo que PickMe.java en la APK: las flechas, OK y Atrás del mando no van al juego como
+// teclas; el juego (obj_persistent) las lee con web_tv_estado / web_tv_pulsados / web_tv_leer
+// para ir de botón en botón en los menús o mover a Mario, y pulsa con web_tv_tocar (un clic de
+// ratón simulado en el lienzo). Se activa en navegadores de tele, con ?tv=1 o dentro de la APK.
+var __tv = { bits: 0, puls: 0, cola: "", act: null, rep: 0 };
+function web_tv_activo() {
+	if (__tv.act === null) {
+		var ua = navigator.userAgent || "";
+		__tv.act = /SMART-?TV|SmartTV|Tizen|Web0S|WebOS|NetCast|BRAVIA|HbbTV|Android TV|AFT[A-Z]|CrKey|GoogleTV|Roku|VIDAA|Viera|AQUOS|PhilipsTV|TV Safari/i.test(ua)
+			|| /[?&]tv=1/.test(location.search)
+			|| !!(window.SMMWEApk && window.SMMWEApk.esTele && window.SMMWEApk.esTele());   // la web de la APK, solo en una tele
+	}
+	return __tv.act ? 1 : 0;
+}
+function __tv_bit(ev) {
+	switch (ev.keyCode) {
+		case 38: return 1; case 40: return 2; case 37: return 4; case 39: return 8;
+		case 13: return 16;
+		case 27: case 8: case 461: case 10009: return 32;
+	}
+	if (ev.key === "GoBack" || ev.key === "BrowserBack") return 32;
+	return 0;
+}
+function __tv_escribiendo() {
+	var a = document.activeElement;
+	return !!(a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"));
+}
+window.addEventListener("keydown", function (ev) {
+	if (!web_tv_activo() || __tv_escribiendo()) return;
+	var b = __tv_bit(ev);
+	if (!b) return;
+	ev.preventDefault(); ev.stopImmediatePropagation();
+	// algunos sistemas, al mantener una tecla, mandan «soltar + pulsar» seguidos: eso es seguir manteniendo
+	var rep = ev.repeat || !!__tv_suelta[b];
+	if (__tv_suelta[b]) { clearTimeout(__tv_suelta[b]); __tv_suelta[b] = 0; }
+	__tv.bits |= b;
+	if (!rep) { __tv.puls |= b; __tv.rep = 0; }
+	var c = { 1: "U", 2: "D", 4: "L", 8: "R", 16: "C" }[b];
+	if (!c) return;
+	if (rep) { if (c === "C" || (++__tv.rep % 3) !== 0) return; }
+	if (__tv.cola.length < 16) __tv.cola += c;
+}, true);
+window.addEventListener("keyup", function (ev) {
+	if (!web_tv_activo() || __tv_escribiendo()) return;
+	var b = __tv_bit(ev);
+	if (!b) return;
+	ev.preventDefault(); ev.stopImmediatePropagation();
+	if (__tv_suelta[b]) clearTimeout(__tv_suelta[b]);
+	__tv_suelta[b] = setTimeout(function () { __tv_suelta[b] = 0; __tv.bits &= ~b; }, 60);
+}, true);
+var __tv_suelta = {};
+function web_tv_estado() { return __tv.bits; }
+function web_tv_pulsados() { var r = __tv.puls; __tv.puls = 0; return r; }
+function web_tv_leer() { var r = __tv.cola; __tv.cola = ""; return r; }
+var __tv_abajo = false;
+function __tv_raton(tipo, x, y) {
+	var c = document.getElementById("canvas") || document.querySelector("canvas");
+	if (!c) return;
+	var r = c.getBoundingClientRect();
+	var px = r.left + x * r.width / c.width, py = r.top + y * r.height / c.height;
+	var ev = new MouseEvent(tipo, { bubbles: true, cancelable: true, view: window, clientX: px, clientY: py,
+		button: 0, buttons: (tipo === "mouseup") ? 0 : (__tv_abajo ? 1 : 0) });
+	c.dispatchEvent(ev);
+}
+function web_tv_tocar(x, y) {
+	__tv_raton("mousemove", x, y);
+	__tv_abajo = true; __tv_raton("mousedown", x, y);
+	setTimeout(function () { __tv_abajo = false; __tv_raton("mouseup", x, y); }, 50);
+	return 1;
+}
+// 0 = bajar, 1 = mover (también sin pulsar: el cursor del juego va detrás), 2 = soltar
+function web_tv_toque_ed(a, x, y) {
+	if (a < 0.5) { __tv_raton("mousemove", x, y); __tv_abajo = true; __tv_raton("mousedown", x, y); }
+	else if (a < 1.5) __tv_raton("mousemove", x, y);
+	else { __tv_abajo = false; __tv_raton("mouseup", x, y); }
+	return 1;
+}
