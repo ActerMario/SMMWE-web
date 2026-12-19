@@ -23,11 +23,11 @@ if (pos_cal == 1 && object_index == obj_star_res && obj_levelmanager.editor == 1
     instance_destroy()
     exit
 }
-// Flor de fuego / bloque de hielo soltado encima de un Thwomp: Thwomp rojo / Thwomp de hielo
+// Podoboo (fuego) / bloque de hielo soltado encima de un Thwomp: Thwomp rojo / Thwomp de hielo
 // (fuego + hielo: Thwomp morado, que hace las dos cosas)
-if (pos_cal == 1 && (object_index == obj_fireflower_res || object_index == obj_podoboo_res || object_index == obj_ice_res) && obj_levelmanager.editor == 1 && (other.object_index == obj_thwomp_res || other.object_index == obj_thwomp_rojo_res || other.object_index == obj_thwomp_hielo_res || other.object_index == obj_thwomp_morado_res))
+if (pos_cal == 1 && (object_index == obj_podoboo_res || object_index == obj_ice_res) && obj_levelmanager.editor == 1 && (other.object_index == obj_thwomp_res || other.object_index == obj_thwomp_rojo_res || other.object_index == obj_thwomp_hielo_res || other.object_index == obj_thwomp_morado_res))
 {
-    var _fuego = (object_index == obj_fireflower_res || object_index == obj_podoboo_res)
+    var _fuego = (object_index == obj_podoboo_res)
     with (other.id)
         thwomp_res_convertir(thwomp_res_destino(_fuego))
     instance_destroy()

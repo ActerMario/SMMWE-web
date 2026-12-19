@@ -504,12 +504,12 @@ function thwomp_rampa()
 	return false
 }
 
-// Editor: fuego, hielo o estrella soltado encima de un Thwomp (la casilla sale en rojo porque está
+// Editor: Podoboo (fuego), hielo o estrella soltado encima de un Thwomp (la casilla sale en rojo porque está
 // ocupada): se mete en él en vez de volver a su sitio. Como tuberia_meter.
 function thwomp_soltar_encima()
 {
 	var _o = object_index
-	if (_o != obj_fireflower_res && _o != obj_podoboo_res && _o != obj_ice_res && _o != obj_star_res)
+	if (_o != obj_podoboo_res && _o != obj_ice_res && _o != obj_star_res)
 		return false
 	var _t = collision_rectangle(x + 4, y + 4, x + 11, y + 11, obj_thwomp_res, false, true)
 	if (_t == noone)
@@ -521,7 +521,7 @@ function thwomp_soltar_encima()
 	}
 	else
 	{
-		var _fuego = (_o == obj_fireflower_res || _o == obj_podoboo_res)
+		var _fuego = (_o == obj_podoboo_res)
 		with (_t)
 			thwomp_res_convertir(thwomp_res_destino(_fuego))
 	}
@@ -535,7 +535,7 @@ function editor_meter_destino()
 {
 	var _o = object_index
 	var _t
-	if (_o == obj_fireflower_res || _o == obj_podoboo_res || _o == obj_ice_res || _o == obj_star_res)
+	if (_o == obj_podoboo_res || _o == obj_ice_res || _o == obj_star_res)
 	{
 		_t = collision_rectangle(x + 4, y + 4, x + 11, y + 11, obj_thwomp_res, false, true)
 		if (_t != noone)
