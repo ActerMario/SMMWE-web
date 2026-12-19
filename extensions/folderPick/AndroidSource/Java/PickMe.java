@@ -477,16 +477,22 @@ int Get_Permission = 20;
 		else if (k == KeyEvent.KEYCODE_DPAD_DOWN) { c = 'D'; bit = 2; }
 		else if (k == KeyEvent.KEYCODE_DPAD_LEFT) { c = 'L'; bit = 4; }
 		else if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { c = 'R'; bit = 8; }
-		else if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER || k == KeyEvent.KEYCODE_BUTTON_A) { c = 'C'; bit = 16; }
+		else if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER || k == KeyEvent.KEYCODE_SPACE || k == KeyEvent.KEYCODE_BUTTON_A) { c = 'C'; bit = 16; }   // centro: según la tele, DPAD_CENTER, Enter o Espacio
 		else if (k == KeyEvent.KEYCODE_BACK) { bit = 32; }
 		if (bit == 0) return false;
 		// solo el mando de la tele / teclado; los mandos de consola siguen yendo por su camino
 		int src = ev.getSource();
 		if ((src & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD || (src & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)
 			return false;
-		// teclado de verdad conectado: fuera de los menús, sus teclas van tal cual al juego
+		// teclado de verdad conectado (USB / Bluetooth): fuera de los menús, sus teclas van tal cual al juego.
+		// El teclado interno del emulador o de la tele no cuenta (es el mando), ni el botón del centro
 		InputDevice dev = ev.getDevice();
-		if (!tvModoMenu && dev != null && !dev.isVirtual() && dev.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC)
+		if (k == KeyEvent.KEYCODE_SPACE && dev != null && !dev.isVirtual() && dev.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC
+			&& (android.os.Build.VERSION.SDK_INT < 29 || dev.isExternal()))
+			return false;   // el espacio de un teclado de verdad es para escribir
+		boolean externo = android.os.Build.VERSION.SDK_INT < 29 || (dev != null && dev.isExternal());
+		if (!tvModoMenu && k != KeyEvent.KEYCODE_DPAD_CENTER && dev != null && !dev.isVirtual() && externo
+			&& dev.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC)
 			return false;
 		if (baja) { tvBits |= bit; if (ev.getRepeatCount() == 0) tvPuls |= bit; }
 		if (sube) tvBits &= ~bit;
