@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797690291"]
+		jsFiles:["tph_web_import.js?v=1797693861"]
 ,		initfuncs:[]
 }
 ],
@@ -1476638,6 +1476638,7 @@ momentsKeystore: [
  },
 		{			pName: "obj_online_mundo",  spriteIndex: -1,  visible: true,  parent: -100,  CreateEvent: gml_Object_obj_online_mundo_Create_0,
  StepNormalEvent: gml_Object_obj_online_mundo_Step_0,
+ WebUserInteractionEvent: gml_Object_obj_online_mundo_Other_63,
  WebAsyncEvent: gml_Object_obj_online_mundo_Other_62,
  DrawEvent: gml_Object_obj_online_mundo_Draw_0,
  CleanUpEvent: gml_Object_obj_online_mundo_CleanUp_0,
@@ -1556732,7 +1556733,7 @@ momentsKeystore: [
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797690291", "SMM_WE_texture_1.png?v=1797690291", "SMM_WE_texture_2.png?v=1797690291", "SMM_WE_texture_3.png?v=1797690291", "SMM_WE_texture_4.png?v=1797690291", "SMM_WE_texture_5.png?v=1797690291", "SMM_WE_texture_6.png?v=1797690291", "SMM_WE_texture_7.png?v=1797690291", "SMM_WE_texture_8.png?v=1797690291", "SMM_WE_texture_9.png?v=1797690291", "SMM_WE_texture_10.png?v=1797690291", "SMM_WE_texture_11.png?v=1797690291", "SMM_WE_texture_12.png?v=1797690291", "SMM_WE_texture_13.png?v=1797690291", "SMM_WE_texture_14.png?v=1797690291", "SMM_WE_texture_15.png?v=1797690291", "SMM_WE_texture_16.png?v=1797690291", "SMM_WE_texture_17.png?v=1797690291", "SMM_WE_texture_18.png?v=1797690291", "SMM_WE_texture_19.png?v=1797690291", "SMM_WE_texture_20.png?v=1797690291", "SMM_WE_texture_21.png?v=1797690291", "SMM_WE_texture_22.png?v=1797690291", "SMM_WE_texture_23.png?v=1797690291", "SMM_WE_texture_24.png?v=1797690291", "SMM_WE_texture_25.png?v=1797690291", "SMM_WE_texture_26.png?v=1797690291", "SMM_WE_texture_27.png?v=1797690291", "SMM_WE_texture_28.png?v=1797690291", "SMM_WE_texture_29.png?v=1797690291", "SMM_WE_texture_30.png?v=1797690291", "SMM_WE_texture_31.png?v=1797690291", "SMM_WE_texture_32.png?v=1797690291"],
+	Textures: ["SMM_WE_texture_0.png?v=1797693861", "SMM_WE_texture_1.png?v=1797693861", "SMM_WE_texture_2.png?v=1797693861", "SMM_WE_texture_3.png?v=1797693861", "SMM_WE_texture_4.png?v=1797693861", "SMM_WE_texture_5.png?v=1797693861", "SMM_WE_texture_6.png?v=1797693861", "SMM_WE_texture_7.png?v=1797693861", "SMM_WE_texture_8.png?v=1797693861", "SMM_WE_texture_9.png?v=1797693861", "SMM_WE_texture_10.png?v=1797693861", "SMM_WE_texture_11.png?v=1797693861", "SMM_WE_texture_12.png?v=1797693861", "SMM_WE_texture_13.png?v=1797693861", "SMM_WE_texture_14.png?v=1797693861", "SMM_WE_texture_15.png?v=1797693861", "SMM_WE_texture_16.png?v=1797693861", "SMM_WE_texture_17.png?v=1797693861", "SMM_WE_texture_18.png?v=1797693861", "SMM_WE_texture_19.png?v=1797693861", "SMM_WE_texture_20.png?v=1797693861", "SMM_WE_texture_21.png?v=1797693861", "SMM_WE_texture_22.png?v=1797693861", "SMM_WE_texture_23.png?v=1797693861", "SMM_WE_texture_24.png?v=1797693861", "SMM_WE_texture_25.png?v=1797693861", "SMM_WE_texture_26.png?v=1797693861", "SMM_WE_texture_27.png?v=1797693861", "SMM_WE_texture_28.png?v=1797693861", "SMM_WE_texture_29.png?v=1797693861", "SMM_WE_texture_30.png?v=1797693861", "SMM_WE_texture_31.png?v=1797693861", "SMM_WE_texture_32.png?v=1797693861"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -1556853,7 +1556854,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797690290
+		tm : 1797693860
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }
@@ -1595618,6 +1595619,8 @@ return YYASSET_REF(0x01002171);
 //                 return spr_SMB_mario_hen_climb; 
 //             case -85: 
 //                 return spr_SMB_link_climb; 
+//             case -80: 
+//                 return spr_SMB2_mario_big_climb; 
 //         } 
 //  
 //     } 
@@ -1595639,6 +1595642,8 @@ return YYASSET_REF(0x01002171);
 //                 return spr_SMB_luigi_hen_climb; 
 //             case -85: 
 //                 return spr_SMB_link_climb; 
+//             case -80: 
+//                 return spr_SMB2_luigi_big_climb; 
 //         } 
 //  
 //     } 
@@ -1595660,6 +1595665,8 @@ return YYASSET_REF(0x01002171);
 //                 return spr_SMB_toad_hen_climb; 
 //             case -85: 
 //                 return spr_SMB_link_climb; 
+//             case -80: 
+//                 return spr_SMB2_toad_big_climb; 
 //         } 
 //  
 //     } 
@@ -1595681,6 +1595688,8 @@ return YYASSET_REF(0x01002171);
 //                 return spr_SMB_toadette_hen_climb; 
 //             case -85: 
 //                 return spr_SMB_link_climb; 
+//             case -80: 
+//                 return spr_SMB2_toadette_big_climb; 
 //         } 
 //  
 //     } 
@@ -1595786,6 +1595795,9 @@ ___swc821___ = 5;
 else if (yyCompareVal(___sw820___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc821___ = 6;
 }
+else if (yyCompareVal(___sw820___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc821___ = 7;
+}
 switch( ___swc821___ ) {
 case 0: {
 return YYASSET_REF(0x01001792);
@@ -1595807,6 +1595819,9 @@ return YYASSET_REF(0x0100177B);
 }
 case 6: {
 return YYASSET_REF(0x010016F8);
+}
+case 7: {
+return YYASSET_REF(0x010019CB);
 }
 }
 ;
@@ -1595836,6 +1595851,9 @@ ___swc823___ = 5;
 else if (yyCompareVal(___sw822___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc823___ = 6;
 }
+else if (yyCompareVal(___sw822___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc823___ = 7;
+}
 switch( ___swc823___ ) {
 case 0: {
 return YYASSET_REF(0x01001740);
@@ -1595857,6 +1595875,9 @@ return YYASSET_REF(0x0100172A);
 }
 case 6: {
 return YYASSET_REF(0x010016F8);
+}
+case 7: {
+return YYASSET_REF(0x010019B8);
 }
 }
 ;
@@ -1595886,6 +1595907,9 @@ ___swc825___ = 5;
 else if (yyCompareVal(___sw824___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc825___ = 6;
 }
+else if (yyCompareVal(___sw824___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc825___ = 7;
+}
 switch( ___swc825___ ) {
 case 0: {
 return YYASSET_REF(0x0100193D);
@@ -1595907,6 +1595931,9 @@ return YYASSET_REF(0x01001927);
 }
 case 6: {
 return YYASSET_REF(0x010016F8);
+}
+case 7: {
+return YYASSET_REF(0x010019E0);
 }
 }
 ;
@@ -1595936,6 +1595963,9 @@ ___swc827___ = 5;
 else if (yyCompareVal(___sw826___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc827___ = 6;
 }
+else if (yyCompareVal(___sw826___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc827___ = 7;
+}
 switch( ___swc827___ ) {
 case 0: {
 return YYASSET_REF(0x01001984);
@@ -1595957,6 +1595987,9 @@ return YYASSET_REF(0x0100196E);
 }
 case 6: {
 return YYASSET_REF(0x010016F8);
+}
+case 7: {
+return YYASSET_REF(0x010019F3);
 }
 }
 ;
@@ -1601397,6 +1601430,8 @@ if ( yyfequal(global.gmlpowerup,(-38))) {return YYASSET_REF(0x01000FB5);}
 //                     return spr_SMB_mario_hen_skid; 
 //                 case -85: 
 //                     return spr_SMB_link_skid; 
+//                 case -80: 
+//                     return spr_SMB2_mario_big_skid; 
 //             } 
 //  
 //         } 
@@ -1601418,6 +1601453,8 @@ if ( yyfequal(global.gmlpowerup,(-38))) {return YYASSET_REF(0x01000FB5);}
 //                     return spr_SMB_luigi_hen_skid; 
 //                 case -85: 
 //                     return spr_SMB_link_skid; 
+//                 case -80: 
+//                     return spr_SMB2_luigi_big_skid; 
 //             } 
 //  
 //         } 
@@ -1601439,6 +1601476,8 @@ if ( yyfequal(global.gmlpowerup,(-38))) {return YYASSET_REF(0x01000FB5);}
 //                     return spr_SMB_toad_hen_skid; 
 //                 case -85: 
 //                     return spr_SMB_link_skid; 
+//                 case -80: 
+//                     return spr_SMB2_toad_big_skid; 
 //             } 
 //  
 //         } 
@@ -1601460,6 +1601499,8 @@ if ( yyfequal(global.gmlpowerup,(-38))) {return YYASSET_REF(0x01000FB5);}
 //                     return spr_SMB_toadette_hen_skid; 
 //                 case -85: 
 //                     return spr_SMB_link_skid; 
+//                 case -80: 
+//                     return spr_SMB2_toadette_big_skid; 
 //             } 
 //  
 //         } 
@@ -1601638,6 +1601679,9 @@ ___swc1217___ = 5;
 else if (yyCompareVal(___sw1216___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc1217___ = 6;
 }
+else if (yyCompareVal(___sw1216___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc1217___ = 7;
+}
 switch( ___swc1217___ ) {
 case 0: {
 return YYASSET_REF(0x01001799);
@@ -1601659,6 +1601703,9 @@ return YYASSET_REF(0x01001782);
 }
 case 6: {
 return YYASSET_REF(0x01001707);
+}
+case 7: {
+return YYASSET_REF(0x010019D8);
 }
 }
 ;
@@ -1601688,6 +1601735,9 @@ ___swc1219___ = 5;
 else if (yyCompareVal(___sw1218___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc1219___ = 6;
 }
+else if (yyCompareVal(___sw1218___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc1219___ = 7;
+}
 switch( ___swc1219___ ) {
 case 0: {
 return YYASSET_REF(0x01001747);
@@ -1601709,6 +1601759,9 @@ return YYASSET_REF(0x01001731);
 }
 case 6: {
 return YYASSET_REF(0x01001707);
+}
+case 7: {
+return YYASSET_REF(0x010019C5);
 }
 }
 ;
@@ -1601738,6 +1601791,9 @@ ___swc1221___ = 5;
 else if (yyCompareVal(___sw1220___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc1221___ = 6;
 }
+else if (yyCompareVal(___sw1220___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc1221___ = 7;
+}
 switch( ___swc1221___ ) {
 case 0: {
 return YYASSET_REF(0x01001944);
@@ -1601759,6 +1601815,9 @@ return YYASSET_REF(0x0100192E);
 }
 case 6: {
 return YYASSET_REF(0x01001707);
+}
+case 7: {
+return YYASSET_REF(0x010019ED);
 }
 }
 ;
@@ -1601788,6 +1601847,9 @@ ___swc1223___ = 5;
 else if (yyCompareVal(___sw1222___,(-85),g_GMLMathEpsilon, false)==0) {
 ___swc1223___ = 6;
 }
+else if (yyCompareVal(___sw1222___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc1223___ = 7;
+}
 switch( ___swc1223___ ) {
 case 0: {
 return YYASSET_REF(0x0100198B);
@@ -1601809,6 +1601871,9 @@ return YYASSET_REF(0x01001975);
 }
 case 6: {
 return YYASSET_REF(0x01001707);
+}
+case 7: {
+return YYASSET_REF(0x01001A00);
 }
 }
 ;
@@ -1827125,6 +1827190,15 @@ draw_set_color( 16777215 );
 // amigos_scroll = 0; amigos_arr_y = 0; amigos_arr_y0 = 0; amigos_arrastrado = false
 // amigo_popup = false         // ventana "Añadir amigo" (escribir su ID)
 // amigo_id_texto = ""
+// // Teclado en pantalla de "Añadir amigo": 0-9 y las letras de los ID (las del alfabeto de los códigos)
+// AMIGO_TECLAS = []
+// var _filas_t = ["0123456789", "BCDFGHJKLM", "NPQRSTVWXY"]
+// for (var _f = 0; _f < 3; _f++)
+// {
+//     for (var _i = 0; _i < 10; _i++)
+//         array_push(AMIGO_TECLAS, { c: string_char_at(_filas_t[_f], _i + 1), x: 83 + _i * 22, y: 100 + _f * 22, w: 20 })
+// }
+// array_push(AMIGO_TECLAS, { c: "<", x: 159, y: 166, w: 66 })
 // chat_con = ""; chat_pj = 0; chat_outfit = ""; chat_msgs = []; chat_ult = 0; chat_texto = ""; chat_t = 0; chat_scroll = 0
 // notifs_t = 0                // cuándo se vuelven a pedir las notificaciones
 // notifs_antes = -1; chat_antes = -1   // para avisar de las nuevas
@@ -1827343,6 +1827417,19 @@ draw_set_color( 16777215 );
 //         else draw_text(cx + 111, cy + 75, amigo_id_texto + (((current_time div 500) mod 2 == 0) ? "|" : ""))
 //         draw_sprite(spr_sid_search, dentro(mx, my, 254, 72, 21, 18) ? 1 : 0, cx + 254, cy + 72)
 //         draw_sprite(spr_button_close, 0, cx + 358, cy + 11)
+//         // Teclado en pantalla (para móviles y teles sin teclado): los caracteres que pueden salir en un ID
+//         draw_set_halign(fa_center); draw_set_valign(fa_middle)
+//         for (var _k = 0; _k < array_length(AMIGO_TECLAS); _k++)
+//         {
+//             var _t = AMIGO_TECLAS[_k], _enc = dentro(mx, my, _t.x, _t.y, _t.w, 18)
+//             draw_set_colour(_enc ? make_colour_rgb(255, 222, 0) : c_white)
+//             draw_roundrect_ext(cx + _t.x, cy + _t.y, cx + _t.x + _t.w - 1, cy + _t.y + 17, 6, 6, false)
+//             draw_set_colour(c_black)
+//             var _txt = _t.c
+//             if (_txt == "<") _txt = "<-"
+//             draw_text(cx + _t.x + _t.w / 2, cy + _t.y + 9, _txt)
+//         }
+//         draw_set_valign(fa_top)
 //     }
 //     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
 // }
@@ -1827428,6 +1827515,26 @@ draw_set_color( 16777215 );
 //             if (dentro(mx, my, 358, 11, 15, 15)) { amigo_popup = false; foco = ""; snd3dw_play(snd_back, 0, false) }
 //             else if (dentro(mx, my, 254, 72, 21, 18)) _ok = true
 //             else if (dentro(mx, my, 107, 72, 146, 18)) { foco = "amigo_id"; keyboard_string = amigo_id_texto }
+//             else
+//             {
+//                 for (var _k = 0; _k < array_length(AMIGO_TECLAS); _k++)
+//                 {
+//                     var _t = AMIGO_TECLAS[_k]
+//                     if (!dentro(mx, my, _t.x, _t.y, _t.w, 18)) continue
+//                     snd3dw_play(snd_item_select, 0, false)
+//                     var _s = string_replace_all(amigo_id_texto, "-", "")
+//                     if (_t.c == "<") _s = string_copy(_s, 1, max(0, string_length(_s) - 1))
+//                     else if (string_length(_s) < 9) _s += _t.c
+//                     // con los guiones: XXX-XXX-XXX
+//                     amigo_id_texto = string_copy(_s, 1, 3)
+//                     if (string_length(_s) > 3) amigo_id_texto += "-" + string_copy(_s, 4, 3)
+//                     if (string_length(_s) > 6) amigo_id_texto += "-" + string_copy(_s, 7, 3)
+//                     // en Android sin foco: si no, cada tecla abriría el cuadro de texto del sistema
+//                     if (obj_persistent.modo_android == 0) foco = "amigo_id"
+//                     keyboard_string = amigo_id_texto
+//                     break
+//                 }
+//             }
 //         }
 //         if (keyboard_check_pressed(vk_escape)) { amigo_popup = false; foco = "" }
 //         if (_ok && amigo_id_texto != "" && req_amigo_acc == -1)
@@ -1827447,7 +1827554,7 @@ draw_set_color( 16777215 );
 //     if (dentro(mx, my, 222, 6, 126, 16))
 //     {
 //         snd3dw_play(snd_abrir_menu, 0, false)
-//         amigo_popup = true; amigo_id_texto = ""; foco = "amigo_id"; keyboard_string = ""
+//         amigo_popup = true; amigo_id_texto = ""; foco = (obj_persistent.modo_android == 0) ? "amigo_id" : ""; keyboard_string = ""
 //         return;
 //     }
 //     for (var p = 0; p < 3; p++)
@@ -1827505,6 +1827612,40 @@ draw_set_color( 16777215 );
 //     }
 // }
 // amigo_acc_tipo = ""; amigo_quitar = ""
+// 
+// // Cuadro de texto del sistema en Android (ver Step y Other_63)
+// foco_antes = ""
+// peticion_texto = -1
+// peticion_foco = ""
+// titulo_campo = function(_f) {
+//     switch (_f)
+//     {
+//         case "nombre": return tr("Nombre del nivel", "Level name", "Nome do nível", "Nome del livello", "关卡名称")
+//         case "creador": return tr("Creador", "Creator", "Criador", "Creatore", "创作者")
+//         case "amigo_id": return tr("ID de jugador", "Player ID", "ID do jogador", "ID giocatore", "玩家ID")
+//         case "chat": return tr("Mensaje", "Message", "Mensagem", "Messaggio", "消息")
+//         case "maker_nombre": return tr("Nombre", "Name", "Nome", "Nome", "名称")
+//         case "mj_busca": return tr("Buscar", "Search", "Procurar", "Cerca", "搜索")
+//         case "red_codigo": return tr("Código", "Code", "Código", "Codice", "代码")
+//     }
+//     return "ID"
+// }
+// // Lo escrito (keyboard_string) al campo que tiene el foco
+// texto_al_campo = function() {
+//     var _max = 32
+//     if (foco == "id" || foco == "amigo_id") _max = 16
+//     if (foco == "chat") _max = 200
+//     var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
+//     keyboard_string = _t
+//     if (foco == "nombre") f_nombre = _t
+//     else if (foco == "creador") f_creador = _t
+//     else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
+//     else if (foco == "maker_nombre") { nombre_nuevo = string_copy(string_replace_all(_t, " ", "_"), 1, 20); keyboard_string = nombre_nuevo }
+//     else if (foco == "amigo_id") { amigo_id_texto = string_upper(string_copy(_t, 1, 16)); keyboard_string = amigo_id_texto }
+//     else if (foco == "chat") { chat_texto = _t }
+//     else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
+//     else id_texto = string_upper(_t)
+// }
 // 
 function gml_Object_obj_online_mundo_Create_0( _inst, _other )
 {
@@ -1827795,6 +1827936,13 @@ _inst.gmlamigos_arr_y0=0;
 _inst.gmlamigos_arrastrado=false;
 _inst.gmlamigo_popup=false;
 _inst.gmlamigo_id_texto="";
+_inst.gmlAMIGO_TECLAS=(__yy_gml_array_create([]));
+var gml_filas_t = (__yy_gml_array_create(["0123456789","BCDFGHJKLM","NPQRSTVWXY"]));
+var gml_f = 0 ; for (; yyfless(gml_f,3) ; gml_f = (gml_f instanceof Long ? gml_f.add(1) : ++gml_f)) {{
+var gml_i = 0 ; for (; yyfless(gml_i,10) ; gml_i = (gml_i instanceof Long ? gml_i.add(1) : ++gml_i)) {array_push( _inst.gmlAMIGO_TECLAS, __yy_gml_object_create( _inst, (global.gml___struct___56 = __yy_method( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0)),string_char_at( gml_filas_t[__yy_gml_array_check_index(gml_f, gml_filas_t)], yyfplus(__yy_gml_errCheck(gml_i),1) ),yyfplus(83,__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gml_i),22))),yyfplus(100,__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gml_f),22)))) )};
+}
+};
+array_push( _inst.gmlAMIGO_TECLAS, __yy_gml_object_create( _inst, (global.gml___struct___57 = __yy_method( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0))) );
 _inst.gmlchat_con="";
 _inst.gmlchat_pj=0;
 _inst.gmlchat_outfit="";
@@ -1827806,27 +1827954,32 @@ _inst.gmlchat_scroll=0;
 _inst.gmlnotifs_t=0;
 _inst.gmlnotifs_antes=(-1);
 _inst.gmlchat_antes=(-1);
-_inst.gmlam=__yy_gml_object_create( _inst, (global.gml___struct___56 = __yy_method( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Amigos", "Friends", "Amigos", "Amici", "好友" ),gml_Script_tr( _inst , _other , "Solicitudes", "Requests", "Pedidos", "Richieste", "好友请求" ),gml_Script_tr( _inst , _other , "Notificaciones", "Notifications", "Notificações", "Notifiche", "通知" ),gml_Script_tr( _inst , _other , "Añadir amigo", "Add friend", "Adicionar amigo", "Aggiungi amico", "添加好友" ),gml_Script_tr( _inst , _other , "ID del jugador", "Player ID", "ID do jogador", "ID del giocatore", "玩家ID" ),gml_Script_tr( _inst , _other , "Aceptar", "Accept", "Aceitar", "Accetta", "接受" ),gml_Script_tr( _inst , _other , "Rechazar", "Decline", "Recusar", "Rifiuta", "拒绝" ),gml_Script_tr( _inst , _other , "Enviada", "Sent", "Enviado", "Inviata", "已发送" ),gml_Script_tr( _inst , _other , "Cancelar", "Cancel", "Cancelar", "Annulla", "取消" ),gml_Script_tr( _inst , _other , "Chat", "Chat", "Chat", "Chat", "聊天" ),gml_Script_tr( _inst , _other , "Perfil", "Profile", "Perfil", "Profilo", "资料" ),gml_Script_tr( _inst , _other , "¿Dejar de ser amigos?", "Remove this friend?", "Deixar de ser amigos?", "Rimuovere questo amico?", "删除这位好友？" ),gml_Script_tr( _inst , _other , "Aún no tienes amigos. ¡Añade a alguien con su ID!", "No friends yet. Add someone with their ID!", "Ainda não tens amigos. Adiciona alguém com o ID!", "Nessun amico. Aggiungi qualcuno con il suo ID!", "还没有好友。用ID添加吧！" ),gml_Script_tr( _inst , _other , "No hay solicitudes", "No requests", "Sem pedidos", "Nessuna richiesta", "没有请求" ),gml_Script_tr( _inst , _other , "No hay notificaciones", "No notifications", "Sem notificações", "Nessuna notifica", "没有通知" ),gml_Script_tr( _inst , _other , "quiere ser tu amigo", "wants to be your friend", "quer ser teu amigo", "vuole essere tuo amico", "想成为你的好友" ),gml_Script_tr( _inst , _other , "ha aceptado tu solicitud", "accepted your request", "aceitou o teu pedido", "ha accettato la richiesta", "接受了你的请求" ),gml_Script_tr( _inst , _other , "ha subido un nivel:", "uploaded a course:", "publicou um nível:", "ha caricato un livello:", "上传了关卡：" ),gml_Script_tr( _inst , _other , "ha superado tu nivel:", "cleared your course:", "superou o teu nível:", "ha superato il tuo livello:", "通关了你的关卡：" ),gml_Script_tr( _inst , _other , "Escribe un mensaje...", "Write a message...", "Escreve uma mensagem...", "Scrivi un messaggio...", "输入消息..." ),gml_Script_tr( _inst , _other , "Enviar", "Send", "Enviar", "Invia", "发送" ),gml_Script_tr( _inst , _other , "Aún no habéis hablado. ¡Saluda!", "No messages yet. Say hi!", "Ainda não falaram. Diz olá!", "Nessun messaggio. Saluta!", "还没有消息。打个招呼吧！" ),gml_Script_tr( _inst , _other , "Solicitud enviada", "Request sent", "Pedido enviado", "Richiesta inviata", "请求已发送" ),gml_Script_tr( _inst , _other , "¡Ahora sois amigos!", "You are now friends!", "Agora são amigos!", "Ora siete amici!", "你们现在是好友了！" ),gml_Script_tr( _inst , _other , "Tienes una notificación nueva", "You have a new notification", "Tens uma notificação nova", "Hai una nuova notifica", "你有新通知" ),gml_Script_tr( _inst , _other , "Tienes mensajes nuevos", "You have new messages", "Tens mensagens novas", "Hai nuovi messaggi", "你有新消息" ),gml_Script_tr( _inst , _other , "Solo amigos", "Friends only", "Só amigos", "Solo amici", "仅好友" ));
-_inst.gmlpedir_amigos=__yy_method( _inst, gml_Script_anon_40_75978_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlpedir_notifs=__yy_method( _inst, gml_Script_anon_40_76070_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlabrir_amigos=__yy_method( _inst, gml_Script_anon_40_76232_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlamigos_pestana=__yy_method( _inst, gml_Script_anon_40_76410_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlabrir_chat=__yy_method( _inst, gml_Script_anon_40_76731_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlpedir_chat=__yy_method( _inst, gml_Script_anon_40_76996_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlenviar_chat=__yy_method( _inst, gml_Script_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlamigos_filas=__yy_method( _inst, gml_Script_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlnotif_texto=__yy_method( _inst, gml_Script_anon_40_78277_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlamigos_botones=__yy_method( _inst, gml_Script_anon_40_78636_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlamigos_aviso=__yy_method( _inst, gml_Script_anon_40_79044_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlglobo=__yy_method( _inst, gml_Script_anon_40_79133_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlamigos_tab_rect=__yy_method( _inst, gml_Script_anon_40_79647_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlam=__yy_gml_object_create( _inst, (global.gml___struct___58 = __yy_method( _inst, gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0)),gml_Script_tr( _inst , _other , "Amigos", "Friends", "Amigos", "Amici", "好友" ),gml_Script_tr( _inst , _other , "Solicitudes", "Requests", "Pedidos", "Richieste", "好友请求" ),gml_Script_tr( _inst , _other , "Notificaciones", "Notifications", "Notificações", "Notifiche", "通知" ),gml_Script_tr( _inst , _other , "Añadir amigo", "Add friend", "Adicionar amigo", "Aggiungi amico", "添加好友" ),gml_Script_tr( _inst , _other , "ID del jugador", "Player ID", "ID do jogador", "ID del giocatore", "玩家ID" ),gml_Script_tr( _inst , _other , "Aceptar", "Accept", "Aceitar", "Accetta", "接受" ),gml_Script_tr( _inst , _other , "Rechazar", "Decline", "Recusar", "Rifiuta", "拒绝" ),gml_Script_tr( _inst , _other , "Enviada", "Sent", "Enviado", "Inviata", "已发送" ),gml_Script_tr( _inst , _other , "Cancelar", "Cancel", "Cancelar", "Annulla", "取消" ),gml_Script_tr( _inst , _other , "Chat", "Chat", "Chat", "Chat", "聊天" ),gml_Script_tr( _inst , _other , "Perfil", "Profile", "Perfil", "Profilo", "资料" ),gml_Script_tr( _inst , _other , "¿Dejar de ser amigos?", "Remove this friend?", "Deixar de ser amigos?", "Rimuovere questo amico?", "删除这位好友？" ),gml_Script_tr( _inst , _other , "Aún no tienes amigos. ¡Añade a alguien con su ID!", "No friends yet. Add someone with their ID!", "Ainda não tens amigos. Adiciona alguém com o ID!", "Nessun amico. Aggiungi qualcuno con il suo ID!", "还没有好友。用ID添加吧！" ),gml_Script_tr( _inst , _other , "No hay solicitudes", "No requests", "Sem pedidos", "Nessuna richiesta", "没有请求" ),gml_Script_tr( _inst , _other , "No hay notificaciones", "No notifications", "Sem notificações", "Nessuna notifica", "没有通知" ),gml_Script_tr( _inst , _other , "quiere ser tu amigo", "wants to be your friend", "quer ser teu amigo", "vuole essere tuo amico", "想成为你的好友" ),gml_Script_tr( _inst , _other , "ha aceptado tu solicitud", "accepted your request", "aceitou o teu pedido", "ha accettato la richiesta", "接受了你的请求" ),gml_Script_tr( _inst , _other , "ha subido un nivel:", "uploaded a course:", "publicou um nível:", "ha caricato un livello:", "上传了关卡：" ),gml_Script_tr( _inst , _other , "ha superado tu nivel:", "cleared your course:", "superou o teu nível:", "ha superato il tuo livello:", "通关了你的关卡：" ),gml_Script_tr( _inst , _other , "Escribe un mensaje...", "Write a message...", "Escreve uma mensagem...", "Scrivi un messaggio...", "输入消息..." ),gml_Script_tr( _inst , _other , "Enviar", "Send", "Enviar", "Invia", "发送" ),gml_Script_tr( _inst , _other , "Aún no habéis hablado. ¡Saluda!", "No messages yet. Say hi!", "Ainda não falaram. Diz olá!", "Nessun messaggio. Saluta!", "还没有消息。打个招呼吧！" ),gml_Script_tr( _inst , _other , "Solicitud enviada", "Request sent", "Pedido enviado", "Richiesta inviata", "请求已发送" ),gml_Script_tr( _inst , _other , "¡Ahora sois amigos!", "You are now friends!", "Agora são amigos!", "Ora siete amici!", "你们现在是好友了！" ),gml_Script_tr( _inst , _other , "Tienes una notificación nueva", "You have a new notification", "Tens uma notificação nova", "Hai una nuova notifica", "你有新通知" ),gml_Script_tr( _inst , _other , "Tienes mensajes nuevos", "You have new messages", "Tens mensagens novas", "Hai nuovi messaggi", "你有新消息" ),gml_Script_tr( _inst , _other , "Solo amigos", "Friends only", "Só amigos", "Solo amici", "仅好友" ));
+_inst.gmlpedir_amigos=__yy_method( _inst, gml_Script_anon_40_76408_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlpedir_notifs=__yy_method( _inst, gml_Script_anon_40_76500_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlabrir_amigos=__yy_method( _inst, gml_Script_anon_40_76662_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlamigos_pestana=__yy_method( _inst, gml_Script_anon_40_76840_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlabrir_chat=__yy_method( _inst, gml_Script_anon_40_77161_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlpedir_chat=__yy_method( _inst, gml_Script_anon_40_77426_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlenviar_chat=__yy_method( _inst, gml_Script_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlamigos_filas=__yy_method( _inst, gml_Script_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlnotif_texto=__yy_method( _inst, gml_Script_anon_40_78707_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlamigos_botones=__yy_method( _inst, gml_Script_anon_40_79066_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlamigos_aviso=__yy_method( _inst, gml_Script_anon_40_79474_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlglobo=__yy_method( _inst, gml_Script_anon_40_79563_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlamigos_tab_rect=__yy_method( _inst, gml_Script_anon_40_80077_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlAMIGOS_FILA=27;
-_inst.gmldibujar_amigos=__yy_method( _inst, gml_Script_anon_40_79831_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmldibujar_amigos=__yy_method( _inst, gml_Script_anon_40_80261_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlCHAT_ANCHO=190;
-_inst.gmldibujar_chat=__yy_method( _inst, gml_Script_anon_40_86839_40_gml_Object_obj_online_mundo_Create_0);
-_inst.gmlpaso_amigos=__yy_method( _inst, gml_Script_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmldibujar_chat=__yy_method( _inst, gml_Script_anon_40_87989_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmlpaso_amigos=__yy_method( _inst, gml_Script_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0);
 _inst.gmlamigo_acc_tipo="";
 _inst.gmlamigo_quitar="";
+_inst.gmlfoco_antes="";
+_inst.gmlpeticion_texto=(-1);
+_inst.gmlpeticion_foco="";
+_inst.gmltitulo_campo=__yy_method( _inst, gml_Script_anon_40_97896_40_gml_Object_obj_online_mundo_Create_0);
+_inst.gmltexto_al_campo=__yy_method( _inst, gml_Script_anon_40_98663_40_gml_Object_obj_online_mundo_Create_0);
 }
 function gml_Script____struct___38_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
@@ -1828775,24 +1828928,24 @@ _inst.gmlcambiar=$$args[__yy_gml_array_check_index(2+ (24), $$args)];
 
 function gml_Script_anon_40_37319_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
-var ___sw4348___ = argument0; 
-var ___swc4349___ = -1;
-if (yyCompareVal(___sw4348___,"sala_llena",g_GMLMathEpsilon, false)==0) {
-___swc4349___ = 0;
+var ___sw4350___ = argument0; 
+var ___swc4351___ = -1;
+if (yyCompareVal(___sw4350___,"sala_llena",g_GMLMathEpsilon, false)==0) {
+___swc4351___ = 0;
 }
-else if (yyCompareVal(___sw4348___,"sala_jugando",g_GMLMathEpsilon, false)==0) {
-___swc4349___ = 1;
+else if (yyCompareVal(___sw4350___,"sala_jugando",g_GMLMathEpsilon, false)==0) {
+___swc4351___ = 1;
 }
-else if (yyCompareVal(___sw4348___,"sala_no_existe",g_GMLMathEpsilon, false)==0) {
-___swc4349___ = 2;
+else if (yyCompareVal(___sw4350___,"sala_no_existe",g_GMLMathEpsilon, false)==0) {
+___swc4351___ = 2;
 }
-else if (yyCompareVal(___sw4348___,"faltan_jugadores",g_GMLMathEpsilon, false)==0) {
-___swc4349___ = 3;
+else if (yyCompareVal(___sw4350___,"faltan_jugadores",g_GMLMathEpsilon, false)==0) {
+___swc4351___ = 3;
 }
-else if (yyCompareVal(___sw4348___,"desconectado",g_GMLMathEpsilon, false)==0) {
-___swc4349___ = 4;
+else if (yyCompareVal(___sw4350___,"desconectado",g_GMLMathEpsilon, false)==0) {
+___swc4351___ = 4;
 }
-switch( ___swc4349___ ) {
+switch( ___swc4351___ ) {
 case 0: {
 return gml_Script_tr( _inst , _other , "La sala está llena", "The room is full", "A sala está cheia", "La stanza è piena", "房间已满" );
 }
@@ -1829493,6 +1829646,36 @@ if (gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
+_inst.gmlc=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.x=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+_inst.y=$$args[__yy_gml_array_check_index(2+ (2), $$args)];
+_inst.gmlw=20;
+}
+}
+}
+}
+
+function gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___57@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0.prototype);
+{
+_inst.gmlc="<";
+_inst.x=159;
+_inst.y=166;
+_inst.gmlw=66;
+}
+}
+}
+
+function gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___58@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___58@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
 _inst.gmlamigos=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlsolicitudes=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 _inst.gmlnotificaciones=$$args[__yy_gml_array_check_index(2+ (2), $$args)];
@@ -1829525,13 +1829708,13 @@ _inst.gmlsolo_amigos=$$args[__yy_gml_array_check_index(2+ (26), $$args)];
 }
 }
 
-function gml_Script_anon_40_75978_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_76408_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 _inst.gmlreq_amigos=gml_Script_online_request( _inst , _other , "GET", "/api/friends", g_pBuiltIn.undefined );
 }
 }
 
-function gml_Script_anon_40_76070_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_76500_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 _inst.gmlnotifs_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),30000);
 if ( yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {_inst.gmlreq_notifs=gml_Script_online_request( _inst , _other , "GET", "/api/notifications", g_pBuiltIn.undefined );}
@@ -1829539,7 +1829722,7 @@ if ( yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) {_inst.gmlreq_no
 }
 }
 
-function gml_Script_anon_40_76232_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+function gml_Script_anon_40_76662_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
 if ( yyfequal(argument0,g_pBuiltIn.undefined)) {argument0=0;}
 ;
@@ -1829555,7 +1829738,7 @@ __yyg_call_method(_inst.gmlpedir_notifs)( _inst , _other  );
 }
 }
 
-function gml_Script_anon_40_76410_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+function gml_Script_anon_40_76840_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
 _inst.gmlamigos_tab=argument0;
 _inst.gmlamigos_scroll=0;
@@ -1829569,7 +1829752,7 @@ _inst.gmlnotifs_antes=0;
 }
 }
 
-function gml_Script_anon_40_76731_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
+function gml_Script_anon_40_77161_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
 {
 if ( yyfequal(argument1,g_pBuiltIn.undefined)) {argument1=0;}
 ;
@@ -1829591,18 +1829774,18 @@ __yyg_call_method(_inst.gmlpedir_chat)( _inst , _other  );
 }
 }
 
-function gml_Script_anon_40_76996_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_77426_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 _inst.gmlchat_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),3000);
 _inst.gmlreq_chat=gml_Script_online_request( _inst , _other , "GET", yyfplus(yyfplus(yyfplus("/api/chat?with=",__yy_gml_errCheck(__yyg_call_method(_inst.gmlurl_enc)( _inst , _other , _inst.gmlchat_con ))),"&after="),__yy_gml_errCheck(string( _inst.gmlchat_ult ))), g_pBuiltIn.undefined );
 }
 }
 
-function gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___58@anon@77176@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___58@anon@77176@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___60@anon@77606@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___60@anon@77606@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlto=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1829612,23 +1829795,23 @@ _inst.gmltext=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 }
 }
 
-function gml_Script_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 var gml_t = string_trim( _inst.gmlchat_texto );
 if ( (yyGetBool(yyfequal(gml_t,""))) || (yyGetBool(yyfnotequal(_inst.gmlreq_chat_env,(-1))))) {return ;}
 ;
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-_inst.gmlreq_chat_env=gml_Script_online_request( _inst , _other , "POST", "/api/chat", __yy_gml_object_create( _inst, (global.gml___struct___58 = __yy_method( _inst, gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlchat_con,gml_t) );
+_inst.gmlreq_chat_env=gml_Script_online_request( _inst , _other , "POST", "/api/chat", __yy_gml_object_create( _inst, (global.gml___struct___60 = __yy_method( _inst, gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlchat_con,gml_t) );
 _inst.gmlchat_texto="";
 g_pBuiltIn.keyboard_string="";
 }
 }
 
-function gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___59@anon@77507@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___59@anon@77507@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___61@anon@77937@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___61@anon@77937@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltipo="notif";
@@ -1829638,11 +1829821,11 @@ _inst.gmld=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___60@anon@77507@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___60@anon@77507@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___62@anon@77937@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___62@anon@77937@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltipo="amigo";
@@ -1829652,11 +1829835,11 @@ _inst.gmld=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___61@anon@77507@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___61@anon@77507@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___63@anon@77937@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___63@anon@77937@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltipo="recibida";
@@ -1829666,11 +1829849,11 @@ _inst.gmld=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___62@anon@77507@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___62@anon@77507@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___64@anon@77937@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___64@anon@77937@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltipo="enviada";
@@ -1829680,11 +1829863,11 @@ _inst.gmld=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 var gml_f = (__yy_gml_array_create([]));
 if ( yyfequal(_inst.gmlamigos_tab,2)) {{
-if ( yyGetBool(is_struct( _inst.gmlnotifs ))) {var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlnotifs).gmlitems )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___59 = __yy_method( _inst, gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlnotifs).gmlitems[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlnotifs).gmlitems)]) )};}
+if ( yyGetBool(is_struct( _inst.gmlnotifs ))) {var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlnotifs).gmlitems )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___61 = __yy_method( _inst, gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlnotifs).gmlitems[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlnotifs).gmlitems)]) )};}
 ;
 return gml_f;
 }
@@ -1829693,35 +1829876,35 @@ return gml_f;
 if ( (yyGetBool(!yyGetBool(is_struct( _inst.gmlamigos )))) || (yyGetBool(variable_struct_exists( _inst.gmlamigos, "error" )))) {return gml_f;}
 ;
 if ( yyfequal(_inst.gmlamigos_tab,0)) {{
-var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmlfriends )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___60 = __yy_method( _inst, gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmlfriends[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmlfriends)]) )};
+var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmlfriends )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___62 = __yy_method( _inst, gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmlfriends[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmlfriends)]) )};
 }
 ;}
  else {{
-var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmlincoming )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___61 = __yy_method( _inst, gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmlincoming[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmlincoming)]) )};
-var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___62 = __yy_method( _inst, gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing)]) )};
+var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmlincoming )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___63 = __yy_method( _inst, gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmlincoming[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmlincoming)]) )};
+var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {array_push( gml_f, __yy_gml_object_create( _inst, (global.gml___struct___64 = __yy_method( _inst, gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,_inst.gmlamigos).gmloutgoing)]) )};
 }
 ;};
 return gml_f;
 }
 }
 
-function gml_Script_anon_40_78277_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+function gml_Script_anon_40_78707_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
-var ___sw4350___ = yyInst(_inst,_other,argument0).gmltype; 
-var ___swc4351___ = -1;
-if (yyCompareVal(___sw4350___,"solicitud",g_GMLMathEpsilon, false)==0) {
-___swc4351___ = 0;
+var ___sw4352___ = yyInst(_inst,_other,argument0).gmltype; 
+var ___swc4353___ = -1;
+if (yyCompareVal(___sw4352___,"solicitud",g_GMLMathEpsilon, false)==0) {
+___swc4353___ = 0;
 }
-else if (yyCompareVal(___sw4350___,"aceptada",g_GMLMathEpsilon, false)==0) {
-___swc4351___ = 1;
+else if (yyCompareVal(___sw4352___,"aceptada",g_GMLMathEpsilon, false)==0) {
+___swc4353___ = 1;
 }
-else if (yyCompareVal(___sw4350___,"nivel_nuevo",g_GMLMathEpsilon, false)==0) {
-___swc4351___ = 2;
+else if (yyCompareVal(___sw4352___,"nivel_nuevo",g_GMLMathEpsilon, false)==0) {
+___swc4353___ = 2;
 }
-else if (yyCompareVal(___sw4350___,"superado",g_GMLMathEpsilon, false)==0) {
-___swc4351___ = 3;
+else if (yyCompareVal(___sw4352___,"superado",g_GMLMathEpsilon, false)==0) {
+___swc4353___ = 3;
 }
-switch( ___swc4351___ ) {
+switch( ___swc4353___ ) {
 case 0: {
 return yyInst(_inst,_other,_inst.gmlam).gmln_solicitud;
 }
@@ -1829740,7 +1829923,7 @@ return "";
 }
 }
 
-function gml_Script_anon_40_78636_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+function gml_Script_anon_40_79066_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
 if ( yyfequal(argument0,"amigo")) {return (__yy_gml_array_create([(__yy_gml_array_create([224,56,"chat",yyInst(_inst,_other,_inst.gmlam).gmlchat])),(__yy_gml_array_create([284,56,"perfil",yyInst(_inst,_other,_inst.gmlam).gmlperfil])),(__yy_gml_array_create([344,18,"quitar","x"]))]));}
 ;
@@ -1829752,13 +1829935,13 @@ return (__yy_gml_array_create([]));
 }
 }
 
-function gml_Script_anon_40_79044_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_79474_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 return ( yyGetBool(is_struct( _inst.gmlnotifs )) ? yyfplus(__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlnotifs).gmlunseen),__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlnotifs).gmlchat_unread)) : 0);
 }
 }
 
-function gml_Script_anon_40_79133_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
+function gml_Script_anon_40_79563_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
 {
 if ( yyflessequal(argument2,0)) {return ;}
 ;
@@ -1829775,13 +1829958,13 @@ draw_set_colour( gml_co );
 }
 }
 
-function gml_Script_anon_40_79647_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+function gml_Script_anon_40_80077_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
 {
 return (array_get( __yy_gml_array_create([(__yy_gml_array_create([14,118])),(__yy_gml_array_create([132,118])),(__yy_gml_array_create([250,120]))]), argument0 ));
 }
 }
 
-function gml_Script_anon_40_79831_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1){ 
+function gml_Script_anon_40_80261_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1){ 
 {
 var gmlcx = camera_get_view_x( view_get_camera( 0 ) ), gmlcy = camera_get_view_y( view_get_camera( 0 ) );
 var gml_bloq = (yyGetBool(_inst.gmlamigo_popup)) || (yyGetBool(instance_exists( YYASSET_REF(0x0000012B) ))) || (yyGetBool(instance_exists( YYASSET_REF(0x00000039) )));
@@ -1829926,6 +1830109,20 @@ draw_text( yyfplus(__yy_gml_errCheck(gmlcx),111), yyfplus(__yy_gml_errCheck(gmlc
  else {draw_text( yyfplus(__yy_gml_errCheck(gmlcx),111), yyfplus(__yy_gml_errCheck(gmlcy),75), yyfplus(__yy_gml_errCheck(_inst.gmlamigo_id_texto),( yyfequal(yyfmod(__yy_gml_errCheck(yyfdiv(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),500)),2),0) ? "|" : "")) );};
 draw_sprite( _inst , YYASSET_REF(0x010014BF), ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , argument0, argument1, 254, 72, 21, 18 )) ? 1 : 0), yyfplus(__yy_gml_errCheck(gmlcx),254), yyfplus(__yy_gml_errCheck(gmlcy),72) );
 draw_sprite( _inst , YYASSET_REF(0x01000366), 0, yyfplus(__yy_gml_errCheck(gmlcx),358), yyfplus(__yy_gml_errCheck(gmlcy),11) );
+draw_set_halign( 1 );
+draw_set_valign( 1 );
+var gml_k = 0 ; for (; yyfless(gml_k,array_length( _inst.gmlAMIGO_TECLAS )) ; gml_k = (gml_k instanceof Long ? gml_k.add(1) : ++gml_k)) {{
+var gml_t = _inst.gmlAMIGO_TECLAS[__yy_gml_array_check_index(gml_k, _inst.gmlAMIGO_TECLAS)], gml_enc = __yyg_call_method(_inst.gmldentro)( _inst , _other , argument0, argument1, yyInst(_inst,_other,gml_t).x, yyInst(_inst,_other,gml_t).y, yyInst(_inst,_other,gml_t).gmlw, 18 );
+draw_set_colour( ( yyGetBool(gml_enc) ? 57087 : 16777215) );
+draw_roundrect_ext( yyfplus(__yy_gml_errCheck(gmlcx),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).x)), yyfplus(__yy_gml_errCheck(gmlcy),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).y)), yyfminus(yyfplus(yyfplus(__yy_gml_errCheck(gmlcx),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).x)),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).gmlw)),1), yyfplus(yyfplus(__yy_gml_errCheck(gmlcy),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).y)),17), 6, 6, false );
+draw_set_colour( 0 );
+var gml_txt = yyInst(_inst,_other,gml_t).gmlc;
+if ( yyfequal(gml_txt,"<")) {gml_txt="<-";}
+;
+draw_text( yyfplus(yyfplus(__yy_gml_errCheck(gmlcx),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).x)),__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(yyInst(_inst,_other,gml_t).gmlw),2))), yyfplus(yyfplus(__yy_gml_errCheck(gmlcy),__yy_gml_errCheck(yyInst(_inst,_other,gml_t).y)),9), gml_txt );
+}
+};
+draw_set_valign( 0 );
 }
 ;}
 ;
@@ -1829935,7 +1830132,7 @@ draw_set_colour( 16777215 );
 }
 }
 
-function gml_Script_anon_40_86839_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1){ 
+function gml_Script_anon_40_87989_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1){ 
 {
 var gmlcx = camera_get_view_x( view_get_camera( 0 ) ), gmlcy = camera_get_view_y( view_get_camera( 0 ) );
 draw_set_alpha( 0.45 );
@@ -1830022,11 +1830219,11 @@ draw_set_colour( 16777215 );
 }
 }
 
-function gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___63@anon@90566@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___63@anon@90566@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___65@anon@91716@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___65@anon@91716@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.id=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1830035,11 +1830232,11 @@ _inst.id=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___64@anon@94756@anon@90566@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___64@anon@94756@anon@90566@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___66@anon@97059@anon@91716@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___66@anon@97059@anon@91716@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlname=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1830048,18 +1830245,18 @@ _inst.gmlname=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 {
 _inst.gmlamigo_acc_tipo="quitar";
-_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/remove", __yy_gml_object_create( _inst, (global.gml___struct___64 = __yy_method( _inst, gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlamigo_quitar) );
+_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/remove", __yy_gml_object_create( _inst, (global.gml___struct___66 = __yy_method( _inst, gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlamigo_quitar) );
 }
 }
 
-function gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___65@anon@90566@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___65@anon@90566@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___67@anon@91716@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___67@anon@91716@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlname=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1830068,11 +1830265,11 @@ _inst.gmlname=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+function gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___66@anon@90566@gml_Object_obj_online_mundo_Create_0"; }
-if (gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___66@anon@90566@gml_Object_obj_online_mundo_Create_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___68@anon@91716@gml_Object_obj_online_mundo_Create_0"; }
+if (gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type === undefined) { gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.__type = "gml_Script____struct___68@anon@91716@gml_Object_obj_online_mundo_Create_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlname=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1830082,7 +1830279,7 @@ _inst.gmlaccept=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 }
 }
 
-function gml_Script_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
+function gml_Script_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0, argument1, argument2){ 
 {
 var gml_rueda = yyfminus(__yy_gml_errCheck(mouse_wheel_down(  )),__yy_gml_errCheck(mouse_wheel_up(  )));
 if ( yyfequal(_inst.gmlpantalla,"chat")) {{
@@ -1830154,7 +1830351,29 @@ _inst.gmlfoco="amigo_id";
 g_pBuiltIn.keyboard_string=_inst.gmlamigo_id_texto;
 }
 ;}
-;};};
+ else {{
+var gml_k = 0 ; for (; yyfless(gml_k,array_length( _inst.gmlAMIGO_TECLAS )) ; gml_k = (gml_k instanceof Long ? gml_k.add(1) : ++gml_k)) {{
+var gml_t = _inst.gmlAMIGO_TECLAS[__yy_gml_array_check_index(gml_k, _inst.gmlAMIGO_TECLAS)];
+if ( !yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , argument0, argument1, yyInst(_inst,_other,gml_t).x, yyInst(_inst,_other,gml_t).y, yyInst(_inst,_other,gml_t).gmlw, 18 ))) {continue;}
+;
+gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200008B), 0, false );
+var gml_s = string_replace_all( _inst.gmlamigo_id_texto, "-", "" );
+if ( yyfequal(yyInst(_inst,_other,gml_t).gmlc,"<")) {gml_s=string_copy( gml_s, 1, max( 0, yyfminus(__yy_gml_errCheck(string_length( gml_s )),1) ) );}
+ else {if ( yyfless(string_length( gml_s ),9)) {gml_s=yyfplus(gml_s,yyInst(_inst,_other,gml_t).gmlc);}
+;};
+_inst.gmlamigo_id_texto=string_copy( gml_s, 1, 3 );
+if ( yyfgreater(string_length( gml_s ),3)) {_inst.gmlamigo_id_texto=yyfplus(_inst.gmlamigo_id_texto,yyfplus("-",__yy_gml_errCheck(string_copy( gml_s, 4, 3 ))));}
+;
+if ( yyfgreater(string_length( gml_s ),6)) {_inst.gmlamigo_id_texto=yyfplus(_inst.gmlamigo_id_texto,yyfplus("-",__yy_gml_errCheck(string_copy( gml_s, 7, 3 ))));}
+;
+if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000257)).gmlmodo_android,0)) {_inst.gmlfoco="amigo_id";}
+;
+g_pBuiltIn.keyboard_string=_inst.gmlamigo_id_texto;
+break;
+}
+};
+}
+;};};};
 }
 ;}
 ;
@@ -1830167,7 +1830386,7 @@ _inst.gmlfoco="";
 if ( (yyGetBool(gml_ok)) && (yyGetBool(yyfnotequal(_inst.gmlamigo_id_texto,""))) && (yyGetBool(yyfequal(_inst.gmlreq_amigo_acc,(-1))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 _inst.gmlamigo_acc_tipo="anadir";
-_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/add", __yy_gml_object_create( _inst, (global.gml___struct___63 = __yy_method( _inst, gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlamigo_id_texto) );
+_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/add", __yy_gml_object_create( _inst, (global.gml___struct___65 = __yy_method( _inst, gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0)),_inst.gmlamigo_id_texto) );
 _inst.gmlamigo_popup=false;
 _inst.gmlfoco="";
 }
@@ -1830200,7 +1830419,7 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , argument0, a
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000007), 0, false );
 _inst.gmlamigo_popup=true;
 _inst.gmlamigo_id_texto="";
-_inst.gmlfoco="amigo_id";
+_inst.gmlfoco=( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000257)).gmlmodo_android,0) ? "amigo_id" : "");
 g_pBuiltIn.keyboard_string="";
 return ;
 }
@@ -1830264,14 +1830483,14 @@ gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000007), 0, false );
 _inst.gmlamigo_quitar=yyInst(_inst,_other,gml_d).gmlname;
 var gml_v = instance_create_depth( 0, 0, yyfminus(__yy_gml_errCheck(_inst.depth),100), YYASSET_REF(0x00000039) );
 yyInst(_inst,_other,gml_v).gmltexto=yyInst(_inst,_other,_inst.gmlam).gmlquitar_pregunta;
-yyInst(_inst,_other,gml_v).gmlaccion=method( _inst, __yy_method( _inst, gml_Script_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0) );
+yyInst(_inst,_other,gml_v).gmlaccion=method( _inst, __yy_method( _inst, gml_Script_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0) );
 }
 ;}
  else {if ( yyfequal(_inst.gmlreq_amigo_acc,(-1))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 _inst.gmlamigo_acc_tipo=gml_que;
-if ( yyfequal(gml_que,"cancelar")) {_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/remove", __yy_gml_object_create( _inst, (global.gml___struct___65 = __yy_method( _inst, gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,gml_d).gmlname) );}
- else {_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/answer", __yy_gml_object_create( _inst, (global.gml___struct___66 = __yy_method( _inst, gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,gml_d).gmlname,yyfequal(gml_que,"aceptar")) );};
+if ( yyfequal(gml_que,"cancelar")) {_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/remove", __yy_gml_object_create( _inst, (global.gml___struct___67 = __yy_method( _inst, gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,gml_d).gmlname) );}
+ else {_inst.gmlreq_amigo_acc=gml_Script_online_request( _inst , _other , "POST", "/api/friends/answer", __yy_gml_object_create( _inst, (global.gml___struct___68 = __yy_method( _inst, gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0)),yyInst(_inst,_other,gml_d).gmlname,yyfequal(gml_que,"aceptar")) );};
 }
 ;}
 ;};};};
@@ -1830281,6 +1830500,103 @@ return ;
 return ;
 }
 };
+}
+}
+
+function gml_Script_anon_40_97896_40_gml_Object_obj_online_mundo_Create_0( _inst, _other, argument0){ 
+{
+var ___sw4354___ = argument0; 
+var ___swc4355___ = -1;
+if (yyCompareVal(___sw4354___,"nombre",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 0;
+}
+else if (yyCompareVal(___sw4354___,"creador",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 1;
+}
+else if (yyCompareVal(___sw4354___,"amigo_id",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 2;
+}
+else if (yyCompareVal(___sw4354___,"chat",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 3;
+}
+else if (yyCompareVal(___sw4354___,"maker_nombre",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 4;
+}
+else if (yyCompareVal(___sw4354___,"mj_busca",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 5;
+}
+else if (yyCompareVal(___sw4354___,"red_codigo",g_GMLMathEpsilon, false)==0) {
+___swc4355___ = 6;
+}
+switch( ___swc4355___ ) {
+case 0: {
+return gml_Script_tr( _inst , _other , "Nombre del nivel", "Level name", "Nome do nível", "Nome del livello", "关卡名称" );
+}
+case 1: {
+return gml_Script_tr( _inst , _other , "Creador", "Creator", "Criador", "Creatore", "创作者" );
+}
+case 2: {
+return gml_Script_tr( _inst , _other , "ID de jugador", "Player ID", "ID do jogador", "ID giocatore", "玩家ID" );
+}
+case 3: {
+return gml_Script_tr( _inst , _other , "Mensaje", "Message", "Mensagem", "Messaggio", "消息" );
+}
+case 4: {
+return gml_Script_tr( _inst , _other , "Nombre", "Name", "Nome", "Nome", "名称" );
+}
+case 5: {
+return gml_Script_tr( _inst , _other , "Buscar", "Search", "Procurar", "Cerca", "搜索" );
+}
+case 6: {
+return gml_Script_tr( _inst , _other , "Código", "Code", "Código", "Codice", "代码" );
+}
+}
+;
+return "ID";
+}
+}
+
+function gml_Script_anon_40_98663_40_gml_Object_obj_online_mundo_Create_0( _inst, _other){ 
+{
+var gml_max = 32;
+if ( (yyGetBool(yyfequal(_inst.gmlfoco,"id"))) || (yyGetBool(yyfequal(_inst.gmlfoco,"amigo_id")))) {gml_max=16;}
+;
+if ( yyfequal(_inst.gmlfoco,"chat")) {gml_max=200;}
+;
+var gml_t = string_copy( string_replace_all( g_pBuiltIn.keyboard_string, "#", "" ), 1, gml_max );
+g_pBuiltIn.keyboard_string=gml_t;
+if ( yyfequal(_inst.gmlfoco,"nombre")) {_inst.gmlf_nombre=gml_t;}
+ else {if ( yyfequal(_inst.gmlfoco,"creador")) {_inst.gmlf_creador=gml_t;}
+ else {if ( yyfequal(_inst.gmlfoco,"mj_busca")) {{
+if ( yyfnotequal(gml_t,_inst.gmlmj_busca)) {{
+_inst.gmlmj_busca=gml_t;
+_inst.gmlmj_busca_t=g_pBuiltIn.get_current_time();
+_inst.gmlmj_scroll=0;
+}
+;}
+;
+}
+;}
+ else {if ( yyfequal(_inst.gmlfoco,"maker_nombre")) {{
+_inst.gmlnombre_nuevo=string_copy( string_replace_all( gml_t, " ", "_" ), 1, 20 );
+g_pBuiltIn.keyboard_string=_inst.gmlnombre_nuevo;
+}
+;}
+ else {if ( yyfequal(_inst.gmlfoco,"amigo_id")) {{
+_inst.gmlamigo_id_texto=string_upper( string_copy( gml_t, 1, 16 ) );
+g_pBuiltIn.keyboard_string=_inst.gmlamigo_id_texto;
+}
+;}
+ else {if ( yyfequal(_inst.gmlfoco,"chat")) {{
+_inst.gmlchat_texto=gml_t;
+}
+;}
+ else {if ( yyfequal(_inst.gmlfoco,"red_codigo")) {{
+_inst.gmlred_codigo=string_upper( string_copy( string_letters( gml_t ), 1, 4 ) );
+g_pBuiltIn.keyboard_string=_inst.gmlred_codigo;
+}
+;}
+ else {_inst.gmlid_texto=string_upper( gml_t );};};};};};};};
 }
 }
 
@@ -1830351,6 +1830667,17 @@ return ;
 // var mx = mouse_x - cx, my = mouse_y - cy
 // var clic = mouse_check_button_pressed(mb_left)
 // 
+// // En Android, al entrar en un campo de texto se abre el cuadro de texto del sistema (como al iniciar
+// // sesión o al poner el nombre de un nivel); lo que se escriba llega en el evento Async Diálogo (Other_63)
+// if (foco != foco_antes)
+// {
+//     foco_antes = foco
+//     if (foco != "" && obj_persistent.modo_android == 1)
+//     {
+//         peticion_foco = foco
+//         peticion_texto = get_string_async(titulo_campo(foco), keyboard_string)
+//     }
+// }
 // // --- Escritura en campos de texto (búsqueda e identificador) ---
 // if (foco != "")
 // {
@@ -1830361,19 +1830688,7 @@ return ;
 //         if clipboard_has_text()
 //             keyboard_string += string_trim(clipboard_get_text())
 //     }
-//     var _max = 32
-//     if (foco == "id" || foco == "amigo_id") _max = 16
-//     if (foco == "chat") _max = 200
-//     var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
-//     keyboard_string = _t
-//     if (foco == "nombre") f_nombre = _t
-//     else if (foco == "creador") f_creador = _t
-//     else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
-//     else if (foco == "maker_nombre") { nombre_nuevo = string_copy(string_replace_all(_t, " ", "_"), 1, 20); keyboard_string = nombre_nuevo }
-//     else if (foco == "amigo_id") { amigo_id_texto = string_upper(string_copy(_t, 1, 16)); keyboard_string = amigo_id_texto }
-//     else if (foco == "chat") { chat_texto = _t }
-//     else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
-//     else id_texto = string_upper(_t)
+//     texto_al_campo()
 // }
 // 
 // // --- Ventana IDENTIFICADOR ---
@@ -1831352,7 +1831667,7 @@ if ( (yyGetBool(!yyGetBool(is_undefined( global.gmlmp_empezar )))) && (yyGetBool
 var gml_e = global.gmlmp_empezar;
 global.gmlmp_empezar=g_pBuiltIn.undefined;
 if ( !yyGetBool(is_undefined( global.gmlmp_sala ))) {{
-_inst.gmlsel=( yyGetBool(is_struct( yyInst(_inst,_other,gml_e).gmlinfo )) ? yyInst(_inst,_other,gml_e).gmlinfo : __yy_gml_object_create( _inst, (global.gml___struct___67 = __yy_method( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0))));
+_inst.gmlsel=( yyGetBool(is_struct( yyInst(_inst,_other,gml_e).gmlinfo )) ? yyInst(_inst,_other,gml_e).gmlinfo : __yy_gml_object_create( _inst, (global.gml___struct___69 = __yy_method( _inst, gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0))));
 yyInst(_inst,_other,_inst.gmlsel).gmlcode=yyInst(_inst,_other,gml_e).gmlnivel;
 _inst.gmlmj_pend_red=gml_e;
 _inst.gmlred_cargando=true;
@@ -1831419,6 +1831734,17 @@ var gmlcx = camera_get_view_x( view_get_camera( 0 ) );
 var gmlcy = camera_get_view_y( view_get_camera( 0 ) );
 var gmlmx = yyfminus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_x()),__yy_gml_errCheck(gmlcx)), gmlmy = yyfminus(__yy_gml_errCheck(g_pBuiltIn.get_mouse_y()),__yy_gml_errCheck(gmlcy));
 var gmlclic = mouse_check_button_pressed( 1 );
+if ( yyfnotequal(_inst.gmlfoco,_inst.gmlfoco_antes)) {{
+_inst.gmlfoco_antes=_inst.gmlfoco;
+if ( (yyGetBool(yyfnotequal(_inst.gmlfoco,""))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x00000257)).gmlmodo_android,1)))) {{
+_inst.gmlpeticion_foco=_inst.gmlfoco;
+_inst.gmlpeticion_texto=get_string_async( __yyg_call_method(_inst.gmltitulo_campo)( _inst , _other , _inst.gmlfoco ), g_pBuiltIn.keyboard_string );
+}
+;}
+;
+}
+;}
+;
 if ( yyfnotequal(_inst.gmlfoco,"")) {{
 if ( (yyGetBool(keyboard_check_pressed( 32 ))) && (yyGetBool((yyGetBool(yyfequal(_inst.gmlfoco,"id"))) || (yyGetBool(yyfequal(_inst.gmlfoco,"amigo_id")))))) {{
 g_pBuiltIn.keyboard_string=string_replace_all( g_pBuiltIn.keyboard_string, " ", "" );
@@ -1831427,45 +1831753,7 @@ if ( yyGetBool(clipboard_has_text(  ))) {g_pBuiltIn.keyboard_string=yyfplus(g_pB
 }
 ;}
 ;
-var gml_max = 32;
-if ( (yyGetBool(yyfequal(_inst.gmlfoco,"id"))) || (yyGetBool(yyfequal(_inst.gmlfoco,"amigo_id")))) {gml_max=16;}
-;
-if ( yyfequal(_inst.gmlfoco,"chat")) {gml_max=200;}
-;
-var gml_t = string_copy( string_replace_all( g_pBuiltIn.keyboard_string, "#", "" ), 1, gml_max );
-g_pBuiltIn.keyboard_string=gml_t;
-if ( yyfequal(_inst.gmlfoco,"nombre")) {_inst.gmlf_nombre=gml_t;}
- else {if ( yyfequal(_inst.gmlfoco,"creador")) {_inst.gmlf_creador=gml_t;}
- else {if ( yyfequal(_inst.gmlfoco,"mj_busca")) {{
-if ( yyfnotequal(gml_t,_inst.gmlmj_busca)) {{
-_inst.gmlmj_busca=gml_t;
-_inst.gmlmj_busca_t=g_pBuiltIn.get_current_time();
-_inst.gmlmj_scroll=0;
-}
-;}
-;
-}
-;}
- else {if ( yyfequal(_inst.gmlfoco,"maker_nombre")) {{
-_inst.gmlnombre_nuevo=string_copy( string_replace_all( gml_t, " ", "_" ), 1, 20 );
-g_pBuiltIn.keyboard_string=_inst.gmlnombre_nuevo;
-}
-;}
- else {if ( yyfequal(_inst.gmlfoco,"amigo_id")) {{
-_inst.gmlamigo_id_texto=string_upper( string_copy( gml_t, 1, 16 ) );
-g_pBuiltIn.keyboard_string=_inst.gmlamigo_id_texto;
-}
-;}
- else {if ( yyfequal(_inst.gmlfoco,"chat")) {{
-_inst.gmlchat_texto=gml_t;
-}
-;}
- else {if ( yyfequal(_inst.gmlfoco,"red_codigo")) {{
-_inst.gmlred_codigo=string_upper( string_copy( string_letters( gml_t ), 1, 4 ) );
-g_pBuiltIn.keyboard_string=_inst.gmlred_codigo;
-}
-;}
- else {_inst.gmlid_texto=string_upper( gml_t );};};};};};};};
+__yyg_call_method(_inst.gmltexto_al_campo)( _inst , _other  );
 }
 ;}
 ;
@@ -1831574,7 +1831862,7 @@ return;
 ;
 if ( yyfequal(gml_hh,"maker")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_6920_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_6474_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1831591,21 +1831879,21 @@ return;
 ;
 if ( yyfequal(gml_hh,"explorar")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_7261_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_6815_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
 ;
 if ( yyfequal(gml_hh,"clasif")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_7394_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_6948_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
 ;
 if ( yyfequal(gml_hh,"multi")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_7623_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_7177_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1831619,7 +1831907,7 @@ return;
 ;}
 ;
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_8037_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_7591_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1831659,7 +1831947,7 @@ if ( yyfequal(_inst.gmlperfil_volver,"amigos")) {__yyg_call_method(_inst.gmlpedi
 ;
 }
 ;}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_9279_40_gml_Object_obj_online_mundo_Step_0) );};
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_8833_40_gml_Object_obj_online_mundo_Step_0) );};
 return;
 }
 ;}
@@ -1831743,7 +1832031,7 @@ return;
 ;
 if ( (yyGetBool(keyboard_check_pressed( 13 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(!yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 37, 190, 121, 17 ))))))) {{
 _inst.gmlfoco="";
-if ( (yyGetBool(yyfnotequal(_inst.gmlnombre_nuevo,""))) && (yyGetBool(yyfnotequal(_inst.gmlnombre_nuevo,global.gmlonline_user))) && (yyGetBool(yyfequal(_inst.gmlreq_nombre,(-1))))) {_inst.gmlreq_nombre=gml_Script_online_request( _inst , _other , "POST", "/api/me/name", __yy_gml_object_create( _inst, (global.gml___struct___68 = __yy_method( _inst, gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlnombre_nuevo) );}
+if ( (yyGetBool(yyfnotequal(_inst.gmlnombre_nuevo,""))) && (yyGetBool(yyfnotequal(_inst.gmlnombre_nuevo,global.gmlonline_user))) && (yyGetBool(yyfequal(_inst.gmlreq_nombre,(-1))))) {_inst.gmlreq_nombre=gml_Script_online_request( _inst , _other , "POST", "/api/me/name", __yy_gml_object_create( _inst, (global.gml___struct___70 = __yy_method( _inst, gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlnombre_nuevo) );}
 ;
 return;
 }
@@ -1831827,7 +1832115,7 @@ _inst.gmlmm_hover=gml_hh;
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(yyfequal(gml_hh,"volver")))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 if ( yyfnotequal(_inst.gmlmaker_sel,"")) {_inst.gmlmaker_sel="";}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_14681_40_gml_Object_obj_online_mundo_Step_0) );};
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_14235_40_gml_Object_obj_online_mundo_Step_0) );};
 return;
 }
 ;}
@@ -1831909,7 +1832197,7 @@ __yyg_call_method(_inst.gmlmj_sala_step)( _inst , _other  );
 var gml_nj = __yyg_call_method(_inst.gmlmj_jugadores)( _inst , _other  );
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 186, 23, 23 )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_16492_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_16046_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1831927,7 +1832215,7 @@ gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020001FB), 0, false );
 _inst.gmlmj_hover=gml_hh;
 if ( (yyGetBool(yyfgreaterequal(gml_nj,2))) && (yyGetBool((yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(yyfequal(gml_hh,"start"))))) || (yyGetBool(keyboard_check_pressed( 13 ))) || (yyGetBool(__yyg_call_method(_inst.gmlmj_start_mando)( _inst , _other  )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_17048_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_16602_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1831971,10 +1832259,10 @@ if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 if ( yyGetBool(_inst.gmlmj_red_niv)) {{
 _inst.gmlmj_red_niv=false;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_18085_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_17639_40_gml_Object_obj_online_mundo_Step_0) );
 }
 ;}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_18161_40_gml_Object_obj_online_mundo_Step_0) );};
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_17715_40_gml_Object_obj_online_mundo_Step_0) );};
 return;
 }
 ;}
@@ -1832026,7 +1832314,7 @@ if ( yyfnotequal(_inst.gmlreq_datos,(-1))) {return;}
 if ( yyGetBool(_inst.gmlmj_red_niv)) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 var gml_info = gml_lista[__yy_gml_array_check_index(gmli, gml_lista)];
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___69 = __yy_method( _inst, gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___71 = __yy_method( _inst, gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
 _inst.gmlmj_red_niv=false;
 _inst.gmlpantalla="red_sala";
 return;
@@ -1832034,7 +1832322,7 @@ return;
 ;}
 ;
 var gml_jug = (__yy_gml_array_create([]));
-var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyfgreaterequal(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,0)) {array_push( gml_jug, __yy_gml_object_create( _inst, (global.gml___struct___71 = __yy_method( _inst, gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpj) );}
+var gmlk = 0 ; for (; yyfless(gmlk,4) ; gmlk = (gmlk instanceof Long ? gmlk.add(1) : ++gmlk)) {if ( yyfgreaterequal(yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,0)) {array_push( gml_jug, __yy_gml_object_create( _inst, (global.gml___struct___73 = __yy_method( _inst, gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpad,yyInst(_inst,_other,_inst.gmlmj_slots[__yy_gml_array_check_index(gmlk, _inst.gmlmj_slots)]).gmlpj) );}
 };
 if ( yyfless(array_length( gml_jug ),2)) {{
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x02000305) );
@@ -1832074,8 +1832362,8 @@ var gml_atras = (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBo
 if ( yyGetBool(gml_atras)) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 if ( (yyGetBool(yyfequal(_inst.gmlpantalla,"red"))) && (yyGetBool(global.gmlapk_red))) {web_apk_cerrar(  );}
- else {if ( yyfequal(_inst.gmlpantalla,"red")) {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_21829_40_gml_Object_obj_online_mundo_Step_0) );}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_21885_40_gml_Object_obj_online_mundo_Step_0) );};};
+ else {if ( yyfequal(_inst.gmlpantalla,"red")) {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_21383_40_gml_Object_obj_online_mundo_Step_0) );}
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_21439_40_gml_Object_obj_online_mundo_Step_0) );};};
 return;
 }
 ;}
@@ -1832108,19 +1832396,19 @@ return;
 if ( yyfequal(gml_accion,"red")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 if ( (yyGetBool(yyfequal(g_pBuiltIn.get_os_type(),4))) && (yyGetBool(!yyGetBool(yyfnotequal(g_pBuiltIn.get_os_browser(),(-1)))))) {{
-extension_stubfunc_real( json_stringify( _inst , __yy_gml_object_create( _inst, (global.gml___struct___72 = __yy_method( _inst, gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_token : ""),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : ""),global.gmljugador,global.gmlidioma) ) );
+extension_stubfunc_real( json_stringify( _inst , __yy_gml_object_create( _inst, (global.gml___struct___74 = __yy_method( _inst, gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_token : ""),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : ""),global.gmljugador,global.gmlidioma) ) );
 return;
 }
 ;}
 ;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23032_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_22586_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
 ;
 if ( yyfequal(gml_accion,"local")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23177_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_22731_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832128,12 +1832416,12 @@ return;
 if ( (yyGetBool(yyfequal(gml_accion,"coop"))) || (yyGetBool(yyfequal(gml_accion,"comp")))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___73 = __yy_method( _inst, gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0)),gml_accion) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___75 = __yy_method( _inst, gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0)),gml_accion) );
 _inst.gmlred_busca_modo=gml_accion;
 _inst.gmlred_busca_t=0;
 _inst.gmlmj_busca="";
 __yyg_call_method(_inst.gmlmj_pedir_mundo)( _inst , _other  );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23667_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23221_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832141,8 +1832429,8 @@ return;
 if ( yyfequal(gml_accion,"crear")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___74 = __yy_method( _inst, gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0))) );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23932_40_gml_Object_obj_online_mundo_Step_0) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___76 = __yy_method( _inst, gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0))) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23486_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832153,7 +1832441,7 @@ global.gmlmp_lista=(__yy_gml_array_create([]));
 _inst.gmlred_lista_t=0;
 _inst.gmlred_codigo="";
 gml_Script_mp_conectar( _inst , _other  );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_24197_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_23751_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832165,7 +1832453,7 @@ return;
 if ( yyfequal(_inst.gmlpantalla,"red_buscar")) {{
 if ( yyfgreater(g_pBuiltIn.get_current_time(),_inst.gmlred_lista_t)) {{
 _inst.gmlred_lista_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),3000);
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___75 = __yy_method( _inst, gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___77 = __yy_method( _inst, gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0))) );
 }
 ;}
 ;
@@ -1832180,7 +1832468,7 @@ if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 _inst.gmlfoco="";
 gml_Script_mp_desconectar( _inst , _other  );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_24838_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_24392_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832212,8 +1832500,8 @@ if ( yyfequal(gml_hh,"unir")) {gml_unir=true;}
 var gml_s = gml_l[__yy_gml_array_check_index(real( string_delete( gml_hh, 1, 1 ) ), gml_l)];
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___76 = __yy_method( _inst, gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_s).gmlcodigo) );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_25737_40_gml_Object_obj_online_mundo_Step_0) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___78 = __yy_method( _inst, gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_s).gmlcodigo) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_25291_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832232,8 +1832520,8 @@ return;
 _inst.gmlfoco="";
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 global.gmlmp_sala=g_pBuiltIn.undefined;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___77 = __yy_method( _inst, gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlred_codigo) );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_26120_40_gml_Object_obj_online_mundo_Step_0) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___79 = __yy_method( _inst, gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0)),_inst.gmlred_codigo) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_25674_40_gml_Object_obj_online_mundo_Step_0) );
 }
 ;}
 ;
@@ -1832244,10 +1832532,10 @@ return;
 if ( yyfequal(_inst.gmlpantalla,"red_busca")) {{
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 185, 23, 23 )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___78 = __yy_method( _inst, gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___80 = __yy_method( _inst, gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0))) );
 gml_Script_mp_desconectar( _inst , _other  );
 _inst.gmlred_cargando=false;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_26561_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_26115_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832315,7 +1832603,7 @@ return;
 ;
 _inst.gmlred_quiere=false;
 var gml_info = _inst.gmlmj_mundo[__yy_gml_array_check_index(irandom( yyfminus(__yy_gml_errCheck(array_length( _inst.gmlmj_mundo )),1) ), _inst.gmlmj_mundo)];
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___79 = __yy_method( _inst, gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___81 = __yy_method( _inst, gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0)),yyInst(_inst,_other,gml_info).gmlcode,web_mp_retraso(  ),yyInst(_inst,_other,gml_info).gmlcode,yyInst(_inst,_other,gml_info).gmlname,yyInst(_inst,_other,gml_info).gmlauthor,yyInst(_inst,_other,gml_info).gmllikes,yyInst(_inst,_other,gml_info).gmlplays,yyInst(_inst,_other,gml_info).gmltag1,yyInst(_inst,_other,gml_info).gmltag2,yyInst(_inst,_other,gml_info).gmlstyle) );
 _inst.gmlred_busca_t=yyfplus(__yy_gml_errCheck(g_pBuiltIn.get_current_time()),100000);
 _inst.gmlred_cuenta_t=0;
 return;
@@ -1832338,10 +1832626,10 @@ if ( yyfequal(_inst.gmlpantalla,"red_sala")) {{
 var gml_s = global.gmlmp_sala;
 if ( (yyGetBool(keyboard_check_pressed( 27 ))) || (yyGetBool((yyGetBool(gmlclic)) && (yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 185, 23, 23 )))))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___81 = __yy_method( _inst, gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___83 = __yy_method( _inst, gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0))) );
 gml_Script_mp_desconectar( _inst , _other  );
 _inst.gmlred_cargando=false;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_29248_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_28802_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832362,7 +1832650,7 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 ;
 if ( yyfnotequal(gml_h,0)) {{
 global.gmljugador=yyfmod(__yy_gml_errCheck(yyfplus(yyfplus(__yy_gml_errCheck(global.gmljugador),__yy_gml_errCheck(sign( gml_h ))),4)),4);
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___82 = __yy_method( _inst, gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___84 = __yy_method( _inst, gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0)),( yyGetBool(gml_Script_online_logged_in( _inst , _other  )) ? global.gmlonline_user : "Jugador"),global.gmljugador) );
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020001FB) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020001FB), 0, false );
 }
@@ -1832387,20 +1832675,20 @@ if ( !yyGetBool(gmlclic)) {return;}
 if ( yyfequal(gml_hh,"publica")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 var gml_sa = (yyGetBool(variable_struct_exists( gml_s, "amigos" ))) && (yyGetBool(yyInst(_inst,_other,gml_s).gmlamigos));
-if ( yyGetBool(yyInst(_inst,_other,gml_s).gmlpublica)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___83 = __yy_method( _inst, gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0))) );}
- else {if ( yyGetBool(gml_sa)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___84 = __yy_method( _inst, gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0))) );}
- else {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___85 = __yy_method( _inst, gml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0))) );};};
+if ( yyGetBool(yyInst(_inst,_other,gml_s).gmlpublica)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___85 = __yy_method( _inst, gml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0))) );}
+ else {if ( yyGetBool(gml_sa)) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___86 = __yy_method( _inst, gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0))) );}
+ else {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___87 = __yy_method( _inst, gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0))) );};};
 }
 ;}
  else {if ( yyfequal(gml_hh,"modo")) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___86 = __yy_method( _inst, gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0)),( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"coop") ? "comp" : ( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"comp") ? "edit" : "coop"))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___88 = __yy_method( _inst, gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0)),( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"coop") ? "comp" : ( yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"comp") ? "edit" : "coop"))) );
 }
 ;}
  else {if ( (yyGetBool(yyfequal(gml_hh,"elegir"))) && (yyGetBool(yyfequal(yyInst(_inst,_other,gml_s).gmlmodo,"edit")))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 _inst.gmlred_cargando=true;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___87 = __yy_method( _inst, gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___89 = __yy_method( _inst, gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0))) );
 }
 ;}
  else {if ( yyfequal(gml_hh,"elegir")) {{
@@ -1832418,7 +1832706,7 @@ return;
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000008), 0, false );
 _inst.gmlmj_red_niv=true;
 _inst.gmlmj_tab=0;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_31957_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_31511_40_gml_Object_obj_online_mundo_Step_0) );
 }
 ;}
 ;};};};
@@ -1832429,7 +1832717,7 @@ return;
 if ( yyfequal(_inst.gmlpantalla,"clasif")) {{
 if ( yyGetBool(keyboard_check_pressed( 27 ))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_32170_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_31724_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832481,7 +1832769,7 @@ return;
 ;
 if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy, 5, 185, 23, 23 ))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_33703_40_gml_Object_obj_online_mundo_Step_0) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_33257_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832514,7 +1832802,7 @@ if ( yyGetBool(keyboard_check_pressed( 27 ))) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 _inst.gmlfoco="";
 if ( yyfequal(_inst.gmlpantalla,"detalle")) {_inst.gmlpantalla=_inst.gmlvolver_a;}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_34748_40_gml_Object_obj_online_mundo_Step_0) );};
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_34302_40_gml_Object_obj_online_mundo_Step_0) );};
 return;
 }
 ;}
@@ -1832550,7 +1832838,7 @@ if ( yyGetBool(__yyg_call_method(_inst.gmldentro)( _inst , _other , gmlmx, gmlmy
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200000F), 0, false );
 _inst.gmlfoco="";
 if ( yyfequal(_inst.gmlpantalla,"detalle")) {_inst.gmlpantalla=_inst.gmlvolver_a;}
- else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_35977_40_gml_Object_obj_online_mundo_Step_0) );};
+ else {__yyg_call_method(_inst.gmlfundido)( _inst , _other , __yy_method( _inst, gml_Script_anon_40_35531_40_gml_Object_obj_online_mundo_Step_0) );};
 return;
 }
 ;}
@@ -1832747,7 +1833035,7 @@ gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000007), 0, false );
 var gml_code = yyInst(_inst,_other,_inst.gmlsel).gmlcode;
 var gml_v = instance_create_depth( 0, 0, yyfminus(__yy_gml_errCheck(_inst.depth),100), YYASSET_REF(0x00000039) );
 yyInst(_inst,_other,gml_v).gmltexto=yyInst(_inst,_other,_inst.gmltxt).gmlborrar_pregunta;
-yyInst(_inst,_other,gml_v).gmlaccion=method( _inst, __yy_method( _inst, gml_Script_anon_40_41325_40_gml_Object_obj_online_mundo_Step_0) );
+yyInst(_inst,_other,gml_v).gmlaccion=method( _inst, __yy_method( _inst, gml_Script_anon_40_40879_40_gml_Object_obj_online_mundo_Step_0) );
 return;
 }
 ;}
@@ -1832787,11 +1833075,11 @@ return;
 ;}
 ;
 }
-function gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___69@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___69@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlname="";
 _inst.gmlauthor="";
@@ -1832804,7 +1833092,7 @@ _inst.gmlstyle=0;
 }
 }
 
-function gml_Script_anon_40_6920_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_6474_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="maker";
 _inst.gmlmaker_sel="";
@@ -1832812,13 +1833100,13 @@ _inst.gmlfoco="";
 }
 }
 
-function gml_Script_anon_40_7261_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_6815_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 __yyg_call_method(_inst.gmlcambiar_pestana)( _inst , _other , 0 );
 }
 }
 
-function gml_Script_anon_40_7394_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_6948_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="clasif";
 _inst.gmlclasif_tab=0;
@@ -1832826,32 +1833114,32 @@ __yyg_call_method(_inst.gmlpedir_clasif)( _inst , _other  );
 }
 }
 
-function gml_Script_anon_40_7623_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_7177_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="multi";
 _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script_anon_40_8037_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_7591_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="sinfin";
 instance_create_depth( 0, 0, yyfminus(__yy_gml_errCheck(_inst.depth),1), YYASSET_REF(0x00000036) );
 }
 }
 
-function gml_Script_anon_40_9279_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_8833_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 _inst.gmlpestana=0;
 }
 }
 
-function gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___68@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___68@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___70@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___70@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlusername=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1832860,44 +1833148,44 @@ _inst.gmlusername=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 
-function gml_Script_anon_40_14681_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_14235_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script_anon_40_16492_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_16046_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="multi";
 _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script_anon_40_17048_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_16602_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 __yyg_call_method(_inst.gmlmj_abrir_niveles)( _inst , _other  );
 }
 }
 
-function gml_Script_anon_40_18085_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_17639_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red_sala";
 _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script_anon_40_18161_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_17715_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="mj_local";
 _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___70@___struct___69@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___70@___struct___69@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___72@___struct___71@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___72@___struct___71@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlcode=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1832908,22 +1833196,6 @@ _inst.gmlplays=$$args[__yy_gml_array_check_index(2+ (4), $$args)];
 _inst.gmltag1=$$args[__yy_gml_array_check_index(2+ (5), $$args)];
 _inst.gmltag2=$$args[__yy_gml_array_check_index(2+ (6), $$args)];
 _inst.gmlstyle=$$args[__yy_gml_array_check_index(2+ (7), $$args)];
-}
-}
-}
-}
-
-function gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___69@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___69@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlt="empezar";
-_inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___70 = __yy_method( _inst, gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
 }
 }
 }
@@ -1832936,6 +1833208,22 @@ if (gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype.__
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
+_inst.gmlt="empezar";
+_inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___72 = __yy_method( _inst, gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
+}
+}
+}
+}
+
+function gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___73@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___73@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
 _inst.gmlpad=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 _inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 }
@@ -1832943,23 +1833231,23 @@ _inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
 }
 }
 
-function gml_Script_anon_40_21829_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_21383_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="multi";
 }
 }
 
-function gml_Script_anon_40_21885_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_21439_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___72@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___72@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___74@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___74@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmltoken=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1832971,64 +1833259,16 @@ _inst.gmlidioma=$$args[__yy_gml_array_check_index(2+ (3), $$args)];
 }
 }
 
-function gml_Script_anon_40_23032_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_22586_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red";
 }
 }
 
-function gml_Script_anon_40_23177_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_22731_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="mj_local";
 __yyg_call_method(_inst.gmlmj_reset_sala)( _inst , _other  );
-_inst.gmlmj_hover="";
-}
-}
-
-function gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___73@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___73@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlt="rapida";
-_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
-}
-}
-}
-
-function gml_Script_anon_40_23667_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-{
-_inst.gmlpantalla="red_busca";
-_inst.gmlmj_hover="";
-}
-}
-
-function gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___74@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___74@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{
-_inst.gmlt="crear";
-_inst.gmlpublica=false;
-_inst.gmlmodo="coop";
-}
-}
-}
-
-function gml_Script_anon_40_23932_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-{
-_inst.gmlpantalla="red_sala";
-_inst.gmlmj_hover="";
-}
-}
-
-function gml_Script_anon_40_24197_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-{
-_inst.gmlpantalla="red_buscar";
 _inst.gmlmj_hover="";
 }
 }
@@ -1833038,15 +1833278,18 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___75@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___75@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="lista";
+_inst.gmlt="rapida";
+_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
 }
 }
 }
 
-function gml_Script_anon_40_24838_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_23221_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
-_inst.gmlpantalla="red";
+_inst.gmlpantalla="red_busca";
 _inst.gmlmj_hover="";
 }
 }
@@ -1833056,18 +1833299,24 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___76@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___76@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="unir";
-_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
+_inst.gmlt="crear";
+_inst.gmlpublica=false;
+_inst.gmlmodo="coop";
 }
 }
 }
 
-function gml_Script_anon_40_25737_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_23486_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red_sala";
+_inst.gmlmj_hover="";
+}
+}
+
+function gml_Script_anon_40_23751_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+{
+_inst.gmlpantalla="red_buscar";
 _inst.gmlmj_hover="";
 }
 }
@@ -1833077,18 +1833326,15 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___77@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___77@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="unir";
-_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
+_inst.gmlt="lista";
 }
 }
 }
 
-function gml_Script_anon_40_26120_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_24392_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
-_inst.gmlpantalla="red_sala";
+_inst.gmlpantalla="red";
 _inst.gmlmj_hover="";
 }
 }
@@ -1833098,24 +1833344,66 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___78@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___78@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.gmlt="unir";
+_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
+}
+}
+}
+
+function gml_Script_anon_40_25291_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+{
+_inst.gmlpantalla="red_sala";
+_inst.gmlmj_hover="";
+}
+}
+
+function gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___79@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___79@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.gmlt="unir";
+_inst.gmlcodigo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
+}
+}
+}
+
+function gml_Script_anon_40_25674_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+{
+_inst.gmlpantalla="red_sala";
+_inst.gmlmj_hover="";
+}
+}
+
+function gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___80@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___80@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="salir";
 }
 }
 }
 
-function gml_Script_anon_40_26561_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_26115_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="red";
 _inst.gmlmj_hover="";
 }
 }
 
-function gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___80@___struct___79@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___80@___struct___79@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___82@___struct___81@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___82@___struct___81@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlcode=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1833131,50 +1833419,17 @@ _inst.gmlstyle=$$args[__yy_gml_array_check_index(2+ (7), $$args)];
 }
 }
 
-function gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___79@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___79@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlt="empezar";
-_inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
-_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___80 = __yy_method( _inst, gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
-}
-}
-}
-}
-
 function gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___81@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___81@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{
-_inst.gmlt="salir";
-}
-}
-}
-
-function gml_Script_anon_40_29248_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-{
-_inst.gmlpantalla="red";
-_inst.gmlmj_hover="";
-}
-}
-
-function gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___82@gml_Object_obj_online_mundo_Step_0"; }
-if (gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___82@gml_Object_obj_online_mundo_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="yo";
-_inst.gmlnombre=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+_inst.gmlt="empezar";
+_inst.gmlnivel=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlretraso=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+_inst.gmlinfo=__yy_gml_object_create( _inst, (global.gml___struct___82 = __yy_method( _inst, gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0)),$$args[__yy_gml_array_check_index(2+ (2), $$args)],$$args[__yy_gml_array_check_index(2+ (3), $$args)],$$args[__yy_gml_array_check_index(2+ (4), $$args)],$$args[__yy_gml_array_check_index(2+ (5), $$args)],$$args[__yy_gml_array_check_index(2+ (6), $$args)],$$args[__yy_gml_array_check_index(2+ (7), $$args)],$$args[__yy_gml_array_check_index(2+ (8), $$args)],$$args[__yy_gml_array_check_index(2+ (9), $$args)]);
 }
 }
 }
@@ -1833186,10 +1833441,15 @@ if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___83@gml_Objec
 if (gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___83@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
-_inst.gmlt="ajustes";
-_inst.gmlpublica=false;
-_inst.gmlamigos=true;
+_inst.gmlt="salir";
 }
+}
+}
+
+function gml_Script_anon_40_28802_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+{
+_inst.gmlpantalla="red";
+_inst.gmlmj_hover="";
 }
 }
 
@@ -1833198,10 +1833458,12 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___84@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___84@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
 {
-_inst.gmlt="ajustes";
-_inst.gmlpublica=false;
-_inst.gmlamigos=false;
+_inst.gmlt="yo";
+_inst.gmlnombre=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlpj=$$args[__yy_gml_array_check_index(2+ (1), $$args)];
+}
 }
 }
 }
@@ -1833213,7 +1833475,8 @@ if (gml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0.prototype.__
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
 _inst.gmlt="ajustes";
-_inst.gmlpublica=true;
+_inst.gmlpublica=false;
+_inst.gmlamigos=true;
 }
 }
 }
@@ -1833223,11 +1833486,10 @@ if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly 
 if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___86@gml_Object_obj_online_mundo_Step_0"; }
 if (gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___86@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="ajustes";
-_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
+_inst.gmlpublica=false;
+_inst.gmlamigos=false;
 }
 }
 }
@@ -1833238,47 +1833500,110 @@ if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___87@gml_Objec
 if (gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___87@gml_Object_obj_online_mundo_Step_0"; }{ 
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0.prototype);
 {
+_inst.gmlt="ajustes";
+_inst.gmlpublica=true;
+}
+}
+}
+
+function gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___88@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___88@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
+_inst.gmlt="ajustes";
+_inst.gmlmodo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+}
+}
+}
+}
+
+function gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___89@gml_Object_obj_online_mundo_Step_0"; }
+if (gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0.prototype.__type === undefined) { gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0.prototype.__type = "gml_Script____struct___89@gml_Object_obj_online_mundo_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0.prototype);
+{
 _inst.gmlt="empezar";
 }
 }
 }
 
-function gml_Script_anon_40_31957_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_31511_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 __yyg_call_method(_inst.gmlmj_abrir_niveles)( _inst , _other  );
 }
 }
 
-function gml_Script_anon_40_32170_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_31724_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script_anon_40_33703_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_33257_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script_anon_40_34748_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_34302_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script_anon_40_35977_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_35531_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlpantalla="hub";
 }
 }
 
-function gml_Script_anon_40_41325_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
+function gml_Script_anon_40_40879_40_gml_Object_obj_online_mundo_Step_0( _inst, _other){ 
 {
 _inst.gmlreq_borrar=gml_Script_online_request( _inst , _other , "DELETE", yyfplus("/api/levels/",__yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlsel).gmlcode)), g_pBuiltIn.undefined );
 }
 }
 
+
+// #####################################################################################################
+// // Cuadro de texto del sistema (Android): lo escrito va al campo y se suelta el foco, para que al volver a
+// // tocar el campo se abra otra vez. En el chat, además, se envía
+// if (ds_map_find_value(async_load, "id") == peticion_texto)
+// {
+//     peticion_texto = -1
+//     if (ds_map_find_value(async_load, "status"))
+//     {
+//         foco = peticion_foco
+//         keyboard_string = string_replace_all(ds_map_find_value(async_load, "result"), "#", "")
+//         texto_al_campo()
+//         if (peticion_foco == "chat" && pantalla == "chat") enviar_chat()
+//     }
+//     foco = ""; foco_antes = ""; keyboard_string = ""
+// }
+// 
+function gml_Object_obj_online_mundo_Other_63( _inst, _other )
+{
+if ( yyfequal(ds_map_find_value( g_pBuiltIn.get_async_load(), "id" ),_inst.gmlpeticion_texto)) {{
+_inst.gmlpeticion_texto=(-1);
+if ( yyGetBool(ds_map_find_value( g_pBuiltIn.get_async_load(), "status" ))) {{
+_inst.gmlfoco=_inst.gmlpeticion_foco;
+g_pBuiltIn.keyboard_string=string_replace_all( ds_map_find_value( g_pBuiltIn.get_async_load(), "result" ), "#", "" );
+__yyg_call_method(_inst.gmltexto_al_campo)( _inst , _other  );
+if ( (yyGetBool(yyfequal(_inst.gmlpeticion_foco,"chat"))) && (yyGetBool(yyfequal(_inst.gmlpantalla,"chat")))) {__yyg_call_method(_inst.gmlenviar_chat)( _inst , _other  );}
+;
+}
+;}
+;
+_inst.gmlfoco="";
+_inst.gmlfoco_antes="";
+g_pBuiltIn.keyboard_string="";
+}
+;}
+;
+}
 
 // #####################################################################################################
 // /// @description Respuestas del servidor
@@ -1833561,7 +1833886,7 @@ if ( yyfequal(gml_id,_inst.gmlreq_amigos)) {{
 _inst.gmlreq_amigos=(-1);
 var gmlr = gml_Script_online_parse_response( _inst , _other  );
 if ( yyGetBool(yyInst(_inst,_other,gmlr).gmlok)) {_inst.gmlamigos=gmlr;}
- else {_inst.gmlamigos=__yy_gml_object_create( _inst, (global.gml___struct___88 = __yy_method( _inst, gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62)),gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ));};
+ else {_inst.gmlamigos=__yy_gml_object_create( _inst, (global.gml___struct___90 = __yy_method( _inst, gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62)),gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ));};
 return;
 }
 ;}
@@ -1833570,7 +1833895,7 @@ if ( yyfequal(gml_id,_inst.gmlreq_notifs)) {{
 _inst.gmlreq_notifs=(-1);
 var gmlr = gml_Script_online_parse_response( _inst , _other  );
 if ( (yyGetBool(!yyGetBool(yyInst(_inst,_other,gmlr).gmlok))) || (yyGetBool(!yyGetBool(variable_struct_exists( gmlr, "items" ))))) {{
-if ( !yyGetBool(is_struct( _inst.gmlnotifs ))) {_inst.gmlnotifs=__yy_gml_object_create( _inst, (global.gml___struct___89 = __yy_method( _inst, gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62)),(__yy_gml_array_create([])));}
+if ( !yyGetBool(is_struct( _inst.gmlnotifs ))) {_inst.gmlnotifs=__yy_gml_object_create( _inst, (global.gml___struct___91 = __yy_method( _inst, gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62)),(__yy_gml_array_create([])));}
 ;
 return;
 }
@@ -1833714,7 +1834039,7 @@ _inst.gmlreq_perfil=(-1);
 var gmlr = gml_Script_online_parse_response( _inst , _other  );
 if ( yyGetBool(yyInst(_inst,_other,gmlr).gmlok)) {_inst.gmlperfil=gmlr;}
  else {{
-_inst.gmlperfil=__yy_gml_object_create( _inst, (global.gml___struct___91 = __yy_method( _inst, gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62)),gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ));
+_inst.gmlperfil=__yy_gml_object_create( _inst, (global.gml___struct___93 = __yy_method( _inst, gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62)),gml_Script_online_error_text( _inst , _other , yyInst(_inst,_other,gmlr).gmlerror ));
 }
 ;};
 return;
@@ -1833818,7 +1834143,7 @@ __yyg_call_method(_inst.gmlperfil_pestana)( _inst , _other , 0 );
 ;}
  else {{
 var gml_r = gmlr;
-__yyg_call_method(_inst.gmlfundido)( _inst , _other , method( __yy_gml_object_create( _inst, (global.gml___struct___92 = __yy_method( _inst, gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62)),_inst.id,gml_r), __yy_method( _inst, gml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62) ) );
+__yyg_call_method(_inst.gmlfundido)( _inst , _other , method( __yy_gml_object_create( _inst, (global.gml___struct___94 = __yy_method( _inst, gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62)),_inst.id,gml_r), __yy_method( _inst, gml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62) ) );
 }
 ;};
 }
@@ -1833857,7 +1834182,7 @@ _inst.gmlmj_pend_jug=g_pBuiltIn.undefined;
 if ( !yyGetBool(is_undefined( _inst.gmlmj_pend_red ))) {{
 _inst.gmlmj_pend_red=g_pBuiltIn.undefined;
 _inst.gmlred_cargando=false;
-gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___93 = __yy_method( _inst, gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62))) );
+gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___95 = __yy_method( _inst, gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62))) );
 global.gmlmp_sala=g_pBuiltIn.undefined;
 _inst.gmlpantalla="red";
 }
@@ -1833881,29 +1834206,14 @@ __yyg_call_method(_inst.gmlusar_datos)( _inst , _other , gmlr );
 ;}
 ;};};};};
 }
-function gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
+function gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___88@gml_Object_obj_online_mundo_Other_62"; }
-if (gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___88@gml_Object_obj_online_mundo_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___90@gml_Object_obj_online_mundo_Other_62"; }
+if (gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___90@gml_Object_obj_online_mundo_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlerror=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-}
-}
-}
-}
-
-function gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
-if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___89@gml_Object_obj_online_mundo_Other_62"; }
-if (gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___89@gml_Object_obj_online_mundo_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62.prototype);
-{ var $$args = Array.prototype.slice.call(arguments);
-{
-_inst.gmlitems=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
-_inst.gmlunseen=0;
-_inst.gmlchat_unread=0;
 }
 }
 }
@@ -1833916,17 +1834226,32 @@ if (gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62.prototype.
 if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
+_inst.gmlitems=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
+_inst.gmlunseen=0;
+_inst.gmlchat_unread=0;
+}
+}
+}
+}
+
+function gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
+if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___93@gml_Object_obj_online_mundo_Other_62"; }
+if (gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___93@gml_Object_obj_online_mundo_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype);
+{ var $$args = Array.prototype.slice.call(arguments);
+{
 _inst.gmlerror=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
 }
 }
 }
 }
 
-function gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
+function gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___92@gml_Object_obj_online_mundo_Other_62"; }
-if (gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___92@gml_Object_obj_online_mundo_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___94@gml_Object_obj_online_mundo_Other_62"; }
+if (gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___94@gml_Object_obj_online_mundo_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlo=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1833954,11 +1834279,11 @@ __yyg_call_method(__yy__v9183.gmlperfil_pestana)( __yy__v9183 , _inst , 0 );
 }
 }
 
-function gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
+function gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___93@gml_Object_obj_online_mundo_Other_62"; }
-if (gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___93@gml_Object_obj_online_mundo_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___95@gml_Object_obj_online_mundo_Other_62"; }
+if (gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62.prototype.__type === undefined) { gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62.prototype.__type = "gml_Script____struct___95@gml_Object_obj_online_mundo_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62.prototype);
 {
 _inst.gmlt="salir";
 }
@@ -1835356,7 +1835681,7 @@ if ( yyfequal(_inst.gmlmaker_sel,"cara")) {{
 if ( yyfequal(_inst.gmlmaker_pest,0)) {__yyg_call_method(_inst.gmldibujar_cabeza)( _inst , _other , gmlk, yyfplus(__yy_gml_errCheck(gml_gx),11), yyfplus(__yy_gml_errCheck(gml_gy),10) );}
  else {if ( yyfequal(_inst.gmlmaker_pest,1)) {__yyg_call_method(_inst.gmldibujar_cabeza)( _inst , _other , global.gmljugador, yyfplus(__yy_gml_errCheck(gml_gx),11), yyfplus(__yy_gml_errCheck(gml_gy),10), global.gmlnm_ropa, gmlk );}
  else {{
-gml_r = __yy_gml_array_check( gml_r, -3396 );
+gml_r = __yy_gml_array_check( gml_r, -3411 );
 gml_r[__yy_gml_array_check_index_set(yyfplus(10,__yy_gml_errCheck(_inst.gmlmaker_pest)))]=gmlk;
 __yyg_call_method(_inst.gmldibujar_pj)( _inst , _other , global.gmljugador, yyfplus(__yy_gml_errCheck(gml_gx),19), yyfplus(__yy_gml_errCheck(gml_gy),1), 1, gml_r );
 }
@@ -1835364,7 +1835689,7 @@ __yyg_call_method(_inst.gmldibujar_pj)( _inst , _other , global.gmljugador, yyfp
 }
 ;}
  else {{
-gml_r = __yy_gml_array_check( gml_r, -3396 );
+gml_r = __yy_gml_array_check( gml_r, -3411 );
 gml_r[__yy_gml_array_check_index_set(_inst.gmlmaker_pest)]=gmlk;
 __yyg_call_method(_inst.gmldibujar_pj)( _inst , _other , global.gmljugador, yyfplus(__yy_gml_errCheck(gml_gx),19), yyfplus(__yy_gml_errCheck(gml_gy),1), 1, gml_r );
 if ( (yyGetBool(yyfless(_inst.gmlmaker_pest,5))) && (yyGetBool(yyfgreater(gmlk,0))) && (yyGetBool(yyfless(gmlk,13)))) {{
@@ -1836687,21 +1837012,21 @@ _inst.gmlen_ajustes=false;
 }
 function gml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0( _inst, _other){ 
 {
-var ___sw4354___ = global.gmlidioma; 
-var ___swc4355___ = -1;
-if (yyCompareVal(___sw4354___,0,g_GMLMathEpsilon, false)==0) {
-___swc4355___ = 0;
+var ___sw4358___ = global.gmlidioma; 
+var ___swc4359___ = -1;
+if (yyCompareVal(___sw4358___,0,g_GMLMathEpsilon, false)==0) {
+___swc4359___ = 0;
 }
-else if (yyCompareVal(___sw4354___,2,g_GMLMathEpsilon, false)==0) {
-___swc4355___ = 1;
+else if (yyCompareVal(___sw4358___,2,g_GMLMathEpsilon, false)==0) {
+___swc4359___ = 1;
 }
-else if (yyCompareVal(___sw4354___,3,g_GMLMathEpsilon, false)==0) {
-___swc4355___ = 2;
+else if (yyCompareVal(___sw4358___,3,g_GMLMathEpsilon, false)==0) {
+___swc4359___ = 2;
 }
-else if (yyCompareVal(___sw4354___,4,g_GMLMathEpsilon, false)==0) {
-___swc4355___ = 3;
+else if (yyCompareVal(___sw4358___,4,g_GMLMathEpsilon, false)==0) {
+___swc4359___ = 3;
 }
-switch( ___swc4355___ ) {
+switch( ___swc4359___ ) {
 case 0: {
 _inst.gmltxt_boton="Borrar datos";
 _inst.gmltxt_aviso="¿Estás seguro?";
@@ -1837098,21 +1837423,21 @@ function gml_Object_obj_logo_c_Create_0( _inst, _other )
 _inst.gmlc_title=2758629;
 _inst.gmlc_letter=16777215;
 _inst.gmlx_pos=_inst.x;
-var ___sw4358___ = os_get_language(  ); 
-var ___swc4359___ = -1;
-if (yyCompareVal(___sw4358___,"es",g_GMLMathEpsilon, false)==0) {
-___swc4359___ = 0;
+var ___sw4362___ = os_get_language(  ); 
+var ___swc4363___ = -1;
+if (yyCompareVal(___sw4362___,"es",g_GMLMathEpsilon, false)==0) {
+___swc4363___ = 0;
 }
-else if (yyCompareVal(___sw4358___,"pt",g_GMLMathEpsilon, false)==0) {
-___swc4359___ = 1;
+else if (yyCompareVal(___sw4362___,"pt",g_GMLMathEpsilon, false)==0) {
+___swc4363___ = 1;
 }
-else if (yyCompareVal(___sw4358___,"it",g_GMLMathEpsilon, false)==0) {
-___swc4359___ = 2;
+else if (yyCompareVal(___sw4362___,"it",g_GMLMathEpsilon, false)==0) {
+___swc4363___ = 2;
 }
-else if (yyCompareVal(___sw4358___,"zh",g_GMLMathEpsilon, false)==0) {
-___swc4359___ = 3;
+else if (yyCompareVal(___sw4362___,"zh",g_GMLMathEpsilon, false)==0) {
+___swc4363___ = 3;
 }
-switch( ___swc4359___ ) {
+switch( ___swc4363___ ) {
 case 0: {
 global.gmlidioma=0;
 break;
@@ -1837922,21 +1838247,21 @@ draw_text( yyfplus(__yy_gml_errCheck(_inst.x),20), yyfplus(__yy_gml_errCheck(_in
 // 
 function gml_Object_obj_magic_Create_0( _inst, _other )
 {
-var ___sw4362___ = global.gmlapariencia; 
-var ___swc4363___ = -1;
-if (yyCompareVal(___sw4362___,0,g_GMLMathEpsilon, false)==0) {
-___swc4363___ = 0;
+var ___sw4366___ = global.gmlapariencia; 
+var ___swc4367___ = -1;
+if (yyCompareVal(___sw4366___,0,g_GMLMathEpsilon, false)==0) {
+___swc4367___ = 0;
 }
-else if (yyCompareVal(___sw4362___,1,g_GMLMathEpsilon, false)==0) {
-___swc4363___ = 1;
+else if (yyCompareVal(___sw4366___,1,g_GMLMathEpsilon, false)==0) {
+___swc4367___ = 1;
 }
-else if (yyCompareVal(___sw4362___,2,g_GMLMathEpsilon, false)==0) {
-___swc4363___ = 2;
+else if (yyCompareVal(___sw4366___,2,g_GMLMathEpsilon, false)==0) {
+___swc4367___ = 2;
 }
-else if (yyCompareVal(___sw4362___,3,g_GMLMathEpsilon, false)==0) {
-___swc4363___ = 3;
+else if (yyCompareVal(___sw4366___,3,g_GMLMathEpsilon, false)==0) {
+___swc4367___ = 3;
 }
-switch( ___swc4363___ ) {
+switch( ___swc4367___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001758);
 break;
@@ -1838447,24 +1838772,24 @@ for( var __yy__v9215 in __yy__v9214 ) {
 {
 gml_Script_instance_create( __yy__v9216 , _inst , __yy__v9216.x, __yy__v9216.y, YYASSET_REF(0x000002D2) );
 _inst.gmlint=choose( 0, 1, 2, 3, 4, 5, 6, 7 );
-var ___sw4374___ = _inst.gmlint; 
-var ___swc4375___ = -1;
-if (yyCompareVal(___sw4374___,1,g_GMLMathEpsilon, false)==0) {
-___swc4375___ = 0;
+var ___sw4378___ = _inst.gmlint; 
+var ___swc4379___ = -1;
+if (yyCompareVal(___sw4378___,1,g_GMLMathEpsilon, false)==0) {
+___swc4379___ = 0;
 }
-else if (yyCompareVal(___sw4374___,2,g_GMLMathEpsilon, false)==0) {
-___swc4375___ = 1;
+else if (yyCompareVal(___sw4378___,2,g_GMLMathEpsilon, false)==0) {
+___swc4379___ = 1;
 }
-else if (yyCompareVal(___sw4374___,3,g_GMLMathEpsilon, false)==0) {
-___swc4375___ = 2;
+else if (yyCompareVal(___sw4378___,3,g_GMLMathEpsilon, false)==0) {
+___swc4379___ = 2;
 }
-else if (yyCompareVal(___sw4374___,4,g_GMLMathEpsilon, false)==0) {
-___swc4375___ = 3;
+else if (yyCompareVal(___sw4378___,4,g_GMLMathEpsilon, false)==0) {
+___swc4379___ = 3;
 }
-else if (yyCompareVal(___sw4374___,5,g_GMLMathEpsilon, false)==0) {
-___swc4375___ = 4;
+else if (yyCompareVal(___sw4378___,5,g_GMLMathEpsilon, false)==0) {
+___swc4379___ = 4;
 }
-switch( ___swc4375___ ) {
+switch( ___swc4379___ ) {
 case 0: {
 gml_Script_instance_create( __yy__v9216 , _inst , yyfplus(__yy_gml_errCheck(__yy__v9216.x),8), __yy__v9216.y, YYASSET_REF(0x000000B8) );
 break;
@@ -1838633,24 +1838958,24 @@ for( var __yy__v9251 in __yy__v9250 ) {
 {
 gml_Script_instance_create( __yy__v9252 , _inst , __yy__v9252.x, __yy__v9252.y, YYASSET_REF(0x000002D2) );
 _inst.gmlint=choose( 0, 1, 2, 3, 4, 5, 6, 7 );
-var ___sw4376___ = _inst.gmlint; 
-var ___swc4377___ = -1;
-if (yyCompareVal(___sw4376___,1,g_GMLMathEpsilon, false)==0) {
-___swc4377___ = 0;
+var ___sw4380___ = _inst.gmlint; 
+var ___swc4381___ = -1;
+if (yyCompareVal(___sw4380___,1,g_GMLMathEpsilon, false)==0) {
+___swc4381___ = 0;
 }
-else if (yyCompareVal(___sw4376___,2,g_GMLMathEpsilon, false)==0) {
-___swc4377___ = 1;
+else if (yyCompareVal(___sw4380___,2,g_GMLMathEpsilon, false)==0) {
+___swc4381___ = 1;
 }
-else if (yyCompareVal(___sw4376___,3,g_GMLMathEpsilon, false)==0) {
-___swc4377___ = 2;
+else if (yyCompareVal(___sw4380___,3,g_GMLMathEpsilon, false)==0) {
+___swc4381___ = 2;
 }
-else if (yyCompareVal(___sw4376___,4,g_GMLMathEpsilon, false)==0) {
-___swc4377___ = 3;
+else if (yyCompareVal(___sw4380___,4,g_GMLMathEpsilon, false)==0) {
+___swc4381___ = 3;
 }
-else if (yyCompareVal(___sw4376___,5,g_GMLMathEpsilon, false)==0) {
-___swc4377___ = 4;
+else if (yyCompareVal(___sw4380___,5,g_GMLMathEpsilon, false)==0) {
+___swc4381___ = 4;
 }
-switch( ___swc4377___ ) {
+switch( ___swc4381___ ) {
 case 0: {
 gml_Script_instance_create( __yy__v9252 , _inst , yyfplus(__yy_gml_errCheck(__yy__v9252.x),8), __yy__v9252.y, YYASSET_REF(0x000000B8) );
 break;
@@ -1838819,24 +1839144,24 @@ for( var __yy__v9287 in __yy__v9286 ) {
 {
 gml_Script_instance_create( __yy__v9288 , _inst , __yy__v9288.x, __yy__v9288.y, YYASSET_REF(0x000002D2) );
 _inst.gmlint=choose( 0, 1, 2, 3, 4, 5, 6, 7 );
-var ___sw4378___ = _inst.gmlint; 
-var ___swc4379___ = -1;
-if (yyCompareVal(___sw4378___,1,g_GMLMathEpsilon, false)==0) {
-___swc4379___ = 0;
+var ___sw4382___ = _inst.gmlint; 
+var ___swc4383___ = -1;
+if (yyCompareVal(___sw4382___,1,g_GMLMathEpsilon, false)==0) {
+___swc4383___ = 0;
 }
-else if (yyCompareVal(___sw4378___,2,g_GMLMathEpsilon, false)==0) {
-___swc4379___ = 1;
+else if (yyCompareVal(___sw4382___,2,g_GMLMathEpsilon, false)==0) {
+___swc4383___ = 1;
 }
-else if (yyCompareVal(___sw4378___,3,g_GMLMathEpsilon, false)==0) {
-___swc4379___ = 2;
+else if (yyCompareVal(___sw4382___,3,g_GMLMathEpsilon, false)==0) {
+___swc4383___ = 2;
 }
-else if (yyCompareVal(___sw4378___,4,g_GMLMathEpsilon, false)==0) {
-___swc4379___ = 3;
+else if (yyCompareVal(___sw4382___,4,g_GMLMathEpsilon, false)==0) {
+___swc4383___ = 3;
 }
-else if (yyCompareVal(___sw4378___,5,g_GMLMathEpsilon, false)==0) {
-___swc4379___ = 4;
+else if (yyCompareVal(___sw4382___,5,g_GMLMathEpsilon, false)==0) {
+___swc4383___ = 4;
 }
-switch( ___swc4379___ ) {
+switch( ___swc4383___ ) {
 case 0: {
 gml_Script_instance_create( __yy__v9288 , _inst , yyfplus(__yy_gml_errCheck(__yy__v9288.x),8), __yy__v9288.y, YYASSET_REF(0x000000B8) );
 break;
@@ -1839005,24 +1839330,24 @@ for( var __yy__v9323 in __yy__v9322 ) {
 {
 gml_Script_instance_create( __yy__v9324 , _inst , __yy__v9324.x, __yy__v9324.y, YYASSET_REF(0x000002D2) );
 _inst.gmlint=choose( 0, 1, 2, 3, 4, 5, 6, 7 );
-var ___sw4380___ = _inst.gmlint; 
-var ___swc4381___ = -1;
-if (yyCompareVal(___sw4380___,1,g_GMLMathEpsilon, false)==0) {
-___swc4381___ = 0;
+var ___sw4384___ = _inst.gmlint; 
+var ___swc4385___ = -1;
+if (yyCompareVal(___sw4384___,1,g_GMLMathEpsilon, false)==0) {
+___swc4385___ = 0;
 }
-else if (yyCompareVal(___sw4380___,2,g_GMLMathEpsilon, false)==0) {
-___swc4381___ = 1;
+else if (yyCompareVal(___sw4384___,2,g_GMLMathEpsilon, false)==0) {
+___swc4385___ = 1;
 }
-else if (yyCompareVal(___sw4380___,3,g_GMLMathEpsilon, false)==0) {
-___swc4381___ = 2;
+else if (yyCompareVal(___sw4384___,3,g_GMLMathEpsilon, false)==0) {
+___swc4385___ = 2;
 }
-else if (yyCompareVal(___sw4380___,4,g_GMLMathEpsilon, false)==0) {
-___swc4381___ = 3;
+else if (yyCompareVal(___sw4384___,4,g_GMLMathEpsilon, false)==0) {
+___swc4385___ = 3;
 }
-else if (yyCompareVal(___sw4380___,5,g_GMLMathEpsilon, false)==0) {
-___swc4381___ = 4;
+else if (yyCompareVal(___sw4384___,5,g_GMLMathEpsilon, false)==0) {
+___swc4385___ = 4;
 }
-switch( ___swc4381___ ) {
+switch( ___swc4385___ ) {
 case 0: {
 gml_Script_instance_create( __yy__v9324 , _inst , yyfplus(__yy_gml_errCheck(__yy__v9324.x),8), __yy__v9324.y, YYASSET_REF(0x000000B8) );
 break;
@@ -1839191,24 +1839516,24 @@ for( var __yy__v9359 in __yy__v9358 ) {
 {
 gml_Script_instance_create( __yy__v9360 , _inst , __yy__v9360.x, __yy__v9360.y, YYASSET_REF(0x000002D2) );
 _inst.gmlint=choose( 0, 1, 2, 3, 4, 5, 6, 7 );
-var ___sw4382___ = _inst.gmlint; 
-var ___swc4383___ = -1;
-if (yyCompareVal(___sw4382___,1,g_GMLMathEpsilon, false)==0) {
-___swc4383___ = 0;
+var ___sw4386___ = _inst.gmlint; 
+var ___swc4387___ = -1;
+if (yyCompareVal(___sw4386___,1,g_GMLMathEpsilon, false)==0) {
+___swc4387___ = 0;
 }
-else if (yyCompareVal(___sw4382___,2,g_GMLMathEpsilon, false)==0) {
-___swc4383___ = 1;
+else if (yyCompareVal(___sw4386___,2,g_GMLMathEpsilon, false)==0) {
+___swc4387___ = 1;
 }
-else if (yyCompareVal(___sw4382___,3,g_GMLMathEpsilon, false)==0) {
-___swc4383___ = 2;
+else if (yyCompareVal(___sw4386___,3,g_GMLMathEpsilon, false)==0) {
+___swc4387___ = 2;
 }
-else if (yyCompareVal(___sw4382___,4,g_GMLMathEpsilon, false)==0) {
-___swc4383___ = 3;
+else if (yyCompareVal(___sw4386___,4,g_GMLMathEpsilon, false)==0) {
+___swc4387___ = 3;
 }
-else if (yyCompareVal(___sw4382___,5,g_GMLMathEpsilon, false)==0) {
-___swc4383___ = 4;
+else if (yyCompareVal(___sw4386___,5,g_GMLMathEpsilon, false)==0) {
+___swc4387___ = 4;
 }
-switch( ___swc4383___ ) {
+switch( ___swc4387___ ) {
 case 0: {
 gml_Script_instance_create( __yy__v9360 , _inst , yyfplus(__yy_gml_errCheck(__yy__v9360.x),8), __yy__v9360.y, YYASSET_REF(0x000000B8) );
 break;
@@ -1839582,21 +1839907,21 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {_inst.
 // 
 function gml_Object_obj_magikoopa_Create_0( _inst, _other )
 {
-var ___sw4386___ = global.gmlapariencia; 
-var ___swc4387___ = -1;
-if (yyCompareVal(___sw4386___,0,g_GMLMathEpsilon, false)==0) {
-___swc4387___ = 0;
+var ___sw4390___ = global.gmlapariencia; 
+var ___swc4391___ = -1;
+if (yyCompareVal(___sw4390___,0,g_GMLMathEpsilon, false)==0) {
+___swc4391___ = 0;
 }
-else if (yyCompareVal(___sw4386___,1,g_GMLMathEpsilon, false)==0) {
-___swc4387___ = 1;
+else if (yyCompareVal(___sw4390___,1,g_GMLMathEpsilon, false)==0) {
+___swc4391___ = 1;
 }
-else if (yyCompareVal(___sw4386___,2,g_GMLMathEpsilon, false)==0) {
-___swc4387___ = 2;
+else if (yyCompareVal(___sw4390___,2,g_GMLMathEpsilon, false)==0) {
+___swc4391___ = 2;
 }
-else if (yyCompareVal(___sw4386___,3,g_GMLMathEpsilon, false)==0) {
-___swc4387___ = 3;
+else if (yyCompareVal(___sw4390___,3,g_GMLMathEpsilon, false)==0) {
+___swc4391___ = 3;
 }
-switch( ___swc4387___ ) {
+switch( ___swc4391___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001760);
 _inst.gmls_magikoopa=YYASSET_REF(0x01001760);
@@ -1839749,21 +1840074,21 @@ _inst.gmlready=0;
 function gml_Object_obj_magikoopa_Alarm_0( _inst, _other )
 {
 if ( !yyGetBool(gml_Script_outside_view( _inst , _other  ))) {{
-var ___sw4390___ = global.gmlapariencia; 
-var ___swc4391___ = -1;
-if (yyCompareVal(___sw4390___,0,g_GMLMathEpsilon, false)==0) {
-___swc4391___ = 0;
+var ___sw4394___ = global.gmlapariencia; 
+var ___swc4395___ = -1;
+if (yyCompareVal(___sw4394___,0,g_GMLMathEpsilon, false)==0) {
+___swc4395___ = 0;
 }
-else if (yyCompareVal(___sw4390___,1,g_GMLMathEpsilon, false)==0) {
-___swc4391___ = 1;
+else if (yyCompareVal(___sw4394___,1,g_GMLMathEpsilon, false)==0) {
+___swc4395___ = 1;
 }
-else if (yyCompareVal(___sw4390___,2,g_GMLMathEpsilon, false)==0) {
-___swc4391___ = 2;
+else if (yyCompareVal(___sw4394___,2,g_GMLMathEpsilon, false)==0) {
+___swc4395___ = 2;
 }
-else if (yyCompareVal(___sw4390___,3,g_GMLMathEpsilon, false)==0) {
-___swc4391___ = 3;
+else if (yyCompareVal(___sw4394___,3,g_GMLMathEpsilon, false)==0) {
+___swc4395___ = 3;
 }
-switch( ___swc4391___ ) {
+switch( ___swc4395___ ) {
 case 0: {
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020002C2) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020002C2), 0, false );
@@ -1839985,21 +1840310,21 @@ function gml_Object_obj_magikoopa_Other_10( _inst, _other )
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),3), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
-var ___sw4394___ = global.gmlapariencia; 
-var ___swc4395___ = -1;
-if (yyCompareVal(___sw4394___,0,g_GMLMathEpsilon, false)==0) {
-___swc4395___ = 0;
+var ___sw4398___ = global.gmlapariencia; 
+var ___swc4399___ = -1;
+if (yyCompareVal(___sw4398___,0,g_GMLMathEpsilon, false)==0) {
+___swc4399___ = 0;
 }
-else if (yyCompareVal(___sw4394___,1,g_GMLMathEpsilon, false)==0) {
-___swc4395___ = 1;
+else if (yyCompareVal(___sw4398___,1,g_GMLMathEpsilon, false)==0) {
+___swc4399___ = 1;
 }
-else if (yyCompareVal(___sw4394___,2,g_GMLMathEpsilon, false)==0) {
-___swc4395___ = 2;
+else if (yyCompareVal(___sw4398___,2,g_GMLMathEpsilon, false)==0) {
+___swc4399___ = 2;
 }
-else if (yyCompareVal(___sw4394___,3,g_GMLMathEpsilon, false)==0) {
-___swc4395___ = 3;
+else if (yyCompareVal(___sw4398___,3,g_GMLMathEpsilon, false)==0) {
+___swc4399___ = 3;
 }
-switch( ___swc4395___ ) {
+switch( ___swc4399___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x0100175C);
 break;
@@ -1840595,27 +1840920,27 @@ _inst.gmlindex=yyfplus(_inst.gmlindex,0.25);
 if ( yyfequal(global.gmlapariencia,3)) {{
 if ( yyfequal(global.gmlbg_level,"underwater")) {_inst.gmlsprite=YYASSET_REF(0x01000DE0);}
  else {_inst.gmlsprite=YYASSET_REF(0x01000DE2);};
-var ___sw4398___ = global.gmlpowerup; 
-var ___swc4399___ = -1;
-if (yyCompareVal(___sw4398___,0,g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 0;
+var ___sw4402___ = global.gmlpowerup; 
+var ___swc4403___ = -1;
+if (yyCompareVal(___sw4402___,0,g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 0;
 }
-else if (yyCompareVal(___sw4398___,1,g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 1;
+else if (yyCompareVal(___sw4402___,1,g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 1;
 }
-else if (yyCompareVal(___sw4398___,2,g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 2;
+else if (yyCompareVal(___sw4402___,2,g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 2;
 }
-else if (yyCompareVal(___sw4398___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 3;
+else if (yyCompareVal(___sw4402___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 3;
 }
-else if (yyCompareVal(___sw4398___,(-43),g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 4;
+else if (yyCompareVal(___sw4402___,(-43),g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 4;
 }
-else if (yyCompareVal(___sw4398___,(-38),g_GMLMathEpsilon, false)==0) {
-___swc4399___ = 5;
+else if (yyCompareVal(___sw4402___,(-38),g_GMLMathEpsilon, false)==0) {
+___swc4403___ = 5;
 }
-switch( ___swc4399___ ) {
+switch( ___swc4403___ ) {
 case 0: {
 _inst.gmlindex=0;
 break;
@@ -1841191,21 +1841516,21 @@ function gml_Object_obj_mario_pballon_Create_0( _inst, _other )
 {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {yyInst(_inst,_other,YYASSET_REF(0x000001F1)).visible=false;}
 ;
-var ___sw4402___ = global.gmljugador; 
-var ___swc4403___ = -1;
-if (yyCompareVal(___sw4402___,0,g_GMLMathEpsilon, false)==0) {
-___swc4403___ = 0;
+var ___sw4406___ = global.gmljugador; 
+var ___swc4407___ = -1;
+if (yyCompareVal(___sw4406___,0,g_GMLMathEpsilon, false)==0) {
+___swc4407___ = 0;
 }
-else if (yyCompareVal(___sw4402___,1,g_GMLMathEpsilon, false)==0) {
-___swc4403___ = 1;
+else if (yyCompareVal(___sw4406___,1,g_GMLMathEpsilon, false)==0) {
+___swc4407___ = 1;
 }
-else if (yyCompareVal(___sw4402___,2,g_GMLMathEpsilon, false)==0) {
-___swc4403___ = 2;
+else if (yyCompareVal(___sw4406___,2,g_GMLMathEpsilon, false)==0) {
+___swc4407___ = 2;
 }
-else if (yyCompareVal(___sw4402___,3,g_GMLMathEpsilon, false)==0) {
-___swc4403___ = 3;
+else if (yyCompareVal(___sw4406___,3,g_GMLMathEpsilon, false)==0) {
+___swc4407___ = 3;
 }
-switch( ___swc4403___ ) {
+switch( ___swc4407___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010007EB);
 break;
@@ -1841353,21 +1841678,21 @@ __yy__v9447.gmlisduckhold=1;
 // 
 function gml_Object_obj_mario_pballon_Step_2( _inst, _other )
 {
-var ___sw4406___ = global.gmljugador; 
-var ___swc4407___ = -1;
-if (yyCompareVal(___sw4406___,0,g_GMLMathEpsilon, false)==0) {
-___swc4407___ = 0;
+var ___sw4410___ = global.gmljugador; 
+var ___swc4411___ = -1;
+if (yyCompareVal(___sw4410___,0,g_GMLMathEpsilon, false)==0) {
+___swc4411___ = 0;
 }
-else if (yyCompareVal(___sw4406___,1,g_GMLMathEpsilon, false)==0) {
-___swc4407___ = 1;
+else if (yyCompareVal(___sw4410___,1,g_GMLMathEpsilon, false)==0) {
+___swc4411___ = 1;
 }
-else if (yyCompareVal(___sw4406___,2,g_GMLMathEpsilon, false)==0) {
-___swc4407___ = 2;
+else if (yyCompareVal(___sw4410___,2,g_GMLMathEpsilon, false)==0) {
+___swc4411___ = 2;
 }
-else if (yyCompareVal(___sw4406___,3,g_GMLMathEpsilon, false)==0) {
-___swc4407___ = 3;
+else if (yyCompareVal(___sw4410___,3,g_GMLMathEpsilon, false)==0) {
+___swc4411___ = 3;
 }
-switch( ___swc4407___ ) {
+switch( ___swc4411___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010007EB);
 break;
@@ -1844522,21 +1844847,21 @@ gml_Script_mj_cargar( _inst , _other  );
 _inst.sprite_index=gml_Script_scr_marioidle( _inst , _other  );
 _inst.gmlpmeter=0;
 _inst.gmlcanjump=1;
-var ___sw4410___ = global.gmlpowerup; 
-var ___swc4411___ = -1;
-if (yyCompareVal(___sw4410___,0,g_GMLMathEpsilon, false)==0) {
-___swc4411___ = 0;
+var ___sw4414___ = global.gmlpowerup; 
+var ___swc4415___ = -1;
+if (yyCompareVal(___sw4414___,0,g_GMLMathEpsilon, false)==0) {
+___swc4415___ = 0;
 }
-else if (yyCompareVal(___sw4410___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4411___ = 1;
+else if (yyCompareVal(___sw4414___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4415___ = 1;
 }
-else if (yyCompareVal(___sw4410___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc4411___ = 2;
+else if (yyCompareVal(___sw4414___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc4415___ = 2;
 }
-else if (yyCompareVal(___sw4410___,(-82),g_GMLMathEpsilon, false)==0) {
-___swc4411___ = 3;
+else if (yyCompareVal(___sw4414___,(-82),g_GMLMathEpsilon, false)==0) {
+___swc4415___ = 3;
 }
-switch( ___swc4411___ ) {
+switch( ___swc4415___ ) {
 case 0: {
 _inst.mask_index=YYASSET_REF(0x010014E8);
 break;
@@ -1846144,21 +1846469,21 @@ return;
 ;}
 ;
 if ( yyfequal(_inst.gmlisduck,0)) {{
-var ___sw4416___ = global.gmlpowerup; 
-var ___swc4417___ = -1;
-if (yyCompareVal(___sw4416___,0,g_GMLMathEpsilon, false)==0) {
-___swc4417___ = 0;
+var ___sw4420___ = global.gmlpowerup; 
+var ___swc4421___ = -1;
+if (yyCompareVal(___sw4420___,0,g_GMLMathEpsilon, false)==0) {
+___swc4421___ = 0;
 }
-else if (yyCompareVal(___sw4416___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4417___ = 1;
+else if (yyCompareVal(___sw4420___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4421___ = 1;
 }
-else if (yyCompareVal(___sw4416___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc4417___ = 2;
+else if (yyCompareVal(___sw4420___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc4421___ = 2;
 }
-else if (yyCompareVal(___sw4416___,(-82),g_GMLMathEpsilon, false)==0) {
-___swc4417___ = 3;
+else if (yyCompareVal(___sw4420___,(-82),g_GMLMathEpsilon, false)==0) {
+___swc4421___ = 3;
 }
-switch( ___swc4417___ ) {
+switch( ___swc4421___ ) {
 case 0: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000346) ))) {_inst.mask_index=YYASSET_REF(0x0100024E);}
  else {_inst.mask_index=YYASSET_REF(0x010014E8);};
@@ -1846763,18 +1847088,18 @@ if ( (yyGetBool(yyfequal(global.gmlpowerup,(-29)))) && (yyGetBool(yyfequal(_inst
 }
 ;}
  else {if ( yyfequal(_inst.gmlisduck,1)) {{
-var ___sw4418___ = global.gmlpowerup; 
-var ___swc4419___ = -1;
-if (yyCompareVal(___sw4418___,0,g_GMLMathEpsilon, false)==0) {
-___swc4419___ = 0;
+var ___sw4422___ = global.gmlpowerup; 
+var ___swc4423___ = -1;
+if (yyCompareVal(___sw4422___,0,g_GMLMathEpsilon, false)==0) {
+___swc4423___ = 0;
 }
-else if (yyCompareVal(___sw4418___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4419___ = 1;
+else if (yyCompareVal(___sw4422___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4423___ = 1;
 }
-else if (yyCompareVal(___sw4418___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc4419___ = 2;
+else if (yyCompareVal(___sw4422___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc4423___ = 2;
 }
-switch( ___swc4419___ ) {
+switch( ___swc4423___ ) {
 case 0: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x00000346) ))) {_inst.mask_index=YYASSET_REF(0x0100024E);}
  else {_inst.mask_index=YYASSET_REF(0x010014E7);};
@@ -1847497,15 +1847822,15 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000002AD) ))) {instance_destroy( _
 ;}
 ;
 if ( yyfequal(_inst.gmlisswim,0)) {{
-var ___sw4426___ = _inst.gmlstate; 
-var ___swc4427___ = -1;
-if (yyCompareVal(___sw4426___,3,g_GMLMathEpsilon, false)==0) {
-___swc4427___ = 0;
+var ___sw4430___ = _inst.gmlstate; 
+var ___swc4431___ = -1;
+if (yyCompareVal(___sw4430___,3,g_GMLMathEpsilon, false)==0) {
+___swc4431___ = 0;
 }
-else if (yyCompareVal(___sw4426___,4,g_GMLMathEpsilon, false)==0) {
-___swc4427___ = 1;
+else if (yyCompareVal(___sw4430___,4,g_GMLMathEpsilon, false)==0) {
+___swc4431___ = 1;
 }
-switch( ___swc4427___ ) {
+switch( ___swc4431___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1847522,12 +1847847,12 @@ event_user( _inst , _other , 2 );
 }
 ;}
  else {{
-var ___sw4428___ = _inst.gmlstate; 
-var ___swc4429___ = -1;
-if (yyCompareVal(___sw4428___,3,g_GMLMathEpsilon, false)==0) {
-___swc4429___ = 0;
+var ___sw4432___ = _inst.gmlstate; 
+var ___swc4433___ = -1;
+if (yyCompareVal(___sw4432___,3,g_GMLMathEpsilon, false)==0) {
+___swc4433___ = 0;
 }
-switch( ___swc4429___ ) {
+switch( ___swc4433___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1847925,15 +1848250,15 @@ if ( yyfgreater(_inst.gmlstate,2)) {_inst.gmlstate=2;}
 }
 ;}
 ;
-var ___sw4430___ = global.gmlbg_level; 
-var ___swc4431___ = -1;
-if (yyCompareVal(___sw4430___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4431___ = 0;
+var ___sw4434___ = global.gmlbg_level; 
+var ___swc4435___ = -1;
+if (yyCompareVal(___sw4434___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4435___ = 0;
 }
-else if (yyCompareVal(___sw4430___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4431___ = 1;
+else if (yyCompareVal(___sw4434___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4435___ = 1;
 }
-switch( ___swc4431___ ) {
+switch( ___swc4435___ ) {
 case 0: {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlcamlock,1)))) {{
 if ( yyfless(_inst.y,yyfminus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),16))) {_inst.y=yyfminus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),16);}
@@ -1849348,18 +1849673,18 @@ if ( yyfless(_inst.gmlarrow,3)) {_inst.gmlarrow = (_inst.gmlarrow instanceof Lon
 ;
 if ( (yyGetBool(yyfgreater(_inst.gmlarrow,0))) && (yyGetBool((yyGetBool(gml_Script_mj_kr( _inst , _other , global.gmlsaltar_spin ))) || (yyGetBool(yyfequal(_inst.gmlstate,4))) || (yyGetBool(yyfnotequal(global.gmlpowerup,(-85))))))) {{
 if ( yyfequal(_inst.gmlarrow_ready,1)) {{
-var ___sw4434___ = _inst.gmlarrow; 
-var ___swc4435___ = -1;
-if (yyCompareVal(___sw4434___,1,g_GMLMathEpsilon, false)==0) {
-___swc4435___ = 0;
+var ___sw4438___ = _inst.gmlarrow; 
+var ___swc4439___ = -1;
+if (yyCompareVal(___sw4438___,1,g_GMLMathEpsilon, false)==0) {
+___swc4439___ = 0;
 }
-else if (yyCompareVal(___sw4434___,2,g_GMLMathEpsilon, false)==0) {
-___swc4435___ = 1;
+else if (yyCompareVal(___sw4438___,2,g_GMLMathEpsilon, false)==0) {
+___swc4439___ = 1;
 }
-else if (yyCompareVal(___sw4434___,3,g_GMLMathEpsilon, false)==0) {
-___swc4435___ = 2;
+else if (yyCompareVal(___sw4438___,3,g_GMLMathEpsilon, false)==0) {
+___swc4439___ = 2;
 }
-switch( ___swc4435___ ) {
+switch( ___swc4439___ ) {
 case 0: {
 var gmlposy = 20;
 break;
@@ -1850896,18 +1851221,18 @@ if ( yyfless(_inst.gmlarrow,3)) {_inst.gmlarrow = (_inst.gmlarrow instanceof Lon
 ;
 if ( (yyGetBool(yyfgreater(_inst.gmlarrow,0))) && (yyGetBool((yyGetBool(gml_Script_mj_kr( _inst , _other , global.gmlsaltar_spin ))) || (yyGetBool(yyfgreater(_inst.gmlstate,2))) || (yyGetBool(yyfnotequal(global.gmlpowerup,(-85))))))) {{
 if ( yyfequal(_inst.gmlarrow_ready,1)) {{
-var ___sw4438___ = _inst.gmlarrow; 
-var ___swc4439___ = -1;
-if (yyCompareVal(___sw4438___,1,g_GMLMathEpsilon, false)==0) {
-___swc4439___ = 0;
+var ___sw4442___ = _inst.gmlarrow; 
+var ___swc4443___ = -1;
+if (yyCompareVal(___sw4442___,1,g_GMLMathEpsilon, false)==0) {
+___swc4443___ = 0;
 }
-else if (yyCompareVal(___sw4438___,2,g_GMLMathEpsilon, false)==0) {
-___swc4439___ = 1;
+else if (yyCompareVal(___sw4442___,2,g_GMLMathEpsilon, false)==0) {
+___swc4443___ = 1;
 }
-else if (yyCompareVal(___sw4438___,3,g_GMLMathEpsilon, false)==0) {
-___swc4439___ = 2;
+else if (yyCompareVal(___sw4442___,3,g_GMLMathEpsilon, false)==0) {
+___swc4443___ = 2;
 }
-switch( ___swc4439___ ) {
+switch( ___swc4443___ ) {
 case 0: {
 var gmlposy = 20;
 break;
@@ -1851454,27 +1851779,27 @@ gml_Script_scr_lose_condition( _inst , _other  );
 ;}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmodo_vuelo,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000010F) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))))) {{
 if ( yyfequal(_inst.gmlhelmet,0)) {{
-var ___sw4444___ = global.gmlpowerup; 
-var ___swc4445___ = -1;
-if (yyCompareVal(___sw4444___,0,g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 0;
+var ___sw4448___ = global.gmlpowerup; 
+var ___swc4449___ = -1;
+if (yyCompareVal(___sw4448___,0,g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 0;
 }
-else if (yyCompareVal(___sw4444___,1,g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 1;
+else if (yyCompareVal(___sw4448___,1,g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 1;
 }
-else if (yyCompareVal(___sw4444___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 2;
+else if (yyCompareVal(___sw4448___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 2;
 }
-else if (yyCompareVal(___sw4444___,(-80),g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 3;
+else if (yyCompareVal(___sw4448___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 3;
 }
-else if (yyCompareVal(___sw4444___,3,g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 4;
+else if (yyCompareVal(___sw4448___,3,g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 4;
 }
-else if (yyCompareVal(___sw4444___,(-39),g_GMLMathEpsilon, false)==0) {
-___swc4445___ = 5;
+else if (yyCompareVal(___sw4448___,(-39),g_GMLMathEpsilon, false)==0) {
+___swc4449___ = 5;
 }
-switch( ___swc4445___ ) {
+switch( ___swc4449___ ) {
 case 0: {
 _inst.visible=false;
 gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000010F) );
@@ -1851597,21 +1851922,21 @@ for( var __yy__v9860 in __yy__v9859 ) {
  var __yy__v9861 = __yy__v9859[__yy__v9860];
 {
 __yy__v9861.gmlc_powerup=1;
-var ___sw4446___ = global.gmlapariencia; 
-var ___swc4447___ = -1;
-if (yyCompareVal(___sw4446___,0,g_GMLMathEpsilon, false)==0) {
-___swc4447___ = 0;
+var ___sw4450___ = global.gmlapariencia; 
+var ___swc4451___ = -1;
+if (yyCompareVal(___sw4450___,0,g_GMLMathEpsilon, false)==0) {
+___swc4451___ = 0;
 }
-else if (yyCompareVal(___sw4446___,1,g_GMLMathEpsilon, false)==0) {
-___swc4447___ = 1;
+else if (yyCompareVal(___sw4450___,1,g_GMLMathEpsilon, false)==0) {
+___swc4451___ = 1;
 }
-else if (yyCompareVal(___sw4446___,2,g_GMLMathEpsilon, false)==0) {
-___swc4447___ = 2;
+else if (yyCompareVal(___sw4450___,2,g_GMLMathEpsilon, false)==0) {
+___swc4451___ = 2;
 }
-else if (yyCompareVal(___sw4446___,3,g_GMLMathEpsilon, false)==0) {
-___swc4447___ = 3;
+else if (yyCompareVal(___sw4450___,3,g_GMLMathEpsilon, false)==0) {
+___swc4451___ = 3;
 }
-switch( ___swc4447___ ) {
+switch( ___swc4451___ ) {
 case 0: {
 __yy__v9861.gmlsprite_powerup=YYASSET_REF(0x010017E5);
 break;
@@ -1851939,21 +1852264,21 @@ function gml_Object_obj_mariostart_m_Alarm_1( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,3)) {gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020000A0), 0, false );}
  else {{
-var ___sw4450___ = global.gmljugador; 
-var ___swc4451___ = -1;
-if (yyCompareVal(___sw4450___,0,g_GMLMathEpsilon, false)==0) {
-___swc4451___ = 0;
+var ___sw4454___ = global.gmljugador; 
+var ___swc4455___ = -1;
+if (yyCompareVal(___sw4454___,0,g_GMLMathEpsilon, false)==0) {
+___swc4455___ = 0;
 }
-else if (yyCompareVal(___sw4450___,1,g_GMLMathEpsilon, false)==0) {
-___swc4451___ = 1;
+else if (yyCompareVal(___sw4454___,1,g_GMLMathEpsilon, false)==0) {
+___swc4455___ = 1;
 }
-else if (yyCompareVal(___sw4450___,2,g_GMLMathEpsilon, false)==0) {
-___swc4451___ = 2;
+else if (yyCompareVal(___sw4454___,2,g_GMLMathEpsilon, false)==0) {
+___swc4455___ = 2;
 }
-else if (yyCompareVal(___sw4450___,3,g_GMLMathEpsilon, false)==0) {
-___swc4451___ = 3;
+else if (yyCompareVal(___sw4454___,3,g_GMLMathEpsilon, false)==0) {
+___swc4455___ = 3;
 }
-switch( ___swc4451___ ) {
+switch( ___swc4455___ ) {
 case 0: {
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020000A0), 0, false );
 break;
@@ -1852099,21 +1852424,21 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=25;
 // 
 function gml_Object_obj_mariostart_m_Other_11( _inst, _other )
 {
-var ___sw4454___ = global.gmlapariencia; 
-var ___swc4455___ = -1;
-if (yyCompareVal(___sw4454___,0,g_GMLMathEpsilon, false)==0) {
-___swc4455___ = 0;
+var ___sw4458___ = global.gmlapariencia; 
+var ___swc4459___ = -1;
+if (yyCompareVal(___sw4458___,0,g_GMLMathEpsilon, false)==0) {
+___swc4459___ = 0;
 }
-else if (yyCompareVal(___sw4454___,1,g_GMLMathEpsilon, false)==0) {
-___swc4455___ = 1;
+else if (yyCompareVal(___sw4458___,1,g_GMLMathEpsilon, false)==0) {
+___swc4459___ = 1;
 }
-else if (yyCompareVal(___sw4454___,2,g_GMLMathEpsilon, false)==0) {
-___swc4455___ = 2;
+else if (yyCompareVal(___sw4458___,2,g_GMLMathEpsilon, false)==0) {
+___swc4459___ = 2;
 }
-else if (yyCompareVal(___sw4454___,3,g_GMLMathEpsilon, false)==0) {
-___swc4455___ = 3;
+else if (yyCompareVal(___sw4458___,3,g_GMLMathEpsilon, false)==0) {
+___swc4459___ = 3;
 }
-switch( ___swc4455___ ) {
+switch( ___swc4459___ ) {
 case 0: {
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000284), 0, false );
 break;
@@ -1854270,27 +1854595,27 @@ _inst.gmldisablecontrols=0;
  else {{
 _inst.sprite_index=gml_Script_scr_NSMBU_groundpound_stop( _inst , _other  );
 _inst.image_speed=0;
-var ___sw4482___ = global.gmlpowerup; 
-var ___swc4483___ = -1;
-if (yyCompareVal(___sw4482___,0,g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 0;
+var ___sw4486___ = global.gmlpowerup; 
+var ___swc4487___ = -1;
+if (yyCompareVal(___sw4486___,0,g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 0;
 }
-else if (yyCompareVal(___sw4482___,1,g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 1;
+else if (yyCompareVal(___sw4486___,1,g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 1;
 }
-else if (yyCompareVal(___sw4482___,2,g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 2;
+else if (yyCompareVal(___sw4486___,2,g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 2;
 }
-else if (yyCompareVal(___sw4482___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 3;
+else if (yyCompareVal(___sw4486___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 3;
 }
-else if (yyCompareVal(___sw4482___,(-43),g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 4;
+else if (yyCompareVal(___sw4486___,(-43),g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 4;
 }
-else if (yyCompareVal(___sw4482___,(-38),g_GMLMathEpsilon, false)==0) {
-___swc4483___ = 5;
+else if (yyCompareVal(___sw4486___,(-38),g_GMLMathEpsilon, false)==0) {
+___swc4487___ = 5;
 }
-switch( ___swc4483___ ) {
+switch( ___swc4487___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1854654,34 +1854979,34 @@ _inst.image_speed=0.5;
 }
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.gmlhelice_fly,0))) && (yyGetBool(yyfless(_inst.gmlhelice_fly,5)))) {{
-var ___sw4484___ = _inst.gmlhelice_fly; 
-var ___swc4485___ = -1;
-if (yyCompareVal(___sw4484___,1,g_GMLMathEpsilon, false)==0) {
-___swc4485___ = 0;
+var ___sw4488___ = _inst.gmlhelice_fly; 
+var ___swc4489___ = -1;
+if (yyCompareVal(___sw4488___,1,g_GMLMathEpsilon, false)==0) {
+___swc4489___ = 0;
 }
-else if (yyCompareVal(___sw4484___,2,g_GMLMathEpsilon, false)==0) {
-___swc4485___ = 1;
+else if (yyCompareVal(___sw4488___,2,g_GMLMathEpsilon, false)==0) {
+___swc4489___ = 1;
 }
-else if (yyCompareVal(___sw4484___,3,g_GMLMathEpsilon, false)==0) {
-___swc4485___ = 2;
+else if (yyCompareVal(___sw4488___,3,g_GMLMathEpsilon, false)==0) {
+___swc4489___ = 2;
 }
-else if (yyCompareVal(___sw4484___,4,g_GMLMathEpsilon, false)==0) {
-___swc4485___ = 3;
+else if (yyCompareVal(___sw4488___,4,g_GMLMathEpsilon, false)==0) {
+___swc4489___ = 3;
 }
-switch( ___swc4485___ ) {
+switch( ___swc4489___ ) {
 case 0: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4486___ = global.gmlpowerup; 
-var ___swc4487___ = -1;
-if (yyCompareVal(___sw4486___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4487___ = 0;
+var ___sw4490___ = global.gmlpowerup; 
+var ___swc4491___ = -1;
+if (yyCompareVal(___sw4490___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4491___ = 0;
 }
-else if (yyCompareVal(___sw4486___,1,g_GMLMathEpsilon, false)==0) {
-___swc4487___ = 1;
+else if (yyCompareVal(___sw4490___,1,g_GMLMathEpsilon, false)==0) {
+___swc4491___ = 1;
 }
-switch( ___swc4487___ ) {
+switch( ___swc4491___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1854708,15 +1855033,15 @@ case 1: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4488___ = global.gmlpowerup; 
-var ___swc4489___ = -1;
-if (yyCompareVal(___sw4488___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4489___ = 0;
+var ___sw4492___ = global.gmlpowerup; 
+var ___swc4493___ = -1;
+if (yyCompareVal(___sw4492___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4493___ = 0;
 }
-else if (yyCompareVal(___sw4488___,1,g_GMLMathEpsilon, false)==0) {
-___swc4489___ = 1;
+else if (yyCompareVal(___sw4492___,1,g_GMLMathEpsilon, false)==0) {
+___swc4493___ = 1;
 }
-switch( ___swc4489___ ) {
+switch( ___swc4493___ ) {
 case 0: {
 _inst.SetImageIndexGML( 2 );
 break;
@@ -1854755,15 +1855080,15 @@ case 2: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4490___ = global.gmlpowerup; 
-var ___swc4491___ = -1;
-if (yyCompareVal(___sw4490___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4491___ = 0;
+var ___sw4494___ = global.gmlpowerup; 
+var ___swc4495___ = -1;
+if (yyCompareVal(___sw4494___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4495___ = 0;
 }
-else if (yyCompareVal(___sw4490___,1,g_GMLMathEpsilon, false)==0) {
-___swc4491___ = 1;
+else if (yyCompareVal(___sw4494___,1,g_GMLMathEpsilon, false)==0) {
+___swc4495___ = 1;
 }
-switch( ___swc4491___ ) {
+switch( ___swc4495___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1854902,18 +1855227,18 @@ if ( (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_NSMBU_triple_jump0
 var gmltriple_2 = choose( 1, 0, 1, 1, 0, 2 );
 _inst.gmltriple_number=33;
 _inst.SetImageIndexGML( 0 );
-var ___sw4492___ = gmltriple_2; 
-var ___swc4493___ = -1;
-if (yyCompareVal(___sw4492___,0,g_GMLMathEpsilon, false)==0) {
-___swc4493___ = 0;
+var ___sw4496___ = gmltriple_2; 
+var ___swc4497___ = -1;
+if (yyCompareVal(___sw4496___,0,g_GMLMathEpsilon, false)==0) {
+___swc4497___ = 0;
 }
-else if (yyCompareVal(___sw4492___,1,g_GMLMathEpsilon, false)==0) {
-___swc4493___ = 1;
+else if (yyCompareVal(___sw4496___,1,g_GMLMathEpsilon, false)==0) {
+___swc4497___ = 1;
 }
-else if (yyCompareVal(___sw4492___,2,g_GMLMathEpsilon, false)==0) {
-___swc4493___ = 2;
+else if (yyCompareVal(___sw4496___,2,g_GMLMathEpsilon, false)==0) {
+___swc4497___ = 2;
 }
-switch( ___swc4493___ ) {
+switch( ___swc4497___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_triple_jump0( _inst , _other  );
 break;
@@ -1855062,15 +1855387,15 @@ _inst.image_speed=0.3;
 ;}
  else {if ( (yyGetBool((yyGetBool(yyfequal(_inst.gmlinclown,0))) && (yyGetBool(yyfgreater(_inst.vspeed,0))))) || (yyGetBool(collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_top),4), _inst.bbox_right, yyfminus(__yy_gml_errCheck(_inst.bbox_bottom),1), YYASSET_REF(0x0000006A), 0, 0 )))) {{
 if ( (yyGetBool((yyGetBool(yyfequal(global.gmlpowerup,(-43)))) && (yyGetBool(!yyGetBool(gml_Script_gato_3dw( _inst , _other  )))))) && (yyGetBool(gml_Script_mj_k( _inst , _other , global.gmlsaltar ))) && (yyGetBool(yyfequal(_inst.gmlholding,0))) && (yyGetBool(yyfequal(_inst.gmlstompstyle,0))) && (yyGetBool(yyfequal(_inst.gmlairspin,0))) && (yyGetBool(yyfequal(_inst.gmlwalljump,0))) && (yyGetBool(yyfequal(_inst.gmlisduck,0))) && (yyGetBool(yyfgreater(_inst.vspeed,0)))) {{
-var ___sw4494___ = _inst.sprite_index; 
-var ___swc4495___ = -1;
-if (yyCompareVal(___sw4494___,YYASSET_REF(0x01000C0F),g_GMLMathEpsilon, false)==0) {
-___swc4495___ = 0;
+var ___sw4498___ = _inst.sprite_index; 
+var ___swc4499___ = -1;
+if (yyCompareVal(___sw4498___,YYASSET_REF(0x01000C0F),g_GMLMathEpsilon, false)==0) {
+___swc4499___ = 0;
 }
-else if (yyCompareVal(___sw4494___,YYASSET_REF(0x01000C13),g_GMLMathEpsilon, false)==0) {
-___swc4495___ = 1;
+else if (yyCompareVal(___sw4498___,YYASSET_REF(0x01000C13),g_GMLMathEpsilon, false)==0) {
+___swc4499___ = 1;
 }
-switch( ___swc4495___ ) {
+switch( ___swc4499___ ) {
 case 0: {
 if ( yyfequal(_inst.gmldirect_turn,1)) {{
 if ( yyflessequal(_inst.image_index,1)) {{
@@ -1855133,18 +1855458,18 @@ _inst.gmljump_type=1;
 }
 ;}
 ;
-var ___sw4496___ = _inst.gmljump_type; 
-var ___swc4497___ = -1;
-if (yyCompareVal(___sw4496___,1,g_GMLMathEpsilon, false)==0) {
-___swc4497___ = 0;
+var ___sw4500___ = _inst.gmljump_type; 
+var ___swc4501___ = -1;
+if (yyCompareVal(___sw4500___,1,g_GMLMathEpsilon, false)==0) {
+___swc4501___ = 0;
 }
-else if (yyCompareVal(___sw4496___,2,g_GMLMathEpsilon, false)==0) {
-___swc4497___ = 1;
+else if (yyCompareVal(___sw4500___,2,g_GMLMathEpsilon, false)==0) {
+___swc4501___ = 1;
 }
-else if (yyCompareVal(___sw4496___,3,g_GMLMathEpsilon, false)==0) {
-___swc4497___ = 2;
+else if (yyCompareVal(___sw4500___,3,g_GMLMathEpsilon, false)==0) {
+___swc4501___ = 2;
 }
-switch( ___swc4497___ ) {
+switch( ___swc4501___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_jump1( _inst , _other  );
 break;
@@ -1855172,18 +1855497,18 @@ _inst.SetImageIndexGML( 34.5 );
  else {{
 if ( yyfequal(_inst.gmljump_type,0)) {_inst.gmljump_type=choose( 1, 2, 3 );}
 ;
-var ___sw4498___ = _inst.gmljump_type; 
-var ___swc4499___ = -1;
-if (yyCompareVal(___sw4498___,1,g_GMLMathEpsilon, false)==0) {
-___swc4499___ = 0;
+var ___sw4502___ = _inst.gmljump_type; 
+var ___swc4503___ = -1;
+if (yyCompareVal(___sw4502___,1,g_GMLMathEpsilon, false)==0) {
+___swc4503___ = 0;
 }
-else if (yyCompareVal(___sw4498___,2,g_GMLMathEpsilon, false)==0) {
-___swc4499___ = 1;
+else if (yyCompareVal(___sw4502___,2,g_GMLMathEpsilon, false)==0) {
+___swc4503___ = 1;
 }
-else if (yyCompareVal(___sw4498___,3,g_GMLMathEpsilon, false)==0) {
-___swc4499___ = 2;
+else if (yyCompareVal(___sw4502___,3,g_GMLMathEpsilon, false)==0) {
+___swc4503___ = 2;
 }
-switch( ___swc4499___ ) {
+switch( ___swc4503___ ) {
 case 0: {
 if ( (yyGetBool(yyfnotequal(_inst.sprite_index,gml_Script_scr_NSMBU_jump1( _inst , _other  )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))))) {_inst.SetImageIndexGML( 0 );}
 ;
@@ -1855317,34 +1855642,34 @@ _inst.gmljumpnow=0;
 }
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.gmlhelice_fly,0))) && (yyGetBool(yyfless(_inst.gmlhelice_fly,5)))) {{
-var ___sw4500___ = _inst.gmlhelice_fly; 
-var ___swc4501___ = -1;
-if (yyCompareVal(___sw4500___,1,g_GMLMathEpsilon, false)==0) {
-___swc4501___ = 0;
+var ___sw4504___ = _inst.gmlhelice_fly; 
+var ___swc4505___ = -1;
+if (yyCompareVal(___sw4504___,1,g_GMLMathEpsilon, false)==0) {
+___swc4505___ = 0;
 }
-else if (yyCompareVal(___sw4500___,2,g_GMLMathEpsilon, false)==0) {
-___swc4501___ = 1;
+else if (yyCompareVal(___sw4504___,2,g_GMLMathEpsilon, false)==0) {
+___swc4505___ = 1;
 }
-else if (yyCompareVal(___sw4500___,3,g_GMLMathEpsilon, false)==0) {
-___swc4501___ = 2;
+else if (yyCompareVal(___sw4504___,3,g_GMLMathEpsilon, false)==0) {
+___swc4505___ = 2;
 }
-else if (yyCompareVal(___sw4500___,4,g_GMLMathEpsilon, false)==0) {
-___swc4501___ = 3;
+else if (yyCompareVal(___sw4504___,4,g_GMLMathEpsilon, false)==0) {
+___swc4505___ = 3;
 }
-switch( ___swc4501___ ) {
+switch( ___swc4505___ ) {
 case 0: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4502___ = global.gmlpowerup; 
-var ___swc4503___ = -1;
-if (yyCompareVal(___sw4502___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4503___ = 0;
+var ___sw4506___ = global.gmlpowerup; 
+var ___swc4507___ = -1;
+if (yyCompareVal(___sw4506___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4507___ = 0;
 }
-else if (yyCompareVal(___sw4502___,1,g_GMLMathEpsilon, false)==0) {
-___swc4503___ = 1;
+else if (yyCompareVal(___sw4506___,1,g_GMLMathEpsilon, false)==0) {
+___swc4507___ = 1;
 }
-switch( ___swc4503___ ) {
+switch( ___swc4507___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1855370,15 +1855695,15 @@ case 1: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4504___ = global.gmlpowerup; 
-var ___swc4505___ = -1;
-if (yyCompareVal(___sw4504___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4505___ = 0;
+var ___sw4508___ = global.gmlpowerup; 
+var ___swc4509___ = -1;
+if (yyCompareVal(___sw4508___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4509___ = 0;
 }
-else if (yyCompareVal(___sw4504___,1,g_GMLMathEpsilon, false)==0) {
-___swc4505___ = 1;
+else if (yyCompareVal(___sw4508___,1,g_GMLMathEpsilon, false)==0) {
+___swc4509___ = 1;
 }
-switch( ___swc4505___ ) {
+switch( ___swc4509___ ) {
 case 0: {
 _inst.SetImageIndexGML( 2 );
 break;
@@ -1855404,15 +1855729,15 @@ case 2: {
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F0) ))) {{
 _inst.sprite_index=YYASSET_REF(0x01000F3B);
 _inst.image_speed=0;
-var ___sw4506___ = global.gmlpowerup; 
-var ___swc4507___ = -1;
-if (yyCompareVal(___sw4506___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc4507___ = 0;
+var ___sw4510___ = global.gmlpowerup; 
+var ___swc4511___ = -1;
+if (yyCompareVal(___sw4510___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc4511___ = 0;
 }
-else if (yyCompareVal(___sw4506___,1,g_GMLMathEpsilon, false)==0) {
-___swc4507___ = 1;
+else if (yyCompareVal(___sw4510___,1,g_GMLMathEpsilon, false)==0) {
+___swc4511___ = 1;
 }
-switch( ___swc4507___ ) {
+switch( ___swc4511___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1856222,12 +1856547,12 @@ _inst.gmldisablecontrols=0;
 ;}
 ;
 if ( yyfequal(_inst.gmlisswim,0)) {{
-var ___sw4514___ = _inst.gmlstate; 
-var ___swc4515___ = -1;
-if (yyCompareVal(___sw4514___,3,g_GMLMathEpsilon, false)==0) {
-___swc4515___ = 0;
+var ___sw4518___ = _inst.gmlstate; 
+var ___swc4519___ = -1;
+if (yyCompareVal(___sw4518___,3,g_GMLMathEpsilon, false)==0) {
+___swc4519___ = 0;
 }
-switch( ___swc4515___ ) {
+switch( ___swc4519___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1856240,12 +1856565,12 @@ event_user( _inst , _other , 2 );
 }
 ;}
  else {{
-var ___sw4516___ = _inst.gmlstate; 
-var ___swc4517___ = -1;
-if (yyCompareVal(___sw4516___,3,g_GMLMathEpsilon, false)==0) {
-___swc4517___ = 0;
+var ___sw4520___ = _inst.gmlstate; 
+var ___swc4521___ = -1;
+if (yyCompareVal(___sw4520___,3,g_GMLMathEpsilon, false)==0) {
+___swc4521___ = 0;
 }
-switch( ___swc4517___ ) {
+switch( ___swc4521___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1856577,15 +1856902,15 @@ if ( yyfgreater(_inst.gmlstate,2)) {_inst.gmlstate=2;}
 }
 ;}
 ;
-var ___sw4518___ = global.gmlbg_level; 
-var ___swc4519___ = -1;
-if (yyCompareVal(___sw4518___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4519___ = 0;
+var ___sw4522___ = global.gmlbg_level; 
+var ___swc4523___ = -1;
+if (yyCompareVal(___sw4522___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4523___ = 0;
 }
-else if (yyCompareVal(___sw4518___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4519___ = 1;
+else if (yyCompareVal(___sw4522___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4523___ = 1;
 }
-switch( ___swc4519___ ) {
+switch( ___swc4523___ ) {
 case 0: {
 if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001D2) ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmlcamlock,1)))) {{
 if ( yyfless(_inst.y,yyfminus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),16))) {_inst.y=yyfminus(__yy_gml_errCheck(camera_get_view_y( view_get_camera( 0 ) )),16);}
@@ -1857203,18 +1857528,18 @@ _inst.gravity=0;
 if ( yyfgreater(_inst.gmlhspeedmax,1)) {_inst.gmlhspeedmax=yyfminus(_inst.gmlhspeedmax,0.005);}
  else {_inst.gmlhspeedmax=1;};
 if ( (yyGetBool(gml_Script_mj_kp( _inst , _other , global.gmlsaltar ))) && (yyGetBool(yyfequal(_inst.gmldisablecontrols,0)))) {{
-var ___sw4522___ = _inst.gmlswimtype; 
-var ___swc4523___ = -1;
-if (yyCompareVal(___sw4522___,0,g_GMLMathEpsilon, false)==0) {
-___swc4523___ = 0;
+var ___sw4526___ = _inst.gmlswimtype; 
+var ___swc4527___ = -1;
+if (yyCompareVal(___sw4526___,0,g_GMLMathEpsilon, false)==0) {
+___swc4527___ = 0;
 }
-else if (yyCompareVal(___sw4522___,1,g_GMLMathEpsilon, false)==0) {
-___swc4523___ = 1;
+else if (yyCompareVal(___sw4526___,1,g_GMLMathEpsilon, false)==0) {
+___swc4527___ = 1;
 }
-else if (yyCompareVal(___sw4522___,2,g_GMLMathEpsilon, false)==0) {
-___swc4523___ = 2;
+else if (yyCompareVal(___sw4526___,2,g_GMLMathEpsilon, false)==0) {
+___swc4527___ = 2;
 }
-switch( ___swc4523___ ) {
+switch( ___swc4527___ ) {
 case 0: {
 _inst.hspeed=yyftime(3,__yy_gml_errCheck(_inst.gmldirect));
 break;
@@ -1859110,18 +1859435,18 @@ if ( yyfgreater(_inst.vspeed,4)) {_inst.vspeed=4;}
 }
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.gmlhelice_fly,1))) && (yyGetBool(yyfless(_inst.gmlhelice_fly,5)))) {{
-var ___sw4528___ = _inst.gmlhelice_fly; 
-var ___swc4529___ = -1;
-if (yyCompareVal(___sw4528___,2,g_GMLMathEpsilon, false)==0) {
-___swc4529___ = 0;
+var ___sw4532___ = _inst.gmlhelice_fly; 
+var ___swc4533___ = -1;
+if (yyCompareVal(___sw4532___,2,g_GMLMathEpsilon, false)==0) {
+___swc4533___ = 0;
 }
-else if (yyCompareVal(___sw4528___,3,g_GMLMathEpsilon, false)==0) {
-___swc4529___ = 1;
+else if (yyCompareVal(___sw4532___,3,g_GMLMathEpsilon, false)==0) {
+___swc4533___ = 1;
 }
-else if (yyCompareVal(___sw4528___,4,g_GMLMathEpsilon, false)==0) {
-___swc4529___ = 2;
+else if (yyCompareVal(___sw4532___,4,g_GMLMathEpsilon, false)==0) {
+___swc4533___ = 2;
 }
-switch( ___swc4529___ ) {
+switch( ___swc4533___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlhelice_temp,0)) {{
 _inst.gravity=0.1;
@@ -1859163,18 +1859488,18 @@ break;
 ;}
  else {if ( (yyGetBool(yyfgreater(_inst.vspeed,(-1)))) || (yyGetBool(yyfnotequal(_inst.gmljumpnow,1)))) {{
 if ( (yyGetBool(yyfgreater(_inst.gmlhelice_fly,1))) && (yyGetBool(yyfless(_inst.gmlhelice_fly,5)))) {{
-var ___sw4530___ = _inst.gmlhelice_fly; 
-var ___swc4531___ = -1;
-if (yyCompareVal(___sw4530___,2,g_GMLMathEpsilon, false)==0) {
-___swc4531___ = 0;
+var ___sw4534___ = _inst.gmlhelice_fly; 
+var ___swc4535___ = -1;
+if (yyCompareVal(___sw4534___,2,g_GMLMathEpsilon, false)==0) {
+___swc4535___ = 0;
 }
-else if (yyCompareVal(___sw4530___,3,g_GMLMathEpsilon, false)==0) {
-___swc4531___ = 1;
+else if (yyCompareVal(___sw4534___,3,g_GMLMathEpsilon, false)==0) {
+___swc4535___ = 1;
 }
-else if (yyCompareVal(___sw4530___,4,g_GMLMathEpsilon, false)==0) {
-___swc4531___ = 2;
+else if (yyCompareVal(___sw4534___,4,g_GMLMathEpsilon, false)==0) {
+___swc4535___ = 2;
 }
-switch( ___swc4531___ ) {
+switch( ___swc4535___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlhelice_temp,0)) {{
 _inst.gravity=0.1;
@@ -1859532,21 +1859857,21 @@ draw_sprite( _inst , _inst.gmlsprite_cond, global.gmljugador, yyfminus(__yy_gml_
 function gml_Object_obj_mechakoopa_held_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-var ___sw4534___ = global.gmlapariencia; 
-var ___swc4535___ = -1;
-if (yyCompareVal(___sw4534___,0,g_GMLMathEpsilon, false)==0) {
-___swc4535___ = 0;
+var ___sw4538___ = global.gmlapariencia; 
+var ___swc4539___ = -1;
+if (yyCompareVal(___sw4538___,0,g_GMLMathEpsilon, false)==0) {
+___swc4539___ = 0;
 }
-else if (yyCompareVal(___sw4534___,1,g_GMLMathEpsilon, false)==0) {
-___swc4535___ = 1;
+else if (yyCompareVal(___sw4538___,1,g_GMLMathEpsilon, false)==0) {
+___swc4539___ = 1;
 }
-else if (yyCompareVal(___sw4534___,2,g_GMLMathEpsilon, false)==0) {
-___swc4535___ = 2;
+else if (yyCompareVal(___sw4538___,2,g_GMLMathEpsilon, false)==0) {
+___swc4539___ = 2;
 }
-else if (yyCompareVal(___sw4534___,3,g_GMLMathEpsilon, false)==0) {
-___swc4535___ = 3;
+else if (yyCompareVal(___sw4538___,3,g_GMLMathEpsilon, false)==0) {
+___swc4539___ = 3;
 }
-switch( ___swc4535___ ) {
+switch( ___swc4539___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017AE);
 _inst.gmls_dry=YYASSET_REF(0x010017AA);
@@ -1860023,21 +1860348,21 @@ function gml_Object_obj_mechakoopa_res_Other_10( _inst, _other )
 // 
 function gml_Object_obj_mechakoopa_Create_0( _inst, _other )
 {
-var ___sw4538___ = global.gmlapariencia; 
-var ___swc4539___ = -1;
-if (yyCompareVal(___sw4538___,0,g_GMLMathEpsilon, false)==0) {
-___swc4539___ = 0;
+var ___sw4542___ = global.gmlapariencia; 
+var ___swc4543___ = -1;
+if (yyCompareVal(___sw4542___,0,g_GMLMathEpsilon, false)==0) {
+___swc4543___ = 0;
 }
-else if (yyCompareVal(___sw4538___,1,g_GMLMathEpsilon, false)==0) {
-___swc4539___ = 1;
+else if (yyCompareVal(___sw4542___,1,g_GMLMathEpsilon, false)==0) {
+___swc4543___ = 1;
 }
-else if (yyCompareVal(___sw4538___,2,g_GMLMathEpsilon, false)==0) {
-___swc4539___ = 2;
+else if (yyCompareVal(___sw4542___,2,g_GMLMathEpsilon, false)==0) {
+___swc4543___ = 2;
 }
-else if (yyCompareVal(___sw4538___,3,g_GMLMathEpsilon, false)==0) {
-___swc4539___ = 3;
+else if (yyCompareVal(___sw4542___,3,g_GMLMathEpsilon, false)==0) {
+___swc4543___ = 3;
 }
-switch( ___swc4539___ ) {
+switch( ___swc4543___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017B0);
 _inst.gmls_dry=YYASSET_REF(0x010017AA);
@@ -1861077,7 +1861402,7 @@ if ( yyfequal(gml_nuevo,1)) {global.gmlnumber_like=yyfplus(__yy_gml_errCheck(rea
 ;
 global.gmlnm_voto=gml_nuevo;
 gml_Script_snd3dw_play( _inst , _other , ( yyfequal(gml_nuevo,0) ? YYASSET_REF(0x0200000F) : YYASSET_REF(0x02000008)), 0, false );
-_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___94 = __yy_method( _inst, gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0)),gml_nuevo) );
+_inst.gmlreq_voto=gml_Script_online_request( _inst , _other , "POST", yyfplus(yyfplus("/api/levels/",__yy_gml_errCheck(string( global.gmllevel_id ))),"/vote"), __yy_gml_object_create( _inst, (global.gml___struct___96 = __yy_method( _inst, gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0)),gml_nuevo) );
 return;
 }
 ;}
@@ -1861096,11 +1861421,11 @@ __yy__v10047.gmlcodigo=global.gmllevel_id;}
 ;}
 ;
 }
-function gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0( _inst, _other){ 
+function gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___94@gml_Object_obj_menu_pausa_Step_0"; }
-if (gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type === undefined) { gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type = "gml_Script____struct___94@gml_Object_obj_menu_pausa_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___96@gml_Object_obj_menu_pausa_Step_0"; }
+if (gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type === undefined) { gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0.prototype.__type = "gml_Script____struct___96@gml_Object_obj_menu_pausa_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlvote=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1861829,21 +1862154,21 @@ if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002AC) )))) && (yyG
 // alarm[0] = 20
 function gml_Object_obj_meteorites_big_Create_0( _inst, _other )
 {
-var ___sw4542___ = global.gmlapariencia; 
-var ___swc4543___ = -1;
-if (yyCompareVal(___sw4542___,0,g_GMLMathEpsilon, false)==0) {
-___swc4543___ = 0;
+var ___sw4546___ = global.gmlapariencia; 
+var ___swc4547___ = -1;
+if (yyCompareVal(___sw4546___,0,g_GMLMathEpsilon, false)==0) {
+___swc4547___ = 0;
 }
-else if (yyCompareVal(___sw4542___,1,g_GMLMathEpsilon, false)==0) {
-___swc4543___ = 1;
+else if (yyCompareVal(___sw4546___,1,g_GMLMathEpsilon, false)==0) {
+___swc4547___ = 1;
 }
-else if (yyCompareVal(___sw4542___,2,g_GMLMathEpsilon, false)==0) {
-___swc4543___ = 2;
+else if (yyCompareVal(___sw4546___,2,g_GMLMathEpsilon, false)==0) {
+___swc4547___ = 2;
 }
-else if (yyCompareVal(___sw4542___,3,g_GMLMathEpsilon, false)==0) {
-___swc4543___ = 3;
+else if (yyCompareVal(___sw4546___,3,g_GMLMathEpsilon, false)==0) {
+___swc4547___ = 3;
 }
-switch( ___swc4543___ ) {
+switch( ___swc4547___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017B8);
 _inst.gmlhumo=YYASSET_REF(0x01001F6D);
@@ -1862098,12 +1862423,12 @@ for( var __yy__v10073 in __yy__v10072 ) {
  if (!__yy__v10072.hasOwnProperty(__yy__v10073)) continue;
  var __yy__v10074 = __yy__v10072[__yy__v10073];
 {
-var ___sw4552___ = global.gmlapariencia; 
-var ___swc4553___ = -1;
-if (yyCompareVal(___sw4552___,3,g_GMLMathEpsilon, false)==0) {
-___swc4553___ = 0;
+var ___sw4556___ = global.gmlapariencia; 
+var ___swc4557___ = -1;
+if (yyCompareVal(___sw4556___,3,g_GMLMathEpsilon, false)==0) {
+___swc4557___ = 0;
 }
-switch( ___swc4553___ ) {
+switch( ___swc4557___ ) {
 case 0: {
 {
 __yy__v10074.sprite_index=YYASSET_REF(0x01001095);
@@ -1862131,12 +1862456,12 @@ for( var __yy__v10076 in __yy__v10075 ) {
  if (!__yy__v10075.hasOwnProperty(__yy__v10076)) continue;
  var __yy__v10077 = __yy__v10075[__yy__v10076];
 {
-var ___sw4554___ = global.gmlapariencia; 
-var ___swc4555___ = -1;
-if (yyCompareVal(___sw4554___,3,g_GMLMathEpsilon, false)==0) {
-___swc4555___ = 0;
+var ___sw4558___ = global.gmlapariencia; 
+var ___swc4559___ = -1;
+if (yyCompareVal(___sw4558___,3,g_GMLMathEpsilon, false)==0) {
+___swc4559___ = 0;
 }
-switch( ___swc4555___ ) {
+switch( ___swc4559___ ) {
 case 0: {
 {
 __yy__v10077.sprite_index=YYASSET_REF(0x01001095);
@@ -1862164,12 +1862489,12 @@ for( var __yy__v10079 in __yy__v10078 ) {
  if (!__yy__v10078.hasOwnProperty(__yy__v10079)) continue;
  var __yy__v10080 = __yy__v10078[__yy__v10079];
 {
-var ___sw4556___ = global.gmlapariencia; 
-var ___swc4557___ = -1;
-if (yyCompareVal(___sw4556___,3,g_GMLMathEpsilon, false)==0) {
-___swc4557___ = 0;
+var ___sw4560___ = global.gmlapariencia; 
+var ___swc4561___ = -1;
+if (yyCompareVal(___sw4560___,3,g_GMLMathEpsilon, false)==0) {
+___swc4561___ = 0;
 }
-switch( ___swc4557___ ) {
+switch( ___swc4561___ ) {
 case 0: {
 {
 __yy__v10080.sprite_index=YYASSET_REF(0x01001095);
@@ -1862197,12 +1862522,12 @@ for( var __yy__v10082 in __yy__v10081 ) {
  if (!__yy__v10081.hasOwnProperty(__yy__v10082)) continue;
  var __yy__v10083 = __yy__v10081[__yy__v10082];
 {
-var ___sw4558___ = global.gmlapariencia; 
-var ___swc4559___ = -1;
-if (yyCompareVal(___sw4558___,3,g_GMLMathEpsilon, false)==0) {
-___swc4559___ = 0;
+var ___sw4562___ = global.gmlapariencia; 
+var ___swc4563___ = -1;
+if (yyCompareVal(___sw4562___,3,g_GMLMathEpsilon, false)==0) {
+___swc4563___ = 0;
 }
-switch( ___swc4559___ ) {
+switch( ___swc4563___ ) {
 case 0: {
 {
 __yy__v10083.sprite_index=YYASSET_REF(0x01001095);
@@ -1862313,12 +1862638,12 @@ for( var __yy__v10085 in __yy__v10084 ) {
  if (!__yy__v10084.hasOwnProperty(__yy__v10085)) continue;
  var __yy__v10086 = __yy__v10084[__yy__v10085];
 {
-var ___sw4568___ = global.gmlapariencia; 
-var ___swc4569___ = -1;
-if (yyCompareVal(___sw4568___,3,g_GMLMathEpsilon, false)==0) {
-___swc4569___ = 0;
+var ___sw4572___ = global.gmlapariencia; 
+var ___swc4573___ = -1;
+if (yyCompareVal(___sw4572___,3,g_GMLMathEpsilon, false)==0) {
+___swc4573___ = 0;
 }
-switch( ___swc4569___ ) {
+switch( ___swc4573___ ) {
 case 0: {
 {
 __yy__v10086.sprite_index=YYASSET_REF(0x01001095);
@@ -1862346,12 +1862671,12 @@ for( var __yy__v10088 in __yy__v10087 ) {
  if (!__yy__v10087.hasOwnProperty(__yy__v10088)) continue;
  var __yy__v10089 = __yy__v10087[__yy__v10088];
 {
-var ___sw4570___ = global.gmlapariencia; 
-var ___swc4571___ = -1;
-if (yyCompareVal(___sw4570___,3,g_GMLMathEpsilon, false)==0) {
-___swc4571___ = 0;
+var ___sw4574___ = global.gmlapariencia; 
+var ___swc4575___ = -1;
+if (yyCompareVal(___sw4574___,3,g_GMLMathEpsilon, false)==0) {
+___swc4575___ = 0;
 }
-switch( ___swc4571___ ) {
+switch( ___swc4575___ ) {
 case 0: {
 {
 __yy__v10089.sprite_index=YYASSET_REF(0x01001095);
@@ -1862379,12 +1862704,12 @@ for( var __yy__v10091 in __yy__v10090 ) {
  if (!__yy__v10090.hasOwnProperty(__yy__v10091)) continue;
  var __yy__v10092 = __yy__v10090[__yy__v10091];
 {
-var ___sw4572___ = global.gmlapariencia; 
-var ___swc4573___ = -1;
-if (yyCompareVal(___sw4572___,3,g_GMLMathEpsilon, false)==0) {
-___swc4573___ = 0;
+var ___sw4576___ = global.gmlapariencia; 
+var ___swc4577___ = -1;
+if (yyCompareVal(___sw4576___,3,g_GMLMathEpsilon, false)==0) {
+___swc4577___ = 0;
 }
-switch( ___swc4573___ ) {
+switch( ___swc4577___ ) {
 case 0: {
 {
 __yy__v10092.sprite_index=YYASSET_REF(0x01001095);
@@ -1862412,12 +1862737,12 @@ for( var __yy__v10094 in __yy__v10093 ) {
  if (!__yy__v10093.hasOwnProperty(__yy__v10094)) continue;
  var __yy__v10095 = __yy__v10093[__yy__v10094];
 {
-var ___sw4574___ = global.gmlapariencia; 
-var ___swc4575___ = -1;
-if (yyCompareVal(___sw4574___,3,g_GMLMathEpsilon, false)==0) {
-___swc4575___ = 0;
+var ___sw4578___ = global.gmlapariencia; 
+var ___swc4579___ = -1;
+if (yyCompareVal(___sw4578___,3,g_GMLMathEpsilon, false)==0) {
+___swc4579___ = 0;
 }
-switch( ___swc4575___ ) {
+switch( ___swc4579___ ) {
 case 0: {
 {
 __yy__v10095.sprite_index=YYASSET_REF(0x01001095);
@@ -1862666,21 +1862991,21 @@ function gml_Object_obj_meteorites_maker_Other_5( _inst, _other )
 // alarm[0] = 15
 function gml_Object_obj_meteorites_Create_0( _inst, _other )
 {
-var ___sw4578___ = global.gmlapariencia; 
-var ___swc4579___ = -1;
-if (yyCompareVal(___sw4578___,0,g_GMLMathEpsilon, false)==0) {
-___swc4579___ = 0;
+var ___sw4582___ = global.gmlapariencia; 
+var ___swc4583___ = -1;
+if (yyCompareVal(___sw4582___,0,g_GMLMathEpsilon, false)==0) {
+___swc4583___ = 0;
 }
-else if (yyCompareVal(___sw4578___,1,g_GMLMathEpsilon, false)==0) {
-___swc4579___ = 1;
+else if (yyCompareVal(___sw4582___,1,g_GMLMathEpsilon, false)==0) {
+___swc4583___ = 1;
 }
-else if (yyCompareVal(___sw4578___,2,g_GMLMathEpsilon, false)==0) {
-___swc4579___ = 2;
+else if (yyCompareVal(___sw4582___,2,g_GMLMathEpsilon, false)==0) {
+___swc4583___ = 2;
 }
-else if (yyCompareVal(___sw4578___,3,g_GMLMathEpsilon, false)==0) {
-___swc4579___ = 3;
+else if (yyCompareVal(___sw4582___,3,g_GMLMathEpsilon, false)==0) {
+___swc4583___ = 3;
 }
-switch( ___swc4579___ ) {
+switch( ___swc4583___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017BC);
 _inst.gmlhumo=YYASSET_REF(0x01001F6D);
@@ -1862924,12 +1863249,12 @@ for( var __yy__v10106 in __yy__v10105 ) {
  if (!__yy__v10105.hasOwnProperty(__yy__v10106)) continue;
  var __yy__v10107 = __yy__v10105[__yy__v10106];
 {
-var ___sw4588___ = global.gmlapariencia; 
-var ___swc4589___ = -1;
-if (yyCompareVal(___sw4588___,3,g_GMLMathEpsilon, false)==0) {
-___swc4589___ = 0;
+var ___sw4592___ = global.gmlapariencia; 
+var ___swc4593___ = -1;
+if (yyCompareVal(___sw4592___,3,g_GMLMathEpsilon, false)==0) {
+___swc4593___ = 0;
 }
-switch( ___swc4589___ ) {
+switch( ___swc4593___ ) {
 case 0: {
 {
 __yy__v10107.sprite_index=YYASSET_REF(0x01001097);
@@ -1862957,12 +1863282,12 @@ for( var __yy__v10109 in __yy__v10108 ) {
  if (!__yy__v10108.hasOwnProperty(__yy__v10109)) continue;
  var __yy__v10110 = __yy__v10108[__yy__v10109];
 {
-var ___sw4590___ = global.gmlapariencia; 
-var ___swc4591___ = -1;
-if (yyCompareVal(___sw4590___,3,g_GMLMathEpsilon, false)==0) {
-___swc4591___ = 0;
+var ___sw4594___ = global.gmlapariencia; 
+var ___swc4595___ = -1;
+if (yyCompareVal(___sw4594___,3,g_GMLMathEpsilon, false)==0) {
+___swc4595___ = 0;
 }
-switch( ___swc4591___ ) {
+switch( ___swc4595___ ) {
 case 0: {
 {
 __yy__v10110.sprite_index=YYASSET_REF(0x01001097);
@@ -1862990,12 +1863315,12 @@ for( var __yy__v10112 in __yy__v10111 ) {
  if (!__yy__v10111.hasOwnProperty(__yy__v10112)) continue;
  var __yy__v10113 = __yy__v10111[__yy__v10112];
 {
-var ___sw4592___ = global.gmlapariencia; 
-var ___swc4593___ = -1;
-if (yyCompareVal(___sw4592___,3,g_GMLMathEpsilon, false)==0) {
-___swc4593___ = 0;
+var ___sw4596___ = global.gmlapariencia; 
+var ___swc4597___ = -1;
+if (yyCompareVal(___sw4596___,3,g_GMLMathEpsilon, false)==0) {
+___swc4597___ = 0;
 }
-switch( ___swc4593___ ) {
+switch( ___swc4597___ ) {
 case 0: {
 {
 __yy__v10113.sprite_index=YYASSET_REF(0x01001097);
@@ -1863023,12 +1863348,12 @@ for( var __yy__v10115 in __yy__v10114 ) {
  if (!__yy__v10114.hasOwnProperty(__yy__v10115)) continue;
  var __yy__v10116 = __yy__v10114[__yy__v10115];
 {
-var ___sw4594___ = global.gmlapariencia; 
-var ___swc4595___ = -1;
-if (yyCompareVal(___sw4594___,3,g_GMLMathEpsilon, false)==0) {
-___swc4595___ = 0;
+var ___sw4598___ = global.gmlapariencia; 
+var ___swc4599___ = -1;
+if (yyCompareVal(___sw4598___,3,g_GMLMathEpsilon, false)==0) {
+___swc4599___ = 0;
 }
-switch( ___swc4595___ ) {
+switch( ___swc4599___ ) {
 case 0: {
 {
 __yy__v10116.sprite_index=YYASSET_REF(0x01001097);
@@ -1863152,18 +1863477,18 @@ __yy__v10119.image_speed=0.3;
 }
 }
 ;
-var ___sw4600___ = _inst.gmltransform; 
-var ___swc4601___ = -1;
-if (yyCompareVal(___sw4600___,1,g_GMLMathEpsilon, false)==0) {
-___swc4601___ = 0;
+var ___sw4604___ = _inst.gmltransform; 
+var ___swc4605___ = -1;
+if (yyCompareVal(___sw4604___,1,g_GMLMathEpsilon, false)==0) {
+___swc4605___ = 0;
 }
-else if (yyCompareVal(___sw4600___,2,g_GMLMathEpsilon, false)==0) {
-___swc4601___ = 1;
+else if (yyCompareVal(___sw4604___,2,g_GMLMathEpsilon, false)==0) {
+___swc4605___ = 1;
 }
-else if (yyCompareVal(___sw4600___,3,g_GMLMathEpsilon, false)==0) {
-___swc4601___ = 2;
+else if (yyCompareVal(___sw4604___,3,g_GMLMathEpsilon, false)==0) {
+___swc4605___ = 2;
 }
-switch( ___swc4601___ ) {
+switch( ___swc4605___ ) {
 case 0: {
 global.gmlestalactita=1;
 gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000202) );
@@ -1863189,18 +1863514,18 @@ for( var __yy__v10121 in __yy__v10120 ) {
  var __yy__v10122 = __yy__v10120[__yy__v10121];
 {
 if ( (yyGetBool(yyfequal(__yy__v10122.gmlobj,YYASSET_REF(0x00000200)))) || (yyGetBool(yyfequal(__yy__v10122.gmlobj,YYASSET_REF(0x00000202)))) || (yyGetBool(yyfequal(__yy__v10122.gmlobj,YYASSET_REF(0x000001AA)))) || (yyGetBool(yyfequal(__yy__v10122.gmlobj,YYASSET_REF(0x000001AC))))) {{
-var ___sw4602___ = _inst.gmltransform; 
-var ___swc4603___ = -1;
-if (yyCompareVal(___sw4602___,1,g_GMLMathEpsilon, false)==0) {
-___swc4603___ = 0;
+var ___sw4606___ = _inst.gmltransform; 
+var ___swc4607___ = -1;
+if (yyCompareVal(___sw4606___,1,g_GMLMathEpsilon, false)==0) {
+___swc4607___ = 0;
 }
-else if (yyCompareVal(___sw4602___,2,g_GMLMathEpsilon, false)==0) {
-___swc4603___ = 1;
+else if (yyCompareVal(___sw4606___,2,g_GMLMathEpsilon, false)==0) {
+___swc4607___ = 1;
 }
-else if (yyCompareVal(___sw4602___,3,g_GMLMathEpsilon, false)==0) {
-___swc4603___ = 2;
+else if (yyCompareVal(___sw4606___,3,g_GMLMathEpsilon, false)==0) {
+___swc4607___ = 2;
 }
-switch( ___swc4603___ ) {
+switch( ___swc4607___ ) {
 case 0: {
 __yy__v10122.gmlobj=YYASSET_REF(0x00000202);
 __yy__v10122.gmlobj_draw=214;
@@ -1863342,21 +1863667,21 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_mini_icicle_Other_10( _inst, _other )
 {
-var ___sw4606___ = global.gmlapariencia; 
-var ___swc4607___ = -1;
-if (yyCompareVal(___sw4606___,0,g_GMLMathEpsilon, false)==0) {
-___swc4607___ = 0;
+var ___sw4610___ = global.gmlapariencia; 
+var ___swc4611___ = -1;
+if (yyCompareVal(___sw4610___,0,g_GMLMathEpsilon, false)==0) {
+___swc4611___ = 0;
 }
-else if (yyCompareVal(___sw4606___,1,g_GMLMathEpsilon, false)==0) {
-___swc4607___ = 1;
+else if (yyCompareVal(___sw4610___,1,g_GMLMathEpsilon, false)==0) {
+___swc4611___ = 1;
 }
-else if (yyCompareVal(___sw4606___,2,g_GMLMathEpsilon, false)==0) {
-___swc4607___ = 2;
+else if (yyCompareVal(___sw4610___,2,g_GMLMathEpsilon, false)==0) {
+___swc4611___ = 2;
 }
-else if (yyCompareVal(___sw4606___,3,g_GMLMathEpsilon, false)==0) {
-___swc4607___ = 3;
+else if (yyCompareVal(___sw4610___,3,g_GMLMathEpsilon, false)==0) {
+___swc4611___ = 3;
 }
-switch( ___swc4607___ ) {
+switch( ___swc4611___ ) {
 case 0: {
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020002B8) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020002B8), 0, false );
@@ -1863483,18 +1863808,18 @@ __yy__v10137.image_speed=0.3;
 }
 }
 ;
-var ___sw4612___ = _inst.gmltransform; 
-var ___swc4613___ = -1;
-if (yyCompareVal(___sw4612___,0,g_GMLMathEpsilon, false)==0) {
-___swc4613___ = 0;
+var ___sw4616___ = _inst.gmltransform; 
+var ___swc4617___ = -1;
+if (yyCompareVal(___sw4616___,0,g_GMLMathEpsilon, false)==0) {
+___swc4617___ = 0;
 }
-else if (yyCompareVal(___sw4612___,2,g_GMLMathEpsilon, false)==0) {
-___swc4613___ = 1;
+else if (yyCompareVal(___sw4616___,2,g_GMLMathEpsilon, false)==0) {
+___swc4617___ = 1;
 }
-else if (yyCompareVal(___sw4612___,3,g_GMLMathEpsilon, false)==0) {
-___swc4613___ = 2;
+else if (yyCompareVal(___sw4616___,3,g_GMLMathEpsilon, false)==0) {
+___swc4617___ = 2;
 }
-switch( ___swc4613___ ) {
+switch( ___swc4617___ ) {
 case 0: {
 global.gmlestalactita=0;
 gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x00000200) );
@@ -1863520,18 +1863845,18 @@ for( var __yy__v10139 in __yy__v10138 ) {
  var __yy__v10140 = __yy__v10138[__yy__v10139];
 {
 if ( (yyGetBool(yyfequal(__yy__v10140.gmlobj,YYASSET_REF(0x00000200)))) || (yyGetBool(yyfequal(__yy__v10140.gmlobj,YYASSET_REF(0x00000202)))) || (yyGetBool(yyfequal(__yy__v10140.gmlobj,YYASSET_REF(0x000001AA)))) || (yyGetBool(yyfequal(__yy__v10140.gmlobj,YYASSET_REF(0x000001AC))))) {{
-var ___sw4614___ = _inst.gmltransform; 
-var ___swc4615___ = -1;
-if (yyCompareVal(___sw4614___,0,g_GMLMathEpsilon, false)==0) {
-___swc4615___ = 0;
+var ___sw4618___ = _inst.gmltransform; 
+var ___swc4619___ = -1;
+if (yyCompareVal(___sw4618___,0,g_GMLMathEpsilon, false)==0) {
+___swc4619___ = 0;
 }
-else if (yyCompareVal(___sw4614___,2,g_GMLMathEpsilon, false)==0) {
-___swc4615___ = 1;
+else if (yyCompareVal(___sw4618___,2,g_GMLMathEpsilon, false)==0) {
+___swc4619___ = 1;
 }
-else if (yyCompareVal(___sw4614___,3,g_GMLMathEpsilon, false)==0) {
-___swc4615___ = 2;
+else if (yyCompareVal(___sw4618___,3,g_GMLMathEpsilon, false)==0) {
+___swc4619___ = 2;
 }
-switch( ___swc4615___ ) {
+switch( ___swc4619___ ) {
 case 0: {
 __yy__v10140.gmlobj=YYASSET_REF(0x00000200);
 __yy__v10140.gmlobj_draw=213;
@@ -1864094,21 +1864419,21 @@ draw_set_halign( 0 );
 // 
 function gml_Object_obj_monty_chase_Create_0( _inst, _other )
 {
-var ___sw4618___ = global.gmlapariencia; 
-var ___swc4619___ = -1;
-if (yyCompareVal(___sw4618___,0,g_GMLMathEpsilon, false)==0) {
-___swc4619___ = 0;
+var ___sw4622___ = global.gmlapariencia; 
+var ___swc4623___ = -1;
+if (yyCompareVal(___sw4622___,0,g_GMLMathEpsilon, false)==0) {
+___swc4623___ = 0;
 }
-else if (yyCompareVal(___sw4618___,1,g_GMLMathEpsilon, false)==0) {
-___swc4619___ = 1;
+else if (yyCompareVal(___sw4622___,1,g_GMLMathEpsilon, false)==0) {
+___swc4623___ = 1;
 }
-else if (yyCompareVal(___sw4618___,2,g_GMLMathEpsilon, false)==0) {
-___swc4619___ = 2;
+else if (yyCompareVal(___sw4622___,2,g_GMLMathEpsilon, false)==0) {
+___swc4623___ = 2;
 }
-else if (yyCompareVal(___sw4618___,3,g_GMLMathEpsilon, false)==0) {
-___swc4619___ = 3;
+else if (yyCompareVal(___sw4622___,3,g_GMLMathEpsilon, false)==0) {
+___swc4623___ = 3;
 }
-switch( ___swc4619___ ) {
+switch( ___swc4623___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017C0);
 _inst.gmlsprite_wings=YYASSET_REF(0x010019B4);
@@ -1864751,21 +1865076,21 @@ var gmldark;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {gmldark=1;}
  else {gmldark=0;};
-var ___sw4622___ = global.gmlapariencia; 
-var ___swc4623___ = -1;
-if (yyCompareVal(___sw4622___,0,g_GMLMathEpsilon, false)==0) {
-___swc4623___ = 0;
+var ___sw4626___ = global.gmlapariencia; 
+var ___swc4627___ = -1;
+if (yyCompareVal(___sw4626___,0,g_GMLMathEpsilon, false)==0) {
+___swc4627___ = 0;
 }
-else if (yyCompareVal(___sw4622___,1,g_GMLMathEpsilon, false)==0) {
-___swc4623___ = 1;
+else if (yyCompareVal(___sw4626___,1,g_GMLMathEpsilon, false)==0) {
+___swc4627___ = 1;
 }
-else if (yyCompareVal(___sw4622___,2,g_GMLMathEpsilon, false)==0) {
-___swc4623___ = 2;
+else if (yyCompareVal(___sw4626___,2,g_GMLMathEpsilon, false)==0) {
+___swc4627___ = 2;
 }
-else if (yyCompareVal(___sw4622___,3,g_GMLMathEpsilon, false)==0) {
-___swc4623___ = 3;
+else if (yyCompareVal(___sw4626___,3,g_GMLMathEpsilon, false)==0) {
+___swc4627___ = 3;
 }
-switch( ___swc4623___ ) {
+switch( ___swc4627___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.SetImageIndexGML( 1 );}
  else {_inst.SetImageIndexGML( 0 );};
@@ -1864911,21 +1865236,21 @@ function gml_Object_obj_muncher_b_Create_0( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw4626___ = global.gmlapariencia; 
-var ___swc4627___ = -1;
-if (yyCompareVal(___sw4626___,0,g_GMLMathEpsilon, false)==0) {
-___swc4627___ = 0;
+var ___sw4630___ = global.gmlapariencia; 
+var ___swc4631___ = -1;
+if (yyCompareVal(___sw4630___,0,g_GMLMathEpsilon, false)==0) {
+___swc4631___ = 0;
 }
-else if (yyCompareVal(___sw4626___,1,g_GMLMathEpsilon, false)==0) {
-___swc4627___ = 1;
+else if (yyCompareVal(___sw4630___,1,g_GMLMathEpsilon, false)==0) {
+___swc4631___ = 1;
 }
-else if (yyCompareVal(___sw4626___,2,g_GMLMathEpsilon, false)==0) {
-___swc4627___ = 2;
+else if (yyCompareVal(___sw4630___,2,g_GMLMathEpsilon, false)==0) {
+___swc4631___ = 2;
 }
-else if (yyCompareVal(___sw4626___,3,g_GMLMathEpsilon, false)==0) {
-___swc4627___ = 3;
+else if (yyCompareVal(___sw4630___,3,g_GMLMathEpsilon, false)==0) {
+___swc4631___ = 3;
 }
-switch( ___swc4627___ ) {
+switch( ___swc4631___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.sprite_index=YYASSET_REF(0x010017E1);}
  else {_inst.sprite_index=YYASSET_REF(0x010017DD);};
@@ -1865030,21 +1865355,21 @@ yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x01000875);
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw4630___ = global.gmlapariencia; 
-var ___swc4631___ = -1;
-if (yyCompareVal(___sw4630___,0,g_GMLMathEpsilon, false)==0) {
-___swc4631___ = 0;
+var ___sw4634___ = global.gmlapariencia; 
+var ___swc4635___ = -1;
+if (yyCompareVal(___sw4634___,0,g_GMLMathEpsilon, false)==0) {
+___swc4635___ = 0;
 }
-else if (yyCompareVal(___sw4630___,1,g_GMLMathEpsilon, false)==0) {
-___swc4631___ = 1;
+else if (yyCompareVal(___sw4634___,1,g_GMLMathEpsilon, false)==0) {
+___swc4635___ = 1;
 }
-else if (yyCompareVal(___sw4630___,2,g_GMLMathEpsilon, false)==0) {
-___swc4631___ = 2;
+else if (yyCompareVal(___sw4634___,2,g_GMLMathEpsilon, false)==0) {
+___swc4635___ = 2;
 }
-else if (yyCompareVal(___sw4630___,3,g_GMLMathEpsilon, false)==0) {
-___swc4631___ = 3;
+else if (yyCompareVal(___sw4634___,3,g_GMLMathEpsilon, false)==0) {
+___swc4635___ = 3;
 }
-switch( ___swc4631___ ) {
+switch( ___swc4635___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( 1 );}
  else {yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( 0 );};
@@ -1865376,21 +1865701,21 @@ function gml_Object_obj_muncher_Create_0( _inst, _other )
 event_inherited( _inst , _other  );
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw4634___ = global.gmlapariencia; 
-var ___swc4635___ = -1;
-if (yyCompareVal(___sw4634___,0,g_GMLMathEpsilon, false)==0) {
-___swc4635___ = 0;
+var ___sw4638___ = global.gmlapariencia; 
+var ___swc4639___ = -1;
+if (yyCompareVal(___sw4638___,0,g_GMLMathEpsilon, false)==0) {
+___swc4639___ = 0;
 }
-else if (yyCompareVal(___sw4634___,1,g_GMLMathEpsilon, false)==0) {
-___swc4635___ = 1;
+else if (yyCompareVal(___sw4638___,1,g_GMLMathEpsilon, false)==0) {
+___swc4639___ = 1;
 }
-else if (yyCompareVal(___sw4634___,2,g_GMLMathEpsilon, false)==0) {
-___swc4635___ = 2;
+else if (yyCompareVal(___sw4638___,2,g_GMLMathEpsilon, false)==0) {
+___swc4639___ = 2;
 }
-else if (yyCompareVal(___sw4634___,3,g_GMLMathEpsilon, false)==0) {
-___swc4635___ = 3;
+else if (yyCompareVal(___sw4638___,3,g_GMLMathEpsilon, false)==0) {
+___swc4639___ = 3;
 }
-switch( ___swc4635___ ) {
+switch( ___swc4639___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.sprite_index=YYASSET_REF(0x010017E2);}
  else {_inst.sprite_index=YYASSET_REF(0x010017E3);};
@@ -1865503,21 +1865828,21 @@ function gml_Object_obj_muncher_Alarm_0( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( _inst.gmlmebelow ))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) {_inst.gmloffsetxscale=__yy_gml_errCheck( - __yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmebelow).gmloffsetxscale));}
 ;
-var ___sw4638___ = _inst.gmloffsetnext; 
-var ___swc4639___ = -1;
-if (yyCompareVal(___sw4638___,0,g_GMLMathEpsilon, false)==0) {
-___swc4639___ = 0;
+var ___sw4642___ = _inst.gmloffsetnext; 
+var ___swc4643___ = -1;
+if (yyCompareVal(___sw4642___,0,g_GMLMathEpsilon, false)==0) {
+___swc4643___ = 0;
 }
-else if (yyCompareVal(___sw4638___,1,g_GMLMathEpsilon, false)==0) {
-___swc4639___ = 1;
+else if (yyCompareVal(___sw4642___,1,g_GMLMathEpsilon, false)==0) {
+___swc4643___ = 1;
 }
-else if (yyCompareVal(___sw4638___,2,g_GMLMathEpsilon, false)==0) {
-___swc4639___ = 2;
+else if (yyCompareVal(___sw4642___,2,g_GMLMathEpsilon, false)==0) {
+___swc4643___ = 2;
 }
-else if (yyCompareVal(___sw4638___,3,g_GMLMathEpsilon, false)==0) {
-___swc4639___ = 3;
+else if (yyCompareVal(___sw4642___,3,g_GMLMathEpsilon, false)==0) {
+___swc4643___ = 3;
 }
-switch( ___swc4639___ ) {
+switch( ___swc4643___ ) {
 case 0: {
 _inst.gmloffset=_inst.gmloffsetxscale;
 break;
@@ -1866060,21 +1866385,21 @@ yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x01000879);
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw4642___ = global.gmlapariencia; 
-var ___swc4643___ = -1;
-if (yyCompareVal(___sw4642___,0,g_GMLMathEpsilon, false)==0) {
-___swc4643___ = 0;
+var ___sw4646___ = global.gmlapariencia; 
+var ___swc4647___ = -1;
+if (yyCompareVal(___sw4646___,0,g_GMLMathEpsilon, false)==0) {
+___swc4647___ = 0;
 }
-else if (yyCompareVal(___sw4642___,1,g_GMLMathEpsilon, false)==0) {
-___swc4643___ = 1;
+else if (yyCompareVal(___sw4646___,1,g_GMLMathEpsilon, false)==0) {
+___swc4647___ = 1;
 }
-else if (yyCompareVal(___sw4642___,2,g_GMLMathEpsilon, false)==0) {
-___swc4643___ = 2;
+else if (yyCompareVal(___sw4646___,2,g_GMLMathEpsilon, false)==0) {
+___swc4647___ = 2;
 }
-else if (yyCompareVal(___sw4642___,3,g_GMLMathEpsilon, false)==0) {
-___swc4643___ = 3;
+else if (yyCompareVal(___sw4646___,3,g_GMLMathEpsilon, false)==0) {
+___swc4647___ = 3;
 }
-switch( ___swc4643___ ) {
+switch( ___swc4647___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( 1 );}
  else {yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( 0 );};
@@ -1867028,21 +1867353,21 @@ _inst.gmlwings_y=0;
 function gml_Object_obj_mushroom_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4646___ = global.gmlapariencia; 
-var ___swc4647___ = -1;
-if (yyCompareVal(___sw4646___,0,g_GMLMathEpsilon, false)==0) {
-___swc4647___ = 0;
+var ___sw4650___ = global.gmlapariencia; 
+var ___swc4651___ = -1;
+if (yyCompareVal(___sw4650___,0,g_GMLMathEpsilon, false)==0) {
+___swc4651___ = 0;
 }
-else if (yyCompareVal(___sw4646___,1,g_GMLMathEpsilon, false)==0) {
-___swc4647___ = 1;
+else if (yyCompareVal(___sw4650___,1,g_GMLMathEpsilon, false)==0) {
+___swc4651___ = 1;
 }
-else if (yyCompareVal(___sw4646___,2,g_GMLMathEpsilon, false)==0) {
-___swc4647___ = 2;
+else if (yyCompareVal(___sw4650___,2,g_GMLMathEpsilon, false)==0) {
+___swc4651___ = 2;
 }
-else if (yyCompareVal(___sw4646___,3,g_GMLMathEpsilon, false)==0) {
-___swc4647___ = 3;
+else if (yyCompareVal(___sw4650___,3,g_GMLMathEpsilon, false)==0) {
+___swc4651___ = 3;
 }
-switch( ___swc4647___ ) {
+switch( ___swc4651___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017E5);
 break;
@@ -1867308,21 +1867633,21 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_mushroom_Create_0( _inst, _other )
 {
-var ___sw4650___ = global.gmlapariencia; 
-var ___swc4651___ = -1;
-if (yyCompareVal(___sw4650___,0,g_GMLMathEpsilon, false)==0) {
-___swc4651___ = 0;
+var ___sw4654___ = global.gmlapariencia; 
+var ___swc4655___ = -1;
+if (yyCompareVal(___sw4654___,0,g_GMLMathEpsilon, false)==0) {
+___swc4655___ = 0;
 }
-else if (yyCompareVal(___sw4650___,1,g_GMLMathEpsilon, false)==0) {
-___swc4651___ = 1;
+else if (yyCompareVal(___sw4654___,1,g_GMLMathEpsilon, false)==0) {
+___swc4655___ = 1;
 }
-else if (yyCompareVal(___sw4650___,2,g_GMLMathEpsilon, false)==0) {
-___swc4651___ = 2;
+else if (yyCompareVal(___sw4654___,2,g_GMLMathEpsilon, false)==0) {
+___swc4655___ = 2;
 }
-else if (yyCompareVal(___sw4650___,3,g_GMLMathEpsilon, false)==0) {
-___swc4651___ = 3;
+else if (yyCompareVal(___sw4654___,3,g_GMLMathEpsilon, false)==0) {
+___swc4655___ = 3;
 }
-switch( ___swc4651___ ) {
+switch( ___swc4655___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017E5);
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
@@ -1867935,38 +1868260,38 @@ if ( (yyGetBool(yyfgreater(_inst.hspeed,0))) && (yyGetBool(collision_rectangle( 
 function gml_Object_obj_musicblock_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4656___ = global.gmlapariencia; 
-var ___swc4657___ = -1;
-if (yyCompareVal(___sw4656___,0,g_GMLMathEpsilon, false)==0) {
-___swc4657___ = 0;
+var ___sw4660___ = global.gmlapariencia; 
+var ___swc4661___ = -1;
+if (yyCompareVal(___sw4660___,0,g_GMLMathEpsilon, false)==0) {
+___swc4661___ = 0;
 }
-else if (yyCompareVal(___sw4656___,1,g_GMLMathEpsilon, false)==0) {
-___swc4657___ = 1;
+else if (yyCompareVal(___sw4660___,1,g_GMLMathEpsilon, false)==0) {
+___swc4661___ = 1;
 }
-else if (yyCompareVal(___sw4656___,2,g_GMLMathEpsilon, false)==0) {
-___swc4657___ = 2;
+else if (yyCompareVal(___sw4660___,2,g_GMLMathEpsilon, false)==0) {
+___swc4661___ = 2;
 }
-else if (yyCompareVal(___sw4656___,3,g_GMLMathEpsilon, false)==0) {
-___swc4657___ = 3;
+else if (yyCompareVal(___sw4660___,3,g_GMLMathEpsilon, false)==0) {
+___swc4661___ = 3;
 }
-switch( ___swc4657___ ) {
+switch( ___swc4661___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017E7);
-var ___sw4658___ = global.gmlbg_level; 
-var ___swc4659___ = -1;
-if (yyCompareVal(___sw4658___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4659___ = 0;
+var ___sw4662___ = global.gmlbg_level; 
+var ___swc4663___ = -1;
+if (yyCompareVal(___sw4662___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4663___ = 0;
 }
-else if (yyCompareVal(___sw4658___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4659___ = 1;
+else if (yyCompareVal(___sw4662___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4663___ = 1;
 }
-else if (yyCompareVal(___sw4658___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4659___ = 2;
+else if (yyCompareVal(___sw4662___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4663___ = 2;
 }
-else if (yyCompareVal(___sw4658___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4659___ = 3;
+else if (yyCompareVal(___sw4662___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4663___ = 3;
 }
-switch( ___swc4659___ ) {
+switch( ___swc4663___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 4 );}
  else {_inst.SetImageIndexGML( 3 );};
@@ -1868259,40 +1868584,40 @@ __yy__v10284.gmlnumber=7;
 // 
 function gml_Object_obj_musicblock_Create_0( _inst, _other )
 {
-var ___sw4664___ = global.gmlapariencia; 
-var ___swc4665___ = -1;
-if (yyCompareVal(___sw4664___,0,g_GMLMathEpsilon, false)==0) {
-___swc4665___ = 0;
+var ___sw4668___ = global.gmlapariencia; 
+var ___swc4669___ = -1;
+if (yyCompareVal(___sw4668___,0,g_GMLMathEpsilon, false)==0) {
+___swc4669___ = 0;
 }
-else if (yyCompareVal(___sw4664___,1,g_GMLMathEpsilon, false)==0) {
-___swc4665___ = 1;
+else if (yyCompareVal(___sw4668___,1,g_GMLMathEpsilon, false)==0) {
+___swc4669___ = 1;
 }
-else if (yyCompareVal(___sw4664___,2,g_GMLMathEpsilon, false)==0) {
-___swc4665___ = 2;
+else if (yyCompareVal(___sw4668___,2,g_GMLMathEpsilon, false)==0) {
+___swc4669___ = 2;
 }
-else if (yyCompareVal(___sw4664___,3,g_GMLMathEpsilon, false)==0) {
-___swc4665___ = 3;
+else if (yyCompareVal(___sw4668___,3,g_GMLMathEpsilon, false)==0) {
+___swc4669___ = 3;
 }
-switch( ___swc4665___ ) {
+switch( ___swc4669___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017E7);
 _inst.image_speed=0;
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
-var ___sw4666___ = global.gmlbg_level; 
-var ___swc4667___ = -1;
-if (yyCompareVal(___sw4666___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4667___ = 0;
+var ___sw4670___ = global.gmlbg_level; 
+var ___swc4671___ = -1;
+if (yyCompareVal(___sw4670___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4671___ = 0;
 }
-else if (yyCompareVal(___sw4666___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4667___ = 1;
+else if (yyCompareVal(___sw4670___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4671___ = 1;
 }
-else if (yyCompareVal(___sw4666___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4667___ = 2;
+else if (yyCompareVal(___sw4670___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4671___ = 2;
 }
-else if (yyCompareVal(___sw4666___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4667___ = 3;
+else if (yyCompareVal(___sw4670___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4671___ = 3;
 }
-switch( ___swc4667___ ) {
+switch( ___swc4671___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 4 );}
  else {_inst.SetImageIndexGML( 3 );};
@@ -1869392,48 +1869717,48 @@ event_user( _inst , _other , 1 );
 // 
 function gml_Object_obj_night_change_Other_12( _inst, _other )
 {
-var ___sw4672___ = global.gmlbg_level; 
-var ___swc4673___ = -1;
-if (yyCompareVal(___sw4672___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 0;
+var ___sw4676___ = global.gmlbg_level; 
+var ___swc4677___ = -1;
+if (yyCompareVal(___sw4676___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 0;
 }
-else if (yyCompareVal(___sw4672___,"desert",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 1;
+else if (yyCompareVal(___sw4676___,"desert",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 1;
 }
-else if (yyCompareVal(___sw4672___,"sky",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 2;
+else if (yyCompareVal(___sw4676___,"sky",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 2;
 }
-else if (yyCompareVal(___sw4672___,"beach",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 3;
+else if (yyCompareVal(___sw4676___,"beach",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 3;
 }
-else if (yyCompareVal(___sw4672___,"fall",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 4;
+else if (yyCompareVal(___sw4676___,"fall",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 4;
 }
-else if (yyCompareVal(___sw4672___,"forest",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 5;
+else if (yyCompareVal(___sw4676___,"forest",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 5;
 }
-else if (yyCompareVal(___sw4672___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 6;
+else if (yyCompareVal(___sw4676___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 6;
 }
-else if (yyCompareVal(___sw4672___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 7;
+else if (yyCompareVal(___sw4676___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 7;
 }
-else if (yyCompareVal(___sw4672___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 8;
+else if (yyCompareVal(___sw4676___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 8;
 }
-else if (yyCompareVal(___sw4672___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 9;
+else if (yyCompareVal(___sw4676___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 9;
 }
-else if (yyCompareVal(___sw4672___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 10;
+else if (yyCompareVal(___sw4676___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 10;
 }
-else if (yyCompareVal(___sw4672___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 11;
+else if (yyCompareVal(___sw4676___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 11;
 }
-else if (yyCompareVal(___sw4672___,"ground",g_GMLMathEpsilon, false)==0) {
-___swc4673___ = 12;
+else if (yyCompareVal(___sw4676___,"ground",g_GMLMathEpsilon, false)==0) {
+___swc4677___ = 12;
 }
-switch( ___swc4673___ ) {
+switch( ___swc4677___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {{
 _inst.gmlimg_ground=85;
@@ -1869606,60 +1869931,60 @@ for( var __yy__v10326 in __yy__v10325 ) {
  if (!__yy__v10325.hasOwnProperty(__yy__v10326)) continue;
  var __yy__v10327 = __yy__v10325[__yy__v10326];
 {
-var ___sw4674___ = __yy__v10327.gmlobj; 
-var ___swc4675___ = -1;
-if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000018C),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 0;
+var ___sw4678___ = __yy__v10327.gmlobj; 
+var ___swc4679___ = -1;
+if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000018C),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 0;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000045),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 1;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000045),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 1;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000299),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 2;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000299),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 2;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000025A),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 3;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000025A),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 3;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000032),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 4;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000032),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 4;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000051),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 5;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000051),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 5;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x000000B7),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 6;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x000000B7),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 6;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x000000B4),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 7;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x000000B4),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 7;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000020E),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 8;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000020E),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 8;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x000000E0),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 9;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x000000E0),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 9;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000003F),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 10;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000003F),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 10;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000022D),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 11;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000022D),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 11;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000005),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 12;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000005),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 12;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000092),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 13;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000092),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 13;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x00000003),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 14;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x00000003),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 14;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x000000BC),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 15;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x000000BC),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 15;
 }
-else if (yyCompareVal(___sw4674___,YYASSET_REF(0x0000000F),g_GMLMathEpsilon, false)==0) {
-___swc4675___ = 16;
+else if (yyCompareVal(___sw4678___,YYASSET_REF(0x0000000F),g_GMLMathEpsilon, false)==0) {
+___swc4679___ = 16;
 }
-switch( ___swc4675___ ) {
+switch( ___swc4679___ ) {
 case 0: {
 __yy__v10327.gmlobj_draw=_inst.gmlimg_ground;
 break;
@@ -1870064,48 +1870389,48 @@ gml_Script___background_set( _inst , _other , 0, 5, 0 );
 gml_Script___background_set( _inst , _other , 0, 6, 0 );
 gml_Script___background_set( _inst , _other , 0, 7, 0 );
 gml_Script___background_set( _inst , _other , 7, 3, 1 );
-var ___sw4678___ = global.gmlbg_level; 
-var ___swc4679___ = -1;
-if (yyCompareVal(___sw4678___,"ground",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 0;
+var ___sw4682___ = global.gmlbg_level; 
+var ___swc4683___ = -1;
+if (yyCompareVal(___sw4682___,"ground",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 0;
 }
-else if (yyCompareVal(___sw4678___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 1;
+else if (yyCompareVal(___sw4682___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 1;
 }
-else if (yyCompareVal(___sw4678___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 2;
+else if (yyCompareVal(___sw4682___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 2;
 }
-else if (yyCompareVal(___sw4678___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 3;
+else if (yyCompareVal(___sw4682___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 3;
 }
-else if (yyCompareVal(___sw4678___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 4;
+else if (yyCompareVal(___sw4682___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 4;
 }
-else if (yyCompareVal(___sw4678___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 5;
+else if (yyCompareVal(___sw4682___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 5;
 }
-else if (yyCompareVal(___sw4678___,"forest",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 6;
+else if (yyCompareVal(___sw4682___,"forest",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 6;
 }
-else if (yyCompareVal(___sw4678___,"sky",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 7;
+else if (yyCompareVal(___sw4682___,"sky",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 7;
 }
-else if (yyCompareVal(___sw4678___,"desert",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 8;
+else if (yyCompareVal(___sw4682___,"desert",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 8;
 }
-else if (yyCompareVal(___sw4678___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 9;
+else if (yyCompareVal(___sw4682___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 9;
 }
-else if (yyCompareVal(___sw4678___,"fall",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 10;
+else if (yyCompareVal(___sw4682___,"fall",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 10;
 }
-else if (yyCompareVal(___sw4678___,"beach",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 11;
+else if (yyCompareVal(___sw4682___,"beach",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 11;
 }
-else if (yyCompareVal(___sw4678___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4679___ = 12;
+else if (yyCompareVal(___sw4682___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4683___ = 12;
 }
-switch( ___swc4679___ ) {
+switch( ___swc4683___ ) {
 case 0: {
 event_user( _inst , _other , 0 );
 if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(yyfequal(global.gmlmodo_noche,0)))) {{
@@ -1870494,21 +1870819,21 @@ for( var __yy__v10338 in __yy__v10337 ) {
  if (!__yy__v10337.hasOwnProperty(__yy__v10338)) continue;
  var __yy__v10339 = __yy__v10337[__yy__v10338];
 {
-var ___sw4682___ = global.gmlapariencia; 
-var ___swc4683___ = -1;
-if (yyCompareVal(___sw4682___,0,g_GMLMathEpsilon, false)==0) {
-___swc4683___ = 0;
+var ___sw4686___ = global.gmlapariencia; 
+var ___swc4687___ = -1;
+if (yyCompareVal(___sw4686___,0,g_GMLMathEpsilon, false)==0) {
+___swc4687___ = 0;
 }
-else if (yyCompareVal(___sw4682___,1,g_GMLMathEpsilon, false)==0) {
-___swc4683___ = 1;
+else if (yyCompareVal(___sw4686___,1,g_GMLMathEpsilon, false)==0) {
+___swc4687___ = 1;
 }
-else if (yyCompareVal(___sw4682___,2,g_GMLMathEpsilon, false)==0) {
-___swc4683___ = 2;
+else if (yyCompareVal(___sw4686___,2,g_GMLMathEpsilon, false)==0) {
+___swc4687___ = 2;
 }
-else if (yyCompareVal(___sw4682___,3,g_GMLMathEpsilon, false)==0) {
-___swc4683___ = 3;
+else if (yyCompareVal(___sw4686___,3,g_GMLMathEpsilon, false)==0) {
+___swc4687___ = 3;
 }
-switch( ___swc4683___ ) {
+switch( ___swc4687___ ) {
 case 0: {
 __yy__v10339.sprite_index=YYASSET_REF(0x010016E9);
 break;
@@ -1871139,38 +1871464,38 @@ _inst.gmlprogresivo=0;
 function gml_Object_obj_noteblock_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4690___ = global.gmlapariencia; 
-var ___swc4691___ = -1;
-if (yyCompareVal(___sw4690___,0,g_GMLMathEpsilon, false)==0) {
-___swc4691___ = 0;
+var ___sw4694___ = global.gmlapariencia; 
+var ___swc4695___ = -1;
+if (yyCompareVal(___sw4694___,0,g_GMLMathEpsilon, false)==0) {
+___swc4695___ = 0;
 }
-else if (yyCompareVal(___sw4690___,1,g_GMLMathEpsilon, false)==0) {
-___swc4691___ = 1;
+else if (yyCompareVal(___sw4694___,1,g_GMLMathEpsilon, false)==0) {
+___swc4695___ = 1;
 }
-else if (yyCompareVal(___sw4690___,2,g_GMLMathEpsilon, false)==0) {
-___swc4691___ = 2;
+else if (yyCompareVal(___sw4694___,2,g_GMLMathEpsilon, false)==0) {
+___swc4695___ = 2;
 }
-else if (yyCompareVal(___sw4690___,3,g_GMLMathEpsilon, false)==0) {
-___swc4691___ = 3;
+else if (yyCompareVal(___sw4694___,3,g_GMLMathEpsilon, false)==0) {
+___swc4695___ = 3;
 }
-switch( ___swc4691___ ) {
+switch( ___swc4695___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017ED);
-var ___sw4692___ = global.gmlbg_level; 
-var ___swc4693___ = -1;
-if (yyCompareVal(___sw4692___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4693___ = 0;
+var ___sw4696___ = global.gmlbg_level; 
+var ___swc4697___ = -1;
+if (yyCompareVal(___sw4696___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4697___ = 0;
 }
-else if (yyCompareVal(___sw4692___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4693___ = 1;
+else if (yyCompareVal(___sw4696___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4697___ = 1;
 }
-else if (yyCompareVal(___sw4692___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4693___ = 2;
+else if (yyCompareVal(___sw4696___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4697___ = 2;
 }
-else if (yyCompareVal(___sw4692___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4693___ = 3;
+else if (yyCompareVal(___sw4696___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4697___ = 3;
 }
-switch( ___swc4693___ ) {
+switch( ___swc4697___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 4 );}
  else {_inst.SetImageIndexGML( 3 );};
@@ -1871201,21 +1871526,21 @@ break;
 break;
 }
 case 1: {
-var ___sw4694___ = global.gmlbg_level; 
-var ___swc4695___ = -1;
-if (yyCompareVal(___sw4694___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4695___ = 0;
+var ___sw4698___ = global.gmlbg_level; 
+var ___swc4699___ = -1;
+if (yyCompareVal(___sw4698___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4699___ = 0;
 }
-else if (yyCompareVal(___sw4694___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4695___ = 1;
+else if (yyCompareVal(___sw4698___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4699___ = 1;
 }
-else if (yyCompareVal(___sw4694___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4695___ = 2;
+else if (yyCompareVal(___sw4698___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4699___ = 2;
 }
-else if (yyCompareVal(___sw4694___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4695___ = 3;
+else if (yyCompareVal(___sw4698___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4699___ = 3;
 }
-switch( ___swc4695___ ) {
+switch( ___swc4699___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001D35);}
  else {_inst.sprite_index=YYASSET_REF(0x01001D38);};
@@ -1871757,15 +1872082,15 @@ function gml_Object_obj_noteblock_s_Create_0( _inst, _other )
 {
 _inst.image_speed=0;
 _inst.SetImageIndexGML( global.gmlapariencia );
-var ___sw4698___ = global.gmlapariencia; 
-var ___swc4699___ = -1;
-if (yyCompareVal(___sw4698___,2,g_GMLMathEpsilon, false)==0) {
-___swc4699___ = 0;
+var ___sw4702___ = global.gmlapariencia; 
+var ___swc4703___ = -1;
+if (yyCompareVal(___sw4702___,2,g_GMLMathEpsilon, false)==0) {
+___swc4703___ = 0;
 }
-else if (yyCompareVal(___sw4698___,3,g_GMLMathEpsilon, false)==0) {
-___swc4699___ = 1;
+else if (yyCompareVal(___sw4702___,3,g_GMLMathEpsilon, false)==0) {
+___swc4703___ = 1;
 }
-switch( ___swc4699___ ) {
+switch( ___swc4703___ ) {
 case 0: {
 _inst.gmlsound_block=YYASSET_REF(0x020002EA);
 break;
@@ -1872096,41 +1872421,41 @@ event_user( _inst , _other , 4 );
 // 
 function gml_Object_obj_noteblock_Create_0( _inst, _other )
 {
-var ___sw4706___ = global.gmlapariencia; 
-var ___swc4707___ = -1;
-if (yyCompareVal(___sw4706___,0,g_GMLMathEpsilon, false)==0) {
-___swc4707___ = 0;
+var ___sw4710___ = global.gmlapariencia; 
+var ___swc4711___ = -1;
+if (yyCompareVal(___sw4710___,0,g_GMLMathEpsilon, false)==0) {
+___swc4711___ = 0;
 }
-else if (yyCompareVal(___sw4706___,1,g_GMLMathEpsilon, false)==0) {
-___swc4707___ = 1;
+else if (yyCompareVal(___sw4710___,1,g_GMLMathEpsilon, false)==0) {
+___swc4711___ = 1;
 }
-else if (yyCompareVal(___sw4706___,2,g_GMLMathEpsilon, false)==0) {
-___swc4707___ = 2;
+else if (yyCompareVal(___sw4710___,2,g_GMLMathEpsilon, false)==0) {
+___swc4711___ = 2;
 }
-else if (yyCompareVal(___sw4706___,3,g_GMLMathEpsilon, false)==0) {
-___swc4707___ = 3;
+else if (yyCompareVal(___sw4710___,3,g_GMLMathEpsilon, false)==0) {
+___swc4711___ = 3;
 }
-switch( ___swc4707___ ) {
+switch( ___swc4711___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017ED);
 _inst.image_speed=0;
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
 _inst.gmlsound_block=YYASSET_REF(0x020002DB);
-var ___sw4708___ = global.gmlbg_level; 
-var ___swc4709___ = -1;
-if (yyCompareVal(___sw4708___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4709___ = 0;
+var ___sw4712___ = global.gmlbg_level; 
+var ___swc4713___ = -1;
+if (yyCompareVal(___sw4712___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4713___ = 0;
 }
-else if (yyCompareVal(___sw4708___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4709___ = 1;
+else if (yyCompareVal(___sw4712___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4713___ = 1;
 }
-else if (yyCompareVal(___sw4708___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4709___ = 2;
+else if (yyCompareVal(___sw4712___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4713___ = 2;
 }
-else if (yyCompareVal(___sw4708___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4709___ = 3;
+else if (yyCompareVal(___sw4712___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4713___ = 3;
 }
-switch( ___swc4709___ ) {
+switch( ___swc4713___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 4 );}
  else {_inst.SetImageIndexGML( 3 );};
@@ -1872161,21 +1872486,21 @@ break;
 break;
 }
 case 1: {
-var ___sw4710___ = global.gmlbg_level; 
-var ___swc4711___ = -1;
-if (yyCompareVal(___sw4710___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4711___ = 0;
+var ___sw4714___ = global.gmlbg_level; 
+var ___swc4715___ = -1;
+if (yyCompareVal(___sw4714___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4715___ = 0;
 }
-else if (yyCompareVal(___sw4710___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4711___ = 1;
+else if (yyCompareVal(___sw4714___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4715___ = 1;
 }
-else if (yyCompareVal(___sw4710___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4711___ = 2;
+else if (yyCompareVal(___sw4714___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4715___ = 2;
 }
-else if (yyCompareVal(___sw4710___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4711___ = 3;
+else if (yyCompareVal(___sw4714___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4715___ = 3;
 }
-switch( ___swc4711___ ) {
+switch( ___swc4715___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001D35);}
  else {_inst.sprite_index=YYASSET_REF(0x01001D38);};
@@ -1872640,60 +1872965,60 @@ if ( (yyGetBool(yyfequal(global.gmlbg_level,"underwater"))) || (yyGetBool((yyGet
 _inst.gmlready=1;
 _inst.vspeed=2;
 if ( yyfequal(_inst.object_index,YYASSET_REF(0x00000214))) {{
-var ___sw4714___ = yyInst(_inst,_other,gmlobjeto).object_index; 
-var ___swc4715___ = -1;
-if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000172),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 0;
+var ___sw4718___ = yyInst(_inst,_other,gmlobjeto).object_index; 
+var ___swc4719___ = -1;
+if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000172),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 0;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000174),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 1;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000174),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 1;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001C4),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 2;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001C4),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 2;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001BE),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 3;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001BE),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 3;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001C2),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 4;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001C2),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 4;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001C0),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 5;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001C0),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 5;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x0000020F),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 6;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x0000020F),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 6;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000212),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 7;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000212),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 7;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001F8),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 8;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001F8),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 8;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x0000015A),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 9;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x0000015A),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 9;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000307),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 10;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000307),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 10;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000303),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 11;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000303),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 11;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000169),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 12;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000169),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 12;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000006),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 13;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000006),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 13;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000002FF),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 14;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000002FF),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 14;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x000001B8),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 15;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x000001B8),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 15;
 }
-else if (yyCompareVal(___sw4714___,YYASSET_REF(0x00000262),g_GMLMathEpsilon, false)==0) {
-___swc4715___ = 16;
+else if (yyCompareVal(___sw4718___,YYASSET_REF(0x00000262),g_GMLMathEpsilon, false)==0) {
+___swc4719___ = 16;
 }
-switch( ___swc4715___ ) {
+switch( ___swc4719___ ) {
 case 0: {
 _inst.gmlindex=YYASSET_REF(0x020000AF);
 break;
@@ -1873196,18 +1873521,18 @@ _inst.alarm[__yy_gml_array_check_index_set(10)]=20;
 // 
 function gml_Object_obj_NSMBU_boomboom_b_Alarm_10( _inst, _other )
 {
-var ___sw4718___ = _inst.gmlincrement; 
-var ___swc4719___ = -1;
-if (yyCompareVal(___sw4718___,1,g_GMLMathEpsilon, false)==0) {
-___swc4719___ = 0;
+var ___sw4722___ = _inst.gmlincrement; 
+var ___swc4723___ = -1;
+if (yyCompareVal(___sw4722___,1,g_GMLMathEpsilon, false)==0) {
+___swc4723___ = 0;
 }
-else if (yyCompareVal(___sw4718___,1.5,g_GMLMathEpsilon, false)==0) {
-___swc4719___ = 1;
+else if (yyCompareVal(___sw4722___,1.5,g_GMLMathEpsilon, false)==0) {
+___swc4723___ = 1;
 }
-else if (yyCompareVal(___sw4718___,2,g_GMLMathEpsilon, false)==0) {
-___swc4719___ = 2;
+else if (yyCompareVal(___sw4722___,2,g_GMLMathEpsilon, false)==0) {
+___swc4723___ = 2;
 }
-switch( ___swc4719___ ) {
+switch( ___swc4723___ ) {
 case 0: {
 _inst.image_speed=0.45;
 break;
@@ -1873465,24 +1873790,24 @@ if ( yyfless(abs( _inst.hspeed ),0.24)) {_inst.hspeed=0;}
 // 
 function gml_Object_obj_NSMBU_boomboom_b_Other_7( _inst, _other )
 {
-var ___sw4722___ = _inst.sprite_index; 
-var ___swc4723___ = -1;
-if (yyCompareVal(___sw4722___,YYASSET_REF(0x0100094C),g_GMLMathEpsilon, false)==0) {
-___swc4723___ = 0;
+var ___sw4726___ = _inst.sprite_index; 
+var ___swc4727___ = -1;
+if (yyCompareVal(___sw4726___,YYASSET_REF(0x0100094C),g_GMLMathEpsilon, false)==0) {
+___swc4727___ = 0;
 }
-else if (yyCompareVal(___sw4722___,YYASSET_REF(0x0100092A),g_GMLMathEpsilon, false)==0) {
-___swc4723___ = 1;
+else if (yyCompareVal(___sw4726___,YYASSET_REF(0x0100092A),g_GMLMathEpsilon, false)==0) {
+___swc4727___ = 1;
 }
-else if (yyCompareVal(___sw4722___,YYASSET_REF(0x0100093C),g_GMLMathEpsilon, false)==0) {
-___swc4723___ = 2;
+else if (yyCompareVal(___sw4726___,YYASSET_REF(0x0100093C),g_GMLMathEpsilon, false)==0) {
+___swc4727___ = 2;
 }
-else if (yyCompareVal(___sw4722___,YYASSET_REF(0x01000944),g_GMLMathEpsilon, false)==0) {
-___swc4723___ = 3;
+else if (yyCompareVal(___sw4726___,YYASSET_REF(0x01000944),g_GMLMathEpsilon, false)==0) {
+___swc4727___ = 3;
 }
-else if (yyCompareVal(___sw4722___,YYASSET_REF(0x01000940),g_GMLMathEpsilon, false)==0) {
-___swc4723___ = 4;
+else if (yyCompareVal(___sw4726___,YYASSET_REF(0x01000940),g_GMLMathEpsilon, false)==0) {
+___swc4727___ = 4;
 }
-switch( ___swc4723___ ) {
+switch( ___swc4727___ ) {
 case 0: {
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 5 );
@@ -1874037,18 +1874362,18 @@ gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x02000018) );
 function gml_Object_obj_NSMBU_boomboom_Alarm_11( _inst, _other )
 {
 if ( yyfnotequal(_inst.hspeed,0)) {{
-var ___sw4726___ = _inst.gmlincrement; 
-var ___swc4727___ = -1;
-if (yyCompareVal(___sw4726___,1,g_GMLMathEpsilon, false)==0) {
-___swc4727___ = 0;
+var ___sw4730___ = _inst.gmlincrement; 
+var ___swc4731___ = -1;
+if (yyCompareVal(___sw4730___,1,g_GMLMathEpsilon, false)==0) {
+___swc4731___ = 0;
 }
-else if (yyCompareVal(___sw4726___,1.5,g_GMLMathEpsilon, false)==0) {
-___swc4727___ = 1;
+else if (yyCompareVal(___sw4730___,1.5,g_GMLMathEpsilon, false)==0) {
+___swc4731___ = 1;
 }
-else if (yyCompareVal(___sw4726___,2,g_GMLMathEpsilon, false)==0) {
-___swc4727___ = 2;
+else if (yyCompareVal(___sw4730___,2,g_GMLMathEpsilon, false)==0) {
+___swc4731___ = 2;
 }
-switch( ___swc4727___ ) {
+switch( ___swc4731___ ) {
 case 0: {
 _inst.image_speed=0.5;
 break;
@@ -1874101,18 +1874426,18 @@ _inst.alarm[__yy_gml_array_check_index_set(11)]=5;};
 // 
 function gml_Object_obj_NSMBU_boomboom_Alarm_10( _inst, _other )
 {
-var ___sw4730___ = _inst.gmlincrement; 
-var ___swc4731___ = -1;
-if (yyCompareVal(___sw4730___,1,g_GMLMathEpsilon, false)==0) {
-___swc4731___ = 0;
+var ___sw4734___ = _inst.gmlincrement; 
+var ___swc4735___ = -1;
+if (yyCompareVal(___sw4734___,1,g_GMLMathEpsilon, false)==0) {
+___swc4735___ = 0;
 }
-else if (yyCompareVal(___sw4730___,1.5,g_GMLMathEpsilon, false)==0) {
-___swc4731___ = 1;
+else if (yyCompareVal(___sw4734___,1.5,g_GMLMathEpsilon, false)==0) {
+___swc4735___ = 1;
 }
-else if (yyCompareVal(___sw4730___,2,g_GMLMathEpsilon, false)==0) {
-___swc4731___ = 2;
+else if (yyCompareVal(___sw4734___,2,g_GMLMathEpsilon, false)==0) {
+___swc4735___ = 2;
 }
-switch( ___swc4731___ ) {
+switch( ___swc4735___ ) {
 case 0: {
 _inst.image_speed=0.45;
 break;
@@ -1874906,24 +1875231,24 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_NSMBU_boomboom_Other_7( _inst, _other )
 {
-var ___sw4734___ = _inst.sprite_index; 
-var ___swc4735___ = -1;
-if (yyCompareVal(___sw4734___,YYASSET_REF(0x0100094E),g_GMLMathEpsilon, false)==0) {
-___swc4735___ = 0;
+var ___sw4738___ = _inst.sprite_index; 
+var ___swc4739___ = -1;
+if (yyCompareVal(___sw4738___,YYASSET_REF(0x0100094E),g_GMLMathEpsilon, false)==0) {
+___swc4739___ = 0;
 }
-else if (yyCompareVal(___sw4734___,YYASSET_REF(0x0100092C),g_GMLMathEpsilon, false)==0) {
-___swc4735___ = 1;
+else if (yyCompareVal(___sw4738___,YYASSET_REF(0x0100092C),g_GMLMathEpsilon, false)==0) {
+___swc4739___ = 1;
 }
-else if (yyCompareVal(___sw4734___,YYASSET_REF(0x0100093E),g_GMLMathEpsilon, false)==0) {
-___swc4735___ = 2;
+else if (yyCompareVal(___sw4738___,YYASSET_REF(0x0100093E),g_GMLMathEpsilon, false)==0) {
+___swc4739___ = 2;
 }
-else if (yyCompareVal(___sw4734___,YYASSET_REF(0x01000946),g_GMLMathEpsilon, false)==0) {
-___swc4735___ = 3;
+else if (yyCompareVal(___sw4738___,YYASSET_REF(0x01000946),g_GMLMathEpsilon, false)==0) {
+___swc4739___ = 3;
 }
-else if (yyCompareVal(___sw4734___,YYASSET_REF(0x01000942),g_GMLMathEpsilon, false)==0) {
-___swc4735___ = 4;
+else if (yyCompareVal(___sw4738___,YYASSET_REF(0x01000942),g_GMLMathEpsilon, false)==0) {
+___swc4739___ = 4;
 }
-switch( ___swc4735___ ) {
+switch( ___swc4739___ ) {
 case 0: {
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 5 );
@@ -1875310,24 +1875635,24 @@ function gml_Object_obj_NSMBU_bowser_Alarm_4( _inst, _other )
 var gmlfireball;
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020000ED) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020000ED), 0, false );
-var ___sw4738___ = _inst.gmlmulti_cont; 
-var ___swc4739___ = -1;
-if (yyCompareVal(___sw4738___,0,g_GMLMathEpsilon, false)==0) {
-___swc4739___ = 0;
+var ___sw4742___ = _inst.gmlmulti_cont; 
+var ___swc4743___ = -1;
+if (yyCompareVal(___sw4742___,0,g_GMLMathEpsilon, false)==0) {
+___swc4743___ = 0;
 }
-else if (yyCompareVal(___sw4738___,1,g_GMLMathEpsilon, false)==0) {
-___swc4739___ = 1;
+else if (yyCompareVal(___sw4742___,1,g_GMLMathEpsilon, false)==0) {
+___swc4743___ = 1;
 }
-else if (yyCompareVal(___sw4738___,2,g_GMLMathEpsilon, false)==0) {
-___swc4739___ = 2;
+else if (yyCompareVal(___sw4742___,2,g_GMLMathEpsilon, false)==0) {
+___swc4743___ = 2;
 }
-else if (yyCompareVal(___sw4738___,3,g_GMLMathEpsilon, false)==0) {
-___swc4739___ = 3;
+else if (yyCompareVal(___sw4742___,3,g_GMLMathEpsilon, false)==0) {
+___swc4743___ = 3;
 }
-else if (yyCompareVal(___sw4738___,4,g_GMLMathEpsilon, false)==0) {
-___swc4739___ = 4;
+else if (yyCompareVal(___sw4742___,4,g_GMLMathEpsilon, false)==0) {
+___swc4743___ = 4;
 }
-switch( ___swc4739___ ) {
+switch( ___swc4743___ ) {
 case 0: {
 if ( yyfequal(_inst.gmldirect,1)) {{
 gmlfireball=gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),19), yyfminus(__yy_gml_errCheck(_inst.y),7), YYASSET_REF(0x00000224) );
@@ -1876783,15 +1877108,15 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_NSMBU_bowser_Other_7( _inst, _other )
 {
-var ___sw4742___ = _inst.sprite_index; 
-var ___swc4743___ = -1;
-if (yyCompareVal(___sw4742___,YYASSET_REF(0x0100096D),g_GMLMathEpsilon, false)==0) {
-___swc4743___ = 0;
+var ___sw4746___ = _inst.sprite_index; 
+var ___swc4747___ = -1;
+if (yyCompareVal(___sw4746___,YYASSET_REF(0x0100096D),g_GMLMathEpsilon, false)==0) {
+___swc4747___ = 0;
 }
-else if (yyCompareVal(___sw4742___,YYASSET_REF(0x0100096B),g_GMLMathEpsilon, false)==0) {
-___swc4743___ = 1;
+else if (yyCompareVal(___sw4746___,YYASSET_REF(0x0100096B),g_GMLMathEpsilon, false)==0) {
+___swc4747___ = 1;
 }
-switch( ___swc4743___ ) {
+switch( ___swc4747___ ) {
 case 0: {
 _inst.gmlfire_anim=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1877089,12 +1877414,12 @@ if ( yyfequal(_inst.gmldirect,1)) {gml_Script_instance_create( _inst , _other , 
 }
 ;}
 ;
-var ___sw4746___ = _inst.gmlfire; 
-var ___swc4747___ = -1;
-if (yyCompareVal(___sw4746___,2,g_GMLMathEpsilon, false)==0) {
-___swc4747___ = 0;
+var ___sw4750___ = _inst.gmlfire; 
+var ___swc4751___ = -1;
+if (yyCompareVal(___sw4750___,2,g_GMLMathEpsilon, false)==0) {
+___swc4751___ = 0;
 }
-switch( ___swc4747___ ) {
+switch( ___swc4751___ ) {
 case 0: {
 _inst.gmlfire=3;
 break;
@@ -1878267,15 +1878592,15 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_NSMBU_bowserjr_Other_7( _inst, _other )
 {
-var ___sw4750___ = _inst.sprite_index; 
-var ___swc4751___ = -1;
-if (yyCompareVal(___sw4750___,YYASSET_REF(0x01000977),g_GMLMathEpsilon, false)==0) {
-___swc4751___ = 0;
+var ___sw4754___ = _inst.sprite_index; 
+var ___swc4755___ = -1;
+if (yyCompareVal(___sw4754___,YYASSET_REF(0x01000977),g_GMLMathEpsilon, false)==0) {
+___swc4755___ = 0;
 }
-else if (yyCompareVal(___sw4750___,YYASSET_REF(0x01000987),g_GMLMathEpsilon, false)==0) {
-___swc4751___ = 1;
+else if (yyCompareVal(___sw4754___,YYASSET_REF(0x01000987),g_GMLMathEpsilon, false)==0) {
+___swc4755___ = 1;
 }
-switch( ___swc4751___ ) {
+switch( ___swc4755___ ) {
 case 0: {
 _inst.gmlfire_anim=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1879869,21 +1880194,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_onewaygate_bottom_Create_0( _inst, _other )
 {
-var ___sw4754___ = global.gmlapariencia; 
-var ___swc4755___ = -1;
-if (yyCompareVal(___sw4754___,0,g_GMLMathEpsilon, false)==0) {
-___swc4755___ = 0;
+var ___sw4758___ = global.gmlapariencia; 
+var ___swc4759___ = -1;
+if (yyCompareVal(___sw4758___,0,g_GMLMathEpsilon, false)==0) {
+___swc4759___ = 0;
 }
-else if (yyCompareVal(___sw4754___,1,g_GMLMathEpsilon, false)==0) {
-___swc4755___ = 1;
+else if (yyCompareVal(___sw4758___,1,g_GMLMathEpsilon, false)==0) {
+___swc4759___ = 1;
 }
-else if (yyCompareVal(___sw4754___,2,g_GMLMathEpsilon, false)==0) {
-___swc4755___ = 2;
+else if (yyCompareVal(___sw4758___,2,g_GMLMathEpsilon, false)==0) {
+___swc4759___ = 2;
 }
-else if (yyCompareVal(___sw4754___,3,g_GMLMathEpsilon, false)==0) {
-___swc4755___ = 3;
+else if (yyCompareVal(___sw4758___,3,g_GMLMathEpsilon, false)==0) {
+___swc4759___ = 3;
 }
-switch( ___swc4755___ ) {
+switch( ___swc4759___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017F3);
 break;
@@ -1880020,21 +1880345,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.x, _inst.y
 // 
 function gml_Object_obj_onewaygate_left_Create_0( _inst, _other )
 {
-var ___sw4758___ = global.gmlapariencia; 
-var ___swc4759___ = -1;
-if (yyCompareVal(___sw4758___,0,g_GMLMathEpsilon, false)==0) {
-___swc4759___ = 0;
+var ___sw4762___ = global.gmlapariencia; 
+var ___swc4763___ = -1;
+if (yyCompareVal(___sw4762___,0,g_GMLMathEpsilon, false)==0) {
+___swc4763___ = 0;
 }
-else if (yyCompareVal(___sw4758___,1,g_GMLMathEpsilon, false)==0) {
-___swc4759___ = 1;
+else if (yyCompareVal(___sw4762___,1,g_GMLMathEpsilon, false)==0) {
+___swc4763___ = 1;
 }
-else if (yyCompareVal(___sw4758___,2,g_GMLMathEpsilon, false)==0) {
-___swc4759___ = 2;
+else if (yyCompareVal(___sw4762___,2,g_GMLMathEpsilon, false)==0) {
+___swc4763___ = 2;
 }
-else if (yyCompareVal(___sw4758___,3,g_GMLMathEpsilon, false)==0) {
-___swc4759___ = 3;
+else if (yyCompareVal(___sw4762___,3,g_GMLMathEpsilon, false)==0) {
+___swc4763___ = 3;
 }
-switch( ___swc4759___ ) {
+switch( ___swc4763___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017F3);
 break;
@@ -1880171,21 +1880496,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.x, _inst.y
 // 
 function gml_Object_obj_onewaygate_right_Create_0( _inst, _other )
 {
-var ___sw4762___ = global.gmlapariencia; 
-var ___swc4763___ = -1;
-if (yyCompareVal(___sw4762___,0,g_GMLMathEpsilon, false)==0) {
-___swc4763___ = 0;
+var ___sw4766___ = global.gmlapariencia; 
+var ___swc4767___ = -1;
+if (yyCompareVal(___sw4766___,0,g_GMLMathEpsilon, false)==0) {
+___swc4767___ = 0;
 }
-else if (yyCompareVal(___sw4762___,1,g_GMLMathEpsilon, false)==0) {
-___swc4763___ = 1;
+else if (yyCompareVal(___sw4766___,1,g_GMLMathEpsilon, false)==0) {
+___swc4767___ = 1;
 }
-else if (yyCompareVal(___sw4762___,2,g_GMLMathEpsilon, false)==0) {
-___swc4763___ = 2;
+else if (yyCompareVal(___sw4766___,2,g_GMLMathEpsilon, false)==0) {
+___swc4767___ = 2;
 }
-else if (yyCompareVal(___sw4762___,3,g_GMLMathEpsilon, false)==0) {
-___swc4763___ = 3;
+else if (yyCompareVal(___sw4766___,3,g_GMLMathEpsilon, false)==0) {
+___swc4767___ = 3;
 }
-switch( ___swc4763___ ) {
+switch( ___swc4767___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017F3);
 break;
@@ -1880324,21 +1880649,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.x, _inst.y
 // 
 function gml_Object_obj_onewaygate_top_Create_0( _inst, _other )
 {
-var ___sw4766___ = global.gmlapariencia; 
-var ___swc4767___ = -1;
-if (yyCompareVal(___sw4766___,0,g_GMLMathEpsilon, false)==0) {
-___swc4767___ = 0;
+var ___sw4770___ = global.gmlapariencia; 
+var ___swc4771___ = -1;
+if (yyCompareVal(___sw4770___,0,g_GMLMathEpsilon, false)==0) {
+___swc4771___ = 0;
 }
-else if (yyCompareVal(___sw4766___,1,g_GMLMathEpsilon, false)==0) {
-___swc4767___ = 1;
+else if (yyCompareVal(___sw4770___,1,g_GMLMathEpsilon, false)==0) {
+___swc4771___ = 1;
 }
-else if (yyCompareVal(___sw4766___,2,g_GMLMathEpsilon, false)==0) {
-___swc4767___ = 2;
+else if (yyCompareVal(___sw4770___,2,g_GMLMathEpsilon, false)==0) {
+___swc4771___ = 2;
 }
-else if (yyCompareVal(___sw4766___,3,g_GMLMathEpsilon, false)==0) {
-___swc4767___ = 3;
+else if (yyCompareVal(___sw4770___,3,g_GMLMathEpsilon, false)==0) {
+___swc4771___ = 3;
 }
-switch( ___swc4767___ ) {
+switch( ___swc4771___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017F3);
 break;
@@ -1880611,21 +1880936,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_onoffblock_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4770___ = global.gmlapariencia; 
-var ___swc4771___ = -1;
-if (yyCompareVal(___sw4770___,0,g_GMLMathEpsilon, false)==0) {
-___swc4771___ = 0;
+var ___sw4774___ = global.gmlapariencia; 
+var ___swc4775___ = -1;
+if (yyCompareVal(___sw4774___,0,g_GMLMathEpsilon, false)==0) {
+___swc4775___ = 0;
 }
-else if (yyCompareVal(___sw4770___,1,g_GMLMathEpsilon, false)==0) {
-___swc4771___ = 1;
+else if (yyCompareVal(___sw4774___,1,g_GMLMathEpsilon, false)==0) {
+___swc4775___ = 1;
 }
-else if (yyCompareVal(___sw4770___,2,g_GMLMathEpsilon, false)==0) {
-___swc4771___ = 2;
+else if (yyCompareVal(___sw4774___,2,g_GMLMathEpsilon, false)==0) {
+___swc4775___ = 2;
 }
-else if (yyCompareVal(___sw4770___,3,g_GMLMathEpsilon, false)==0) {
-___swc4771___ = 3;
+else if (yyCompareVal(___sw4774___,3,g_GMLMathEpsilon, false)==0) {
+___swc4775___ = 3;
 }
-switch( ___swc4771___ ) {
+switch( ___swc4775___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017F9);
 break;
@@ -1880978,21 +1881303,21 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_onoffblock_Other_10( _inst, _other )
 {
-var ___sw4774___ = global.gmlapariencia; 
-var ___swc4775___ = -1;
-if (yyCompareVal(___sw4774___,0,g_GMLMathEpsilon, false)==0) {
-___swc4775___ = 0;
+var ___sw4778___ = global.gmlapariencia; 
+var ___swc4779___ = -1;
+if (yyCompareVal(___sw4778___,0,g_GMLMathEpsilon, false)==0) {
+___swc4779___ = 0;
 }
-else if (yyCompareVal(___sw4774___,1,g_GMLMathEpsilon, false)==0) {
-___swc4775___ = 1;
+else if (yyCompareVal(___sw4778___,1,g_GMLMathEpsilon, false)==0) {
+___swc4779___ = 1;
 }
-else if (yyCompareVal(___sw4774___,2,g_GMLMathEpsilon, false)==0) {
-___swc4775___ = 2;
+else if (yyCompareVal(___sw4778___,2,g_GMLMathEpsilon, false)==0) {
+___swc4779___ = 2;
 }
-else if (yyCompareVal(___sw4774___,3,g_GMLMathEpsilon, false)==0) {
-___swc4775___ = 3;
+else if (yyCompareVal(___sw4778___,3,g_GMLMathEpsilon, false)==0) {
+___swc4779___ = 3;
 }
-switch( ___swc4775___ ) {
+switch( ___swc4779___ ) {
 case 0: {
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000289), 0, false );
 break;
@@ -1881082,21 +1881407,21 @@ _inst.SetImageIndexGML( 1 );
 function gml_Object_obj_onoffplatform_blue_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4778___ = global.gmlapariencia; 
-var ___swc4779___ = -1;
-if (yyCompareVal(___sw4778___,0,g_GMLMathEpsilon, false)==0) {
-___swc4779___ = 0;
+var ___sw4782___ = global.gmlapariencia; 
+var ___swc4783___ = -1;
+if (yyCompareVal(___sw4782___,0,g_GMLMathEpsilon, false)==0) {
+___swc4783___ = 0;
 }
-else if (yyCompareVal(___sw4778___,1,g_GMLMathEpsilon, false)==0) {
-___swc4779___ = 1;
+else if (yyCompareVal(___sw4782___,1,g_GMLMathEpsilon, false)==0) {
+___swc4783___ = 1;
 }
-else if (yyCompareVal(___sw4778___,2,g_GMLMathEpsilon, false)==0) {
-___swc4779___ = 2;
+else if (yyCompareVal(___sw4782___,2,g_GMLMathEpsilon, false)==0) {
+___swc4783___ = 2;
 }
-else if (yyCompareVal(___sw4778___,3,g_GMLMathEpsilon, false)==0) {
-___swc4779___ = 3;
+else if (yyCompareVal(___sw4782___,3,g_GMLMathEpsilon, false)==0) {
+___swc4783___ = 3;
 }
-switch( ___swc4779___ ) {
+switch( ___swc4783___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017FD);
 break;
@@ -1881161,21 +1881486,21 @@ gml_Script_onoff_plat_ventana( _inst , _other , 1 );
 // 
 function gml_Object_obj_onoffplatform_blue_Create_0( _inst, _other )
 {
-var ___sw4782___ = global.gmlapariencia; 
-var ___swc4783___ = -1;
-if (yyCompareVal(___sw4782___,0,g_GMLMathEpsilon, false)==0) {
-___swc4783___ = 0;
+var ___sw4786___ = global.gmlapariencia; 
+var ___swc4787___ = -1;
+if (yyCompareVal(___sw4786___,0,g_GMLMathEpsilon, false)==0) {
+___swc4787___ = 0;
 }
-else if (yyCompareVal(___sw4782___,1,g_GMLMathEpsilon, false)==0) {
-___swc4783___ = 1;
+else if (yyCompareVal(___sw4786___,1,g_GMLMathEpsilon, false)==0) {
+___swc4787___ = 1;
 }
-else if (yyCompareVal(___sw4782___,2,g_GMLMathEpsilon, false)==0) {
-___swc4783___ = 2;
+else if (yyCompareVal(___sw4786___,2,g_GMLMathEpsilon, false)==0) {
+___swc4787___ = 2;
 }
-else if (yyCompareVal(___sw4782___,3,g_GMLMathEpsilon, false)==0) {
-___swc4783___ = 3;
+else if (yyCompareVal(___sw4786___,3,g_GMLMathEpsilon, false)==0) {
+___swc4787___ = 3;
 }
-switch( ___swc4783___ ) {
+switch( ___swc4787___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010017FD);
 break;
@@ -1881305,21 +1881630,21 @@ _inst.SetImageIndexGML( 1 );
 function gml_Object_obj_onoffplatform_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4786___ = global.gmlapariencia; 
-var ___swc4787___ = -1;
-if (yyCompareVal(___sw4786___,0,g_GMLMathEpsilon, false)==0) {
-___swc4787___ = 0;
+var ___sw4790___ = global.gmlapariencia; 
+var ___swc4791___ = -1;
+if (yyCompareVal(___sw4790___,0,g_GMLMathEpsilon, false)==0) {
+___swc4791___ = 0;
 }
-else if (yyCompareVal(___sw4786___,1,g_GMLMathEpsilon, false)==0) {
-___swc4787___ = 1;
+else if (yyCompareVal(___sw4790___,1,g_GMLMathEpsilon, false)==0) {
+___swc4791___ = 1;
 }
-else if (yyCompareVal(___sw4786___,2,g_GMLMathEpsilon, false)==0) {
-___swc4787___ = 2;
+else if (yyCompareVal(___sw4790___,2,g_GMLMathEpsilon, false)==0) {
+___swc4791___ = 2;
 }
-else if (yyCompareVal(___sw4786___,3,g_GMLMathEpsilon, false)==0) {
-___swc4787___ = 3;
+else if (yyCompareVal(___sw4790___,3,g_GMLMathEpsilon, false)==0) {
+___swc4791___ = 3;
 }
-switch( ___swc4787___ ) {
+switch( ___swc4791___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001801);
 break;
@@ -1881456,21 +1881781,21 @@ gml_Script_onoff_plat_ventana( _inst , _other , 2 );
 // 
 function gml_Object_obj_onoffplatform_Create_0( _inst, _other )
 {
-var ___sw4790___ = global.gmlapariencia; 
-var ___swc4791___ = -1;
-if (yyCompareVal(___sw4790___,0,g_GMLMathEpsilon, false)==0) {
-___swc4791___ = 0;
+var ___sw4794___ = global.gmlapariencia; 
+var ___swc4795___ = -1;
+if (yyCompareVal(___sw4794___,0,g_GMLMathEpsilon, false)==0) {
+___swc4795___ = 0;
 }
-else if (yyCompareVal(___sw4790___,1,g_GMLMathEpsilon, false)==0) {
-___swc4791___ = 1;
+else if (yyCompareVal(___sw4794___,1,g_GMLMathEpsilon, false)==0) {
+___swc4795___ = 1;
 }
-else if (yyCompareVal(___sw4790___,2,g_GMLMathEpsilon, false)==0) {
-___swc4791___ = 2;
+else if (yyCompareVal(___sw4794___,2,g_GMLMathEpsilon, false)==0) {
+___swc4795___ = 2;
 }
-else if (yyCompareVal(___sw4790___,3,g_GMLMathEpsilon, false)==0) {
-___swc4791___ = 3;
+else if (yyCompareVal(___sw4794___,3,g_GMLMathEpsilon, false)==0) {
+___swc4795___ = 3;
 }
-switch( ___swc4791___ ) {
+switch( ___swc4795___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001801);
 break;
@@ -1881744,21 +1882069,21 @@ _inst.SetImageIndexGML( 0 );
 // 
 function gml_Object_obj_panel_circle_Create_0( _inst, _other )
 {
-var ___sw4796___ = global.gmlapariencia; 
-var ___swc4797___ = -1;
-if (yyCompareVal(___sw4796___,0,g_GMLMathEpsilon, false)==0) {
-___swc4797___ = 0;
+var ___sw4800___ = global.gmlapariencia; 
+var ___swc4801___ = -1;
+if (yyCompareVal(___sw4800___,0,g_GMLMathEpsilon, false)==0) {
+___swc4801___ = 0;
 }
-else if (yyCompareVal(___sw4796___,1,g_GMLMathEpsilon, false)==0) {
-___swc4797___ = 1;
+else if (yyCompareVal(___sw4800___,1,g_GMLMathEpsilon, false)==0) {
+___swc4801___ = 1;
 }
-else if (yyCompareVal(___sw4796___,2,g_GMLMathEpsilon, false)==0) {
-___swc4797___ = 2;
+else if (yyCompareVal(___sw4800___,2,g_GMLMathEpsilon, false)==0) {
+___swc4801___ = 2;
 }
-else if (yyCompareVal(___sw4796___,3,g_GMLMathEpsilon, false)==0) {
-___swc4797___ = 3;
+else if (yyCompareVal(___sw4800___,3,g_GMLMathEpsilon, false)==0) {
+___swc4801___ = 3;
 }
-switch( ___swc4797___ ) {
+switch( ___swc4801___ ) {
 case 0: {
 _inst.gmlsprite_selected=YYASSET_REF(0x010003F6);
 break;
@@ -1881790,30 +1882115,30 @@ _inst.gmlpos_left=0;
 _inst.gmlleft=0;
 _inst.gmlright=0;
 _inst.gmlready=0;
-var ___sw4798___ = yyInst(_inst,_other,YYASSET_REF(0x00000241)).gmlvalue; 
-var ___swc4799___ = -1;
-if (yyCompareVal(___sw4798___,1,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 0;
+var ___sw4802___ = yyInst(_inst,_other,YYASSET_REF(0x00000241)).gmlvalue; 
+var ___swc4803___ = -1;
+if (yyCompareVal(___sw4802___,1,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 0;
 }
-else if (yyCompareVal(___sw4798___,2,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 1;
+else if (yyCompareVal(___sw4802___,2,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 1;
 }
-else if (yyCompareVal(___sw4798___,3,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 2;
+else if (yyCompareVal(___sw4802___,3,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 2;
 }
-else if (yyCompareVal(___sw4798___,4,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 3;
+else if (yyCompareVal(___sw4802___,4,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 3;
 }
-else if (yyCompareVal(___sw4798___,5,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 4;
+else if (yyCompareVal(___sw4802___,5,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 4;
 }
-else if (yyCompareVal(___sw4798___,6,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 5;
+else if (yyCompareVal(___sw4802___,6,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 5;
 }
-else if (yyCompareVal(___sw4798___,7,g_GMLMathEpsilon, false)==0) {
-___swc4799___ = 6;
+else if (yyCompareVal(___sw4802___,7,g_GMLMathEpsilon, false)==0) {
+___swc4803___ = 6;
 }
-switch( ___swc4799___ ) {
+switch( ___swc4803___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1882506,18 +1882831,18 @@ for( var __yy__v10743 in __yy__v10742 ) {
  if (!__yy__v10742.hasOwnProperty(__yy__v10743)) continue;
  var __yy__v10744 = __yy__v10742[__yy__v10743];
 {
-var ___sw4802___ = global.gmldoor; 
-var ___swc4803___ = -1;
-if (yyCompareVal(___sw4802___,0,g_GMLMathEpsilon, false)==0) {
-___swc4803___ = 0;
+var ___sw4806___ = global.gmldoor; 
+var ___swc4807___ = -1;
+if (yyCompareVal(___sw4806___,0,g_GMLMathEpsilon, false)==0) {
+___swc4807___ = 0;
 }
-else if (yyCompareVal(___sw4802___,1,g_GMLMathEpsilon, false)==0) {
-___swc4803___ = 1;
+else if (yyCompareVal(___sw4806___,1,g_GMLMathEpsilon, false)==0) {
+___swc4807___ = 1;
 }
-else if (yyCompareVal(___sw4802___,2,g_GMLMathEpsilon, false)==0) {
-___swc4803___ = 2;
+else if (yyCompareVal(___sw4806___,2,g_GMLMathEpsilon, false)==0) {
+___swc4807___ = 2;
 }
-switch( ___swc4803___ ) {
+switch( ___swc4807___ ) {
 case 0: {
 __yy__v10744.gmlobj=YYASSET_REF(0x00000121);
 __yy__v10744.SetImageIndexGML( 54 );
@@ -1882857,21 +1883182,21 @@ for( var __yy__v10776 in __yy__v10775 ) {
  if (!__yy__v10775.hasOwnProperty(__yy__v10776)) continue;
  var __yy__v10777 = __yy__v10775[__yy__v10776];
 {
-var ___sw4806___ = global.gmlestalactita; 
-var ___swc4807___ = -1;
-if (yyCompareVal(___sw4806___,0,g_GMLMathEpsilon, false)==0) {
-___swc4807___ = 0;
+var ___sw4810___ = global.gmlestalactita; 
+var ___swc4811___ = -1;
+if (yyCompareVal(___sw4810___,0,g_GMLMathEpsilon, false)==0) {
+___swc4811___ = 0;
 }
-else if (yyCompareVal(___sw4806___,1,g_GMLMathEpsilon, false)==0) {
-___swc4807___ = 1;
+else if (yyCompareVal(___sw4810___,1,g_GMLMathEpsilon, false)==0) {
+___swc4811___ = 1;
 }
-else if (yyCompareVal(___sw4806___,2,g_GMLMathEpsilon, false)==0) {
-___swc4807___ = 2;
+else if (yyCompareVal(___sw4810___,2,g_GMLMathEpsilon, false)==0) {
+___swc4811___ = 2;
 }
-else if (yyCompareVal(___sw4806___,3,g_GMLMathEpsilon, false)==0) {
-___swc4807___ = 3;
+else if (yyCompareVal(___sw4810___,3,g_GMLMathEpsilon, false)==0) {
+___swc4811___ = 3;
 }
-switch( ___swc4807___ ) {
+switch( ___swc4811___ ) {
 case 0: {
 __yy__v10777.gmlobj=YYASSET_REF(0x00000200);
 __yy__v10777.SetImageIndexGML( 213 );
@@ -1883870,18 +1884195,18 @@ for( var __yy__v10884 in __yy__v10883 ) {
  var __yy__v10885 = __yy__v10883[__yy__v10884];
 {
 if ( yyfequal(global.gmlhammerbro,0)) {{
-var ___sw4810___ = global.gmlbrothers; 
-var ___swc4811___ = -1;
-if (yyCompareVal(___sw4810___,0,g_GMLMathEpsilon, false)==0) {
-___swc4811___ = 0;
+var ___sw4814___ = global.gmlbrothers; 
+var ___swc4815___ = -1;
+if (yyCompareVal(___sw4814___,0,g_GMLMathEpsilon, false)==0) {
+___swc4815___ = 0;
 }
-else if (yyCompareVal(___sw4810___,1,g_GMLMathEpsilon, false)==0) {
-___swc4811___ = 1;
+else if (yyCompareVal(___sw4814___,1,g_GMLMathEpsilon, false)==0) {
+___swc4815___ = 1;
 }
-else if (yyCompareVal(___sw4810___,2,g_GMLMathEpsilon, false)==0) {
-___swc4811___ = 2;
+else if (yyCompareVal(___sw4814___,2,g_GMLMathEpsilon, false)==0) {
+___swc4815___ = 2;
 }
-switch( ___swc4811___ ) {
+switch( ___swc4815___ ) {
 case 0: {
 __yy__v10885.gmlobj=YYASSET_REF(0x0000019A);
 __yy__v10885.SetImageIndexGML( 86 );
@@ -1884355,18 +1884680,18 @@ for( var __yy__v10917 in __yy__v10916 ) {
  if (!__yy__v10916.hasOwnProperty(__yy__v10917)) continue;
  var __yy__v10918 = __yy__v10916[__yy__v10917];
 {
-var ___sw4814___ = global.gmlcoin10; 
-var ___swc4815___ = -1;
-if (yyCompareVal(___sw4814___,0,g_GMLMathEpsilon, false)==0) {
-___swc4815___ = 0;
+var ___sw4818___ = global.gmlcoin10; 
+var ___swc4819___ = -1;
+if (yyCompareVal(___sw4818___,0,g_GMLMathEpsilon, false)==0) {
+___swc4819___ = 0;
 }
-else if (yyCompareVal(___sw4814___,1,g_GMLMathEpsilon, false)==0) {
-___swc4815___ = 1;
+else if (yyCompareVal(___sw4818___,1,g_GMLMathEpsilon, false)==0) {
+___swc4819___ = 1;
 }
-else if (yyCompareVal(___sw4814___,2,g_GMLMathEpsilon, false)==0) {
-___swc4815___ = 2;
+else if (yyCompareVal(___sw4818___,2,g_GMLMathEpsilon, false)==0) {
+___swc4819___ = 2;
 }
-switch( ___swc4815___ ) {
+switch( ___swc4819___ ) {
 case 0: {
 __yy__v10918.gmlobj=YYASSET_REF(0x000000F3);
 __yy__v10918.SetImageIndexGML( 47 );
@@ -1884687,18 +1885012,18 @@ for( var __yy__v10959 in __yy__v10958 ) {
  if (!__yy__v10958.hasOwnProperty(__yy__v10959)) continue;
  var __yy__v10960 = __yy__v10958[__yy__v10959];
 {
-var ___sw4818___ = global.gmlnoteblock; 
-var ___swc4819___ = -1;
-if (yyCompareVal(___sw4818___,0,g_GMLMathEpsilon, false)==0) {
-___swc4819___ = 0;
+var ___sw4822___ = global.gmlnoteblock; 
+var ___swc4823___ = -1;
+if (yyCompareVal(___sw4822___,0,g_GMLMathEpsilon, false)==0) {
+___swc4823___ = 0;
 }
-else if (yyCompareVal(___sw4818___,1,g_GMLMathEpsilon, false)==0) {
-___swc4819___ = 1;
+else if (yyCompareVal(___sw4822___,1,g_GMLMathEpsilon, false)==0) {
+___swc4823___ = 1;
 }
-else if (yyCompareVal(___sw4818___,2,g_GMLMathEpsilon, false)==0) {
-___swc4819___ = 2;
+else if (yyCompareVal(___sw4822___,2,g_GMLMathEpsilon, false)==0) {
+___swc4823___ = 2;
 }
-switch( ___swc4819___ ) {
+switch( ___swc4823___ ) {
 case 0: {
 __yy__v10960.gmlobj=YYASSET_REF(0x0000021D);
 __yy__v10960.SetImageIndexGML( 102 );
@@ -1884906,18 +1885231,18 @@ for( var __yy__v10977 in __yy__v10976 ) {
  var __yy__v10978 = __yy__v10976[__yy__v10977];
 {
 __yy__v10978.gmlobj=YYASSET_REF(0x0000032A);
-var ___sw4822___ = global.gmltuberia; 
-var ___swc4823___ = -1;
-if (yyCompareVal(___sw4822___,0,g_GMLMathEpsilon, false)==0) {
-___swc4823___ = 0;
+var ___sw4826___ = global.gmltuberia; 
+var ___swc4827___ = -1;
+if (yyCompareVal(___sw4826___,0,g_GMLMathEpsilon, false)==0) {
+___swc4827___ = 0;
 }
-else if (yyCompareVal(___sw4822___,1,g_GMLMathEpsilon, false)==0) {
-___swc4823___ = 1;
+else if (yyCompareVal(___sw4826___,1,g_GMLMathEpsilon, false)==0) {
+___swc4827___ = 1;
 }
-else if (yyCompareVal(___sw4822___,2,g_GMLMathEpsilon, false)==0) {
-___swc4823___ = 2;
+else if (yyCompareVal(___sw4826___,2,g_GMLMathEpsilon, false)==0) {
+___swc4827___ = 2;
 }
-switch( ___swc4823___ ) {
+switch( ___swc4827___ ) {
 case 0: {
 __yy__v10978.SetImageIndexGML( 134 );
 break;
@@ -1885513,48 +1885838,48 @@ _inst.gmlimg_torpedo=240;
 _inst.gmlimg_cannon=155;
 _inst.gmlimg_mazo=164;
 _inst.gmlimg_pokey=152;
-var ___sw4826___ = global.gmlbg_level; 
-var ___swc4827___ = -1;
-if (yyCompareVal(___sw4826___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 0;
+var ___sw4830___ = global.gmlbg_level; 
+var ___swc4831___ = -1;
+if (yyCompareVal(___sw4830___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 0;
 }
-else if (yyCompareVal(___sw4826___,"desert",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 1;
+else if (yyCompareVal(___sw4830___,"desert",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 1;
 }
-else if (yyCompareVal(___sw4826___,"sky",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 2;
+else if (yyCompareVal(___sw4830___,"sky",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 2;
 }
-else if (yyCompareVal(___sw4826___,"forest",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 3;
+else if (yyCompareVal(___sw4830___,"forest",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 3;
 }
-else if (yyCompareVal(___sw4826___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 4;
+else if (yyCompareVal(___sw4830___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 4;
 }
-else if (yyCompareVal(___sw4826___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 5;
+else if (yyCompareVal(___sw4830___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 5;
 }
-else if (yyCompareVal(___sw4826___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 6;
+else if (yyCompareVal(___sw4830___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 6;
 }
-else if (yyCompareVal(___sw4826___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 7;
+else if (yyCompareVal(___sw4830___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 7;
 }
-else if (yyCompareVal(___sw4826___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 8;
+else if (yyCompareVal(___sw4830___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 8;
 }
-else if (yyCompareVal(___sw4826___,"ground",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 9;
+else if (yyCompareVal(___sw4830___,"ground",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 9;
 }
-else if (yyCompareVal(___sw4826___,"fall",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 10;
+else if (yyCompareVal(___sw4830___,"fall",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 10;
 }
-else if (yyCompareVal(___sw4826___,"beach",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 11;
+else if (yyCompareVal(___sw4830___,"beach",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 11;
 }
-else if (yyCompareVal(___sw4826___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4827___ = 12;
+else if (yyCompareVal(___sw4830___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4831___ = 12;
 }
-switch( ___swc4827___ ) {
+switch( ___swc4831___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {{
 _inst.gmlimg_ground=85;
@@ -1887864,7 +1888189,7 @@ var __yy__v11115 = GetWithArray(YYASSET_REF(0x000000C9) );
 for( var __yy__v11116 in __yy__v11115 ) {
  if (!__yy__v11115.hasOwnProperty(__yy__v11116)) continue;
  var __yy__v11117 = __yy__v11115[__yy__v11116];
-if ( (yyGetBool(yyfgreaterequal(__yy__v11117.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v11117.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -4044 );
+if ( (yyGetBool(yyfgreaterequal(__yy__v11117.gmlvalue,0))) && (yyGetBool(yyflessequal(__yy__v11117.gmlvalue,11)))) {gml_c = __yy_gml_array_check( gml_c, -4059 );
 gml_c[__yy_gml_array_check_index_set(__yy__v11117.gmlvalue)]=__yy__v11117.id;}
 ;}
 }
@@ -1889403,18 +1889728,18 @@ function gml_Object_obj_pausa_button_Mouse_4( _inst, _other )
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
 if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000002AC) )))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x00000035) )))) && (yyGetBool(yyfequal(_inst.gmlcanpress,1))) && (yyGetBool(yyfequal(_inst.image_index,0)))) {{
-var ___sw4830___ = _inst.gmltype; 
-var ___swc4831___ = -1;
-if (yyCompareVal(___sw4830___,0,g_GMLMathEpsilon, false)==0) {
-___swc4831___ = 0;
+var ___sw4834___ = _inst.gmltype; 
+var ___swc4835___ = -1;
+if (yyCompareVal(___sw4834___,0,g_GMLMathEpsilon, false)==0) {
+___swc4835___ = 0;
 }
-else if (yyCompareVal(___sw4830___,1,g_GMLMathEpsilon, false)==0) {
-___swc4831___ = 1;
+else if (yyCompareVal(___sw4834___,1,g_GMLMathEpsilon, false)==0) {
+___swc4835___ = 1;
 }
-else if (yyCompareVal(___sw4830___,2,g_GMLMathEpsilon, false)==0) {
-___swc4831___ = 2;
+else if (yyCompareVal(___sw4834___,2,g_GMLMathEpsilon, false)==0) {
+___swc4835___ = 2;
 }
-switch( ___swc4831___ ) {
+switch( ___swc4835___ ) {
 case 0: {
 _inst.SetImageIndexGML( 1 );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000200), 0, false );
@@ -1889559,21 +1889884,21 @@ function gml_Object_obj_pballon_Create_0( _inst, _other )
 {
 _inst.image_speed=0;
 _inst.SetImageIndexGML( 0 );
-var ___sw4834___ = global.gmlapariencia; 
-var ___swc4835___ = -1;
-if (yyCompareVal(___sw4834___,0,g_GMLMathEpsilon, false)==0) {
-___swc4835___ = 0;
+var ___sw4838___ = global.gmlapariencia; 
+var ___swc4839___ = -1;
+if (yyCompareVal(___sw4838___,0,g_GMLMathEpsilon, false)==0) {
+___swc4839___ = 0;
 }
-else if (yyCompareVal(___sw4834___,1,g_GMLMathEpsilon, false)==0) {
-___swc4835___ = 1;
+else if (yyCompareVal(___sw4838___,1,g_GMLMathEpsilon, false)==0) {
+___swc4839___ = 1;
 }
-else if (yyCompareVal(___sw4834___,2,g_GMLMathEpsilon, false)==0) {
-___swc4835___ = 2;
+else if (yyCompareVal(___sw4838___,2,g_GMLMathEpsilon, false)==0) {
+___swc4839___ = 2;
 }
-else if (yyCompareVal(___sw4834___,3,g_GMLMathEpsilon, false)==0) {
-___swc4835___ = 3;
+else if (yyCompareVal(___sw4838___,3,g_GMLMathEpsilon, false)==0) {
+___swc4839___ = 3;
 }
-switch( ___swc4835___ ) {
+switch( ___swc4839___ ) {
 case 0: {
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
 break;
@@ -1889816,21 +1890141,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_pblock_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4838___ = global.gmlapariencia; 
-var ___swc4839___ = -1;
-if (yyCompareVal(___sw4838___,0,g_GMLMathEpsilon, false)==0) {
-___swc4839___ = 0;
+var ___sw4842___ = global.gmlapariencia; 
+var ___swc4843___ = -1;
+if (yyCompareVal(___sw4842___,0,g_GMLMathEpsilon, false)==0) {
+___swc4843___ = 0;
 }
-else if (yyCompareVal(___sw4838___,1,g_GMLMathEpsilon, false)==0) {
-___swc4839___ = 1;
+else if (yyCompareVal(___sw4842___,1,g_GMLMathEpsilon, false)==0) {
+___swc4843___ = 1;
 }
-else if (yyCompareVal(___sw4838___,2,g_GMLMathEpsilon, false)==0) {
-___swc4839___ = 2;
+else if (yyCompareVal(___sw4842___,2,g_GMLMathEpsilon, false)==0) {
+___swc4843___ = 2;
 }
-else if (yyCompareVal(___sw4838___,3,g_GMLMathEpsilon, false)==0) {
-___swc4839___ = 3;
+else if (yyCompareVal(___sw4842___,3,g_GMLMathEpsilon, false)==0) {
+___swc4843___ = 3;
 }
-switch( ___swc4839___ ) {
+switch( ___swc4843___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001805);
 break;
@@ -1889972,21 +1890297,21 @@ __yy__v11189.gmlnumber=2.1;
 // 
 function gml_Object_obj_pblock_Create_0( _inst, _other )
 {
-var ___sw4842___ = global.gmlapariencia; 
-var ___swc4843___ = -1;
-if (yyCompareVal(___sw4842___,0,g_GMLMathEpsilon, false)==0) {
-___swc4843___ = 0;
+var ___sw4846___ = global.gmlapariencia; 
+var ___swc4847___ = -1;
+if (yyCompareVal(___sw4846___,0,g_GMLMathEpsilon, false)==0) {
+___swc4847___ = 0;
 }
-else if (yyCompareVal(___sw4842___,1,g_GMLMathEpsilon, false)==0) {
-___swc4843___ = 1;
+else if (yyCompareVal(___sw4846___,1,g_GMLMathEpsilon, false)==0) {
+___swc4847___ = 1;
 }
-else if (yyCompareVal(___sw4842___,2,g_GMLMathEpsilon, false)==0) {
-___swc4843___ = 2;
+else if (yyCompareVal(___sw4846___,2,g_GMLMathEpsilon, false)==0) {
+___swc4847___ = 2;
 }
-else if (yyCompareVal(___sw4842___,3,g_GMLMathEpsilon, false)==0) {
-___swc4843___ = 3;
+else if (yyCompareVal(___sw4846___,3,g_GMLMathEpsilon, false)==0) {
+___swc4847___ = 3;
 }
-switch( ___swc4843___ ) {
+switch( ___swc4847___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001805);
 break;
@@ -1890375,21 +1890700,21 @@ _inst.SetImageIndexGML( 1 );
 function gml_Object_obj_pblock2_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4846___ = global.gmlapariencia; 
-var ___swc4847___ = -1;
-if (yyCompareVal(___sw4846___,0,g_GMLMathEpsilon, false)==0) {
-___swc4847___ = 0;
+var ___sw4850___ = global.gmlapariencia; 
+var ___swc4851___ = -1;
+if (yyCompareVal(___sw4850___,0,g_GMLMathEpsilon, false)==0) {
+___swc4851___ = 0;
 }
-else if (yyCompareVal(___sw4846___,1,g_GMLMathEpsilon, false)==0) {
-___swc4847___ = 1;
+else if (yyCompareVal(___sw4850___,1,g_GMLMathEpsilon, false)==0) {
+___swc4851___ = 1;
 }
-else if (yyCompareVal(___sw4846___,2,g_GMLMathEpsilon, false)==0) {
-___swc4847___ = 2;
+else if (yyCompareVal(___sw4850___,2,g_GMLMathEpsilon, false)==0) {
+___swc4851___ = 2;
 }
-else if (yyCompareVal(___sw4846___,3,g_GMLMathEpsilon, false)==0) {
-___swc4847___ = 3;
+else if (yyCompareVal(___sw4850___,3,g_GMLMathEpsilon, false)==0) {
+___swc4851___ = 3;
 }
-switch( ___swc4847___ ) {
+switch( ___swc4851___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001805);
 break;
@@ -1890928,7 +1891253,7 @@ _inst.image_speed=0.15;
 // global.levelmusic = snd_gameover
 // global.drez = "2559F35097-2021"
 // global.ctor = "2026 | SMMWE WEB" // 
-// global.ver = "V1.7.0"   // versión de la web (la del último release)
+// global.ver = "V1.7.1"   // versión de la web (la del último release)
 // global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 19122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 // online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 // admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
@@ -1891124,7 +1891449,7 @@ global.gmlfont_google=font_add( "fontcjk.ttf", 12, 0, 0, 32, 128 );
 global.gmllevelmusic=YYASSET_REF(0x0200007C);
 global.gmldrez="2559F35097-2021";
 global.gmlctor="2026 | SMMWE WEB";
-global.gmlver="V1.7.0";
+global.gmlver="V1.7.1";
 global.gmldescver=yyfplus(yyfplus("Build ver. 3.5.1 Web ",__yy_gml_errCheck(global.gmlver))," - 19122026");
 _inst.gmlonline_ping_id=(-1);
 _inst.gmladmin_msgs=(__yy_gml_array_create([]));
@@ -1891996,16 +1892321,16 @@ if ( yyfequal(gml_tn,0)) {gml_Script_scr_toast( _inst , _other , 1, gml_Script_t
 ;
 if ( (yyGetBool(gml_Script_online_logged_in( _inst , _other  ))) && (yyGetBool(yyfequal(gml_Script_aj_api_externo( _inst , _other  ),""))) && (yyGetBool(yyfgreaterequal(yyfminus(__yy_gml_errCheck(yyfdivide(__yy_gml_errCheck(get_timer(  )),1000)),__yy_gml_errCheck(_inst.gmlonline_ping_t)),15000)))) {{
 _inst.gmlonline_ping_t=yyfdivide(__yy_gml_errCheck(get_timer(  )),1000);
-_inst.gmlonline_ping_id=gml_Script_online_request( _inst , _other , "POST", "/api/me/ping", __yy_gml_object_create( _inst, (global.gml___struct___95 = __yy_method( _inst, gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0)),gml_Script_online_menu( _inst , _other  )) );
+_inst.gmlonline_ping_id=gml_Script_online_request( _inst , _other , "POST", "/api/me/ping", __yy_gml_object_create( _inst, (global.gml___struct___97 = __yy_method( _inst, gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0)),gml_Script_online_menu( _inst , _other  )) );
 }
 ;}
 ;
 }
-function gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0( _inst, _other){ 
+function gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___95@gml_Object_obj_persistent_Step_0"; }
-if (gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0.prototype.__type === undefined) { gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0.prototype.__type = "gml_Script____struct___95@gml_Object_obj_persistent_Step_0"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___97@gml_Object_obj_persistent_Step_0"; }
+if (gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0.prototype.__type === undefined) { gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0.prototype.__type = "gml_Script____struct___97@gml_Object_obj_persistent_Step_0"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlmenu=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1892957,16 +1893282,16 @@ if ( (yyGetBool(!yyGetBool(yyInst(_inst,_other,gml_r).gmlok))) || (yyGetBool(!yy
 ;
 var gmli = 0 ; for (; yyfless(gmli,array_length( yyInst(_inst,_other,gml_r).gmlmensajes )) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
 var gml_m = yyInst(_inst,_other,gml_r).gmlmensajes[__yy_gml_array_check_index(gmli, yyInst(_inst,_other,gml_r).gmlmensajes)];
-if ( yyGetBool(is_struct( gml_m ))) {array_push( _inst.gmladmin_msgs, __yy_gml_object_create( _inst, (global.gml___struct___96 = __yy_method( _inst, gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62)),string( yyInst(_inst,_other,gml_m).gmlde ),string( yyInst(_inst,_other,gml_m).gmltexto )) );}
+if ( yyGetBool(is_struct( gml_m ))) {array_push( _inst.gmladmin_msgs, __yy_gml_object_create( _inst, (global.gml___struct___98 = __yy_method( _inst, gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62)),string( yyInst(_inst,_other,gml_m).gmlde ),string( yyInst(_inst,_other,gml_m).gmltexto )) );}
 ;
 }
 };
 }
-function gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62( _inst, _other){ 
+function gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___96@gml_Object_obj_persistent_Other_62"; }
-if (gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62.prototype.__type === undefined) { gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62.prototype.__type = "gml_Script____struct___96@gml_Object_obj_persistent_Other_62"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___98@gml_Object_obj_persistent_Other_62"; }
+if (gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62.prototype.__type === undefined) { gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62.prototype.__type = "gml_Script____struct___98@gml_Object_obj_persistent_Other_62"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlde=$$args[__yy_gml_array_check_index(2+ (0), $$args)];
@@ -1894215,40 +1894540,40 @@ if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"mountain"))) && (yyGetBool((yyGe
 function gml_Object_obj_pinchos_Create_0( _inst, _other )
 {
 _inst.image_speed=0.1;
-var ___sw4856___ = global.gmlapariencia; 
-var ___swc4857___ = -1;
-if (yyCompareVal(___sw4856___,0,g_GMLMathEpsilon, false)==0) {
-___swc4857___ = 0;
+var ___sw4860___ = global.gmlapariencia; 
+var ___swc4861___ = -1;
+if (yyCompareVal(___sw4860___,0,g_GMLMathEpsilon, false)==0) {
+___swc4861___ = 0;
 }
-else if (yyCompareVal(___sw4856___,1,g_GMLMathEpsilon, false)==0) {
-___swc4857___ = 1;
+else if (yyCompareVal(___sw4860___,1,g_GMLMathEpsilon, false)==0) {
+___swc4861___ = 1;
 }
-else if (yyCompareVal(___sw4856___,2,g_GMLMathEpsilon, false)==0) {
-___swc4857___ = 2;
+else if (yyCompareVal(___sw4860___,2,g_GMLMathEpsilon, false)==0) {
+___swc4861___ = 2;
 }
-else if (yyCompareVal(___sw4856___,3,g_GMLMathEpsilon, false)==0) {
-___swc4857___ = 3;
+else if (yyCompareVal(___sw4860___,3,g_GMLMathEpsilon, false)==0) {
+___swc4861___ = 3;
 }
-switch( ___swc4857___ ) {
+switch( ___swc4861___ ) {
 case 0: {
-var ___sw4858___ = global.gmlbg_level; 
-var ___swc4859___ = -1;
-if (yyCompareVal(___sw4858___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4859___ = 0;
+var ___sw4862___ = global.gmlbg_level; 
+var ___swc4863___ = -1;
+if (yyCompareVal(___sw4862___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4863___ = 0;
 }
-else if (yyCompareVal(___sw4858___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4859___ = 1;
+else if (yyCompareVal(___sw4862___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4863___ = 1;
 }
-else if (yyCompareVal(___sw4858___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4859___ = 2;
+else if (yyCompareVal(___sw4862___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4863___ = 2;
 }
-else if (yyCompareVal(___sw4858___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4859___ = 3;
+else if (yyCompareVal(___sw4862___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4863___ = 3;
 }
-else if (yyCompareVal(___sw4858___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4859___ = 4;
+else if (yyCompareVal(___sw4862___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4863___ = 4;
 }
-switch( ___swc4859___ ) {
+switch( ___swc4863___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001809);}
  else {_inst.sprite_index=YYASSET_REF(0x0100180C);};
@@ -1894284,27 +1894609,27 @@ break;
 break;
 }
 case 1: {
-var ___sw4860___ = global.gmlbg_level; 
-var ___swc4861___ = -1;
-if (yyCompareVal(___sw4860___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 0;
+var ___sw4864___ = global.gmlbg_level; 
+var ___swc4865___ = -1;
+if (yyCompareVal(___sw4864___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 0;
 }
-else if (yyCompareVal(___sw4860___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 1;
+else if (yyCompareVal(___sw4864___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 1;
 }
-else if (yyCompareVal(___sw4860___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 2;
+else if (yyCompareVal(___sw4864___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 2;
 }
-else if (yyCompareVal(___sw4860___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 3;
+else if (yyCompareVal(___sw4864___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 3;
 }
-else if (yyCompareVal(___sw4860___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 4;
+else if (yyCompareVal(___sw4864___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 4;
 }
-else if (yyCompareVal(___sw4860___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4861___ = 5;
+else if (yyCompareVal(___sw4864___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4865___ = 5;
 }
-switch( ___swc4861___ ) {
+switch( ___swc4865___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001D54);}
  else {_inst.sprite_index=YYASSET_REF(0x01001D59);};
@@ -1894349,18 +1894674,18 @@ if ( yyfequal(global.gmlbg_level,"underwater")) {_inst.sprite_index=YYASSET_REF(
 break;
 }
 case 3: {
-var ___sw4862___ = global.gmlbg_level; 
-var ___swc4863___ = -1;
-if (yyCompareVal(___sw4862___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4863___ = 0;
+var ___sw4866___ = global.gmlbg_level; 
+var ___swc4867___ = -1;
+if (yyCompareVal(___sw4866___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4867___ = 0;
 }
-else if (yyCompareVal(___sw4862___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4863___ = 1;
+else if (yyCompareVal(___sw4866___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4867___ = 1;
 }
-else if (yyCompareVal(___sw4862___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4863___ = 2;
+else if (yyCompareVal(___sw4866___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4867___ = 2;
 }
-switch( ___swc4863___ ) {
+switch( ___swc4867___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001116);
 break;
@@ -1894506,21 +1894831,21 @@ _inst.gmlexception=1;
 // 
 function gml_Object_obj_pink_coin_res_Step_2( _inst, _other )
 {
-var ___sw4866___ = global.gmlapariencia; 
-var ___swc4867___ = -1;
-if (yyCompareVal(___sw4866___,0,g_GMLMathEpsilon, false)==0) {
-___swc4867___ = 0;
+var ___sw4870___ = global.gmlapariencia; 
+var ___swc4871___ = -1;
+if (yyCompareVal(___sw4870___,0,g_GMLMathEpsilon, false)==0) {
+___swc4871___ = 0;
 }
-else if (yyCompareVal(___sw4866___,1,g_GMLMathEpsilon, false)==0) {
-___swc4867___ = 1;
+else if (yyCompareVal(___sw4870___,1,g_GMLMathEpsilon, false)==0) {
+___swc4871___ = 1;
 }
-else if (yyCompareVal(___sw4866___,2,g_GMLMathEpsilon, false)==0) {
-___swc4867___ = 2;
+else if (yyCompareVal(___sw4870___,2,g_GMLMathEpsilon, false)==0) {
+___swc4871___ = 2;
 }
-else if (yyCompareVal(___sw4866___,3,g_GMLMathEpsilon, false)==0) {
-___swc4867___ = 3;
+else if (yyCompareVal(___sw4870___,3,g_GMLMathEpsilon, false)==0) {
+___swc4871___ = 3;
 }
-switch( ___swc4867___ ) {
+switch( ___swc4871___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100180F);
 break;
@@ -1894580,21 +1894905,21 @@ if ( (yyGetBool((yyGetBool(yyfequal(global.gmlpink_coin1_x,_inst.x))) && (yyGetB
 }
 ;}
 ;
-var ___sw4870___ = global.gmlapariencia; 
-var ___swc4871___ = -1;
-if (yyCompareVal(___sw4870___,0,g_GMLMathEpsilon, false)==0) {
-___swc4871___ = 0;
+var ___sw4874___ = global.gmlapariencia; 
+var ___swc4875___ = -1;
+if (yyCompareVal(___sw4874___,0,g_GMLMathEpsilon, false)==0) {
+___swc4875___ = 0;
 }
-else if (yyCompareVal(___sw4870___,1,g_GMLMathEpsilon, false)==0) {
-___swc4871___ = 1;
+else if (yyCompareVal(___sw4874___,1,g_GMLMathEpsilon, false)==0) {
+___swc4875___ = 1;
 }
-else if (yyCompareVal(___sw4870___,2,g_GMLMathEpsilon, false)==0) {
-___swc4871___ = 2;
+else if (yyCompareVal(___sw4874___,2,g_GMLMathEpsilon, false)==0) {
+___swc4875___ = 2;
 }
-else if (yyCompareVal(___sw4870___,3,g_GMLMathEpsilon, false)==0) {
-___swc4871___ = 3;
+else if (yyCompareVal(___sw4874___,3,g_GMLMathEpsilon, false)==0) {
+___swc4875___ = 3;
 }
-switch( ___swc4871___ ) {
+switch( ___swc4875___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100180F);
 break;
@@ -1894947,21 +1895272,21 @@ global.gmlpink_coins = (global.gmlpink_coins instanceof Long ? global.gmlpink_co
 _inst.gmlcogida=true;
 if ( yyfequal(global.gmlpink_coins,global.gmlpink_coins_total)) {gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000208), 0, false );}
  else {{
-var ___sw4874___ = global.gmlpink_coins; 
-var ___swc4875___ = -1;
-if (yyCompareVal(___sw4874___,1,g_GMLMathEpsilon, false)==0) {
-___swc4875___ = 0;
+var ___sw4878___ = global.gmlpink_coins; 
+var ___swc4879___ = -1;
+if (yyCompareVal(___sw4878___,1,g_GMLMathEpsilon, false)==0) {
+___swc4879___ = 0;
 }
-else if (yyCompareVal(___sw4874___,2,g_GMLMathEpsilon, false)==0) {
-___swc4875___ = 1;
+else if (yyCompareVal(___sw4878___,2,g_GMLMathEpsilon, false)==0) {
+___swc4879___ = 1;
 }
-else if (yyCompareVal(___sw4874___,3,g_GMLMathEpsilon, false)==0) {
-___swc4875___ = 2;
+else if (yyCompareVal(___sw4878___,3,g_GMLMathEpsilon, false)==0) {
+___swc4879___ = 2;
 }
-else if (yyCompareVal(___sw4874___,4,g_GMLMathEpsilon, false)==0) {
-___swc4875___ = 3;
+else if (yyCompareVal(___sw4878___,4,g_GMLMathEpsilon, false)==0) {
+___swc4879___ = 3;
 }
-switch( ___swc4875___ ) {
+switch( ___swc4879___ ) {
 case 0: {
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000204), 0, false );
 break;
@@ -1895090,44 +1895415,44 @@ _inst.gmlgrid_selected=YYASSET_REF(0x01000636);
 // 
 function gml_Object_obj_pipebase_res_Step_2( _inst, _other )
 {
-var ___sw4880___ = global.gmlapariencia; 
-var ___swc4881___ = -1;
-if (yyCompareVal(___sw4880___,0,g_GMLMathEpsilon, false)==0) {
-___swc4881___ = 0;
+var ___sw4884___ = global.gmlapariencia; 
+var ___swc4885___ = -1;
+if (yyCompareVal(___sw4884___,0,g_GMLMathEpsilon, false)==0) {
+___swc4885___ = 0;
 }
-else if (yyCompareVal(___sw4880___,1,g_GMLMathEpsilon, false)==0) {
-___swc4881___ = 1;
+else if (yyCompareVal(___sw4884___,1,g_GMLMathEpsilon, false)==0) {
+___swc4885___ = 1;
 }
-else if (yyCompareVal(___sw4880___,2,g_GMLMathEpsilon, false)==0) {
-___swc4881___ = 2;
+else if (yyCompareVal(___sw4884___,2,g_GMLMathEpsilon, false)==0) {
+___swc4885___ = 2;
 }
-else if (yyCompareVal(___sw4880___,3,g_GMLMathEpsilon, false)==0) {
-___swc4881___ = 3;
+else if (yyCompareVal(___sw4884___,3,g_GMLMathEpsilon, false)==0) {
+___swc4885___ = 3;
 }
-switch( ___swc4881___ ) {
+switch( ___swc4885___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
 }
 case 1: {
-var ___sw4882___ = global.gmlbg_level; 
-var ___swc4883___ = -1;
-if (yyCompareVal(___sw4882___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4883___ = 0;
+var ___sw4886___ = global.gmlbg_level; 
+var ___swc4887___ = -1;
+if (yyCompareVal(___sw4886___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4887___ = 0;
 }
-else if (yyCompareVal(___sw4882___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4883___ = 1;
+else if (yyCompareVal(___sw4886___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4887___ = 1;
 }
-else if (yyCompareVal(___sw4882___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4883___ = 2;
+else if (yyCompareVal(___sw4886___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4887___ = 2;
 }
-else if (yyCompareVal(___sw4882___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4883___ = 3;
+else if (yyCompareVal(___sw4886___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4887___ = 3;
 }
-else if (yyCompareVal(___sw4882___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4883___ = 4;
+else if (yyCompareVal(___sw4886___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4887___ = 4;
 }
-switch( ___swc4883___ ) {
+switch( ___swc4887___ ) {
 case 0: {
 _inst.SetImageIndexGML( 2 );
 break;
@@ -1895229,44 +1895554,44 @@ break;
 function gml_Object_obj_pipebase_Create_0( _inst, _other )
 {
 _inst.image_speed=0;
-var ___sw4888___ = global.gmlapariencia; 
-var ___swc4889___ = -1;
-if (yyCompareVal(___sw4888___,0,g_GMLMathEpsilon, false)==0) {
-___swc4889___ = 0;
+var ___sw4892___ = global.gmlapariencia; 
+var ___swc4893___ = -1;
+if (yyCompareVal(___sw4892___,0,g_GMLMathEpsilon, false)==0) {
+___swc4893___ = 0;
 }
-else if (yyCompareVal(___sw4888___,1,g_GMLMathEpsilon, false)==0) {
-___swc4889___ = 1;
+else if (yyCompareVal(___sw4892___,1,g_GMLMathEpsilon, false)==0) {
+___swc4893___ = 1;
 }
-else if (yyCompareVal(___sw4888___,2,g_GMLMathEpsilon, false)==0) {
-___swc4889___ = 2;
+else if (yyCompareVal(___sw4892___,2,g_GMLMathEpsilon, false)==0) {
+___swc4893___ = 2;
 }
-else if (yyCompareVal(___sw4888___,3,g_GMLMathEpsilon, false)==0) {
-___swc4889___ = 3;
+else if (yyCompareVal(___sw4892___,3,g_GMLMathEpsilon, false)==0) {
+___swc4893___ = 3;
 }
-switch( ___swc4889___ ) {
+switch( ___swc4893___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
 }
 case 1: {
-var ___sw4890___ = global.gmlbg_level; 
-var ___swc4891___ = -1;
-if (yyCompareVal(___sw4890___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc4891___ = 0;
+var ___sw4894___ = global.gmlbg_level; 
+var ___swc4895___ = -1;
+if (yyCompareVal(___sw4894___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc4895___ = 0;
 }
-else if (yyCompareVal(___sw4890___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc4891___ = 1;
+else if (yyCompareVal(___sw4894___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc4895___ = 1;
 }
-else if (yyCompareVal(___sw4890___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc4891___ = 2;
+else if (yyCompareVal(___sw4894___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc4895___ = 2;
 }
-else if (yyCompareVal(___sw4890___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc4891___ = 3;
+else if (yyCompareVal(___sw4894___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc4895___ = 3;
 }
-else if (yyCompareVal(___sw4890___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc4891___ = 4;
+else if (yyCompareVal(___sw4894___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc4895___ = 4;
 }
-switch( ___swc4891___ ) {
+switch( ___swc4895___ ) {
 case 0: {
 _inst.SetImageIndexGML( 2 );
 break;
@@ -1895362,21 +1895687,21 @@ break;
 // 
 function gml_Object_obj_piranhaplant_Create_0( _inst, _other )
 {
-var ___sw4894___ = global.gmlapariencia; 
-var ___swc4895___ = -1;
-if (yyCompareVal(___sw4894___,0,g_GMLMathEpsilon, false)==0) {
-___swc4895___ = 0;
+var ___sw4898___ = global.gmlapariencia; 
+var ___swc4899___ = -1;
+if (yyCompareVal(___sw4898___,0,g_GMLMathEpsilon, false)==0) {
+___swc4899___ = 0;
 }
-else if (yyCompareVal(___sw4894___,1,g_GMLMathEpsilon, false)==0) {
-___swc4895___ = 1;
+else if (yyCompareVal(___sw4898___,1,g_GMLMathEpsilon, false)==0) {
+___swc4899___ = 1;
 }
-else if (yyCompareVal(___sw4894___,2,g_GMLMathEpsilon, false)==0) {
-___swc4895___ = 2;
+else if (yyCompareVal(___sw4898___,2,g_GMLMathEpsilon, false)==0) {
+___swc4899___ = 2;
 }
-else if (yyCompareVal(___sw4894___,3,g_GMLMathEpsilon, false)==0) {
-___swc4895___ = 3;
+else if (yyCompareVal(___sw4898___,3,g_GMLMathEpsilon, false)==0) {
+___swc4899___ = 3;
 }
-switch( ___swc4895___ ) {
+switch( ___swc4899___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001845);
 _inst.image_speed=0.125;
@@ -1895461,21 +1895786,21 @@ if ( yyfequal(_inst.gmlhardness,0)) {_inst.gmlhardness=101;}
 // 
 function gml_Object_obj_piranhaplant_Alarm_4( _inst, _other )
 {
-var ___sw4898___ = _inst.gmldirect_t; 
-var ___swc4899___ = -1;
-if (yyCompareVal(___sw4898___,0,g_GMLMathEpsilon, false)==0) {
-___swc4899___ = 0;
+var ___sw4902___ = _inst.gmldirect_t; 
+var ___swc4903___ = -1;
+if (yyCompareVal(___sw4902___,0,g_GMLMathEpsilon, false)==0) {
+___swc4903___ = 0;
 }
-else if (yyCompareVal(___sw4898___,1,g_GMLMathEpsilon, false)==0) {
-___swc4899___ = 1;
+else if (yyCompareVal(___sw4902___,1,g_GMLMathEpsilon, false)==0) {
+___swc4903___ = 1;
 }
-else if (yyCompareVal(___sw4898___,2,g_GMLMathEpsilon, false)==0) {
-___swc4899___ = 2;
+else if (yyCompareVal(___sw4902___,2,g_GMLMathEpsilon, false)==0) {
+___swc4903___ = 2;
 }
-else if (yyCompareVal(___sw4898___,3,g_GMLMathEpsilon, false)==0) {
-___swc4899___ = 3;
+else if (yyCompareVal(___sw4902___,3,g_GMLMathEpsilon, false)==0) {
+___swc4903___ = 3;
 }
-switch( ___swc4899___ ) {
+switch( ___swc4903___ ) {
 case 0: {
 _inst.mask_index=YYASSET_REF(0x010013D3);
 break;
@@ -1895537,21 +1895862,21 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=90;
 // 
 function gml_Object_obj_piranhaplant_Alarm_2( _inst, _other )
 {
-var ___sw4902___ = _inst.gmldirect_t; 
-var ___swc4903___ = -1;
-if (yyCompareVal(___sw4902___,0,g_GMLMathEpsilon, false)==0) {
-___swc4903___ = 0;
+var ___sw4906___ = _inst.gmldirect_t; 
+var ___swc4907___ = -1;
+if (yyCompareVal(___sw4906___,0,g_GMLMathEpsilon, false)==0) {
+___swc4907___ = 0;
 }
-else if (yyCompareVal(___sw4902___,1,g_GMLMathEpsilon, false)==0) {
-___swc4903___ = 1;
+else if (yyCompareVal(___sw4906___,1,g_GMLMathEpsilon, false)==0) {
+___swc4907___ = 1;
 }
-else if (yyCompareVal(___sw4902___,2,g_GMLMathEpsilon, false)==0) {
-___swc4903___ = 2;
+else if (yyCompareVal(___sw4906___,2,g_GMLMathEpsilon, false)==0) {
+___swc4907___ = 2;
 }
-else if (yyCompareVal(___sw4902___,3,g_GMLMathEpsilon, false)==0) {
-___swc4903___ = 3;
+else if (yyCompareVal(___sw4906___,3,g_GMLMathEpsilon, false)==0) {
+___swc4907___ = 3;
 }
-switch( ___swc4903___ ) {
+switch( ___swc4907___ ) {
 case 0: {
 _inst.vspeed=1;
 break;
@@ -1895601,21 +1895926,21 @@ function gml_Object_obj_piranhaplant_Alarm_1( _inst, _other )
 {
 _inst.vspeed=0;
 _inst.hspeed=0;
-var ___sw4906___ = _inst.gmldirect_t; 
-var ___swc4907___ = -1;
-if (yyCompareVal(___sw4906___,0,g_GMLMathEpsilon, false)==0) {
-___swc4907___ = 0;
+var ___sw4910___ = _inst.gmldirect_t; 
+var ___swc4911___ = -1;
+if (yyCompareVal(___sw4910___,0,g_GMLMathEpsilon, false)==0) {
+___swc4911___ = 0;
 }
-else if (yyCompareVal(___sw4906___,1,g_GMLMathEpsilon, false)==0) {
-___swc4907___ = 1;
+else if (yyCompareVal(___sw4910___,1,g_GMLMathEpsilon, false)==0) {
+___swc4911___ = 1;
 }
-else if (yyCompareVal(___sw4906___,2,g_GMLMathEpsilon, false)==0) {
-___swc4907___ = 2;
+else if (yyCompareVal(___sw4910___,2,g_GMLMathEpsilon, false)==0) {
+___swc4911___ = 2;
 }
-else if (yyCompareVal(___sw4906___,3,g_GMLMathEpsilon, false)==0) {
-___swc4907___ = 3;
+else if (yyCompareVal(___sw4910___,3,g_GMLMathEpsilon, false)==0) {
+___swc4911___ = 3;
 }
-switch( ___swc4907___ ) {
+switch( ___swc4911___ ) {
 case 0: {
 _inst.y=yyfminus(__yy_gml_errCheck(_inst.ystart),32);
 break;
@@ -1895682,21 +1896007,21 @@ return;
 }
 ;}
 ;
-var ___sw4910___ = _inst.gmldirect_t; 
-var ___swc4911___ = -1;
-if (yyCompareVal(___sw4910___,0,g_GMLMathEpsilon, false)==0) {
-___swc4911___ = 0;
+var ___sw4914___ = _inst.gmldirect_t; 
+var ___swc4915___ = -1;
+if (yyCompareVal(___sw4914___,0,g_GMLMathEpsilon, false)==0) {
+___swc4915___ = 0;
 }
-else if (yyCompareVal(___sw4910___,1,g_GMLMathEpsilon, false)==0) {
-___swc4911___ = 1;
+else if (yyCompareVal(___sw4914___,1,g_GMLMathEpsilon, false)==0) {
+___swc4915___ = 1;
 }
-else if (yyCompareVal(___sw4910___,2,g_GMLMathEpsilon, false)==0) {
-___swc4911___ = 2;
+else if (yyCompareVal(___sw4914___,2,g_GMLMathEpsilon, false)==0) {
+___swc4915___ = 2;
 }
-else if (yyCompareVal(___sw4910___,3,g_GMLMathEpsilon, false)==0) {
-___swc4911___ = 3;
+else if (yyCompareVal(___sw4914___,3,g_GMLMathEpsilon, false)==0) {
+___swc4915___ = 3;
 }
-switch( ___swc4911___ ) {
+switch( ___swc4915___ ) {
 case 0: {
 _inst.vspeed=(-1);
 break;
@@ -1895836,21 +1896161,21 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_piranhaplant_Other_10( _inst, _other )
 {
-var ___sw4914___ = global.gmlapariencia; 
-var ___swc4915___ = -1;
-if (yyCompareVal(___sw4914___,0,g_GMLMathEpsilon, false)==0) {
-___swc4915___ = 0;
+var ___sw4918___ = global.gmlapariencia; 
+var ___swc4919___ = -1;
+if (yyCompareVal(___sw4918___,0,g_GMLMathEpsilon, false)==0) {
+___swc4919___ = 0;
 }
-else if (yyCompareVal(___sw4914___,1,g_GMLMathEpsilon, false)==0) {
-___swc4915___ = 1;
+else if (yyCompareVal(___sw4918___,1,g_GMLMathEpsilon, false)==0) {
+___swc4919___ = 1;
 }
-else if (yyCompareVal(___sw4914___,2,g_GMLMathEpsilon, false)==0) {
-___swc4915___ = 2;
+else if (yyCompareVal(___sw4918___,2,g_GMLMathEpsilon, false)==0) {
+___swc4919___ = 2;
 }
-else if (yyCompareVal(___sw4914___,3,g_GMLMathEpsilon, false)==0) {
-___swc4915___ = 3;
+else if (yyCompareVal(___sw4918___,3,g_GMLMathEpsilon, false)==0) {
+___swc4919___ = 3;
 }
-switch( ___swc4915___ ) {
+switch( ___swc4919___ ) {
 case 0: {
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),8), yyfplus(__yy_gml_errCheck(_inst.y),4), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x0100183F);
@@ -1896193,21 +1896518,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_plant_fire_Create_0( _inst, _other )
 {
-var ___sw4918___ = global.gmlapariencia; 
-var ___swc4919___ = -1;
-if (yyCompareVal(___sw4918___,0,g_GMLMathEpsilon, false)==0) {
-___swc4919___ = 0;
+var ___sw4922___ = global.gmlapariencia; 
+var ___swc4923___ = -1;
+if (yyCompareVal(___sw4922___,0,g_GMLMathEpsilon, false)==0) {
+___swc4923___ = 0;
 }
-else if (yyCompareVal(___sw4918___,1,g_GMLMathEpsilon, false)==0) {
-___swc4919___ = 1;
+else if (yyCompareVal(___sw4922___,1,g_GMLMathEpsilon, false)==0) {
+___swc4923___ = 1;
 }
-else if (yyCompareVal(___sw4918___,2,g_GMLMathEpsilon, false)==0) {
-___swc4919___ = 2;
+else if (yyCompareVal(___sw4922___,2,g_GMLMathEpsilon, false)==0) {
+___swc4923___ = 2;
 }
-else if (yyCompareVal(___sw4918___,3,g_GMLMathEpsilon, false)==0) {
-___swc4919___ = 3;
+else if (yyCompareVal(___sw4922___,3,g_GMLMathEpsilon, false)==0) {
+___swc4923___ = 3;
 }
-switch( ___swc4919___ ) {
+switch( ___swc4923___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001841);
 _inst.gmls_down=YYASSET_REF(0x01001841);
@@ -1896670,18 +1896995,18 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, round( _inst.x )
 // 
 function gml_Object_obj_plantfire_Create_0( _inst, _other )
 {
-var ___sw4922___ = global.gmlapariencia; 
-var ___swc4923___ = -1;
-if (yyCompareVal(___sw4922___,0,g_GMLMathEpsilon, false)==0) {
-___swc4923___ = 0;
+var ___sw4926___ = global.gmlapariencia; 
+var ___swc4927___ = -1;
+if (yyCompareVal(___sw4926___,0,g_GMLMathEpsilon, false)==0) {
+___swc4927___ = 0;
 }
-else if (yyCompareVal(___sw4922___,1,g_GMLMathEpsilon, false)==0) {
-___swc4923___ = 1;
+else if (yyCompareVal(___sw4926___,1,g_GMLMathEpsilon, false)==0) {
+___swc4927___ = 1;
 }
-else if (yyCompareVal(___sw4922___,3,g_GMLMathEpsilon, false)==0) {
-___swc4923___ = 2;
+else if (yyCompareVal(___sw4926___,3,g_GMLMathEpsilon, false)==0) {
+___swc4927___ = 2;
 }
-switch( ___swc4923___ ) {
+switch( ___swc4927___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001641);
 break;
@@ -1896868,21 +1897193,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_plataforma_blue_Create_0( _inst, _other )
 {
 _inst.gmlsprite=YYASSET_REF(0x010013D8);
-var ___sw4926___ = global.gmlapariencia; 
-var ___swc4927___ = -1;
-if (yyCompareVal(___sw4926___,0,g_GMLMathEpsilon, false)==0) {
-___swc4927___ = 0;
+var ___sw4930___ = global.gmlapariencia; 
+var ___swc4931___ = -1;
+if (yyCompareVal(___sw4930___,0,g_GMLMathEpsilon, false)==0) {
+___swc4931___ = 0;
 }
-else if (yyCompareVal(___sw4926___,1,g_GMLMathEpsilon, false)==0) {
-___swc4927___ = 1;
+else if (yyCompareVal(___sw4930___,1,g_GMLMathEpsilon, false)==0) {
+___swc4931___ = 1;
 }
-else if (yyCompareVal(___sw4926___,2,g_GMLMathEpsilon, false)==0) {
-___swc4927___ = 2;
+else if (yyCompareVal(___sw4930___,2,g_GMLMathEpsilon, false)==0) {
+___swc4931___ = 2;
 }
-else if (yyCompareVal(___sw4926___,3,g_GMLMathEpsilon, false)==0) {
-___swc4927___ = 3;
+else if (yyCompareVal(___sw4930___,3,g_GMLMathEpsilon, false)==0) {
+___swc4931___ = 3;
 }
-switch( ___swc4927___ ) {
+switch( ___swc4931___ ) {
 case 0: {
 _inst.gmlsprite_wings=YYASSET_REF(0x010019B4);
 break;
@@ -1897127,21 +1897452,21 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;
 // 
 function gml_Object_obj_plataforma_Alarm_1( _inst, _other )
 {
-var ___sw4930___ = _inst.gmldirect_t; 
-var ___swc4931___ = -1;
-if (yyCompareVal(___sw4930___,0,g_GMLMathEpsilon, false)==0) {
-___swc4931___ = 0;
+var ___sw4934___ = _inst.gmldirect_t; 
+var ___swc4935___ = -1;
+if (yyCompareVal(___sw4934___,0,g_GMLMathEpsilon, false)==0) {
+___swc4935___ = 0;
 }
-else if (yyCompareVal(___sw4930___,1,g_GMLMathEpsilon, false)==0) {
-___swc4931___ = 1;
+else if (yyCompareVal(___sw4934___,1,g_GMLMathEpsilon, false)==0) {
+___swc4935___ = 1;
 }
-else if (yyCompareVal(___sw4930___,2,g_GMLMathEpsilon, false)==0) {
-___swc4931___ = 2;
+else if (yyCompareVal(___sw4934___,2,g_GMLMathEpsilon, false)==0) {
+___swc4935___ = 2;
 }
-else if (yyCompareVal(___sw4930___,3,g_GMLMathEpsilon, false)==0) {
-___swc4931___ = 3;
+else if (yyCompareVal(___sw4934___,3,g_GMLMathEpsilon, false)==0) {
+___swc4935___ = 3;
 }
-switch( ___swc4931___ ) {
+switch( ___swc4935___ ) {
 case 0: {
 _inst.vspeed=(-0.6);
 break;
@@ -1897185,21 +1897510,21 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=160;
 // 
 function gml_Object_obj_plataforma_Alarm_0( _inst, _other )
 {
-var ___sw4934___ = _inst.gmldirect_t; 
-var ___swc4935___ = -1;
-if (yyCompareVal(___sw4934___,0,g_GMLMathEpsilon, false)==0) {
-___swc4935___ = 0;
+var ___sw4938___ = _inst.gmldirect_t; 
+var ___swc4939___ = -1;
+if (yyCompareVal(___sw4938___,0,g_GMLMathEpsilon, false)==0) {
+___swc4939___ = 0;
 }
-else if (yyCompareVal(___sw4934___,1,g_GMLMathEpsilon, false)==0) {
-___swc4935___ = 1;
+else if (yyCompareVal(___sw4938___,1,g_GMLMathEpsilon, false)==0) {
+___swc4939___ = 1;
 }
-else if (yyCompareVal(___sw4934___,2,g_GMLMathEpsilon, false)==0) {
-___swc4935___ = 2;
+else if (yyCompareVal(___sw4938___,2,g_GMLMathEpsilon, false)==0) {
+___swc4939___ = 2;
 }
-else if (yyCompareVal(___sw4934___,3,g_GMLMathEpsilon, false)==0) {
-___swc4935___ = 3;
+else if (yyCompareVal(___sw4938___,3,g_GMLMathEpsilon, false)==0) {
+___swc4939___ = 3;
 }
-switch( ___swc4935___ ) {
+switch( ___swc4939___ ) {
 case 0: {
 _inst.vspeed=0.6;
 break;
@@ -1897367,21 +1897692,21 @@ _inst.image_xscale=_inst.gmlsize_x;
 // 
 function gml_Object_obj_platform_blue_res_Step_2( _inst, _other )
 {
-var ___sw4938___ = global.gmlapariencia; 
-var ___swc4939___ = -1;
-if (yyCompareVal(___sw4938___,0,g_GMLMathEpsilon, false)==0) {
-___swc4939___ = 0;
+var ___sw4942___ = global.gmlapariencia; 
+var ___swc4943___ = -1;
+if (yyCompareVal(___sw4942___,0,g_GMLMathEpsilon, false)==0) {
+___swc4943___ = 0;
 }
-else if (yyCompareVal(___sw4938___,1,g_GMLMathEpsilon, false)==0) {
-___swc4939___ = 1;
+else if (yyCompareVal(___sw4942___,1,g_GMLMathEpsilon, false)==0) {
+___swc4943___ = 1;
 }
-else if (yyCompareVal(___sw4938___,2,g_GMLMathEpsilon, false)==0) {
-___swc4939___ = 2;
+else if (yyCompareVal(___sw4942___,2,g_GMLMathEpsilon, false)==0) {
+___swc4943___ = 2;
 }
-else if (yyCompareVal(___sw4938___,3,g_GMLMathEpsilon, false)==0) {
-___swc4939___ = 3;
+else if (yyCompareVal(___sw4942___,3,g_GMLMathEpsilon, false)==0) {
+___swc4943___ = 3;
 }
-switch( ___swc4939___ ) {
+switch( ___swc4943___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001829);
 break;
@@ -1898039,21 +1898364,21 @@ _inst.image_xscale=_inst.gmlsize_x;
 // 
 function gml_Object_obj_platform_res_Step_2( _inst, _other )
 {
-var ___sw4942___ = global.gmlapariencia; 
-var ___swc4943___ = -1;
-if (yyCompareVal(___sw4942___,0,g_GMLMathEpsilon, false)==0) {
-___swc4943___ = 0;
+var ___sw4946___ = global.gmlapariencia; 
+var ___swc4947___ = -1;
+if (yyCompareVal(___sw4946___,0,g_GMLMathEpsilon, false)==0) {
+___swc4947___ = 0;
 }
-else if (yyCompareVal(___sw4942___,1,g_GMLMathEpsilon, false)==0) {
-___swc4943___ = 1;
+else if (yyCompareVal(___sw4946___,1,g_GMLMathEpsilon, false)==0) {
+___swc4947___ = 1;
 }
-else if (yyCompareVal(___sw4942___,2,g_GMLMathEpsilon, false)==0) {
-___swc4943___ = 2;
+else if (yyCompareVal(___sw4946___,2,g_GMLMathEpsilon, false)==0) {
+___swc4947___ = 2;
 }
-else if (yyCompareVal(___sw4942___,3,g_GMLMathEpsilon, false)==0) {
-___swc4943___ = 3;
+else if (yyCompareVal(___sw4946___,3,g_GMLMathEpsilon, false)==0) {
+___swc4947___ = 3;
 }
-switch( ___swc4943___ ) {
+switch( ___swc4947___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100182D);
 break;
@@ -1899483,18 +1899808,18 @@ if ( yyfequal(_inst.gmlswim,1)) {_inst.image_speed=0.5;}
 }
 ;}
  else {if ( (yyGetBool(place_free( _inst , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),1) ))) && (yyGetBool(yyfgreater(_inst.vspeed,0)))) {{
-var ___sw4948___ = _inst.gmljump_type; 
-var ___swc4949___ = -1;
-if (yyCompareVal(___sw4948___,1,g_GMLMathEpsilon, false)==0) {
-___swc4949___ = 0;
+var ___sw4952___ = _inst.gmljump_type; 
+var ___swc4953___ = -1;
+if (yyCompareVal(___sw4952___,1,g_GMLMathEpsilon, false)==0) {
+___swc4953___ = 0;
 }
-else if (yyCompareVal(___sw4948___,2,g_GMLMathEpsilon, false)==0) {
-___swc4949___ = 1;
+else if (yyCompareVal(___sw4952___,2,g_GMLMathEpsilon, false)==0) {
+___swc4953___ = 1;
 }
-else if (yyCompareVal(___sw4948___,3,g_GMLMathEpsilon, false)==0) {
-___swc4949___ = 2;
+else if (yyCompareVal(___sw4952___,3,g_GMLMathEpsilon, false)==0) {
+___swc4953___ = 2;
 }
-switch( ___swc4949___ ) {
+switch( ___swc4953___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_jump1( _inst , _other  );
 break;
@@ -1899518,18 +1899843,18 @@ _inst.SetImageIndexGML( 34 );
 }
 ;}
  else {{
-var ___sw4950___ = _inst.gmljump_type; 
-var ___swc4951___ = -1;
-if (yyCompareVal(___sw4950___,1,g_GMLMathEpsilon, false)==0) {
-___swc4951___ = 0;
+var ___sw4954___ = _inst.gmljump_type; 
+var ___swc4955___ = -1;
+if (yyCompareVal(___sw4954___,1,g_GMLMathEpsilon, false)==0) {
+___swc4955___ = 0;
 }
-else if (yyCompareVal(___sw4950___,2,g_GMLMathEpsilon, false)==0) {
-___swc4951___ = 1;
+else if (yyCompareVal(___sw4954___,2,g_GMLMathEpsilon, false)==0) {
+___swc4955___ = 1;
 }
-else if (yyCompareVal(___sw4950___,3,g_GMLMathEpsilon, false)==0) {
-___swc4951___ = 2;
+else if (yyCompareVal(___sw4954___,3,g_GMLMathEpsilon, false)==0) {
+___swc4955___ = 2;
 }
-switch( ___swc4951___ ) {
+switch( ___swc4955___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_jump1( _inst , _other  );
 break;
@@ -1900746,18 +1901071,18 @@ _inst.gmldirect=1;
 // 
 function gml_Object_obj_player_goal_smb1_Step_0( _inst, _other )
 {
-var ___sw4954___ = global.gmlpowerup; 
-var ___swc4955___ = -1;
-if (yyCompareVal(___sw4954___,0,g_GMLMathEpsilon, false)==0) {
-___swc4955___ = 0;
+var ___sw4958___ = global.gmlpowerup; 
+var ___swc4959___ = -1;
+if (yyCompareVal(___sw4958___,0,g_GMLMathEpsilon, false)==0) {
+___swc4959___ = 0;
 }
-else if (yyCompareVal(___sw4954___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4955___ = 1;
+else if (yyCompareVal(___sw4958___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4959___ = 1;
 }
-else if (yyCompareVal(___sw4954___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc4955___ = 2;
+else if (yyCompareVal(___sw4958___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc4959___ = 2;
 }
-switch( ___swc4955___ ) {
+switch( ___swc4959___ ) {
 case 0: {
 _inst.mask_index=YYASSET_REF(0x010014E8);
 break;
@@ -1901738,21 +1902063,21 @@ event_user( __yy__v11561 , _inst , 5 );
 function gml_Object_obj_player_goal_smw_castle_Alarm_6( _inst, _other )
 {
 if ( (yyGetBool(!yyGetBool(gml_Script_snd3dw_playing( _inst , _other , YYASSET_REF(0x0200022D) )))) && (yyGetBool(!yyGetBool(gml_Script_snd3dw_playing( _inst , _other , YYASSET_REF(0x0200029B) )))) && (yyGetBool(!yyGetBool(gml_Script_snd3dw_playing( _inst , _other , YYASSET_REF(0x0200001B) ))))) {{
-var ___sw4958___ = global.gmlapariencia; 
-var ___swc4959___ = -1;
-if (yyCompareVal(___sw4958___,0,g_GMLMathEpsilon, false)==0) {
-___swc4959___ = 0;
+var ___sw4962___ = global.gmlapariencia; 
+var ___swc4963___ = -1;
+if (yyCompareVal(___sw4962___,0,g_GMLMathEpsilon, false)==0) {
+___swc4963___ = 0;
 }
-else if (yyCompareVal(___sw4958___,1,g_GMLMathEpsilon, false)==0) {
-___swc4959___ = 1;
+else if (yyCompareVal(___sw4962___,1,g_GMLMathEpsilon, false)==0) {
+___swc4963___ = 1;
 }
-else if (yyCompareVal(___sw4958___,2,g_GMLMathEpsilon, false)==0) {
-___swc4959___ = 2;
+else if (yyCompareVal(___sw4962___,2,g_GMLMathEpsilon, false)==0) {
+___swc4963___ = 2;
 }
-else if (yyCompareVal(___sw4958___,3,g_GMLMathEpsilon, false)==0) {
-___swc4959___ = 3;
+else if (yyCompareVal(___sw4962___,3,g_GMLMathEpsilon, false)==0) {
+___swc4963___ = 3;
 }
-switch( ___swc4959___ ) {
+switch( ___swc4963___ ) {
 case 0: {
 if ( yyfequal(global.gmlpowerup,(-85))) {gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000230), 0, false );}
  else {gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000234), 0, false );};
@@ -1901989,18 +1902314,18 @@ _inst.gmllink_mode=2;
 // 
 function gml_Object_obj_player_goal_smw_castle_Step_2( _inst, _other )
 {
-var ___sw4968___ = global.gmlpowerup; 
-var ___swc4969___ = -1;
-if (yyCompareVal(___sw4968___,0,g_GMLMathEpsilon, false)==0) {
-___swc4969___ = 0;
+var ___sw4972___ = global.gmlpowerup; 
+var ___swc4973___ = -1;
+if (yyCompareVal(___sw4972___,0,g_GMLMathEpsilon, false)==0) {
+___swc4973___ = 0;
 }
-else if (yyCompareVal(___sw4968___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc4969___ = 1;
+else if (yyCompareVal(___sw4972___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc4973___ = 1;
 }
-else if (yyCompareVal(___sw4968___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc4969___ = 2;
+else if (yyCompareVal(___sw4972___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc4973___ = 2;
 }
-switch( ___swc4969___ ) {
+switch( ___swc4973___ ) {
 case 0: {
 _inst.mask_index=YYASSET_REF(0x010014E8);
 break;
@@ -1902038,18 +1902363,18 @@ _inst.image_speed=1.2;
 }
 ;}
  else {if ( yyfgreater(_inst.vspeed,0)) {{
-var ___sw4970___ = _inst.gmljump_type; 
-var ___swc4971___ = -1;
-if (yyCompareVal(___sw4970___,1,g_GMLMathEpsilon, false)==0) {
-___swc4971___ = 0;
+var ___sw4974___ = _inst.gmljump_type; 
+var ___swc4975___ = -1;
+if (yyCompareVal(___sw4974___,1,g_GMLMathEpsilon, false)==0) {
+___swc4975___ = 0;
 }
-else if (yyCompareVal(___sw4970___,2,g_GMLMathEpsilon, false)==0) {
-___swc4971___ = 1;
+else if (yyCompareVal(___sw4974___,2,g_GMLMathEpsilon, false)==0) {
+___swc4975___ = 1;
 }
-else if (yyCompareVal(___sw4970___,3,g_GMLMathEpsilon, false)==0) {
-___swc4971___ = 2;
+else if (yyCompareVal(___sw4974___,3,g_GMLMathEpsilon, false)==0) {
+___swc4975___ = 2;
 }
-switch( ___swc4971___ ) {
+switch( ___swc4975___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_jump1( _inst , _other  );
 break;
@@ -1902073,18 +1902398,18 @@ _inst.SetImageIndexGML( 34 );
 }
 ;}
  else {{
-var ___sw4972___ = _inst.gmljump_type; 
-var ___swc4973___ = -1;
-if (yyCompareVal(___sw4972___,1,g_GMLMathEpsilon, false)==0) {
-___swc4973___ = 0;
+var ___sw4976___ = _inst.gmljump_type; 
+var ___swc4977___ = -1;
+if (yyCompareVal(___sw4976___,1,g_GMLMathEpsilon, false)==0) {
+___swc4977___ = 0;
 }
-else if (yyCompareVal(___sw4972___,2,g_GMLMathEpsilon, false)==0) {
-___swc4973___ = 1;
+else if (yyCompareVal(___sw4976___,2,g_GMLMathEpsilon, false)==0) {
+___swc4977___ = 1;
 }
-else if (yyCompareVal(___sw4972___,3,g_GMLMathEpsilon, false)==0) {
-___swc4973___ = 2;
+else if (yyCompareVal(___sw4976___,3,g_GMLMathEpsilon, false)==0) {
+___swc4977___ = 2;
 }
-switch( ___swc4973___ ) {
+switch( ___swc4977___ ) {
 case 0: {
 _inst.sprite_index=gml_Script_scr_NSMBU_jump1( _inst , _other  );
 break;
@@ -1902112,15 +1902437,15 @@ _inst.SetImageIndexGML( 19.5 );
  else {if ( yyfequal(_inst.gravity,0)) {{
 if ( yyfequal(_inst.hspeed,0)) {{
 if ( (yyGetBool(yyfequal(global.gmlpowerup,(-85)))) && (yyGetBool(yyfequal(_inst.gmllink_mode,1))) && (yyGetBool(yyfequal(global.gmlyoshi,0))) && (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x0000007B) ))))) {{
-var ___sw4974___ = _inst.gmlhelmet; 
-var ___swc4975___ = -1;
-if (yyCompareVal(___sw4974___,1,g_GMLMathEpsilon, false)==0) {
-___swc4975___ = 0;
+var ___sw4978___ = _inst.gmlhelmet; 
+var ___swc4979___ = -1;
+if (yyCompareVal(___sw4978___,1,g_GMLMathEpsilon, false)==0) {
+___swc4979___ = 0;
 }
-else if (yyCompareVal(___sw4974___,2,g_GMLMathEpsilon, false)==0) {
-___swc4975___ = 1;
+else if (yyCompareVal(___sw4978___,2,g_GMLMathEpsilon, false)==0) {
+___swc4979___ = 1;
 }
-switch( ___swc4975___ ) {
+switch( ___swc4979___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100170C);
 break;
@@ -1903307,21 +1903632,21 @@ function gml_Object_obj_player_warp_Destroy_0( _inst, _other )
 // 
 function gml_Object_obj_player_warp_Alarm_2( _inst, _other )
 {
-var ___sw4978___ = _inst.direction; 
-var ___swc4979___ = -1;
-if (yyCompareVal(___sw4978___,90,g_GMLMathEpsilon, false)==0) {
-___swc4979___ = 0;
+var ___sw4982___ = _inst.direction; 
+var ___swc4983___ = -1;
+if (yyCompareVal(___sw4982___,90,g_GMLMathEpsilon, false)==0) {
+___swc4983___ = 0;
 }
-else if (yyCompareVal(___sw4978___,0,g_GMLMathEpsilon, false)==0) {
-___swc4979___ = 1;
+else if (yyCompareVal(___sw4982___,0,g_GMLMathEpsilon, false)==0) {
+___swc4983___ = 1;
 }
-else if (yyCompareVal(___sw4978___,270,g_GMLMathEpsilon, false)==0) {
-___swc4979___ = 2;
+else if (yyCompareVal(___sw4982___,270,g_GMLMathEpsilon, false)==0) {
+___swc4983___ = 2;
 }
-else if (yyCompareVal(___sw4978___,180,g_GMLMathEpsilon, false)==0) {
-___swc4979___ = 3;
+else if (yyCompareVal(___sw4982___,180,g_GMLMathEpsilon, false)==0) {
+___swc4983___ = 3;
 }
-switch( ___swc4979___ ) {
+switch( ___swc4983___ ) {
 case 0: {
 if ( (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),8), yyfplus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),4), YYASSET_REF(0x000002DB), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),8), yyfplus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),4), YYASSET_REF(0x00000259), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),8), yyfplus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),4), YYASSET_REF(0x00000093), 0, 0 ))) || (yyGetBool(collision_rectangle( _inst , yyfminus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),8), yyfplus(__yy_gml_errCheck(_inst.x),8), yyfminus(__yy_gml_errCheck(_inst.y),4), YYASSET_REF(0x00000230), 0, 0 )))) {{
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1903492,21 +1903817,21 @@ __yy__v11594.hspeed=__yy__v11594.gmlvelocidad;
 }
 ;}
 ;
-var ___sw4982___ = _inst.gmlw_direct; 
-var ___swc4983___ = -1;
-if (yyCompareVal(___sw4982___,0,g_GMLMathEpsilon, false)==0) {
-___swc4983___ = 0;
+var ___sw4986___ = _inst.gmlw_direct; 
+var ___swc4987___ = -1;
+if (yyCompareVal(___sw4986___,0,g_GMLMathEpsilon, false)==0) {
+___swc4987___ = 0;
 }
-else if (yyCompareVal(___sw4982___,1,g_GMLMathEpsilon, false)==0) {
-___swc4983___ = 1;
+else if (yyCompareVal(___sw4986___,1,g_GMLMathEpsilon, false)==0) {
+___swc4987___ = 1;
 }
-else if (yyCompareVal(___sw4982___,2,g_GMLMathEpsilon, false)==0) {
-___swc4983___ = 2;
+else if (yyCompareVal(___sw4986___,2,g_GMLMathEpsilon, false)==0) {
+___swc4987___ = 2;
 }
-else if (yyCompareVal(___sw4982___,3,g_GMLMathEpsilon, false)==0) {
-___swc4983___ = 3;
+else if (yyCompareVal(___sw4986___,3,g_GMLMathEpsilon, false)==0) {
+___swc4987___ = 3;
 }
-switch( ___swc4983___ ) {
+switch( ___swc4987___ ) {
 case 0: {
 gmlpipe=gml_Script_instance_create( _inst , _other , _inst.gmlw_posx, _inst.gmlw_posy, YYASSET_REF(0x00000273) );
 {
@@ -1903898,12 +1904223,12 @@ gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_pipes( _inst , _othe
 function gml_Object_obj_player_warp_Other_11( _inst, _other )
 {
 if ( yyfequal(global.gmleffect_star,1)) {{
-var ___sw4986___ = global.gmlapariencia; 
-var ___swc4987___ = -1;
-if (yyCompareVal(___sw4986___,3,g_GMLMathEpsilon, false)==0) {
-___swc4987___ = 0;
+var ___sw4990___ = global.gmlapariencia; 
+var ___swc4991___ = -1;
+if (yyCompareVal(___sw4990___,3,g_GMLMathEpsilon, false)==0) {
+___swc4991___ = 0;
 }
-switch( ___swc4987___ ) {
+switch( ___swc4991___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlcp_cont,0)) {{
 _inst.gmlflashAlpha=yyfminus(_inst.gmlflashAlpha,0.05);
@@ -1904081,18 +1904406,18 @@ _inst.gmlblend_star=_inst.gmlcolor[__yy_gml_array_check_index(_inst.gmlcp, _inst
 // 
 function gml_Object_obj_player_warp_Draw_0( _inst, _other )
 {
-var ___sw4990___ = global.gmlapariencia; 
-var ___swc4991___ = -1;
-if (yyCompareVal(___sw4990___,0,g_GMLMathEpsilon, false)==0) {
-___swc4991___ = 0;
+var ___sw4994___ = global.gmlapariencia; 
+var ___swc4995___ = -1;
+if (yyCompareVal(___sw4994___,0,g_GMLMathEpsilon, false)==0) {
+___swc4995___ = 0;
 }
-else if (yyCompareVal(___sw4990___,1,g_GMLMathEpsilon, false)==0) {
-___swc4991___ = 1;
+else if (yyCompareVal(___sw4994___,1,g_GMLMathEpsilon, false)==0) {
+___swc4995___ = 1;
 }
-else if (yyCompareVal(___sw4990___,3,g_GMLMathEpsilon, false)==0) {
-___swc4991___ = 2;
+else if (yyCompareVal(___sw4994___,3,g_GMLMathEpsilon, false)==0) {
+___swc4995___ = 2;
 }
-switch( ___swc4991___ ) {
+switch( ___swc4995___ ) {
 case 0: {
 if ( yyfequal(global.gmlpowerup,(-77))) {{
 var gmldrybones_shell = YYASSET_REF(0x010016D9);
@@ -1904244,21 +1904569,21 @@ _inst.gmlgrid_selected=YYASSET_REF(0x01000634);
 function gml_Object_obj_podoboo_b_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw4994___ = global.gmlapariencia; 
-var ___swc4995___ = -1;
-if (yyCompareVal(___sw4994___,0,g_GMLMathEpsilon, false)==0) {
-___swc4995___ = 0;
+var ___sw4998___ = global.gmlapariencia; 
+var ___swc4999___ = -1;
+if (yyCompareVal(___sw4998___,0,g_GMLMathEpsilon, false)==0) {
+___swc4999___ = 0;
 }
-else if (yyCompareVal(___sw4994___,1,g_GMLMathEpsilon, false)==0) {
-___swc4995___ = 1;
+else if (yyCompareVal(___sw4998___,1,g_GMLMathEpsilon, false)==0) {
+___swc4999___ = 1;
 }
-else if (yyCompareVal(___sw4994___,2,g_GMLMathEpsilon, false)==0) {
-___swc4995___ = 2;
+else if (yyCompareVal(___sw4998___,2,g_GMLMathEpsilon, false)==0) {
+___swc4999___ = 2;
 }
-else if (yyCompareVal(___sw4994___,3,g_GMLMathEpsilon, false)==0) {
-___swc4995___ = 3;
+else if (yyCompareVal(___sw4998___,3,g_GMLMathEpsilon, false)==0) {
+___swc4999___ = 3;
 }
-switch( ___swc4995___ ) {
+switch( ___swc4999___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100182F);
 break;
@@ -1904412,21 +1904737,21 @@ __yy__v11627.gmlnumber=3;
 // 
 function gml_Object_obj_podoboo_b_Create_0( _inst, _other )
 {
-var ___sw4998___ = global.gmlapariencia; 
-var ___swc4999___ = -1;
-if (yyCompareVal(___sw4998___,0,g_GMLMathEpsilon, false)==0) {
-___swc4999___ = 0;
+var ___sw5002___ = global.gmlapariencia; 
+var ___swc5003___ = -1;
+if (yyCompareVal(___sw5002___,0,g_GMLMathEpsilon, false)==0) {
+___swc5003___ = 0;
 }
-else if (yyCompareVal(___sw4998___,1,g_GMLMathEpsilon, false)==0) {
-___swc4999___ = 1;
+else if (yyCompareVal(___sw5002___,1,g_GMLMathEpsilon, false)==0) {
+___swc5003___ = 1;
 }
-else if (yyCompareVal(___sw4998___,2,g_GMLMathEpsilon, false)==0) {
-___swc4999___ = 2;
+else if (yyCompareVal(___sw5002___,2,g_GMLMathEpsilon, false)==0) {
+___swc5003___ = 2;
 }
-else if (yyCompareVal(___sw4998___,3,g_GMLMathEpsilon, false)==0) {
-___swc4999___ = 3;
+else if (yyCompareVal(___sw5002___,3,g_GMLMathEpsilon, false)==0) {
+___swc5003___ = 3;
 }
-switch( ___swc4999___ ) {
+switch( ___swc5003___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100182F);
 _inst.image_speed=0.2;
@@ -1904588,21 +1904913,21 @@ __yy__v11633.gmlnumber=3;
 // 
 function gml_Object_obj_podoboo_Create_0( _inst, _other )
 {
-var ___sw5002___ = global.gmlapariencia; 
-var ___swc5003___ = -1;
-if (yyCompareVal(___sw5002___,0,g_GMLMathEpsilon, false)==0) {
-___swc5003___ = 0;
+var ___sw5006___ = global.gmlapariencia; 
+var ___swc5007___ = -1;
+if (yyCompareVal(___sw5006___,0,g_GMLMathEpsilon, false)==0) {
+___swc5007___ = 0;
 }
-else if (yyCompareVal(___sw5002___,1,g_GMLMathEpsilon, false)==0) {
-___swc5003___ = 1;
+else if (yyCompareVal(___sw5006___,1,g_GMLMathEpsilon, false)==0) {
+___swc5007___ = 1;
 }
-else if (yyCompareVal(___sw5002___,2,g_GMLMathEpsilon, false)==0) {
-___swc5003___ = 2;
+else if (yyCompareVal(___sw5006___,2,g_GMLMathEpsilon, false)==0) {
+___swc5007___ = 2;
 }
-else if (yyCompareVal(___sw5002___,3,g_GMLMathEpsilon, false)==0) {
-___swc5003___ = 3;
+else if (yyCompareVal(___sw5006___,3,g_GMLMathEpsilon, false)==0) {
+___swc5007___ = 3;
 }
-switch( ___swc5003___ ) {
+switch( ___swc5007___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001831);
 _inst.image_speed=0.2;
@@ -1905120,21 +1905445,21 @@ _inst.image_yscale=_inst.gmlsize_y;
 // 
 function gml_Object_obj_pokey_res_Step_2( _inst, _other )
 {
-var ___sw5006___ = global.gmlapariencia; 
-var ___swc5007___ = -1;
-if (yyCompareVal(___sw5006___,0,g_GMLMathEpsilon, false)==0) {
-___swc5007___ = 0;
+var ___sw5010___ = global.gmlapariencia; 
+var ___swc5011___ = -1;
+if (yyCompareVal(___sw5010___,0,g_GMLMathEpsilon, false)==0) {
+___swc5011___ = 0;
 }
-else if (yyCompareVal(___sw5006___,1,g_GMLMathEpsilon, false)==0) {
-___swc5007___ = 1;
+else if (yyCompareVal(___sw5010___,1,g_GMLMathEpsilon, false)==0) {
+___swc5011___ = 1;
 }
-else if (yyCompareVal(___sw5006___,2,g_GMLMathEpsilon, false)==0) {
-___swc5007___ = 2;
+else if (yyCompareVal(___sw5010___,2,g_GMLMathEpsilon, false)==0) {
+___swc5011___ = 2;
 }
-else if (yyCompareVal(___sw5006___,3,g_GMLMathEpsilon, false)==0) {
-___swc5007___ = 3;
+else if (yyCompareVal(___sw5010___,3,g_GMLMathEpsilon, false)==0) {
+___swc5011___ = 3;
 }
-switch( ___swc5007___ ) {
+switch( ___swc5011___ ) {
 case 0: {
 if ( yyfequal(global.gmlbg_level,"snow")) {_inst.sprite_index=YYASSET_REF(0x01001837);}
  else {_inst.sprite_index=YYASSET_REF(0x01001835);};
@@ -1905586,21 +1905911,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_pokey_Create_0( _inst, _other )
 {
-var ___sw5010___ = global.gmlapariencia; 
-var ___swc5011___ = -1;
-if (yyCompareVal(___sw5010___,0,g_GMLMathEpsilon, false)==0) {
-___swc5011___ = 0;
+var ___sw5014___ = global.gmlapariencia; 
+var ___swc5015___ = -1;
+if (yyCompareVal(___sw5014___,0,g_GMLMathEpsilon, false)==0) {
+___swc5015___ = 0;
 }
-else if (yyCompareVal(___sw5010___,1,g_GMLMathEpsilon, false)==0) {
-___swc5011___ = 1;
+else if (yyCompareVal(___sw5014___,1,g_GMLMathEpsilon, false)==0) {
+___swc5015___ = 1;
 }
-else if (yyCompareVal(___sw5010___,2,g_GMLMathEpsilon, false)==0) {
-___swc5011___ = 2;
+else if (yyCompareVal(___sw5014___,2,g_GMLMathEpsilon, false)==0) {
+___swc5015___ = 2;
 }
-else if (yyCompareVal(___sw5010___,3,g_GMLMathEpsilon, false)==0) {
-___swc5011___ = 3;
+else if (yyCompareVal(___sw5014___,3,g_GMLMathEpsilon, false)==0) {
+___swc5015___ = 3;
 }
-switch( ___swc5011___ ) {
+switch( ___swc5015___ ) {
 case 0: {
 if ( yyfequal(global.gmlbg_level,"snow")) {_inst.sprite_index=YYASSET_REF(0x01001838);}
  else {_inst.sprite_index=YYASSET_REF(0x01001839);};
@@ -1905807,21 +1906132,21 @@ function gml_Object_obj_pokey_Alarm_0( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( _inst.gmlmebelow ))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) {_inst.gmloffsetxscale=__yy_gml_errCheck( - __yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmebelow).gmloffsetxscale));}
 ;
-var ___sw5014___ = _inst.gmloffsetnext; 
-var ___swc5015___ = -1;
-if (yyCompareVal(___sw5014___,0,g_GMLMathEpsilon, false)==0) {
-___swc5015___ = 0;
+var ___sw5018___ = _inst.gmloffsetnext; 
+var ___swc5019___ = -1;
+if (yyCompareVal(___sw5018___,0,g_GMLMathEpsilon, false)==0) {
+___swc5019___ = 0;
 }
-else if (yyCompareVal(___sw5014___,1,g_GMLMathEpsilon, false)==0) {
-___swc5015___ = 1;
+else if (yyCompareVal(___sw5018___,1,g_GMLMathEpsilon, false)==0) {
+___swc5019___ = 1;
 }
-else if (yyCompareVal(___sw5014___,2,g_GMLMathEpsilon, false)==0) {
-___swc5015___ = 2;
+else if (yyCompareVal(___sw5018___,2,g_GMLMathEpsilon, false)==0) {
+___swc5019___ = 2;
 }
-else if (yyCompareVal(___sw5014___,3,g_GMLMathEpsilon, false)==0) {
-___swc5015___ = 3;
+else if (yyCompareVal(___sw5018___,3,g_GMLMathEpsilon, false)==0) {
+___swc5019___ = 3;
 }
-switch( ___swc5015___ ) {
+switch( ___swc5019___ ) {
 case 0: {
 _inst.gmloffset=_inst.gmloffsetxscale;
 break;
@@ -1906281,21 +1906606,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, (-1), yyfplus(__yy_gml_errCheck(rou
 function gml_Object_obj_pow_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5018___ = global.gmlapariencia; 
-var ___swc5019___ = -1;
-if (yyCompareVal(___sw5018___,0,g_GMLMathEpsilon, false)==0) {
-___swc5019___ = 0;
+var ___sw5022___ = global.gmlapariencia; 
+var ___swc5023___ = -1;
+if (yyCompareVal(___sw5022___,0,g_GMLMathEpsilon, false)==0) {
+___swc5023___ = 0;
 }
-else if (yyCompareVal(___sw5018___,1,g_GMLMathEpsilon, false)==0) {
-___swc5019___ = 1;
+else if (yyCompareVal(___sw5022___,1,g_GMLMathEpsilon, false)==0) {
+___swc5023___ = 1;
 }
-else if (yyCompareVal(___sw5018___,2,g_GMLMathEpsilon, false)==0) {
-___swc5019___ = 2;
+else if (yyCompareVal(___sw5022___,2,g_GMLMathEpsilon, false)==0) {
+___swc5023___ = 2;
 }
-else if (yyCompareVal(___sw5018___,3,g_GMLMathEpsilon, false)==0) {
-___swc5019___ = 3;
+else if (yyCompareVal(___sw5022___,3,g_GMLMathEpsilon, false)==0) {
+___swc5023___ = 3;
 }
-switch( ___swc5019___ ) {
+switch( ___swc5023___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100183D);
 break;
@@ -1906364,21 +1906689,21 @@ _inst.gmlwings=0;
 _inst.gmlwings_anim=0;
 _inst.gmlparacaidas=0;
 _inst.gmlprogresivo=0;
-var ___sw5022___ = global.gmlapariencia; 
-var ___swc5023___ = -1;
-if (yyCompareVal(___sw5022___,0,g_GMLMathEpsilon, false)==0) {
-___swc5023___ = 0;
+var ___sw5026___ = global.gmlapariencia; 
+var ___swc5027___ = -1;
+if (yyCompareVal(___sw5026___,0,g_GMLMathEpsilon, false)==0) {
+___swc5027___ = 0;
 }
-else if (yyCompareVal(___sw5022___,1,g_GMLMathEpsilon, false)==0) {
-___swc5023___ = 1;
+else if (yyCompareVal(___sw5026___,1,g_GMLMathEpsilon, false)==0) {
+___swc5027___ = 1;
 }
-else if (yyCompareVal(___sw5022___,2,g_GMLMathEpsilon, false)==0) {
-___swc5023___ = 2;
+else if (yyCompareVal(___sw5026___,2,g_GMLMathEpsilon, false)==0) {
+___swc5027___ = 2;
 }
-else if (yyCompareVal(___sw5022___,3,g_GMLMathEpsilon, false)==0) {
-___swc5023___ = 3;
+else if (yyCompareVal(___sw5026___,3,g_GMLMathEpsilon, false)==0) {
+___swc5027___ = 3;
 }
-switch( ___swc5023___ ) {
+switch( ___swc5027___ ) {
 case 0: {
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
 break;
@@ -1907345,57 +1907670,57 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_powerupsprout_note_Alarm_0( _inst, _other )
 {
-var ___sw5026___ = _inst.gmls_sprout; 
-var ___swc5027___ = -1;
-if (yyCompareVal(___sw5026___,1,g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 0;
+var ___sw5030___ = _inst.gmls_sprout; 
+var ___swc5031___ = -1;
+if (yyCompareVal(___sw5030___,1,g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 0;
 }
-else if (yyCompareVal(___sw5026___,2,g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 1;
+else if (yyCompareVal(___sw5030___,2,g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 1;
 }
-else if (yyCompareVal(___sw5026___,(-50),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 2;
+else if (yyCompareVal(___sw5030___,(-50),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 2;
 }
-else if (yyCompareVal(___sw5026___,(-78),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 3;
+else if (yyCompareVal(___sw5030___,(-78),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 3;
 }
-else if (yyCompareVal(___sw5026___,(-46),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 4;
+else if (yyCompareVal(___sw5030___,(-46),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 4;
 }
-else if (yyCompareVal(___sw5026___,(-43),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 5;
+else if (yyCompareVal(___sw5030___,(-43),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 5;
 }
-else if (yyCompareVal(___sw5026___,(-30),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 6;
+else if (yyCompareVal(___sw5030___,(-30),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 6;
 }
-else if (yyCompareVal(___sw5026___,(-29),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 7;
+else if (yyCompareVal(___sw5030___,(-29),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 7;
 }
-else if (yyCompareVal(___sw5026___,(-38),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 8;
+else if (yyCompareVal(___sw5030___,(-38),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 8;
 }
-else if (yyCompareVal(___sw5026___,3,g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 9;
+else if (yyCompareVal(___sw5030___,3,g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 9;
 }
-else if (yyCompareVal(___sw5026___,(-39),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 10;
+else if (yyCompareVal(___sw5030___,(-39),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 10;
 }
-else if (yyCompareVal(___sw5026___,(-74),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 11;
+else if (yyCompareVal(___sw5030___,(-74),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 11;
 }
-else if (yyCompareVal(___sw5026___,(-18),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 12;
+else if (yyCompareVal(___sw5030___,(-18),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 12;
 }
-else if (yyCompareVal(___sw5026___,(-80),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 13;
+else if (yyCompareVal(___sw5030___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 13;
 }
-else if (yyCompareVal(___sw5026___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 14;
+else if (yyCompareVal(___sw5030___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 14;
 }
-else if (yyCompareVal(___sw5026___,(-21),g_GMLMathEpsilon, false)==0) {
-___swc5027___ = 15;
+else if (yyCompareVal(___sw5030___,(-21),g_GMLMathEpsilon, false)==0) {
+___swc5031___ = 15;
 }
-switch( ___swc5027___ ) {
+switch( ___swc5031___ ) {
 case 0: {
 _inst.gmltype=0;
 break;
@@ -1907772,51 +1908097,51 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_powerupsprout_Alarm_0( _inst, _other )
 {
-var ___sw5030___ = _inst.gmls_sprout; 
-var ___swc5031___ = -1;
-if (yyCompareVal(___sw5030___,1,g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 0;
+var ___sw5034___ = _inst.gmls_sprout; 
+var ___swc5035___ = -1;
+if (yyCompareVal(___sw5034___,1,g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 0;
 }
-else if (yyCompareVal(___sw5030___,2,g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 1;
+else if (yyCompareVal(___sw5034___,2,g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 1;
 }
-else if (yyCompareVal(___sw5030___,(-50),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 2;
+else if (yyCompareVal(___sw5034___,(-50),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 2;
 }
-else if (yyCompareVal(___sw5030___,(-78),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 3;
+else if (yyCompareVal(___sw5034___,(-78),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 3;
 }
-else if (yyCompareVal(___sw5030___,(-85),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 4;
+else if (yyCompareVal(___sw5034___,(-85),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 4;
 }
-else if (yyCompareVal(___sw5030___,(-46),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 5;
+else if (yyCompareVal(___sw5034___,(-46),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 5;
 }
-else if (yyCompareVal(___sw5030___,(-44),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 6;
+else if (yyCompareVal(___sw5034___,(-44),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 6;
 }
-else if (yyCompareVal(___sw5030___,(-43),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 7;
+else if (yyCompareVal(___sw5034___,(-43),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 7;
 }
-else if (yyCompareVal(___sw5030___,(-29),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 8;
+else if (yyCompareVal(___sw5034___,(-29),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 8;
 }
-else if (yyCompareVal(___sw5030___,(-38),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 9;
+else if (yyCompareVal(___sw5034___,(-38),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 9;
 }
-else if (yyCompareVal(___sw5030___,(-18),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 10;
+else if (yyCompareVal(___sw5034___,(-18),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 10;
 }
-else if (yyCompareVal(___sw5030___,(-80),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 11;
+else if (yyCompareVal(___sw5034___,(-80),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 11;
 }
-else if (yyCompareVal(___sw5030___,(-77),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 12;
+else if (yyCompareVal(___sw5034___,(-77),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 12;
 }
-else if (yyCompareVal(___sw5030___,(-21),g_GMLMathEpsilon, false)==0) {
-___swc5031___ = 13;
+else if (yyCompareVal(___sw5034___,(-21),g_GMLMathEpsilon, false)==0) {
+___swc5035___ = 13;
 }
-switch( ___swc5031___ ) {
+switch( ___swc5035___ ) {
 case 0: {
 _inst.gmltype=0;
 break;
@@ -1908181,18 +1908506,18 @@ if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected
 ;};
 if ( yyfequal(_inst.gmlparacaidas,1)) {draw_sprite_ext( _inst , _inst.gmlp_sprite, global.gmlapariencia, yyfplus(__yy_gml_errCheck(_inst.gmlx_draw),__yy_gml_errCheck(_inst.gmlpara_x)), yyfminus(__yy_gml_errCheck(_inst.gmly_draw),__yy_gml_errCheck(_inst.gmlpara_y)), _inst.gmls_scalex, _inst.gmls_scaley, 1, 16777215, _inst.gmlm_alpha );}
 ;
-var ___sw5034___ = _inst.gmlinup; 
-var ___swc5035___ = -1;
-if (yyCompareVal(___sw5034___,1,g_GMLMathEpsilon, false)==0) {
-___swc5035___ = 0;
+var ___sw5038___ = _inst.gmlinup; 
+var ___swc5039___ = -1;
+if (yyCompareVal(___sw5038___,1,g_GMLMathEpsilon, false)==0) {
+___swc5039___ = 0;
 }
-else if (yyCompareVal(___sw5034___,2,g_GMLMathEpsilon, false)==0) {
-___swc5035___ = 1;
+else if (yyCompareVal(___sw5038___,2,g_GMLMathEpsilon, false)==0) {
+___swc5039___ = 1;
 }
-else if (yyCompareVal(___sw5034___,3,g_GMLMathEpsilon, false)==0) {
-___swc5035___ = 2;
+else if (yyCompareVal(___sw5038___,3,g_GMLMathEpsilon, false)==0) {
+___swc5039___ = 2;
 }
-switch( ___swc5035___ ) {
+switch( ___swc5039___ ) {
 case 0: {
 draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.gmlx_draw, yyfplus(__yy_gml_errCheck(_inst.gmly_draw),16), 1, (-1), 0, 16777215, _inst.gmlm_alpha );
 break;
@@ -1908461,27 +1908786,27 @@ function gml_Object_obj_propellershroom_Step_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
 if ( (yyGetBool(yyfequal(_inst.gmlwings,0))) && (yyGetBool(yyfequal(_inst.gmlparacaidas,0)))) {{
-var ___sw5038___ = _inst.gmldist; 
-var ___swc5039___ = -1;
-if (yyCompareVal(___sw5038___,0,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 0;
+var ___sw5042___ = _inst.gmldist; 
+var ___swc5043___ = -1;
+if (yyCompareVal(___sw5042___,0,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 0;
 }
-else if (yyCompareVal(___sw5038___,1,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 1;
+else if (yyCompareVal(___sw5042___,1,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 1;
 }
-else if (yyCompareVal(___sw5038___,2,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 2;
+else if (yyCompareVal(___sw5042___,2,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 2;
 }
-else if (yyCompareVal(___sw5038___,3,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 3;
+else if (yyCompareVal(___sw5042___,3,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 3;
 }
-else if (yyCompareVal(___sw5038___,4,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 4;
+else if (yyCompareVal(___sw5042___,4,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 4;
 }
-else if (yyCompareVal(___sw5038___,5,g_GMLMathEpsilon, false)==0) {
-___swc5039___ = 5;
+else if (yyCompareVal(___sw5042___,5,g_GMLMathEpsilon, false)==0) {
+___swc5043___ = 5;
 }
-switch( ___swc5039___ ) {
+switch( ___swc5043___ ) {
 case 0: {
 if ( yyfgreater(_inst.y,yyfplus(__yy_gml_errCheck(_inst.gmly_start),48))) {{
 if ( yyfless(_inst.vspeed,(-0.5))) {_inst.vspeed=(-0.5);}
@@ -1908684,21 +1909009,21 @@ _inst.gmlwings_y=0;
 function gml_Object_obj_pswitch_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5042___ = global.gmlapariencia; 
-var ___swc5043___ = -1;
-if (yyCompareVal(___sw5042___,0,g_GMLMathEpsilon, false)==0) {
-___swc5043___ = 0;
+var ___sw5046___ = global.gmlapariencia; 
+var ___swc5047___ = -1;
+if (yyCompareVal(___sw5046___,0,g_GMLMathEpsilon, false)==0) {
+___swc5047___ = 0;
 }
-else if (yyCompareVal(___sw5042___,1,g_GMLMathEpsilon, false)==0) {
-___swc5043___ = 1;
+else if (yyCompareVal(___sw5046___,1,g_GMLMathEpsilon, false)==0) {
+___swc5047___ = 1;
 }
-else if (yyCompareVal(___sw5042___,2,g_GMLMathEpsilon, false)==0) {
-___swc5043___ = 2;
+else if (yyCompareVal(___sw5046___,2,g_GMLMathEpsilon, false)==0) {
+___swc5047___ = 2;
 }
-else if (yyCompareVal(___sw5042___,3,g_GMLMathEpsilon, false)==0) {
-___swc5043___ = 3;
+else if (yyCompareVal(___sw5046___,3,g_GMLMathEpsilon, false)==0) {
+___swc5047___ = 3;
 }
-switch( ___swc5043___ ) {
+switch( ___swc5047___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001847);
 break;
@@ -1908902,21 +1909227,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 function gml_Object_obj_pswitch_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-var ___sw5046___ = global.gmlapariencia; 
-var ___swc5047___ = -1;
-if (yyCompareVal(___sw5046___,0,g_GMLMathEpsilon, false)==0) {
-___swc5047___ = 0;
+var ___sw5050___ = global.gmlapariencia; 
+var ___swc5051___ = -1;
+if (yyCompareVal(___sw5050___,0,g_GMLMathEpsilon, false)==0) {
+___swc5051___ = 0;
 }
-else if (yyCompareVal(___sw5046___,1,g_GMLMathEpsilon, false)==0) {
-___swc5047___ = 1;
+else if (yyCompareVal(___sw5050___,1,g_GMLMathEpsilon, false)==0) {
+___swc5051___ = 1;
 }
-else if (yyCompareVal(___sw5046___,2,g_GMLMathEpsilon, false)==0) {
-___swc5047___ = 2;
+else if (yyCompareVal(___sw5050___,2,g_GMLMathEpsilon, false)==0) {
+___swc5051___ = 2;
 }
-else if (yyCompareVal(___sw5046___,3,g_GMLMathEpsilon, false)==0) {
-___swc5047___ = 3;
+else if (yyCompareVal(___sw5050___,3,g_GMLMathEpsilon, false)==0) {
+___swc5051___ = 3;
 }
-switch( ___swc5047___ ) {
+switch( ___swc5051___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001847);
 _inst.image_speed=0.15;
@@ -1910289,27 +1910614,27 @@ _inst.image_xscale=_inst.gmlsize_x;
 function gml_Object_obj_puente_res_Step_2( _inst, _other )
 {
 if ( yyfequal(global.gmlapariencia,0)) {{
-var ___sw5056___ = global.gmlbg_level; 
-var ___swc5057___ = -1;
-if (yyCompareVal(___sw5056___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 0;
+var ___sw5060___ = global.gmlbg_level; 
+var ___swc5061___ = -1;
+if (yyCompareVal(___sw5060___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 0;
 }
-else if (yyCompareVal(___sw5056___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 1;
+else if (yyCompareVal(___sw5060___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 1;
 }
-else if (yyCompareVal(___sw5056___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 2;
+else if (yyCompareVal(___sw5060___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 2;
 }
-else if (yyCompareVal(___sw5056___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 3;
+else if (yyCompareVal(___sw5060___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 3;
 }
-else if (yyCompareVal(___sw5056___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 4;
+else if (yyCompareVal(___sw5060___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 4;
 }
-else if (yyCompareVal(___sw5056___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5057___ = 5;
+else if (yyCompareVal(___sw5060___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5061___ = 5;
 }
-switch( ___swc5057___ ) {
+switch( ___swc5061___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x0100184D);}
  else {_inst.sprite_index=YYASSET_REF(0x0100184E);};
@@ -1910344,24 +1910669,24 @@ _inst.sprite_index=YYASSET_REF(0x0100184F);
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,1)) {{
-var ___sw5058___ = global.gmlbg_level; 
-var ___swc5059___ = -1;
-if (yyCompareVal(___sw5058___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5059___ = 0;
+var ___sw5062___ = global.gmlbg_level; 
+var ___swc5063___ = -1;
+if (yyCompareVal(___sw5062___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5063___ = 0;
 }
-else if (yyCompareVal(___sw5058___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5059___ = 1;
+else if (yyCompareVal(___sw5062___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5063___ = 1;
 }
-else if (yyCompareVal(___sw5058___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5059___ = 2;
+else if (yyCompareVal(___sw5062___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5063___ = 2;
 }
-else if (yyCompareVal(___sw5058___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5059___ = 3;
+else if (yyCompareVal(___sw5062___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5063___ = 3;
 }
-else if (yyCompareVal(___sw5058___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5059___ = 4;
+else if (yyCompareVal(___sw5062___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5063___ = 4;
 }
-switch( ___swc5059___ ) {
+switch( ___swc5063___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001D98);}
  else {_inst.sprite_index=YYASSET_REF(0x01001D99);};
@@ -1910397,30 +1910722,30 @@ break;
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,2)) {{
-var ___sw5060___ = global.gmlbg_level; 
-var ___swc5061___ = -1;
-if (yyCompareVal(___sw5060___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 0;
+var ___sw5064___ = global.gmlbg_level; 
+var ___swc5065___ = -1;
+if (yyCompareVal(___sw5064___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 0;
 }
-else if (yyCompareVal(___sw5060___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 1;
+else if (yyCompareVal(___sw5064___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 1;
 }
-else if (yyCompareVal(___sw5060___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 2;
+else if (yyCompareVal(___sw5064___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 2;
 }
-else if (yyCompareVal(___sw5060___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 3;
+else if (yyCompareVal(___sw5064___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 3;
 }
-else if (yyCompareVal(___sw5060___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 4;
+else if (yyCompareVal(___sw5064___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 4;
 }
-else if (yyCompareVal(___sw5060___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 5;
+else if (yyCompareVal(___sw5064___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 5;
 }
-else if (yyCompareVal(___sw5060___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5061___ = 6;
+else if (yyCompareVal(___sw5064___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5065___ = 6;
 }
-switch( ___swc5061___ ) {
+switch( ___swc5065___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001403);}
  else {_inst.sprite_index=YYASSET_REF(0x01001404);};
@@ -1910460,36 +1910785,36 @@ break;
 }
 ;}
  else {if ( yyfequal(global.gmlapariencia,3)) {{
-var ___sw5062___ = global.gmlbg_level; 
-var ___swc5063___ = -1;
-if (yyCompareVal(___sw5062___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 0;
+var ___sw5066___ = global.gmlbg_level; 
+var ___swc5067___ = -1;
+if (yyCompareVal(___sw5066___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 0;
 }
-else if (yyCompareVal(___sw5062___,"forest",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 1;
+else if (yyCompareVal(___sw5066___,"forest",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 1;
 }
-else if (yyCompareVal(___sw5062___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 2;
+else if (yyCompareVal(___sw5066___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 2;
 }
-else if (yyCompareVal(___sw5062___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 3;
+else if (yyCompareVal(___sw5066___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 3;
 }
-else if (yyCompareVal(___sw5062___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 4;
+else if (yyCompareVal(___sw5066___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 4;
 }
-else if (yyCompareVal(___sw5062___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 5;
+else if (yyCompareVal(___sw5066___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 5;
 }
-else if (yyCompareVal(___sw5062___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 6;
+else if (yyCompareVal(___sw5066___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 6;
 }
-else if (yyCompareVal(___sw5062___,"beach",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 7;
+else if (yyCompareVal(___sw5066___,"beach",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 7;
 }
-else if (yyCompareVal(___sw5062___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5063___ = 8;
+else if (yyCompareVal(___sw5066___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5067___ = 8;
 }
-switch( ___swc5063___ ) {
+switch( ___swc5067___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.sprite_index=YYASSET_REF(0x01001187);}
  else {_inst.sprite_index=YYASSET_REF(0x01001188);};
@@ -1912914,21 +1913239,21 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {_inst.
 // 
 function gml_Object_obj_rocangrejo_Create_0( _inst, _other )
 {
-var ___sw5066___ = global.gmlapariencia; 
-var ___swc5067___ = -1;
-if (yyCompareVal(___sw5066___,0,g_GMLMathEpsilon, false)==0) {
-___swc5067___ = 0;
+var ___sw5070___ = global.gmlapariencia; 
+var ___swc5071___ = -1;
+if (yyCompareVal(___sw5070___,0,g_GMLMathEpsilon, false)==0) {
+___swc5071___ = 0;
 }
-else if (yyCompareVal(___sw5066___,1,g_GMLMathEpsilon, false)==0) {
-___swc5067___ = 1;
+else if (yyCompareVal(___sw5070___,1,g_GMLMathEpsilon, false)==0) {
+___swc5071___ = 1;
 }
-else if (yyCompareVal(___sw5066___,2,g_GMLMathEpsilon, false)==0) {
-___swc5067___ = 2;
+else if (yyCompareVal(___sw5070___,2,g_GMLMathEpsilon, false)==0) {
+___swc5071___ = 2;
 }
-else if (yyCompareVal(___sw5066___,3,g_GMLMathEpsilon, false)==0) {
-___swc5067___ = 3;
+else if (yyCompareVal(___sw5070___,3,g_GMLMathEpsilon, false)==0) {
+___swc5071___ = 3;
 }
-switch( ___swc5067___ ) {
+switch( ___swc5071___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001855);
 break;
@@ -1913044,21 +1913369,21 @@ __yy__v11954.hspeed=yyftime(__yy_gml_errCheck(yyfminus(1,__yy_gml_errCheck(yyfti
 function gml_Object_obj_rocangrejo_Alarm_1( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(_inst.vspeed,0))) || (yyGetBool(yyfequal(_inst.gmlclaw,1)))) {{
-var ___sw5070___ = global.gmlapariencia; 
-var ___swc5071___ = -1;
-if (yyCompareVal(___sw5070___,0,g_GMLMathEpsilon, false)==0) {
-___swc5071___ = 0;
+var ___sw5074___ = global.gmlapariencia; 
+var ___swc5075___ = -1;
+if (yyCompareVal(___sw5074___,0,g_GMLMathEpsilon, false)==0) {
+___swc5075___ = 0;
 }
-else if (yyCompareVal(___sw5070___,1,g_GMLMathEpsilon, false)==0) {
-___swc5071___ = 1;
+else if (yyCompareVal(___sw5074___,1,g_GMLMathEpsilon, false)==0) {
+___swc5075___ = 1;
 }
-else if (yyCompareVal(___sw5070___,2,g_GMLMathEpsilon, false)==0) {
-___swc5071___ = 2;
+else if (yyCompareVal(___sw5074___,2,g_GMLMathEpsilon, false)==0) {
+___swc5075___ = 2;
 }
-else if (yyCompareVal(___sw5070___,3,g_GMLMathEpsilon, false)==0) {
-___swc5071___ = 3;
+else if (yyCompareVal(___sw5074___,3,g_GMLMathEpsilon, false)==0) {
+___swc5075___ = 3;
 }
-switch( ___swc5071___ ) {
+switch( ___swc5075___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001859);
 break;
@@ -1913124,21 +1913449,21 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=20;};
 // 
 function gml_Object_obj_rocangrejo_Alarm_0( _inst, _other )
 {
-var ___sw5074___ = global.gmlapariencia; 
-var ___swc5075___ = -1;
-if (yyCompareVal(___sw5074___,0,g_GMLMathEpsilon, false)==0) {
-___swc5075___ = 0;
+var ___sw5078___ = global.gmlapariencia; 
+var ___swc5079___ = -1;
+if (yyCompareVal(___sw5078___,0,g_GMLMathEpsilon, false)==0) {
+___swc5079___ = 0;
 }
-else if (yyCompareVal(___sw5074___,1,g_GMLMathEpsilon, false)==0) {
-___swc5075___ = 1;
+else if (yyCompareVal(___sw5078___,1,g_GMLMathEpsilon, false)==0) {
+___swc5079___ = 1;
 }
-else if (yyCompareVal(___sw5074___,2,g_GMLMathEpsilon, false)==0) {
-___swc5075___ = 2;
+else if (yyCompareVal(___sw5078___,2,g_GMLMathEpsilon, false)==0) {
+___swc5079___ = 2;
 }
-else if (yyCompareVal(___sw5074___,3,g_GMLMathEpsilon, false)==0) {
-___swc5075___ = 3;
+else if (yyCompareVal(___sw5078___,3,g_GMLMathEpsilon, false)==0) {
+___swc5079___ = 3;
 }
-switch( ___swc5075___ ) {
+switch( ___swc5079___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001857);
 break;
@@ -1913569,21 +1913894,21 @@ event_user( _inst , _other , 14 );
 // 
 function gml_Object_obj_rocangrejo_Other_12( _inst, _other )
 {
-var ___sw5078___ = global.gmlapariencia; 
-var ___swc5079___ = -1;
-if (yyCompareVal(___sw5078___,0,g_GMLMathEpsilon, false)==0) {
-___swc5079___ = 0;
+var ___sw5082___ = global.gmlapariencia; 
+var ___swc5083___ = -1;
+if (yyCompareVal(___sw5082___,0,g_GMLMathEpsilon, false)==0) {
+___swc5083___ = 0;
 }
-else if (yyCompareVal(___sw5078___,1,g_GMLMathEpsilon, false)==0) {
-___swc5079___ = 1;
+else if (yyCompareVal(___sw5082___,1,g_GMLMathEpsilon, false)==0) {
+___swc5083___ = 1;
 }
-else if (yyCompareVal(___sw5078___,2,g_GMLMathEpsilon, false)==0) {
-___swc5079___ = 2;
+else if (yyCompareVal(___sw5082___,2,g_GMLMathEpsilon, false)==0) {
+___swc5083___ = 2;
 }
-else if (yyCompareVal(___sw5078___,3,g_GMLMathEpsilon, false)==0) {
-___swc5079___ = 3;
+else if (yyCompareVal(___sw5082___,3,g_GMLMathEpsilon, false)==0) {
+___swc5083___ = 3;
 }
-switch( ___swc5079___ ) {
+switch( ___swc5083___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001855);
 break;
@@ -1913870,47 +1914195,47 @@ _inst.gmlpara_y=16;
 // 
 function gml_Object_obj_rock_res_Step_2( _inst, _other )
 {
-var ___sw5088___ = global.gmlapariencia; 
-var ___swc5089___ = -1;
-if (yyCompareVal(___sw5088___,0,g_GMLMathEpsilon, false)==0) {
-___swc5089___ = 0;
+var ___sw5092___ = global.gmlapariencia; 
+var ___swc5093___ = -1;
+if (yyCompareVal(___sw5092___,0,g_GMLMathEpsilon, false)==0) {
+___swc5093___ = 0;
 }
-else if (yyCompareVal(___sw5088___,1,g_GMLMathEpsilon, false)==0) {
-___swc5089___ = 1;
+else if (yyCompareVal(___sw5092___,1,g_GMLMathEpsilon, false)==0) {
+___swc5093___ = 1;
 }
-else if (yyCompareVal(___sw5088___,2,g_GMLMathEpsilon, false)==0) {
-___swc5089___ = 2;
+else if (yyCompareVal(___sw5092___,2,g_GMLMathEpsilon, false)==0) {
+___swc5093___ = 2;
 }
-else if (yyCompareVal(___sw5088___,3,g_GMLMathEpsilon, false)==0) {
-___swc5089___ = 3;
+else if (yyCompareVal(___sw5092___,3,g_GMLMathEpsilon, false)==0) {
+___swc5093___ = 3;
 }
-switch( ___swc5089___ ) {
+switch( ___swc5093___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010014FE);
-var ___sw5090___ = global.gmlbg_level; 
-var ___swc5091___ = -1;
-if (yyCompareVal(___sw5090___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 0;
+var ___sw5094___ = global.gmlbg_level; 
+var ___swc5095___ = -1;
+if (yyCompareVal(___sw5094___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 0;
 }
-else if (yyCompareVal(___sw5090___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 1;
+else if (yyCompareVal(___sw5094___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 1;
 }
-else if (yyCompareVal(___sw5090___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 2;
+else if (yyCompareVal(___sw5094___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 2;
 }
-else if (yyCompareVal(___sw5090___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 3;
+else if (yyCompareVal(___sw5094___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 3;
 }
-else if (yyCompareVal(___sw5090___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 4;
+else if (yyCompareVal(___sw5094___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 4;
 }
-else if (yyCompareVal(___sw5090___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 5;
+else if (yyCompareVal(___sw5094___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 5;
 }
-else if (yyCompareVal(___sw5090___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5091___ = 6;
+else if (yyCompareVal(___sw5094___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5095___ = 6;
 }
-switch( ___swc5091___ ) {
+switch( ___swc5095___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 5 );}
  else {_inst.SetImageIndexGML( 4 );};
@@ -1913949,24 +1914274,24 @@ break;
 }
 case 1: {
 _inst.sprite_index=YYASSET_REF(0x01001A1D);
-var ___sw5092___ = global.gmlbg_level; 
-var ___swc5093___ = -1;
-if (yyCompareVal(___sw5092___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5093___ = 0;
+var ___sw5096___ = global.gmlbg_level; 
+var ___swc5097___ = -1;
+if (yyCompareVal(___sw5096___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5097___ = 0;
 }
-else if (yyCompareVal(___sw5092___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5093___ = 1;
+else if (yyCompareVal(___sw5096___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5097___ = 1;
 }
-else if (yyCompareVal(___sw5092___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5093___ = 2;
+else if (yyCompareVal(___sw5096___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5097___ = 2;
 }
-else if (yyCompareVal(___sw5092___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5093___ = 3;
+else if (yyCompareVal(___sw5096___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5097___ = 3;
 }
-else if (yyCompareVal(___sw5092___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5093___ = 4;
+else if (yyCompareVal(___sw5096___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5097___ = 4;
 }
-switch( ___swc5093___ ) {
+switch( ___swc5097___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {_inst.SetImageIndexGML( 4 );}
  else {_inst.SetImageIndexGML( 3 );};
@@ -1914003,30 +1914328,30 @@ break;
 }
 case 3: {
 _inst.sprite_index=YYASSET_REF(0x010008D8);
-var ___sw5094___ = global.gmlbg_level; 
-var ___swc5095___ = -1;
-if (yyCompareVal(___sw5094___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 0;
+var ___sw5098___ = global.gmlbg_level; 
+var ___swc5099___ = -1;
+if (yyCompareVal(___sw5098___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 0;
 }
-else if (yyCompareVal(___sw5094___,"airship",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 1;
+else if (yyCompareVal(___sw5098___,"airship",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 1;
 }
-else if (yyCompareVal(___sw5094___,"sky",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 2;
+else if (yyCompareVal(___sw5098___,"sky",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 2;
 }
-else if (yyCompareVal(___sw5094___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 3;
+else if (yyCompareVal(___sw5098___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 3;
 }
-else if (yyCompareVal(___sw5094___,"underwater",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 4;
+else if (yyCompareVal(___sw5098___,"underwater",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 4;
 }
-else if (yyCompareVal(___sw5094___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 5;
+else if (yyCompareVal(___sw5098___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 5;
 }
-else if (yyCompareVal(___sw5094___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5095___ = 6;
+else if (yyCompareVal(___sw5098___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5099___ = 6;
 }
-switch( ___swc5095___ ) {
+switch( ___swc5099___ ) {
 case 0: {
 _inst.SetImageIndexGML( 5 );
 break;
@@ -1914379,12 +1914704,12 @@ for( var __yy__v12003 in __yy__v12002 ) {
  if (!__yy__v12002.hasOwnProperty(__yy__v12003)) continue;
  var __yy__v12004 = __yy__v12002[__yy__v12003];
 {
-var ___sw5104___ = global.gmlapariencia; 
-var ___swc5105___ = -1;
-if (yyCompareVal(___sw5104___,3,g_GMLMathEpsilon, false)==0) {
-___swc5105___ = 0;
+var ___sw5108___ = global.gmlapariencia; 
+var ___swc5109___ = -1;
+if (yyCompareVal(___sw5108___,3,g_GMLMathEpsilon, false)==0) {
+___swc5109___ = 0;
 }
-switch( ___swc5105___ ) {
+switch( ___swc5109___ ) {
 case 0: {
 {
 __yy__v12004.sprite_index=YYASSET_REF(0x01001097);
@@ -1914412,12 +1914737,12 @@ for( var __yy__v12006 in __yy__v12005 ) {
  if (!__yy__v12005.hasOwnProperty(__yy__v12006)) continue;
  var __yy__v12007 = __yy__v12005[__yy__v12006];
 {
-var ___sw5106___ = global.gmlapariencia; 
-var ___swc5107___ = -1;
-if (yyCompareVal(___sw5106___,3,g_GMLMathEpsilon, false)==0) {
-___swc5107___ = 0;
+var ___sw5110___ = global.gmlapariencia; 
+var ___swc5111___ = -1;
+if (yyCompareVal(___sw5110___,3,g_GMLMathEpsilon, false)==0) {
+___swc5111___ = 0;
 }
-switch( ___swc5107___ ) {
+switch( ___swc5111___ ) {
 case 0: {
 {
 __yy__v12007.sprite_index=YYASSET_REF(0x01001097);
@@ -1914445,12 +1914770,12 @@ for( var __yy__v12009 in __yy__v12008 ) {
  if (!__yy__v12008.hasOwnProperty(__yy__v12009)) continue;
  var __yy__v12010 = __yy__v12008[__yy__v12009];
 {
-var ___sw5108___ = global.gmlapariencia; 
-var ___swc5109___ = -1;
-if (yyCompareVal(___sw5108___,3,g_GMLMathEpsilon, false)==0) {
-___swc5109___ = 0;
+var ___sw5112___ = global.gmlapariencia; 
+var ___swc5113___ = -1;
+if (yyCompareVal(___sw5112___,3,g_GMLMathEpsilon, false)==0) {
+___swc5113___ = 0;
 }
-switch( ___swc5109___ ) {
+switch( ___swc5113___ ) {
 case 0: {
 {
 __yy__v12010.sprite_index=YYASSET_REF(0x01001097);
@@ -1914478,12 +1914803,12 @@ for( var __yy__v12012 in __yy__v12011 ) {
  if (!__yy__v12011.hasOwnProperty(__yy__v12012)) continue;
  var __yy__v12013 = __yy__v12011[__yy__v12012];
 {
-var ___sw5110___ = global.gmlapariencia; 
-var ___swc5111___ = -1;
-if (yyCompareVal(___sw5110___,3,g_GMLMathEpsilon, false)==0) {
-___swc5111___ = 0;
+var ___sw5114___ = global.gmlapariencia; 
+var ___swc5115___ = -1;
+if (yyCompareVal(___sw5114___,3,g_GMLMathEpsilon, false)==0) {
+___swc5115___ = 0;
 }
-switch( ___swc5111___ ) {
+switch( ___swc5115___ ) {
 case 0: {
 {
 __yy__v12013.sprite_index=YYASSET_REF(0x01001097);
@@ -1914594,12 +1914919,12 @@ for( var __yy__v12015 in __yy__v12014 ) {
  if (!__yy__v12014.hasOwnProperty(__yy__v12015)) continue;
  var __yy__v12016 = __yy__v12014[__yy__v12015];
 {
-var ___sw5120___ = global.gmlapariencia; 
-var ___swc5121___ = -1;
-if (yyCompareVal(___sw5120___,3,g_GMLMathEpsilon, false)==0) {
-___swc5121___ = 0;
+var ___sw5124___ = global.gmlapariencia; 
+var ___swc5125___ = -1;
+if (yyCompareVal(___sw5124___,3,g_GMLMathEpsilon, false)==0) {
+___swc5125___ = 0;
 }
-switch( ___swc5121___ ) {
+switch( ___swc5125___ ) {
 case 0: {
 {
 __yy__v12016.sprite_index=YYASSET_REF(0x01001095);
@@ -1914627,12 +1914952,12 @@ for( var __yy__v12018 in __yy__v12017 ) {
  if (!__yy__v12017.hasOwnProperty(__yy__v12018)) continue;
  var __yy__v12019 = __yy__v12017[__yy__v12018];
 {
-var ___sw5122___ = global.gmlapariencia; 
-var ___swc5123___ = -1;
-if (yyCompareVal(___sw5122___,3,g_GMLMathEpsilon, false)==0) {
-___swc5123___ = 0;
+var ___sw5126___ = global.gmlapariencia; 
+var ___swc5127___ = -1;
+if (yyCompareVal(___sw5126___,3,g_GMLMathEpsilon, false)==0) {
+___swc5127___ = 0;
 }
-switch( ___swc5123___ ) {
+switch( ___swc5127___ ) {
 case 0: {
 {
 __yy__v12019.sprite_index=YYASSET_REF(0x01001095);
@@ -1914660,12 +1914985,12 @@ for( var __yy__v12021 in __yy__v12020 ) {
  if (!__yy__v12020.hasOwnProperty(__yy__v12021)) continue;
  var __yy__v12022 = __yy__v12020[__yy__v12021];
 {
-var ___sw5124___ = global.gmlapariencia; 
-var ___swc5125___ = -1;
-if (yyCompareVal(___sw5124___,3,g_GMLMathEpsilon, false)==0) {
-___swc5125___ = 0;
+var ___sw5128___ = global.gmlapariencia; 
+var ___swc5129___ = -1;
+if (yyCompareVal(___sw5128___,3,g_GMLMathEpsilon, false)==0) {
+___swc5129___ = 0;
 }
-switch( ___swc5125___ ) {
+switch( ___swc5129___ ) {
 case 0: {
 {
 __yy__v12022.sprite_index=YYASSET_REF(0x01001095);
@@ -1914693,12 +1915018,12 @@ for( var __yy__v12024 in __yy__v12023 ) {
  if (!__yy__v12023.hasOwnProperty(__yy__v12024)) continue;
  var __yy__v12025 = __yy__v12023[__yy__v12024];
 {
-var ___sw5126___ = global.gmlapariencia; 
-var ___swc5127___ = -1;
-if (yyCompareVal(___sw5126___,3,g_GMLMathEpsilon, false)==0) {
-___swc5127___ = 0;
+var ___sw5130___ = global.gmlapariencia; 
+var ___swc5131___ = -1;
+if (yyCompareVal(___sw5130___,3,g_GMLMathEpsilon, false)==0) {
+___swc5131___ = 0;
 }
-switch( ___swc5127___ ) {
+switch( ___swc5131___ ) {
 case 0: {
 {
 __yy__v12025.sprite_index=YYASSET_REF(0x01001095);
@@ -1915090,15 +1915415,15 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=10;};
 function gml_Object_obj_rocky_Step_0( _inst, _other )
 {
 var gmlsemisolid, gmlphysolid;
-var ___sw5132___ = _inst.gmlready; 
-var ___swc5133___ = -1;
-if (yyCompareVal(___sw5132___,0,g_GMLMathEpsilon, false)==0) {
-___swc5133___ = 0;
+var ___sw5136___ = _inst.gmlready; 
+var ___swc5137___ = -1;
+if (yyCompareVal(___sw5136___,0,g_GMLMathEpsilon, false)==0) {
+___swc5137___ = 0;
 }
-else if (yyCompareVal(___sw5132___,1,g_GMLMathEpsilon, false)==0) {
-___swc5133___ = 1;
+else if (yyCompareVal(___sw5136___,1,g_GMLMathEpsilon, false)==0) {
+___swc5137___ = 1;
 }
-switch( ___swc5133___ ) {
+switch( ___swc5137___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1915137,18 +1915462,18 @@ break;
 }
 }
 ;
-var ___sw5134___ = _inst.gmlready2; 
-var ___swc5135___ = -1;
-if (yyCompareVal(___sw5134___,1,g_GMLMathEpsilon, false)==0) {
-___swc5135___ = 0;
+var ___sw5138___ = _inst.gmlready2; 
+var ___swc5139___ = -1;
+if (yyCompareVal(___sw5138___,1,g_GMLMathEpsilon, false)==0) {
+___swc5139___ = 0;
 }
-else if (yyCompareVal(___sw5134___,3,g_GMLMathEpsilon, false)==0) {
-___swc5135___ = 1;
+else if (yyCompareVal(___sw5138___,3,g_GMLMathEpsilon, false)==0) {
+___swc5139___ = 1;
 }
-else if (yyCompareVal(___sw5134___,5,g_GMLMathEpsilon, false)==0) {
-___swc5135___ = 2;
+else if (yyCompareVal(___sw5138___,5,g_GMLMathEpsilon, false)==0) {
+___swc5139___ = 2;
 }
-switch( ___swc5135___ ) {
+switch( ___swc5139___ ) {
 case 0: {
 _inst.y=yyfminus(_inst.y,0.5);
 if ( yyfless(_inst.y,yyfminus(__yy_gml_errCheck(_inst.ystart),2))) {{
@@ -1915786,15 +1916111,15 @@ if ( yyfless(_inst.y,yyfplus(__yy_gml_errCheck(camera_get_view_y( view_get_camer
 // 
 function gml_Object_obj_score_flag_Create_0( _inst, _other )
 {
-var ___sw5138___ = global.gmlapariencia; 
-var ___swc5139___ = -1;
-if (yyCompareVal(___sw5138___,0,g_GMLMathEpsilon, false)==0) {
-___swc5139___ = 0;
+var ___sw5142___ = global.gmlapariencia; 
+var ___swc5143___ = -1;
+if (yyCompareVal(___sw5142___,0,g_GMLMathEpsilon, false)==0) {
+___swc5143___ = 0;
 }
-else if (yyCompareVal(___sw5138___,3,g_GMLMathEpsilon, false)==0) {
-___swc5139___ = 1;
+else if (yyCompareVal(___sw5142___,3,g_GMLMathEpsilon, false)==0) {
+___swc5143___ = 1;
 }
-switch( ___swc5139___ ) {
+switch( ___swc5143___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001833);
 break;
@@ -1915914,21 +1916239,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, (-1), round( _inst.x ), round( _ins
 // 
 function gml_Object_obj_score_Create_0( _inst, _other )
 {
-var ___sw5142___ = global.gmlapariencia; 
-var ___swc5143___ = -1;
-if (yyCompareVal(___sw5142___,0,g_GMLMathEpsilon, false)==0) {
-___swc5143___ = 0;
+var ___sw5146___ = global.gmlapariencia; 
+var ___swc5147___ = -1;
+if (yyCompareVal(___sw5146___,0,g_GMLMathEpsilon, false)==0) {
+___swc5147___ = 0;
 }
-else if (yyCompareVal(___sw5142___,1,g_GMLMathEpsilon, false)==0) {
-___swc5143___ = 1;
+else if (yyCompareVal(___sw5146___,1,g_GMLMathEpsilon, false)==0) {
+___swc5147___ = 1;
 }
-else if (yyCompareVal(___sw5142___,2,g_GMLMathEpsilon, false)==0) {
-___swc5143___ = 2;
+else if (yyCompareVal(___sw5146___,2,g_GMLMathEpsilon, false)==0) {
+___swc5147___ = 2;
 }
-else if (yyCompareVal(___sw5142___,3,g_GMLMathEpsilon, false)==0) {
-___swc5143___ = 3;
+else if (yyCompareVal(___sw5146___,3,g_GMLMathEpsilon, false)==0) {
+___swc5147___ = 3;
 }
-switch( ___swc5143___ ) {
+switch( ___swc5147___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001833);
 break;
@@ -1916721,21 +1917046,21 @@ gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020000A3) );
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020002FC) );
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x0200009F) );
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x020002FD) );
-var ___sw5146___ = _inst.gmlvalue; 
-var ___swc5147___ = -1;
-if (yyCompareVal(___sw5146___,0,g_GMLMathEpsilon, false)==0) {
-___swc5147___ = 0;
+var ___sw5150___ = _inst.gmlvalue; 
+var ___swc5151___ = -1;
+if (yyCompareVal(___sw5150___,0,g_GMLMathEpsilon, false)==0) {
+___swc5151___ = 0;
 }
-else if (yyCompareVal(___sw5146___,1,g_GMLMathEpsilon, false)==0) {
-___swc5147___ = 1;
+else if (yyCompareVal(___sw5150___,1,g_GMLMathEpsilon, false)==0) {
+___swc5151___ = 1;
 }
-else if (yyCompareVal(___sw5146___,2,g_GMLMathEpsilon, false)==0) {
-___swc5147___ = 2;
+else if (yyCompareVal(___sw5150___,2,g_GMLMathEpsilon, false)==0) {
+___swc5151___ = 2;
 }
-else if (yyCompareVal(___sw5146___,3,g_GMLMathEpsilon, false)==0) {
-___swc5147___ = 3;
+else if (yyCompareVal(___sw5150___,3,g_GMLMathEpsilon, false)==0) {
+___swc5151___ = 3;
 }
-switch( ___swc5147___ ) {
+switch( ___swc5151___ ) {
 case 0: {
 yyInst(_inst,_other,YYASSET_REF(0x00000109)).gmlcursor=YYASSET_REF(0x010004F0);
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x020000A7), 0, false );
@@ -1917932,33 +1918257,33 @@ _inst.gmleffect_hover=0;
 // 
 function gml_Object_obj_settings_controls_Step_0( _inst, _other )
 {
-var ___sw5150___ = _inst.gmlkey; 
-var ___swc5151___ = -1;
-if (yyCompareVal(___sw5150___,2,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 0;
+var ___sw5154___ = _inst.gmlkey; 
+var ___swc5155___ = -1;
+if (yyCompareVal(___sw5154___,2,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 0;
 }
-else if (yyCompareVal(___sw5150___,3,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 1;
+else if (yyCompareVal(___sw5154___,3,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 1;
 }
-else if (yyCompareVal(___sw5150___,4,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 2;
+else if (yyCompareVal(___sw5154___,4,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 2;
 }
-else if (yyCompareVal(___sw5150___,5,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 3;
+else if (yyCompareVal(___sw5154___,5,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 3;
 }
-else if (yyCompareVal(___sw5150___,1,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 4;
+else if (yyCompareVal(___sw5154___,1,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 4;
 }
-else if (yyCompareVal(___sw5150___,0,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 5;
+else if (yyCompareVal(___sw5154___,0,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 5;
 }
-else if (yyCompareVal(___sw5150___,6,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 6;
+else if (yyCompareVal(___sw5154___,6,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 6;
 }
-else if (yyCompareVal(___sw5150___,7,g_GMLMathEpsilon, false)==0) {
-___swc5151___ = 7;
+else if (yyCompareVal(___sw5154___,7,g_GMLMathEpsilon, false)==0) {
+___swc5155___ = 7;
 }
-switch( ___swc5151___ ) {
+switch( ___swc5155___ ) {
 case 0: {
 _inst.gmltext=gml_Script_key_to_string( _inst , _other , global.gmlarriba );
 _inst.sprite_index=YYASSET_REF(0x010000B4);
@@ -1918077,33 +1918402,33 @@ function gml_Object_obj_settings_controls_Mouse_4( _inst, _other )
 {
 if ( yyGetBool(gml_Script_menu_tapa( _inst , _other , _inst.depth ))) {return;}
 ;
-var ___sw5154___ = _inst.gmlkey; 
-var ___swc5155___ = -1;
-if (yyCompareVal(___sw5154___,0,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 0;
+var ___sw5158___ = _inst.gmlkey; 
+var ___swc5159___ = -1;
+if (yyCompareVal(___sw5158___,0,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 0;
 }
-else if (yyCompareVal(___sw5154___,1,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 1;
+else if (yyCompareVal(___sw5158___,1,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 1;
 }
-else if (yyCompareVal(___sw5154___,2,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 2;
+else if (yyCompareVal(___sw5158___,2,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 2;
 }
-else if (yyCompareVal(___sw5154___,3,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 3;
+else if (yyCompareVal(___sw5158___,3,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 3;
 }
-else if (yyCompareVal(___sw5154___,4,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 4;
+else if (yyCompareVal(___sw5158___,4,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 4;
 }
-else if (yyCompareVal(___sw5154___,5,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 5;
+else if (yyCompareVal(___sw5158___,5,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 5;
 }
-else if (yyCompareVal(___sw5154___,6,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 6;
+else if (yyCompareVal(___sw5158___,6,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 6;
 }
-else if (yyCompareVal(___sw5154___,7,g_GMLMathEpsilon, false)==0) {
-___swc5155___ = 7;
+else if (yyCompareVal(___sw5158___,7,g_GMLMathEpsilon, false)==0) {
+___swc5159___ = 7;
 }
-switch( ___swc5155___ ) {
+switch( ___swc5159___ ) {
 case 0: {
 gml_Script_set_keys( _inst , _other , 0, "Presiona Una Tecla...", 88 );
 break;
@@ -1918702,18 +1919027,18 @@ __yy__v12130.gmlcanpress=1;
 }
 ;}
 ;
-var ___sw5160___ = global.gmljugador; 
-var ___swc5161___ = -1;
-if (yyCompareVal(___sw5160___,1,g_GMLMathEpsilon, false)==0) {
-___swc5161___ = 0;
+var ___sw5164___ = global.gmljugador; 
+var ___swc5165___ = -1;
+if (yyCompareVal(___sw5164___,1,g_GMLMathEpsilon, false)==0) {
+___swc5165___ = 0;
 }
-else if (yyCompareVal(___sw5160___,2,g_GMLMathEpsilon, false)==0) {
-___swc5161___ = 1;
+else if (yyCompareVal(___sw5164___,2,g_GMLMathEpsilon, false)==0) {
+___swc5165___ = 1;
 }
-else if (yyCompareVal(___sw5160___,3,g_GMLMathEpsilon, false)==0) {
-___swc5161___ = 2;
+else if (yyCompareVal(___sw5164___,3,g_GMLMathEpsilon, false)==0) {
+___swc5165___ = 2;
 }
-switch( ___swc5161___ ) {
+switch( ___swc5165___ ) {
 case 0: {
 _inst.gmlactive1=0;
 _inst.gmlactive2=1;
@@ -1918744,18 +1919069,18 @@ break;
 }
 }
 ;
-var ___sw5162___ = global.gmlw_scale; 
-var ___swc5163___ = -1;
-if (yyCompareVal(___sw5162___,2,g_GMLMathEpsilon, false)==0) {
-___swc5163___ = 0;
+var ___sw5166___ = global.gmlw_scale; 
+var ___swc5167___ = -1;
+if (yyCompareVal(___sw5166___,2,g_GMLMathEpsilon, false)==0) {
+___swc5167___ = 0;
 }
-else if (yyCompareVal(___sw5162___,3,g_GMLMathEpsilon, false)==0) {
-___swc5163___ = 1;
+else if (yyCompareVal(___sw5166___,3,g_GMLMathEpsilon, false)==0) {
+___swc5167___ = 1;
 }
-else if (yyCompareVal(___sw5162___,4,g_GMLMathEpsilon, false)==0) {
-___swc5163___ = 2;
+else if (yyCompareVal(___sw5166___,4,g_GMLMathEpsilon, false)==0) {
+___swc5167___ = 2;
 }
-switch( ___swc5163___ ) {
+switch( ___swc5167___ ) {
 case 0: {
 _inst.gmlact1=0;
 _inst.gmlact2=1;
@@ -1920029,21 +1920354,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_shell_drybones_held_Other_10( _inst, _other )
 {
 gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_break( _inst , _other  ), 0, false );
-var ___sw5166___ = global.gmlapariencia; 
-var ___swc5167___ = -1;
-if (yyCompareVal(___sw5166___,0,g_GMLMathEpsilon, false)==0) {
-___swc5167___ = 0;
+var ___sw5170___ = global.gmlapariencia; 
+var ___swc5171___ = -1;
+if (yyCompareVal(___sw5170___,0,g_GMLMathEpsilon, false)==0) {
+___swc5171___ = 0;
 }
-else if (yyCompareVal(___sw5166___,1,g_GMLMathEpsilon, false)==0) {
-___swc5167___ = 1;
+else if (yyCompareVal(___sw5170___,1,g_GMLMathEpsilon, false)==0) {
+___swc5171___ = 1;
 }
-else if (yyCompareVal(___sw5166___,2,g_GMLMathEpsilon, false)==0) {
-___swc5167___ = 2;
+else if (yyCompareVal(___sw5170___,2,g_GMLMathEpsilon, false)==0) {
+___swc5171___ = 2;
 }
-else if (yyCompareVal(___sw5166___,3,g_GMLMathEpsilon, false)==0) {
-___swc5167___ = 3;
+else if (yyCompareVal(___sw5170___,3,g_GMLMathEpsilon, false)==0) {
+___swc5171___ = 3;
 }
-switch( ___swc5167___ ) {
+switch( ___swc5171___ ) {
 case 0: {
 _inst.gmls_dry=YYASSET_REF(0x0100187E);
 break;
@@ -1920202,21 +1920527,21 @@ _inst.gmls_dry=YYASSET_REF(0x0100052B);
 _inst.gmlinmune=1;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(6)]=10;
-var ___sw5170___ = global.gmlapariencia; 
-var ___swc5171___ = -1;
-if (yyCompareVal(___sw5170___,0,g_GMLMathEpsilon, false)==0) {
-___swc5171___ = 0;
+var ___sw5174___ = global.gmlapariencia; 
+var ___swc5175___ = -1;
+if (yyCompareVal(___sw5174___,0,g_GMLMathEpsilon, false)==0) {
+___swc5175___ = 0;
 }
-else if (yyCompareVal(___sw5170___,1,g_GMLMathEpsilon, false)==0) {
-___swc5171___ = 1;
+else if (yyCompareVal(___sw5174___,1,g_GMLMathEpsilon, false)==0) {
+___swc5175___ = 1;
 }
-else if (yyCompareVal(___sw5170___,2,g_GMLMathEpsilon, false)==0) {
-___swc5171___ = 2;
+else if (yyCompareVal(___sw5174___,2,g_GMLMathEpsilon, false)==0) {
+___swc5175___ = 2;
 }
-else if (yyCompareVal(___sw5170___,3,g_GMLMathEpsilon, false)==0) {
-___swc5171___ = 3;
+else if (yyCompareVal(___sw5174___,3,g_GMLMathEpsilon, false)==0) {
+___swc5175___ = 3;
 }
-switch( ___swc5171___ ) {
+switch( ___swc5175___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001880);
 break;
@@ -1921073,21 +1921398,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_shell_drybones_Other_10( _inst, _other )
 {
 gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_break( _inst , _other  ), 0, false );
-var ___sw5174___ = global.gmlapariencia; 
-var ___swc5175___ = -1;
-if (yyCompareVal(___sw5174___,0,g_GMLMathEpsilon, false)==0) {
-___swc5175___ = 0;
+var ___sw5178___ = global.gmlapariencia; 
+var ___swc5179___ = -1;
+if (yyCompareVal(___sw5178___,0,g_GMLMathEpsilon, false)==0) {
+___swc5179___ = 0;
 }
-else if (yyCompareVal(___sw5174___,1,g_GMLMathEpsilon, false)==0) {
-___swc5175___ = 1;
+else if (yyCompareVal(___sw5178___,1,g_GMLMathEpsilon, false)==0) {
+___swc5179___ = 1;
 }
-else if (yyCompareVal(___sw5174___,2,g_GMLMathEpsilon, false)==0) {
-___swc5175___ = 2;
+else if (yyCompareVal(___sw5178___,2,g_GMLMathEpsilon, false)==0) {
+___swc5179___ = 2;
 }
-else if (yyCompareVal(___sw5174___,3,g_GMLMathEpsilon, false)==0) {
-___swc5175___ = 3;
+else if (yyCompareVal(___sw5178___,3,g_GMLMathEpsilon, false)==0) {
+___swc5179___ = 3;
 }
-switch( ___swc5175___ ) {
+switch( ___swc5179___ ) {
 case 0: {
 _inst.gmls_dry=YYASSET_REF(0x0100187E);
 break;
@@ -1921174,21 +1921499,21 @@ event_inherited( _inst , _other  );
 _inst.gmlhardness=100;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {gmldark=1;}
  else {gmldark=0;};
-var ___sw5178___ = global.gmlapariencia; 
-var ___swc5179___ = -1;
-if (yyCompareVal(___sw5178___,0,g_GMLMathEpsilon, false)==0) {
-___swc5179___ = 0;
+var ___sw5182___ = global.gmlapariencia; 
+var ___swc5183___ = -1;
+if (yyCompareVal(___sw5182___,0,g_GMLMathEpsilon, false)==0) {
+___swc5183___ = 0;
 }
-else if (yyCompareVal(___sw5178___,1,g_GMLMathEpsilon, false)==0) {
-___swc5179___ = 1;
+else if (yyCompareVal(___sw5182___,1,g_GMLMathEpsilon, false)==0) {
+___swc5183___ = 1;
 }
-else if (yyCompareVal(___sw5178___,2,g_GMLMathEpsilon, false)==0) {
-___swc5179___ = 2;
+else if (yyCompareVal(___sw5182___,2,g_GMLMathEpsilon, false)==0) {
+___swc5183___ = 2;
 }
-else if (yyCompareVal(___sw5178___,3,g_GMLMathEpsilon, false)==0) {
-___swc5179___ = 3;
+else if (yyCompareVal(___sw5182___,3,g_GMLMathEpsilon, false)==0) {
+___swc5183___ = 3;
 }
-switch( ___swc5179___ ) {
+switch( ___swc5183___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.sprite_index=YYASSET_REF(0x01001882);}
  else {_inst.sprite_index=YYASSET_REF(0x01001885);};
@@ -1921840,21 +1922165,21 @@ function gml_Object_obj_shell_held_Collision_obj_enemyparent( _inst, _other )
 {
 if ( (yyGetBool(yyfnotequal(_inst.hspeed,0))) && (yyGetBool(instance_exists( _inst.id ))) && (yyGetBool(yyfless(_other.gmlhardness,99)))) {{
 if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
-var ___sw5182___ = global.gmlapariencia; 
-var ___swc5183___ = -1;
-if (yyCompareVal(___sw5182___,0,g_GMLMathEpsilon, false)==0) {
-___swc5183___ = 0;
+var ___sw5186___ = global.gmlapariencia; 
+var ___swc5187___ = -1;
+if (yyCompareVal(___sw5186___,0,g_GMLMathEpsilon, false)==0) {
+___swc5187___ = 0;
 }
-else if (yyCompareVal(___sw5182___,1,g_GMLMathEpsilon, false)==0) {
-___swc5183___ = 1;
+else if (yyCompareVal(___sw5186___,1,g_GMLMathEpsilon, false)==0) {
+___swc5187___ = 1;
 }
-else if (yyCompareVal(___sw5182___,2,g_GMLMathEpsilon, false)==0) {
-___swc5183___ = 2;
+else if (yyCompareVal(___sw5186___,2,g_GMLMathEpsilon, false)==0) {
+___swc5187___ = 2;
 }
-else if (yyCompareVal(___sw5182___,3,g_GMLMathEpsilon, false)==0) {
-___swc5183___ = 3;
+else if (yyCompareVal(___sw5186___,3,g_GMLMathEpsilon, false)==0) {
+___swc5187___ = 3;
 }
-switch( ___swc5183___ ) {
+switch( ___swc5187___ ) {
 case 0: {
 gml_Script_scr_musicalscale_SMB3( _inst , _other , yyInst(_inst,_other,YYASSET_REF(0x000001F1)).id, _other, 1 );
 break;
@@ -1922732,135 +1923057,135 @@ function gml_Object_obj_shell_held_Other_10( _inst, _other )
 {
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
-var ___sw5186___ = _inst.sprite_index; 
-var ___swc5187___ = -1;
-if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 0;
+var ___sw5190___ = _inst.sprite_index; 
+var ___swc5191___ = -1;
+if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 0;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 1;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 1;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 2;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 2;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 3;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 3;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001869),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 4;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001869),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 4;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001870),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 5;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001870),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 5;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001872),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 6;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001872),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 6;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001871),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 7;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001871),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 7;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010018B6),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 8;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010018B6),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 8;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001885),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 9;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001885),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 9;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001882),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 10;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001882),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 10;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001883),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 11;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001883),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 11;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 12;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 12;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 13;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 13;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 14;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 14;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 15;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 15;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001E07),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 16;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001E07),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 16;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DB7),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 17;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DB7),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 17;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DBE),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 18;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DBE),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 18;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DC0),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 19;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DC0),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 19;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DBF),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 20;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DBF),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 20;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DCB),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 21;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DCB),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 21;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DCA),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 22;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DCA),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 22;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001DD9),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 23;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001DD9),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 23;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010014AA),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 24;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010014AA),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 24;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010014A4),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 25;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010014A4),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 25;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001480),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 26;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001480),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 26;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x0100149C),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 27;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x0100149C),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 27;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001488),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 28;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001488),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 28;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001482),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 29;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001482),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 29;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001FE1),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 30;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001FE1),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 30;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001486),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 31;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001486),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 31;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010014A8),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 32;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010014A8),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 32;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 33;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 33;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 34;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 34;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 35;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 35;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 36;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 36;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x01001243),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 37;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001243),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 37;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011BC),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 38;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011BC),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 38;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011B4),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 39;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011B4),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 39;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011BA),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 40;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011BA),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 40;
 }
-else if (yyCompareVal(___sw5186___,YYASSET_REF(0x010011DA),g_GMLMathEpsilon, false)==0) {
-___swc5187___ = 41;
+else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010011DA),g_GMLMathEpsilon, false)==0) {
+___swc5191___ = 41;
 }
-switch( ___swc5187___ ) {
+switch( ___swc5191___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x01001874);
 break;
@@ -1923250,21 +1923575,21 @@ _inst.alarm[__yy_gml_array_check_index_set(2)]=4;
 // 
 function gml_Object_obj_shell_Alarm_7( _inst, _other )
 {
-var ___sw5190___ = _inst.sprite_index; 
-var ___swc5191___ = -1;
-if (yyCompareVal(___sw5190___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
-___swc5191___ = 0;
+var ___sw5194___ = _inst.sprite_index; 
+var ___swc5195___ = -1;
+if (yyCompareVal(___sw5194___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
+___swc5195___ = 0;
 }
-else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
-___swc5191___ = 1;
+else if (yyCompareVal(___sw5194___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
+___swc5195___ = 1;
 }
-else if (yyCompareVal(___sw5190___,YYASSET_REF(0x01001498),g_GMLMathEpsilon, false)==0) {
-___swc5191___ = 2;
+else if (yyCompareVal(___sw5194___,YYASSET_REF(0x01001498),g_GMLMathEpsilon, false)==0) {
+___swc5195___ = 2;
 }
-else if (yyCompareVal(___sw5190___,YYASSET_REF(0x010014A0),g_GMLMathEpsilon, false)==0) {
-___swc5191___ = 3;
+else if (yyCompareVal(___sw5194___,YYASSET_REF(0x010014A0),g_GMLMathEpsilon, false)==0) {
+___swc5195___ = 3;
 }
-switch( ___swc5191___ ) {
+switch( ___swc5195___ ) {
 case 0: {
 gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000001C4) );
 instance_destroy( _inst  );
@@ -1923483,18 +1923808,18 @@ _inst.gmlshake=0;
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
 _inst.alarm[__yy_gml_array_check_index_set(3)]=(-1);
 if ( yyfnotequal(_inst.gmlkoopainside,0)) {{
-var ___sw5196___ = _inst.gmlkoopainside; 
-var ___swc5197___ = -1;
-if (yyCompareVal(___sw5196___,(-1),g_GMLMathEpsilon, false)==0) {
-___swc5197___ = 0;
+var ___sw5200___ = _inst.gmlkoopainside; 
+var ___swc5201___ = -1;
+if (yyCompareVal(___sw5200___,(-1),g_GMLMathEpsilon, false)==0) {
+___swc5201___ = 0;
 }
-else if (yyCompareVal(___sw5196___,1,g_GMLMathEpsilon, false)==0) {
-___swc5197___ = 1;
+else if (yyCompareVal(___sw5200___,1,g_GMLMathEpsilon, false)==0) {
+___swc5201___ = 1;
 }
-else if (yyCompareVal(___sw5196___,2,g_GMLMathEpsilon, false)==0) {
-___swc5197___ = 2;
+else if (yyCompareVal(___sw5200___,2,g_GMLMathEpsilon, false)==0) {
+___swc5201___ = 2;
 }
-switch( ___swc5197___ ) {
+switch( ___swc5201___ ) {
 case 0: {
 if ( (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01001872)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01001871)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01001DC0)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01001DBF)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x01001488)))) || (yyGetBool(yyfequal(_inst.sprite_index,YYASSET_REF(0x010011BC))))) {{
 {
@@ -1923641,21 +1923966,21 @@ return ;
 }
 ;}
  else {{
-var ___sw5198___ = _inst.sprite_index; 
-var ___swc5199___ = -1;
-if (yyCompareVal(___sw5198___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
-___swc5199___ = 0;
+var ___sw5202___ = _inst.sprite_index; 
+var ___swc5203___ = -1;
+if (yyCompareVal(___sw5202___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
+___swc5203___ = 0;
 }
-else if (yyCompareVal(___sw5198___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
-___swc5199___ = 1;
+else if (yyCompareVal(___sw5202___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
+___swc5203___ = 1;
 }
-else if (yyCompareVal(___sw5198___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
-___swc5199___ = 2;
+else if (yyCompareVal(___sw5202___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
+___swc5203___ = 2;
 }
-else if (yyCompareVal(___sw5198___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
-___swc5199___ = 3;
+else if (yyCompareVal(___sw5202___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
+___swc5203___ = 3;
 }
-switch( ___swc5199___ ) {
+switch( ___swc5203___ ) {
 case 0: {
 {
 var __yy__v12447 = GetWithArray(gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000001C4) ) );
@@ -1923773,33 +1924098,33 @@ instance_destroy( _inst  );
 function gml_Object_obj_shell_Alarm_3( _inst, _other )
 {
 _inst.gmlsacudirse=1;
-var ___sw5202___ = _inst.sprite_index; 
-var ___swc5203___ = -1;
-if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 0;
+var ___sw5206___ = _inst.sprite_index; 
+var ___swc5207___ = -1;
+if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 0;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 1;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 1;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 2;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 2;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 3;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 3;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 4;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 4;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 5;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 5;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 6;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 6;
 }
-else if (yyCompareVal(___sw5202___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
-___swc5203___ = 7;
+else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
+___swc5207___ = 7;
 }
-switch( ___swc5203___ ) {
+switch( ___swc5207___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001897);
 _inst.image_speed=0.2;
@@ -1924433,45 +1924758,45 @@ for( var __yy__v12502 in __yy__v12501 ) {
  if (!__yy__v12501.hasOwnProperty(__yy__v12502)) continue;
  var __yy__v12503 = __yy__v12501[__yy__v12502];
 {
-var ___sw5206___ = _inst.sprite_index; 
-var ___swc5207___ = -1;
-if (yyCompareVal(___sw5206___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 0;
+var ___sw5210___ = _inst.sprite_index; 
+var ___swc5211___ = -1;
+if (yyCompareVal(___sw5210___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 0;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 1;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 1;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001498),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 2;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001498),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 2;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x010014A0),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 3;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x010014A0),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 3;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DDD),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 4;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DDD),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 4;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DD1),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 5;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DD1),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 5;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DDB),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 6;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DDB),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 6;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001DCF),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 7;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DCF),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 7;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001897),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 8;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001897),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 8;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x0100188D),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 9;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x0100188D),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 9;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x01001895),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 10;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001895),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 10;
 }
-else if (yyCompareVal(___sw5206___,YYASSET_REF(0x0100188B),g_GMLMathEpsilon, false)==0) {
-___swc5207___ = 11;
+else if (yyCompareVal(___sw5210___,YYASSET_REF(0x0100188B),g_GMLMathEpsilon, false)==0) {
+___swc5211___ = 11;
 }
-switch( ___swc5207___ ) {
+switch( ___swc5211___ ) {
 case 0: {
 __yy__v12503.sprite_index=YYASSET_REF(0x010014AA);
 break;
@@ -1924853,27 +1925178,27 @@ for( var __yy__v12521 in __yy__v12520 ) {
  var __yy__v12522 = __yy__v12520[__yy__v12521];
 {
 __yy__v12522.vspeed=0.1;
-var ___sw5210___ = _inst.sprite_index; 
-var ___swc5211___ = -1;
-if (yyCompareVal(___sw5210___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 0;
+var ___sw5214___ = _inst.sprite_index; 
+var ___swc5215___ = -1;
+if (yyCompareVal(___sw5214___,YYASSET_REF(0x0100149A),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 0;
 }
-else if (yyCompareVal(___sw5210___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 1;
+else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010014A2),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 1;
 }
-else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DDD),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 2;
+else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DDD),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 2;
 }
-else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001DD1),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 3;
+else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DD1),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 3;
 }
-else if (yyCompareVal(___sw5210___,YYASSET_REF(0x01001897),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 4;
+else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001897),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 4;
 }
-else if (yyCompareVal(___sw5210___,YYASSET_REF(0x0100188D),g_GMLMathEpsilon, false)==0) {
-___swc5211___ = 5;
+else if (yyCompareVal(___sw5214___,YYASSET_REF(0x0100188D),g_GMLMathEpsilon, false)==0) {
+___swc5215___ = 5;
 }
-switch( ___swc5211___ ) {
+switch( ___swc5215___ ) {
 case 0: {
 __yy__v12522.sprite_index=YYASSET_REF(0x010014AA);
 break;
@@ -1925106,135 +1925431,135 @@ function gml_Object_obj_shell_Other_10( _inst, _other )
 {
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
-var ___sw5214___ = _inst.sprite_index; 
-var ___swc5215___ = -1;
-if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 0;
+var ___sw5218___ = _inst.sprite_index; 
+var ___swc5219___ = -1;
+if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001899),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 0;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 1;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x0100188F),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 1;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 2;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001867),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 2;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 3;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001887),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 3;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001869),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 4;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001869),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 4;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001870),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 5;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001870),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 5;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001872),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 6;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001872),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 6;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001871),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 7;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001871),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 7;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010018B6),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 8;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010018B6),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 8;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001885),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 9;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001885),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 9;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001882),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 10;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001882),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 10;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001883),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 11;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001883),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 11;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 12;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DDF),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 12;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 13;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DD3),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 13;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 14;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DB5),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 14;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 15;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DCD),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 15;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001E07),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 16;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001E07),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 16;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DB7),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 17;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DB7),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 17;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DBE),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 18;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DBE),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 18;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DC0),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 19;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DC0),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 19;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DBF),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 20;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DBF),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 20;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DCB),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 21;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DCB),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 21;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DCA),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 22;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DCA),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 22;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001DD9),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 23;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001DD9),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 23;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010014AA),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 24;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010014AA),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 24;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010014A4),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 25;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010014A4),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 25;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001480),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 26;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001480),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 26;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x0100149C),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 27;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x0100149C),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 27;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001488),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 28;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001488),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 28;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001482),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 29;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001482),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 29;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001FE1),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 30;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001FE1),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 30;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001486),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 31;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001486),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 31;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010014A8),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 32;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010014A8),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 32;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 33;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011DC),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 33;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 34;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011CE),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 34;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 35;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011B2),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 35;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 36;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011CA),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 36;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x01001243),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 37;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x01001243),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 37;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011BC),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 38;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011BC),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 38;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011B4),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 39;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011B4),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 39;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011BA),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 40;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011BA),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 40;
 }
-else if (yyCompareVal(___sw5214___,YYASSET_REF(0x010011DA),g_GMLMathEpsilon, false)==0) {
-___swc5215___ = 41;
+else if (yyCompareVal(___sw5218___,YYASSET_REF(0x010011DA),g_GMLMathEpsilon, false)==0) {
+___swc5219___ = 41;
 }
-switch( ___swc5215___ ) {
+switch( ___swc5219___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x01001874);
 break;
@@ -1926002,21 +1926327,21 @@ function gml_Object_obj_skewer_res_Step_1( _inst, _other )
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw5218___ = global.gmlapariencia; 
-var ___swc5219___ = -1;
-if (yyCompareVal(___sw5218___,0,g_GMLMathEpsilon, false)==0) {
-___swc5219___ = 0;
+var ___sw5222___ = global.gmlapariencia; 
+var ___swc5223___ = -1;
+if (yyCompareVal(___sw5222___,0,g_GMLMathEpsilon, false)==0) {
+___swc5223___ = 0;
 }
-else if (yyCompareVal(___sw5218___,1,g_GMLMathEpsilon, false)==0) {
-___swc5219___ = 1;
+else if (yyCompareVal(___sw5222___,1,g_GMLMathEpsilon, false)==0) {
+___swc5223___ = 1;
 }
-else if (yyCompareVal(___sw5218___,2,g_GMLMathEpsilon, false)==0) {
-___swc5219___ = 2;
+else if (yyCompareVal(___sw5222___,2,g_GMLMathEpsilon, false)==0) {
+___swc5223___ = 2;
 }
-else if (yyCompareVal(___sw5218___,3,g_GMLMathEpsilon, false)==0) {
-___swc5219___ = 3;
+else if (yyCompareVal(___sw5222___,3,g_GMLMathEpsilon, false)==0) {
+___swc5223___ = 3;
 }
-switch( ___swc5219___ ) {
+switch( ___swc5223___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.SetImageIndexGML( 1 );}
  else {_inst.SetImageIndexGML( 0 );};
@@ -1926245,21 +1926570,21 @@ function gml_Object_obj_skewer_Create_0( _inst, _other )
 _inst.image_speed=0;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {var gmldark = 1;}
  else {gmldark=0;};
-var ___sw5222___ = global.gmlapariencia; 
-var ___swc5223___ = -1;
-if (yyCompareVal(___sw5222___,0,g_GMLMathEpsilon, false)==0) {
-___swc5223___ = 0;
+var ___sw5226___ = global.gmlapariencia; 
+var ___swc5227___ = -1;
+if (yyCompareVal(___sw5226___,0,g_GMLMathEpsilon, false)==0) {
+___swc5227___ = 0;
 }
-else if (yyCompareVal(___sw5222___,1,g_GMLMathEpsilon, false)==0) {
-___swc5223___ = 1;
+else if (yyCompareVal(___sw5226___,1,g_GMLMathEpsilon, false)==0) {
+___swc5227___ = 1;
 }
-else if (yyCompareVal(___sw5222___,2,g_GMLMathEpsilon, false)==0) {
-___swc5223___ = 2;
+else if (yyCompareVal(___sw5226___,2,g_GMLMathEpsilon, false)==0) {
+___swc5227___ = 2;
 }
-else if (yyCompareVal(___sw5222___,3,g_GMLMathEpsilon, false)==0) {
-___swc5223___ = 3;
+else if (yyCompareVal(___sw5226___,3,g_GMLMathEpsilon, false)==0) {
+___swc5227___ = 3;
 }
-switch( ___swc5223___ ) {
+switch( ___swc5227___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.gmlindex=1;}
  else {_inst.gmlindex=0;};
@@ -1926379,18 +1926704,18 @@ var gmldark = 1;
 gmldark=0;
 }
 ;};
-var ___sw5226___ = global.gmlapariencia; 
-var ___swc5227___ = -1;
-if (yyCompareVal(___sw5226___,0,g_GMLMathEpsilon, false)==0) {
-___swc5227___ = 0;
+var ___sw5230___ = global.gmlapariencia; 
+var ___swc5231___ = -1;
+if (yyCompareVal(___sw5230___,0,g_GMLMathEpsilon, false)==0) {
+___swc5231___ = 0;
 }
-else if (yyCompareVal(___sw5226___,1,g_GMLMathEpsilon, false)==0) {
-___swc5227___ = 1;
+else if (yyCompareVal(___sw5230___,1,g_GMLMathEpsilon, false)==0) {
+___swc5231___ = 1;
 }
-else if (yyCompareVal(___sw5226___,2,g_GMLMathEpsilon, false)==0) {
-___swc5227___ = 2;
+else if (yyCompareVal(___sw5230___,2,g_GMLMathEpsilon, false)==0) {
+___swc5231___ = 2;
 }
-switch( ___swc5227___ ) {
+switch( ___swc5231___ ) {
 case 0: {
 if ( yyfequal(gmldark,1)) {_inst.SetImageIndexGML( 1 );}
  else {_inst.SetImageIndexGML( 0 );};
@@ -1926465,21 +1926790,21 @@ gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x02000226) );
 // 
 function gml_Object_obj_skewertrunk_Alarm_2( _inst, _other )
 {
-var ___sw5230___ = _inst.gmldirect_t; 
-var ___swc5231___ = -1;
-if (yyCompareVal(___sw5230___,1,g_GMLMathEpsilon, false)==0) {
-___swc5231___ = 0;
+var ___sw5234___ = _inst.gmldirect_t; 
+var ___swc5235___ = -1;
+if (yyCompareVal(___sw5234___,1,g_GMLMathEpsilon, false)==0) {
+___swc5235___ = 0;
 }
-else if (yyCompareVal(___sw5230___,2,g_GMLMathEpsilon, false)==0) {
-___swc5231___ = 1;
+else if (yyCompareVal(___sw5234___,2,g_GMLMathEpsilon, false)==0) {
+___swc5235___ = 1;
 }
-else if (yyCompareVal(___sw5230___,3,g_GMLMathEpsilon, false)==0) {
-___swc5231___ = 2;
+else if (yyCompareVal(___sw5234___,3,g_GMLMathEpsilon, false)==0) {
+___swc5235___ = 2;
 }
-else if (yyCompareVal(___sw5230___,4,g_GMLMathEpsilon, false)==0) {
-___swc5231___ = 3;
+else if (yyCompareVal(___sw5234___,4,g_GMLMathEpsilon, false)==0) {
+___swc5235___ = 3;
 }
-switch( ___swc5231___ ) {
+switch( ___swc5235___ ) {
 case 0: {
 _inst.vspeed=(-1);
 break;
@@ -1926563,21 +1926888,21 @@ gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000223), 1, true );
 // 
 function gml_Object_obj_skewertrunk_Alarm_0( _inst, _other )
 {
-var ___sw5234___ = _inst.gmldirect_t; 
-var ___swc5235___ = -1;
-if (yyCompareVal(___sw5234___,1,g_GMLMathEpsilon, false)==0) {
-___swc5235___ = 0;
+var ___sw5238___ = _inst.gmldirect_t; 
+var ___swc5239___ = -1;
+if (yyCompareVal(___sw5238___,1,g_GMLMathEpsilon, false)==0) {
+___swc5239___ = 0;
 }
-else if (yyCompareVal(___sw5234___,2,g_GMLMathEpsilon, false)==0) {
-___swc5235___ = 1;
+else if (yyCompareVal(___sw5238___,2,g_GMLMathEpsilon, false)==0) {
+___swc5239___ = 1;
 }
-else if (yyCompareVal(___sw5234___,3,g_GMLMathEpsilon, false)==0) {
-___swc5235___ = 2;
+else if (yyCompareVal(___sw5238___,3,g_GMLMathEpsilon, false)==0) {
+___swc5239___ = 2;
 }
-else if (yyCompareVal(___sw5234___,4,g_GMLMathEpsilon, false)==0) {
-___swc5235___ = 3;
+else if (yyCompareVal(___sw5238___,4,g_GMLMathEpsilon, false)==0) {
+___swc5239___ = 3;
 }
-switch( ___swc5235___ ) {
+switch( ___swc5239___ ) {
 case 0: {
 _inst.vspeed=(-1);
 break;
@@ -1926649,21 +1926974,21 @@ _inst.gmlready=1;
 // 
 function gml_Object_obj_skewertrunk_Step_2( _inst, _other )
 {
-var ___sw5238___ = _inst.gmldirect_t; 
-var ___swc5239___ = -1;
-if (yyCompareVal(___sw5238___,1,g_GMLMathEpsilon, false)==0) {
-___swc5239___ = 0;
+var ___sw5242___ = _inst.gmldirect_t; 
+var ___swc5243___ = -1;
+if (yyCompareVal(___sw5242___,1,g_GMLMathEpsilon, false)==0) {
+___swc5243___ = 0;
 }
-else if (yyCompareVal(___sw5238___,2,g_GMLMathEpsilon, false)==0) {
-___swc5239___ = 1;
+else if (yyCompareVal(___sw5242___,2,g_GMLMathEpsilon, false)==0) {
+___swc5243___ = 1;
 }
-else if (yyCompareVal(___sw5238___,3,g_GMLMathEpsilon, false)==0) {
-___swc5239___ = 2;
+else if (yyCompareVal(___sw5242___,3,g_GMLMathEpsilon, false)==0) {
+___swc5243___ = 2;
 }
-else if (yyCompareVal(___sw5238___,4,g_GMLMathEpsilon, false)==0) {
-___swc5239___ = 3;
+else if (yyCompareVal(___sw5242___,4,g_GMLMathEpsilon, false)==0) {
+___swc5243___ = 3;
 }
-switch( ___swc5239___ ) {
+switch( ___swc5243___ ) {
 case 0: {
 _inst.gmlplayer=collision_rectangle( _inst , yyfplus(__yy_gml_errCheck(_inst.bbox_left),3), _inst.gmlparent_y, yyfminus(__yy_gml_errCheck(_inst.bbox_right),3), _inst.bbox_bottom, YYASSET_REF(0x000001F1), 1, 0 );
 if ( yyGetBool(_inst.gmlplayer)) {{
@@ -1926832,34 +1927157,34 @@ event_user( _inst , _other , 0 );
 // 
 function gml_Object_obj_skewertrunk_Step_0( _inst, _other )
 {
-var ___sw5246___ = _inst.gmlready; 
-var ___swc5247___ = -1;
-if (yyCompareVal(___sw5246___,1,g_GMLMathEpsilon, false)==0) {
-___swc5247___ = 0;
+var ___sw5250___ = _inst.gmlready; 
+var ___swc5251___ = -1;
+if (yyCompareVal(___sw5250___,1,g_GMLMathEpsilon, false)==0) {
+___swc5251___ = 0;
 }
-else if (yyCompareVal(___sw5246___,3,g_GMLMathEpsilon, false)==0) {
-___swc5247___ = 1;
+else if (yyCompareVal(___sw5250___,3,g_GMLMathEpsilon, false)==0) {
+___swc5251___ = 1;
 }
-else if (yyCompareVal(___sw5246___,5,g_GMLMathEpsilon, false)==0) {
-___swc5247___ = 2;
+else if (yyCompareVal(___sw5250___,5,g_GMLMathEpsilon, false)==0) {
+___swc5251___ = 2;
 }
-switch( ___swc5247___ ) {
+switch( ___swc5251___ ) {
 case 0: {
-var ___sw5248___ = _inst.gmldirect_t; 
-var ___swc5249___ = -1;
-if (yyCompareVal(___sw5248___,1,g_GMLMathEpsilon, false)==0) {
-___swc5249___ = 0;
+var ___sw5252___ = _inst.gmldirect_t; 
+var ___swc5253___ = -1;
+if (yyCompareVal(___sw5252___,1,g_GMLMathEpsilon, false)==0) {
+___swc5253___ = 0;
 }
-else if (yyCompareVal(___sw5248___,2,g_GMLMathEpsilon, false)==0) {
-___swc5249___ = 1;
+else if (yyCompareVal(___sw5252___,2,g_GMLMathEpsilon, false)==0) {
+___swc5253___ = 1;
 }
-else if (yyCompareVal(___sw5248___,3,g_GMLMathEpsilon, false)==0) {
-___swc5249___ = 2;
+else if (yyCompareVal(___sw5252___,3,g_GMLMathEpsilon, false)==0) {
+___swc5253___ = 2;
 }
-else if (yyCompareVal(___sw5248___,4,g_GMLMathEpsilon, false)==0) {
-___swc5249___ = 3;
+else if (yyCompareVal(___sw5252___,4,g_GMLMathEpsilon, false)==0) {
+___swc5253___ = 3;
 }
-switch( ___swc5249___ ) {
+switch( ___swc5253___ ) {
 case 0: {
 if ( yyflessequal(_inst.y,yyfminus(__yy_gml_errCheck(_inst.ystart),32))) {{
 _inst.vspeed=0;
@@ -1926917,21 +1927242,21 @@ event_user( _inst , _other , _inst.gmldirect_t );
 break;
 }
 case 2: {
-var ___sw5250___ = _inst.gmldirect_t; 
-var ___swc5251___ = -1;
-if (yyCompareVal(___sw5250___,1,g_GMLMathEpsilon, false)==0) {
-___swc5251___ = 0;
+var ___sw5254___ = _inst.gmldirect_t; 
+var ___swc5255___ = -1;
+if (yyCompareVal(___sw5254___,1,g_GMLMathEpsilon, false)==0) {
+___swc5255___ = 0;
 }
-else if (yyCompareVal(___sw5250___,2,g_GMLMathEpsilon, false)==0) {
-___swc5251___ = 1;
+else if (yyCompareVal(___sw5254___,2,g_GMLMathEpsilon, false)==0) {
+___swc5255___ = 1;
 }
-else if (yyCompareVal(___sw5250___,3,g_GMLMathEpsilon, false)==0) {
-___swc5251___ = 2;
+else if (yyCompareVal(___sw5254___,3,g_GMLMathEpsilon, false)==0) {
+___swc5255___ = 2;
 }
-else if (yyCompareVal(___sw5250___,4,g_GMLMathEpsilon, false)==0) {
-___swc5251___ = 3;
+else if (yyCompareVal(___sw5254___,4,g_GMLMathEpsilon, false)==0) {
+___swc5255___ = 3;
 }
-switch( ___swc5251___ ) {
+switch( ___swc5255___ ) {
 case 0: {
 if ( yyflessequal(_inst.y,_inst.ystart)) {{
 _inst.vspeed=0;
@@ -1927838,21 +1928163,21 @@ function gml_Object_obj_skewertrunk_Other_10( _inst, _other )
 {
 if ( yyfgreater(_inst.gmlgroundpount_cont,0)) {{
 _inst.gmlgroundpount_cont = (_inst.gmlgroundpount_cont instanceof Long ? _inst.gmlgroundpount_cont.subtract(1) : --_inst.gmlgroundpount_cont);
-var ___sw5254___ = _inst.gmldirect_t; 
-var ___swc5255___ = -1;
-if (yyCompareVal(___sw5254___,1,g_GMLMathEpsilon, false)==0) {
-___swc5255___ = 0;
+var ___sw5258___ = _inst.gmldirect_t; 
+var ___swc5259___ = -1;
+if (yyCompareVal(___sw5258___,1,g_GMLMathEpsilon, false)==0) {
+___swc5259___ = 0;
 }
-else if (yyCompareVal(___sw5254___,2,g_GMLMathEpsilon, false)==0) {
-___swc5255___ = 1;
+else if (yyCompareVal(___sw5258___,2,g_GMLMathEpsilon, false)==0) {
+___swc5259___ = 1;
 }
-else if (yyCompareVal(___sw5254___,3,g_GMLMathEpsilon, false)==0) {
-___swc5255___ = 2;
+else if (yyCompareVal(___sw5258___,3,g_GMLMathEpsilon, false)==0) {
+___swc5259___ = 2;
 }
-else if (yyCompareVal(___sw5254___,4,g_GMLMathEpsilon, false)==0) {
-___swc5255___ = 3;
+else if (yyCompareVal(___sw5258___,4,g_GMLMathEpsilon, false)==0) {
+___swc5259___ = 3;
 }
-switch( ___swc5255___ ) {
+switch( ___swc5259___ ) {
 case 0: {
 var gmlrock = collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),2), _inst.bbox_right, yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),__yy_gml_errCheck(_inst.vspeed))),2), YYASSET_REF(0x0000029A), 0, 0 );
 var gmlblock = collision_rectangle( _inst , _inst.bbox_left, yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),2), _inst.bbox_right, yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.bbox_bottom),__yy_gml_errCheck(_inst.vspeed))),2), YYASSET_REF(0x0000004A), 0, 0 );
@@ -1927967,21 +1928292,21 @@ _inst.SetImageIndexGML( 0 );
 // 
 function gml_Object_obj_skewertrunk_Draw_0( _inst, _other )
 {
-var ___sw5258___ = _inst.gmldirect_t; 
-var ___swc5259___ = -1;
-if (yyCompareVal(___sw5258___,1,g_GMLMathEpsilon, false)==0) {
-___swc5259___ = 0;
+var ___sw5262___ = _inst.gmldirect_t; 
+var ___swc5263___ = -1;
+if (yyCompareVal(___sw5262___,1,g_GMLMathEpsilon, false)==0) {
+___swc5263___ = 0;
 }
-else if (yyCompareVal(___sw5258___,2,g_GMLMathEpsilon, false)==0) {
-___swc5259___ = 1;
+else if (yyCompareVal(___sw5262___,2,g_GMLMathEpsilon, false)==0) {
+___swc5263___ = 1;
 }
-else if (yyCompareVal(___sw5258___,3,g_GMLMathEpsilon, false)==0) {
-___swc5259___ = 2;
+else if (yyCompareVal(___sw5262___,3,g_GMLMathEpsilon, false)==0) {
+___swc5263___ = 2;
 }
-else if (yyCompareVal(___sw5258___,4,g_GMLMathEpsilon, false)==0) {
-___swc5259___ = 3;
+else if (yyCompareVal(___sw5262___,4,g_GMLMathEpsilon, false)==0) {
+___swc5263___ = 3;
 }
-switch( ___swc5259___ ) {
+switch( ___swc5263___ ) {
 case 0: {
 gml_Script_draw_sprite_tiled_area_ext( _inst , _other , _inst.gmlskewer_down, _inst.image_index, yyfminus(__yy_gml_errCheck(round( _inst.x )),32), round( _inst.y ), yyfminus(__yy_gml_errCheck(_inst.x),32), _inst.gmlparent_y, yyfplus(__yy_gml_errCheck(_inst.x),32), _inst.y, 16777215, 1 );
 draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, _inst.x, _inst.y, 1, 1, _inst.gmlrotacion, 16777215, 1 );
@@ -1928180,21 +1928505,21 @@ __yy__v12624.gmlnumber=3;
 // 
 function gml_Object_obj_sledgebro_Create_0( _inst, _other )
 {
-var ___sw5262___ = global.gmlapariencia; 
-var ___swc5263___ = -1;
-if (yyCompareVal(___sw5262___,0,g_GMLMathEpsilon, false)==0) {
-___swc5263___ = 0;
+var ___sw5266___ = global.gmlapariencia; 
+var ___swc5267___ = -1;
+if (yyCompareVal(___sw5266___,0,g_GMLMathEpsilon, false)==0) {
+___swc5267___ = 0;
 }
-else if (yyCompareVal(___sw5262___,1,g_GMLMathEpsilon, false)==0) {
-___swc5263___ = 1;
+else if (yyCompareVal(___sw5266___,1,g_GMLMathEpsilon, false)==0) {
+___swc5267___ = 1;
 }
-else if (yyCompareVal(___sw5262___,2,g_GMLMathEpsilon, false)==0) {
-___swc5263___ = 2;
+else if (yyCompareVal(___sw5266___,2,g_GMLMathEpsilon, false)==0) {
+___swc5267___ = 2;
 }
-else if (yyCompareVal(___sw5262___,3,g_GMLMathEpsilon, false)==0) {
-___swc5263___ = 3;
+else if (yyCompareVal(___sw5266___,3,g_GMLMathEpsilon, false)==0) {
+___swc5267___ = 3;
 }
-switch( ___swc5263___ ) {
+switch( ___swc5267___ ) {
 case 0: {
 _inst.gmls_sledgebro=YYASSET_REF(0x010018A1);
 _inst.gmls_sledgebro_throw=YYASSET_REF(0x0100189F);
@@ -1929309,21 +1929634,21 @@ function gml_Object_obj_sledgebro_Other_10( _inst, _other )
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).gmldirect=_inst.gmldirect;
-var ___sw5266___ = global.gmlapariencia; 
-var ___swc5267___ = -1;
-if (yyCompareVal(___sw5266___,0,g_GMLMathEpsilon, false)==0) {
-___swc5267___ = 0;
+var ___sw5270___ = global.gmlapariencia; 
+var ___swc5271___ = -1;
+if (yyCompareVal(___sw5270___,0,g_GMLMathEpsilon, false)==0) {
+___swc5271___ = 0;
 }
-else if (yyCompareVal(___sw5266___,1,g_GMLMathEpsilon, false)==0) {
-___swc5267___ = 1;
+else if (yyCompareVal(___sw5270___,1,g_GMLMathEpsilon, false)==0) {
+___swc5271___ = 1;
 }
-else if (yyCompareVal(___sw5266___,2,g_GMLMathEpsilon, false)==0) {
-___swc5267___ = 2;
+else if (yyCompareVal(___sw5270___,2,g_GMLMathEpsilon, false)==0) {
+___swc5271___ = 2;
 }
-else if (yyCompareVal(___sw5266___,3,g_GMLMathEpsilon, false)==0) {
-___swc5267___ = 3;
+else if (yyCompareVal(___sw5270___,3,g_GMLMathEpsilon, false)==0) {
+___swc5271___ = 3;
 }
-switch( ___swc5267___ ) {
+switch( ___swc5271___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x010018A1);
 break;
@@ -1931386,21 +1931711,21 @@ _inst.gmlwings_y=0;
 function gml_Object_obj_SMB2_mushroom_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5270___ = global.gmlapariencia; 
-var ___swc5271___ = -1;
-if (yyCompareVal(___sw5270___,0,g_GMLMathEpsilon, false)==0) {
-___swc5271___ = 0;
+var ___sw5274___ = global.gmlapariencia; 
+var ___swc5275___ = -1;
+if (yyCompareVal(___sw5274___,0,g_GMLMathEpsilon, false)==0) {
+___swc5275___ = 0;
 }
-else if (yyCompareVal(___sw5270___,1,g_GMLMathEpsilon, false)==0) {
-___swc5271___ = 1;
+else if (yyCompareVal(___sw5274___,1,g_GMLMathEpsilon, false)==0) {
+___swc5275___ = 1;
 }
-else if (yyCompareVal(___sw5270___,2,g_GMLMathEpsilon, false)==0) {
-___swc5271___ = 2;
+else if (yyCompareVal(___sw5274___,2,g_GMLMathEpsilon, false)==0) {
+___swc5275___ = 2;
 }
-else if (yyCompareVal(___sw5270___,3,g_GMLMathEpsilon, false)==0) {
-___swc5271___ = 3;
+else if (yyCompareVal(___sw5274___,3,g_GMLMathEpsilon, false)==0) {
+___swc5275___ = 3;
 }
-switch( ___swc5271___ ) {
+switch( ___swc5275___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019DE);
 break;
@@ -1931661,24 +1931986,24 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_SMB2_mushroom_Create_0( _inst, _other )
 {
-var ___sw5274___ = global.gmlapariencia; 
-var ___swc5275___ = -1;
-if (yyCompareVal(___sw5274___,0,g_GMLMathEpsilon, false)==0) {
-___swc5275___ = 0;
+var ___sw5278___ = global.gmlapariencia; 
+var ___swc5279___ = -1;
+if (yyCompareVal(___sw5278___,0,g_GMLMathEpsilon, false)==0) {
+___swc5279___ = 0;
 }
-else if (yyCompareVal(___sw5274___,1,g_GMLMathEpsilon, false)==0) {
-___swc5275___ = 1;
+else if (yyCompareVal(___sw5278___,1,g_GMLMathEpsilon, false)==0) {
+___swc5279___ = 1;
 }
-else if (yyCompareVal(___sw5274___,2,g_GMLMathEpsilon, false)==0) {
-___swc5275___ = 2;
+else if (yyCompareVal(___sw5278___,2,g_GMLMathEpsilon, false)==0) {
+___swc5279___ = 2;
 }
-else if (yyCompareVal(___sw5274___,3,g_GMLMathEpsilon, false)==0) {
-___swc5275___ = 3;
+else if (yyCompareVal(___sw5278___,3,g_GMLMathEpsilon, false)==0) {
+___swc5279___ = 3;
 }
-else if (yyCompareVal(___sw5274___,4,g_GMLMathEpsilon, false)==0) {
-___swc5275___ = 4;
+else if (yyCompareVal(___sw5278___,4,g_GMLMathEpsilon, false)==0) {
+___swc5279___ = 4;
 }
-switch( ___swc5275___ ) {
+switch( ___swc5279___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019DE);
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
@@ -1933437,18 +1933762,18 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_SMB3_bowser_Other_7( _inst, _other )
 {
-var ___sw5278___ = _inst.sprite_index; 
-var ___swc5279___ = -1;
-if (yyCompareVal(___sw5278___,YYASSET_REF(0x01001A6D),g_GMLMathEpsilon, false)==0) {
-___swc5279___ = 0;
+var ___sw5282___ = _inst.sprite_index; 
+var ___swc5283___ = -1;
+if (yyCompareVal(___sw5282___,YYASSET_REF(0x01001A6D),g_GMLMathEpsilon, false)==0) {
+___swc5283___ = 0;
 }
-else if (yyCompareVal(___sw5278___,YYASSET_REF(0x01001A71),g_GMLMathEpsilon, false)==0) {
-___swc5279___ = 1;
+else if (yyCompareVal(___sw5282___,YYASSET_REF(0x01001A71),g_GMLMathEpsilon, false)==0) {
+___swc5283___ = 1;
 }
-else if (yyCompareVal(___sw5278___,YYASSET_REF(0x01001A6F),g_GMLMathEpsilon, false)==0) {
-___swc5279___ = 2;
+else if (yyCompareVal(___sw5282___,YYASSET_REF(0x01001A6F),g_GMLMathEpsilon, false)==0) {
+___swc5283___ = 2;
 }
-switch( ___swc5279___ ) {
+switch( ___swc5283___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001A73);
 _inst.alarm = __yy_gml_array_check( _inst.alarm, 1584050178 );
@@ -1933926,24 +1934251,24 @@ for( var __yy__v12864 in __yy__v12863 ) {
  if (!__yy__v12863.hasOwnProperty(__yy__v12864)) continue;
  var __yy__v12865 = __yy__v12863[__yy__v12864];
 {
-var ___sw5284___ = _inst.gmldisup_cont; 
-var ___swc5285___ = -1;
-if (yyCompareVal(___sw5284___,0,g_GMLMathEpsilon, false)==0) {
-___swc5285___ = 0;
+var ___sw5288___ = _inst.gmldisup_cont; 
+var ___swc5289___ = -1;
+if (yyCompareVal(___sw5288___,0,g_GMLMathEpsilon, false)==0) {
+___swc5289___ = 0;
 }
-else if (yyCompareVal(___sw5284___,1,g_GMLMathEpsilon, false)==0) {
-___swc5285___ = 1;
+else if (yyCompareVal(___sw5288___,1,g_GMLMathEpsilon, false)==0) {
+___swc5289___ = 1;
 }
-else if (yyCompareVal(___sw5284___,2,g_GMLMathEpsilon, false)==0) {
-___swc5285___ = 2;
+else if (yyCompareVal(___sw5288___,2,g_GMLMathEpsilon, false)==0) {
+___swc5289___ = 2;
 }
-else if (yyCompareVal(___sw5284___,3,g_GMLMathEpsilon, false)==0) {
-___swc5285___ = 3;
+else if (yyCompareVal(___sw5288___,3,g_GMLMathEpsilon, false)==0) {
+___swc5289___ = 3;
 }
-else if (yyCompareVal(___sw5284___,4,g_GMLMathEpsilon, false)==0) {
-___swc5285___ = 4;
+else if (yyCompareVal(___sw5288___,4,g_GMLMathEpsilon, false)==0) {
+___swc5289___ = 4;
 }
-switch( ___swc5285___ ) {
+switch( ___swc5289___ ) {
 case 0: {
 __yy__v12865.hspeed=yyftime(0.8,__yy_gml_errCheck(_inst.gmldirect));
 break;
@@ -1933982,24 +1934307,24 @@ for( var __yy__v12867 in __yy__v12866 ) {
  if (!__yy__v12866.hasOwnProperty(__yy__v12867)) continue;
  var __yy__v12868 = __yy__v12866[__yy__v12867];
 {
-var ___sw5286___ = _inst.gmldisup_cont; 
-var ___swc5287___ = -1;
-if (yyCompareVal(___sw5286___,0,g_GMLMathEpsilon, false)==0) {
-___swc5287___ = 0;
+var ___sw5290___ = _inst.gmldisup_cont; 
+var ___swc5291___ = -1;
+if (yyCompareVal(___sw5290___,0,g_GMLMathEpsilon, false)==0) {
+___swc5291___ = 0;
 }
-else if (yyCompareVal(___sw5286___,1,g_GMLMathEpsilon, false)==0) {
-___swc5287___ = 1;
+else if (yyCompareVal(___sw5290___,1,g_GMLMathEpsilon, false)==0) {
+___swc5291___ = 1;
 }
-else if (yyCompareVal(___sw5286___,2,g_GMLMathEpsilon, false)==0) {
-___swc5287___ = 2;
+else if (yyCompareVal(___sw5290___,2,g_GMLMathEpsilon, false)==0) {
+___swc5291___ = 2;
 }
-else if (yyCompareVal(___sw5286___,3,g_GMLMathEpsilon, false)==0) {
-___swc5287___ = 3;
+else if (yyCompareVal(___sw5290___,3,g_GMLMathEpsilon, false)==0) {
+___swc5291___ = 3;
 }
-else if (yyCompareVal(___sw5286___,4,g_GMLMathEpsilon, false)==0) {
-___swc5287___ = 4;
+else if (yyCompareVal(___sw5290___,4,g_GMLMathEpsilon, false)==0) {
+___swc5291___ = 4;
 }
-switch( ___swc5287___ ) {
+switch( ___swc5291___ ) {
 case 0: {
 __yy__v12868.hspeed=yyftime(0.8,__yy_gml_errCheck(_inst.gmldirect));
 __yy__v12868.gmlid_cont=1;
@@ -1935245,21 +1935570,21 @@ if ( yyfgreater(_inst.gmlcooldown,0)) {draw_sprite_ext( _inst , _inst.sprite_ind
 function gml_Object_obj_snow_ball_b_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-var ___sw5290___ = global.gmlapariencia; 
-var ___swc5291___ = -1;
-if (yyCompareVal(___sw5290___,0,g_GMLMathEpsilon, false)==0) {
-___swc5291___ = 0;
+var ___sw5294___ = global.gmlapariencia; 
+var ___swc5295___ = -1;
+if (yyCompareVal(___sw5294___,0,g_GMLMathEpsilon, false)==0) {
+___swc5295___ = 0;
 }
-else if (yyCompareVal(___sw5290___,1,g_GMLMathEpsilon, false)==0) {
-___swc5291___ = 1;
+else if (yyCompareVal(___sw5294___,1,g_GMLMathEpsilon, false)==0) {
+___swc5295___ = 1;
 }
-else if (yyCompareVal(___sw5290___,2,g_GMLMathEpsilon, false)==0) {
-___swc5291___ = 2;
+else if (yyCompareVal(___sw5294___,2,g_GMLMathEpsilon, false)==0) {
+___swc5295___ = 2;
 }
-else if (yyCompareVal(___sw5290___,3,g_GMLMathEpsilon, false)==0) {
-___swc5291___ = 3;
+else if (yyCompareVal(___sw5294___,3,g_GMLMathEpsilon, false)==0) {
+___swc5295___ = 3;
 }
-switch( ___swc5291___ ) {
+switch( ___swc5295___ ) {
 case 0: {
 _inst.gmlimagen=YYASSET_REF(0x010018AA);
 _inst.sprite_index=YYASSET_REF(0x010018AA);
@@ -1935478,15 +1935803,15 @@ for( var __yy__v12929 in __yy__v12928 ) {
  if (!__yy__v12928.hasOwnProperty(__yy__v12929)) continue;
  var __yy__v12930 = __yy__v12928[__yy__v12929];
 {
-var ___sw5294___ = global.gmlapariencia; 
-var ___swc5295___ = -1;
-if (yyCompareVal(___sw5294___,3,g_GMLMathEpsilon, false)==0) {
-___swc5295___ = 0;
+var ___sw5298___ = global.gmlapariencia; 
+var ___swc5299___ = -1;
+if (yyCompareVal(___sw5298___,3,g_GMLMathEpsilon, false)==0) {
+___swc5299___ = 0;
 }
-else if (yyCompareVal(___sw5294___,2,g_GMLMathEpsilon, false)==0) {
-___swc5295___ = 1;
+else if (yyCompareVal(___sw5298___,2,g_GMLMathEpsilon, false)==0) {
+___swc5299___ = 1;
 }
-switch( ___swc5295___ ) {
+switch( ___swc5299___ ) {
 case 0: {
 __yy__v12930.sprite_index=YYASSET_REF(0x01001216);
 break;
@@ -1935568,21 +1935893,21 @@ if ( yyfequal(_inst.gmlparacaidas,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x01
 // 
 function gml_Object_obj_snow_ball_held_Create_0( _inst, _other )
 {
-var ___sw5298___ = global.gmlapariencia; 
-var ___swc5299___ = -1;
-if (yyCompareVal(___sw5298___,0,g_GMLMathEpsilon, false)==0) {
-___swc5299___ = 0;
+var ___sw5302___ = global.gmlapariencia; 
+var ___swc5303___ = -1;
+if (yyCompareVal(___sw5302___,0,g_GMLMathEpsilon, false)==0) {
+___swc5303___ = 0;
 }
-else if (yyCompareVal(___sw5298___,1,g_GMLMathEpsilon, false)==0) {
-___swc5299___ = 1;
+else if (yyCompareVal(___sw5302___,1,g_GMLMathEpsilon, false)==0) {
+___swc5303___ = 1;
 }
-else if (yyCompareVal(___sw5298___,2,g_GMLMathEpsilon, false)==0) {
-___swc5299___ = 2;
+else if (yyCompareVal(___sw5302___,2,g_GMLMathEpsilon, false)==0) {
+___swc5303___ = 2;
 }
-else if (yyCompareVal(___sw5298___,3,g_GMLMathEpsilon, false)==0) {
-___swc5299___ = 3;
+else if (yyCompareVal(___sw5302___,3,g_GMLMathEpsilon, false)==0) {
+___swc5303___ = 3;
 }
-switch( ___swc5299___ ) {
+switch( ___swc5303___ ) {
 case 0: {
 _inst.gmlimagen=YYASSET_REF(0x010018AC);
 break;
@@ -1936371,15 +1936696,15 @@ for( var __yy__v12980 in __yy__v12979 ) {
  if (!__yy__v12979.hasOwnProperty(__yy__v12980)) continue;
  var __yy__v12981 = __yy__v12979[__yy__v12980];
 {
-var ___sw5302___ = global.gmlapariencia; 
-var ___swc5303___ = -1;
-if (yyCompareVal(___sw5302___,3,g_GMLMathEpsilon, false)==0) {
-___swc5303___ = 0;
+var ___sw5306___ = global.gmlapariencia; 
+var ___swc5307___ = -1;
+if (yyCompareVal(___sw5306___,3,g_GMLMathEpsilon, false)==0) {
+___swc5307___ = 0;
 }
-else if (yyCompareVal(___sw5302___,2,g_GMLMathEpsilon, false)==0) {
-___swc5303___ = 1;
+else if (yyCompareVal(___sw5306___,2,g_GMLMathEpsilon, false)==0) {
+___swc5307___ = 1;
 }
-switch( ___swc5303___ ) {
+switch( ___swc5307___ ) {
 case 0: {
 __yy__v12981.sprite_index=YYASSET_REF(0x01001216);
 break;
@@ -1936454,21 +1936779,21 @@ draw_sprite_ext( _inst , _inst.gmlimagen, 2, round( _inst.x ), yyfplus(__yy_gml_
 function gml_Object_obj_snow_ball_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-var ___sw5306___ = global.gmlapariencia; 
-var ___swc5307___ = -1;
-if (yyCompareVal(___sw5306___,0,g_GMLMathEpsilon, false)==0) {
-___swc5307___ = 0;
+var ___sw5310___ = global.gmlapariencia; 
+var ___swc5311___ = -1;
+if (yyCompareVal(___sw5310___,0,g_GMLMathEpsilon, false)==0) {
+___swc5311___ = 0;
 }
-else if (yyCompareVal(___sw5306___,1,g_GMLMathEpsilon, false)==0) {
-___swc5307___ = 1;
+else if (yyCompareVal(___sw5310___,1,g_GMLMathEpsilon, false)==0) {
+___swc5311___ = 1;
 }
-else if (yyCompareVal(___sw5306___,2,g_GMLMathEpsilon, false)==0) {
-___swc5307___ = 2;
+else if (yyCompareVal(___sw5310___,2,g_GMLMathEpsilon, false)==0) {
+___swc5311___ = 2;
 }
-else if (yyCompareVal(___sw5306___,3,g_GMLMathEpsilon, false)==0) {
-___swc5307___ = 3;
+else if (yyCompareVal(___sw5310___,3,g_GMLMathEpsilon, false)==0) {
+___swc5311___ = 3;
 }
-switch( ___swc5307___ ) {
+switch( ___swc5311___ ) {
 case 0: {
 _inst.gmlimagen=YYASSET_REF(0x010018AC);
 _inst.sprite_index=YYASSET_REF(0x010018A3);
@@ -1937277,15 +1937602,15 @@ for( var __yy__v13034 in __yy__v13033 ) {
  if (!__yy__v13033.hasOwnProperty(__yy__v13034)) continue;
  var __yy__v13035 = __yy__v13033[__yy__v13034];
 {
-var ___sw5310___ = global.gmlapariencia; 
-var ___swc5311___ = -1;
-if (yyCompareVal(___sw5310___,3,g_GMLMathEpsilon, false)==0) {
-___swc5311___ = 0;
+var ___sw5314___ = global.gmlapariencia; 
+var ___swc5315___ = -1;
+if (yyCompareVal(___sw5314___,3,g_GMLMathEpsilon, false)==0) {
+___swc5315___ = 0;
 }
-else if (yyCompareVal(___sw5310___,2,g_GMLMathEpsilon, false)==0) {
-___swc5311___ = 1;
+else if (yyCompareVal(___sw5314___,2,g_GMLMathEpsilon, false)==0) {
+___swc5315___ = 1;
 }
-switch( ___swc5311___ ) {
+switch( ___swc5315___ ) {
 case 0: {
 __yy__v13035.sprite_index=YYASSET_REF(0x01001216);
 break;
@@ -1937353,21 +1937678,21 @@ if ( yyfequal(_inst.gmlparacaidas,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x01
 // 
 function gml_Object_obj_snowball_bro_Create_0( _inst, _other )
 {
-var ___sw5314___ = global.gmlapariencia; 
-var ___swc5315___ = -1;
-if (yyCompareVal(___sw5314___,0,g_GMLMathEpsilon, false)==0) {
-___swc5315___ = 0;
+var ___sw5318___ = global.gmlapariencia; 
+var ___swc5319___ = -1;
+if (yyCompareVal(___sw5318___,0,g_GMLMathEpsilon, false)==0) {
+___swc5319___ = 0;
 }
-else if (yyCompareVal(___sw5314___,1,g_GMLMathEpsilon, false)==0) {
-___swc5315___ = 1;
+else if (yyCompareVal(___sw5318___,1,g_GMLMathEpsilon, false)==0) {
+___swc5319___ = 1;
 }
-else if (yyCompareVal(___sw5314___,2,g_GMLMathEpsilon, false)==0) {
-___swc5315___ = 2;
+else if (yyCompareVal(___sw5318___,2,g_GMLMathEpsilon, false)==0) {
+___swc5319___ = 2;
 }
-else if (yyCompareVal(___sw5314___,3,g_GMLMathEpsilon, false)==0) {
-___swc5315___ = 3;
+else if (yyCompareVal(___sw5318___,3,g_GMLMathEpsilon, false)==0) {
+___swc5319___ = 3;
 }
-switch( ___swc5315___ ) {
+switch( ___swc5319___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018A5);
 break;
@@ -1938158,57 +1938483,57 @@ __yy__v13089.alarm[__yy_gml_array_check_index_set(5)]=600;
 ;
 }
 ;};};};};};
-var ___sw5318___ = _other.object_index; 
-var ___swc5319___ = -1;
-if (yyCompareVal(___sw5318___,YYASSET_REF(0x000001C4),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 0;
+var ___sw5322___ = _other.object_index; 
+var ___swc5323___ = -1;
+if (yyCompareVal(___sw5322___,YYASSET_REF(0x000001C4),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 0;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x000001C2),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 1;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x000001C2),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 1;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x0000012A),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 2;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x0000012A),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 2;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x000001B8),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 3;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x000001B8),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 3;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000260),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 4;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000260),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 4;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000262),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 5;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000262),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 5;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x0000019B),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 6;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x0000019B),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 6;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000158),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 7;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000158),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 7;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x000001A7),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 8;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x000001A7),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 8;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000069),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 9;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000069),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 9;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x000000D6),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 10;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x000000D6),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 10;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000209),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 11;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000209),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 11;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000298),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 12;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000298),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 12;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x000001EB),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 13;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x000001EB),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 13;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000094),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 14;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000094),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 14;
 }
-else if (yyCompareVal(___sw5318___,YYASSET_REF(0x00000095),g_GMLMathEpsilon, false)==0) {
-___swc5319___ = 15;
+else if (yyCompareVal(___sw5322___,YYASSET_REF(0x00000095),g_GMLMathEpsilon, false)==0) {
+___swc5323___ = 15;
 }
-switch( ___swc5319___ ) {
+switch( ___swc5323___ ) {
 case 0: {
 yyInst(_inst,_other,gmlfrozen).sprite_index=YYASSET_REF(0x010005D5);
 break;
@@ -1938571,21 +1938896,21 @@ _inst.gmlsnow_sys=part_system_create(  );
 _inst.gmlind=1;
 _inst.gmldirect=255;
 _inst.gmlsnow=part_type_create(  );
-var ___sw5322___ = global.gmlapariencia; 
-var ___swc5323___ = -1;
-if (yyCompareVal(___sw5322___,0,g_GMLMathEpsilon, false)==0) {
-___swc5323___ = 0;
+var ___sw5326___ = global.gmlapariencia; 
+var ___swc5327___ = -1;
+if (yyCompareVal(___sw5326___,0,g_GMLMathEpsilon, false)==0) {
+___swc5327___ = 0;
 }
-else if (yyCompareVal(___sw5322___,1,g_GMLMathEpsilon, false)==0) {
-___swc5323___ = 1;
+else if (yyCompareVal(___sw5326___,1,g_GMLMathEpsilon, false)==0) {
+___swc5327___ = 1;
 }
-else if (yyCompareVal(___sw5322___,2,g_GMLMathEpsilon, false)==0) {
-___swc5323___ = 2;
+else if (yyCompareVal(___sw5326___,2,g_GMLMathEpsilon, false)==0) {
+___swc5327___ = 2;
 }
-else if (yyCompareVal(___sw5322___,3,g_GMLMathEpsilon, false)==0) {
-___swc5323___ = 3;
+else if (yyCompareVal(___sw5326___,3,g_GMLMathEpsilon, false)==0) {
+___swc5327___ = 3;
 }
-switch( ___swc5323___ ) {
+switch( ___swc5327___ ) {
 case 0: {
 if ( yyfequal(global.gmlmodo_noche,1)) {{
 _inst.gmlsprite=YYASSET_REF(0x01001F97);
@@ -1938735,21 +1939060,21 @@ if ( (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) && (yyGetBool(gmlco
 // 
 function gml_Object_obj_soplete_global_Create_0( _inst, _other )
 {
-var ___sw5326___ = global.gmlapariencia; 
-var ___swc5327___ = -1;
-if (yyCompareVal(___sw5326___,0,g_GMLMathEpsilon, false)==0) {
-___swc5327___ = 0;
+var ___sw5330___ = global.gmlapariencia; 
+var ___swc5331___ = -1;
+if (yyCompareVal(___sw5330___,0,g_GMLMathEpsilon, false)==0) {
+___swc5331___ = 0;
 }
-else if (yyCompareVal(___sw5326___,1,g_GMLMathEpsilon, false)==0) {
-___swc5327___ = 1;
+else if (yyCompareVal(___sw5330___,1,g_GMLMathEpsilon, false)==0) {
+___swc5331___ = 1;
 }
-else if (yyCompareVal(___sw5326___,2,g_GMLMathEpsilon, false)==0) {
-___swc5327___ = 2;
+else if (yyCompareVal(___sw5330___,2,g_GMLMathEpsilon, false)==0) {
+___swc5331___ = 2;
 }
-else if (yyCompareVal(___sw5326___,3,g_GMLMathEpsilon, false)==0) {
-___swc5327___ = 3;
+else if (yyCompareVal(___sw5330___,3,g_GMLMathEpsilon, false)==0) {
+___swc5331___ = 3;
 }
-switch( ___swc5327___ ) {
+switch( ___swc5331___ ) {
 case 0: {
 _inst.gmlsoplete = __yy_gml_array_check( _inst.gmlsoplete, 3099340305 );
 _inst.gmlsoplete[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x010018A6);
@@ -1938956,21 +1939281,21 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=120;
 // 
 function gml_Object_obj_soplete_invert_global_Create_0( _inst, _other )
 {
-var ___sw5330___ = global.gmlapariencia; 
-var ___swc5331___ = -1;
-if (yyCompareVal(___sw5330___,0,g_GMLMathEpsilon, false)==0) {
-___swc5331___ = 0;
+var ___sw5334___ = global.gmlapariencia; 
+var ___swc5335___ = -1;
+if (yyCompareVal(___sw5334___,0,g_GMLMathEpsilon, false)==0) {
+___swc5335___ = 0;
 }
-else if (yyCompareVal(___sw5330___,1,g_GMLMathEpsilon, false)==0) {
-___swc5331___ = 1;
+else if (yyCompareVal(___sw5334___,1,g_GMLMathEpsilon, false)==0) {
+___swc5335___ = 1;
 }
-else if (yyCompareVal(___sw5330___,2,g_GMLMathEpsilon, false)==0) {
-___swc5331___ = 2;
+else if (yyCompareVal(___sw5334___,2,g_GMLMathEpsilon, false)==0) {
+___swc5335___ = 2;
 }
-else if (yyCompareVal(___sw5330___,3,g_GMLMathEpsilon, false)==0) {
-___swc5331___ = 3;
+else if (yyCompareVal(___sw5334___,3,g_GMLMathEpsilon, false)==0) {
+___swc5335___ = 3;
 }
-switch( ___swc5331___ ) {
+switch( ___swc5335___ ) {
 case 0: {
 _inst.gmlsoplete = __yy_gml_array_check( _inst.gmlsoplete, 3099340305 );
 _inst.gmlsoplete[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x010018A6);
@@ -1939160,21 +1939485,21 @@ _inst.alarm[__yy_gml_array_check_index_set(1)]=120;
 // 
 function gml_Object_obj_soplete_invert_Create_0( _inst, _other )
 {
-var ___sw5334___ = global.gmlapariencia; 
-var ___swc5335___ = -1;
-if (yyCompareVal(___sw5334___,0,g_GMLMathEpsilon, false)==0) {
-___swc5335___ = 0;
+var ___sw5338___ = global.gmlapariencia; 
+var ___swc5339___ = -1;
+if (yyCompareVal(___sw5338___,0,g_GMLMathEpsilon, false)==0) {
+___swc5339___ = 0;
 }
-else if (yyCompareVal(___sw5334___,1,g_GMLMathEpsilon, false)==0) {
-___swc5335___ = 1;
+else if (yyCompareVal(___sw5338___,1,g_GMLMathEpsilon, false)==0) {
+___swc5339___ = 1;
 }
-else if (yyCompareVal(___sw5334___,2,g_GMLMathEpsilon, false)==0) {
-___swc5335___ = 2;
+else if (yyCompareVal(___sw5338___,2,g_GMLMathEpsilon, false)==0) {
+___swc5339___ = 2;
 }
-else if (yyCompareVal(___sw5334___,3,g_GMLMathEpsilon, false)==0) {
-___swc5335___ = 3;
+else if (yyCompareVal(___sw5338___,3,g_GMLMathEpsilon, false)==0) {
+___swc5339___ = 3;
 }
-switch( ___swc5335___ ) {
+switch( ___swc5339___ ) {
 case 0: {
 _inst.gmlsoplete = __yy_gml_array_check( _inst.gmlsoplete, 3099340305 );
 _inst.gmlsoplete[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x010018A6);
@@ -1939268,15 +1939593,15 @@ _inst.gmlsprout=global.gmlsoplete;
 // 
 function gml_Object_obj_soplete_res_Step_2( _inst, _other )
 {
-var ___sw5338___ = _inst.gmlsprout; 
-var ___swc5339___ = -1;
-if (yyCompareVal(___sw5338___,0,g_GMLMathEpsilon, false)==0) {
-___swc5339___ = 0;
+var ___sw5342___ = _inst.gmlsprout; 
+var ___swc5343___ = -1;
+if (yyCompareVal(___sw5342___,0,g_GMLMathEpsilon, false)==0) {
+___swc5343___ = 0;
 }
-else if (yyCompareVal(___sw5338___,1,g_GMLMathEpsilon, false)==0) {
-___swc5339___ = 1;
+else if (yyCompareVal(___sw5342___,1,g_GMLMathEpsilon, false)==0) {
+___swc5343___ = 1;
 }
-switch( ___swc5339___ ) {
+switch( ___swc5343___ ) {
 case 0: {
 _inst.gmlsprite=YYASSET_REF(0x01001FA6);
 break;
@@ -1939367,21 +1939692,21 @@ if ( (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_i
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000029), 0, false );
 if ( yyfequal(_inst.gmldirect_t,3)) {_inst.gmldirect_t=0;}
  else {_inst.gmldirect_t = (_inst.gmldirect_t instanceof Long ? _inst.gmldirect_t.add(1) : ++_inst.gmldirect_t);};
-var ___sw5342___ = _inst.gmldirect_t; 
-var ___swc5343___ = -1;
-if (yyCompareVal(___sw5342___,0,g_GMLMathEpsilon, false)==0) {
-___swc5343___ = 0;
+var ___sw5346___ = _inst.gmldirect_t; 
+var ___swc5347___ = -1;
+if (yyCompareVal(___sw5346___,0,g_GMLMathEpsilon, false)==0) {
+___swc5347___ = 0;
 }
-else if (yyCompareVal(___sw5342___,1,g_GMLMathEpsilon, false)==0) {
-___swc5343___ = 1;
+else if (yyCompareVal(___sw5346___,1,g_GMLMathEpsilon, false)==0) {
+___swc5347___ = 1;
 }
-else if (yyCompareVal(___sw5342___,2,g_GMLMathEpsilon, false)==0) {
-___swc5343___ = 2;
+else if (yyCompareVal(___sw5346___,2,g_GMLMathEpsilon, false)==0) {
+___swc5347___ = 2;
 }
-else if (yyCompareVal(___sw5342___,3,g_GMLMathEpsilon, false)==0) {
-___swc5343___ = 3;
+else if (yyCompareVal(___sw5346___,3,g_GMLMathEpsilon, false)==0) {
+___swc5347___ = 3;
 }
-switch( ___swc5343___ ) {
+switch( ___swc5347___ ) {
 case 0: {
 _inst.gmlrotacion=0;
 break;
@@ -1939629,21 +1939954,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_soplete_Create_0( _inst, _other )
 {
-var ___sw5346___ = global.gmlapariencia; 
-var ___swc5347___ = -1;
-if (yyCompareVal(___sw5346___,0,g_GMLMathEpsilon, false)==0) {
-___swc5347___ = 0;
+var ___sw5350___ = global.gmlapariencia; 
+var ___swc5351___ = -1;
+if (yyCompareVal(___sw5350___,0,g_GMLMathEpsilon, false)==0) {
+___swc5351___ = 0;
 }
-else if (yyCompareVal(___sw5346___,1,g_GMLMathEpsilon, false)==0) {
-___swc5347___ = 1;
+else if (yyCompareVal(___sw5350___,1,g_GMLMathEpsilon, false)==0) {
+___swc5351___ = 1;
 }
-else if (yyCompareVal(___sw5346___,2,g_GMLMathEpsilon, false)==0) {
-___swc5347___ = 2;
+else if (yyCompareVal(___sw5350___,2,g_GMLMathEpsilon, false)==0) {
+___swc5351___ = 2;
 }
-else if (yyCompareVal(___sw5346___,3,g_GMLMathEpsilon, false)==0) {
-___swc5347___ = 3;
+else if (yyCompareVal(___sw5350___,3,g_GMLMathEpsilon, false)==0) {
+___swc5351___ = 3;
 }
-switch( ___swc5347___ ) {
+switch( ___swc5351___ ) {
 case 0: {
 _inst.gmlsoplete = __yy_gml_array_check( _inst.gmlsoplete, 3099340305 );
 _inst.gmlsoplete[__yy_gml_array_check_index_set(0)]=YYASSET_REF(0x010018A6);
@@ -1939725,21 +1940050,21 @@ instance_destroy( __yy__v13128  );}
 // 
 function gml_Object_obj_soplete_Alarm_0( _inst, _other )
 {
-var ___sw5350___ = _inst.gmldirect_t; 
-var ___swc5351___ = -1;
-if (yyCompareVal(___sw5350___,0,g_GMLMathEpsilon, false)==0) {
-___swc5351___ = 0;
+var ___sw5354___ = _inst.gmldirect_t; 
+var ___swc5355___ = -1;
+if (yyCompareVal(___sw5354___,0,g_GMLMathEpsilon, false)==0) {
+___swc5355___ = 0;
 }
-else if (yyCompareVal(___sw5350___,1,g_GMLMathEpsilon, false)==0) {
-___swc5351___ = 1;
+else if (yyCompareVal(___sw5354___,1,g_GMLMathEpsilon, false)==0) {
+___swc5355___ = 1;
 }
-else if (yyCompareVal(___sw5350___,2,g_GMLMathEpsilon, false)==0) {
-___swc5351___ = 2;
+else if (yyCompareVal(___sw5354___,2,g_GMLMathEpsilon, false)==0) {
+___swc5355___ = 2;
 }
-else if (yyCompareVal(___sw5350___,3,g_GMLMathEpsilon, false)==0) {
-___swc5351___ = 3;
+else if (yyCompareVal(___sw5354___,3,g_GMLMathEpsilon, false)==0) {
+___swc5355___ = 3;
 }
-switch( ___swc5351___ ) {
+switch( ___swc5355___ ) {
 case 0: {
 _inst.mask_index=YYASSET_REF(0x01001FA5);
 break;
@@ -1939906,18 +1940231,18 @@ draw_sprite_ext( _inst , YYASSET_REF(0x01001F9E), global.gmlapariencia, _inst.x,
 // shrink_rate = 0.025 }
 function gml_Object_obj_sparkles_blend_Create_0( _inst, _other )
 {
-var ___sw5354___ = global.gmlapariencia; 
-var ___swc5355___ = -1;
-if (yyCompareVal(___sw5354___,0,g_GMLMathEpsilon, false)==0) {
-___swc5355___ = 0;
+var ___sw5358___ = global.gmlapariencia; 
+var ___swc5359___ = -1;
+if (yyCompareVal(___sw5358___,0,g_GMLMathEpsilon, false)==0) {
+___swc5359___ = 0;
 }
-else if (yyCompareVal(___sw5354___,1,g_GMLMathEpsilon, false)==0) {
-___swc5355___ = 1;
+else if (yyCompareVal(___sw5358___,1,g_GMLMathEpsilon, false)==0) {
+___swc5359___ = 1;
 }
-else if (yyCompareVal(___sw5354___,3,g_GMLMathEpsilon, false)==0) {
-___swc5355___ = 2;
+else if (yyCompareVal(___sw5358___,3,g_GMLMathEpsilon, false)==0) {
+___swc5359___ = 2;
 }
-switch( ___swc5355___ ) {
+switch( ___swc5359___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001DF2);
 break;
@@ -1940004,18 +1940329,18 @@ draw_sprite_ext( _inst , _inst.sprite_index, (-1), _inst.x, _inst.y, _inst.gmlsc
 // 
 function gml_Object_obj_sparkles_coin_Create_0( _inst, _other )
 {
-var ___sw5358___ = global.gmlapariencia; 
-var ___swc5359___ = -1;
-if (yyCompareVal(___sw5358___,0,g_GMLMathEpsilon, false)==0) {
-___swc5359___ = 0;
+var ___sw5362___ = global.gmlapariencia; 
+var ___swc5363___ = -1;
+if (yyCompareVal(___sw5362___,0,g_GMLMathEpsilon, false)==0) {
+___swc5363___ = 0;
 }
-else if (yyCompareVal(___sw5358___,1,g_GMLMathEpsilon, false)==0) {
-___swc5359___ = 1;
+else if (yyCompareVal(___sw5362___,1,g_GMLMathEpsilon, false)==0) {
+___swc5363___ = 1;
 }
-else if (yyCompareVal(___sw5358___,3,g_GMLMathEpsilon, false)==0) {
-___swc5359___ = 2;
+else if (yyCompareVal(___sw5362___,3,g_GMLMathEpsilon, false)==0) {
+___swc5363___ = 2;
 }
-switch( ___swc5359___ ) {
+switch( ___swc5363___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001DF2);
 break;
@@ -1940147,21 +1940472,21 @@ function gml_Object_obj_spike_ball_b_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
 if ( yyfequal(global.gmlbg_level,"snow")) {{
-var ___sw5366___ = global.gmlapariencia; 
-var ___swc5367___ = -1;
-if (yyCompareVal(___sw5366___,0,g_GMLMathEpsilon, false)==0) {
-___swc5367___ = 0;
+var ___sw5370___ = global.gmlapariencia; 
+var ___swc5371___ = -1;
+if (yyCompareVal(___sw5370___,0,g_GMLMathEpsilon, false)==0) {
+___swc5371___ = 0;
 }
-else if (yyCompareVal(___sw5366___,1,g_GMLMathEpsilon, false)==0) {
-___swc5367___ = 1;
+else if (yyCompareVal(___sw5370___,1,g_GMLMathEpsilon, false)==0) {
+___swc5371___ = 1;
 }
-else if (yyCompareVal(___sw5366___,2,g_GMLMathEpsilon, false)==0) {
-___swc5367___ = 2;
+else if (yyCompareVal(___sw5370___,2,g_GMLMathEpsilon, false)==0) {
+___swc5371___ = 2;
 }
-else if (yyCompareVal(___sw5366___,3,g_GMLMathEpsilon, false)==0) {
-___swc5367___ = 3;
+else if (yyCompareVal(___sw5370___,3,g_GMLMathEpsilon, false)==0) {
+___swc5371___ = 3;
 }
-switch( ___swc5367___ ) {
+switch( ___swc5371___ ) {
 case 0: {
 _inst.SetImageIndexGML( 6 );
 break;
@@ -1940183,21 +1940508,21 @@ break;
 }
 ;}
  else {if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {{
-var ___sw5368___ = global.gmlapariencia; 
-var ___swc5369___ = -1;
-if (yyCompareVal(___sw5368___,0,g_GMLMathEpsilon, false)==0) {
-___swc5369___ = 0;
+var ___sw5372___ = global.gmlapariencia; 
+var ___swc5373___ = -1;
+if (yyCompareVal(___sw5372___,0,g_GMLMathEpsilon, false)==0) {
+___swc5373___ = 0;
 }
-else if (yyCompareVal(___sw5368___,1,g_GMLMathEpsilon, false)==0) {
-___swc5369___ = 1;
+else if (yyCompareVal(___sw5372___,1,g_GMLMathEpsilon, false)==0) {
+___swc5373___ = 1;
 }
-else if (yyCompareVal(___sw5368___,2,g_GMLMathEpsilon, false)==0) {
-___swc5369___ = 2;
+else if (yyCompareVal(___sw5372___,2,g_GMLMathEpsilon, false)==0) {
+___swc5373___ = 2;
 }
-else if (yyCompareVal(___sw5368___,3,g_GMLMathEpsilon, false)==0) {
-___swc5369___ = 3;
+else if (yyCompareVal(___sw5372___,3,g_GMLMathEpsilon, false)==0) {
+___swc5373___ = 3;
 }
-switch( ___swc5369___ ) {
+switch( ___swc5373___ ) {
 case 0: {
 _inst.SetImageIndexGML( 1 );
 break;
@@ -1940219,21 +1940544,21 @@ break;
 }
 ;}
  else {{
-var ___sw5370___ = global.gmlapariencia; 
-var ___swc5371___ = -1;
-if (yyCompareVal(___sw5370___,0,g_GMLMathEpsilon, false)==0) {
-___swc5371___ = 0;
+var ___sw5374___ = global.gmlapariencia; 
+var ___swc5375___ = -1;
+if (yyCompareVal(___sw5374___,0,g_GMLMathEpsilon, false)==0) {
+___swc5375___ = 0;
 }
-else if (yyCompareVal(___sw5370___,1,g_GMLMathEpsilon, false)==0) {
-___swc5371___ = 1;
+else if (yyCompareVal(___sw5374___,1,g_GMLMathEpsilon, false)==0) {
+___swc5375___ = 1;
 }
-else if (yyCompareVal(___sw5370___,2,g_GMLMathEpsilon, false)==0) {
-___swc5371___ = 2;
+else if (yyCompareVal(___sw5374___,2,g_GMLMathEpsilon, false)==0) {
+___swc5375___ = 2;
 }
-else if (yyCompareVal(___sw5370___,3,g_GMLMathEpsilon, false)==0) {
-___swc5371___ = 3;
+else if (yyCompareVal(___sw5374___,3,g_GMLMathEpsilon, false)==0) {
+___swc5375___ = 3;
 }
-switch( ___swc5371___ ) {
+switch( ___swc5375___ ) {
 case 0: {
 _inst.SetImageIndexGML( 0 );
 break;
@@ -1940396,21 +1940721,21 @@ for( var __yy__v13151 in __yy__v13150 ) {
 {
 __yy__v13152.gmlid_object=_inst.id;
 __yy__v13152.gmlindex_object1=151;
-var ___sw5374___ = global.gmlbg_level; 
-var ___swc5375___ = -1;
-if (yyCompareVal(___sw5374___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5375___ = 0;
+var ___sw5378___ = global.gmlbg_level; 
+var ___swc5379___ = -1;
+if (yyCompareVal(___sw5378___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5379___ = 0;
 }
-else if (yyCompareVal(___sw5374___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5375___ = 1;
+else if (yyCompareVal(___sw5378___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5379___ = 1;
 }
-else if (yyCompareVal(___sw5374___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5375___ = 2;
+else if (yyCompareVal(___sw5378___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5379___ = 2;
 }
-else if (yyCompareVal(___sw5374___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5375___ = 3;
+else if (yyCompareVal(___sw5378___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5379___ = 3;
 }
-switch( ___swc5375___ ) {
+switch( ___swc5379___ ) {
 case 0: {
 __yy__v13152.gmlindex_object2=211;
 break;
@@ -1940487,21 +1940812,21 @@ function gml_Object_obj_spike_ball_b_Create_0( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {_inst.gmlsud_imagen=1;}
  else {_inst.gmlsud_imagen=0;};
-var ___sw5378___ = global.gmlapariencia; 
-var ___swc5379___ = -1;
-if (yyCompareVal(___sw5378___,0,g_GMLMathEpsilon, false)==0) {
-___swc5379___ = 0;
+var ___sw5382___ = global.gmlapariencia; 
+var ___swc5383___ = -1;
+if (yyCompareVal(___sw5382___,0,g_GMLMathEpsilon, false)==0) {
+___swc5383___ = 0;
 }
-else if (yyCompareVal(___sw5378___,1,g_GMLMathEpsilon, false)==0) {
-___swc5379___ = 1;
+else if (yyCompareVal(___sw5382___,1,g_GMLMathEpsilon, false)==0) {
+___swc5383___ = 1;
 }
-else if (yyCompareVal(___sw5378___,2,g_GMLMathEpsilon, false)==0) {
-___swc5379___ = 2;
+else if (yyCompareVal(___sw5382___,2,g_GMLMathEpsilon, false)==0) {
+___swc5383___ = 2;
 }
-else if (yyCompareVal(___sw5378___,3,g_GMLMathEpsilon, false)==0) {
-___swc5379___ = 3;
+else if (yyCompareVal(___sw5382___,3,g_GMLMathEpsilon, false)==0) {
+___swc5383___ = 3;
 }
-switch( ___swc5379___ ) {
+switch( ___swc5383___ ) {
 case 0: {
 _inst.gmlimagen=YYASSET_REF(0x010018AA);
 break;
@@ -1940868,21 +1941193,21 @@ function gml_Object_obj_spike_ball_b_Other_10( _inst, _other )
 {
 gml_Script_snd3dw_stop( _inst , _other , gml_Script_scr_snd_kick( _inst , _other  ) );
 gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
-var ___sw5384___ = global.gmlapariencia; 
-var ___swc5385___ = -1;
-if (yyCompareVal(___sw5384___,0,g_GMLMathEpsilon, false)==0) {
-___swc5385___ = 0;
+var ___sw5388___ = global.gmlapariencia; 
+var ___swc5389___ = -1;
+if (yyCompareVal(___sw5388___,0,g_GMLMathEpsilon, false)==0) {
+___swc5389___ = 0;
 }
-else if (yyCompareVal(___sw5384___,1,g_GMLMathEpsilon, false)==0) {
-___swc5385___ = 1;
+else if (yyCompareVal(___sw5388___,1,g_GMLMathEpsilon, false)==0) {
+___swc5389___ = 1;
 }
-else if (yyCompareVal(___sw5384___,2,g_GMLMathEpsilon, false)==0) {
-___swc5385___ = 2;
+else if (yyCompareVal(___sw5388___,2,g_GMLMathEpsilon, false)==0) {
+___swc5389___ = 2;
 }
-else if (yyCompareVal(___sw5384___,3,g_GMLMathEpsilon, false)==0) {
-___swc5385___ = 3;
+else if (yyCompareVal(___sw5388___,3,g_GMLMathEpsilon, false)==0) {
+___swc5389___ = 3;
 }
-switch( ___swc5385___ ) {
+switch( ___swc5389___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlsud_imagen,1)) {_inst.gmls_part=YYASSET_REF(0x01001DFA);}
  else {_inst.gmls_part=YYASSET_REF(0x01001DFB);};
@@ -1940909,27 +1941234,27 @@ yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).gmlscale=2;
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=_inst.gmls_part;
 yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( choose( 0, 1, 2, 3 ) );
-var ___sw5386___ = _inst.gmli; 
-var ___swc5387___ = -1;
-if (yyCompareVal(___sw5386___,0,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 0;
+var ___sw5390___ = _inst.gmli; 
+var ___swc5391___ = -1;
+if (yyCompareVal(___sw5390___,0,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 0;
 }
-else if (yyCompareVal(___sw5386___,1,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 1;
+else if (yyCompareVal(___sw5390___,1,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 1;
 }
-else if (yyCompareVal(___sw5386___,2,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 2;
+else if (yyCompareVal(___sw5390___,2,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 2;
 }
-else if (yyCompareVal(___sw5386___,3,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 3;
+else if (yyCompareVal(___sw5390___,3,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 3;
 }
-else if (yyCompareVal(___sw5386___,4,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 4;
+else if (yyCompareVal(___sw5390___,4,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 4;
 }
-else if (yyCompareVal(___sw5386___,5,g_GMLMathEpsilon, false)==0) {
-___swc5387___ = 5;
+else if (yyCompareVal(___sw5390___,5,g_GMLMathEpsilon, false)==0) {
+___swc5391___ = 5;
 }
-switch( ___swc5387___ ) {
+switch( ___swc5391___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-2);
 break;
@@ -1941130,21 +1941455,21 @@ for( var __yy__v13203 in __yy__v13202 ) {
 {
 __yy__v13204.gmlid_object=_inst.id;
 __yy__v13204.gmlindex_object1=151;
-var ___sw5390___ = global.gmlbg_level; 
-var ___swc5391___ = -1;
-if (yyCompareVal(___sw5390___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5391___ = 0;
+var ___sw5394___ = global.gmlbg_level; 
+var ___swc5395___ = -1;
+if (yyCompareVal(___sw5394___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5395___ = 0;
 }
-else if (yyCompareVal(___sw5390___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5391___ = 1;
+else if (yyCompareVal(___sw5394___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5395___ = 1;
 }
-else if (yyCompareVal(___sw5390___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5391___ = 2;
+else if (yyCompareVal(___sw5394___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5395___ = 2;
 }
-else if (yyCompareVal(___sw5390___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5391___ = 3;
+else if (yyCompareVal(___sw5394___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5395___ = 3;
 }
-switch( ___swc5391___ ) {
+switch( ___swc5395___ ) {
 case 0: {
 __yy__v13204.gmlindex_object2=211;
 break;
@@ -1941221,21 +1941546,21 @@ function gml_Object_obj_spike_ball_Create_0( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {_inst.gmlsud_imagen=1;}
  else {_inst.gmlsud_imagen=0;};
-var ___sw5394___ = global.gmlapariencia; 
-var ___swc5395___ = -1;
-if (yyCompareVal(___sw5394___,0,g_GMLMathEpsilon, false)==0) {
-___swc5395___ = 0;
+var ___sw5398___ = global.gmlapariencia; 
+var ___swc5399___ = -1;
+if (yyCompareVal(___sw5398___,0,g_GMLMathEpsilon, false)==0) {
+___swc5399___ = 0;
 }
-else if (yyCompareVal(___sw5394___,1,g_GMLMathEpsilon, false)==0) {
-___swc5395___ = 1;
+else if (yyCompareVal(___sw5398___,1,g_GMLMathEpsilon, false)==0) {
+___swc5399___ = 1;
 }
-else if (yyCompareVal(___sw5394___,2,g_GMLMathEpsilon, false)==0) {
-___swc5395___ = 2;
+else if (yyCompareVal(___sw5398___,2,g_GMLMathEpsilon, false)==0) {
+___swc5399___ = 2;
 }
-else if (yyCompareVal(___sw5394___,3,g_GMLMathEpsilon, false)==0) {
-___swc5395___ = 3;
+else if (yyCompareVal(___sw5398___,3,g_GMLMathEpsilon, false)==0) {
+___swc5399___ = 3;
 }
-switch( ___swc5395___ ) {
+switch( ___swc5399___ ) {
 case 0: {
 _inst.gmlimagen=YYASSET_REF(0x010018AC);
 break;
@@ -1942441,21 +1942766,21 @@ function gml_Object_obj_spike_ball_Other_10( _inst, _other )
 {
 gml_Script_snd3dw_stop( _inst , _other , gml_Script_scr_snd_kick( _inst , _other  ) );
 gml_Script_snd3dw_play( _inst , _other , gml_Script_scr_snd_kick( _inst , _other  ), 0, false );
-var ___sw5400___ = global.gmlapariencia; 
-var ___swc5401___ = -1;
-if (yyCompareVal(___sw5400___,0,g_GMLMathEpsilon, false)==0) {
-___swc5401___ = 0;
+var ___sw5404___ = global.gmlapariencia; 
+var ___swc5405___ = -1;
+if (yyCompareVal(___sw5404___,0,g_GMLMathEpsilon, false)==0) {
+___swc5405___ = 0;
 }
-else if (yyCompareVal(___sw5400___,1,g_GMLMathEpsilon, false)==0) {
-___swc5401___ = 1;
+else if (yyCompareVal(___sw5404___,1,g_GMLMathEpsilon, false)==0) {
+___swc5405___ = 1;
 }
-else if (yyCompareVal(___sw5400___,2,g_GMLMathEpsilon, false)==0) {
-___swc5401___ = 2;
+else if (yyCompareVal(___sw5404___,2,g_GMLMathEpsilon, false)==0) {
+___swc5405___ = 2;
 }
-else if (yyCompareVal(___sw5400___,3,g_GMLMathEpsilon, false)==0) {
-___swc5401___ = 3;
+else if (yyCompareVal(___sw5404___,3,g_GMLMathEpsilon, false)==0) {
+___swc5405___ = 3;
 }
-switch( ___swc5401___ ) {
+switch( ___swc5405___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlsud_imagen,1)) {_inst.gmls_part=YYASSET_REF(0x01001DFA);}
  else {_inst.gmls_part=YYASSET_REF(0x01001DFB);};
@@ -1942481,27 +1942806,27 @@ _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, Y
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=_inst.gmls_part;
 yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( choose( 0, 1, 2, 3 ) );
-var ___sw5402___ = _inst.gmli; 
-var ___swc5403___ = -1;
-if (yyCompareVal(___sw5402___,0,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 0;
+var ___sw5406___ = _inst.gmli; 
+var ___swc5407___ = -1;
+if (yyCompareVal(___sw5406___,0,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 0;
 }
-else if (yyCompareVal(___sw5402___,1,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 1;
+else if (yyCompareVal(___sw5406___,1,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 1;
 }
-else if (yyCompareVal(___sw5402___,2,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 2;
+else if (yyCompareVal(___sw5406___,2,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 2;
 }
-else if (yyCompareVal(___sw5402___,3,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 3;
+else if (yyCompareVal(___sw5406___,3,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 3;
 }
-else if (yyCompareVal(___sw5402___,4,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 4;
+else if (yyCompareVal(___sw5406___,4,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 4;
 }
-else if (yyCompareVal(___sw5402___,5,g_GMLMathEpsilon, false)==0) {
-___swc5403___ = 5;
+else if (yyCompareVal(___sw5406___,5,g_GMLMathEpsilon, false)==0) {
+___swc5407___ = 5;
 }
-switch( ___swc5403___ ) {
+switch( ___swc5407___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-2);
 break;
@@ -1942652,21 +1942977,21 @@ for( var __yy__v13288 in __yy__v13287 ) {
 {
 __yy__v13289.gmlid_object=_inst.id;
 __yy__v13289.gmlindex_object1=151;
-var ___sw5406___ = global.gmlbg_level; 
-var ___swc5407___ = -1;
-if (yyCompareVal(___sw5406___,"snow",g_GMLMathEpsilon, false)==0) {
-___swc5407___ = 0;
+var ___sw5410___ = global.gmlbg_level; 
+var ___swc5411___ = -1;
+if (yyCompareVal(___sw5410___,"snow",g_GMLMathEpsilon, false)==0) {
+___swc5411___ = 0;
 }
-else if (yyCompareVal(___sw5406___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5407___ = 1;
+else if (yyCompareVal(___sw5410___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5411___ = 1;
 }
-else if (yyCompareVal(___sw5406___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5407___ = 2;
+else if (yyCompareVal(___sw5410___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5411___ = 2;
 }
-else if (yyCompareVal(___sw5406___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5407___ = 3;
+else if (yyCompareVal(___sw5410___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5411___ = 3;
 }
-switch( ___swc5407___ ) {
+switch( ___swc5411___ ) {
 case 0: {
 __yy__v13289.gmlindex_object2=211;
 break;
@@ -1942765,21 +1943090,21 @@ __yy__v13289.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_spike_Create_0( _inst, _other )
 {
-var ___sw5410___ = global.gmlapariencia; 
-var ___swc5411___ = -1;
-if (yyCompareVal(___sw5410___,0,g_GMLMathEpsilon, false)==0) {
-___swc5411___ = 0;
+var ___sw5414___ = global.gmlapariencia; 
+var ___swc5415___ = -1;
+if (yyCompareVal(___sw5414___,0,g_GMLMathEpsilon, false)==0) {
+___swc5415___ = 0;
 }
-else if (yyCompareVal(___sw5410___,1,g_GMLMathEpsilon, false)==0) {
-___swc5411___ = 1;
+else if (yyCompareVal(___sw5414___,1,g_GMLMathEpsilon, false)==0) {
+___swc5415___ = 1;
 }
-else if (yyCompareVal(___sw5410___,2,g_GMLMathEpsilon, false)==0) {
-___swc5411___ = 2;
+else if (yyCompareVal(___sw5414___,2,g_GMLMathEpsilon, false)==0) {
+___swc5415___ = 2;
 }
-else if (yyCompareVal(___sw5410___,3,g_GMLMathEpsilon, false)==0) {
-___swc5411___ = 3;
+else if (yyCompareVal(___sw5414___,3,g_GMLMathEpsilon, false)==0) {
+___swc5415___ = 3;
 }
-switch( ___swc5411___ ) {
+switch( ___swc5415___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018B2);
 _inst.gmls_spike=YYASSET_REF(0x010018B2);
@@ -1943125,15 +1943450,15 @@ if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(g
 if ( yyfequal(global.gmlbg_level,"snow")) {_inst.sprite_index=_inst.gmls_spike_throw3;}
  else {if ( yyfequal(gmldark,1)) {_inst.sprite_index=_inst.gmls_spike_throw2;}
  else {_inst.sprite_index=_inst.gmls_spike_throw;};};
-var ___sw5414___ = global.gmlapariencia; 
-var ___swc5415___ = -1;
-if (yyCompareVal(___sw5414___,2,g_GMLMathEpsilon, false)==0) {
-___swc5415___ = 0;
+var ___sw5418___ = global.gmlapariencia; 
+var ___swc5419___ = -1;
+if (yyCompareVal(___sw5418___,2,g_GMLMathEpsilon, false)==0) {
+___swc5419___ = 0;
 }
-else if (yyCompareVal(___sw5414___,3,g_GMLMathEpsilon, false)==0) {
-___swc5415___ = 1;
+else if (yyCompareVal(___sw5418___,3,g_GMLMathEpsilon, false)==0) {
+___swc5419___ = 1;
 }
-switch( ___swc5415___ ) {
+switch( ___swc5419___ ) {
 case 0: {
 _inst.image_speed=0.3;
 break;
@@ -1943184,15 +1943509,15 @@ _inst.alarm[__yy_gml_array_check_index_set(0)]=1;};
 function gml_Object_obj_spike_Step_2( _inst, _other )
 {
 var gmlindex, gmlindex2;
-var ___sw5418___ = global.gmlapariencia; 
-var ___swc5419___ = -1;
-if (yyCompareVal(___sw5418___,2,g_GMLMathEpsilon, false)==0) {
-___swc5419___ = 0;
+var ___sw5422___ = global.gmlapariencia; 
+var ___swc5423___ = -1;
+if (yyCompareVal(___sw5422___,2,g_GMLMathEpsilon, false)==0) {
+___swc5423___ = 0;
 }
-else if (yyCompareVal(___sw5418___,3,g_GMLMathEpsilon, false)==0) {
-___swc5419___ = 1;
+else if (yyCompareVal(___sw5422___,3,g_GMLMathEpsilon, false)==0) {
+___swc5423___ = 1;
 }
-switch( ___swc5419___ ) {
+switch( ___swc5423___ ) {
 case 0: {
 gmlindex=8.1;
 gmlindex2=8.4;
@@ -1943578,21 +1943903,21 @@ function gml_Object_obj_spike_Other_17( _inst, _other )
 {
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {_inst.gmlsud_imagen=1;}
  else {_inst.gmlsud_imagen=0;};
-var ___sw5424___ = global.gmlapariencia; 
-var ___swc5425___ = -1;
-if (yyCompareVal(___sw5424___,0,g_GMLMathEpsilon, false)==0) {
-___swc5425___ = 0;
+var ___sw5428___ = global.gmlapariencia; 
+var ___swc5429___ = -1;
+if (yyCompareVal(___sw5428___,0,g_GMLMathEpsilon, false)==0) {
+___swc5429___ = 0;
 }
-else if (yyCompareVal(___sw5424___,1,g_GMLMathEpsilon, false)==0) {
-___swc5425___ = 1;
+else if (yyCompareVal(___sw5428___,1,g_GMLMathEpsilon, false)==0) {
+___swc5429___ = 1;
 }
-else if (yyCompareVal(___sw5424___,2,g_GMLMathEpsilon, false)==0) {
-___swc5425___ = 2;
+else if (yyCompareVal(___sw5428___,2,g_GMLMathEpsilon, false)==0) {
+___swc5429___ = 2;
 }
-else if (yyCompareVal(___sw5424___,3,g_GMLMathEpsilon, false)==0) {
-___swc5425___ = 3;
+else if (yyCompareVal(___sw5428___,3,g_GMLMathEpsilon, false)==0) {
+___swc5429___ = 3;
 }
-switch( ___swc5425___ ) {
+switch( ___swc5429___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlsud_imagen,1)) {_inst.gmls_part=YYASSET_REF(0x01001DFA);}
  else {_inst.gmls_part=YYASSET_REF(0x01001DFB);};
@@ -1943618,27 +1943943,27 @@ _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, Y
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=_inst.gmls_part;
 yyInst(_inst,_other,_inst.gmlimdead).SetImageIndexGML( choose( 0, 1, 2, 3 ) );
-var ___sw5426___ = _inst.gmli; 
-var ___swc5427___ = -1;
-if (yyCompareVal(___sw5426___,0,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 0;
+var ___sw5430___ = _inst.gmli; 
+var ___swc5431___ = -1;
+if (yyCompareVal(___sw5430___,0,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 0;
 }
-else if (yyCompareVal(___sw5426___,1,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 1;
+else if (yyCompareVal(___sw5430___,1,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 1;
 }
-else if (yyCompareVal(___sw5426___,2,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 2;
+else if (yyCompareVal(___sw5430___,2,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 2;
 }
-else if (yyCompareVal(___sw5426___,3,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 3;
+else if (yyCompareVal(___sw5430___,3,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 3;
 }
-else if (yyCompareVal(___sw5426___,4,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 4;
+else if (yyCompareVal(___sw5430___,4,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 4;
 }
-else if (yyCompareVal(___sw5426___,5,g_GMLMathEpsilon, false)==0) {
-___swc5427___ = 5;
+else if (yyCompareVal(___sw5430___,5,g_GMLMathEpsilon, false)==0) {
+___swc5431___ = 5;
 }
-switch( ___swc5427___ ) {
+switch( ___swc5431___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).vspeed=(-2);
 break;
@@ -1944494,21 +1944819,21 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_spiny_ball_Create_0( _inst, _other )
 {
-var ___sw5430___ = global.gmlapariencia; 
-var ___swc5431___ = -1;
-if (yyCompareVal(___sw5430___,0,g_GMLMathEpsilon, false)==0) {
-___swc5431___ = 0;
+var ___sw5434___ = global.gmlapariencia; 
+var ___swc5435___ = -1;
+if (yyCompareVal(___sw5434___,0,g_GMLMathEpsilon, false)==0) {
+___swc5435___ = 0;
 }
-else if (yyCompareVal(___sw5430___,1,g_GMLMathEpsilon, false)==0) {
-___swc5431___ = 1;
+else if (yyCompareVal(___sw5434___,1,g_GMLMathEpsilon, false)==0) {
+___swc5435___ = 1;
 }
-else if (yyCompareVal(___sw5430___,2,g_GMLMathEpsilon, false)==0) {
-___swc5431___ = 2;
+else if (yyCompareVal(___sw5434___,2,g_GMLMathEpsilon, false)==0) {
+___swc5435___ = 2;
 }
-else if (yyCompareVal(___sw5430___,3,g_GMLMathEpsilon, false)==0) {
-___swc5431___ = 3;
+else if (yyCompareVal(___sw5434___,3,g_GMLMathEpsilon, false)==0) {
+___swc5435___ = 3;
 }
-switch( ___swc5431___ ) {
+switch( ___swc5435___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018B4);
 break;
@@ -1944689,21 +1945014,21 @@ return;
 function gml_Object_obj_spiny_empty_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
-var ___sw5434___ = global.gmlapariencia; 
-var ___swc5435___ = -1;
-if (yyCompareVal(___sw5434___,0,g_GMLMathEpsilon, false)==0) {
-___swc5435___ = 0;
+var ___sw5438___ = global.gmlapariencia; 
+var ___swc5439___ = -1;
+if (yyCompareVal(___sw5438___,0,g_GMLMathEpsilon, false)==0) {
+___swc5439___ = 0;
 }
-else if (yyCompareVal(___sw5434___,1,g_GMLMathEpsilon, false)==0) {
-___swc5435___ = 1;
+else if (yyCompareVal(___sw5438___,1,g_GMLMathEpsilon, false)==0) {
+___swc5439___ = 1;
 }
-else if (yyCompareVal(___sw5434___,2,g_GMLMathEpsilon, false)==0) {
-___swc5435___ = 2;
+else if (yyCompareVal(___sw5438___,2,g_GMLMathEpsilon, false)==0) {
+___swc5439___ = 2;
 }
-else if (yyCompareVal(___sw5434___,3,g_GMLMathEpsilon, false)==0) {
-___swc5435___ = 3;
+else if (yyCompareVal(___sw5438___,3,g_GMLMathEpsilon, false)==0) {
+___swc5439___ = 3;
 }
-switch( ___swc5435___ ) {
+switch( ___swc5439___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001883);
 break;
@@ -1945092,21 +1945417,21 @@ __yy__v13396.gmls_paracaidas=_inst.gmlparacaidas;
 // 
 function gml_Object_obj_spiny_thrown_Create_0( _inst, _other )
 {
-var ___sw5438___ = global.gmlapariencia; 
-var ___swc5439___ = -1;
-if (yyCompareVal(___sw5438___,0,g_GMLMathEpsilon, false)==0) {
-___swc5439___ = 0;
+var ___sw5442___ = global.gmlapariencia; 
+var ___swc5443___ = -1;
+if (yyCompareVal(___sw5442___,0,g_GMLMathEpsilon, false)==0) {
+___swc5443___ = 0;
 }
-else if (yyCompareVal(___sw5438___,1,g_GMLMathEpsilon, false)==0) {
-___swc5439___ = 1;
+else if (yyCompareVal(___sw5442___,1,g_GMLMathEpsilon, false)==0) {
+___swc5443___ = 1;
 }
-else if (yyCompareVal(___sw5438___,2,g_GMLMathEpsilon, false)==0) {
-___swc5439___ = 2;
+else if (yyCompareVal(___sw5442___,2,g_GMLMathEpsilon, false)==0) {
+___swc5443___ = 2;
 }
-else if (yyCompareVal(___sw5438___,3,g_GMLMathEpsilon, false)==0) {
-___swc5439___ = 3;
+else if (yyCompareVal(___sw5442___,3,g_GMLMathEpsilon, false)==0) {
+___swc5443___ = 3;
 }
-switch( ___swc5439___ ) {
+switch( ___swc5443___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018B4);
 break;
@@ -1945229,21 +1945554,21 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_spiny_Create_0( _inst, _other )
 {
-var ___sw5442___ = global.gmlapariencia; 
-var ___swc5443___ = -1;
-if (yyCompareVal(___sw5442___,0,g_GMLMathEpsilon, false)==0) {
-___swc5443___ = 0;
+var ___sw5446___ = global.gmlapariencia; 
+var ___swc5447___ = -1;
+if (yyCompareVal(___sw5446___,0,g_GMLMathEpsilon, false)==0) {
+___swc5447___ = 0;
 }
-else if (yyCompareVal(___sw5442___,1,g_GMLMathEpsilon, false)==0) {
-___swc5443___ = 1;
+else if (yyCompareVal(___sw5446___,1,g_GMLMathEpsilon, false)==0) {
+___swc5447___ = 1;
 }
-else if (yyCompareVal(___sw5442___,2,g_GMLMathEpsilon, false)==0) {
-___swc5443___ = 2;
+else if (yyCompareVal(___sw5446___,2,g_GMLMathEpsilon, false)==0) {
+___swc5447___ = 2;
 }
-else if (yyCompareVal(___sw5442___,3,g_GMLMathEpsilon, false)==0) {
-___swc5443___ = 3;
+else if (yyCompareVal(___sw5446___,3,g_GMLMathEpsilon, false)==0) {
+___swc5447___ = 3;
 }
-switch( ___swc5443___ ) {
+switch( ___swc5447___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018B8);
 _inst.gmlsprite_wings=YYASSET_REF(0x010019B4);
@@ -1945573,21 +1945898,21 @@ _inst.alarm[__yy_gml_array_check_index_set(3)]=30;
 // 
 function gml_Object_obj_spiny_Alarm_0( _inst, _other )
 {
-var ___sw5446___ = global.gmlapariencia; 
-var ___swc5447___ = -1;
-if (yyCompareVal(___sw5446___,0,g_GMLMathEpsilon, false)==0) {
-___swc5447___ = 0;
+var ___sw5450___ = global.gmlapariencia; 
+var ___swc5451___ = -1;
+if (yyCompareVal(___sw5450___,0,g_GMLMathEpsilon, false)==0) {
+___swc5451___ = 0;
 }
-else if (yyCompareVal(___sw5446___,1,g_GMLMathEpsilon, false)==0) {
-___swc5447___ = 1;
+else if (yyCompareVal(___sw5450___,1,g_GMLMathEpsilon, false)==0) {
+___swc5451___ = 1;
 }
-else if (yyCompareVal(___sw5446___,2,g_GMLMathEpsilon, false)==0) {
-___swc5447___ = 2;
+else if (yyCompareVal(___sw5450___,2,g_GMLMathEpsilon, false)==0) {
+___swc5451___ = 2;
 }
-else if (yyCompareVal(___sw5446___,3,g_GMLMathEpsilon, false)==0) {
-___swc5447___ = 3;
+else if (yyCompareVal(___sw5450___,3,g_GMLMathEpsilon, false)==0) {
+___swc5451___ = 3;
 }
-switch( ___swc5447___ ) {
+switch( ___swc5451___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018B4);
 break;
@@ -1945845,21 +1946170,21 @@ for( var __yy__v13431 in __yy__v13430 ) {
  if (!__yy__v13430.hasOwnProperty(__yy__v13431)) continue;
  var __yy__v13432 = __yy__v13430[__yy__v13431];
 {
-var ___sw5454___ = _inst.sprite_index; 
-var ___swc5455___ = -1;
-if (yyCompareVal(___sw5454___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
-___swc5455___ = 0;
+var ___sw5458___ = _inst.sprite_index; 
+var ___swc5459___ = -1;
+if (yyCompareVal(___sw5458___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
+___swc5459___ = 0;
 }
-else if (yyCompareVal(___sw5454___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
-___swc5455___ = 1;
+else if (yyCompareVal(___sw5458___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
+___swc5459___ = 1;
 }
-else if (yyCompareVal(___sw5454___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
-___swc5455___ = 2;
+else if (yyCompareVal(___sw5458___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
+___swc5459___ = 2;
 }
-else if (yyCompareVal(___sw5454___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
-___swc5455___ = 3;
+else if (yyCompareVal(___sw5458___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
+___swc5459___ = 3;
 }
-switch( ___swc5455___ ) {
+switch( ___swc5459___ ) {
 case 0: {
 __yy__v13432.sprite_index=YYASSET_REF(0x010018B6);
 break;
@@ -1945918,21 +1946243,21 @@ for( var __yy__v13437 in __yy__v13436 ) {
  var __yy__v13438 = __yy__v13436[__yy__v13437];
 {
 if ( yyfequal(_inst.gmlinup,1)) {{
-var ___sw5456___ = _inst.sprite_index; 
-var ___swc5457___ = -1;
-if (yyCompareVal(___sw5456___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
-___swc5457___ = 0;
+var ___sw5460___ = _inst.sprite_index; 
+var ___swc5461___ = -1;
+if (yyCompareVal(___sw5460___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
+___swc5461___ = 0;
 }
-else if (yyCompareVal(___sw5456___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
-___swc5457___ = 1;
+else if (yyCompareVal(___sw5460___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
+___swc5461___ = 1;
 }
-else if (yyCompareVal(___sw5456___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
-___swc5457___ = 2;
+else if (yyCompareVal(___sw5460___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
+___swc5461___ = 2;
 }
-else if (yyCompareVal(___sw5456___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
-___swc5457___ = 3;
+else if (yyCompareVal(___sw5460___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
+___swc5461___ = 3;
 }
-switch( ___swc5457___ ) {
+switch( ___swc5461___ ) {
 case 0: {
 __yy__v13438.sprite_index=YYASSET_REF(0x010018B6);
 break;
@@ -1945985,21 +1946310,21 @@ for( var __yy__v13443 in __yy__v13442 ) {
  var __yy__v13444 = __yy__v13442[__yy__v13443];
 {
 if ( yyfequal(_inst.gmlinup,1)) {{
-var ___sw5458___ = _inst.sprite_index; 
-var ___swc5459___ = -1;
-if (yyCompareVal(___sw5458___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
-___swc5459___ = 0;
+var ___sw5462___ = _inst.sprite_index; 
+var ___swc5463___ = -1;
+if (yyCompareVal(___sw5462___,YYASSET_REF(0x010018B8),g_GMLMathEpsilon, false)==0) {
+___swc5463___ = 0;
 }
-else if (yyCompareVal(___sw5458___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
-___swc5459___ = 1;
+else if (yyCompareVal(___sw5462___,YYASSET_REF(0x01001E09),g_GMLMathEpsilon, false)==0) {
+___swc5463___ = 1;
 }
-else if (yyCompareVal(___sw5458___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
-___swc5459___ = 2;
+else if (yyCompareVal(___sw5462___,YYASSET_REF(0x01001FF1),g_GMLMathEpsilon, false)==0) {
+___swc5463___ = 2;
 }
-else if (yyCompareVal(___sw5458___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
-___swc5459___ = 3;
+else if (yyCompareVal(___sw5462___,YYASSET_REF(0x0100124B),g_GMLMathEpsilon, false)==0) {
+___swc5463___ = 3;
 }
-switch( ___swc5459___ ) {
+switch( ___swc5463___ ) {
 case 0: {
 __yy__v13444.sprite_index=YYASSET_REF(0x010018B6);
 break;
@@ -1946071,21 +1946396,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_spiny_Other_15( _inst, _other )
 {
 _inst.gmlimheld=gml_Script_instance_create( _inst , _other , _inst.x, yyfminus(__yy_gml_errCheck(_inst.y),2), YYASSET_REF(0x000002B6) );
-var ___sw5462___ = global.gmlapariencia; 
-var ___swc5463___ = -1;
-if (yyCompareVal(___sw5462___,0,g_GMLMathEpsilon, false)==0) {
-___swc5463___ = 0;
+var ___sw5466___ = global.gmlapariencia; 
+var ___swc5467___ = -1;
+if (yyCompareVal(___sw5466___,0,g_GMLMathEpsilon, false)==0) {
+___swc5467___ = 0;
 }
-else if (yyCompareVal(___sw5462___,1,g_GMLMathEpsilon, false)==0) {
-___swc5463___ = 1;
+else if (yyCompareVal(___sw5466___,1,g_GMLMathEpsilon, false)==0) {
+___swc5467___ = 1;
 }
-else if (yyCompareVal(___sw5462___,2,g_GMLMathEpsilon, false)==0) {
-___swc5463___ = 2;
+else if (yyCompareVal(___sw5466___,2,g_GMLMathEpsilon, false)==0) {
+___swc5467___ = 2;
 }
-else if (yyCompareVal(___sw5462___,3,g_GMLMathEpsilon, false)==0) {
-___swc5463___ = 3;
+else if (yyCompareVal(___sw5466___,3,g_GMLMathEpsilon, false)==0) {
+___swc5467___ = 3;
 }
-switch( ___swc5463___ ) {
+switch( ___swc5467___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimheld).sprite_index=YYASSET_REF(0x010018B6);
 break;
@@ -1946167,21 +1946492,21 @@ function gml_Object_obj_spiny_Other_10( _inst, _other )
 {
 _inst.gmlimdead=gml_Script_instance_create( _inst , _other , _inst.x, yyfplus(__yy_gml_errCheck(_inst.y),8), YYASSET_REF(0x0000013B) );
 yyInst(_inst,_other,_inst.gmlimdead).gmlgirar=1;
-var ___sw5466___ = global.gmlapariencia; 
-var ___swc5467___ = -1;
-if (yyCompareVal(___sw5466___,0,g_GMLMathEpsilon, false)==0) {
-___swc5467___ = 0;
+var ___sw5470___ = global.gmlapariencia; 
+var ___swc5471___ = -1;
+if (yyCompareVal(___sw5470___,0,g_GMLMathEpsilon, false)==0) {
+___swc5471___ = 0;
 }
-else if (yyCompareVal(___sw5466___,1,g_GMLMathEpsilon, false)==0) {
-___swc5467___ = 1;
+else if (yyCompareVal(___sw5470___,1,g_GMLMathEpsilon, false)==0) {
+___swc5471___ = 1;
 }
-else if (yyCompareVal(___sw5466___,2,g_GMLMathEpsilon, false)==0) {
-___swc5467___ = 2;
+else if (yyCompareVal(___sw5470___,2,g_GMLMathEpsilon, false)==0) {
+___swc5471___ = 2;
 }
-else if (yyCompareVal(___sw5466___,3,g_GMLMathEpsilon, false)==0) {
-___swc5467___ = 3;
+else if (yyCompareVal(___sw5470___,3,g_GMLMathEpsilon, false)==0) {
+___swc5471___ = 3;
 }
-switch( ___swc5467___ ) {
+switch( ___swc5471___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimdead).sprite_index=YYASSET_REF(0x01001891);
 break;
@@ -1946254,21 +1946579,21 @@ instance_destroy( _inst  );
 function gml_Object_obj_spiny_Other_19( _inst, _other )
 {
 _inst.gmlimheld=gml_Script_instance_create( _inst , _other , _inst.x, _inst.y, YYASSET_REF(0x000002B6) );
-var ___sw5470___ = global.gmlapariencia; 
-var ___swc5471___ = -1;
-if (yyCompareVal(___sw5470___,0,g_GMLMathEpsilon, false)==0) {
-___swc5471___ = 0;
+var ___sw5474___ = global.gmlapariencia; 
+var ___swc5475___ = -1;
+if (yyCompareVal(___sw5474___,0,g_GMLMathEpsilon, false)==0) {
+___swc5475___ = 0;
 }
-else if (yyCompareVal(___sw5470___,1,g_GMLMathEpsilon, false)==0) {
-___swc5471___ = 1;
+else if (yyCompareVal(___sw5474___,1,g_GMLMathEpsilon, false)==0) {
+___swc5475___ = 1;
 }
-else if (yyCompareVal(___sw5470___,2,g_GMLMathEpsilon, false)==0) {
-___swc5471___ = 2;
+else if (yyCompareVal(___sw5474___,2,g_GMLMathEpsilon, false)==0) {
+___swc5475___ = 2;
 }
-else if (yyCompareVal(___sw5470___,3,g_GMLMathEpsilon, false)==0) {
-___swc5471___ = 3;
+else if (yyCompareVal(___sw5474___,3,g_GMLMathEpsilon, false)==0) {
+___swc5475___ = 3;
 }
-switch( ___swc5471___ ) {
+switch( ___swc5475___ ) {
 case 0: {
 yyInst(_inst,_other,_inst.gmlimheld).sprite_index=YYASSET_REF(0x010018B6);
 break;
@@ -1946330,15 +1946655,15 @@ if ( yyfequal(_inst.gmlwings,1)) {draw_sprite_ext( _inst , _inst.gmlsprite_wings
 // 
 function gml_Object_obj_splash_agua_Create_0( _inst, _other )
 {
-var ___sw5474___ = global.gmlapariencia; 
-var ___swc5475___ = -1;
-if (yyCompareVal(___sw5474___,1,g_GMLMathEpsilon, false)==0) {
-___swc5475___ = 0;
+var ___sw5478___ = global.gmlapariencia; 
+var ___swc5479___ = -1;
+if (yyCompareVal(___sw5478___,1,g_GMLMathEpsilon, false)==0) {
+___swc5479___ = 0;
 }
-else if (yyCompareVal(___sw5474___,3,g_GMLMathEpsilon, false)==0) {
-___swc5475___ = 1;
+else if (yyCompareVal(___sw5478___,3,g_GMLMathEpsilon, false)==0) {
+___swc5479___ = 1;
 }
-switch( ___swc5475___ ) {
+switch( ___swc5479___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001E0D);
 break;
@@ -1946381,15 +1946706,15 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_splash_lava_Create_0( _inst, _other )
 {
-var ___sw5478___ = global.gmlapariencia; 
-var ___swc5479___ = -1;
-if (yyCompareVal(___sw5478___,1,g_GMLMathEpsilon, false)==0) {
-___swc5479___ = 0;
+var ___sw5482___ = global.gmlapariencia; 
+var ___swc5483___ = -1;
+if (yyCompareVal(___sw5482___,1,g_GMLMathEpsilon, false)==0) {
+___swc5483___ = 0;
 }
-else if (yyCompareVal(___sw5478___,3,g_GMLMathEpsilon, false)==0) {
-___swc5479___ = 1;
+else if (yyCompareVal(___sw5482___,3,g_GMLMathEpsilon, false)==0) {
+___swc5483___ = 1;
 }
-switch( ___swc5479___ ) {
+switch( ___swc5483___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001E0C);
 break;
@@ -1946432,15 +1946757,15 @@ instance_destroy( _inst  );
 // 
 function gml_Object_obj_splash_posion_Create_0( _inst, _other )
 {
-var ___sw5482___ = global.gmlapariencia; 
-var ___swc5483___ = -1;
-if (yyCompareVal(___sw5482___,1,g_GMLMathEpsilon, false)==0) {
-___swc5483___ = 0;
+var ___sw5486___ = global.gmlapariencia; 
+var ___swc5487___ = -1;
+if (yyCompareVal(___sw5486___,1,g_GMLMathEpsilon, false)==0) {
+___swc5487___ = 0;
 }
-else if (yyCompareVal(___sw5482___,3,g_GMLMathEpsilon, false)==0) {
-___swc5483___ = 1;
+else if (yyCompareVal(___sw5486___,3,g_GMLMathEpsilon, false)==0) {
+___swc5487___ = 1;
 }
-switch( ___swc5483___ ) {
+switch( ___swc5487___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001E0B);
 break;
@@ -1946708,21 +1947033,21 @@ __yy__v13465.gmlnumber=4;
 // 
 function gml_Object_obj_spring_land_Create_0( _inst, _other )
 {
-var ___sw5486___ = global.gmlapariencia; 
-var ___swc5487___ = -1;
-if (yyCompareVal(___sw5486___,0,g_GMLMathEpsilon, false)==0) {
-___swc5487___ = 0;
+var ___sw5490___ = global.gmlapariencia; 
+var ___swc5491___ = -1;
+if (yyCompareVal(___sw5490___,0,g_GMLMathEpsilon, false)==0) {
+___swc5491___ = 0;
 }
-else if (yyCompareVal(___sw5486___,1,g_GMLMathEpsilon, false)==0) {
-___swc5487___ = 1;
+else if (yyCompareVal(___sw5490___,1,g_GMLMathEpsilon, false)==0) {
+___swc5491___ = 1;
 }
-else if (yyCompareVal(___sw5486___,2,g_GMLMathEpsilon, false)==0) {
-___swc5487___ = 2;
+else if (yyCompareVal(___sw5490___,2,g_GMLMathEpsilon, false)==0) {
+___swc5491___ = 2;
 }
-else if (yyCompareVal(___sw5486___,3,g_GMLMathEpsilon, false)==0) {
-___swc5487___ = 3;
+else if (yyCompareVal(___sw5490___,3,g_GMLMathEpsilon, false)==0) {
+___swc5491___ = 3;
 }
-switch( ___swc5487___ ) {
+switch( ___swc5491___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018BC);
 break;
@@ -1946855,21 +1947180,21 @@ function gml_Object_obj_spring_land_Alarm_0( _inst, _other )
 {
 if ( (yyGetBool(instance_exists( _inst.gmlmebelow ))) && (yyGetBool(instance_exists( YYASSET_REF(0x000001F1) )))) {_inst.gmloffsetxscale=__yy_gml_errCheck( - __yy_gml_errCheck(yyInst(_inst,_other,_inst.gmlmebelow).gmloffsetxscale));}
 ;
-var ___sw5490___ = _inst.gmloffsetnext; 
-var ___swc5491___ = -1;
-if (yyCompareVal(___sw5490___,0,g_GMLMathEpsilon, false)==0) {
-___swc5491___ = 0;
+var ___sw5494___ = _inst.gmloffsetnext; 
+var ___swc5495___ = -1;
+if (yyCompareVal(___sw5494___,0,g_GMLMathEpsilon, false)==0) {
+___swc5495___ = 0;
 }
-else if (yyCompareVal(___sw5490___,1,g_GMLMathEpsilon, false)==0) {
-___swc5491___ = 1;
+else if (yyCompareVal(___sw5494___,1,g_GMLMathEpsilon, false)==0) {
+___swc5495___ = 1;
 }
-else if (yyCompareVal(___sw5490___,2,g_GMLMathEpsilon, false)==0) {
-___swc5491___ = 2;
+else if (yyCompareVal(___sw5494___,2,g_GMLMathEpsilon, false)==0) {
+___swc5495___ = 2;
 }
-else if (yyCompareVal(___sw5490___,3,g_GMLMathEpsilon, false)==0) {
-___swc5491___ = 3;
+else if (yyCompareVal(___sw5494___,3,g_GMLMathEpsilon, false)==0) {
+___swc5495___ = 3;
 }
-switch( ___swc5491___ ) {
+switch( ___swc5495___ ) {
 case 0: {
 _inst.gmloffset=_inst.gmloffsetxscale;
 break;
@@ -1947787,21 +1948112,21 @@ _inst.gmlpara_y=16;
 function gml_Object_obj_spring_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5494___ = global.gmlapariencia; 
-var ___swc5495___ = -1;
-if (yyCompareVal(___sw5494___,0,g_GMLMathEpsilon, false)==0) {
-___swc5495___ = 0;
+var ___sw5498___ = global.gmlapariencia; 
+var ___swc5499___ = -1;
+if (yyCompareVal(___sw5498___,0,g_GMLMathEpsilon, false)==0) {
+___swc5499___ = 0;
 }
-else if (yyCompareVal(___sw5494___,1,g_GMLMathEpsilon, false)==0) {
-___swc5495___ = 1;
+else if (yyCompareVal(___sw5498___,1,g_GMLMathEpsilon, false)==0) {
+___swc5499___ = 1;
 }
-else if (yyCompareVal(___sw5494___,2,g_GMLMathEpsilon, false)==0) {
-___swc5495___ = 2;
+else if (yyCompareVal(___sw5498___,2,g_GMLMathEpsilon, false)==0) {
+___swc5499___ = 2;
 }
-else if (yyCompareVal(___sw5494___,3,g_GMLMathEpsilon, false)==0) {
-___swc5495___ = 3;
+else if (yyCompareVal(___sw5498___,3,g_GMLMathEpsilon, false)==0) {
+___swc5499___ = 3;
 }
-switch( ___swc5495___ ) {
+switch( ___swc5499___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018BE);
 break;
@@ -1948024,24 +1948349,24 @@ __yy__v13518.gmlnumber=4;
 // 
 function gml_Object_obj_spring_Create_0( _inst, _other )
 {
-var ___sw5498___ = global.gmlapariencia; 
-var ___swc5499___ = -1;
-if (yyCompareVal(___sw5498___,0,g_GMLMathEpsilon, false)==0) {
-___swc5499___ = 0;
+var ___sw5502___ = global.gmlapariencia; 
+var ___swc5503___ = -1;
+if (yyCompareVal(___sw5502___,0,g_GMLMathEpsilon, false)==0) {
+___swc5503___ = 0;
 }
-else if (yyCompareVal(___sw5498___,1,g_GMLMathEpsilon, false)==0) {
-___swc5499___ = 1;
+else if (yyCompareVal(___sw5502___,1,g_GMLMathEpsilon, false)==0) {
+___swc5503___ = 1;
 }
-else if (yyCompareVal(___sw5498___,2,g_GMLMathEpsilon, false)==0) {
-___swc5499___ = 2;
+else if (yyCompareVal(___sw5502___,2,g_GMLMathEpsilon, false)==0) {
+___swc5503___ = 2;
 }
-else if (yyCompareVal(___sw5498___,3,g_GMLMathEpsilon, false)==0) {
-___swc5499___ = 3;
+else if (yyCompareVal(___sw5502___,3,g_GMLMathEpsilon, false)==0) {
+___swc5503___ = 3;
 }
-else if (yyCompareVal(___sw5498___,4,g_GMLMathEpsilon, false)==0) {
-___swc5499___ = 4;
+else if (yyCompareVal(___sw5502___,4,g_GMLMathEpsilon, false)==0) {
+___swc5503___ = 4;
 }
-switch( ___swc5499___ ) {
+switch( ___swc5503___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018BE);
 break;
@@ -1948742,21 +1949067,21 @@ __yy__v13538.gmlnumber=2;
 // 
 function gml_Object_obj_star_Create_0( _inst, _other )
 {
-var ___sw5502___ = global.gmlapariencia; 
-var ___swc5503___ = -1;
-if (yyCompareVal(___sw5502___,0,g_GMLMathEpsilon, false)==0) {
-___swc5503___ = 0;
+var ___sw5506___ = global.gmlapariencia; 
+var ___swc5507___ = -1;
+if (yyCompareVal(___sw5506___,0,g_GMLMathEpsilon, false)==0) {
+___swc5507___ = 0;
 }
-else if (yyCompareVal(___sw5502___,1,g_GMLMathEpsilon, false)==0) {
-___swc5503___ = 1;
+else if (yyCompareVal(___sw5506___,1,g_GMLMathEpsilon, false)==0) {
+___swc5507___ = 1;
 }
-else if (yyCompareVal(___sw5502___,2,g_GMLMathEpsilon, false)==0) {
-___swc5503___ = 2;
+else if (yyCompareVal(___sw5506___,2,g_GMLMathEpsilon, false)==0) {
+___swc5507___ = 2;
 }
-else if (yyCompareVal(___sw5502___,3,g_GMLMathEpsilon, false)==0) {
-___swc5503___ = 3;
+else if (yyCompareVal(___sw5506___,3,g_GMLMathEpsilon, false)==0) {
+___swc5507___ = 3;
 }
-switch( ___swc5503___ ) {
+switch( ___swc5507___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018F2);
 _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
@@ -1949812,21 +1950137,21 @@ _inst.gmlprogresivo=0;
 function gml_Object_obj_superflower_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5506___ = global.gmlapariencia; 
-var ___swc5507___ = -1;
-if (yyCompareVal(___sw5506___,0,g_GMLMathEpsilon, false)==0) {
-___swc5507___ = 0;
+var ___sw5510___ = global.gmlapariencia; 
+var ___swc5511___ = -1;
+if (yyCompareVal(___sw5510___,0,g_GMLMathEpsilon, false)==0) {
+___swc5511___ = 0;
 }
-else if (yyCompareVal(___sw5506___,1,g_GMLMathEpsilon, false)==0) {
-___swc5507___ = 1;
+else if (yyCompareVal(___sw5510___,1,g_GMLMathEpsilon, false)==0) {
+___swc5511___ = 1;
 }
-else if (yyCompareVal(___sw5506___,2,g_GMLMathEpsilon, false)==0) {
-___swc5507___ = 2;
+else if (yyCompareVal(___sw5510___,2,g_GMLMathEpsilon, false)==0) {
+___swc5511___ = 2;
 }
-else if (yyCompareVal(___sw5506___,3,g_GMLMathEpsilon, false)==0) {
-___swc5507___ = 3;
+else if (yyCompareVal(___sw5510___,3,g_GMLMathEpsilon, false)==0) {
+___swc5511___ = 3;
 }
-switch( ___swc5507___ ) {
+switch( ___swc5511___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018F6);
 break;
@@ -1950825,21 +1951150,21 @@ if ( yyfequal(_inst.gmldrag,0)) {draw_sprite_ext( _inst , YYASSET_REF(0x01000360
 // 
 function gml_Object_obj_thwomp_b_Create_0( _inst, _other )
 {
-var ___sw5510___ = global.gmlapariencia; 
-var ___swc5511___ = -1;
-if (yyCompareVal(___sw5510___,0,g_GMLMathEpsilon, false)==0) {
-___swc5511___ = 0;
+var ___sw5514___ = global.gmlapariencia; 
+var ___swc5515___ = -1;
+if (yyCompareVal(___sw5514___,0,g_GMLMathEpsilon, false)==0) {
+___swc5515___ = 0;
 }
-else if (yyCompareVal(___sw5510___,1,g_GMLMathEpsilon, false)==0) {
-___swc5511___ = 1;
+else if (yyCompareVal(___sw5514___,1,g_GMLMathEpsilon, false)==0) {
+___swc5515___ = 1;
 }
-else if (yyCompareVal(___sw5510___,2,g_GMLMathEpsilon, false)==0) {
-___swc5511___ = 2;
+else if (yyCompareVal(___sw5514___,2,g_GMLMathEpsilon, false)==0) {
+___swc5515___ = 2;
 }
-else if (yyCompareVal(___sw5510___,3,g_GMLMathEpsilon, false)==0) {
-___swc5511___ = 3;
+else if (yyCompareVal(___sw5514___,3,g_GMLMathEpsilon, false)==0) {
+___swc5515___ = 3;
 }
-switch( ___swc5511___ ) {
+switch( ___swc5515___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018FA);
 _inst.gmls_thwomp=YYASSET_REF(0x010018FA);
@@ -1950916,21 +1951241,21 @@ _inst.alarm[__yy_gml_array_check_index_set(10)]=2;
 function gml_Object_obj_thwomp_b_Alarm_10( _inst, _other )
 {
 if ( yyfnotequal(_inst.gmldirect_t,1)) {{
-var ___sw5514___ = global.gmlapariencia; 
-var ___swc5515___ = -1;
-if (yyCompareVal(___sw5514___,0,g_GMLMathEpsilon, false)==0) {
-___swc5515___ = 0;
+var ___sw5518___ = global.gmlapariencia; 
+var ___swc5519___ = -1;
+if (yyCompareVal(___sw5518___,0,g_GMLMathEpsilon, false)==0) {
+___swc5519___ = 0;
 }
-else if (yyCompareVal(___sw5514___,1,g_GMLMathEpsilon, false)==0) {
-___swc5515___ = 1;
+else if (yyCompareVal(___sw5518___,1,g_GMLMathEpsilon, false)==0) {
+___swc5519___ = 1;
 }
-else if (yyCompareVal(___sw5514___,2,g_GMLMathEpsilon, false)==0) {
-___swc5515___ = 2;
+else if (yyCompareVal(___sw5518___,2,g_GMLMathEpsilon, false)==0) {
+___swc5519___ = 2;
 }
-else if (yyCompareVal(___sw5514___,3,g_GMLMathEpsilon, false)==0) {
-___swc5515___ = 3;
+else if (yyCompareVal(___sw5518___,3,g_GMLMathEpsilon, false)==0) {
+___swc5519___ = 3;
 }
-switch( ___swc5515___ ) {
+switch( ___swc5519___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010018FC);
 break;
@@ -1950980,18 +1951305,18 @@ break;
 function gml_Object_obj_thwomp_b_Alarm_0( _inst, _other )
 {
 if ( yyfequal(_inst.gmlready,2)) {{
-var ___sw5518___ = _inst.gmldirect_t; 
-var ___swc5519___ = -1;
-if (yyCompareVal(___sw5518___,1,g_GMLMathEpsilon, false)==0) {
-___swc5519___ = 0;
+var ___sw5522___ = _inst.gmldirect_t; 
+var ___swc5523___ = -1;
+if (yyCompareVal(___sw5522___,1,g_GMLMathEpsilon, false)==0) {
+___swc5523___ = 0;
 }
-else if (yyCompareVal(___sw5518___,2,g_GMLMathEpsilon, false)==0) {
-___swc5519___ = 1;
+else if (yyCompareVal(___sw5522___,2,g_GMLMathEpsilon, false)==0) {
+___swc5523___ = 1;
 }
-else if (yyCompareVal(___sw5518___,3,g_GMLMathEpsilon, false)==0) {
-___swc5519___ = 2;
+else if (yyCompareVal(___sw5522___,3,g_GMLMathEpsilon, false)==0) {
+___swc5523___ = 2;
 }
-switch( ___swc5519___ ) {
+switch( ___swc5523___ ) {
 case 0: {
 _inst.vspeed=(-1);
 break;
@@ -1951314,18 +1951639,18 @@ _inst.gmlsalpi=0;
 _inst.gmlsalpicadura=0;
 }
 ;};
-var ___sw5522___ = _inst.gmldirect_t; 
-var ___swc5523___ = -1;
-if (yyCompareVal(___sw5522___,1,g_GMLMathEpsilon, false)==0) {
-___swc5523___ = 0;
+var ___sw5526___ = _inst.gmldirect_t; 
+var ___swc5527___ = -1;
+if (yyCompareVal(___sw5526___,1,g_GMLMathEpsilon, false)==0) {
+___swc5527___ = 0;
 }
-else if (yyCompareVal(___sw5522___,2,g_GMLMathEpsilon, false)==0) {
-___swc5523___ = 1;
+else if (yyCompareVal(___sw5526___,2,g_GMLMathEpsilon, false)==0) {
+___swc5527___ = 1;
 }
-else if (yyCompareVal(___sw5522___,3,g_GMLMathEpsilon, false)==0) {
-___swc5523___ = 2;
+else if (yyCompareVal(___sw5526___,3,g_GMLMathEpsilon, false)==0) {
+___swc5527___ = 2;
 }
-switch( ___swc5523___ ) {
+switch( ___swc5527___ ) {
 case 0: {
 if ( yyfless(_inst.gmlready,2)) {event_user( _inst , _other , 4 );}
 ;
@@ -1952109,21 +1952434,21 @@ if ( yyfgreaterequal(_inst.gmlprogresivo,1)) {draw_sprite( _inst , ( yyfgreatere
 // 
 function gml_Object_obj_thwomp_Create_0( _inst, _other )
 {
-var ___sw5526___ = global.gmlapariencia; 
-var ___swc5527___ = -1;
-if (yyCompareVal(___sw5526___,0,g_GMLMathEpsilon, false)==0) {
-___swc5527___ = 0;
+var ___sw5530___ = global.gmlapariencia; 
+var ___swc5531___ = -1;
+if (yyCompareVal(___sw5530___,0,g_GMLMathEpsilon, false)==0) {
+___swc5531___ = 0;
 }
-else if (yyCompareVal(___sw5526___,1,g_GMLMathEpsilon, false)==0) {
-___swc5527___ = 1;
+else if (yyCompareVal(___sw5530___,1,g_GMLMathEpsilon, false)==0) {
+___swc5531___ = 1;
 }
-else if (yyCompareVal(___sw5526___,2,g_GMLMathEpsilon, false)==0) {
-___swc5527___ = 2;
+else if (yyCompareVal(___sw5530___,2,g_GMLMathEpsilon, false)==0) {
+___swc5531___ = 2;
 }
-else if (yyCompareVal(___sw5526___,3,g_GMLMathEpsilon, false)==0) {
-___swc5527___ = 3;
+else if (yyCompareVal(___sw5530___,3,g_GMLMathEpsilon, false)==0) {
+___swc5531___ = 3;
 }
-switch( ___swc5527___ ) {
+switch( ___swc5531___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001906);
 _inst.gmls_thwomp=YYASSET_REF(0x01001906);
@@ -1952291,25 +1952616,25 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001CF) ))) {{
 if ( yyfnotequal(yyInst(_inst,_other,YYASSET_REF(0x000001CF)).vspeed,0)) {{
 if ( (yyGetBool(yyfnotequal(global.gmlbg_level,"forest"))) && (yyGetBool(!yyGetBool(gml_Script_snd3dw_playing( _inst , _other , YYASSET_REF(0x0200020B) ))))) {gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x0200020B), 0, false );}
 ;
-var ___sw5538___ = global.gmlbg_level; 
-var ___swc5539___ = -1;
-if (yyCompareVal(___sw5538___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5539___ = 0;
+var ___sw5542___ = global.gmlbg_level; 
+var ___swc5543___ = -1;
+if (yyCompareVal(___sw5542___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5543___ = 0;
 }
-else if (yyCompareVal(___sw5538___,"mountain",g_GMLMathEpsilon, false)==0) {
-___swc5539___ = 1;
+else if (yyCompareVal(___sw5542___,"mountain",g_GMLMathEpsilon, false)==0) {
+___swc5543___ = 1;
 }
-switch( ___swc5539___ ) {
+switch( ___swc5543___ ) {
 case 0: {
-var ___sw5540___ = global.gmlapariencia; 
-var ___swc5541___ = -1;
-if (yyCompareVal(___sw5540___,1,g_GMLMathEpsilon, false)==0) {
-___swc5541___ = 0;
+var ___sw5544___ = global.gmlapariencia; 
+var ___swc5545___ = -1;
+if (yyCompareVal(___sw5544___,1,g_GMLMathEpsilon, false)==0) {
+___swc5545___ = 0;
 }
-else if (yyCompareVal(___sw5540___,3,g_GMLMathEpsilon, false)==0) {
-___swc5541___ = 1;
+else if (yyCompareVal(___sw5544___,3,g_GMLMathEpsilon, false)==0) {
+___swc5545___ = 1;
 }
-switch( ___swc5541___ ) {
+switch( ___swc5545___ ) {
 case 0: {
 gmlsprite_l=YYASSET_REF(0x01001CF7);
 break;
@@ -1952327,15 +1952652,15 @@ break;
 }
 case 1: {
 if ( yyfequal(global.gmlmodo_noche,1)) {{
-var ___sw5542___ = global.gmlapariencia; 
-var ___swc5543___ = -1;
-if (yyCompareVal(___sw5542___,1,g_GMLMathEpsilon, false)==0) {
-___swc5543___ = 0;
+var ___sw5546___ = global.gmlapariencia; 
+var ___swc5547___ = -1;
+if (yyCompareVal(___sw5546___,1,g_GMLMathEpsilon, false)==0) {
+___swc5547___ = 0;
 }
-else if (yyCompareVal(___sw5542___,3,g_GMLMathEpsilon, false)==0) {
-___swc5543___ = 1;
+else if (yyCompareVal(___sw5546___,3,g_GMLMathEpsilon, false)==0) {
+___swc5547___ = 1;
 }
-switch( ___swc5543___ ) {
+switch( ___swc5547___ ) {
 case 0: {
 gmlsprite_l=YYASSET_REF(0x01001CF7);
 break;
@@ -1952356,15 +1952681,15 @@ break;
 }
 default: {
 if ( yyfequal(global.gmlmodo_noche,1)) {{
-var ___sw5544___ = global.gmlapariencia; 
-var ___swc5545___ = -1;
-if (yyCompareVal(___sw5544___,1,g_GMLMathEpsilon, false)==0) {
-___swc5545___ = 0;
+var ___sw5548___ = global.gmlapariencia; 
+var ___swc5549___ = -1;
+if (yyCompareVal(___sw5548___,1,g_GMLMathEpsilon, false)==0) {
+___swc5549___ = 0;
 }
-else if (yyCompareVal(___sw5544___,3,g_GMLMathEpsilon, false)==0) {
-___swc5545___ = 1;
+else if (yyCompareVal(___sw5548___,3,g_GMLMathEpsilon, false)==0) {
+___swc5549___ = 1;
 }
-switch( ___swc5545___ ) {
+switch( ___swc5549___ ) {
 case 0: {
 gmlsprite_l=YYASSET_REF(0x01001CF6);
 break;
@@ -1952382,15 +1952707,15 @@ break;
 }
 ;}
  else {{
-var ___sw5546___ = global.gmlapariencia; 
-var ___swc5547___ = -1;
-if (yyCompareVal(___sw5546___,1,g_GMLMathEpsilon, false)==0) {
-___swc5547___ = 0;
+var ___sw5550___ = global.gmlapariencia; 
+var ___swc5551___ = -1;
+if (yyCompareVal(___sw5550___,1,g_GMLMathEpsilon, false)==0) {
+___swc5551___ = 0;
 }
-else if (yyCompareVal(___sw5546___,3,g_GMLMathEpsilon, false)==0) {
-___swc5547___ = 1;
+else if (yyCompareVal(___sw5550___,3,g_GMLMathEpsilon, false)==0) {
+___swc5551___ = 1;
 }
-switch( ___swc5547___ ) {
+switch( ___swc5551___ ) {
 case 0: {
 gmlsprite_l=YYASSET_REF(0x01001CF8);
 break;
@@ -1952501,21 +1952826,21 @@ _inst.gmldir_act=0;
 }
 ;}
  else {if ( yyfequal(_inst.gmlready,2)) {{
-var ___sw5550___ = _inst.gmldirect_t; 
-var ___swc5551___ = -1;
-if (yyCompareVal(___sw5550___,1,g_GMLMathEpsilon, false)==0) {
-___swc5551___ = 0;
+var ___sw5554___ = _inst.gmldirect_t; 
+var ___swc5555___ = -1;
+if (yyCompareVal(___sw5554___,1,g_GMLMathEpsilon, false)==0) {
+___swc5555___ = 0;
 }
-else if (yyCompareVal(___sw5550___,2,g_GMLMathEpsilon, false)==0) {
-___swc5551___ = 1;
+else if (yyCompareVal(___sw5554___,2,g_GMLMathEpsilon, false)==0) {
+___swc5555___ = 1;
 }
-else if (yyCompareVal(___sw5550___,3,g_GMLMathEpsilon, false)==0) {
-___swc5551___ = 2;
+else if (yyCompareVal(___sw5554___,3,g_GMLMathEpsilon, false)==0) {
+___swc5555___ = 2;
 }
-else if (yyCompareVal(___sw5550___,4,g_GMLMathEpsilon, false)==0) {
-___swc5551___ = 3;
+else if (yyCompareVal(___sw5554___,4,g_GMLMathEpsilon, false)==0) {
+___swc5555___ = 3;
 }
-switch( ___swc5551___ ) {
+switch( ___swc5555___ ) {
 case 0: {
 _inst.vspeed=(-1);
 break;
@@ -1952634,18 +1952959,18 @@ if ( yyGetBool(instance_exists( YYASSET_REF(0x000001F1) ))) {{
 var gml_d = _inst.gmldirect_t;
 if ( yyfequal(gml_d,0)) {gml_d=_inst.gmldir_act;}
 ;
-var ___sw5554___ = gml_d; 
-var ___swc5555___ = -1;
-if (yyCompareVal(___sw5554___,0,g_GMLMathEpsilon, false)==0 || yyCompareVal(___sw5554___,4,g_GMLMathEpsilon, false)==0 || yyCompareVal(___sw5554___,1,g_GMLMathEpsilon, false)==0) {
-___swc5555___ = 0;
+var ___sw5558___ = gml_d; 
+var ___swc5559___ = -1;
+if (yyCompareVal(___sw5558___,0,g_GMLMathEpsilon, false)==0 || yyCompareVal(___sw5558___,4,g_GMLMathEpsilon, false)==0 || yyCompareVal(___sw5558___,1,g_GMLMathEpsilon, false)==0) {
+___swc5559___ = 0;
 }
-else if (yyCompareVal(___sw5554___,2,g_GMLMathEpsilon, false)==0) {
-___swc5555___ = 1;
+else if (yyCompareVal(___sw5558___,2,g_GMLMathEpsilon, false)==0) {
+___swc5559___ = 1;
 }
-else if (yyCompareVal(___sw5554___,3,g_GMLMathEpsilon, false)==0) {
-___swc5555___ = 2;
+else if (yyCompareVal(___sw5558___,3,g_GMLMathEpsilon, false)==0) {
+___swc5559___ = 2;
 }
-switch( ___swc5555___ ) {
+switch( ___swc5559___ ) {
 case 0: {
 _inst.sprite_index=_inst.gmls_thwomp;
 if ( yyfequal(_inst.gmlready,0)) {{
@@ -1953086,24 +1953411,24 @@ gml_d=gml_al;
 ;}
 ;
 var gml_ya = (yyGetBool(yyfequal(_inst.gmldirect_t,0))) && (yyGetBool(yyfnotequal(gml_d,0)));
-var ___sw5558___ = gml_d; 
-var ___swc5559___ = -1;
-if (yyCompareVal(___sw5558___,0,g_GMLMathEpsilon, false)==0) {
-___swc5559___ = 0;
+var ___sw5562___ = gml_d; 
+var ___swc5563___ = -1;
+if (yyCompareVal(___sw5562___,0,g_GMLMathEpsilon, false)==0) {
+___swc5563___ = 0;
 }
-else if (yyCompareVal(___sw5558___,1,g_GMLMathEpsilon, false)==0) {
-___swc5559___ = 1;
+else if (yyCompareVal(___sw5562___,1,g_GMLMathEpsilon, false)==0) {
+___swc5563___ = 1;
 }
-else if (yyCompareVal(___sw5558___,2,g_GMLMathEpsilon, false)==0) {
-___swc5559___ = 2;
+else if (yyCompareVal(___sw5562___,2,g_GMLMathEpsilon, false)==0) {
+___swc5563___ = 2;
 }
-else if (yyCompareVal(___sw5558___,3,g_GMLMathEpsilon, false)==0) {
-___swc5559___ = 3;
+else if (yyCompareVal(___sw5562___,3,g_GMLMathEpsilon, false)==0) {
+___swc5563___ = 3;
 }
-else if (yyCompareVal(___sw5558___,4,g_GMLMathEpsilon, false)==0) {
-___swc5559___ = 4;
+else if (yyCompareVal(___sw5562___,4,g_GMLMathEpsilon, false)==0) {
+___swc5563___ = 4;
 }
-switch( ___swc5559___ ) {
+switch( ___swc5563___ ) {
 case 0: {
 event_user( _inst , _other , 4 );
 break;
@@ -1954868,39 +1955193,39 @@ if ( yyfequal(_inst.gmlready,1)) {{
 gmlnewKey=g_pBuiltIn.keyboard_key;
 if ( yyfequal(gmlnewKey,27)) {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000305), 0, false );
-var ___sw5564___ = _inst.gmlkey; 
-var ___swc5565___ = -1;
-if (yyCompareVal(___sw5564___,0,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 0;
+var ___sw5568___ = _inst.gmlkey; 
+var ___swc5569___ = -1;
+if (yyCompareVal(___sw5568___,0,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 0;
 }
-else if (yyCompareVal(___sw5564___,1,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 1;
+else if (yyCompareVal(___sw5568___,1,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 1;
 }
-else if (yyCompareVal(___sw5564___,2,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 2;
+else if (yyCompareVal(___sw5568___,2,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 2;
 }
-else if (yyCompareVal(___sw5564___,3,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 3;
+else if (yyCompareVal(___sw5568___,3,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 3;
 }
-else if (yyCompareVal(___sw5564___,4,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 4;
+else if (yyCompareVal(___sw5568___,4,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 4;
 }
-else if (yyCompareVal(___sw5564___,5,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 5;
+else if (yyCompareVal(___sw5568___,5,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 5;
 }
-else if (yyCompareVal(___sw5564___,6,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 6;
+else if (yyCompareVal(___sw5568___,6,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 6;
 }
-else if (yyCompareVal(___sw5564___,7,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 7;
+else if (yyCompareVal(___sw5568___,7,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 7;
 }
-else if (yyCompareVal(___sw5564___,8,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 8;
+else if (yyCompareVal(___sw5568___,8,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 8;
 }
-else if (yyCompareVal(___sw5564___,9,g_GMLMathEpsilon, false)==0) {
-___swc5565___ = 9;
+else if (yyCompareVal(___sw5568___,9,g_GMLMathEpsilon, false)==0) {
+___swc5569___ = 9;
 }
-switch( ___swc5565___ ) {
+switch( ___swc5569___ ) {
 case 0: {
 global.gmllanzar_agarrar=88;
 break;
@@ -1954947,39 +1955272,39 @@ break;
 ;}
  else {{
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000042), 0, false );
-var ___sw5566___ = _inst.gmlkey; 
-var ___swc5567___ = -1;
-if (yyCompareVal(___sw5566___,0,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 0;
+var ___sw5570___ = _inst.gmlkey; 
+var ___swc5571___ = -1;
+if (yyCompareVal(___sw5570___,0,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 0;
 }
-else if (yyCompareVal(___sw5566___,1,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 1;
+else if (yyCompareVal(___sw5570___,1,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 1;
 }
-else if (yyCompareVal(___sw5566___,2,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 2;
+else if (yyCompareVal(___sw5570___,2,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 2;
 }
-else if (yyCompareVal(___sw5566___,3,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 3;
+else if (yyCompareVal(___sw5570___,3,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 3;
 }
-else if (yyCompareVal(___sw5566___,4,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 4;
+else if (yyCompareVal(___sw5570___,4,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 4;
 }
-else if (yyCompareVal(___sw5566___,5,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 5;
+else if (yyCompareVal(___sw5570___,5,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 5;
 }
-else if (yyCompareVal(___sw5566___,6,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 6;
+else if (yyCompareVal(___sw5570___,6,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 6;
 }
-else if (yyCompareVal(___sw5566___,7,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 7;
+else if (yyCompareVal(___sw5570___,7,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 7;
 }
-else if (yyCompareVal(___sw5566___,8,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 8;
+else if (yyCompareVal(___sw5570___,8,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 8;
 }
-else if (yyCompareVal(___sw5566___,9,g_GMLMathEpsilon, false)==0) {
-___swc5567___ = 9;
+else if (yyCompareVal(___sw5570___,9,g_GMLMathEpsilon, false)==0) {
+___swc5571___ = 9;
 }
-switch( ___swc5567___ ) {
+switch( ___swc5571___ ) {
 case 0: {
 if ( (yyGetBool(yyfequal(gmlnewKey,162))) || (yyGetBool(yyfequal(gmlnewKey,163)))) {global.gmllanzar_agarrar=17;}
  else {global.gmllanzar_agarrar=gmlnewKey;};
@@ -1955968,7 +1956293,7 @@ io_clear(  );
 ;}
 ;
 var gml_cx = web_chat_leer(  );
-if ( yyfnotequal(gml_cx,"")) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___98 = __yy_method( _inst, gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1)),gml_cx) );}
+if ( yyfnotequal(gml_cx,"")) {gml_Script_mp_enviar( _inst , _other , __yy_gml_object_create( _inst, (global.gml___struct___100 = __yy_method( _inst, gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1)),gml_cx) );}
 ;
 }
 ;}
@@ -1955992,11 +1956317,11 @@ _inst.gmlstart_pulsado=true;
 }
 };
 }
-function gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1( _inst, _other){ 
+function gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1( _inst, _other){ 
 if ((--_inst.__yyCreatedByNew) < 0) {{ yyError( "calling a constructor directly - constructors should only be called using new" ); }} 
-if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___98@gml_Object_obj_mj_control_Step_1"; }
-if (gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1.prototype.__type === undefined) { gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1.prototype.__type = "gml_Script____struct___98@gml_Object_obj_mj_control_Step_1"; }{ 
-if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1.prototype);
+if (_inst.__yyIsGMLObject) { _inst.__type = "gml_Script____struct___100@gml_Object_obj_mj_control_Step_1"; }
+if (gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1.prototype.__type === undefined) { gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1.prototype.__type = "gml_Script____struct___100@gml_Object_obj_mj_control_Step_1"; }{ 
+if (_inst.__yyIsGMLObject) Object.setPrototypeOf( _inst, gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1.prototype);
 { var $$args = Array.prototype.slice.call(arguments);
 {
 _inst.gmlt="chat";
@@ -1959439,21 +1959764,21 @@ draw_sprite_ext( _inst , YYASSET_REF(0x01002191), 0, yyfminus(__yy_gml_errCheck(
 function gml_Object_obj_torbellino_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5570___ = global.gmlapariencia; 
-var ___swc5571___ = -1;
-if (yyCompareVal(___sw5570___,0,g_GMLMathEpsilon, false)==0) {
-___swc5571___ = 0;
+var ___sw5574___ = global.gmlapariencia; 
+var ___swc5575___ = -1;
+if (yyCompareVal(___sw5574___,0,g_GMLMathEpsilon, false)==0) {
+___swc5575___ = 0;
 }
-else if (yyCompareVal(___sw5570___,1,g_GMLMathEpsilon, false)==0) {
-___swc5571___ = 1;
+else if (yyCompareVal(___sw5574___,1,g_GMLMathEpsilon, false)==0) {
+___swc5575___ = 1;
 }
-else if (yyCompareVal(___sw5570___,2,g_GMLMathEpsilon, false)==0) {
-___swc5571___ = 2;
+else if (yyCompareVal(___sw5574___,2,g_GMLMathEpsilon, false)==0) {
+___swc5575___ = 2;
 }
-else if (yyCompareVal(___sw5570___,3,g_GMLMathEpsilon, false)==0) {
-___swc5571___ = 3;
+else if (yyCompareVal(___sw5574___,3,g_GMLMathEpsilon, false)==0) {
+___swc5575___ = 3;
 }
-switch( ___swc5571___ ) {
+switch( ___swc5575___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100199C);
 break;
@@ -1959600,21 +1959925,21 @@ __yy__v14013.gmlnumber=2.1;
 // 
 function gml_Object_obj_torbellino_Create_0( _inst, _other )
 {
-var ___sw5574___ = global.gmlapariencia; 
-var ___swc5575___ = -1;
-if (yyCompareVal(___sw5574___,0,g_GMLMathEpsilon, false)==0) {
-___swc5575___ = 0;
+var ___sw5578___ = global.gmlapariencia; 
+var ___swc5579___ = -1;
+if (yyCompareVal(___sw5578___,0,g_GMLMathEpsilon, false)==0) {
+___swc5579___ = 0;
 }
-else if (yyCompareVal(___sw5574___,1,g_GMLMathEpsilon, false)==0) {
-___swc5575___ = 1;
+else if (yyCompareVal(___sw5578___,1,g_GMLMathEpsilon, false)==0) {
+___swc5579___ = 1;
 }
-else if (yyCompareVal(___sw5574___,2,g_GMLMathEpsilon, false)==0) {
-___swc5575___ = 2;
+else if (yyCompareVal(___sw5578___,2,g_GMLMathEpsilon, false)==0) {
+___swc5579___ = 2;
 }
-else if (yyCompareVal(___sw5574___,3,g_GMLMathEpsilon, false)==0) {
-___swc5575___ = 3;
+else if (yyCompareVal(___sw5578___,3,g_GMLMathEpsilon, false)==0) {
+___swc5579___ = 3;
 }
-switch( ___swc5575___ ) {
+switch( ___swc5579___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100199C);
 break;
@@ -1959956,21 +1960281,21 @@ var gmldark;
 event_inherited( _inst , _other  );
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {gmldark=1;}
  else {gmldark=0;};
-var ___sw5578___ = global.gmlapariencia; 
-var ___swc5579___ = -1;
-if (yyCompareVal(___sw5578___,0,g_GMLMathEpsilon, false)==0) {
-___swc5579___ = 0;
+var ___sw5582___ = global.gmlapariencia; 
+var ___swc5583___ = -1;
+if (yyCompareVal(___sw5582___,0,g_GMLMathEpsilon, false)==0) {
+___swc5583___ = 0;
 }
-else if (yyCompareVal(___sw5578___,1,g_GMLMathEpsilon, false)==0) {
-___swc5579___ = 1;
+else if (yyCompareVal(___sw5582___,1,g_GMLMathEpsilon, false)==0) {
+___swc5583___ = 1;
 }
-else if (yyCompareVal(___sw5578___,2,g_GMLMathEpsilon, false)==0) {
-___swc5579___ = 2;
+else if (yyCompareVal(___sw5582___,2,g_GMLMathEpsilon, false)==0) {
+___swc5583___ = 2;
 }
-else if (yyCompareVal(___sw5578___,3,g_GMLMathEpsilon, false)==0) {
-___swc5579___ = 3;
+else if (yyCompareVal(___sw5582___,3,g_GMLMathEpsilon, false)==0) {
+___swc5583___ = 3;
 }
-switch( ___swc5579___ ) {
+switch( ___swc5583___ ) {
 case 0: {
 _inst.gmlsprite=YYASSET_REF(0x01001827);
 _inst.gmlpart=YYASSET_REF(0x01001825);
@@ -1960171,21 +1960496,21 @@ __yy__v14022.image_xscale=_inst.image_xscale;
 __yy__v14022.image_yscale=_inst.image_yscale;
 __yy__v14022.gmlwarp=_inst.gmlwarp;
 __yy__v14022.gmlw_direct=_inst.gmlt_direct_t;
-var ___sw5586___ = _inst.gmlt_direct_t; 
-var ___swc5587___ = -1;
-if (yyCompareVal(___sw5586___,0,g_GMLMathEpsilon, false)==0) {
-___swc5587___ = 0;
+var ___sw5590___ = _inst.gmlt_direct_t; 
+var ___swc5591___ = -1;
+if (yyCompareVal(___sw5590___,0,g_GMLMathEpsilon, false)==0) {
+___swc5591___ = 0;
 }
-else if (yyCompareVal(___sw5586___,1,g_GMLMathEpsilon, false)==0) {
-___swc5587___ = 1;
+else if (yyCompareVal(___sw5590___,1,g_GMLMathEpsilon, false)==0) {
+___swc5591___ = 1;
 }
-else if (yyCompareVal(___sw5586___,2,g_GMLMathEpsilon, false)==0) {
-___swc5587___ = 2;
+else if (yyCompareVal(___sw5590___,2,g_GMLMathEpsilon, false)==0) {
+___swc5591___ = 2;
 }
-else if (yyCompareVal(___sw5586___,3,g_GMLMathEpsilon, false)==0) {
-___swc5587___ = 3;
+else if (yyCompareVal(___sw5590___,3,g_GMLMathEpsilon, false)==0) {
+___swc5591___ = 3;
 }
-switch( ___swc5587___ ) {
+switch( ___swc5591___ ) {
 case 0: {
 __yy__v14022.gmlw_posx=yyfplus(__yy_gml_errCheck(_inst.gmlt_x_pos),16);
 __yy__v14022.gmlw_posy=_inst.gmlt_y_pos;
@@ -1960208,21 +1960533,21 @@ break;
 }
 }
 ;
-var ___sw5588___ = _inst.gmldirect_t; 
-var ___swc5589___ = -1;
-if (yyCompareVal(___sw5588___,0,g_GMLMathEpsilon, false)==0) {
-___swc5589___ = 0;
+var ___sw5592___ = _inst.gmldirect_t; 
+var ___swc5593___ = -1;
+if (yyCompareVal(___sw5592___,0,g_GMLMathEpsilon, false)==0) {
+___swc5593___ = 0;
 }
-else if (yyCompareVal(___sw5588___,1,g_GMLMathEpsilon, false)==0) {
-___swc5589___ = 1;
+else if (yyCompareVal(___sw5592___,1,g_GMLMathEpsilon, false)==0) {
+___swc5593___ = 1;
 }
-else if (yyCompareVal(___sw5588___,2,g_GMLMathEpsilon, false)==0) {
-___swc5589___ = 2;
+else if (yyCompareVal(___sw5592___,2,g_GMLMathEpsilon, false)==0) {
+___swc5593___ = 2;
 }
-else if (yyCompareVal(___sw5588___,3,g_GMLMathEpsilon, false)==0) {
-___swc5589___ = 3;
+else if (yyCompareVal(___sw5592___,3,g_GMLMathEpsilon, false)==0) {
+___swc5593___ = 3;
 }
-switch( ___swc5589___ ) {
+switch( ___swc5593___ ) {
 case 0: {
 __yy__v14022.gmlm_posx=yyfplus(__yy_gml_errCheck(__yy__v14022.x),16);
 __yy__v14022.gmlm_posy=__yy__v14022.y;
@@ -1960246,21 +1960571,21 @@ break;
 }
 ;
 if ( yyfequal(_inst.gmlplant,1)) {{
-var ___sw5590___ = _inst.gmldirect_t; 
-var ___swc5591___ = -1;
-if (yyCompareVal(___sw5590___,0,g_GMLMathEpsilon, false)==0) {
-___swc5591___ = 0;
+var ___sw5594___ = _inst.gmldirect_t; 
+var ___swc5595___ = -1;
+if (yyCompareVal(___sw5594___,0,g_GMLMathEpsilon, false)==0) {
+___swc5595___ = 0;
 }
-else if (yyCompareVal(___sw5590___,1,g_GMLMathEpsilon, false)==0) {
-___swc5591___ = 1;
+else if (yyCompareVal(___sw5594___,1,g_GMLMathEpsilon, false)==0) {
+___swc5595___ = 1;
 }
-else if (yyCompareVal(___sw5590___,2,g_GMLMathEpsilon, false)==0) {
-___swc5591___ = 2;
+else if (yyCompareVal(___sw5594___,2,g_GMLMathEpsilon, false)==0) {
+___swc5595___ = 2;
 }
-else if (yyCompareVal(___sw5590___,3,g_GMLMathEpsilon, false)==0) {
-___swc5591___ = 3;
+else if (yyCompareVal(___sw5594___,3,g_GMLMathEpsilon, false)==0) {
+___swc5595___ = 3;
 }
-switch( ___swc5591___ ) {
+switch( ___swc5595___ ) {
 case 0: {
 gmlplant=gml_Script_instance_create( __yy__v14022 , _inst , yyfplus(__yy_gml_errCheck(__yy__v14022.x),16), yyfplus(__yy_gml_errCheck(__yy__v14022.y),16), YYASSET_REF(0x00000260) );
 break;
@@ -1960507,21 +1960832,21 @@ function gml_Object_obj_tuberia_res_Step_2( _inst, _other )
 var gmldark;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {gmldark=1;}
  else {gmldark=0;};
-var ___sw5600___ = global.gmlapariencia; 
-var ___swc5601___ = -1;
-if (yyCompareVal(___sw5600___,0,g_GMLMathEpsilon, false)==0) {
-___swc5601___ = 0;
+var ___sw5604___ = global.gmlapariencia; 
+var ___swc5605___ = -1;
+if (yyCompareVal(___sw5604___,0,g_GMLMathEpsilon, false)==0) {
+___swc5605___ = 0;
 }
-else if (yyCompareVal(___sw5600___,1,g_GMLMathEpsilon, false)==0) {
-___swc5601___ = 1;
+else if (yyCompareVal(___sw5604___,1,g_GMLMathEpsilon, false)==0) {
+___swc5605___ = 1;
 }
-else if (yyCompareVal(___sw5600___,2,g_GMLMathEpsilon, false)==0) {
-___swc5601___ = 2;
+else if (yyCompareVal(___sw5604___,2,g_GMLMathEpsilon, false)==0) {
+___swc5605___ = 2;
 }
-else if (yyCompareVal(___sw5600___,3,g_GMLMathEpsilon, false)==0) {
-___swc5601___ = 3;
+else if (yyCompareVal(___sw5604___,3,g_GMLMathEpsilon, false)==0) {
+___swc5605___ = 3;
 }
-switch( ___swc5601___ ) {
+switch( ___swc5605___ ) {
 case 0: {
 _inst.gmlsprite=YYASSET_REF(0x01001827);
 _inst.gmlpart=YYASSET_REF(0x01001825);
@@ -1960592,21 +1960917,21 @@ if ( yyfgreater(_inst.gmlwarp,0)) {event_user( _inst , _other , 5 );}
  else {if ( yyfequal(_inst.gmlcrecer,1)) {{
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x02000212) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000212), 0, false );
-var ___sw5602___ = _inst.gmldirect_t; 
-var ___swc5603___ = -1;
-if (yyCompareVal(___sw5602___,0,g_GMLMathEpsilon, false)==0) {
-___swc5603___ = 0;
+var ___sw5606___ = _inst.gmldirect_t; 
+var ___swc5607___ = -1;
+if (yyCompareVal(___sw5606___,0,g_GMLMathEpsilon, false)==0) {
+___swc5607___ = 0;
 }
-else if (yyCompareVal(___sw5602___,1,g_GMLMathEpsilon, false)==0) {
-___swc5603___ = 1;
+else if (yyCompareVal(___sw5606___,1,g_GMLMathEpsilon, false)==0) {
+___swc5607___ = 1;
 }
-else if (yyCompareVal(___sw5602___,2,g_GMLMathEpsilon, false)==0) {
-___swc5603___ = 2;
+else if (yyCompareVal(___sw5606___,2,g_GMLMathEpsilon, false)==0) {
+___swc5607___ = 2;
 }
-else if (yyCompareVal(___sw5602___,3,g_GMLMathEpsilon, false)==0) {
-___swc5603___ = 3;
+else if (yyCompareVal(___sw5606___,3,g_GMLMathEpsilon, false)==0) {
+___swc5607___ = 3;
 }
-switch( ___swc5603___ ) {
+switch( ___swc5607___ ) {
 case 0: {
 _inst.y=yyfminus(_inst.y,16);
 _inst.gmly_draw=yyfminus(_inst.gmly_draw,16);
@@ -1960641,21 +1960966,21 @@ if ( yyfgreater(_inst.gmlwarp,0)) {event_user( _inst , _other , 5 );}
  else {if ( yyfequal(_inst.gmlcrecer,2)) {{
 gml_Script_snd3dw_stop( _inst , _other , YYASSET_REF(0x02000212) );
 gml_Script_snd3dw_play( _inst , _other , YYASSET_REF(0x02000212), 0, false );
-var ___sw5604___ = _inst.gmldirect_t; 
-var ___swc5605___ = -1;
-if (yyCompareVal(___sw5604___,0,g_GMLMathEpsilon, false)==0) {
-___swc5605___ = 0;
+var ___sw5608___ = _inst.gmldirect_t; 
+var ___swc5609___ = -1;
+if (yyCompareVal(___sw5608___,0,g_GMLMathEpsilon, false)==0) {
+___swc5609___ = 0;
 }
-else if (yyCompareVal(___sw5604___,1,g_GMLMathEpsilon, false)==0) {
-___swc5605___ = 1;
+else if (yyCompareVal(___sw5608___,1,g_GMLMathEpsilon, false)==0) {
+___swc5609___ = 1;
 }
-else if (yyCompareVal(___sw5604___,2,g_GMLMathEpsilon, false)==0) {
-___swc5605___ = 2;
+else if (yyCompareVal(___sw5608___,2,g_GMLMathEpsilon, false)==0) {
+___swc5609___ = 2;
 }
-else if (yyCompareVal(___sw5604___,3,g_GMLMathEpsilon, false)==0) {
-___swc5605___ = 3;
+else if (yyCompareVal(___sw5608___,3,g_GMLMathEpsilon, false)==0) {
+___swc5609___ = 3;
 }
-switch( ___swc5605___ ) {
+switch( ___swc5609___ ) {
 case 0: {
 _inst.y=yyfplus(_inst.y,16);
 _inst.gmly_draw=yyfplus(_inst.gmly_draw,16);
@@ -1960689,21 +1961014,21 @@ if ( yyfgreater(_inst.gmlwarp,0)) {event_user( _inst , _other , 5 );}
 ;}
 ;};};};
 if ( (yyGetBool(mouse_check_button( 1 ))) && (yyGetBool(yyfequal(yyInst(_inst,_other,YYASSET_REF(0x0000012D)).gmlexpand_open,0))) && (yyGetBool(yyfequal(_inst.gmlpoder_girar,1))) && (yyGetBool(yyfequal(_inst.gmlright,0))) && (yyGetBool(yyfequal(_inst.gmlleft,0)))) {{
-var ___sw5606___ = _inst.gmldirect_t; 
-var ___swc5607___ = -1;
-if (yyCompareVal(___sw5606___,0,g_GMLMathEpsilon, false)==0) {
-___swc5607___ = 0;
+var ___sw5610___ = _inst.gmldirect_t; 
+var ___swc5611___ = -1;
+if (yyCompareVal(___sw5610___,0,g_GMLMathEpsilon, false)==0) {
+___swc5611___ = 0;
 }
-else if (yyCompareVal(___sw5606___,1,g_GMLMathEpsilon, false)==0) {
-___swc5607___ = 1;
+else if (yyCompareVal(___sw5610___,1,g_GMLMathEpsilon, false)==0) {
+___swc5611___ = 1;
 }
-else if (yyCompareVal(___sw5606___,2,g_GMLMathEpsilon, false)==0) {
-___swc5607___ = 2;
+else if (yyCompareVal(___sw5610___,2,g_GMLMathEpsilon, false)==0) {
+___swc5611___ = 2;
 }
-else if (yyCompareVal(___sw5606___,3,g_GMLMathEpsilon, false)==0) {
-___swc5607___ = 3;
+else if (yyCompareVal(___sw5610___,3,g_GMLMathEpsilon, false)==0) {
+___swc5611___ = 3;
 }
-switch( ___swc5607___ ) {
+switch( ___swc5611___ ) {
 case 0: {
 if ( (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),32)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),yyfplus(__yy_gml_errCheck(_inst.x),64)))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),16)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),32)))) && (yyGetBool(yyfequal(_inst.gmlsize,0)))) {_inst.gmlright=1;}
  else {if ( (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_x(),yyfminus(__yy_gml_errCheck(_inst.x),32)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_x(),_inst.x))) && (yyGetBool(yyfgreater(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),16)))) && (yyGetBool(yyfless(g_pBuiltIn.get_mouse_y(),yyfplus(__yy_gml_errCheck(_inst.y),32)))) && (yyGetBool(yyfequal(_inst.gmlsize,0)))) {_inst.gmlleft=1;}
@@ -1961127,21 +1961452,21 @@ for( var __yy__v14039 in __yy__v14038 ) {
  var __yy__v14040 = __yy__v14038[__yy__v14039];
 {
 if ( yyfequal(__yy__v14040.gmlobj,YYASSET_REF(0x0000032A))) {{
-var ___sw5610___ = _inst.gmlcolor; 
-var ___swc5611___ = -1;
-if (yyCompareVal(___sw5610___,0,g_GMLMathEpsilon, false)==0) {
-___swc5611___ = 0;
+var ___sw5614___ = _inst.gmlcolor; 
+var ___swc5615___ = -1;
+if (yyCompareVal(___sw5614___,0,g_GMLMathEpsilon, false)==0) {
+___swc5615___ = 0;
 }
-else if (yyCompareVal(___sw5610___,1,g_GMLMathEpsilon, false)==0) {
-___swc5611___ = 1;
+else if (yyCompareVal(___sw5614___,1,g_GMLMathEpsilon, false)==0) {
+___swc5615___ = 1;
 }
-else if (yyCompareVal(___sw5610___,2,g_GMLMathEpsilon, false)==0) {
-___swc5611___ = 2;
+else if (yyCompareVal(___sw5614___,2,g_GMLMathEpsilon, false)==0) {
+___swc5615___ = 2;
 }
-else if (yyCompareVal(___sw5610___,3,g_GMLMathEpsilon, false)==0) {
-___swc5611___ = 3;
+else if (yyCompareVal(___sw5614___,3,g_GMLMathEpsilon, false)==0) {
+___swc5615___ = 3;
 }
-switch( ___swc5611___ ) {
+switch( ___swc5615___ ) {
 case 0: {
 __yy__v14040.gmlobj_draw=134;
 break;
@@ -1961345,21 +1961670,21 @@ if ( (yyGetBool(!yyGetBool(instance_exists( YYASSET_REF(0x000001D2) )))) || (yyG
 if ( yyfequal(_inst.gmldrag,1)) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, _inst.gmldrop_lock, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
  else {if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(global.gmlcursor,0)))) {draw_sprite_ext( _inst , _inst.gmlgrid_selected, 0, _inst.x, _inst.y, _inst.image_xscale, _inst.image_yscale, 0, 16777215, 1 );}
 ;};
-var ___sw5616___ = _inst.gmldirect_t; 
-var ___swc5617___ = -1;
-if (yyCompareVal(___sw5616___,0,g_GMLMathEpsilon, false)==0) {
-___swc5617___ = 0;
+var ___sw5620___ = _inst.gmldirect_t; 
+var ___swc5621___ = -1;
+if (yyCompareVal(___sw5620___,0,g_GMLMathEpsilon, false)==0) {
+___swc5621___ = 0;
 }
-else if (yyCompareVal(___sw5616___,1,g_GMLMathEpsilon, false)==0) {
-___swc5617___ = 1;
+else if (yyCompareVal(___sw5620___,1,g_GMLMathEpsilon, false)==0) {
+___swc5621___ = 1;
 }
-else if (yyCompareVal(___sw5616___,2,g_GMLMathEpsilon, false)==0) {
-___swc5617___ = 2;
+else if (yyCompareVal(___sw5620___,2,g_GMLMathEpsilon, false)==0) {
+___swc5621___ = 2;
 }
-else if (yyCompareVal(___sw5616___,3,g_GMLMathEpsilon, false)==0) {
-___swc5617___ = 3;
+else if (yyCompareVal(___sw5620___,3,g_GMLMathEpsilon, false)==0) {
+___swc5621___ = 3;
 }
-switch( ___swc5617___ ) {
+switch( ___swc5621___ ) {
 case 0: {
 if ( yyfequal(_inst.gmlplant,1)) {draw_sprite_ext( _inst , YYASSET_REF(0x010013F8), global.gmlapariencia, yyfplus(__yy_gml_errCheck(_inst.gmlx_draw),8), yyfminus(__yy_gml_errCheck(_inst.gmly_draw),8), 1, 1, _inst.gmlrotacion, 16777215, _inst.gmlm_alpha );}
 ;
@@ -1961396,21 +1961721,21 @@ break;
 ;
 if ( yyfgreater(_inst.gmlsize,0)) {{
 gmli=1 ; for (; yyfless(gmli,yyfplus(__yy_gml_errCheck(_inst.gmlsize),1)) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
-var ___sw5618___ = _inst.gmldirect_t; 
-var ___swc5619___ = -1;
-if (yyCompareVal(___sw5618___,0,g_GMLMathEpsilon, false)==0) {
-___swc5619___ = 0;
+var ___sw5622___ = _inst.gmldirect_t; 
+var ___swc5623___ = -1;
+if (yyCompareVal(___sw5622___,0,g_GMLMathEpsilon, false)==0) {
+___swc5623___ = 0;
 }
-else if (yyCompareVal(___sw5618___,1,g_GMLMathEpsilon, false)==0) {
-___swc5619___ = 1;
+else if (yyCompareVal(___sw5622___,1,g_GMLMathEpsilon, false)==0) {
+___swc5623___ = 1;
 }
-else if (yyCompareVal(___sw5618___,2,g_GMLMathEpsilon, false)==0) {
-___swc5619___ = 2;
+else if (yyCompareVal(___sw5622___,2,g_GMLMathEpsilon, false)==0) {
+___swc5623___ = 2;
 }
-else if (yyCompareVal(___sw5618___,3,g_GMLMathEpsilon, false)==0) {
-___swc5619___ = 3;
+else if (yyCompareVal(___sw5622___,3,g_GMLMathEpsilon, false)==0) {
+___swc5623___ = 3;
 }
-switch( ___swc5619___ ) {
+switch( ___swc5623___ ) {
 case 0: {
 draw_sprite_ext( _inst , _inst.gmlpart, _inst.image_index, yyfplus(__yy_gml_errCheck(_inst.gmlx_draw),16), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.gmly_draw),16)),__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gmli),16))), _inst.gmls_scalex, _inst.gmls_scaley, _inst.gmlrotacion, 16777215, _inst.gmlm_alpha );
 break;
@@ -1961517,21 +1961842,21 @@ function gml_Object_obj_tuberia_Create_0( _inst, _other )
 var gmldark;
 if ( (yyGetBool(yyfequal(global.gmlbg_level,"castle"))) || (yyGetBool(yyfequal(global.gmlbg_level,"ghost"))) || (yyGetBool(yyfequal(global.gmlbg_level,"underground"))) || (yyGetBool(yyfequal(global.gmlmodo_noche,1)))) {gmldark=1;}
  else {gmldark=0;};
-var ___sw5622___ = global.gmlapariencia; 
-var ___swc5623___ = -1;
-if (yyCompareVal(___sw5622___,0,g_GMLMathEpsilon, false)==0) {
-___swc5623___ = 0;
+var ___sw5626___ = global.gmlapariencia; 
+var ___swc5627___ = -1;
+if (yyCompareVal(___sw5626___,0,g_GMLMathEpsilon, false)==0) {
+___swc5627___ = 0;
 }
-else if (yyCompareVal(___sw5622___,1,g_GMLMathEpsilon, false)==0) {
-___swc5623___ = 1;
+else if (yyCompareVal(___sw5626___,1,g_GMLMathEpsilon, false)==0) {
+___swc5627___ = 1;
 }
-else if (yyCompareVal(___sw5622___,2,g_GMLMathEpsilon, false)==0) {
-___swc5623___ = 2;
+else if (yyCompareVal(___sw5626___,2,g_GMLMathEpsilon, false)==0) {
+___swc5627___ = 2;
 }
-else if (yyCompareVal(___sw5622___,3,g_GMLMathEpsilon, false)==0) {
-___swc5623___ = 3;
+else if (yyCompareVal(___sw5626___,3,g_GMLMathEpsilon, false)==0) {
+___swc5627___ = 3;
 }
-switch( ___swc5623___ ) {
+switch( ___swc5627___ ) {
 case 0: {
 _inst.gmlsprite=YYASSET_REF(0x01001827);
 _inst.gmlpart=YYASSET_REF(0x01001825);
@@ -1961707,21 +1962032,21 @@ __yy__v14049.hspeed=__yy__v14049.gmlvelocidad;
 }
 ;}
 ;
-var ___sw5626___ = _inst.gmlw_direct; 
-var ___swc5627___ = -1;
-if (yyCompareVal(___sw5626___,0,g_GMLMathEpsilon, false)==0) {
-___swc5627___ = 0;
+var ___sw5630___ = _inst.gmlw_direct; 
+var ___swc5631___ = -1;
+if (yyCompareVal(___sw5630___,0,g_GMLMathEpsilon, false)==0) {
+___swc5631___ = 0;
 }
-else if (yyCompareVal(___sw5626___,1,g_GMLMathEpsilon, false)==0) {
-___swc5627___ = 1;
+else if (yyCompareVal(___sw5630___,1,g_GMLMathEpsilon, false)==0) {
+___swc5631___ = 1;
 }
-else if (yyCompareVal(___sw5626___,2,g_GMLMathEpsilon, false)==0) {
-___swc5627___ = 2;
+else if (yyCompareVal(___sw5630___,2,g_GMLMathEpsilon, false)==0) {
+___swc5631___ = 2;
 }
-else if (yyCompareVal(___sw5626___,3,g_GMLMathEpsilon, false)==0) {
-___swc5627___ = 3;
+else if (yyCompareVal(___sw5630___,3,g_GMLMathEpsilon, false)==0) {
+___swc5631___ = 3;
 }
-switch( ___swc5627___ ) {
+switch( ___swc5631___ ) {
 case 0: {
 gmlpipe=gml_Script_instance_create( _inst , _other , _inst.gmlw_posx, _inst.gmlw_posy, YYASSET_REF(0x00000273) );
 {
@@ -1961893,21 +1962218,21 @@ __yy__v14073.image_yscale=_inst.gmlw_yscale;
 __yy__v14073.gmlw_posx=_inst.gmlm_posx;
 __yy__v14073.gmlw_posy=_inst.gmlm_posy;
 __yy__v14073.gmlw_direct=_inst.gmldirect_t;
-var ___sw5630___ = __yy__v14073.gmldirect_t; 
-var ___swc5631___ = -1;
-if (yyCompareVal(___sw5630___,0,g_GMLMathEpsilon, false)==0) {
-___swc5631___ = 0;
+var ___sw5634___ = __yy__v14073.gmldirect_t; 
+var ___swc5635___ = -1;
+if (yyCompareVal(___sw5634___,0,g_GMLMathEpsilon, false)==0) {
+___swc5635___ = 0;
 }
-else if (yyCompareVal(___sw5630___,1,g_GMLMathEpsilon, false)==0) {
-___swc5631___ = 1;
+else if (yyCompareVal(___sw5634___,1,g_GMLMathEpsilon, false)==0) {
+___swc5635___ = 1;
 }
-else if (yyCompareVal(___sw5630___,2,g_GMLMathEpsilon, false)==0) {
-___swc5631___ = 2;
+else if (yyCompareVal(___sw5634___,2,g_GMLMathEpsilon, false)==0) {
+___swc5635___ = 2;
 }
-else if (yyCompareVal(___sw5630___,3,g_GMLMathEpsilon, false)==0) {
-___swc5631___ = 3;
+else if (yyCompareVal(___sw5634___,3,g_GMLMathEpsilon, false)==0) {
+___swc5635___ = 3;
 }
-switch( ___swc5631___ ) {
+switch( ___swc5635___ ) {
 case 0: {
 __yy__v14073.gmlm_posx=yyfplus(__yy_gml_errCheck(__yy__v14073.x),16);
 __yy__v14073.gmlm_posy=__yy__v14073.y;
@@ -1962226,21 +1962551,21 @@ gml_Script_tuberia_paso( _inst , _other  );
 function gml_Object_obj_tuberia_Draw_0( _inst, _other )
 {
 gml_Script_tuberia_dibujar_juego( _inst , _other  );
-var ___sw5636___ = _inst.gmldirect_t; 
-var ___swc5637___ = -1;
-if (yyCompareVal(___sw5636___,0,g_GMLMathEpsilon, false)==0) {
-___swc5637___ = 0;
+var ___sw5640___ = _inst.gmldirect_t; 
+var ___swc5641___ = -1;
+if (yyCompareVal(___sw5640___,0,g_GMLMathEpsilon, false)==0) {
+___swc5641___ = 0;
 }
-else if (yyCompareVal(___sw5636___,1,g_GMLMathEpsilon, false)==0) {
-___swc5637___ = 1;
+else if (yyCompareVal(___sw5640___,1,g_GMLMathEpsilon, false)==0) {
+___swc5641___ = 1;
 }
-else if (yyCompareVal(___sw5636___,2,g_GMLMathEpsilon, false)==0) {
-___swc5637___ = 2;
+else if (yyCompareVal(___sw5640___,2,g_GMLMathEpsilon, false)==0) {
+___swc5641___ = 2;
 }
-else if (yyCompareVal(___sw5636___,3,g_GMLMathEpsilon, false)==0) {
-___swc5637___ = 3;
+else if (yyCompareVal(___sw5640___,3,g_GMLMathEpsilon, false)==0) {
+___swc5641___ = 3;
 }
-switch( ___swc5637___ ) {
+switch( ___swc5641___ ) {
 case 0: {
 draw_sprite_ext( _inst , _inst.gmlsprite, _inst.gmlindex, yyfplus(__yy_gml_errCheck(_inst.x),16), yyfplus(__yy_gml_errCheck(_inst.y),16), _inst.gmldirect, 1, _inst.gmlrotacion, 16777215, 1 );
 break;
@@ -1962261,21 +1962586,21 @@ break;
 ;
 if ( yyfgreater(_inst.gmlsize,0)) {{
 var gmli = 1 ; for (; yyfless(gmli,yyfplus(__yy_gml_errCheck(_inst.gmlsize),1)) ; gmli = (gmli instanceof Long ? gmli.add(1) : ++gmli)) {{
-var ___sw5638___ = _inst.gmldirect_t; 
-var ___swc5639___ = -1;
-if (yyCompareVal(___sw5638___,0,g_GMLMathEpsilon, false)==0) {
-___swc5639___ = 0;
+var ___sw5642___ = _inst.gmldirect_t; 
+var ___swc5643___ = -1;
+if (yyCompareVal(___sw5642___,0,g_GMLMathEpsilon, false)==0) {
+___swc5643___ = 0;
 }
-else if (yyCompareVal(___sw5638___,1,g_GMLMathEpsilon, false)==0) {
-___swc5639___ = 1;
+else if (yyCompareVal(___sw5642___,1,g_GMLMathEpsilon, false)==0) {
+___swc5643___ = 1;
 }
-else if (yyCompareVal(___sw5638___,2,g_GMLMathEpsilon, false)==0) {
-___swc5639___ = 2;
+else if (yyCompareVal(___sw5642___,2,g_GMLMathEpsilon, false)==0) {
+___swc5643___ = 2;
 }
-else if (yyCompareVal(___sw5638___,3,g_GMLMathEpsilon, false)==0) {
-___swc5639___ = 3;
+else if (yyCompareVal(___sw5642___,3,g_GMLMathEpsilon, false)==0) {
+___swc5643___ = 3;
 }
-switch( ___swc5639___ ) {
+switch( ___swc5643___ ) {
 case 0: {
 draw_sprite_ext( _inst , _inst.gmlpart, _inst.gmlindex, yyfplus(__yy_gml_errCheck(_inst.x),16), yyfplus(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(_inst.y),16)),__yy_gml_errCheck(yyftime(__yy_gml_errCheck(gmli),16))), _inst.gmldirect, 1, _inst.gmlrotacion, 16777215, 1 );
 break;
@@ -1962663,34 +1962988,34 @@ __yy__v14118.gmlnumber=2.1;
 // 
 function gml_Object_obj_veggiecoin_Create_0( _inst, _other )
 {
-var ___sw5646___ = global.gmlapariencia; 
-var ___swc5647___ = -1;
-if (yyCompareVal(___sw5646___,0,g_GMLMathEpsilon, false)==0) {
-___swc5647___ = 0;
+var ___sw5650___ = global.gmlapariencia; 
+var ___swc5651___ = -1;
+if (yyCompareVal(___sw5650___,0,g_GMLMathEpsilon, false)==0) {
+___swc5651___ = 0;
 }
-else if (yyCompareVal(___sw5646___,1,g_GMLMathEpsilon, false)==0) {
-___swc5647___ = 1;
+else if (yyCompareVal(___sw5650___,1,g_GMLMathEpsilon, false)==0) {
+___swc5651___ = 1;
 }
-else if (yyCompareVal(___sw5646___,2,g_GMLMathEpsilon, false)==0) {
-___swc5647___ = 2;
+else if (yyCompareVal(___sw5650___,2,g_GMLMathEpsilon, false)==0) {
+___swc5651___ = 2;
 }
-else if (yyCompareVal(___sw5646___,3,g_GMLMathEpsilon, false)==0) {
-___swc5647___ = 3;
+else if (yyCompareVal(___sw5650___,3,g_GMLMathEpsilon, false)==0) {
+___swc5651___ = 3;
 }
-switch( ___swc5647___ ) {
+switch( ___swc5651___ ) {
 case 0: {
-var ___sw5648___ = global.gmlbg_level; 
-var ___swc5649___ = -1;
-if (yyCompareVal(___sw5648___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5649___ = 0;
+var ___sw5652___ = global.gmlbg_level; 
+var ___swc5653___ = -1;
+if (yyCompareVal(___sw5652___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5653___ = 0;
 }
-else if (yyCompareVal(___sw5648___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5649___ = 1;
+else if (yyCompareVal(___sw5652___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5653___ = 1;
 }
-else if (yyCompareVal(___sw5648___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5649___ = 2;
+else if (yyCompareVal(___sw5652___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5653___ = 2;
 }
-switch( ___swc5649___ ) {
+switch( ___swc5653___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001602);
 break;
@@ -1962717,18 +1963042,18 @@ _inst.gmlsprite_wings=YYASSET_REF(0x010019AE);
 break;
 }
 case 1: {
-var ___sw5650___ = global.gmlbg_level; 
-var ___swc5651___ = -1;
-if (yyCompareVal(___sw5650___,"castle",g_GMLMathEpsilon, false)==0) {
-___swc5651___ = 0;
+var ___sw5654___ = global.gmlbg_level; 
+var ___swc5655___ = -1;
+if (yyCompareVal(___sw5654___,"castle",g_GMLMathEpsilon, false)==0) {
+___swc5655___ = 0;
 }
-else if (yyCompareVal(___sw5650___,"ghost",g_GMLMathEpsilon, false)==0) {
-___swc5651___ = 1;
+else if (yyCompareVal(___sw5654___,"ghost",g_GMLMathEpsilon, false)==0) {
+___swc5655___ = 1;
 }
-else if (yyCompareVal(___sw5650___,"underground",g_GMLMathEpsilon, false)==0) {
-___swc5651___ = 2;
+else if (yyCompareVal(___sw5654___,"underground",g_GMLMathEpsilon, false)==0) {
+___swc5655___ = 2;
 }
-switch( ___swc5651___ ) {
+switch( ___swc5655___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x01001B1F);
 break;
@@ -1963898,57 +1964223,57 @@ function gml_Object_obj_ventana_Step_2( _inst, _other )
 if ( yyfequal(_inst.gmlcan_anim,1)) {{
 if ( yyfless(_inst.gmlanim,1)) {_inst.gmlanim=yyfplus(_inst.gmlanim,0.08);}
  else {{
-var ___sw5654___ = _inst.gmlnumber; 
-var ___swc5655___ = -1;
-if (yyCompareVal(___sw5654___,1,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 0;
+var ___sw5658___ = _inst.gmlnumber; 
+var ___swc5659___ = -1;
+if (yyCompareVal(___sw5658___,1,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 0;
 }
-else if (yyCompareVal(___sw5654___,2,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 1;
+else if (yyCompareVal(___sw5658___,2,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 1;
 }
-else if (yyCompareVal(___sw5654___,2.1,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 2;
+else if (yyCompareVal(___sw5658___,2.1,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 2;
 }
-else if (yyCompareVal(___sw5654___,3,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 3;
+else if (yyCompareVal(___sw5658___,3,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 3;
 }
-else if (yyCompareVal(___sw5654___,3.1,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 4;
+else if (yyCompareVal(___sw5658___,3.1,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 4;
 }
-else if (yyCompareVal(___sw5654___,3.2,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 5;
+else if (yyCompareVal(___sw5658___,3.2,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 5;
 }
-else if (yyCompareVal(___sw5654___,4,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 6;
+else if (yyCompareVal(___sw5658___,4,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 6;
 }
-else if (yyCompareVal(___sw5654___,6,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 7;
+else if (yyCompareVal(___sw5658___,6,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 7;
 }
-else if (yyCompareVal(___sw5654___,7,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 8;
+else if (yyCompareVal(___sw5658___,7,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 8;
 }
-else if (yyCompareVal(___sw5654___,9,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 9;
+else if (yyCompareVal(___sw5658___,9,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 9;
 }
-else if (yyCompareVal(___sw5654___,10,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 10;
+else if (yyCompareVal(___sw5658___,10,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 10;
 }
-else if (yyCompareVal(___sw5654___,11,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 11;
+else if (yyCompareVal(___sw5658___,11,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 11;
 }
-else if (yyCompareVal(___sw5654___,12,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 12;
+else if (yyCompareVal(___sw5658___,12,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 12;
 }
-else if (yyCompareVal(___sw5654___,13,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 13;
+else if (yyCompareVal(___sw5658___,13,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 13;
 }
-else if (yyCompareVal(___sw5654___,14,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 14;
+else if (yyCompareVal(___sw5658___,14,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 14;
 }
-else if (yyCompareVal(___sw5654___,15,g_GMLMathEpsilon, false)==0) {
-___swc5655___ = 15;
+else if (yyCompareVal(___sw5658___,15,g_GMLMathEpsilon, false)==0) {
+___swc5659___ = 15;
 }
-switch( ___swc5655___ ) {
+switch( ___swc5659___ ) {
 case 0: {
 event_user( _inst , _other , 9 );
 break;
@@ -1965223,21 +1965548,21 @@ draw_set_font( global.gmlfont_google );
 // 
 function gml_Object_obj_vine_green_Create_0( _inst, _other )
 {
-var ___sw5658___ = global.gmlapariencia; 
-var ___swc5659___ = -1;
-if (yyCompareVal(___sw5658___,0,g_GMLMathEpsilon, false)==0) {
-___swc5659___ = 0;
+var ___sw5662___ = global.gmlapariencia; 
+var ___swc5663___ = -1;
+if (yyCompareVal(___sw5662___,0,g_GMLMathEpsilon, false)==0) {
+___swc5663___ = 0;
 }
-else if (yyCompareVal(___sw5658___,1,g_GMLMathEpsilon, false)==0) {
-___swc5659___ = 1;
+else if (yyCompareVal(___sw5662___,1,g_GMLMathEpsilon, false)==0) {
+___swc5663___ = 1;
 }
-else if (yyCompareVal(___sw5658___,2,g_GMLMathEpsilon, false)==0) {
-___swc5659___ = 2;
+else if (yyCompareVal(___sw5662___,2,g_GMLMathEpsilon, false)==0) {
+___swc5663___ = 2;
 }
-else if (yyCompareVal(___sw5658___,3,g_GMLMathEpsilon, false)==0) {
-___swc5659___ = 3;
+else if (yyCompareVal(___sw5662___,3,g_GMLMathEpsilon, false)==0) {
+___swc5663___ = 3;
 }
-switch( ___swc5659___ ) {
+switch( ___swc5663___ ) {
 case 0: {
 _inst.gmlsprite=YYASSET_REF(0x0100199E);
 _inst.sprite_index=YYASSET_REF(0x0100199E);
@@ -1965476,21 +1965801,21 @@ _inst.image_yscale=_inst.gmlsize_y;
 // 
 function gml_Object_obj_vine_res_Step_2( _inst, _other )
 {
-var ___sw5662___ = global.gmlapariencia; 
-var ___swc5663___ = -1;
-if (yyCompareVal(___sw5662___,0,g_GMLMathEpsilon, false)==0) {
-___swc5663___ = 0;
+var ___sw5666___ = global.gmlapariencia; 
+var ___swc5667___ = -1;
+if (yyCompareVal(___sw5666___,0,g_GMLMathEpsilon, false)==0) {
+___swc5667___ = 0;
 }
-else if (yyCompareVal(___sw5662___,1,g_GMLMathEpsilon, false)==0) {
-___swc5663___ = 1;
+else if (yyCompareVal(___sw5666___,1,g_GMLMathEpsilon, false)==0) {
+___swc5667___ = 1;
 }
-else if (yyCompareVal(___sw5662___,2,g_GMLMathEpsilon, false)==0) {
-___swc5663___ = 2;
+else if (yyCompareVal(___sw5666___,2,g_GMLMathEpsilon, false)==0) {
+___swc5667___ = 2;
 }
-else if (yyCompareVal(___sw5662___,3,g_GMLMathEpsilon, false)==0) {
-___swc5663___ = 3;
+else if (yyCompareVal(___sw5666___,3,g_GMLMathEpsilon, false)==0) {
+___swc5667___ = 3;
 }
-switch( ___swc5663___ ) {
+switch( ___swc5667___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x0100199E);
 break;
@@ -1965853,21 +1966178,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_vine_Create_0( _inst, _other )
 {
-var ___sw5666___ = global.gmlapariencia; 
-var ___swc5667___ = -1;
-if (yyCompareVal(___sw5666___,0,g_GMLMathEpsilon, false)==0) {
-___swc5667___ = 0;
+var ___sw5670___ = global.gmlapariencia; 
+var ___swc5671___ = -1;
+if (yyCompareVal(___sw5670___,0,g_GMLMathEpsilon, false)==0) {
+___swc5671___ = 0;
 }
-else if (yyCompareVal(___sw5666___,1,g_GMLMathEpsilon, false)==0) {
-___swc5667___ = 1;
+else if (yyCompareVal(___sw5670___,1,g_GMLMathEpsilon, false)==0) {
+___swc5671___ = 1;
 }
-else if (yyCompareVal(___sw5666___,2,g_GMLMathEpsilon, false)==0) {
-___swc5667___ = 2;
+else if (yyCompareVal(___sw5670___,2,g_GMLMathEpsilon, false)==0) {
+___swc5671___ = 2;
 }
-else if (yyCompareVal(___sw5666___,3,g_GMLMathEpsilon, false)==0) {
-___swc5667___ = 3;
+else if (yyCompareVal(___sw5670___,3,g_GMLMathEpsilon, false)==0) {
+___swc5671___ = 3;
 }
-switch( ___swc5667___ ) {
+switch( ___swc5671___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019A0);
 _inst.image_speed=0;
@@ -1966039,21 +1966364,21 @@ function gml_Object_obj_waddlewing_res_Create_0( _inst, _other )
 {
 event_inherited( _inst , _other  );
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5670___ = global.gmlapariencia; 
-var ___swc5671___ = -1;
-if (yyCompareVal(___sw5670___,0,g_GMLMathEpsilon, false)==0) {
-___swc5671___ = 0;
+var ___sw5674___ = global.gmlapariencia; 
+var ___swc5675___ = -1;
+if (yyCompareVal(___sw5674___,0,g_GMLMathEpsilon, false)==0) {
+___swc5675___ = 0;
 }
-else if (yyCompareVal(___sw5670___,1,g_GMLMathEpsilon, false)==0) {
-___swc5671___ = 1;
+else if (yyCompareVal(___sw5674___,1,g_GMLMathEpsilon, false)==0) {
+___swc5675___ = 1;
 }
-else if (yyCompareVal(___sw5670___,2,g_GMLMathEpsilon, false)==0) {
-___swc5671___ = 2;
+else if (yyCompareVal(___sw5674___,2,g_GMLMathEpsilon, false)==0) {
+___swc5675___ = 2;
 }
-else if (yyCompareVal(___sw5670___,3,g_GMLMathEpsilon, false)==0) {
-___swc5671___ = 3;
+else if (yyCompareVal(___sw5674___,3,g_GMLMathEpsilon, false)==0) {
+___swc5675___ = 3;
 }
-switch( ___swc5671___ ) {
+switch( ___swc5675___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019A8);
 break;
@@ -1966102,21 +1966427,21 @@ _inst.image_speed=0;
 function gml_Object_obj_waddlewing_res_Step_2( _inst, _other )
 {
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor,1)) {{
-var ___sw5674___ = global.gmlapariencia; 
-var ___swc5675___ = -1;
-if (yyCompareVal(___sw5674___,0,g_GMLMathEpsilon, false)==0) {
-___swc5675___ = 0;
+var ___sw5678___ = global.gmlapariencia; 
+var ___swc5679___ = -1;
+if (yyCompareVal(___sw5678___,0,g_GMLMathEpsilon, false)==0) {
+___swc5679___ = 0;
 }
-else if (yyCompareVal(___sw5674___,1,g_GMLMathEpsilon, false)==0) {
-___swc5675___ = 1;
+else if (yyCompareVal(___sw5678___,1,g_GMLMathEpsilon, false)==0) {
+___swc5679___ = 1;
 }
-else if (yyCompareVal(___sw5674___,2,g_GMLMathEpsilon, false)==0) {
-___swc5675___ = 2;
+else if (yyCompareVal(___sw5678___,2,g_GMLMathEpsilon, false)==0) {
+___swc5679___ = 2;
 }
-else if (yyCompareVal(___sw5674___,3,g_GMLMathEpsilon, false)==0) {
-___swc5675___ = 3;
+else if (yyCompareVal(___sw5678___,3,g_GMLMathEpsilon, false)==0) {
+___swc5679___ = 3;
 }
-switch( ___swc5675___ ) {
+switch( ___swc5679___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019A8);
 break;
@@ -1966243,21 +1966568,21 @@ if ( (yyGetBool(yyfequal(_inst.gmlmouse_up,1))) && (yyGetBool(yyfequal(_inst.gml
 // 
 function gml_Object_obj_waddlewing_Create_0( _inst, _other )
 {
-var ___sw5678___ = global.gmlapariencia; 
-var ___swc5679___ = -1;
-if (yyCompareVal(___sw5678___,0,g_GMLMathEpsilon, false)==0) {
-___swc5679___ = 0;
+var ___sw5682___ = global.gmlapariencia; 
+var ___swc5683___ = -1;
+if (yyCompareVal(___sw5682___,0,g_GMLMathEpsilon, false)==0) {
+___swc5683___ = 0;
 }
-else if (yyCompareVal(___sw5678___,1,g_GMLMathEpsilon, false)==0) {
-___swc5679___ = 1;
+else if (yyCompareVal(___sw5682___,1,g_GMLMathEpsilon, false)==0) {
+___swc5683___ = 1;
 }
-else if (yyCompareVal(___sw5678___,2,g_GMLMathEpsilon, false)==0) {
-___swc5679___ = 2;
+else if (yyCompareVal(___sw5682___,2,g_GMLMathEpsilon, false)==0) {
+___swc5683___ = 2;
 }
-else if (yyCompareVal(___sw5678___,3,g_GMLMathEpsilon, false)==0) {
-___swc5679___ = 3;
+else if (yyCompareVal(___sw5682___,3,g_GMLMathEpsilon, false)==0) {
+___swc5683___ = 3;
 }
-switch( ___swc5679___ ) {
+switch( ___swc5683___ ) {
 case 0: {
 _inst.gmlwaddlewing_jump=YYASSET_REF(0x010019A4);
 _inst.gmlwaddlewing_fly=YYASSET_REF(0x010019A2);
@@ -1966708,18 +1967033,18 @@ if ( yyfequal(_inst.gmlwalljump_ex,0)) {_inst.vspeed=yyfplus(_inst.vspeed,0.655)
 // 
 function gml_Object_obj_waddlewing_Other_17( _inst, _other )
 {
-var ___sw5682___ = global.gmlapariencia; 
-var ___swc5683___ = -1;
-if (yyCompareVal(___sw5682___,0,g_GMLMathEpsilon, false)==0) {
-___swc5683___ = 0;
+var ___sw5686___ = global.gmlapariencia; 
+var ___swc5687___ = -1;
+if (yyCompareVal(___sw5686___,0,g_GMLMathEpsilon, false)==0) {
+___swc5687___ = 0;
 }
-else if (yyCompareVal(___sw5682___,1,g_GMLMathEpsilon, false)==0) {
-___swc5683___ = 1;
+else if (yyCompareVal(___sw5686___,1,g_GMLMathEpsilon, false)==0) {
+___swc5687___ = 1;
 }
-else if (yyCompareVal(___sw5682___,2,g_GMLMathEpsilon, false)==0) {
-___swc5683___ = 2;
+else if (yyCompareVal(___sw5686___,2,g_GMLMathEpsilon, false)==0) {
+___swc5687___ = 2;
 }
-switch( ___swc5683___ ) {
+switch( ___swc5687___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019A8);
 break;
@@ -1967211,21 +1967536,21 @@ function gml_Object_obj_waddlewing_Draw_0( _inst, _other )
 {
 draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, round( _inst.x ), _inst.y, _inst.gmldirect, _inst.image_yscale, _inst.image_angle, 16777215, 1 );
 if ( yyfequal(_inst.gmlwings,1)) {{
-var ___sw5686___ = global.gmlapariencia; 
-var ___swc5687___ = -1;
-if (yyCompareVal(___sw5686___,0,g_GMLMathEpsilon, false)==0) {
-___swc5687___ = 0;
+var ___sw5690___ = global.gmlapariencia; 
+var ___swc5691___ = -1;
+if (yyCompareVal(___sw5690___,0,g_GMLMathEpsilon, false)==0) {
+___swc5691___ = 0;
 }
-else if (yyCompareVal(___sw5686___,1,g_GMLMathEpsilon, false)==0) {
-___swc5687___ = 1;
+else if (yyCompareVal(___sw5690___,1,g_GMLMathEpsilon, false)==0) {
+___swc5691___ = 1;
 }
-else if (yyCompareVal(___sw5686___,2,g_GMLMathEpsilon, false)==0) {
-___swc5687___ = 2;
+else if (yyCompareVal(___sw5690___,2,g_GMLMathEpsilon, false)==0) {
+___swc5691___ = 2;
 }
-else if (yyCompareVal(___sw5686___,3,g_GMLMathEpsilon, false)==0) {
-___swc5687___ = 3;
+else if (yyCompareVal(___sw5690___,3,g_GMLMathEpsilon, false)==0) {
+___swc5691___ = 3;
 }
-switch( ___swc5687___ ) {
+switch( ___swc5691___ ) {
 case 0: {
 draw_sprite_ext( _inst , YYASSET_REF(0x010019AE), _inst.gmlanim, round( _inst.x ), _inst.y, _inst.gmldirect, 1, _inst.image_angle, 16777215, 1 );
 break;
@@ -1968195,21 +1968520,21 @@ _inst.gmleffect_hover=0;
 _inst.gmlanim=0;
 if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001D2)).gmleditor_sonidos,1)) {_inst.gmlsprite_object=YYASSET_REF(0x010003FE);}
  else {{
-var ___sw5690___ = global.gmlapariencia; 
-var ___swc5691___ = -1;
-if (yyCompareVal(___sw5690___,0,g_GMLMathEpsilon, false)==0) {
-___swc5691___ = 0;
+var ___sw5694___ = global.gmlapariencia; 
+var ___swc5695___ = -1;
+if (yyCompareVal(___sw5694___,0,g_GMLMathEpsilon, false)==0) {
+___swc5695___ = 0;
 }
-else if (yyCompareVal(___sw5690___,1,g_GMLMathEpsilon, false)==0) {
-___swc5691___ = 1;
+else if (yyCompareVal(___sw5694___,1,g_GMLMathEpsilon, false)==0) {
+___swc5695___ = 1;
 }
-else if (yyCompareVal(___sw5690___,2,g_GMLMathEpsilon, false)==0) {
-___swc5691___ = 2;
+else if (yyCompareVal(___sw5694___,2,g_GMLMathEpsilon, false)==0) {
+___swc5695___ = 2;
 }
-else if (yyCompareVal(___sw5690___,3,g_GMLMathEpsilon, false)==0) {
-___swc5691___ = 3;
+else if (yyCompareVal(___sw5694___,3,g_GMLMathEpsilon, false)==0) {
+___swc5695___ = 3;
 }
-switch( ___swc5691___ ) {
+switch( ___swc5695___ ) {
 case 0: {
 _inst.gmlsprite_object=YYASSET_REF(0x010003F6);
 break;
@@ -1968383,21 +1968708,21 @@ gml_Script_scr_anim_hover( _inst , _other , _inst.x, _inst.y, _inst.gmlanim, 0 )
 // 
 function gml_Object_obj_window_mario_button_Create_0( _inst, _other )
 {
-var ___sw5694___ = global.gmlapariencia; 
-var ___swc5695___ = -1;
-if (yyCompareVal(___sw5694___,0,g_GMLMathEpsilon, false)==0) {
-___swc5695___ = 0;
+var ___sw5698___ = global.gmlapariencia; 
+var ___swc5699___ = -1;
+if (yyCompareVal(___sw5698___,0,g_GMLMathEpsilon, false)==0) {
+___swc5699___ = 0;
 }
-else if (yyCompareVal(___sw5694___,1,g_GMLMathEpsilon, false)==0) {
-___swc5695___ = 1;
+else if (yyCompareVal(___sw5698___,1,g_GMLMathEpsilon, false)==0) {
+___swc5699___ = 1;
 }
-else if (yyCompareVal(___sw5694___,2,g_GMLMathEpsilon, false)==0) {
-___swc5695___ = 2;
+else if (yyCompareVal(___sw5698___,2,g_GMLMathEpsilon, false)==0) {
+___swc5699___ = 2;
 }
-else if (yyCompareVal(___sw5694___,3,g_GMLMathEpsilon, false)==0) {
-___swc5695___ = 3;
+else if (yyCompareVal(___sw5698___,3,g_GMLMathEpsilon, false)==0) {
+___swc5699___ = 3;
 }
-switch( ___swc5695___ ) {
+switch( ___swc5699___ ) {
 case 0: {
 _inst.gmls_sprite=YYASSET_REF(0x010003F6);
 break;
@@ -1969023,21 +1969348,21 @@ draw_sprite_ext( _inst , _inst.sprite_index, _inst.image_index, round( _inst.x )
 // 
 function gml_Object_obj_wrench_Create_0( _inst, _other )
 {
-var ___sw5698___ = global.gmlapariencia; 
-var ___swc5699___ = -1;
-if (yyCompareVal(___sw5698___,0,g_GMLMathEpsilon, false)==0) {
-___swc5699___ = 0;
+var ___sw5702___ = global.gmlapariencia; 
+var ___swc5703___ = -1;
+if (yyCompareVal(___sw5702___,0,g_GMLMathEpsilon, false)==0) {
+___swc5703___ = 0;
 }
-else if (yyCompareVal(___sw5698___,1,g_GMLMathEpsilon, false)==0) {
-___swc5699___ = 1;
+else if (yyCompareVal(___sw5702___,1,g_GMLMathEpsilon, false)==0) {
+___swc5703___ = 1;
 }
-else if (yyCompareVal(___sw5698___,2,g_GMLMathEpsilon, false)==0) {
-___swc5699___ = 2;
+else if (yyCompareVal(___sw5702___,2,g_GMLMathEpsilon, false)==0) {
+___swc5703___ = 2;
 }
-else if (yyCompareVal(___sw5698___,3,g_GMLMathEpsilon, false)==0) {
-___swc5699___ = 3;
+else if (yyCompareVal(___sw5702___,3,g_GMLMathEpsilon, false)==0) {
+___swc5703___ = 3;
 }
-switch( ___swc5699___ ) {
+switch( ___swc5703___ ) {
 case 0: {
 _inst.sprite_index=YYASSET_REF(0x010019B6);
 break;
@@ -1969150,21 +1969475,21 @@ if ( (yyGetBool(yyfequal(global.gmlapariencia,3))) && (yyGetBool(!yyGetBool(inst
 ;
 if ( yyGetBool(instance_exists( YYASSET_REF(0x0000010F) ))) {_inst.speed=0;}
 ;
-var ___sw5702___ = _inst.gmlheight; 
-var ___swc5703___ = -1;
-if (yyCompareVal(___sw5702___,1,g_GMLMathEpsilon, false)==0) {
-___swc5703___ = 0;
+var ___sw5706___ = _inst.gmlheight; 
+var ___swc5707___ = -1;
+if (yyCompareVal(___sw5706___,1,g_GMLMathEpsilon, false)==0) {
+___swc5707___ = 0;
 }
-else if (yyCompareVal(___sw5702___,2,g_GMLMathEpsilon, false)==0) {
-___swc5703___ = 1;
+else if (yyCompareVal(___sw5706___,2,g_GMLMathEpsilon, false)==0) {
+___swc5707___ = 1;
 }
-else if (yyCompareVal(___sw5702___,3,g_GMLMathEpsilon, false)==0) {
-___swc5703___ = 2;
+else if (yyCompareVal(___sw5706___,3,g_GMLMathEpsilon, false)==0) {
+___swc5707___ = 2;
 }
-else if (yyCompareVal(___sw5702___,4,g_GMLMathEpsilon, false)==0) {
-___swc5703___ = 3;
+else if (yyCompareVal(___sw5706___,4,g_GMLMathEpsilon, false)==0) {
+___swc5707___ = 3;
 }
-switch( ___swc5703___ ) {
+switch( ___swc5707___ ) {
 case 0: {
 _inst.vspeed=yyfminus(_inst.vspeed,0.05);
 if ( yyfless(_inst.vspeed,(-0.5))) {_inst.vspeed=(-0.5);}
@@ -1971769,27 +1972094,27 @@ if ( yyfequal(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmlisduck,1)) {{
 if ( yyfequal(_inst.gmlmouthholder,YYASSET_REF(0x00000277))) {_inst.gmlmouthholder=YYASSET_REF(0x0000034E);}
 ;
 _inst.gmllocked=2;
-var ___sw5708___ = _inst.gmlmouthholder; 
-var ___swc5709___ = -1;
-if (yyCompareVal(___sw5708___,YYASSET_REF(0x00000058),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 0;
+var ___sw5712___ = _inst.gmlmouthholder; 
+var ___swc5713___ = -1;
+if (yyCompareVal(___sw5712___,YYASSET_REF(0x00000058),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 0;
 }
-else if (yyCompareVal(___sw5708___,YYASSET_REF(0x00000059),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 1;
+else if (yyCompareVal(___sw5712___,YYASSET_REF(0x00000059),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 1;
 }
-else if (yyCompareVal(___sw5708___,YYASSET_REF(0x0000034C),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 2;
+else if (yyCompareVal(___sw5712___,YYASSET_REF(0x0000034C),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 2;
 }
-else if (yyCompareVal(___sw5708___,YYASSET_REF(0x0000034E),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 3;
+else if (yyCompareVal(___sw5712___,YYASSET_REF(0x0000034E),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 3;
 }
-else if (yyCompareVal(___sw5708___,YYASSET_REF(0x0000034D),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 4;
+else if (yyCompareVal(___sw5712___,YYASSET_REF(0x0000034D),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 4;
 }
-else if (yyCompareVal(___sw5708___,YYASSET_REF(0x000002EA),g_GMLMathEpsilon, false)==0) {
-___swc5709___ = 5;
+else if (yyCompareVal(___sw5712___,YYASSET_REF(0x000002EA),g_GMLMathEpsilon, false)==0) {
+___swc5713___ = 5;
 }
-switch( ___swc5709___ ) {
+switch( ___swc5713___ ) {
 case 0: {
 {
 var __yy__v14635 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),__yy_gml_errCheck(yyftime(10,__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldirect)))), yyfminus(__yy_gml_errCheck(_inst.y),12), YYASSET_REF(0x00000058) ) );
@@ -1971944,27 +1972269,27 @@ if ( yyfequal(_inst.gmlmouthholder,YYASSET_REF(0x00000277))) {_inst.gmlmouthhold
  else {if ( yyfequal(_inst.gmlmouthholder,YYASSET_REF(0x000002D6))) {_inst.gmlmouthholder=YYASSET_REF(0x000002D5);}
 ;};};};
 _inst.gmllocked=1;
-var ___sw5710___ = _inst.gmlmouthholder; 
-var ___swc5711___ = -1;
-if (yyCompareVal(___sw5710___,YYASSET_REF(0x00000058),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 0;
+var ___sw5714___ = _inst.gmlmouthholder; 
+var ___swc5715___ = -1;
+if (yyCompareVal(___sw5714___,YYASSET_REF(0x00000058),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 0;
 }
-else if (yyCompareVal(___sw5710___,YYASSET_REF(0x00000059),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 1;
+else if (yyCompareVal(___sw5714___,YYASSET_REF(0x00000059),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 1;
 }
-else if (yyCompareVal(___sw5710___,YYASSET_REF(0x0000034C),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 2;
+else if (yyCompareVal(___sw5714___,YYASSET_REF(0x0000034C),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 2;
 }
-else if (yyCompareVal(___sw5710___,YYASSET_REF(0x0000034E),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 3;
+else if (yyCompareVal(___sw5714___,YYASSET_REF(0x0000034E),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 3;
 }
-else if (yyCompareVal(___sw5710___,YYASSET_REF(0x0000034D),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 4;
+else if (yyCompareVal(___sw5714___,YYASSET_REF(0x0000034D),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 4;
 }
-else if (yyCompareVal(___sw5710___,YYASSET_REF(0x000002EA),g_GMLMathEpsilon, false)==0) {
-___swc5711___ = 5;
+else if (yyCompareVal(___sw5714___,YYASSET_REF(0x000002EA),g_GMLMathEpsilon, false)==0) {
+___swc5715___ = 5;
 }
-switch( ___swc5711___ ) {
+switch( ___swc5715___ ) {
 case 0: {
 {
 var __yy__v14665 = GetWithArray(gml_Script_instance_create( _inst , _other , yyfplus(__yy_gml_errCheck(_inst.x),__yy_gml_errCheck(yyftime(10,__yy_gml_errCheck(yyInst(_inst,_other,YYASSET_REF(0x000001F1)).gmldirect)))), yyfminus(__yy_gml_errCheck(_inst.y),12), YYASSET_REF(0x00000058) ) );
@@ -1972775,6 +1973100,8 @@ global.gml___struct___96 = 0;
 global.gml___struct___97 = 0;
 global.gml___struct___98 = 0;
 global.gml___struct___99 = 0;
+global.gml___struct___100 = 0;
+global.gml___struct___101 = 0;
 
 gml_GlobalScript_scr_backgrounds( global, global );
 gml_GlobalScript_scr_texturas( global, global );
@@ -1974383,95 +1974710,99 @@ JSON_game.ScriptNames = [
 "gml_Script_anon@68065@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script_anon@71989@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___56@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@75978@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@76070@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@76232@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@76410@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@76731@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@76996@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___58@anon@77176@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@77176@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___59@anon@77507@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___60@anon@77507@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___61@anon@77507@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___62@anon@77507@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@77507@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@78277@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@78636@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@79044@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@79133@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@79647@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@79831@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@86839@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___63@anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___64@anon@94756@anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@94756@anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___65@anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___66@anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script_anon@90566@gml_Object_obj_online_mundo_Create_0", 
-"gml_Script____struct___67@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@6920@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@7261@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@7394@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@7623@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@8037@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@9279@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___68@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@14681@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@16492@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@17048@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@18085@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@18161@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___70@___struct___69@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___57@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___58@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@76408@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@76500@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@76662@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@76840@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@77161@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@77426@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___60@anon@77606@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@77606@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___61@anon@77937@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___62@anon@77937@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___63@anon@77937@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___64@anon@77937@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@77937@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@78707@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@79066@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@79474@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@79563@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@80077@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@80261@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@87989@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___65@anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___66@anon@97059@anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@97059@anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___67@anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script____struct___68@anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@91716@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@97896@gml_Object_obj_online_mundo_Create_0", 
+"gml_Script_anon@98663@gml_Object_obj_online_mundo_Create_0", 
 "gml_Script____struct___69@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@6474@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@6815@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@6948@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@7177@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@7591@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@8833@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___70@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@14235@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@16046@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@16602@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@17639@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@17715@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___72@___struct___71@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___71@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@21829@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@21885@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___72@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@23032@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@23177@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___73@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@23667@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@21383@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@21439@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___74@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@23932@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@24197@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@22586@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@22731@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___75@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@24838@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@23221@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___76@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@25737@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@23486@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@23751@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___77@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@26120@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@24392@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___78@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@26561@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___80@___struct___79@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@25291@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___79@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@25674@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___80@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@26115@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___82@___struct___81@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___81@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@29248@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___82@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___83@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@28802@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___84@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___85@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___86@gml_Object_obj_online_mundo_Step_0", 
 "gml_Script____struct___87@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@31957@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@32170@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@33703@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@34748@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@35977@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script_anon@41325@gml_Object_obj_online_mundo_Step_0", 
-"gml_Script____struct___88@gml_Object_obj_online_mundo_Other_62", 
-"gml_Script____struct___89@gml_Object_obj_online_mundo_Other_62", 
+"gml_Script____struct___88@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___89@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@31511@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@31724@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@33257@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@34302@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@35531@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script_anon@40879@gml_Object_obj_online_mundo_Step_0", 
+"gml_Script____struct___90@gml_Object_obj_online_mundo_Other_62", 
 "gml_Script____struct___91@gml_Object_obj_online_mundo_Other_62", 
-"gml_Script____struct___92@gml_Object_obj_online_mundo_Other_62", 
-"gml_Script_anon@6610@gml_Object_obj_online_mundo_Other_62", 
 "gml_Script____struct___93@gml_Object_obj_online_mundo_Other_62", 
+"gml_Script____struct___94@gml_Object_obj_online_mundo_Other_62", 
+"gml_Script_anon@6610@gml_Object_obj_online_mundo_Other_62", 
+"gml_Script____struct___95@gml_Object_obj_online_mundo_Other_62", 
 "gml_Script_anon@290@gml_Object_obj_btn_borrar_datos_Create_0", 
 "gml_Script_anon@233@gml_Object_obj_btn_borrar_datos_Step_1", 
 "gml_Script_anon@263@gml_Object_obj_btn_borrar_datos_Draw_0", 
-"gml_Script____struct___94@gml_Object_obj_menu_pausa_Step_0", 
-"gml_Script____struct___95@gml_Object_obj_persistent_Step_0", 
-"gml_Script____struct___96@gml_Object_obj_persistent_Other_62", 
-"gml_Script____struct___98@gml_Object_obj_mj_control_Step_1", 
+"gml_Script____struct___96@gml_Object_obj_menu_pausa_Step_0", 
+"gml_Script____struct___97@gml_Object_obj_persistent_Step_0", 
+"gml_Script____struct___98@gml_Object_obj_persistent_Other_62", 
+"gml_Script____struct___100@gml_Object_obj_mj_control_Step_1", 
 "gml_Script_anon@910@gml_Object_obj_aj_textura_Mouse_4"	];
 JSON_game.Scripts = [
 gml_GlobalScript_scr_backgrounds, 
@@ -1975599,95 +1975930,99 @@ gml_Script_anon_40_67031_40_gml_Object_obj_online_mundo_Create_0,
 gml_Script_anon_40_68065_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script_anon_40_71989_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_75978_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_76070_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_76232_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_76410_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_76731_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_76996_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_78277_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_78636_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_79044_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_79133_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_79647_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_79831_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_86839_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0, 
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_6920_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_7261_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_7394_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_7623_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_8037_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_9279_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_14681_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_16492_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_17048_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_18085_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_18161_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_76408_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_76500_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_76662_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_76840_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_77161_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_77426_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_78707_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_79066_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_79474_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_79563_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_80077_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_80261_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_87989_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_97896_40_gml_Object_obj_online_mundo_Create_0, 
+gml_Script_anon_40_98663_40_gml_Object_obj_online_mundo_Create_0, 
 gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_6474_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_6815_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_6948_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_7177_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_7591_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_8833_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_14235_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_16046_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_16602_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_17639_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_17715_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_21829_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_21885_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_23032_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_23177_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_23667_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_21383_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_21439_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_23932_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_24197_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_22586_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_22731_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_24838_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_23221_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_25737_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_23486_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_23751_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_26120_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_24392_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_26561_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_25291_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_25674_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_26115_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_29248_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_28802_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0, 
 gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_31957_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_32170_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_33703_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_34748_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_35977_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script_anon_40_41325_40_gml_Object_obj_online_mundo_Step_0, 
-gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62, 
-gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62, 
+gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_31511_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_31724_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_33257_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_34302_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_35531_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script_anon_40_40879_40_gml_Object_obj_online_mundo_Step_0, 
+gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62, 
 gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62, 
-gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62, 
-gml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62, 
 gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62, 
+gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62, 
+gml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62, 
+gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62, 
 gml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0, 
 gml_Script_anon_40_233_40_gml_Object_obj_btn_borrar_datos_Step_1, 
 gml_Script_anon_40_263_40_gml_Object_obj_btn_borrar_datos_Draw_0, 
-gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0, 
-gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0, 
-gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62, 
-gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1, 
+gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0, 
+gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0, 
+gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62, 
+gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1, 
 gml_Script_anon_40_910_40_gml_Object_obj_aj_textura_Mouse_4	];
 const kgml_GlobalScript_scr_backgrounds = 100000;
 const kgml_Script_scr_bg_capas = 100001;
@@ -1976814,96 +1977149,100 @@ const kgml_Script_anon_40_67031_40_gml_Object_obj_online_mundo_Create_0 = 101121
 const kgml_Script_anon_40_68065_40_gml_Object_obj_online_mundo_Create_0 = 101122;
 const kgml_Script_anon_40_71989_40_gml_Object_obj_online_mundo_Create_0 = 101123;
 const kgml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0 = 101124;
-const kgml_Script_anon_40_75978_40_gml_Object_obj_online_mundo_Create_0 = 101125;
-const kgml_Script_anon_40_76070_40_gml_Object_obj_online_mundo_Create_0 = 101126;
-const kgml_Script_anon_40_76232_40_gml_Object_obj_online_mundo_Create_0 = 101127;
-const kgml_Script_anon_40_76410_40_gml_Object_obj_online_mundo_Create_0 = 101128;
-const kgml_Script_anon_40_76731_40_gml_Object_obj_online_mundo_Create_0 = 101129;
-const kgml_Script_anon_40_76996_40_gml_Object_obj_online_mundo_Create_0 = 101130;
-const kgml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0 = 101131;
-const kgml_Script_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0 = 101132;
-const kgml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0 = 101133;
-const kgml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0 = 101134;
-const kgml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0 = 101135;
-const kgml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0 = 101136;
-const kgml_Script_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0 = 101137;
-const kgml_Script_anon_40_78277_40_gml_Object_obj_online_mundo_Create_0 = 101138;
-const kgml_Script_anon_40_78636_40_gml_Object_obj_online_mundo_Create_0 = 101139;
-const kgml_Script_anon_40_79044_40_gml_Object_obj_online_mundo_Create_0 = 101140;
-const kgml_Script_anon_40_79133_40_gml_Object_obj_online_mundo_Create_0 = 101141;
-const kgml_Script_anon_40_79647_40_gml_Object_obj_online_mundo_Create_0 = 101142;
-const kgml_Script_anon_40_79831_40_gml_Object_obj_online_mundo_Create_0 = 101143;
-const kgml_Script_anon_40_86839_40_gml_Object_obj_online_mundo_Create_0 = 101144;
-const kgml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101145;
-const kgml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101146;
-const kgml_Script_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101147;
-const kgml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101148;
-const kgml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101149;
-const kgml_Script_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0 = 101150;
-const kgml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0 = 101151;
-const kgml_Script_anon_40_6920_40_gml_Object_obj_online_mundo_Step_0 = 101152;
-const kgml_Script_anon_40_7261_40_gml_Object_obj_online_mundo_Step_0 = 101153;
-const kgml_Script_anon_40_7394_40_gml_Object_obj_online_mundo_Step_0 = 101154;
-const kgml_Script_anon_40_7623_40_gml_Object_obj_online_mundo_Step_0 = 101155;
-const kgml_Script_anon_40_8037_40_gml_Object_obj_online_mundo_Step_0 = 101156;
-const kgml_Script_anon_40_9279_40_gml_Object_obj_online_mundo_Step_0 = 101157;
-const kgml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0 = 101158;
-const kgml_Script_anon_40_14681_40_gml_Object_obj_online_mundo_Step_0 = 101159;
-const kgml_Script_anon_40_16492_40_gml_Object_obj_online_mundo_Step_0 = 101160;
-const kgml_Script_anon_40_17048_40_gml_Object_obj_online_mundo_Step_0 = 101161;
-const kgml_Script_anon_40_18085_40_gml_Object_obj_online_mundo_Step_0 = 101162;
-const kgml_Script_anon_40_18161_40_gml_Object_obj_online_mundo_Step_0 = 101163;
-const kgml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0 = 101164;
-const kgml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0 = 101165;
-const kgml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0 = 101166;
-const kgml_Script_anon_40_21829_40_gml_Object_obj_online_mundo_Step_0 = 101167;
-const kgml_Script_anon_40_21885_40_gml_Object_obj_online_mundo_Step_0 = 101168;
-const kgml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0 = 101169;
-const kgml_Script_anon_40_23032_40_gml_Object_obj_online_mundo_Step_0 = 101170;
-const kgml_Script_anon_40_23177_40_gml_Object_obj_online_mundo_Step_0 = 101171;
-const kgml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0 = 101172;
-const kgml_Script_anon_40_23667_40_gml_Object_obj_online_mundo_Step_0 = 101173;
-const kgml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0 = 101174;
-const kgml_Script_anon_40_23932_40_gml_Object_obj_online_mundo_Step_0 = 101175;
-const kgml_Script_anon_40_24197_40_gml_Object_obj_online_mundo_Step_0 = 101176;
-const kgml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0 = 101177;
-const kgml_Script_anon_40_24838_40_gml_Object_obj_online_mundo_Step_0 = 101178;
-const kgml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0 = 101179;
-const kgml_Script_anon_40_25737_40_gml_Object_obj_online_mundo_Step_0 = 101180;
+const kgml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0 = 101125;
+const kgml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0 = 101126;
+const kgml_Script_anon_40_76408_40_gml_Object_obj_online_mundo_Create_0 = 101127;
+const kgml_Script_anon_40_76500_40_gml_Object_obj_online_mundo_Create_0 = 101128;
+const kgml_Script_anon_40_76662_40_gml_Object_obj_online_mundo_Create_0 = 101129;
+const kgml_Script_anon_40_76840_40_gml_Object_obj_online_mundo_Create_0 = 101130;
+const kgml_Script_anon_40_77161_40_gml_Object_obj_online_mundo_Create_0 = 101131;
+const kgml_Script_anon_40_77426_40_gml_Object_obj_online_mundo_Create_0 = 101132;
+const kgml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0 = 101133;
+const kgml_Script_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0 = 101134;
+const kgml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0 = 101135;
+const kgml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0 = 101136;
+const kgml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0 = 101137;
+const kgml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0 = 101138;
+const kgml_Script_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0 = 101139;
+const kgml_Script_anon_40_78707_40_gml_Object_obj_online_mundo_Create_0 = 101140;
+const kgml_Script_anon_40_79066_40_gml_Object_obj_online_mundo_Create_0 = 101141;
+const kgml_Script_anon_40_79474_40_gml_Object_obj_online_mundo_Create_0 = 101142;
+const kgml_Script_anon_40_79563_40_gml_Object_obj_online_mundo_Create_0 = 101143;
+const kgml_Script_anon_40_80077_40_gml_Object_obj_online_mundo_Create_0 = 101144;
+const kgml_Script_anon_40_80261_40_gml_Object_obj_online_mundo_Create_0 = 101145;
+const kgml_Script_anon_40_87989_40_gml_Object_obj_online_mundo_Create_0 = 101146;
+const kgml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101147;
+const kgml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101148;
+const kgml_Script_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101149;
+const kgml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101150;
+const kgml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101151;
+const kgml_Script_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0 = 101152;
+const kgml_Script_anon_40_97896_40_gml_Object_obj_online_mundo_Create_0 = 101153;
+const kgml_Script_anon_40_98663_40_gml_Object_obj_online_mundo_Create_0 = 101154;
+const kgml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0 = 101155;
+const kgml_Script_anon_40_6474_40_gml_Object_obj_online_mundo_Step_0 = 101156;
+const kgml_Script_anon_40_6815_40_gml_Object_obj_online_mundo_Step_0 = 101157;
+const kgml_Script_anon_40_6948_40_gml_Object_obj_online_mundo_Step_0 = 101158;
+const kgml_Script_anon_40_7177_40_gml_Object_obj_online_mundo_Step_0 = 101159;
+const kgml_Script_anon_40_7591_40_gml_Object_obj_online_mundo_Step_0 = 101160;
+const kgml_Script_anon_40_8833_40_gml_Object_obj_online_mundo_Step_0 = 101161;
+const kgml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0 = 101162;
+const kgml_Script_anon_40_14235_40_gml_Object_obj_online_mundo_Step_0 = 101163;
+const kgml_Script_anon_40_16046_40_gml_Object_obj_online_mundo_Step_0 = 101164;
+const kgml_Script_anon_40_16602_40_gml_Object_obj_online_mundo_Step_0 = 101165;
+const kgml_Script_anon_40_17639_40_gml_Object_obj_online_mundo_Step_0 = 101166;
+const kgml_Script_anon_40_17715_40_gml_Object_obj_online_mundo_Step_0 = 101167;
+const kgml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0 = 101168;
+const kgml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0 = 101169;
+const kgml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0 = 101170;
+const kgml_Script_anon_40_21383_40_gml_Object_obj_online_mundo_Step_0 = 101171;
+const kgml_Script_anon_40_21439_40_gml_Object_obj_online_mundo_Step_0 = 101172;
+const kgml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0 = 101173;
+const kgml_Script_anon_40_22586_40_gml_Object_obj_online_mundo_Step_0 = 101174;
+const kgml_Script_anon_40_22731_40_gml_Object_obj_online_mundo_Step_0 = 101175;
+const kgml_Script____struct___75_40_gml_Object_obj_online_mundo_Step_0 = 101176;
+const kgml_Script_anon_40_23221_40_gml_Object_obj_online_mundo_Step_0 = 101177;
+const kgml_Script____struct___76_40_gml_Object_obj_online_mundo_Step_0 = 101178;
+const kgml_Script_anon_40_23486_40_gml_Object_obj_online_mundo_Step_0 = 101179;
+const kgml_Script_anon_40_23751_40_gml_Object_obj_online_mundo_Step_0 = 101180;
 const kgml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0 = 101181;
-const kgml_Script_anon_40_26120_40_gml_Object_obj_online_mundo_Step_0 = 101182;
+const kgml_Script_anon_40_24392_40_gml_Object_obj_online_mundo_Step_0 = 101182;
 const kgml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0 = 101183;
-const kgml_Script_anon_40_26561_40_gml_Object_obj_online_mundo_Step_0 = 101184;
-const kgml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0 = 101185;
-const kgml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0 = 101186;
-const kgml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0 = 101187;
-const kgml_Script_anon_40_29248_40_gml_Object_obj_online_mundo_Step_0 = 101188;
-const kgml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0 = 101189;
-const kgml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0 = 101190;
-const kgml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0 = 101191;
-const kgml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0 = 101192;
-const kgml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0 = 101193;
-const kgml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0 = 101194;
-const kgml_Script_anon_40_31957_40_gml_Object_obj_online_mundo_Step_0 = 101195;
-const kgml_Script_anon_40_32170_40_gml_Object_obj_online_mundo_Step_0 = 101196;
-const kgml_Script_anon_40_33703_40_gml_Object_obj_online_mundo_Step_0 = 101197;
-const kgml_Script_anon_40_34748_40_gml_Object_obj_online_mundo_Step_0 = 101198;
-const kgml_Script_anon_40_35977_40_gml_Object_obj_online_mundo_Step_0 = 101199;
-const kgml_Script_anon_40_41325_40_gml_Object_obj_online_mundo_Step_0 = 101200;
-const kgml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62 = 101201;
-const kgml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62 = 101202;
-const kgml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62 = 101203;
-const kgml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62 = 101204;
-const kgml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62 = 101205;
-const kgml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62 = 101206;
-const kgml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0 = 101207;
-const kgml_Script_anon_40_233_40_gml_Object_obj_btn_borrar_datos_Step_1 = 101208;
-const kgml_Script_anon_40_263_40_gml_Object_obj_btn_borrar_datos_Draw_0 = 101209;
-const kgml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0 = 101210;
-const kgml_Script____struct___95_40_gml_Object_obj_persistent_Step_0 = 101211;
-const kgml_Script____struct___96_40_gml_Object_obj_persistent_Other_62 = 101212;
-const kgml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1 = 101213;
-const kgml_Script_anon_40_910_40_gml_Object_obj_aj_textura_Mouse_4 = 101214;
+const kgml_Script_anon_40_25291_40_gml_Object_obj_online_mundo_Step_0 = 101184;
+const kgml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0 = 101185;
+const kgml_Script_anon_40_25674_40_gml_Object_obj_online_mundo_Step_0 = 101186;
+const kgml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0 = 101187;
+const kgml_Script_anon_40_26115_40_gml_Object_obj_online_mundo_Step_0 = 101188;
+const kgml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0 = 101189;
+const kgml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0 = 101190;
+const kgml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0 = 101191;
+const kgml_Script_anon_40_28802_40_gml_Object_obj_online_mundo_Step_0 = 101192;
+const kgml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0 = 101193;
+const kgml_Script____struct___85_40_gml_Object_obj_online_mundo_Step_0 = 101194;
+const kgml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0 = 101195;
+const kgml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0 = 101196;
+const kgml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0 = 101197;
+const kgml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0 = 101198;
+const kgml_Script_anon_40_31511_40_gml_Object_obj_online_mundo_Step_0 = 101199;
+const kgml_Script_anon_40_31724_40_gml_Object_obj_online_mundo_Step_0 = 101200;
+const kgml_Script_anon_40_33257_40_gml_Object_obj_online_mundo_Step_0 = 101201;
+const kgml_Script_anon_40_34302_40_gml_Object_obj_online_mundo_Step_0 = 101202;
+const kgml_Script_anon_40_35531_40_gml_Object_obj_online_mundo_Step_0 = 101203;
+const kgml_Script_anon_40_40879_40_gml_Object_obj_online_mundo_Step_0 = 101204;
+const kgml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62 = 101205;
+const kgml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62 = 101206;
+const kgml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62 = 101207;
+const kgml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62 = 101208;
+const kgml_Script_anon_40_6610_40_gml_Object_obj_online_mundo_Other_62 = 101209;
+const kgml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62 = 101210;
+const kgml_Script_anon_40_290_40_gml_Object_obj_btn_borrar_datos_Create_0 = 101211;
+const kgml_Script_anon_40_233_40_gml_Object_obj_btn_borrar_datos_Step_1 = 101212;
+const kgml_Script_anon_40_263_40_gml_Object_obj_btn_borrar_datos_Draw_0 = 101213;
+const kgml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0 = 101214;
+const kgml_Script____struct___97_40_gml_Object_obj_persistent_Step_0 = 101215;
+const kgml_Script____struct___98_40_gml_Object_obj_persistent_Other_62 = 101216;
+const kgml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1 = 101217;
+const kgml_Script_anon_40_910_40_gml_Object_obj_aj_textura_Mouse_4 = 101218;
  var __yyg__SetImageIndexGML = function( frame ) { this.image_index = frame; }; 
 gml_Script____struct___1_40_tex_leer_objetos_40_scr_texturas.__yyg__is_constructor = true;
 gml_Script____struct___1_40_tex_leer_objetos_40_scr_texturas.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
@@ -1976995,36 +1977334,36 @@ gml_Script____struct___55_40_anon_40_67031_40_gml_Object_obj_online_mundo_Create
 gml_Script____struct___55_40_anon_40_67031_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
 gml_Script____struct___56_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___58_40_anon_40_77176_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___59_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___60_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___61_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___62_40_anon_40_77507_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___63_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___64_40_anon_40_94756_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___65_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
-gml_Script____struct___66_40_anon_40_90566_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___67_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___68_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___70_40____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___57_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___58_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___60_40_anon_40_77606_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___61_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___62_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___63_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___64_40_anon_40_77937_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___65_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___66_40_anon_40_97059_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___67_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.__yyg__is_constructor = true;
+gml_Script____struct___68_40_anon_40_91716_40_gml_Object_obj_online_mundo_Create_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___69_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___70_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___72_40____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___71_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___72_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___73_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___74_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
@@ -1977037,14 +1977376,14 @@ gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constr
 gml_Script____struct___77_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___78_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___80_40____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___79_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___80_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___82_40____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___81_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___82_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___83_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___84_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
@@ -1977055,24 +1977394,28 @@ gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constr
 gml_Script____struct___86_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
 gml_Script____struct___87_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___88_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___89_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___88_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___89_40_gml_Object_obj_online_mundo_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___90_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
 gml_Script____struct___91_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___92_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
 gml_Script____struct___93_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___94_40_gml_Object_obj_menu_pausa_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0.__yyg__is_constructor = true;
-gml_Script____struct___95_40_gml_Object_obj_persistent_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62.__yyg__is_constructor = true;
-gml_Script____struct___96_40_gml_Object_obj_persistent_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
-gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1.__yyg__is_constructor = true;
-gml_Script____struct___98_40_gml_Object_obj_mj_control_Step_1.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___94_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___95_40_gml_Object_obj_online_mundo_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___96_40_gml_Object_obj_menu_pausa_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0.__yyg__is_constructor = true;
+gml_Script____struct___97_40_gml_Object_obj_persistent_Step_0.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62.__yyg__is_constructor = true;
+gml_Script____struct___98_40_gml_Object_obj_persistent_Other_62.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
+gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1.__yyg__is_constructor = true;
+gml_Script____struct___100_40_gml_Object_obj_mj_control_Step_1.prototype.SetImageIndexGML = __yyg__SetImageIndexGML;
 var g_instance_names={"x": [true, true, true, null, null],"y": [true, true, true, null, null],"xprevious": [true, true, true, null, null],"yprevious": [true, true, true, null, null],"xstart": [true, true, true, null, null],"ystart": [true, true, true, null, null],"hspeed": [true, true, true, null, null],"vspeed": [true, true, true, null, null],"direction": [true, true, true, null, null],"speed": [true, true, true, null, null],"friction": [true, true, true, null, null],"gravity": [true, true, true, null, null],"gravity_direction": [true, true, true, null, null],"in_collision_tree": [true, false, true, null, null],"object_index": [true, false, false, null, null],"id": [true, false, false, null, null],"alarm": [true, true, true, null, null],"solid": [true, true, true, null, null],"visible": [true, true, true, null, null],"persistent": [true, true, true, null, null],"managed": [true, false, true, null, null],"depth": [true, true, true, null, null],"bbox_left": [true, false, false, null, null],"collision_space": [true, false, false, null, null],"bbox_right": [true, false, false, null, null],"bbox_top": [true, false, false, null, null],"bbox_bottom": [true, false, false, null, null],"sprite_index": [true, true, true, null, null],"image_index": [true, true, true, null, "SetImageIndexGML"],"image_single": [true, true, true, null, null],"image_number": [true, false, false, null, null],"sprite_width": [true, false, false, null, null],"sprite_height": [true, false, false, null, null],"sprite_xoffset": [true, false, false, null, null],"sprite_yoffset": [true, false, false, null, null],"image_xscale": [true, true, true, null, null],"image_yscale": [true, true, true, null, null],"image_angle": [true, true, true, null, null],"image_alpha": [true, true, true, null, null],"image_blend": [true, true, true, null, null],"image_speed": [true, true, true, null, null],"mask_index": [true, true, true, null, null],"path_index": [true, false, false, null, null],"path_position": [true, true, true, null, null],"path_positionprevious": [true, true, true, null, null],"path_speed": [true, true, true, null, null],"path_scale": [true, true, true, null, null],"path_orientation": [true, true, true, null, null],"path_endaction": [true, true, true, null, null],"timeline_index": [true, true, true, null, null],"timeline_position": [true, true, true, null, null],"timeline_speed": [true, true, true, null, null],"timeline_running": [true, true, true, null, null],"timeline_loop": [true, true, true, null, null],"phy_rotation": [true, true, true, null, null],"phy_position_x": [true, true, true, null, null],"phy_position_y": [true, true, true, null, null],"phy_angular_velocity": [true, true, true, null, null],"phy_linear_velocity_x": [true, true, true, null, null],"phy_linear_velocity_y": [true, true, true, null, null],"phy_speed_x": [true, true, true, null, null],"phy_speed_y": [true, true, true, null, null],"phy_speed": [true, false, true, null, null],"phy_angular_damping": [true, true, true, null, null],"phy_linear_damping": [true, true, true, null, null],"phy_bullet": [true, true, true, null, null],"phy_fixed_rotation": [true, true, true, null, null],"phy_active": [true, true, true, null, null],"phy_mass": [true, false, true, null, null],"phy_inertia": [true, false, true, null, null],"phy_com_x": [true, false, true, null, null],"phy_com_y": [true, false, true, null, null],"phy_dynamic": [true, false, true, null, null],"phy_kinematic": [true, false, true, null, null],"phy_sleeping": [true, false, true, null, null],"phy_position_xprevious": [true, true, true, null, null],"phy_position_yprevious": [true, true, true, null, null],"phy_collision_points": [true, false, true, null, null],"layer": [true, true, true, null, null],"in_sequence": [true, false, true, null, null],"sequence_instance": [true, false, true, null, null],"drawn_by_sequence": [true, false, true, null, null],"on_ui_layer": [true, false, true, null, null],"phy_collision_x": [true, false, true, null, null],"phy_collision_y": [true, false, true, null, null],"phy_col_normal_x": [true, false, true, null, null],"phy_col_normal_y": [true, false, true, null, null]};
 var g_global_names={"argument_relative": [true, false, false, "get_argument_relative", null],"argument_count": [true, false, false, null, null],"argument": [true, true, true, null, null],"argument0": [true, true, true, null, null],"argument1": [true, true, true, null, null],"argument2": [true, true, true, null, null],"argument3": [true, true, true, null, null],"argument4": [true, true, true, null, null],"argument5": [true, true, true, null, null],"argument6": [true, true, true, null, null],"argument7": [true, true, true, null, null],"argument8": [true, true, true, null, null],"argument9": [true, true, true, null, null],"argument10": [true, true, true, null, null],"argument11": [true, true, true, null, null],"argument12": [true, true, true, null, null],"argument13": [true, true, true, null, null],"argument14": [true, true, true, null, null],"argument15": [true, true, true, null, null],"debug_mode": [true, false, true, null, null],"pointer_invalid": [true, false, false, null, null],"pointer_null": [true, false, false, null, null],"undefined": [true, false, false, null, null],"NaN": [true, false, false, null, null],"infinity": [true, false, false, null, null],"room": [true, true, true, "get_current_room", "set_current_room"],"room_first": [true, false, false, null, null],"room_last": [true, false, false, null, null],"transition_kind": [true, true, true, null, null],"transition_steps": [true, true, true, null, null],"score": [true, true, true, null, null],"lives": [true, true, true, null, "set_lives_function"],"health": [true, true, true, null, "set_health_function"],"game_id": [true, false, false, null, null],"game_display_name": [true, false, true, null, null],"game_project_name": [true, false, true, null, null],"game_save_id": [true, false, true, null, null],"working_directory": [true, false, false, null, null],"temp_directory": [true, false, false, null, null],"cache_directory": [true, false, false, null, null],"program_directory": [true, false, false, null, null],"instance_count": [true, false, false, "get_instance_count", null],"instance_id": [true, false, false, null, null],"room_width": [true, true, false, null, "set_room_width"],"room_height": [true, true, false, null, "set_room_height"],"room_caption": [true, true, true, null, "set_room_caption"],"room_speed": [true, true, true, "get_room_speed", "set_room_speed"],"room_persistent": [true, true, true, null, "set_room_persistent"],"view_enabled": [true, true, true, "get_view_enable", "set_view_enable"],"view_current": [true, false, false, null, null],"view_visible": [true, true, true, null, null],"mouse_x": [true, false, false, "get_mouse_x", null],"mouse_y": [true, false, false, "get_mouse_y", null],"mouse_button": [true, true, true, null, null],"mouse_lastbutton": [true, true, true, null, null],"keyboard_key": [true, true, true, null, null],"keyboard_lastkey": [true, true, true, null, null],"keyboard_lastchar": [true, true, true, null, null],"keyboard_string": [true, true, true, null, null],"show_score": [true, true, true, null, null],"show_lives": [true, true, true, null, null],"show_health": [true, true, true, null, null],"caption_score": [true, true, true, null, null],"caption_lives": [true, true, true, null, null],"caption_health": [true, true, true, null, null],"fps": [true, false, false, null, null],"fps_real": [true, false, false, null, null],"current_time": [true, false, false, "get_current_time", null],"current_year": [true, false, false, "get_current_year", null],"current_month": [true, false, false, "get_current_month", null],"current_day": [true, false, false, "get_current_day", null],"current_weekday": [true, false, false, "get_current_weekday", null],"current_hour": [true, false, false, "get_current_hour", null],"current_minute": [true, false, false, "get_current_minute", null],"current_second": [true, false, false, "get_current_second", null],"event_type": [true, false, false, "get_current_event_type", null],"event_number": [true, false, false, "get_current_event_number", null],"event_object": [true, false, false, "get_current_event_object", null],"event_action": [true, false, false, null, null],"error_occurred": [true, true, true, null, null],"error_last": [true, true, true, null, null],"gamemaker_registered": [true, false, false, null, null],"gamemaker_pro": [true, false, false, null, null],"application_surface": [true, false, false, null, null],"font_texture_page_size": [true, true, false, null, null],"os_type": [true, false, false, "get_os_type", null],"os_device": [true, false, false, "get_os_device", null],"os_browser": [true, false, false, "get_os_browser", null],"os_version": [true, false, false, "get_os_version", null],"browser_width": [true, false, false, "get_browser_width", null],"browser_height": [true, false, false, "get_browser_height", null],"async_load": [true, false, false, "get_async_load", null],"event_data": [true, false, false, "get_event_data", null],"display_aa": [true, false, false, "get_display_aa", null],"iap_data": [true, false, false, "get_iap_data", null],"cursor_sprite": [true, true, false, "get_cursor_sprite", "set_cursor_sprite"],"delta_time": [true, true, false, "get_delta_time", null],"webgl_enabled": [true, false, false, null, null],"audio_bus_main": [true, true, true, null, null],"rollback_current_frame": [true, false, false, null, null],"rollback_confirmed_frame": [true, false, false, null, null],"rollback_event_id": [true, false, false, null, null],"rollback_event_param": [true, false, false, null, null],"rollback_game_running": [true, false, false, null, null],"rollback_api_server": [true, false, false, null, null],"wallpaper_config": [true, false, false, null, null],"wallpaper_subscription_data": [true, false, false, null, null],"view_xview": [true, true, true, null, null],"view_yview": [true, true, true, null, null],"view_wview": [true, true, true, null, null],"view_hview": [true, true, true, null, null],"view_angle": [true, true, true, null, null],"view_hborder": [true, true, true, null, null],"view_vborder": [true, true, true, null, null],"view_hspeed": [true, true, true, null, null],"view_vspeed": [true, true, true, null, null],"view_object": [true, true, true, null, null],"view_xport": [true, true, true, null, null],"view_yport": [true, true, true, null, null],"view_wport": [true, true, true, null, null],"view_hport": [true, true, true, null, null],"view_surface_id": [true, true, true, null, null],"view_camera": [true, true, true, null, null],"marked": [false, false, false, null, null],"active": [false, false, false, null, null]};
 
