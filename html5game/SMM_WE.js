@@ -4,7 +4,7 @@ var JSON_game = {
 	Extensions: [	{
 		"name": "WebImport",
 		"version": "1.0.0",
-		jsFiles:["tph_web_import.js?v=1797701378"]
+		jsFiles:["tph_web_import.js?v=1797702875"]
 ,		initfuncs:[]
 }
 ],
@@ -1556734,7 +1556734,7 @@ momentsKeystore: [
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1},
 		{ x:1873, y:2045, w:1, h:1, XOffset:0, YOffset:0, CropWidth:1, CropHeight:1, ow:16, oh:16, tp:1}	],
-	Textures: ["SMM_WE_texture_0.png?v=1797701378", "SMM_WE_texture_1.png?v=1797701378", "SMM_WE_texture_2.png?v=1797701378", "SMM_WE_texture_3.png?v=1797701378", "SMM_WE_texture_4.png?v=1797701378", "SMM_WE_texture_5.png?v=1797701378", "SMM_WE_texture_6.png?v=1797701378", "SMM_WE_texture_7.png?v=1797701378", "SMM_WE_texture_8.png?v=1797701378", "SMM_WE_texture_9.png?v=1797701378", "SMM_WE_texture_10.png?v=1797701378", "SMM_WE_texture_11.png?v=1797701378", "SMM_WE_texture_12.png?v=1797701378", "SMM_WE_texture_13.png?v=1797701378", "SMM_WE_texture_14.png?v=1797701378", "SMM_WE_texture_15.png?v=1797701378", "SMM_WE_texture_16.png?v=1797701378", "SMM_WE_texture_17.png?v=1797701378", "SMM_WE_texture_18.png?v=1797701378", "SMM_WE_texture_19.png?v=1797701378", "SMM_WE_texture_20.png?v=1797701378", "SMM_WE_texture_21.png?v=1797701378", "SMM_WE_texture_22.png?v=1797701378", "SMM_WE_texture_23.png?v=1797701378", "SMM_WE_texture_24.png?v=1797701378", "SMM_WE_texture_25.png?v=1797701378", "SMM_WE_texture_26.png?v=1797701378", "SMM_WE_texture_27.png?v=1797701378", "SMM_WE_texture_28.png?v=1797701378", "SMM_WE_texture_29.png?v=1797701378", "SMM_WE_texture_30.png?v=1797701378", "SMM_WE_texture_31.png?v=1797701378", "SMM_WE_texture_32.png?v=1797701378"],
+	Textures: ["SMM_WE_texture_0.png?v=1797702875", "SMM_WE_texture_1.png?v=1797702875", "SMM_WE_texture_2.png?v=1797702875", "SMM_WE_texture_3.png?v=1797702875", "SMM_WE_texture_4.png?v=1797702875", "SMM_WE_texture_5.png?v=1797702875", "SMM_WE_texture_6.png?v=1797702875", "SMM_WE_texture_7.png?v=1797702875", "SMM_WE_texture_8.png?v=1797702875", "SMM_WE_texture_9.png?v=1797702875", "SMM_WE_texture_10.png?v=1797702875", "SMM_WE_texture_11.png?v=1797702875", "SMM_WE_texture_12.png?v=1797702875", "SMM_WE_texture_13.png?v=1797702875", "SMM_WE_texture_14.png?v=1797702875", "SMM_WE_texture_15.png?v=1797702875", "SMM_WE_texture_16.png?v=1797702875", "SMM_WE_texture_17.png?v=1797702875", "SMM_WE_texture_18.png?v=1797702875", "SMM_WE_texture_19.png?v=1797702875", "SMM_WE_texture_20.png?v=1797702875", "SMM_WE_texture_21.png?v=1797702875", "SMM_WE_texture_22.png?v=1797702875", "SMM_WE_texture_23.png?v=1797702875", "SMM_WE_texture_24.png?v=1797702875", "SMM_WE_texture_25.png?v=1797702875", "SMM_WE_texture_26.png?v=1797702875", "SMM_WE_texture_27.png?v=1797702875", "SMM_WE_texture_28.png?v=1797702875", "SMM_WE_texture_29.png?v=1797702875", "SMM_WE_texture_30.png?v=1797702875", "SMM_WE_texture_31.png?v=1797702875", "SMM_WE_texture_32.png?v=1797702875"],
 	TexturesBlocks:[ {MipsToGenerate: 0}
 ,
 {MipsToGenerate: 0}
@@ -1556855,7 +1556855,7 @@ momentsKeystore: [
 		DisplayName: "Super Mario Maker: World Engine",
 
 		UseFBExtension: false,
-		tm : 1797701376
+		tm : 1797702872
 ,		AllowStatistics: "True"
 ,		loadingBarCallback: "smmwe_barra_carga"
 }

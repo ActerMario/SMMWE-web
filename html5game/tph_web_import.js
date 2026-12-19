@@ -937,7 +937,7 @@ function web_tv_activo() {
 function __tv_bit(ev) {
 	switch (ev.keyCode) {
 		case 38: return 1; case 40: return 2; case 37: return 4; case 39: return 8;
-		case 13: return 16;
+		case 13: case 32: return 16;   // centro: según la tele, Enter o Espacio
 		case 27: case 8: case 461: case 10009: return 32;
 	}
 	if (ev.key === "GoBack" || ev.key === "BrowserBack") return 32;
