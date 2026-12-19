@@ -186,10 +186,33 @@ int Get_Permission = 20;
 	// ---------------------------------------------------------------------------------------
 	private static boolean apkBuscando = false;
 
+	// Android TV: el banner con el gorro de Navidad en diciembre y el normal el resto del año, como la
+	// imagen de la web en Discord. Son dos alias de la actividad (los añade tools/build_android.sh), cada
+	// uno con su banner; se deja activo el que toca
+	private static void apkBannerSegunFecha()
+	{
+		try {
+			Activity act = RunnerActivity.CurrentActivity;
+			android.content.pm.PackageManager pm = act.getPackageManager();
+			boolean navidad = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH) == java.util.Calendar.DECEMBER;
+			String paq = act.getPackageName();
+			android.content.ComponentName normal = new android.content.ComponentName(paq, paq + ".BannerNormal");
+			android.content.ComponentName nav = new android.content.ComponentName(paq, paq + ".BannerNavidad");
+			int si = android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+			int no = android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+			int quiero_nav = navidad ? si : no;
+			if (pm.getComponentEnabledSetting(nav) == quiero_nav) return;
+			// primero se activa el nuevo y luego se quita el otro, para que nunca se quede sin ninguno
+			pm.setComponentEnabledSetting(navidad ? nav : normal, si, android.content.pm.PackageManager.DONT_KILL_APP);
+			pm.setComponentEnabledSetting(navidad ? normal : nav, no, android.content.pm.PackageManager.DONT_KILL_APP);
+		} catch (Throwable e) { Log.i("yoyo", "Banner: " + e); }
+	}
+
 	public double apkBuscarActualizacion(String version, double idioma, String urlApi)
 	{
 		if (apkBuscando) return 0;
 		apkBuscando = true;
+		apkBannerSegunFecha();
 		final String actual = version;
 		final int idi = (int) idioma;
 		final String api = urlApi;

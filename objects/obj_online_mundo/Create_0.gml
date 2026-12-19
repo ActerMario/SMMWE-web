@@ -1323,6 +1323,15 @@ amigos_tab = 0              // 0 amigos, 1 solicitudes, 2 notificaciones
 amigos_scroll = 0; amigos_arr_y = 0; amigos_arr_y0 = 0; amigos_arrastrado = false
 amigo_popup = false         // ventana "Añadir amigo" (escribir su ID)
 amigo_id_texto = ""
+// Teclado en pantalla de "Añadir amigo": 0-9 y las letras de los ID (las del alfabeto de los códigos)
+AMIGO_TECLAS = []
+var _filas_t = ["0123456789", "BCDFGHJKLM", "NPQRSTVWXY"]
+for (var _f = 0; _f < 3; _f++)
+{
+    for (var _i = 0; _i < 10; _i++)
+        array_push(AMIGO_TECLAS, { c: string_char_at(_filas_t[_f], _i + 1), x: 83 + _i * 22, y: 100 + _f * 22, w: 20 })
+}
+array_push(AMIGO_TECLAS, { c: "<", x: 159, y: 166, w: 66 })
 chat_con = ""; chat_pj = 0; chat_outfit = ""; chat_msgs = []; chat_ult = 0; chat_texto = ""; chat_t = 0; chat_scroll = 0
 notifs_t = 0                // cuándo se vuelven a pedir las notificaciones
 notifs_antes = -1; chat_antes = -1   // para avisar de las nuevas
@@ -1541,6 +1550,19 @@ dibujar_amigos = function(mx, my) {
         else draw_text(cx + 111, cy + 75, amigo_id_texto + (((current_time div 500) mod 2 == 0) ? "|" : ""))
         draw_sprite(spr_sid_search, dentro(mx, my, 254, 72, 21, 18) ? 1 : 0, cx + 254, cy + 72)
         draw_sprite(spr_button_close, 0, cx + 358, cy + 11)
+        // Teclado en pantalla (para móviles y teles sin teclado): los caracteres que pueden salir en un ID
+        draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        for (var _k = 0; _k < array_length(AMIGO_TECLAS); _k++)
+        {
+            var _t = AMIGO_TECLAS[_k], _enc = dentro(mx, my, _t.x, _t.y, _t.w, 18)
+            draw_set_colour(_enc ? make_colour_rgb(255, 222, 0) : c_white)
+            draw_roundrect_ext(cx + _t.x, cy + _t.y, cx + _t.x + _t.w - 1, cy + _t.y + 17, 6, 6, false)
+            draw_set_colour(c_black)
+            var _txt = _t.c
+            if (_txt == "<") _txt = "<-"
+            draw_text(cx + _t.x + _t.w / 2, cy + _t.y + 9, _txt)
+        }
+        draw_set_valign(fa_top)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
 }
@@ -1626,6 +1648,26 @@ paso_amigos = function(mx, my, clic) {
             if (dentro(mx, my, 358, 11, 15, 15)) { amigo_popup = false; foco = ""; snd3dw_play(snd_back, 0, false) }
             else if (dentro(mx, my, 254, 72, 21, 18)) _ok = true
             else if (dentro(mx, my, 107, 72, 146, 18)) { foco = "amigo_id"; keyboard_string = amigo_id_texto }
+            else
+            {
+                for (var _k = 0; _k < array_length(AMIGO_TECLAS); _k++)
+                {
+                    var _t = AMIGO_TECLAS[_k]
+                    if (!dentro(mx, my, _t.x, _t.y, _t.w, 18)) continue
+                    snd3dw_play(snd_item_select, 0, false)
+                    var _s = string_replace_all(amigo_id_texto, "-", "")
+                    if (_t.c == "<") _s = string_copy(_s, 1, max(0, string_length(_s) - 1))
+                    else if (string_length(_s) < 9) _s += _t.c
+                    // con los guiones: XXX-XXX-XXX
+                    amigo_id_texto = string_copy(_s, 1, 3)
+                    if (string_length(_s) > 3) amigo_id_texto += "-" + string_copy(_s, 4, 3)
+                    if (string_length(_s) > 6) amigo_id_texto += "-" + string_copy(_s, 7, 3)
+                    // en Android sin foco: si no, cada tecla abriría el cuadro de texto del sistema
+                    if (obj_persistent.modo_android == 0) foco = "amigo_id"
+                    keyboard_string = amigo_id_texto
+                    break
+                }
+            }
         }
         if (keyboard_check_pressed(vk_escape)) { amigo_popup = false; foco = "" }
         if (_ok && amigo_id_texto != "" && req_amigo_acc == -1)
@@ -1645,7 +1687,7 @@ paso_amigos = function(mx, my, clic) {
     if (dentro(mx, my, 222, 6, 126, 16))
     {
         snd3dw_play(snd_abrir_menu, 0, false)
-        amigo_popup = true; amigo_id_texto = ""; foco = "amigo_id"; keyboard_string = ""
+        amigo_popup = true; amigo_id_texto = ""; foco = (obj_persistent.modo_android == 0) ? "amigo_id" : ""; keyboard_string = ""
         return;
     }
     for (var p = 0; p < 3; p++)
@@ -1703,3 +1745,37 @@ paso_amigos = function(mx, my, clic) {
     }
 }
 amigo_acc_tipo = ""; amigo_quitar = ""
+
+// Cuadro de texto del sistema en Android (ver Step y Other_63)
+foco_antes = ""
+peticion_texto = -1
+peticion_foco = ""
+titulo_campo = function(_f) {
+    switch (_f)
+    {
+        case "nombre": return tr("Nombre del nivel", "Level name", "Nome do nível", "Nome del livello", "关卡名称")
+        case "creador": return tr("Creador", "Creator", "Criador", "Creatore", "创作者")
+        case "amigo_id": return tr("ID de jugador", "Player ID", "ID do jogador", "ID giocatore", "玩家ID")
+        case "chat": return tr("Mensaje", "Message", "Mensagem", "Messaggio", "消息")
+        case "maker_nombre": return tr("Nombre", "Name", "Nome", "Nome", "名称")
+        case "mj_busca": return tr("Buscar", "Search", "Procurar", "Cerca", "搜索")
+        case "red_codigo": return tr("Código", "Code", "Código", "Codice", "代码")
+    }
+    return "ID"
+}
+// Lo escrito (keyboard_string) al campo que tiene el foco
+texto_al_campo = function() {
+    var _max = 32
+    if (foco == "id" || foco == "amigo_id") _max = 16
+    if (foco == "chat") _max = 200
+    var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
+    keyboard_string = _t
+    if (foco == "nombre") f_nombre = _t
+    else if (foco == "creador") f_creador = _t
+    else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
+    else if (foco == "maker_nombre") { nombre_nuevo = string_copy(string_replace_all(_t, " ", "_"), 1, 20); keyboard_string = nombre_nuevo }
+    else if (foco == "amigo_id") { amigo_id_texto = string_upper(string_copy(_t, 1, 16)); keyboard_string = amigo_id_texto }
+    else if (foco == "chat") { chat_texto = _t }
+    else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
+    else id_texto = string_upper(_t)
+}

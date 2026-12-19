@@ -124,8 +124,11 @@ if (os_type == os_android && !IS_WEB)
 {
     // ¿Hay un release más nuevo en GitHub? Si lo hay, la extensión pregunta, descarga el APK y lo instala
     apkBuscarActualizacion(string_replace(global.ver, "V", ""), global.idioma, APK_URL_ACTUALIZACION)
-    if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
-    {
-        os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE");
-    }
+    // Permiso de la carpeta SMM_WE: unos segundos después, con el juego ya cargado. Pedirlo aquí abría la
+    // pantalla de permisos a mitad de la carga de la primera sala y Android cerraba la app (ANR; en
+    // Android TV, siempre)
+    call_later(6, time_source_units_seconds, function() {
+        if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
+            os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE");
+    })
 }

@@ -63,6 +63,17 @@ var cy = camera_get_view_y(view_get_camera(0))
 var mx = mouse_x - cx, my = mouse_y - cy
 var clic = mouse_check_button_pressed(mb_left)
 
+// En Android, al entrar en un campo de texto se abre el cuadro de texto del sistema (como al iniciar
+// sesión o al poner el nombre de un nivel); lo que se escriba llega en el evento Async Diálogo (Other_63)
+if (foco != foco_antes)
+{
+    foco_antes = foco
+    if (foco != "" && obj_persistent.modo_android == 1)
+    {
+        peticion_foco = foco
+        peticion_texto = get_string_async(titulo_campo(foco), keyboard_string)
+    }
+}
 // --- Escritura en campos de texto (búsqueda e identificador) ---
 if (foco != "")
 {
@@ -73,19 +84,7 @@ if (foco != "")
         if clipboard_has_text()
             keyboard_string += string_trim(clipboard_get_text())
     }
-    var _max = 32
-    if (foco == "id" || foco == "amigo_id") _max = 16
-    if (foco == "chat") _max = 200
-    var _t = string_copy(string_replace_all(keyboard_string, "#", ""), 1, _max)
-    keyboard_string = _t
-    if (foco == "nombre") f_nombre = _t
-    else if (foco == "creador") f_creador = _t
-    else if (foco == "mj_busca") { if (_t != mj_busca) { mj_busca = _t; mj_busca_t = current_time; mj_scroll = 0 } }
-    else if (foco == "maker_nombre") { nombre_nuevo = string_copy(string_replace_all(_t, " ", "_"), 1, 20); keyboard_string = nombre_nuevo }
-    else if (foco == "amigo_id") { amigo_id_texto = string_upper(string_copy(_t, 1, 16)); keyboard_string = amigo_id_texto }
-    else if (foco == "chat") { chat_texto = _t }
-    else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
-    else id_texto = string_upper(_t)
+    texto_al_campo()
 }
 
 // --- Ventana IDENTIFICADOR ---

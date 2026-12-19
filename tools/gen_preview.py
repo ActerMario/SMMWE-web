@@ -9,7 +9,11 @@ def frame(n, i=0):
     ids = re.findall(r'"\$GMSpriteFrame":"v1","%Name":"([0-9a-f-]+)"', t)
     return Image.open(os.path.join(proj, 'sprites', n, ids[i] + '.png')).convert('RGBA')
 import datetime
+import sys
+# Uso: gen_preview.py [salida normal|navidad ancho alto]  (sin argumentos: tools/release/preview.png según
+# la fecha; con ellos, p. ej. el banner de Android TV: gen_preview.py banner.png navidad 320 180)
 navidad = datetime.date.today().month == 12
+if len(sys.argv) > 2: navidad = sys.argv[2] == 'navidad'
 # Logo en una capa aparte para poder centrarlo
 logo = Image.new('RGBA', (384, 216), (0, 0, 0, 0))
 logo.alpha_composite(frame('spr_letters_super', 1), (96, 36))
@@ -28,5 +32,8 @@ logo = logo.resize((logo.width * k, logo.height * k), Image.NEAREST)
 img.alpha_composite(logo, ((img.width - logo.width) // 2, (img.height - logo.height) // 2))
 img = img.convert('RGB')
 dest = os.path.join(proj, 'tools', 'release', 'preview.png')
+if len(sys.argv) > 1:
+    dest = sys.argv[1]
+    if len(sys.argv) > 4: img = img.resize((int(sys.argv[3]), int(sys.argv[4])), Image.LANCZOS)
 img.save(dest, optimize=True)
 print('preview.png', img.size, 'navidad' if navidad else 'normal')

@@ -19,6 +19,8 @@ if (global.apariencia == 0)
                 return spr_SMB_mario_hen_climb;
             case -85:
                 return spr_SMB_link_climb;
+            case -80:
+                return spr_SMB2_mario_big_climb;
         }
 
     }
@@ -40,6 +42,8 @@ if (global.apariencia == 0)
                 return spr_SMB_luigi_hen_climb;
             case -85:
                 return spr_SMB_link_climb;
+            case -80:
+                return spr_SMB2_luigi_big_climb;
         }
 
     }
@@ -61,6 +65,8 @@ if (global.apariencia == 0)
                 return spr_SMB_toad_hen_climb;
             case -85:
                 return spr_SMB_link_climb;
+            case -80:
+                return spr_SMB2_toad_big_climb;
         }
 
     }
@@ -82,6 +88,8 @@ if (global.apariencia == 0)
                 return spr_SMB_toadette_hen_climb;
             case -85:
                 return spr_SMB_link_climb;
+            case -80:
+                return spr_SMB2_toadette_big_climb;
         }
 
     }

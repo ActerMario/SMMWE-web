@@ -72,6 +72,15 @@ for VARIANTE in ${APK_VARIANTES:-estirado bordes}; do
     fi
     poner package_product "\"$PROD\""
     poner display_name "\"$NOMBRE\""
+    # El banner de Android TV es el del proyecto (con ${base_options_dir} sale el logo de GameMaker)
+    poner tv_banner '"${options_dir}/android/tv_banner.png"'
+    # Sin el permiso de Bluetooth: el motor lo pedía en cada arranque y el diálogo pausaba la actividad a
+    # mitad de la carga -> ANR (en Android TV, siempre). Los mandos van igual (los lee Android, no la app)
+    poner permission_bluetooth false
+    # El de escribir en el almacenamiento (carpeta SMM_WE) sigue en el manifiesto, pero que no lo pida el
+    # motor al arrancar: abre la pantalla de permisos a mitad de la carga (otro ANR). Lo pide el juego ya
+    # cargado (obj_persistent, Game Start: WriteExtStor)
+    poner permission_write_external_storage false
     PAQ="com.heiring.$PROD"
     echo "== $VARIANTE ($PAQ)"
     LOG="$TMP/build-$VARIANTE.log"
@@ -96,8 +105,8 @@ EOF
     # están iguales en assets/ (WebRed los busca allí)
     WEB="${APK_WEB:-$PROY/build/html5}"
     [ -f "$WEB/index.html" ] || { echo "Falta la versión web en $WEB (bash tools/build.sh)"; FALLOS=1; continue; }
-    python -I - "$WEB" "$D/$PAQ/src/main/assets" <<'EOF2'
-import os, shutil, sys
+    PROY="$(cygpath -m "$PROY")" python -I - "$WEB" "$D/$PAQ/src/main/assets" <<'EOF2'
+import os, shutil, sys, subprocess, re
 web, assets = sys.argv[1:]
 dest = os.path.join(assets, "web")
 shutil.rmtree(dest, ignore_errors=True)
@@ -118,6 +127,33 @@ print("Web en la APK: %d archivos, %d MB" % (n, tam >> 20))
 # La actividad de la WebView (las inyecciones de la extensión no llegan al manifiesto)
 man = os.path.join(os.path.dirname(assets), "AndroidManifest.xml")
 t = open(man, encoding="utf-8").read()
+# Android TV: dos banners (el de la ficha de la web, normal y con el gorro de Navidad) en dos alias de la
+# actividad; al arrancar, PickMe.apkBannerSegunFecha activa el que toca (en diciembre, el de Navidad)
+res = os.path.join(os.path.dirname(assets), "res", "drawable")
+gen = os.path.join(os.environ["PROY"], "tools", "gen_preview.py")
+for nom, tipo in (("banner.png", "normal"), ("banner_navidad.png", "navidad")):
+    subprocess.run([sys.executable, "-I", gen, os.path.join(res, nom), tipo, "320", "180"], check=True, stdout=subprocess.DEVNULL)
+# Fuera los permisos de Bluetooth (el motor los pide en cada arranque y el diálogo da un ANR mientras
+# carga); tools:node="remove" para que tampoco los meta ninguna librería al juntar los manifiestos
+for perm in ("BLUETOOTH", "BLUETOOTH_CONNECT", "BLUETOOTH_SCAN", "BLUETOOTH_ADVERTISE"):
+    t = re.sub(r'<uses-permission android:name="android\.permission\.%s"\s*/>' % perm, '', t)
+    if 'permission.%s" tools:node="remove"' % perm not in t:
+        t = t.replace("<application ", '<uses-permission android:name="android.permission.%s" tools:node="remove" />\n  <application ' % perm, 1)
+open(man, "w", encoding="utf-8").write(t)
+if "BannerNavidad" not in t:
+    m = re.search(r'<activity android:name="([^"]+RunnerActivity)"', t)
+    act_main = m.group(1)
+    assert t.count('<category android:name="android.intent.category.LEANBACK_LAUNCHER"/>') == 1
+    t = t.replace('<category android:name="android.intent.category.LEANBACK_LAUNCHER"/>', '')
+    alias = ''
+    for nombre, banner, activo in (("BannerNormal", "banner", "true"), ("BannerNavidad", "banner_navidad", "false")):
+        alias += ('<activity-alias android:name=".%s" android:targetActivity="%s" android:exported="true"'
+                  ' android:enabled="%s" android:banner="@drawable/%s" android:label="@string/app_name">'
+                  '<intent-filter><action android:name="android.intent.action.MAIN"/>'
+                  '<category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>'
+                  '</activity-alias>\n') % (nombre, act_main, activo, banner)
+    t = t.replace("</application>", alias + "</application>")
+    open(man, "w", encoding="utf-8").write(t)
 if "WebRed" not in t:
     act = ('<activity android:name=".WebRed" android:exported="false" android:hardwareAccelerated="true"'
            ' android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"'
