@@ -10,7 +10,9 @@ RAIZ = "../"
 SPRITES = ["bg_nivelesmundiales", "spr_nm_bg", "spr_nm_robot", "spr_nm_profile", "spr_nm_player", "spr_nm_tabs",
            "spr_nm_card_image", "spr_carteles_small", "spr_nm_icons", "spr_nm_btn_star", "spr_nm_btn_delete",
            "spr_back_button_white", "spr_nm_mode_icon", "spr_nm_planet_1", "spr_nm_planet_2", "spr_nm_planet_3",
-           "spr_nm_etiquetas_bg", "spr_load_image", "spr_nm_buttons_hover", "spr_nm_ministar", "spr_sid_button_arrow"]
+           "spr_nm_etiquetas_bg", "spr_load_image", "spr_nm_buttons_hover", "spr_nm_ministar", "spr_sid_button_arrow",
+           "spr_SMB_mario_big_idle", "spr_SMB_luigi_big_idle", "spr_SMB_toad_big_idle", "spr_SMB_toadette_big_idle",
+           "spr_nm_piel", "spr_nm_ropa", "spr_nm_noentiendo", "spr_nm_mauricio", "spr_nm_fantasma", "spr_nm_carita", "spr_nm_recorte"]
 
 def frames(n):
     t = open(f"{RAIZ}sprites/{n}/{n}.yy", encoding="utf8").read()

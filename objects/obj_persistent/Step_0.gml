@@ -18,7 +18,10 @@ if (tv_activo())
         _tv_modo = 1
     else if (room == rm_title && instance_exists(obj_mario) && instance_exists(obj_title_oprime) && obj_title_oprime.sprite_index != spr_back_button_white)   // ya abierto el menú (Crear / Jugar) es el botón de volver
         _tv_modo = 2
-    else if (room == rm_editor && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
+    else if (room == rm_editor && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1
+        && !instance_exists(obj_edit_menu) && !instance_exists(obj_settings_panel) && !instance_exists(obj_panel_expand)
+        && !instance_exists(obj_panelparent) && !instance_exists(obj_ventana) && !instance_exists(obj_gb_level)
+        && !instance_exists(obj_ventana_verificar) && !instance_exists(obj_iname_control2))   // con un menú abierto, de botón en botón
         _tv_modo = 3
     var _tv_b = tv_estado() | tv_pulsados()
     if (_tv_b != 0) tv_usado = true

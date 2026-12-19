@@ -76,6 +76,32 @@ dentro = function(_mx, _my, _x, _y, _w, _h) {
     if (tv_grabando && _mx == tv_gmx && _my == tv_gmy) array_push(tv_zonas_nuevas, [_x, _y, _w, _h])
     return (_mx >= _x && _my >= _y && _mx < _x + _w && _my < _y + _h)
 }
+// Android TV: guardar las zonas de botón vistas en el último dibujado (sin las que están dentro de otra,
+// como el perfil dentro de la tarjeta de un nivel: ese solo se elige al abrir el nivel)
+tv_guardar_zonas = function(cx, cy)
+{
+    if (!tv_grabando) return
+    tv_grabando = false
+    var _z = tv_zonas_nuevas, _n = array_length(_z), _r = []
+    for (var _i = 0; _i < _n; _i++)
+    {
+        var _a = _z[_i]
+        if (_a[2] < 4 || _a[3] < 4 || _a[2] > 300 || _a[3] > 150) continue
+        var _fuera = false
+        for (var _j = 0; _j < _n; _j++)
+        {
+            var _b = _z[_j]
+            if (_j == _i || (_b[0] == _a[0] && _b[1] == _a[1] && _b[2] == _a[2] && _b[3] == _a[3])) continue
+            if (_b[2] > 300 || _b[3] > 150) continue
+            if (_a[0] >= _b[0] && _a[1] >= _b[1] && _a[0] + _a[2] <= _b[0] + _b[2] && _a[1] + _a[3] <= _b[1] + _b[3]) { _fuera = true; break }
+        }
+        if (_fuera) continue
+        var _rep = false
+        for (var _j = 0; _j < array_length(_r); _j++) if (_r[_j][0] == cx + _a[0] && _r[_j][1] == cy + _a[1]) _rep = true
+        if (!_rep) array_push(_r, [cx + _a[0], cy + _a[1], cx + _a[0] + _a[2], cy + _a[1] + _a[3]])
+    }
+    tv_zonas = _r
+}
 tv_grabando = false
 tv_gmx = 0
 tv_gmy = 0

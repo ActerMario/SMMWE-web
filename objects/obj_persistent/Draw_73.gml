@@ -1,6 +1,7 @@
 // Android TV: el botón elegido con el mando se ve con su propio efecto de ratón encima (Step);
 // los que no tienen ese efecto llevan las esquinas animadas del juego
-var _tvr = (tv_activo() && tv_usado && tv_juego_antes == 0 && instance_exists(tv_sel) && !tv_tiene_hover(tv_sel.object_index)) ? tv_rect_sel() : undefined
+var _tvr = (tv_activo() && tv_usado && tv_juego_antes == 0 && ((instance_exists(tv_sel) && !tv_tiene_hover(tv_sel.object_index))
+    || (!instance_exists(tv_sel) && instance_exists(obj_iname_control2)))) ? tv_rect_sel() : undefined   // (zonas a mano del login: también esquinas)
 if (!is_undefined(_tvr))
 {
     // las esquinas animadas del juego (spr_nm_buttons_hover, como scr_anim_hover)

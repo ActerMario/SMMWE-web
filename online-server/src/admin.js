@@ -82,7 +82,7 @@ async function users(url, env, h) {
 	const w = where.length ? "WHERE " + where.join(" AND ") : "";
 	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users u ${w}`).bind(...args).first("n");
 	const { results } = await env.DB.prepare(
-		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks, u.last_seen, u.menu,
+		`SELECT u.username, u.created_at, u.is_admin, u.banned, u.blocks, u.last_seen, u.menu, u.character, u.outfit,
 		 (SELECT COUNT(*) FROM levels l WHERE l.user_id = u.id) AS levels,
 		 (SELECT COUNT(*) FROM level_players p WHERE p.user_id = u.id) AS played,
 		 (SELECT MAX(created_at) FROM sessions s WHERE s.user_id = u.id) AS last_login
@@ -171,6 +171,40 @@ export async function adminRoute(request, url, path, method, env, h) {
 			await env.DB.prepare("UPDATE users SET blocks = ? WHERE username = ?").bind(u.blocks, u.username).run();
 		}
 		return h.json({ username: u.username, is_admin: u.is_admin, blocks: leerBloqueos(u.blocks), juego: BLOQUEOS_JUEGO, admin: BLOQUEOS_ADMIN });
+	}
+	// Ficha de una cuenta: su personaje con la ropa, sus números y sus amigos (y solicitudes pendientes)
+	m = path.match(/^\/api\/admin\/users\/([A-Za-z0-9_]{3,20})\/profile$/);
+	if (m && method === "GET") {
+		ex("admin_usuarios");
+		const u = await env.DB.prepare("SELECT id, username, character, outfit, created_at, last_seen, menu, is_admin, banned FROM users WHERE username = ?").bind(m[1]).first();
+		if (!u) throw new h.HttpError(404, "usuario_no_encontrado");
+		const uid = Number(u.id) | 0;
+		const [niv, sup, jug, am] = await env.DB.batch([
+			env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(likes), 0) AS likes, COALESCE(SUM(plays), 0) AS plays FROM levels WHERE user_id = ?").bind(uid),
+			env.DB.prepare("SELECT COUNT(*) AS n FROM level_clears WHERE user_id = ?").bind(uid),
+			env.DB.prepare("SELECT COUNT(*) AS n FROM level_players WHERE user_id = ?").bind(uid),
+			env.DB.prepare(`SELECT o.username AS name, o.character AS character, o.outfit AS outfit, o.last_seen AS last_seen,
+				f.status AS status, f.requested_by AS req, f.created_at AS since
+				FROM friends f JOIN users o ON o.id = CASE WHEN f.user_a = ? THEN f.user_b ELSE f.user_a END
+				WHERE f.user_a = ? OR f.user_b = ? ORDER BY f.status DESC, o.username COLLATE NOCASE`).bind(uid, uid, uid),
+		]);
+		const n = niv.results[0] || {};
+		const amigos = [], enviadas = [], recibidas = [];
+		for (const r of am.results) {
+			const e = { name: r.name, character: Number(r.character) | 0, outfit: r.outfit || "", since: Number(r.since) | 0,
+				en_linea: h.now() - (Number(r.last_seen) | 0) < EN_LINEA ? 1 : 0 };
+			if (Number(r.status) === 1) amigos.push(e);
+			else if (Number(r.req) === uid) enviadas.push(e);
+			else recibidas.push(e);
+		}
+		return h.json({
+			username: u.username, character: Number(u.character) | 0, outfit: u.outfit || "", created_at: u.created_at,
+			last_seen: u.last_seen, menu: u.menu || "", is_admin: u.is_admin, banned: u.banned,
+			en_linea: h.now() - (Number(u.last_seen) | 0) < EN_LINEA ? 1 : 0, maker_id: h.makerCode ? h.makerCode(uid) : "",
+			uploaded: Number(n.n) | 0, likes: Number(n.likes) | 0, plays: Number(n.plays) | 0,
+			cleared: Number(sup.results[0]?.n) | 0, played: Number(jug.results[0]?.n) | 0,
+			amigos, enviadas, recibidas,
+		});
 	}
 	throw new h.HttpError(404, "ruta_no_encontrada");
 }

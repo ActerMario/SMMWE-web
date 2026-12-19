@@ -27,6 +27,7 @@ if (_rec[0] != "")
 if (_rec[1] != "")
     campo_clave.new_texto = _rec[1]
 req = -1
+tv_zonas = []   // zonas para el mando de la tele (Draw)
 mensaje = ""
 es = (global.idioma == 0)
 txt_guardar = tr("Guardar contraseña", "Remember me", "Lembrar senha", "Ricorda password", "记住密码")

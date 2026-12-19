@@ -704,7 +704,7 @@ async function route(request, env, ctx) {
 	if (isCompatPath(path))
 		return compatRoute(request, url, path, env, { cleanText, toInt, now, hashPassword, safeEqual, createSession, randomHex, newLevelCode,
 			loginKey, registerLoginFail, LEVEL_COLUMNS, DIFICULTAD_SQL, MAX_LEVEL_BYTES, ctx });
-	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS });
+	if (path.startsWith("/api/admin/")) return adminRoute(request, url, path, method, env, { currentUser, HttpError, json, readJson, toInt, cleanText, now, LEVEL_COLUMNS, makerCode });
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
 	if (path === "/api/endless/next" && method === "GET") return endlessNext(request, url, env);

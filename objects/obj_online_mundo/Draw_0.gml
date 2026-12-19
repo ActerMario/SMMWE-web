@@ -7,6 +7,7 @@ if (tv_activo() && instance_exists(obj_persistent) && obj_persistent.tv_usado &&
     var _tvr = obj_persistent.tv_rect_sel()
     if (!is_undefined(_tvr)) { mx = (_tvr[0] + _tvr[2]) / 2 - cx; my = (_tvr[1] + _tvr[3]) / 2 - cy }
 }
+if (tv_grabando) tv_guardar_zonas(cx, cy)   // el dibujado anterior acabó en un exit (hub, etc.): guardar sus zonas ahora
 tv_grabando = tv_activo(); tv_gmx = mx; tv_gmy = my; tv_zonas_nuevas = []
 var t = current_time / 1000
 draw_set_font(global.font_google)
@@ -1252,26 +1253,4 @@ draw_set_color(c_white)
 
 // Android TV: guardar las zonas de botón vistas en este dibujado (sin las que están dentro de otra,
 // como el perfil dentro de la tarjeta de un nivel: ese solo se elige al abrir el nivel)
-if (tv_grabando)
-{
-    tv_grabando = false
-    var _z = tv_zonas_nuevas, _n = array_length(_z), _r = []
-    for (var _i = 0; _i < _n; _i++)
-    {
-        var _a = _z[_i]
-        if (_a[2] < 4 || _a[3] < 4 || _a[2] > 300 || _a[3] > 150) continue
-        var _fuera = false
-        for (var _j = 0; _j < _n; _j++)
-        {
-            var _b = _z[_j]
-            if (_j == _i || (_b[0] == _a[0] && _b[1] == _a[1] && _b[2] == _a[2] && _b[3] == _a[3])) continue
-            if (_b[2] > 300 || _b[3] > 150) continue
-            if (_a[0] >= _b[0] && _a[1] >= _b[1] && _a[0] + _a[2] <= _b[0] + _b[2] && _a[1] + _a[3] <= _b[1] + _b[3]) { _fuera = true; break }
-        }
-        if (_fuera) continue
-        var _rep = false
-        for (var _j = 0; _j < array_length(_r); _j++) if (_r[_j][0] == cx + _a[0] && _r[_j][1] == cy + _a[1]) _rep = true
-        if (!_rep) array_push(_r, [cx + _a[0], cy + _a[1], cx + _a[0] + _a[2], cy + _a[1] + _a[3]])
-    }
-    tv_zonas = _r
-}
+tv_guardar_zonas(cx, cy)

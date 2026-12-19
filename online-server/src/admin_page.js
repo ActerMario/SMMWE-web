@@ -117,6 +117,21 @@ input:focus, select:focus { box-shadow: inset 0 0 0 var(--e) var(--amarillo); }
 #ventana .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
 #ventana .cerrar:hover { background: #3c3c3c; }
 #ventana .caja { animation: aparece .25s steps(4) both; }
+#ficha { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
+#ficha .caja { position: relative; width: 760px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto; padding: 40px 26px 24px; border-top: 18px solid var(--amarillo); animation: aparece .25s steps(4) both; }
+#ficha .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
+#ficha .cerrar:hover { background: #3c3c3c; }
+#ficha h2 { font: inherit; font-size: 28px; margin: 0 0 10px; }
+#ficha h3 { font: inherit; font-size: 22px; margin: 18px 0 8px; color: var(--granate); }
+#ficha .arriba { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+#ficha .pjgrande { background: var(--crema); padding: 10px 16px; image-rendering: pixelated; }
+#ficha .datos { flex: 1; min-width: 240px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 20px; }
+#ficha .datos b { font-weight: normal; color: var(--granate); }
+#ficha .amigos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+#ficha .amigo { background: var(--crema); display: flex; gap: 10px; align-items: center; padding: 6px 10px; cursor: inherit; border: 0; font: inherit; text-align: left; }
+#ficha .amigo:hover { background: #fff3c4; }
+#ficha .amigo small { display: block; font-size: 15px; color: #777; }
+canvas.busto { background: #fff; image-rendering: pixelated; flex: none; }
 #bloqueos { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
 #bloqueos .caja { position: relative; width: 620px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto; padding: 40px 26px 24px; border-top: 18px solid var(--amarillo); animation: aparece .25s steps(4) both; }
 #bloqueos .cerrar { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border: 0; background: #000; color: #fff; font: inherit; font-size: 22px; line-height: 30px; padding: 0; }
@@ -204,6 +219,7 @@ header .planeta:nth-child(2) { animation-duration: 9s; animation-direction: reve
 <div id="esquinas"><i></i><i></i><i></i><i></i></div>
 <div id="fundido"></div>
 <div id="ventana" class="hidden"><div class="caja px"><button class="cerrar" id="vcerrar" title="Cerrar">×</button><div class="texto" id="vtexto"></div><input id="ventrada" class="px hidden" maxlength="120" style="width:100%;box-sizing:border-box;margin:4px 0 12px"><div class="botones"><button class="btn px" id="vsi">Sí</button><button class="btn blanco px" id="vno">No</button></div></div></div>
+<div id="ficha" class="hidden"><div class="caja px"><button class="cerrar" id="fcerrar" title="Cerrar">×</button><div id="fcont"></div></div></div>
 <div id="bloqueos" class="hidden"><div class="caja px"><button class="cerrar" id="bcerrar" title="Cerrar">×</button>
   <h2 id="btitulo"></h2><div class="nota">Marca lo que esta cuenta no podrá hacer</div><div id="blista"></div>
   <div class="botones"><button class="btn px" id="bguardar">Guardar</button><button class="btn blanco px" id="bcancelar">Cancelar</button></div></div></div>
@@ -423,12 +439,13 @@ async function cargarUsuarios() {
   $("ut").innerHTML = cargando;
   const d = await api("/api/admin/users?" + new URLSearchParams({ page: uPage, q: $("uq").value, online: $("uonline").classList.contains("on") ? 1 : 0 }));
   uPages = d.pages; $("upg").textContent = (d.page + 1) + " / " + d.pages + "  ·  " + d.total + " usuarios";
-  $("ut").innerHTML = d.users.map((u) => '<div class="persona px">' + spr("spr_nm_player", 0, 2, "background-color:#fff") +
+  $("ut").innerHTML = d.users.map((u) => '<div class="persona px"><canvas class="busto" data-fic="' + esc(u.username) + '" data-pj="' + (u.character | 0) + '" data-ropa="' + esc(u.outfit || "") + '" width="40" height="38" title="Ver su perfil"></canvas>' +
     '<div class="nombre">' + esc(u.username) + ' ' + (u.banned ? '<span class="etiqueta">Bloqueado</span>' : u.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
       (u.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' + (u.menu ? ' <span class="etiqueta gris">' + esc(menuTxt(u.menu)) + '</span>' : '') : '') +
       (u.blocks && u.blocks.length ? ' <span class="etiqueta gris">' + u.blocks.length + ' bloqueo' + (u.blocks.length > 1 ? 's' : '') + '</span>' : '') +
       '<div class="fila" style="font-size:18px"><span>Alta: ' + fecha(u.created_at) + '</span><span>' + (u.en_linea ? 'Conectado ahora' : 'Visto por última vez: ' + fechaHora(u.last_seen || u.last_login)) + '</span></div></div>' +
     '<div class="fila"><span>' + spr("spr_nm_icons", 5) + u.levels + '</span><span>' + spr("spr_nm_icons", 1) + u.played + '</span></div>' +
+    '<button class="btn blanco px" data-fic="' + esc(u.username) + '">Perfil</button>' +
     '<button class="btn blanco px" data-ver="' + esc(u.username) + '">Sus niveles</button>' +
     (puedo("admin_mensajes") && u.username.toLowerCase() !== yo.username.toLowerCase() ? '<button class="btn blanco px" data-msg="' + esc(u.username) + '">Mensaje</button>' : '') +
     (u.protegida ? '<span class="etiqueta gris">Protegida</span>' : u.username.toLowerCase() === yo.username.toLowerCase() ? '' :
@@ -436,6 +453,7 @@ async function cargarUsuarios() {
     (puedo("admin_hacer_admin") ? '<button class="btn px" data-adm="' + esc(u.username) + '" data-v="' + (u.is_admin ? 0 : 1) + '">' + (u.is_admin ? 'Quitar admin' : 'Hacer admin') + '</button>' : '') +
     (puedo("admin_bloquear") ? '<button class="btn ' + (u.banned ? '' : 'malo ') + 'px" data-ban="' + esc(u.username) + '" data-v="' + (u.banned ? 0 : 1) + '">' + (u.banned ? 'Desbloquear' : 'Bloquear') + '</button>' : '')) + '</div>').join("")
     || '<div class="vacio">No se encontraron usuarios</div>';
+  pintarBustos($("ut"));
 }
 $("ub").onclick = () => { uPage = 0; cargarUsuarios(); };
 $("uonline").onclick = () => { $("uonline").classList.toggle("on"); $("ub").click(); };
@@ -444,7 +462,7 @@ $("up").onclick = () => { if (uPage > 0) { uPage--; cargarUsuarios(); } };
 $("un").onclick = () => { if (uPage < uPages - 1) { uPage++; cargarUsuarios(); } };
 
 document.addEventListener("click", async (e) => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button, canvas[data-fic]"); if (!b) return;
   const d = b.dataset;
   try {
     if (d.star) { await api("/api/admin/levels/" + d.star + "/promising", "POST", { value: d.v === "1" }); cargarNiveles(); }
@@ -457,6 +475,7 @@ document.addEventListener("click", async (e) => {
       if (d.v === "1" && puedo("admin_bloqueos")) abrirBloqueos(d.adm);
     }
     else if (d.blq) abrirBloqueos(d.blq);
+    else if (d.fic) abrirFicha(d.fic);
     else if (d.msg) {
       const t = await pedirTexto("Mensaje para " + d.msg + " (le sale arriba en la pantalla del juego, con tu nombre)", "Escribe el mensaje");
       if (t) { await api("/api/admin/users/" + d.msg + "/message", "POST", { texto: t }); confirmar("Enviado. Le llegará en unos segundos si está jugando (si no, al volver a entrar).", true); }
@@ -464,6 +483,149 @@ document.addEventListener("click", async (e) => {
     else if (d.ver) { $("nq").value = d.ver; ponerFiltro(0); nPage = 0; mostrar("niveles"); }
   } catch (err) { confirmar("Error: " + err.message, true); }
 });
+
+// Personaje personalizado de una cuenta, como lo dibuja el juego (dibujar_pj de obj_online_mundo): el
+// personaje, la piel y la ropa teñidos, el estampado del pecho y los accesorios recortados por la camiseta
+const IMG = {};
+function img(n) { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = S[n].src; } return IMG[n]; }
+const PJ_SPR = ["spr_SMB_mario_big_idle", "spr_SMB_luigi_big_idle", "spr_SMB_toad_big_idle", "spr_SMB_toadette_big_idle"];
+const precargaPj = Promise.all(PJ_SPR.concat(["spr_nm_piel", "spr_nm_ropa", "spr_nm_noentiendo", "spr_nm_mauricio", "spr_nm_fantasma", "spr_nm_carita", "spr_nm_icons", "spr_nm_recorte"])
+  .map((n) => { const i = img(n); return i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }); }));
+const NM_COLS = [[255,255,255],[228,24,24],[40,170,60],[40,100,230],[250,200,0],[250,120,20],[250,110,180],[140,60,200],[40,40,48],[245,245,245],[140,140,150],[130,80,40],[110,200,250]];
+const NM_PIEL = [[255,183,98],[255,214,170],[232,160,100],[176,112,64],[112,68,38]];
+const NM_CAM = [[140,115,24],[26,145,46],[255,255,255],[255,255,255]];
+const NM_EST = [-1, 9, 8, 2, 10, 7, -2, -3, -4], NM_CHAPAS = [9, 8, 10, 7, 5, 2];
+const NM_CEN = [[5,4],[5,4],[4.5,4],[4.5,4],[5,4],[6,4],[5,4],[4.5,4.5],[3.5,4.5],[5,4],[5,4],[3.5,4]];
+const NM_MIN = [0,0,0,0,0,0,0,0,0,-20,-20,-20,0,0,-20,-20,-20,-20,-20,0,0,0,0], NM_MAX = [12,13,13,12,12,9,6,6,6,20,20,20,4,4,20,20,20,20,20,6,6,6,6];
+const NM_TAM = [0.4, 0.55, 0.7, 0.85, 1, 1.15, 1.3];
+const ORIGEN = { spr_nm_noentiendo: [60, 12], spr_nm_mauricio: [60, 29], spr_nm_fantasma: [24, 24], spr_nm_carita: [24, 24] };
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+function ropaDe(s) {
+  const r = [0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,4,4,4,4];
+  const p = String(s || "").split(",").map(Number);
+  if ((p.length !== 20 && p.length !== 24) || p.some((v) => isNaN(v))) return [r, 0];
+  for (let i = 0; i < 19; i++) r[i] = cl(p[i], NM_MIN[i], NM_MAX[i]);
+  if (p.length > 20) for (let i = 19; i < 23; i++) r[i] = cl(p[i + 1], NM_MIN[i], NM_MAX[i]);
+  return [r, cl(p[19], 0, 4)];
+}
+// Fotograma f de un sprite de 32x32 teñido como en GameMaker (el color multiplica)
+function capa(g, n, f, col) {
+  const s = S[n], c = document.createElement("canvas"); c.width = s.w; c.height = s.h;
+  const t = c.getContext("2d");
+  t.drawImage(img(n), f * s.w, 0, s.w, s.h, 0, 0, s.w, s.h);
+  if (col) {
+    t.globalCompositeOperation = "multiply"; t.fillStyle = "rgb(" + col.join(",") + ")"; t.fillRect(0, 0, s.w, s.h);
+    t.globalCompositeOperation = "destination-in"; t.drawImage(img(n), f * s.w, 0, s.w, s.h, 0, 0, s.w, s.h);
+  }
+  g.drawImage(c, 0, 0);
+}
+function pjBase(pj, r, piel) {
+  const c = document.createElement("canvas"); c.width = c.height = 32;
+  const g = c.getContext("2d");
+  capa(g, PJ_SPR[pj], 0);
+  const cp = NM_PIEL[piel];
+  if (piel > 0) capa(g, "spr_nm_piel", pj, cp);
+  const cam = r[1] === 13 ? cp : (r[1] === 0 ? NM_CAM[pj] : NM_COLS[r[1]]);
+  for (const k of [0, 1, 4]) if (r[k] > 0) capa(g, "spr_nm_ropa", k * 4 + pj, r[k] === 13 ? cp : NM_COLS[r[k]]);
+  const peto = r[2], pant = r[3];
+  if (peto === 13) {
+    capa(g, "spr_nm_ropa", 8 + pj, cam);
+    if (pj < 2) { g.fillStyle = "rgb(" + cam.join(",") + ")"; g.fillRect(13, 19, 1, 1); g.fillRect(18, 19, 1, 1); }
+  } else if (peto > 0) capa(g, "spr_nm_ropa", 8 + pj, NM_COLS[peto]);
+  if (pj < 2 && peto !== 13) { if (peto > 0) capa(g, "spr_nm_ropa", 12 + pj, NM_COLS[peto]); }
+  else if (pant > 0) capa(g, "spr_nm_ropa", 12 + pj, NM_COLS[pant]);
+  return c;
+}
+function elPos(pj, el, r) {
+  const b = el === 0 ? (pj < 2 ? [16, 14.5] : [16, 19]) : (pj < 2 ? [[16, 17], [10, 16.5], [21, 16.5]] : [[16, 21.5], [10, 20], [22, 20]])[el - 1];
+  const l = el === 0 ? (pj < 2 ? [-1, 4, -1, 1] : [-1, 3, -1, 1]) : (pj < 2 ? [[-4, 1, -3, 3], [-2, 2, -1, 1], [-2, 2, -1, 1]] : [[-1, 1, -2, 2], [-2, 2, -1, 1], [-2, 2, -1, 1]])[el - 1];
+  const i = el === 0 ? [14, 15] : [8 + el, 15 + el];
+  return [b[0] + cl(r[i[1]], l[2], l[3]), b[1] + cl(r[i[0]], l[0], l[1])];
+}
+const tamEl = (r, el) => NM_TAM[r[19 + el] ?? 4];
+function dib(g, n, f, x, y, sx, sy, ang = 0) {
+  const s = S[n], o = ORIGEN[n] || [0, 0];
+  g.save(); g.translate(x, y); g.rotate(-ang * Math.PI / 180); g.scale(sx, sy);
+  g.drawImage(img(n), f * s.w, 0, s.w, s.h, -o[0], -o[1], s.w, s.h); g.restore();
+}
+// Personaje entero a escala k, con su sombra; devuelve el lienzo (y dónde quedó el cuerpo, para recortar el busto)
+function pjLienzo(pj, outfit, k) {
+  pj = cl(pj | 0, 0, 3);
+  const [r, piel] = ropaDe(outfit);
+  const ex = k * (1 + (r[13] - 2) * 0.12), ey = k * (1 + (r[12] - 2) * 0.1);
+  const W = Math.ceil(40 * k), y0 = Math.ceil(6.4 * k), H = y0 + Math.ceil(34 * k), x = W / 2;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(x, y0 + 31.75 * k, 7 * ex, 1.25 * k, 0, 0, 7); g.fill();
+  const bx = x - 16 * ex, by = y0 + 32 * (k - ey);
+  g.drawImage(pjBase(pj, r, piel), bx, by, 32 * ex, 32 * ey);
+  if (r[5] > 0) {
+    const p = elPos(pj, 0, r), e = NM_EST[r[5] - 1], t = tamEl(r, 0), px = bx + p[0] * ex, py = by + p[1] * ey;
+    if (e === -1 || e === -2) dib(g, e === -1 ? "spr_nm_noentiendo" : "spr_nm_mauricio", 0, px, py, 10 * t * ex / 120, 10 * t * ey / 120);
+    else if (e === -4) dib(g, "spr_nm_fantasma", new Date().getMonth() === 11 ? 1 : 0, px, py, 7 * t * ex / 48, 7 * t * ey / 48);
+    else if (e === -3) dib(g, "spr_nm_carita", 0, px, py, 7 * t * ex / 48, 7 * t * ey / 48);
+    else dib(g, "spr_nm_icons", e, px - NM_CEN[e][0] * 0.5 * t * ex, py - NM_CEN[e][1] * 0.5 * t * ey, 0.5 * t * ex, 0.5 * t * ey);
+  }
+  if (r[6] > 0 || r[7] > 0 || r[8] > 0) {
+    const a = document.createElement("canvas"); a.width = a.height = 128;
+    const ga = a.getContext("2d"); ga.imageSmoothingEnabled = false;
+    for (let hu = 0; hu < 3; hu++) {
+      if (r[6 + hu] <= 0) continue;
+      const pp = elPos(pj, hu + 1, r), fr = NM_CHAPAS[r[6 + hu] - 1], ang = [0, 20, -20][hu], es = 0.32 * 4 * tamEl(r, hu + 1);
+      const ox = NM_CEN[fr][0] * es, oy = NM_CEN[fr][1] * es, a1 = ang * Math.PI / 180, a2 = (ang - 90) * Math.PI / 180;
+      const rx = ox * Math.cos(a1) + oy * Math.cos(a2), ry = -ox * Math.sin(a1) - oy * Math.sin(a2);
+      dib(ga, "spr_nm_icons", fr, pp[0] * 4 - rx, pp[1] * 4 - ry, es, es, ang);
+    }
+    ga.globalCompositeOperation = "destination-out";
+    ga.drawImage(img("spr_nm_recorte"), pj * 32, 0, 32, 32, 0, 0, 128, 128);
+    g.drawImage(a, bx, by, 32 * ex, 32 * ey);
+  }
+  c.cuerpo = [bx, by, ex, ey, pj];
+  return c;
+}
+// Busto (cabeza y pecho, como el icono del juego) en los <canvas class="busto"> de un contenedor
+async function pintarBustos(cont) {
+  await precargaPj;
+  cont.querySelectorAll("canvas.busto").forEach((cv) => {
+    const L = pjLienzo(cv.dataset.pj, cv.dataset.ropa, 2), [bx, by, ex, ey, pj] = L.cuerpo;
+    const g = cv.getContext("2d"); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height);
+    g.drawImage(L, bx + 6 * ex, by + (pj < 2 ? 0 : 2) * ey, 20 * ex, 19 * ey, 0, 0, cv.width, cv.height);
+  });
+}
+// Ficha de una cuenta: su personaje, sus números y sus amigos (pulsando un amigo se abre la suya)
+async function abrirFicha(nombre) {
+  $("ficha").classList.remove("hidden");
+  $("fcont").innerHTML = cargando;
+  const cerrar = () => $("ficha").classList.add("hidden");
+  $("fcerrar").onclick = cerrar;
+  $("ficha").onclick = (e) => { if (e.target === $("ficha")) cerrar(); };
+  let d;
+  try { d = await api("/api/admin/users/" + encodeURIComponent(nombre) + "/profile"); }
+  catch (err) { $("fcont").innerHTML = '<div class="vacio">Error: ' + esc(err.message) + '</div>'; return; }
+  const amigo = (a, txt) => '<button class="amigo px" data-fic="' + esc(a.name) + '"><canvas class="busto" data-pj="' + a.character + '" data-ropa="' + esc(a.outfit) + '" width="40" height="38"></canvas><span>' + esc(a.name) +
+    (a.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' : '') + '<small>' + txt + ' ' + fecha(a.since) + '</small></span></button>';
+  const lista = (t, arr, txt) => arr.length ? '<h3>' + t + ' (' + arr.length + ')</h3><div class="amigos">' + arr.map((a) => amigo(a, txt)).join("") + '</div>' : '';
+  $("fcont").innerHTML = '<h2>' + esc(d.username) + ' ' + (d.banned ? '<span class="etiqueta">Bloqueado</span>' : d.is_admin ? '<span class="etiqueta am">Admin</span>' : '<span class="etiqueta ok">Activo</span>') +
+      (d.en_linea ? ' <span class="etiqueta ok"><span class="punto"></span>Jugando</span>' + (d.menu ? ' <span class="etiqueta gris">' + esc(menuTxt(d.menu)) + '</span>' : '') : '') + '</h2>' +
+    '<div class="arriba"><div class="pjgrande" id="fpj"></div><div class="datos">' +
+      '<b>Personaje</b><span>' + ["Mario", "Luigi", "Toad", "Toadette"][cl(d.character, 0, 3)] + (d.outfit ? '' : ' (sin personalizar)') + '</span>' +
+      '<b>ID de creador</b><span>' + esc(d.maker_id) + '</span>' +
+      '<b>Alta</b><span>' + fecha(d.created_at) + '</span>' +
+      '<b>Última vez</b><span>' + (d.en_linea ? 'Conectado ahora' : fechaHora(d.last_seen)) + '</span>' +
+      '<b>Niveles subidos</b><span>' + d.uploaded + '</span>' +
+      '<b>Me gusta</b><span>' + d.likes + '</span>' +
+      '<b>Partidas en sus niveles</b><span>' + d.plays + '</span>' +
+      '<b>Niveles jugados</b><span>' + d.played + '</span>' +
+      '<b>Niveles superados</b><span>' + d.cleared + '</span>' +
+      '<b>Amigos</b><span>' + d.amigos.length + '</span>' +
+    '</div></div>' +
+    (lista("Amigos", d.amigos, "Amigos desde el") || '<h3>Amigos</h3><div class="vacio">Todavía no tiene amigos</div>') +
+    lista("Solicitudes que ha enviado", d.enviadas, "Enviada el") +
+    lista("Solicitudes que ha recibido", d.recibidas, "Recibida el");
+  await precargaPj;
+  $("fpj").appendChild(pjLienzo(d.character, d.outfit, 5));
+  pintarBustos($("fcont"));
+}
 
 // Ventana de bloqueos de una cuenta: lo del juego siempre y, si es administradora, lo del panel
 async function abrirBloqueos(nombre) {
