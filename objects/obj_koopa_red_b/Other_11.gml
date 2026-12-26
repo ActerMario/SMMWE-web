@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 if (wings == 0)
 {
     with (mj_cual(true)) repeat (mj_cargar())

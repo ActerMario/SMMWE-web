@@ -3,19 +3,19 @@ var oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))
 draw_set_font(global.font_google)
 // Fondo como obj_superado_bg del original: pantalla en pequeño ampliada 9 veces, texto y franja
 if (fase == 0 && t < 52)
-    draw_sprite_ext(spr_superado_bg, t * 0.5, vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg, t * 0.5, vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
 else if (fase == 0 && t < 112)
 {
-    draw_sprite_ext(spr_superado_bg, 25, vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg, 25, vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
     var _spr = (global.idioma == 0 || global.idioma == 2) ? spr_superado_text : spr_superado_text_en
     draw_sprite(_spr, min((t - 52) * 0.5, 20.5), vx + 85, vy + 104)
 }
 else
-    draw_sprite_ext(spr_superado_bg2, (fase == 0) ? min((t - 112) * 0.5, 12) : 12, vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg2, (fase == 0) ? min((t - 112) * 0.5, 12) : 12, vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
 if (fase == 0)
     exit
 // Ventana (spr_expand_bg oscurece y spr_window_alert, mismas posiciones que el original)
-draw_sprite_ext(spr_expand_bg, 2, vx, vy, 384 / 16, 216 / 16, 0, c_white, 1)
+draw_sprite_ext(spr_expand_bg, 2, vista_x(), vista_y(), vista_w() / 16, vista_h() / 16, 0, c_white, 1)
 draw_sprite_stretched(spr_window_alert, 0, vx + 84, vy + 55, 216, 100)
 draw_set_halign(fa_center); draw_set_valign(fa_top)
 draw_set_color(oscuro)

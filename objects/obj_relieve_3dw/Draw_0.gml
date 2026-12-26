@@ -3,17 +3,15 @@
 // Solo jugando: en el editor, al darle a jugar el relieve sale poco a poco, y al darle a editar
 // se va igual (con las piezas del editor, que es lo que queda)
 if (!variable_global_exists("rel_a") || global.rel_a <= 0) exit
+global.rel_capa = 0
 var _c = view_get_camera(0)
-var _x1 = camera_get_view_x(_c) - 32, _y1 = camera_get_view_y(_c) - 32
-var _x2 = _x1 + camera_get_view_width(_c) + 64, _y2 = _y1 + camera_get_view_height(_c) + 64
+var _x1 = vista_x() - 32, _y1 = vista_y() - 32
+var _x2 = _x1 + vista_w() + 64, _y2 = _y1 + vista_h() + 64
 if (!global.rel_juego)
 {
 	var _pq = ds_priority_create()   // (de abajo arriba, como jugando)
 	with (obj_ground) if (x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) ds_priority_add(_pq, id, y)
-	while (!ds_priority_empty(_pq))
-		with (ds_priority_delete_max(_pq)) relieve_3dw_pieza(_x1, _y1, _x2, _y2, -0.5)
-	ds_priority_destroy(_pq)
-	with (obj_ground2) relieve_3dw_suelo2(_x1, _x2, -0.5)
+	relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2)
 }
 else
 {
@@ -32,10 +30,7 @@ else
 	var _pq = ds_priority_create()
 	with (obj_modelsolid) if (x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) ds_priority_add(_pq, id, y)
 	with (obj_modelbgo) if (x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) ds_priority_add(_pq, id, y)
-	while (!ds_priority_empty(_pq))
-		with (ds_priority_delete_max(_pq)) relieve_3dw_pieza(_x1, _y1, _x2, _y2, -0.5)
-	ds_priority_destroy(_pq)
-	with (obj_ground2) relieve_3dw_suelo2(_x1, _x2, -0.5)
+	relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2)
 	with (obj_blockparent) if (relieve_3dw_es_bloque(object_index)) relieve_3dw_bloque(_x1, _y1, _x2, _y2)
 	with (obj_pblock) relieve_3dw_bloque(_x1, _y1, _x2, _y2)
 	with (obj_anti_pblock) relieve_3dw_bloque(_x1, _y1, _x2, _y2)

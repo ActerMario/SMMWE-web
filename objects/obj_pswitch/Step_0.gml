@@ -1,3 +1,10 @@
+if (elem != 0)
+{
+    sprite_index = boton_sprite()
+    image_speed = 0
+    image_index = boton_fotograma(elem, true)
+    if (pisado > 0) pisado--
+}
 var col_estalactita, col_mario_left, col_mario_right;
 if (y < -20 && vspeed < 0)
     y = -20
@@ -91,7 +98,7 @@ if (held == 0)
                 x--
             while collision_rectangle(bbox_left, (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_solid, 1, 0)
                 x++
-            if (!collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_solid, 0, 0))
+            if (!collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1 - rampa_pie()), obj_solid, 0, 0))
                 inwall = 0
         }
     }

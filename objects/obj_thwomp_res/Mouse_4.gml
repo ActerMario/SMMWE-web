@@ -25,9 +25,9 @@ if (obj_levelmanager.editor == 1 && obj_levelmanager.editor_sonidos == 0 && glob
                         direct_t = 4
                         rotacion = 180
                     }
-                    else if (direct_t == 4 && (object_index == obj_thwomp_rojo_res || object_index == obj_thwomp_morado_res))
+                    else if (direct_t == 4 && (object_index == obj_thwomp_rojo_res || object_index == obj_thwomp_morado_res || progresivo >= 10))
                     {
-                        direct_t = 0   // Thwomp rojo: todas las direcciones
+                        direct_t = 0   // Thwomp rojo, morado o de aire: todas las direcciones
                         rotacion = 0
                     }
                     else

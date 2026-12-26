@@ -1,5 +1,6 @@
 global.pink_coins++
 cogida = true
+scr_pink_marca(xstart, ystart, true)
 if (global.pink_coins == global.pink_coins_total)
     snd3dw_play(snd_pink_coin5, 0, false)
 else

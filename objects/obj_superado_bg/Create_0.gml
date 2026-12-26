@@ -1,7 +1,8 @@
 /// @description Pantalla de "¡NIVEL SUPERADO!" (como en SMM:WE 3.5.1): fundido en mosaico a amarillo,
 /// el texto animado y después la franja amarilla con los datos del nivel, los votos y los botones
 // Desde el Guardabot (no Niveles Mundiales) se hace lo mismo que en las demás metas
-if (global.nm_play == 0 && global.level_g == 1)
+if (global.aniv_activo) aniv_superado()
+else if (global.nm_play == 0 && global.level_g == 1)
 {
     nivel_marcar_completado(global.levelguardabot)
     if (global.verpub == 1)
@@ -16,7 +17,10 @@ if (global.nm_play == 0 && global.level_g == 1)
 }
 // Niveles Mundiales / Sin Fin: se apunta en el servidor que lo has superado (para la dificultad)
 if (global.nm_play != 0 && online_logged_in() && string(global.level_id) != "")
-    req_clear = online_request("POST", "/api/levels/" + string(global.level_id) + "/clear", undefined)
+{
+    // Con el tiempo que has tardado, para el récord del nivel (jugando en compañía no cuenta)
+    req_clear = online_request("POST", "/api/levels/" + string(global.level_id) + "/clear", global.mj_activo ? undefined : { ms: round(global.ms + global.ms_check) })
+}
 else
     req_clear = -1
 primero = false       // "1st Clear!" si eres el primero en superarlo
@@ -29,7 +33,9 @@ botones = false
 // Tiempo que has tardado (global.ms lo cuenta obj_levelmanager mientras juegas)
 milis = round(global.ms + global.ms_check)   // como el original
 // Datos del nivel: el de Niveles Mundiales o el del Guardabot
-if (global.nm_play != 0)
+if (global.aniv_activo)
+    nombre = global.aniv_nombres[clamp(global.aniv_nivel - 1, 0, 5)]
+else if (global.nm_play != 0)
     nombre = global.level_name
 else
     nombre = string_copy(global.levelguardabot, 1, max(0, string_length(global.levelguardabot) - 4))

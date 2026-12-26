@@ -22,6 +22,7 @@ function scr_bg_sprites_nsmbu() {
 	if (global.apariencia != 3) return -1;
 	var _l3 = scr_bg_sprites_3dw();
 	if (is_array(_l3)) return _l3;
+	if (newer_es()) return newer_fondos();
 	var _noche = [bg_NSMBU_night_1, bg_NSMBU_night_2, bg_NSMBU_night_3, bg_NSMBU_night_4, bg_NSMBU_night_5];
 	var _n = global.modo_noche;
 	switch (global.bg_level)
@@ -148,6 +149,7 @@ function scr_backgrounds() {
 		layer_background_visible(_b, true);
 		layer_background_index(_b, 0);
 		layer_background_speed(_b, 0);
+		layer_background_blend(_b, newer_fondo_color());
 		if (i > 0) layer_set_visible(_c[i], true);
 	}
 	// Como en la 3.5.1: la capa 4 no se repite en horizontal en el desierto
@@ -156,11 +158,36 @@ function scr_backgrounds() {
 	scr_bg_paralaje();
 }
 
+/// Los fondos miden dos pantallas de alto. En una zona vertical se recorren enteros de abajo arriba: esto es lo
+/// que hay que bajarlos con la cámara donde está (0 en los niveles normales)
+function fondo_vertical(_cam) {
+	if (!zona_es_vertical()) return 0;
+	var _ch = camera_get_view_height(_cam) + 2 * global.vly, _m = room_height - _ch;   // (vdy: lo que se ve de más en 4:3)
+	if (_m <= 0 || _ch >= 432) return 0;
+	var _y = camera_get_view_y(_cam) - global.vly;
+	return _y - _y * (432 - _ch) / _m;
+}
+
 /// Paralaje NSMBU (cada paso, desde obj_levelmanager Other_21). Devuelve false si no es NSMBU.
-function scr_bg_paralaje() {
-	global.lfx_on = false;
-	if (es_glitch()) { glitch_paralaje(); return true; }
-	if (global.apariencia != 3) return false;
+/// _avanza = false: solo recolocar las capas (Draw Begin). La cámara se mueve después del último paso y
+/// las capas iban un fotograma por detrás: al parar la cámara el fondo pegaba un golpe.
+function scr_bg_paralaje(_avanza = true) {
+	var _cam = _avanza ? view_camera[0] : view_camera[view_current];
+	// En la 3.5.1 la sala es negra por detrás; en la web salía blanca por los huecos del dibujo (subterráneo NSMBU)
+	if (!_avanza && view_current == 0) draw_clear(c_black);
+	if (_avanza) global.lfx_on = false;
+	if (es_glitch()) { glitch_paralaje(_avanza, _cam); return true; }
+	if (global.apariencia != 3)
+	{
+		if (zona_es_vertical())
+		{
+			var _ls = layer_get_all();
+			var _fy0 = suave_cy(fondo_vertical(_cam));
+			for (var i = 0; i < array_length(_ls); i++)
+				if (string_pos("Compatibility_Background_", layer_get_name(_ls[i])) == 1) layer_y(_ls[i], _fy0);
+		}
+		return false;
+	}
 	var _c = scr_bg_capas();
 	if (_c[0] == -1) return true;
 	var _lv = global.bg_level, _n = global.modo_noche;
@@ -194,32 +221,37 @@ function scr_bg_paralaje() {
 	{ _fx = [0.8, 0.7, 0.6]; _fy = [0.9, 0.8, 0.7]; _deriva = false }
 	else if (_n == 1)
 	{ _fx = [1, 1, 1, 1, 1]; _sx = [0, 0, -0.5, -1, -1.5]; _fy = [1, 1, 1, 1, 1]; _oy = [-0.15, 0, -0.5, -0.7, -0.7] }
+	// Newer: sus capas, de la más lejana a la más cercana, y ninguna se mueve sola
+	var _nw = newer_es();
+	if (_nw) { _fx = [0.98, 0.93, 0.87, 0.8]; _sx = []; _fy = _fx; _oy = []; _deriva = false }
 	if (!variable_global_exists("bg_spd")) global.bg_spd = 0;
-	if (_deriva && _ed == 0) global.bg_spd += 0.1;
+	if (_avanza && _deriva && _ed == 0) global.bg_spd += 0.1;
 	var spd = global.bg_spd;
 	// En 3D World las capas que en NSMBU son nubes llevan otras partes del paisaje: no se desplazan solas
 	if (variable_global_exists("e3dw_activo") && global.e3dw_activo) spd = 0;
 
-	var _cx = camera_get_view_x(view_camera[0]);
-	var _cy = camera_get_view_y(view_camera[0]);
-	var _ch = camera_get_view_height(view_camera[0]);
+	var _cx = camera_get_view_x(_cam);
+	var _dv = fondo_vertical(_cam);
+	var _cy = camera_get_view_y(_cam) + global.vly - _dv;   // el borde de abajo, el que se ve de verdad
+	var _ch = camera_get_view_height(_cam);
 	// En el editor con el zoom alejado el fondo se queda quieto en vertical
 	var _sigue = !instance_exists(obj_editormanager) || obj_editormanager.zoom == 0;
 	for (var i = 0; i < array_length(_fx) && i < 16; i++)
 	{
 		if (_c[i] == -1) continue;
 		var _s = (i < array_length(_sx)) ? _sx[i] : 0;
-		layer_x(_c[i], _cx * _fx[i] - spd * _s);
+		layer_x(_c[i], suave_c(_cx * _fx[i] - spd * _s));
 	}
 	for (var i = 0; i < array_length(_fy) && i < 16; i++)
 	{
 		if (_c[i] == -1) continue;
 		var _o = (i < array_length(_oy)) ? _oy[i] : 0;
 		var _y = _sigue ? (_cy * _fy[i] + _ch + _ch * (1 - _fy[i]) + spd * _o) : spd * _o;
-		layer_y(_c[i], _y);
+		layer_y(_c[i], suave_cy(_y + _dv));
 	}
+	if (!_avanza) return true;
 	// Capas animadas: solo se mueven jugando
-	if (_n == 0)
+	if (_n == 0 && !_nw)
 	{
 		var _vel = (_ed == 1) ? 0 : 15;
 		var _anim = -1;
@@ -296,25 +328,25 @@ function scr_lfx_end() {
 	camera_apply(view_camera[0]);
 	var _s = global.lfx_surf;
 	shader_set(sh_lfx);
-	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_dim"), surface_get_width(_s), surface_get_height(_s));
+	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_dim"), global.gw * 2, global.gh * 2);
 	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_off"), global.lfx_ox, global.lfx_oy);
 	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_amt"), global.lfx_amt);
 	var _uv = sprite_get_uvs(ef_warp, 0);
 	shader_set_uniform_f(shader_get_uniform(sh_lfx, "u_uvs"), _uv[0], _uv[1], _uv[2], _uv[3]);
 	texture_set_stage(shader_get_sampler_index(sh_lfx, "u_warp"), sprite_get_texture(ef_warp, 0));
 	var _cam = view_camera[0];
-	draw_surface_stretched(_s, camera_get_view_x(_cam), camera_get_view_y(_cam), camera_get_view_width(_cam), camera_get_view_height(_cam));
+	draw_surface_stretched(_s, vista_x(), vista_y(), vista_w(), vista_h());
 	shader_reset();
 }
 
 /// Paralaje del tema glitch: cada capa se mueve más despacio que la cámara y la lluvia de código cae sola
-function glitch_paralaje() {
+function glitch_paralaje(_avanza, _cam) {
 	var _c = scr_bg_capas();
 	if (!variable_global_exists("glitch_lluvia")) global.glitch_lluvia = 0;
-	global.glitch_lluvia += 1;
-	var _cx = camera_get_view_x(view_camera[0]);
-	var _cy = camera_get_view_y(view_camera[0]);
-	var _ch = camera_get_view_height(view_camera[0]);
+	if (_avanza) global.glitch_lluvia += 1;
+	var _cx = camera_get_view_x(_cam);
+	var _cy = camera_get_view_y(_cam);
+	var _ch = camera_get_view_height(_cam);
 	var _sigue = !instance_exists(obj_editormanager) || obj_editormanager.zoom == 0;
 	var _fx = [0.97, 0.94, 0.9, 0.85, 0.7];
 	var _ll = [0, 0.35, 0.9, 0, 0];
@@ -322,7 +354,7 @@ function glitch_paralaje() {
 	{
 		if (_c[i] == -1) continue;
 		layer_x(_c[i], _cx * _fx[i]);
-		var _arriba = _sigue ? (_cy + _ch - 432) : 0;
+		var _arriba = _sigue ? (_cy + global.vly + _ch - 432) : 0;
 		layer_y(_c[i], _arriba + (global.glitch_lluvia * _ll[i]) mod 432);
 	}
 }

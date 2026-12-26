@@ -13,6 +13,7 @@ for (var i = array_length(muertes) - 1; i >= 0; i--)
 	if (_d.y > room_height + 48 || _d.t > 240) array_delete(muertes, i, 1)
 }
 if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
+mj_contactos()   // choques y rebotes entre jugadores
 if (instance_exists(obj_player_goal_parent) && global.mp_red) mp_fin_nivel()
 // En red, durante la cuenta atrás nadie pasa de la barrera de salida
 if (global.mp_red && global.mp_cuenta >= 0 && web_mp_frame() < global.mp_cuenta + MP_CUENTA)

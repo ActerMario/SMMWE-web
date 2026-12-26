@@ -41,4 +41,30 @@ if m2:
     print('audio: fin de fuente protegido')
 else:
     print('audio: fin de fuente ya protegido' if '__src' in s else 'audio: NO se encontró onended (¿cambió el motor?)')
+# La primera vez tampoco se espera: al abrir el juego se van bajando de fondo los efectos cortos (archivos de
+# hasta 60 KB, unos 7 MB en total; la música no). Se guardan sin descodificar, que ocupa poco, y al sonar
+# solo falta descodificarlos (unos milisegundos).
+import os
+if '__sndRaw' in s:
+    print('audio: descarga previa ya puesta')
+else:
+    m3 = re.search(r'const (\w+)=(\w+)\([^;]*\);var __c=window\.__sndCache.*?\}else\{(?=const \w+=new XMLHttpRequest)', s, re.S)
+    m4 = re.compile(r'decodeAudioData\(\w+\)\.then\((\((\w+)\)=>\{.*?this\.start\(\2\);\})\);\};', re.S).search(s, m3.end()) if m3 else None
+    if not m4:
+        print('audio: NO se pudo poner la descarga previa'); sys.exit(1)
+    url, fn = m3.group(1), m3.group(2)
+    carpeta = os.path.dirname(os.path.abspath(js))
+    cortos = sorted(f[:-4] for f in os.listdir(carpeta) if f.endswith('.ogg') and os.path.getsize(os.path.join(carpeta, f)) <= 60000)
+    rama = ("const __r=window.__sndRaw&&window.__sndRaw[%s];if(__r){g_WebAudioContext.decodeAudioData(__r.slice(0)).then(%s);}else{" % (url, m4.group(1)))
+    fin = s.index('.send();', m4.end())
+    fin = s.index(';', fin + 8) + 1
+    s = s[:m3.end()] + rama + s[m3.end():fin] + '}' + s[fin:]
+    s += ('\n(function(){var L=new Set(%s);window.__sndRaw={};var t=setInterval(function(){'
+          'if(document.readyState!=="complete"||typeof audio_sampledata==="undefined"||!audio_sampledata.length||!g_WebAudioContext)return;'
+          'clearInterval(t);var U=[];for(var j=0;j<audio_sampledata.length;j++){try{var d=audio_sampledata[j];if(!d||d.kind!==1)continue;'
+          'var u=%s(j);if(typeof u==="string"&&L.has(u.split("?")[0].split("/").pop().replace(/\\.\\w+$/,"")))U.push(u);}catch(e){}}'
+          'var i=0,sig=function(){if(i>=U.length)return;var u=U[i++];if(window.__sndCache&&window.__sndCache["u"+u])return sig();'
+          'fetch(u).then(function(r){return r.ok?r.arrayBuffer():null;}).then(function(b){if(b)window.__sndRaw[u]=b;}).catch(function(){}).then(sig);};'
+          'for(var k=0;k<4;k++)sig();},1000);})();\n') % (__import__('json').dumps(cortos, separators=(',', ':')), fn)
+    print('audio: descarga previa de %d efectos' % len(cortos))
 open(js, 'w', encoding='utf8').write(s)

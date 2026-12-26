@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":38.394615,
+  "duration":105.623288,
   "exportDir":"",
   "name":"snd_SMB3_music_mountain",
   "parent":{

@@ -5,3 +5,6 @@ alpha = 0.5
 sonido = snd_n64
 active = 0
 ready = 0
+sobre = false   // en un sitio fijo del nivel en vez de en el centro
+sx = 0
+sy = 0

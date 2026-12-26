@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 if (wings == 0)
     event_user(0)
 else if (wings == 1)

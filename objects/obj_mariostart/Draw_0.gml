@@ -7,7 +7,17 @@ draw_clear(c_black)
 draw_sprite_stretched(spr_mariostart, 0, (camera_get_view_x(view_get_camera(0)) + 20), (camera_get_view_y(view_get_camera(0)) + 16), 344, 49)
 draw_set_font(global.font_google)
 draw_set_color(c_color)
-if (global.nm_play != 0)
+if (global.aniv_activo)
+{
+    // Super Anniversary World: nombre, por qué nivel vas y autor
+    var _n = clamp(global.aniv_nivel, 0, 5), _ax = camera_get_view_x(view_get_camera(0)), _ay = camera_get_view_y(view_get_camera(0))
+    var _no = global.aniv_nombres[_n], _au = global.aniv_autores[_n]
+    draw_text(_ax + round((384 - string_width(_no)) / 2), _ay + 28, _no)
+    draw_text(_ax + 26, _ay + 48, string(_n + 1) + "/6")
+    draw_text(_ax + 342 - string_width(_au), _ay + 48, _au)
+    draw_sprite_ext(spr_user_icon, 0, _ax + 343, _ay + 50, 1.5, 1.5, image_angle, c_color, 1)
+}
+else if (global.nm_play != 0)
 {
     distancia = round(((384 - string_width(string_hash_to_newline((level_name)))) / 2));
     draw_text((camera_get_view_x(view_get_camera(0)) + distancia), (camera_get_view_y(view_get_camera(0)) + 28), string_hash_to_newline((level_name)));

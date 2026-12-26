@@ -7,7 +7,7 @@ if (state == 3 && global.apariencia == 0)
     skin_dibujar(sprite_index, image_index, (x - (6 * direct)), (y + 1), direct, image_yscale, 0, c_white, image_alpha)
 }
 else
-    skin_dibujar(sprite_index, image_index, (round(x) + shake), (round(y) + 1), direct, 1, 0, c_white, image_alpha)
+    skin_dibujar(sprite_index, image_index, (suave(x) + shake), (suave_y(y) + 1), direct, 1, 0, c_white, image_alpha)
 if (instance_exists(obj_invincibility) && global.effect_star == 1)
 {
 	//Make Mario flash
@@ -15,7 +15,7 @@ if (instance_exists(obj_invincibility) && global.effect_star == 1)
     if (state == 3 && global.apariencia == 0)
         draw_sprite_ext(sprite_index, image_index, (x - (6 * direct)), (y + 1), direct, image_yscale, 0, blend_star, obj_invincibility.flashAlpha)
     else
-        draw_sprite_ext(sprite_index, image_index, (round(x) + shake), (round(y) + 1), direct, 1, 0, blend_star, obj_invincibility.flashAlpha)
+        draw_sprite_ext(sprite_index, image_index, (suave(x) + shake), (suave_y(y) + 1), direct, 1, 0, blend_star, obj_invincibility.flashAlpha)
 	//Reset flashing
     shader_reset()
 }

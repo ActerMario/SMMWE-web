@@ -1,5 +1,8 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
+if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
+mj_agarrar_paso()
+thw_spin = stompstyle   // para thwomp_mario_encima
 if (arbol_paso()) exit   // 3D World: encima de un árbol
 if (gato_paso()) exit   // 3D World: Mario gato trepando por una pared
 martillo_paso()   // 3D World: Mario obrero, el martillazo
@@ -440,41 +443,5 @@ if (y < -96)
         if (state > 2)
             state = 2
     }
-if instance_exists(obj_cinta) && instance_exists(obj_marioU)
-{
-
-conveyor = false
-player_on_conveyor = collision_rectangle((bbox_left - 2), (bbox_top + 10), (bbox_right + 2), (bbox_bottom + 10), obj_cinta_parent, 0, 0)
-solid_col = (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom - 1), obj_solidtop, 0, 0))
-solid_col_2 = (collision_rectangle(bbox_left, (bbox_bottom + 1), bbox_right, (bbox_bottom + 1), obj_solidtop, 0, 0))
-if (player_on_conveyor)
-{
-conveyor_first_col = true
-}
-else if (solid_col) or (solid_col_2){
-	conveyor_first_col = false
-}
-if (conveyor_first_col == true){
-	conveyor = collision_rectangle((bbox_left - 2), obj_cinta_parent.y - 48, (bbox_right + 2), obj_cinta_parent.y, obj_cinta_parent, 0, 0);
-}
-else if (conveyor_first_col == false){
-	conveyor = false
-}
-
-if (conveyor && obj_marioU.y > obj_cinta_parent.y) {
-    conveyor = false;
-}
-    if (conveyor && (conveyor.image_speed != 0))
-    {
-        if (conveyor.image_speed > 0)
-        {
-            if ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4 - rampa_pie()), obj_solid, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 2), (bbox_bottom - 4), obj_onewaygate_left, 1, 0)))))))
-                x -= conveyor.image_speed
-        }
-        else if (conveyor.image_speed < 0)
-        {
-            if ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4 - rampa_pie()), obj_solid, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_pinchos, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_muncher, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_cannon, 1, 0)) && ((!collision_rectangle((bbox_left - 1), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_bullebill_base, 1, 0)) && (!collision_rectangle((bbox_left - 2), (bbox_top + 4), bbox_left, (bbox_bottom - 4), obj_onewaygate_right, 1, 0)))))))
-                x -= conveyor.image_speed
-        }
-    }
-}
+cinta_paso()   // cintas transportadoras (scr_artilugios)
+turbo_paso()   // paneles turbo

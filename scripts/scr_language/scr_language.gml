@@ -205,7 +205,7 @@ switch argument0
  case 198: return "PROMETEDORES"
  case 199: return "IDIOMA ETIQUETAS"
  case 200: return "Ingrese la descripcion del nivel"
- case 201: return "¿Estás seguro de iniciar una nueva partida?#Perderás todo el progreso que hiciste#en el resto de dificultades."
+ case 201: return "¿Iniciar una nueva partida?#Perderás el progreso de esta dificultad.#Tu récord se conservará."
  }
 }
 else if global.idioma == 1 {
@@ -412,7 +412,7 @@ switch argument0
  case 198: return "FEATURED"
  case 199: return "TAGS LANGUAGE"
  case 200: return "Enter course description"
- case 201: return "Are you sure to start a new game?#You will lose all the progress you made#in the rest of the difficulties."
+ case 201: return "Start a new game?#You will lose the progress of this difficulty.#Your record will be kept."
  }
 }
 else if global.idioma == 2{
@@ -619,7 +619,7 @@ switch argument0
  case 198: return "PROMISSORES"
  case 199: return "IDIOMA ROTULOS"
  case 200: return "Digite o descrição do nível"
- case 201: return "Tem certeza de que quer iniciar uma nova partida?#Você perdera todo o progresso q fez#no resto das dificuldades."
+ case 201: return "Iniciar uma nova partida?#Você perderá o progresso desta dificuldade.#Seu recorde será mantido."
 }
 }
 else if global.idioma == 3{
@@ -826,7 +826,7 @@ switch argument0
   case 198: return "PROMETTENTI"
   case 199: return "LINGUA ETICHETTE"
   case 200: return "Inserisci la descrizione del livello"
-  case 201: return "Sei sicuro di iniziare una nuova partita?#Perderai tutti i progressi fatti#nelle altre difficoltà."
+  case 201: return "Iniziare una nuova partita?#Perderai i progressi di questa difficoltà.#Il tuo record verrà conservato."
   }
 }
 else if global.idioma == 4{
@@ -1033,7 +1033,7 @@ switch argument0
  case 198: return "精选"
  case 199: return "语言标签" 
  case 200: return "输入关卡描述"
- case 201: return "您确定要开始新游戏吗？#你将失去在其他困难上取得的所有进展。"
+ case 201: return "要开始新游戏吗？#你将失去此难度的进度。#你的纪录会保留。"
  }
 }
 }

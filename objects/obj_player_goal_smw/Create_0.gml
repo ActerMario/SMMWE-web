@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 with (obj_levelmanager)
 {
     event_user(3)

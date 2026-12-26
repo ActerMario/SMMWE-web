@@ -4,14 +4,16 @@ if (global.instance_deactivate == 1)
     {
         instance_deactivate_object(obj_ground2)
         instance_deactivate_object(obj_solidtop)
-        instance_activate_region((camera_get_view_x(view_get_camera(0)) - 128), -96, ((camera_get_view_width(view_get_camera(0)) + 128) + 128), (room_height + 192), true)
+        thwomp_aire_zona()
+        instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
         instance_deactivate_object(obj_deactivation)
-        instance_activate_region((camera_get_view_x(view_get_camera(0)) - 128), -96, ((camera_get_view_width(view_get_camera(0)) + 128) + 128), (room_height + 192), true)
+        instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
         instance_deactivate_object(obj_modelbgo)
 		instance_deactivate_object(obj_parent_sound_o)
-        instance_activate_region((camera_get_view_x(view_get_camera(0)) - 32), (camera_get_view_y(view_get_camera(0)) - 32), ((camera_get_view_width(view_get_camera(0)) + 32) + 32), ((camera_get_view_height(view_get_camera(0)) + 32) + 32), true)
+        instance_activate_region((vista_x() - 32), (vista_y() - 32), ((vista_w() + 32) + 32), ((vista_h() + 32) + 32), true)
 		instance_deactivate_object(obj_parent_save)
-
+        thwomp_aire_despertar()   // Thwomps de aire: obedecen aunque estén lejos
+        pegado_despertar()   // los sonidos pegados están aparcados lejos del nivel
     }
     else
     {
@@ -31,7 +33,7 @@ if (global.instance_deactivate == 1)
         instance_deactivate_object(obj_ground)
 		instance_deactivate_object(obj_slopes)
         instance_deactivate_object(obj_ground2)
-        instance_activate_region((camera_get_view_x(view_get_camera(0)) - 32), (camera_get_view_y(view_get_camera(0)) - 32), ((camera_get_view_width(view_get_camera(0)) + 32) + 32), ((camera_get_view_height(view_get_camera(0)) + 32) + 32), true)
+        instance_activate_region((vista_x() - 32), (vista_y() - 32), ((vista_w() + 32) + 32), ((vista_h() + 32) + 32), true)
     }
 }
 alarm[2] = 2

@@ -45,9 +45,10 @@ if ((sprite_index == spr_flag_bowser || sprite_index == spr_SMB3_checkpoint_bows
     global.checkpoint_x = x
     global.checkpoint_y = y
     global.checkpointroom = room
+    global.checkpoint_zona = global.zona
     if (room == rm_guardabot_play && global.ms != 0)
     {
-        global.ms_check = global.ms
+        global.ms_check += global.ms
         global.ms = 0
     }
     event_user(1)

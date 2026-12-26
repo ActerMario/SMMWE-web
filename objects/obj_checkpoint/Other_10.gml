@@ -1,4 +1,4 @@
-if (room == global.checkpointroom)
+if (room == global.checkpointroom && global.zona == global.checkpoint_zona)
 {
     if (x == global.checkpoint_x && y == global.checkpoint_y)
     {

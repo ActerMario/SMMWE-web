@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":77.04381,
+  "duration":46.080635,
   "exportDir":"",
   "name":"snd_SMB3_music_volcano",
   "parent":{

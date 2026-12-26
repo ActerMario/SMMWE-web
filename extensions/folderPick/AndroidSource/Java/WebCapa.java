@@ -38,6 +38,7 @@ public class WebCapa {
 	private static CapaWeb web;
 	private static volatile boolean visible = false;
 	private static volatile String datos = "";
+	private static volatile String destino = "";
 
 	/** WebView que, escondida, deja pasar los toques al juego de debajo */
 	static class CapaWeb extends WebView {
@@ -49,11 +50,14 @@ public class WebCapa {
 	public static class Puente {
 		@JavascriptInterface public String datos() { return datos; }
 		@JavascriptInterface public void cerrar() { hilo.post(new Runnable() { public void run() { ocultar(); } }); }
+		/** Un botón del menú principal: se cierra la web y la app nativa va a esa pantalla */
+		@JavascriptInterface public void irA(String d) { destino = d == null ? "" : d; cerrar(); }
 		@JavascriptInterface public boolean visible() { return visible; }
 		@JavascriptInterface public boolean esTele() { return PickMe.esTele(); }
 	}
 
 	static boolean estaVisible() { return visible; }
+	static String leerDestino() { String d = destino; destino = ""; return d; }
 
 	/** Crea la WebView escondida y empieza a cargar la web (una sola vez) */
 	static void precargar(final Activity act, final String d) {
@@ -104,6 +108,7 @@ public class WebCapa {
 		if (web == null) precargar(act, d);
 		hilo.post(new Runnable() { public void run() {
 			if (web == null) return;
+			destino = "";
 			visible = true;
 			web.bringToFront();
 			web.setAlpha(1f);

@@ -1,3 +1,4 @@
+if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
 if (room == rm_editor 
 and instance_exists(obj_levelmanager) 
 and obj_levelmanager.editor == 1 
@@ -11,7 +12,8 @@ or obj_levelmanager.editor_sonidos == 1))
 	and (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_ground2))) 
 	and (!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_ground3, 1, 1))) 
 	and (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_ground3)))) {
-        if (global.cursor == 0 
+        if (pegado_clic()) {}   // sonidos pegados a cosas (scr_pegados)
+        else if (global.cursor == 0 
 		and global.editor_activity == 1 
 		and global.select_resource != obj_resource_empty 
 		and (((!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_resource, 1, 1))) 

@@ -203,4 +203,13 @@ if (poder_girar == 1)
     anim += 0.06
 else
     anim = 0
-
+// ¿Tiene detrás un camino de bloques? (icono rojo)
+if (obj_levelmanager.editor == 1)
+{
+    camino_t--
+    if (camino_t <= 0)
+    {
+        camino_t = 20
+        camino = (drag == 0 && left == 0 && right == 0 && tubo_tiene_camino())
+    }
+}

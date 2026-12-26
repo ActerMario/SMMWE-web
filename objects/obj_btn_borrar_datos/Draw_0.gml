@@ -16,16 +16,16 @@ if (en_ajustes)
 {
     // Mismo estilo que FPS / CRÉDITOS / VSYNC
     var ax = cx + abx, ay = cy + aby
-    draw_sprite(spr_settings_minibutton, 0, ax, ay)
+    draw_sprite(spr_aj_sombras, 0, ax, ay)
     var c_icono = tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16))
     draw_set_color(c_icono)
-    draw_rectangle(ax + 12, ay + 3, ax + 15, ay + 3, false)
-    draw_rectangle(ax + 8, ay + 4, ax + 19, ay + 5, false)
-    draw_rectangle(ax + 9, ay + 7, ax + 18, ay + 15, false)
+    draw_rectangle(ax + 6, ay + 3, ax + 9, ay + 3, false)
+    draw_rectangle(ax + 2, ay + 4, ax + 13, ay + 5, false)
+    draw_rectangle(ax + 3, ay + 7, ax + 12, ay + 15, false)
     draw_set_color(c_white)
-    draw_rectangle(ax + 11, ay + 8, ax + 11, ay + 14, false)
-    draw_rectangle(ax + 14, ay + 8, ax + 14, ay + 14, false)
-    draw_rectangle(ax + 16, ay + 8, ax + 16, ay + 14, false)
+    draw_rectangle(ax + 5, ay + 8, ax + 5, ay + 14, false)
+    draw_rectangle(ax + 8, ay + 8, ax + 8, ay + 14, false)
+    draw_rectangle(ax + 10, ay + 8, ax + 10, ay + 14, false)
     if (hover == 1)
     {
         anim_h += 0.3
@@ -38,25 +38,13 @@ if (en_ajustes)
 else
 {
     var x0 = cx + bx, y0 = cy + by
-    if (hover == 1)
-        caja(x0, y0, bw, bh, make_colour_rgb(190, 30, 45), 1)
-    else
-        caja(x0, y0, bw, bh, c_white, 0.23)
-    // Papelera
-    draw_set_color(c_white)
-    draw_rectangle(x0 + 6, y0 + 2, x0 + 9, y0 + 2, false)    // asa
-    draw_rectangle(x0 + 3, y0 + 3, x0 + 12, y0 + 4, false)   // tapa
-    draw_rectangle(x0 + 4, y0 + 6, x0 + 11, y0 + 13, false)  // cubo
-    var hueco = (hover == 1) ? make_colour_rgb(190, 30, 45) : make_colour_rgb(120, 120, 120)
-    draw_set_color(hueco)
-    draw_rectangle(x0 + 6, y0 + 7, x0 + 6, y0 + 12, false)
-    draw_rectangle(x0 + 9, y0 + 7, x0 + 9, y0 + 12, false)
+    draw_sprite((hover == 1) ? spr_social_hover : spr_social, 6, x0, y0)
 }
 if (confirmando)
 {
     draw_set_alpha(0.6)
     draw_set_color(c_black)
-    draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+    draw_rectangle(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, false)
     draw_set_alpha(1)
 
     // Ventana

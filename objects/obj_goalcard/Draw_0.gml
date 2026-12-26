@@ -10,6 +10,6 @@ else
 {
     draw_sprite(spr_SMB3_goalbox, 0, x, y)
     if (!ready)
-        draw_sprite(sprite_index, -1, round(x), round(y))
+        draw_sprite(sprite_index, -1, suave(x), suave_y(y))
 }
 

@@ -7,24 +7,12 @@ if (!variable_instance_exists(id, "aj_x") || aj_x != x || aj_y != y || aj_sx != 
 }
 // 3D World jugando: el frente va adelantado (el relieve lo dibuja obj_relieve_3dw)
 var _rel = relieve_3dw_on() || relieve_3dw_ed()
+var _pz = suelo_piezas()
 for (v = 0; v < size_y; v++)
 {
     for (h = 0; h < size_x; h++)
     {
-        if (v == 0)
-        {
-            if (h == (size_x - 1))
-                image_index = 10
-            else
-                image_index = 21
-        }
-        else if (h == (size_x - 1))
-            image_index = 24
-        else
-            image_index = 47
-        // Con suelo puesto al lado, esa casilla se une a él (autoajuste, como el suelo normal)
-        if (suelo_cerca(x + (h * 16), y + (v * 16)))
-            image_index = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
+        image_index = _pz[v * size_x + h]
         if (_rel)
             relieve_3dw_pinta(sprite_index, image_index, x + (h * 16), y + (v * 16), -0.5, c_white, 1)
         else

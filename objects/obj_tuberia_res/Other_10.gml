@@ -1,4 +1,5 @@
-with (instance_create((x + 8), (y + 9), obj_ventana))
+// (la ventana mide 197 y crece hacia la izquierda: cerca del borde se corre para que quepa entera)
+with (instance_create(max(x + 8, vista_x() + 199), (y + 9), obj_ventana))
 {
     id_object = other.id
     index_object1 = 134
@@ -34,5 +35,6 @@ with (instance_create((x + 8), (y + 9), obj_ventana))
         selected_4 = 1
     }
     number = 6
+    sprite_index = spr_window7   // (con sitio para los tres botones de flechas)
 }
 

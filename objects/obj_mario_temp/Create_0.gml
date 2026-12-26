@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 if (global.apariencia == 3)
     sprite_index = scr_NSMBU_idle(0)
 else

@@ -33,7 +33,24 @@ switch global.apariencia
 
         break
     case 1:
-        sprite_index = spr_SMB3_musicblock
+        switch global.bg_level
+        {
+            case "snow":
+                sprite_index = (global.modo_noche == 1) ? spr_SMB3_musicblock_ice : spr_SMB3_musicblock
+                break
+            case "castle":
+                sprite_index = spr_SMB3_musicblock_dark
+                break
+            case "ghost":
+            case "underground":
+                sprite_index = spr_SMB3_musicblock_night
+                break
+            case "mountain":
+                sprite_index = (global.modo_noche == 1) ? spr_SMB3_musicblock_dark : spr_SMB3_musicblock
+                break
+            default:
+                sprite_index = (global.modo_noche == 1) ? spr_SMB3_musicblock_night : spr_SMB3_musicblock
+        }
         image_speed = 0.15
         sprite_wings = spr_SMB3_wings2
         break

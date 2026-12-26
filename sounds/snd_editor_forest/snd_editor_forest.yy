@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":89.81141,
+  "duration":56.640726,
   "exportDir":"",
   "name":"snd_editor_forest",
   "parent":{

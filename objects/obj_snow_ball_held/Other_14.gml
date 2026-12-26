@@ -1,3 +1,5 @@
+// Rampas del suelo (ver scr_auto_tile_slope)
+if (rampa_pegar()) exit
 var semisolid, physolid, col_one_top, col_one_bottom;
 if (vspeed >= 0)
 {

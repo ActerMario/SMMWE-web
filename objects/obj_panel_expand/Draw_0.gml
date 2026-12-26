@@ -1,1 +1,1 @@
-draw_sprite_ext(sprite_index, 0, camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), (camera_get_view_width(view_get_camera(0)) / 16), (camera_get_view_height(view_get_camera(0)) / 16), 0, c_white, 1)
+draw_sprite_ext(sprite_index, 0, vista_x(), vista_y(), (vista_w() / 16), (vista_h() / 16), 0, c_white, 1)

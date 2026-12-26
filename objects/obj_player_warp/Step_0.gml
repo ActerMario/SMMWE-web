@@ -1,4 +1,9 @@
 var altura, mario2;
+if (camino != undefined)
+{
+    tubo_camino_paso()
+    exit
+}
 if (destruir == 1)
 {
     if (global.powerup == 0)

@@ -22,6 +22,7 @@ image_index = 0
 obj = obj_ground
 value = 0
 disabled = 0
+apuntada = 0   // rueda_apuntar
 active = 0
 if (obj_panel_circle.type == 0)
     draw_hover = spr_panel_circle_superfiies

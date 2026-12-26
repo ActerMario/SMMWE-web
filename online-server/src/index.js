@@ -141,7 +141,7 @@ export async function marcarActividad(env, user) {
 	await env.DB.prepare("UPDATE users SET last_seen = ? WHERE id = ?").bind(t, user.id).run();
 }
 
-// "Sigo conectado" (cada 15 s): guarda en qué menú está y le devuelve los mensajes de los
+// "Sigo conectado" (cada minuto): guarda en qué menú está y le devuelve los mensajes de los
 // administradores que aún no ha visto
 async function ping(request, env) {
 	const yo = await currentUser(request, env);
@@ -255,7 +255,7 @@ async function logout(request, env) {
 // --- Niveles ---
 
 const LEVEL_COLUMNS =
-	"l.code, l.name, l.description, l.style, l.theme, l.tag1, l.tag2, l.plays, l.likes, l.boos, l.promising, l.created_at, u.username AS author, u.character AS author_character, u.outfit AS author_outfit";
+	"l.code, l.name, l.description, l.style, l.theme, l.theme2, l.tag1, l.tag2, l.plays, l.clears, l.likes, l.boos, l.promising, l.kaizo, l.created_at, l.record_ms, (SELECT ru.username FROM users ru WHERE ru.id = l.record_user) AS record_name, u.username AS author, u.character AS author_character, u.outfit AS author_outfit";
 
 const SORTS = {
 	recent: "l.created_at DESC",
@@ -263,6 +263,7 @@ const SORTS = {
 	popular: "l.plays DESC, l.created_at DESC",
 	// Prometedores: los que un administrador ha marcado con la estrella (como en SMM:WE 3.3.3), los últimos primero
 	promising: "l.created_at DESC",
+	kaizo: "l.created_at DESC",   // los marcados con la calavera
 };
 
 async function listLevels(request, url, env) {
@@ -300,10 +301,11 @@ async function listLevels(request, url, env) {
 		args.push(style);
 	}
 	if (theme >= 0) {
-		where.push("l.theme = ?");
-		args.push(theme);
+		where.push("(l.theme = ? OR l.theme2 = ?)");   // (theme2: el de la zona secundaria, -1 si no tiene)
+		args.push(theme, theme);
 	}
 	if (sortKey === "promising") where.push("l.promising = 1");
+	if (sortKey === "kaizo") where.push("l.kaizo = 1");
 	// Filtro "Tiempo" de la búsqueda: niveles de los últimos N días
 	const days = toInt(url.searchParams.get("days"), 0);
 	if (days > 0) {
@@ -337,6 +339,9 @@ async function listLevels(request, url, env) {
 		where.push("l.lang = ?");
 		args.push(lang);
 	}
+	// Filtro "Kaizo": marcados o no con la calavera
+	const kz = url.searchParams.get("kaizo");
+	if (kz === "1" || kz === "0") where.push(`l.kaizo = ${kz === "1" ? 1 : 0}`);
 	// Filtro "Prometedores": marcados o no con la estrella de administrador
 	const prom = url.searchParams.get("promising");
 	if (prom === "1" || prom === "0") where.push(`l.promising = ${prom === "1" ? 1 : 0}`);
@@ -455,10 +460,10 @@ async function publishLevel(request, env) {
 		const code = newLevelCode();
 		try {
 			await env.DB.prepare(
-				"INSERT INTO levels (code, user_id, name, description, style, theme, tag1, tag2, data, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+				"INSERT INTO levels (code, user_id, name, description, style, theme, theme2, tag1, tag2, data, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 			).bind(
 				code, user.id, name, cleanText(body.description, 120),
-				toInt(body.style, 0), toInt(body.theme, 0), toInt(body.tag1, -1), toInt(body.tag2, -1),
+				toInt(body.style, 0), toInt(body.theme, 0), Math.max(-1, Math.min(14, toInt(body.theme2, -1))), toInt(body.tag1, -1), toInt(body.tag2, -1),
 				data, now(), Math.max(-1, Math.min(4, toInt(body.lang, -1)))
 			).run();
 			await amigos().avisarNivelNuevo(env, user.id, code);   // aviso a tus amigos
@@ -496,6 +501,14 @@ async function clearLevel(request, code, env) {
 	if (!exists) throw new HttpError(404, "nivel_no_encontrado");
 	const res = await env.DB.prepare("INSERT OR IGNORE INTO level_clears (code, user_id, created_at) VALUES (?, ?, ?)")
 		.bind(code, user.id, now()).run();
+	// Récord de tiempo (milisegundos): solo cambia si es mejor que el que había. Las versiones de antes no lo mandan.
+	let ms = 0, record = false;
+	try { ms = toInt((await request.json())?.ms, 0); } catch { ms = 0; }
+	if (ms >= 500 && ms <= 5999999) {
+		const r = await env.DB.prepare("UPDATE levels SET record_ms = ?1, record_user = ?2 WHERE code = ?3 AND (record_ms = 0 OR record_ms > ?1)")
+			.bind(ms, user.id, code).run();
+		record = !!(r.meta && r.meta.changes > 0);
+	}
 	if (res.meta && res.meta.changes > 0) {
 		await env.DB.prepare("UPDATE levels SET clears = clears + 1 WHERE code = ?").bind(code).run();
 		await amigos().avisarSuperado(env, user.id, code);   // aviso al creador si sois amigos
@@ -504,7 +517,7 @@ async function clearLevel(request, code, env) {
 	let first = false;
 	if (res.meta && res.meta.changes > 0)
 		first = (await env.DB.prepare("SELECT COUNT(*) AS n FROM level_clears WHERE code = ?").bind(code).first("n")) == 1;
-	return json({ ok: true, first });
+	return json({ ok: true, first, record });
 }
 
 // Siguiente nivel "al azar" para Sin Fin (stars 1-4). Evita los niveles propios y los de ?exclude=;
@@ -574,11 +587,42 @@ async function endlessRecord(request, url, env) {
 	return json({ stars, best });
 }
 
+// Partidas de Sin Fin guardadas en la cuenta, una por dificultad. lives = 0: no hay partida (Game Over), pero se
+// recuerda "lost" (partidas perdidas), que cambia el nivel con el que empieza la siguiente
+async function endlessRuns(request, env) {
+	const user = await currentUser(request, env);
+	exigir(user, "sinfin");
+	const { results } = await env.DB.prepare("SELECT stars, lives, cleared, node, played, skipped, lost, themes, last FROM endless_runs WHERE user_id = ?").bind(user.id).all();
+	return json({ runs: results });
+}
+
+async function endlessRun(request, env) {
+	const user = await currentUser(request, env);
+	exigir(user, "sinfin");
+	const b = await readJson(request);
+	const entre = (v, a, z) => Math.max(a, Math.min(z, toInt(v, a)));
+	const themes = String(b.themes ?? "").split(",").slice(0, 6).map((t) => Math.max(-1, Math.min(14, toInt(t, -1)))).join(",");
+	const last = String(b.last ?? "").slice(0, 900);
+	const played = String(b.played ?? "").split(",").filter((c) => /^[0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/.test(c)).slice(-41).join(",");
+	await env.DB.prepare(
+		"INSERT INTO endless_runs (user_id, stars, lives, cleared, node, played, skipped, lost, updated_at, themes, last) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11) ON CONFLICT (user_id, stars) DO UPDATE SET lives = ?3, cleared = ?4, node = ?5, played = ?6, skipped = ?7, lost = ?8, updated_at = ?9, themes = ?10, last = ?11"
+	).bind(user.id, entre(b.stars, 1, 4), entre(b.lives, 0, 99), entre(b.cleared, 0, 100000), entre(b.node, 0, 5), played, entre(b.skipped, 0, 100000), entre(b.lost, 0, 1000000), now(), themes, last).run();
+	return json({ ok: true });
+}
+
 // --- Clasificaciones ---
 // "Prometedores": creadores ordenados por los ¡Genial! que han recibido sus niveles.
+// "Kaizo": cuántos niveles Kaizo tienen como récord el tiempo de cada jugador.
 // "Sin Fin" (stars 1-4): mejores récords (niveles superados seguidos) de cada dificultad.
 async function rankings(url, env) {
-	const type = url.searchParams.get("type") === "endless" ? "endless" : "creators";
+	const pedido = url.searchParams.get("type");
+	const type = (pedido === "endless" || pedido === "kaizo") ? pedido : "creators";
+	if (type === "kaizo") {
+		const { results } = await env.DB.prepare(
+			"SELECT u.username AS name, u.character AS character, u.outfit AS outfit, COUNT(*) AS record FROM levels l JOIN users u ON u.id = l.record_user WHERE l.kaizo = 1 AND l.record_user > 0 GROUP BY u.id ORDER BY record DESC, u.id ASC LIMIT 50"
+		).all();
+		return json({ type, entries: results });
+	}
 	if (type === "endless") {
 		const stars = Math.max(1, Math.min(4, toInt(url.searchParams.get("stars"), 1)));
 		const { results } = await env.DB.prepare(
@@ -645,7 +689,18 @@ async function setOutfit(request, env) {
 	if (partes[5] === "9" && String(user.username || "").toLowerCase() !== "acter_mario") partes[5] = "0";
 	try { await env.DB.prepare("UPDATE users SET outfit = ? WHERE id = ?").bind(partes.join(","), user.id).run(); }
 	catch { return json({ ok: false }); }
+	// "Al jugar" activado o no (3.0.0): también va con la cuenta
+	if (body.play === 0 || body.play === 1) {
+		try { await env.DB.prepare("UPDATE users SET skin_play = ? WHERE id = ?").bind(body.play, user.id).run(); } catch {}
+	}
 	return json({ ok: true });
+}
+// Tu personaje tal como está en la cuenta, para verlo igual en todos los dispositivos. play: -1 = nunca se ha elegido
+async function getOutfit(request, env) {
+	const user = await currentUser(request, env);
+	let play = -1;
+	try { play = Number(await env.DB.prepare("SELECT skin_play FROM users WHERE id = ?").bind(user.id).first("skin_play") ?? -1); } catch {}
+	return json({ character: Number(user.character) | 0, outfit: await outfitOf(user.id, env), play });
 }
 
 async function setName(request, env) {
@@ -690,6 +745,7 @@ async function route(request, env, ctx) {
 	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	if (path === "/api/me/name" && method === "POST") return setName(request, env);
+	if (path === "/api/me/outfit" && method === "GET") return getOutfit(request, env);
 	if (path === "/api/me/outfit" && method === "POST") return setOutfit(request, env);
 	if (path === "/api/profile" && method === "GET") return profile(request, url, env);
 	// Amigos, notificaciones y chat (amigos.js)
@@ -708,6 +764,8 @@ async function route(request, env, ctx) {
 
 	if (path === "/api/rankings" && method === "GET") return rankings(url, env);
 	if (path === "/api/endless/next" && method === "GET") return endlessNext(request, url, env);
+	if (path === "/api/endless/runs" && method === "GET") return endlessRuns(request, env);
+	if (path === "/api/endless/run" && method === "POST") return endlessRun(request, env);
 	if (path === "/api/endless/record" && (method === "GET" || method === "POST")) return endlessRecord(request, url, env);
 	if (path === "/api/levels" && method === "GET") return listLevels(request, url, env);
 	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);

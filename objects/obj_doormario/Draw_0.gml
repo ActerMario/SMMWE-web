@@ -35,48 +35,48 @@ if (global.yoshi > 0)
     if (global.yoshi == 1)
     {
         if instance_exists(obj_yoshi_red)
-            draw_sprite_ext(spr_yoshi_red, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
+            draw_sprite_ext(spr_yoshi_red, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)
         else if instance_exists(obj_yoshi_blue)
         {
             if (obj_yoshi_blue.mouthholder != noone)
-                draw_sprite_ext(spr_yoshi_fm_blue, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
+                draw_sprite_ext(spr_yoshi_fm_blue, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)
             else
-                draw_sprite_ext(spr_yoshi_blue, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
+                draw_sprite_ext(spr_yoshi_blue, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)
         }
         else if instance_exists(obj_yoshi2)
         {
             if (obj_yoshi2.mouthholder != noone)
-                draw_sprite_ext(spr_yoshi_fm, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
+                draw_sprite_ext(spr_yoshi_fm, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)
             else
-                draw_sprite_ext(spr_yoshi, image_index, round(x), (round(y) + 17), direct, 1, 0, c_white, image_alpha)
+                draw_sprite_ext(spr_yoshi, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)
         }
-        skin_dibujar(scr_marioride(), image_index, round(x), (y - 8), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(scr_marioride(), image_index, suave(x), (y - 8), direct, 1, 0, c_white, image_alpha)
     }
     else if (global.yoshi == 2)
     {
         if instance_exists(obj_kuribo_drybones)
         {
             if (global.powerup == -77)
-                skin_dibujar(scr_mario_drybones(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_drybones(), 0, suave(x), (y - 15), direct, 1, 0, c_white, image_alpha)
             else
-                skin_dibujar(scr_mario_drybones(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
-            draw_sprite_ext(drybones_shell, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
+                skin_dibujar(scr_mario_drybones(), 0, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+            draw_sprite_ext(drybones_shell, 0, suave(x), (y + 17), direct, 1, 0, c_white, 1)
         }
         else if instance_exists(obj_kuriboshoe2)
         {
             if (global.powerup == -77)
-                skin_dibujar(scr_mario_shoe(), 0, round(x), (y - 15), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, suave(x), (y - 15), direct, 1, 0, c_white, image_alpha)
             else
-                skin_dibujar(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
-            draw_sprite_ext(bota_roja, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
+                skin_dibujar(scr_mario_shoe(), 0, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+            draw_sprite_ext(bota_roja, 0, suave(x), (y + 17), direct, 1, 0, c_white, 1)
         }
         else if instance_exists(obj_kuriboshoe)
         {
             if (global.powerup == -77)
-                skin_dibujar(scr_mario_shoe(), 0, round(x), (y - 17), direct, 1, 0, c_white, image_alpha)
+                skin_dibujar(scr_mario_shoe(), 0, suave(x), (y - 17), direct, 1, 0, c_white, image_alpha)
             else
-                skin_dibujar(scr_mario_shoe(), 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
-            draw_sprite_ext(bota_verde, 0, round(x), (y + 17), direct, 1, 0, c_white, 1)
+                skin_dibujar(scr_mario_shoe(), 0, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+            draw_sprite_ext(bota_verde, 0, suave(x), (y + 17), direct, 1, 0, c_white, 1)
         }
     }
 }
@@ -94,7 +94,7 @@ else
     else
         sprite_index = scr_marioidle()
     if (global.powerup == 3)
-        draw_sprite_ext(spr_cap_stay_start, 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+        draw_sprite_ext(spr_cap_stay_start, 0, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
     if (holding == 2)
     {
         if (global.powerup == -85)
@@ -110,12 +110,12 @@ else
                 var iindex = global.apariencia
             else
                 iindex = 0
-            draw_sprite(myitem, iindex, ((x - posx) + (11 * direct)), my_y)
+            cogido_dibujar(myitem, iindex, ((x - posx) + (11 * direct)), my_y, direct)
         }
-        skin_dibujar(sprite_index, 0, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite_index, 0, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
     }
     else
-        skin_dibujar(sprite_index, image_index, round(x), (y + 1), direct, 1, 0, c_white, image_alpha)
+        skin_dibujar(sprite_index, image_index, suave(x), (y + 1), direct, 1, 0, c_white, image_alpha)
 }
 
 

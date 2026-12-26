@@ -1,4 +1,5 @@
 function scr_anim_hover(argument0, argument1, argument2, argument3) {
+	    if (carro_sin_esquinas()) exit   // (scr_carrito)
 	    var xx = argument0
 	    var yy = argument1
 	    var anim = argument2

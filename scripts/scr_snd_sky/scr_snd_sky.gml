@@ -16,7 +16,7 @@ function scr_snd_sky() {
 	            break
 	        case 2:
 	            if (global.modo_noche == 0)
-	                return snd_music_sky;
+	                return (random(120) >= 119) ? snd_music_sky_easter : snd_music_sky;   // sorpresa de la 3.6.0
 	            else
 	                return snd_music_sky_night;
 	            break

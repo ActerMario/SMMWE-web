@@ -25,4 +25,4 @@ if (wings == 1)
     draw_sprite_ext(w_sprite, global.apariencia, (x_draw + wings_x), (y_draw - wings_y), s_scalex, s_scaley, 1, c_white, m_alpha)
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)
     draw_sprite_ext(grid_selected, 0, x, y, 1, 1, 0, c_white, 1)
-
+elem_res_dibujar_si()

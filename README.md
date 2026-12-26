@@ -2,7 +2,7 @@
 
 **Super Mario Maker: World Engine** en el navegador. Es una versión web (HTML5) basada en
 [OpenWE](https://github.com/Sicraftails/SMM-WE-OpenWE), adaptada para verse y funcionar como
-SMM:WE 3.5.1, con su propio servidor online.
+SMM:WE 3.6.0, con su propio servidor online.
 
 > Esto es un *fangame* hecho por fans y para fans: no está respaldado por Nintendo. Todas las imágenes,
 > músicas y recursos de Mario son propiedad de Nintendo. El proyecto es gratuito y siempre lo será.
@@ -12,7 +12,7 @@ SMM:WE 3.5.1, con su propio servidor online.
 - **Editor de niveles** con los cuatro estilos (SMB, SMB3, SMW y NSMBU) y los temas del juego, incluida
   la fusión del champiñón con la flor de fuego.
 - **Guardabot** para guardar, jugar y editar tus niveles en el navegador, e **importar** archivos `.swe`
-  (también los de SMM:WE 3.5.1).
+  (también los de SMM:WE 3.5.1 y 3.6.0).
 - **Niveles Mundiales** online:
   - Prometedores, Populares, Novedades y búsqueda con filtros (estilo, tema, dificultad, tiempo,
     historial, reacción, idioma y prometedores).

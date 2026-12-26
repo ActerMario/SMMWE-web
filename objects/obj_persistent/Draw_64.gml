@@ -28,17 +28,31 @@ else if (es_glitch() && instance_exists(obj_levelmanager) && obj_levelmanager.ed
     shader_set(sh_glitch)
     shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_t"), glitch_t)
     shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_f"), glitch_f)
-    shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_px"), texture_get_texel_width(_tex), texture_get_texel_height(_tex))
+    shader_set_uniform_f(shader_get_uniform(sh_glitch, "u_px"), texture_get_texel_width(_tex) * global.pantalla_k / 2, texture_get_texel_height(_tex) * global.pantalla_k / 2)
 }
 // Con la ventana muy pequeña, al reducir sin suavizado se saltaban filas y columnas de píxeles y los
 // gráficos se veían deformados: en ese caso se reduce con interpolación
 var _suave = (window_get_width() > 0 && window_get_width() < global.gw * 1.5)
 if (_suave) gpu_set_texfilter(true)
-draw_surface_stretched(application_surface, 0, port_y, (global.gw * (filter + 1)), (global.gh * (filter + 1)))
+var _gs = filter + 1, _vz = camera_get_view_width(view_get_camera(0)) / global.gw   // (con el zoom, vdx va al doble)
+if (!vista_sala() || _vz <= 0) _vz = 1
+var _ex = global.vdx / _vz, _ey = global.vdy / _vz
+if (global.pant_dx > 0 || global.pant_dy > 0) draw_clear(c_black)   // franjas donde no se puede ver más (menús, niveles de una pantalla)
+// (la interfaz mide píxeles enteros: se ajusta a ella para que la imagen no se salga ni se estire)
+var _gx = _gs, _gy = _gs
+if (global.pant_dx > 0) _gx = display_get_gui_width() / (global.gw + 2 * global.pant_dx)
+if (global.pant_dy > 0) _gy = display_get_gui_height() / (global.gh + 2 * global.pant_dy)
+draw_surface_stretched(application_surface, (global.pant_dx - _ex) * _gx, port_y + (global.pant_dy - _ey) * _gy, (global.gw + 2 * _ex) * _gx, (global.gh + 2 * _ey) * _gy)
 if (_suave) gpu_set_texfilter(false)
 shader_reset()
 gpu_set_blendenable(1)
-if (done < 1)
+if (global.zona_negro == 2)   // cambiando de zona por una tubería: en negro hasta que se abre
+{
+    draw_set_color(c_black)
+    draw_rectangle(0, 0, 5000, 5000, false)
+    draw_set_color(c_white)
+}
+else if (done < 1)
 {
     done += (1/30)
     if (mode == 0)
@@ -49,6 +63,17 @@ if (done < 1)
     draw_rectangle(0, 0, 5000, 5000, false)
     draw_set_alpha(1)
     draw_set_color(c_white)
+}
+if (global.sf_carga > 0)
+{
+    // Desafío de Mario Sin Fin: esperando la partida de la nube
+    if (done >= 1)
+    {
+        var _gk = pantalla_gk()
+        draw_set_color(c_black); draw_rectangle(0, 0, 5000, 5000, false); draw_set_color(c_white)
+        draw_sprite_ext(spr_load_image, 2, display_get_gui_width() - 27 * _gk, display_get_gui_height() - 24 * _gk, _gk, _gk, -current_time * 0.48, c_white, 1)
+    }
+    if (current_time - global.sf_carga > 10000) sinfin_nube_fallo()
 }
 if global.showfps && room != rm_logo && room != rm_intro && room != rm_credito
 {
@@ -71,7 +96,7 @@ if (array_length(admin_msgs) > 0)
     if (_edad > 8000) { array_delete(admin_msgs, 0, 1); admin_msg_t = 0 }
     else
     {
-        var _gw = display_get_gui_width(), _k = _gw / 384, _m = admin_msgs[0]
+        var _gw = display_get_gui_width(), _k = pantalla_gk(), _m = admin_msgs[0]
         var _al = min(1, _edad / 200, (8000 - _edad) / 400)
         var _y = 6 * _k * min(1, _edad / 200)
         draw_set_font(global.font_google)

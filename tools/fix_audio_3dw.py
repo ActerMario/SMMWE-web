@@ -21,9 +21,10 @@ nuevo, n = re.subn(r'\(this\.' + campo + r'\)', '(__s3dwJ(this.' + campo + '))',
 if n < 3:
     print('audio 3dw: esperaba 3 llamadas y hay', n)
     sys.exit(1)
-ayuda = ('function __s3dwJ(j){if(typeof global==="undefined"||global.gmle3dw_activo!==true)return j;'
-         'var m=window.__s3dwM||(window.__s3dwM={});if(m[j]===undefined){var k=-1;'
-         'try{var nm=audio_get_name(j);if(typeof nm==="string")k=asset_get_index("s3dw_"+nm);}catch(e){}'
+ayuda = ('function __s3dwJ(j){if(typeof global==="undefined")return j;'
+         'var q=global.gmle3dw_activo===true?"s3dw_":(global.gmlapariencia==3&&global.gmlestilo_3dw==2)?"snw_":"";if(!q)return j;'
+         'var M=window.__s3dwM||(window.__s3dwM={});var m=M[q]||(M[q]={});if(m[j]===undefined){var k=-1;'
+         'try{var nm=audio_get_name(j);if(typeof nm==="string")k=asset_get_index(q+nm);}catch(e){}'
          'm[j]=(k>=0)?k:j;}return m[j];}')
 s = s[:ini] + ayuda + nuevo + s[fin:]
 open(p, 'w', encoding='utf-8').write(s)

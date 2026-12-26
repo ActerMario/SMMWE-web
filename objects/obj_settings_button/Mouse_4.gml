@@ -1,6 +1,13 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
  if (instance_exists(obj_cursor) && obj_cursor.active_menu == 0 and !instance_exists(obj_settings_panel) and !instance_exists(obj_nm_reportar))
 {
+    if (global.apk_red && image_index >= 1 && image_index <= 3)   // web de la APK: lo abre la app nativa
+    {
+        if (image_index == 1 && !online_logged_in()) exit
+        var _ds = ["", "sesion", "ajustes", "salir"]
+        apk_red_salir(_ds[image_index])
+        exit
+    }
     if (image_index == 2)
     {
         snd3dw_stop(snd_niveles_mundiales)

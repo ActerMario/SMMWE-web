@@ -1,6 +1,6 @@
 if (can_anim == 1)
     anim += 0.3
-draw_sprite(spr_gb_cover1, 0, (camera_get_view_x(view_get_camera(0)) + 34), camera_get_view_y(view_get_camera(0)))
+draw_sprite(spr_gb_cover1, 0, (camera_get_view_x(view_get_camera(0)) + 34), (camera_get_view_y(view_get_camera(0)) + 0))
 draw_sprite(spr_gb_cover2, 0, (camera_get_view_x(view_get_camera(0)) + 34), (camera_get_view_y(view_get_camera(0)) + 206))
 draw_sprite(gb_head, anim, (camera_get_view_x(view_get_camera(0)) + 94), camera_get_view_y(view_get_camera(0)))
 draw_set_font(global.font_google)

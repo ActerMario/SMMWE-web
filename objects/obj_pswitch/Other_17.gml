@@ -1,3 +1,4 @@
+if (boton_pulsar()) exit   // N e infinitos
 if (global.apariencia == 3)
 {
     with (instance_create(x, y, obj_smoke))

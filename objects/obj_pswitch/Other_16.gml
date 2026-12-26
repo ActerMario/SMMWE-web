@@ -1,3 +1,4 @@
+if (boton_pulsar()) exit   // N e infinitos
 if (press == 0)
 {
     if (global.apariencia == 3)

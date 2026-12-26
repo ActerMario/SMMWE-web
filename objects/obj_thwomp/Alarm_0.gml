@@ -13,7 +13,7 @@ if (ready == 2 && rojo == 1)
 }
 else if (ready == 2)
 {
-    switch direct_t
+    switch ((direct_t == 0) ? dir_act : direct_t)   // (de aire con todas las direcciones: por donde fue)
     {
         case 1:
             vspeed = -1

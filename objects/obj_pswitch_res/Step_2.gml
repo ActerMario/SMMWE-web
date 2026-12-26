@@ -21,3 +21,8 @@ if ((place_meeting(x, (y - 16), obj_ground) || place_meeting(x, (y - 16), obj_pa
     inup = 1
 else
     inup = 0
+if (obj_levelmanager.editor == 1 && elem != 0)
+{
+    sprite_index = boton_sprite()
+    image_index = boton_fotograma(elem, false)
+}

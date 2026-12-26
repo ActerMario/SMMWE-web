@@ -23,6 +23,17 @@ if (pos_cal == 1 && object_index == obj_star_res && obj_levelmanager.editor == 1
     instance_destroy()
     exit
 }
+// Torbellino soltado encima de un Thwomp (de cualquier color): Thwomp de aire
+if (pos_cal == 1 && object_index == obj_torbellino_res && obj_levelmanager.editor == 1 && (other.object_index == obj_thwomp_res || other.object_index == obj_thwomp_rojo_res || other.object_index == obj_thwomp_hielo_res || other.object_index == obj_thwomp_morado_res))
+{
+    with (other.id)
+        thwomp_res_aire()
+    instance_destroy()
+    exit
+}
+// Elemento recién puesto encima de un enemigo que lo admite
+if (pos_cal == 1 && obj_levelmanager.editor == 1 && elem_meter(other.id))
+    exit
 // Podoboo (fuego) / bloque de hielo soltado encima de un Thwomp: Thwomp rojo / Thwomp de hielo
 // (fuego + hielo: Thwomp morado, que hace las dos cosas)
 if (pos_cal == 1 && (object_index == obj_podoboo_res || object_index == obj_ice_res) && obj_levelmanager.editor == 1 && (other.object_index == obj_thwomp_res || other.object_index == obj_thwomp_rojo_res || other.object_index == obj_thwomp_hielo_res || other.object_index == obj_thwomp_morado_res))

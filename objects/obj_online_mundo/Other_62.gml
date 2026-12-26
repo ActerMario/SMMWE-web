@@ -152,7 +152,8 @@ if (_id == req_clasif)
     cargando = false
     var r = online_parse_response()
     if (r.ok)
-        clasif = r.entries
+        // (un servidor de los de antes no tiene la de Kaizo y manda la de Prometedores)
+        clasif = (clasif_tab == 2 && !variable_struct_exists(r, "type")) ? [] : r.entries
     else
         mensaje = online_error_text(r.error)
     reintentar_t = current_time + 3000
@@ -165,6 +166,15 @@ if (_id == req_lista)
     var r = online_parse_response()
     if (r.ok)
     {
+        // Kaizo con un servidor de los de antes (no sabe ordenar por eso y manda los recientes): solo los marcados
+        if (pestana == 8)
+        {
+            var _solo = []
+            for (var _k = 0; _k < array_length(r.levels); _k++)
+                if (variable_struct_exists(r.levels[_k], "kaizo") && r.levels[_k].kaizo == 1) array_push(_solo, r.levels[_k])
+            if (array_length(_solo) == 0) r.pages = 1
+            r.levels = _solo
+        }
         // Ficha del creador: al bajar se van añadiendo páginas
         if (lista_anadir)
             for (var _k = 0; _k < array_length(r.levels); _k++) array_push(niveles, r.levels[_k])

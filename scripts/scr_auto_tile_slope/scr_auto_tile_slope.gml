@@ -64,7 +64,9 @@ function rampa_techo_en(_cx, _cy, _obj, _arriba) {
 
 // ¿Es suelo puesto con la herramienta de rampas el de la casilla (_px, _py)?
 function rampa_marcada(_px, _py) {
-	var _i = instance_position(_px + 8, _py + 8, obj_ground)
+	var _i = noone
+	if (global.suelo_rejilla >= 0) _i = suelo_rejilla_en(_px, _py)
+	else _i = instance_position(_px + 8, _py + 8, obj_ground)
 	if (_i == noone) return false
 	return (variable_instance_exists(_i, "rampa") && _i.rampa == 1)
 }
@@ -132,6 +134,8 @@ function rampa_reajustar() {
 	else if (sprite_get_number(sprite_index) >= RAMPA_FRAMES && image_index >= rampa_base(sprite_index))
 		image_index = scr_auto_tile_en(x, y, object_index)
 	rampa_calc_ov(image_index)
+	// Debajo de una rampa: los niveles guardados antes traen la pieza con el rincón de hierba (ver scr_auto_tile_en)
+	if (_f < 0 && rampa_ov1 >= 0) image_index = scr_auto_tile_en(x, y, object_index)
 	rampa_dec_ajustar(image_index)
 }
 
@@ -213,6 +217,11 @@ function rampa_pie() {
 	return 0
 }
 
+// ¿Está apoyado en una rampa? (las rampas no son obj_solidtop: para lo que espera a tocar el suelo)
+function rampa_debajo() {
+	return rampa_pie() > 0
+}
+
 // Pega la instancia (Mario, enemigos, objetos) a la rampa por el centro de los pies.
 // Devuelve true si está sobre una rampa.
 function rampa_pegar() {
@@ -225,7 +234,11 @@ function rampa_pegar() {
 	// Bajando una cuesta (o entrando en ella desde el llano) se sigue pegado aunque se vaya rápido
 	var _bajar = 2
 	if (en_rampa || vspeed == 0) _bajar = 8
-	var _s = rampa_superficie(x, bbox_bottom - 14, bbox_bottom + _bajar)
+	// (los objetos con el origen en una esquina, como el champiñón, por el centro de su cuerpo: con la
+	// x se apoyaban por el lado izquierdo y se hundían en la rampa)
+	var _px = x, _pc = (bbox_left + bbox_right) / 2
+	if (abs(_pc - x) > 3) _px = _pc
+	var _s = rampa_superficie(_px, bbox_bottom - 14, bbox_bottom + _bajar)
 	if (_s >= 0 && bbox_bottom >= _s - 1 - _bajar && bbox_bottom <= _s + 13)
 	{
 		y += (_s - 1) - bbox_bottom

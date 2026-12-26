@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":60.122268,
   "exportDir":"",
   "name":"snd_editor_underground",
   "parent":{

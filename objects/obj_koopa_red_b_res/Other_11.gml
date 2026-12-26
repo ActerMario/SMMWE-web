@@ -7,6 +7,7 @@ global.koopa = 0
 with (instance_create(x, y, obj_koopa_b_res))
 {
     wings = other.wings
+    elem = other.elem
     paracaidas = other.paracaidas
 }
 if instance_exists(obj_card_item)

@@ -43,10 +43,8 @@ switch global.apariencia
                 alarm[0] = 25
             }
         }
-        if (global.apariencia == 2)
-            alarm[2] = 2
-        else
-            instance_destroy()
+        visible = false
+        alarm[2] = 2
         break
 }
 

@@ -1,8 +1,14 @@
 var vx = camera_get_view_x(view_get_camera(0)), vy = camera_get_view_y(view_get_camera(0))
+if (orienta)
+{
+    zona_orienta_dibujar(vx, vy)
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    exit
+}
 var oscuro = make_colour_rgb(89, 15, 16)
 // Fondo oscurecido y ventana blanca con cabecera amarilla
 draw_set_alpha(0.5); draw_set_color(c_black)
-draw_rectangle(vx, vy, vx + 384, vy + 216, false)
+draw_rectangle(vx - global.vdx, vy - global.vdy, vx + 384 + global.vdx, vy + 216 + global.vdy, false)
 draw_set_alpha(1)
 draw_set_color(c_white);                       draw_rectangle(vx + 54, vy + 52, vx + 329, vy + 163, false)
 draw_set_color(make_colour_rgb(249, 195, 0)); draw_rectangle(vx + 54, vy + 52, vx + 329, vy + 61, false)

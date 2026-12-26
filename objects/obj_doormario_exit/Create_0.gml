@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 image_speed = 0
 image_index = 0
 holding = 0

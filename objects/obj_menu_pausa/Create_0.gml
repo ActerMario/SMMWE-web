@@ -63,7 +63,7 @@ snd3dw_stop(snd_NSMBU_desllizarse_walljump);
 snd3dw_stop(snd_NSMBU_helice_planear)
 snd3dw_stop(snd_NSMBU_squirrel_plan)
 snd3dw_stop(snd_NSMBU_vine_up)
-snd3dw_play(snd_pausa, 0, false)
+snd3dw_play(scr_snd_pausa(), 0, false)
 
 // Pausa de Niveles Mundiales (como en 3.5.1): arriba los votos ¡Genial! / ¡Así No!, los botones más
 // abajo y el botón "!" para reportar el nivel junto a la llave de ajustes
@@ -80,7 +80,7 @@ if (global.postnivel == 0)
     {
         type = 1
 		text = scr_language(150)
-        bloqueado = (global.dsm == 1)   // en el Desafío no se puede volver a empezar (como en 3.5.1)
+        bloqueado = (global.dsm == 1 && !global.aniv_activo)   // en el Desafío no se puede volver a empezar (como en 3.5.1)
         sprite_index = spr_bt_parent
     }
     with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 133 + _bdy), obj_pausa_button))
@@ -107,6 +107,14 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 352), (camera_get
     y = (camera_get_view_y(view_get_camera(0)) + 183)
     depth = -17
 }
+pausa_cx = camera_get_view_x(view_get_camera(0))
+pausa_cy = camera_get_view_y(view_get_camera(0))
+pausa_colocar = function()
+{
+    vista_anclar(obj_pausa_button, 0.5, 0)
+    vista_anclar(obj_settings_button, 1, 1)
+}
+pausa_colocar()
 // Desafío de Mario Sin Fin: botón Skip! (lo maneja el Step de esta pausa)
 skip_hover = 0
 if instance_exists(obj_persistent)

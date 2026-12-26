@@ -1,8 +1,15 @@
 mj_ctx_otro()
+if (elem_pisar(other)) exit   // elemental de roca: rebota y le quita uno
 // Thwomp de hielo: no hace daño, se le puede tocar por cualquier lado
 if (variable_instance_exists(id, "hielo") && hielo == 1)
 {
     thwomp_hielo_mario(other)
+    exit
+}
+// Encima de un Thwomp: hace daño (salvo con salto giratorio o Yoshi, que rebota)
+if ((object_index == obj_thwomp || object_is_ancestor(object_index, obj_thwomp)) && other.vspeed >= 0 && other.bbox_bottom < ((bbox_top - vspeed) + 5))
+{
+    thwomp_mario_encima(other)
     exit
 }
 if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
@@ -103,6 +110,7 @@ if (stomp != -1 && other.invincible != -1 && (!instance_exists(obj_slider)))
                     {
                         with (instance_create((x - 8), (y - 8), obj_key_appear))
                             vspeed = -4
+                        key = 0   // una sola llave aunque le den dos veces en el mismo paso
                     }
                     if (global.apariencia == 3)
                         scr_NSMBU_spinstomp(other, id, 1)

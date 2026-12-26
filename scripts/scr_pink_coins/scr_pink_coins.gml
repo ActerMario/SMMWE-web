@@ -117,8 +117,19 @@ function scr_pink_lista()
 {
 	global.pink_lista = []
 	with (obj_pink_coin)
-		array_push(global.pink_lista, [xstart, ystart])
+		array_push(global.pink_lista, [xstart, ystart, false])
 	array_sort(global.pink_lista, function(a, b) { return (a[0] != b[0]) ? (a[0] - b[0]) : (a[1] - b[1]); })
+}
+
+// Marca una moneda como cogida o no. Se apunta aquí porque las que están lejos se desactivan
+function scr_pink_marca(_x, _y, _si)
+{
+	if (!variable_global_exists("pink_lista")) return;
+	for (var i = 0; i < array_length(global.pink_lista); i++)
+	{
+		var _p = global.pink_lista[i]
+		if (_p[0] == _x && _p[1] == _y) _p[@ 2] = _si
+	}
 }
 
 // HUD de monedas rojas como en 3.5.1: "[. . .]" con la moneda en el hueco de cada una que ya has cogido
@@ -138,10 +149,8 @@ function scr_pink_hud(_x, _y, _e)
 	var _h = sprite_get_height(_s)
 	for (var i = 0; i < _n; i++)
 	{
-		var _p = global.pink_lista[i], _cogida = true
-		with (obj_pink_coin)
-			if (xstart == _p[0] && ystart == _p[1] && !cogida) _cogida = false
-		if (!_cogida)
+		var _p = global.pink_lista[i]
+		if (!_p[2])
 			continue
 		var _x0 = (120 - 12 * (_n - 1 - i)) * _k + ((_k > 1) ? 3 : 0)
 		draw_sprite_part_ext(_s, _n, _x0, 0, 12 * _k, _h, _x + _x0 * _e, _y, _e, _e, c_white, 1)

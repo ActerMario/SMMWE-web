@@ -2,7 +2,7 @@ if (sprite_index == spr_panel_autoavance_anim)
 {
     image_speed = 0
     image_index = 4
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 72), (camera_get_view_y(view_get_camera(0)) + 61), obj_button_autoavance))
+    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 72), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 61), obj_button_autoavance))
     {
         if (global.autoavance == 0)
         {
@@ -10,7 +10,7 @@ if (sprite_index == spr_panel_autoavance_anim)
             c_button = 16777215
         }
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 72), (camera_get_view_y(view_get_camera(0)) + 84), obj_button_autoavance))
+    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 72), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 84), obj_button_autoavance))
     {
         sprite = spr_btn_autoscroll_slow
 		text = scr_language(40)
@@ -21,7 +21,7 @@ if (sprite_index == spr_panel_autoavance_anim)
             c_button = 16777215
         }
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 72), (camera_get_view_y(view_get_camera(0)) + 107), obj_button_autoavance))
+    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 72), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 107), obj_button_autoavance))
     {
         sprite = spr_btn_autoscroll_medium
 		text = scr_language(41)
@@ -32,7 +32,7 @@ if (sprite_index == spr_panel_autoavance_anim)
             c_button = 16777215
         }
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 72), (camera_get_view_y(view_get_camera(0)) + 130), obj_button_autoavance))
+    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 72), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 130), obj_button_autoavance))
     {
         sprite = spr_btn_autoscroll_fast
 		text = scr_language(42)
@@ -43,7 +43,7 @@ if (sprite_index == spr_panel_autoavance_anim)
             c_button = 16777215
         }
     }
-    instance_create((camera_get_view_x(view_get_camera(0)) + 103), (camera_get_view_y(view_get_camera(0)) + 158), obj_button_ok)
+    instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 103), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 158), obj_button_ok)
 }
 
 

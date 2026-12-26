@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 imdead = instance_create(x, (y + 8), obj_enemy_dead)
 imdead.girar = 1
 imdead.sprite_index = spr_cheepcheep2_deads

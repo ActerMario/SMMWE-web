@@ -6,6 +6,7 @@ with (instance_create(x, y, obj_smoke))
 global.cheepcheep = 0
 with (instance_create(x, y, obj_cheepcheep_res))
     wings = other.wings
+    elem = other.elem
 if instance_exists(obj_card_item)
 {
     with (obj_card_item)

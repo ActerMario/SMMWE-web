@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 with (obj_levelmanager)
     temp_ready = 0
 sprite_index = scr_NSMBU_climb_pole()

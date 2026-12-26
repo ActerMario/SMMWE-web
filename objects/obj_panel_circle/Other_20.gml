@@ -6,11 +6,11 @@ obj_header.page = 10
 posicion = 10
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 181), (camera_get_view_y(view_get_camera(0)) + 58), obj_card_circle))
 {
-    obj = obj_key_res
-    image_index = 146
+    obj = (global.keyflip == 1) ? obj_keyflip_res : obj_key_res
+    image_index = (global.keyflip == 1) ? 249 : 146
     mask_index = spr_circle_mask_1
     value = 0
-    other.image_selected = 146
+    other.image_selected = image_index
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 217), (camera_get_view_y(view_get_camera(0)) + 72), obj_card_circle))
 {
@@ -56,7 +56,7 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 217), (camera_get_view_y(view_get_camera(0)) + 142), obj_card_circle))
 {
     obj = obj_pswitch_res
-    image_index = 117
+    image_index = variable_global_exists("boton_elem") ? boton_carta(global.boton_elem) : 117
     mask_index = spr_circle_mask_4
     value = 3
 }

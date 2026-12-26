@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":89.7998,
+  "duration":87.998594,
   "exportDir":"",
   "name":"snd_music_airship",
   "parent":{

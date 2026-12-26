@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.367021,
+  "duration":2.843741,
   "exportDir":"",
   "name":"snd_skewer4",
   "parent":{

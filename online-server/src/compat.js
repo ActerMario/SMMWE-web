@@ -149,9 +149,11 @@ export async function compatRoute(request, url, path, env, h) {
 		return {
 			name: l.name, likes: String(l.likes | 0), comments: "0", dislikes: String(l.boos | 0),
 			intentos: String(l.plays | 0), muertes: "0", victorias: String(l.clears | 0),
-			apariencia: String(Math.min(l.style | 0, 3)),   // 4 = 3D World, que 3.5.1 no tiene: va como NSMBU entorno: String(temaAApi(l.theme)),
+			apariencia: String(Math.min(l.style | 0, 3)),   // 4 = 3D World, que 3.5.1 no tiene: va como NSMBU
+			entorno: String(temaAApi(l.theme)),
 			etiquetas: `${l.tag1 >= 0 ? tagName(l.tag1) : "---"},${l.tag2 >= 0 ? tagName(l.tag2) : "---"}`,
 			featured: l.promising ? "1" : "0",
+			kaizo: l.kaizo ? "1" : "0",
 			user_data: { completed: clear ? "yes" : "no", liked: vote === 1 ? "0" : vote === -1 ? "1" : "3" },
 			record: { record: "no" },
 			date: fecha(l.created_at), author: l.author,
@@ -160,7 +162,7 @@ export async function compatRoute(request, url, path, env, h) {
 			id: l.code,
 		};
 	};
-	const COLS = h.LEVEL_COLUMNS + ", l.clears";
+	const COLS = h.LEVEL_COLUMNS;
 
 	// --- Desafío Super Mario: récords por dificultad (showdata) y guardar récord (setrecord) ---
 	const DIFS = ["easy", "normal", "hard", "expert"];
@@ -191,6 +193,8 @@ export async function compatRoute(request, url, path, env, h) {
 	if (path === "/stages/detailed_search") {
 		const where = [], args = [];
 		let order = "l.created_at DESC";
+		if (form.kaizo === "kaizo") where.push("l.kaizo = 1");
+		else if (form.kaizo === "notkaizo") where.push("l.kaizo = 0");
 		if (form.featured === "promising") where.push("l.promising = 1");
 		else if (form.featured === "notpromising") where.push("l.promising = 0");
 		else if (form.featured === "popular") order = "(l.likes - l.boos) DESC, l.created_at DESC";
@@ -268,7 +272,7 @@ export async function compatRoute(request, url, path, env, h) {
 	}
 
 	// --- Acciones sobre un nivel: stage/<id>[/...] ---
-	m = path.match(/^\/stage\/([^/]+)(\/stats\/(likes|dislikes|intentos|victorias|muertes)|\/delete|\/switch\/promising)?$/);
+	m = path.match(/^\/stage\/([^/]+)(\/stats\/(likes|dislikes|intentos|victorias|muertes)|\/delete|\/switch\/(?:promising|kaizo))?$/);
 	if (!m) return err("404", "Ruta no encontrada.");
 	const code = decodeURIComponent(m[1]).toUpperCase();
 	const l = await env.DB.prepare(`SELECT ${COLS}, l.user_id FROM levels l JOIN users u ON u.id = l.user_id WHERE l.code = ?`).bind(code).first();
@@ -304,11 +308,12 @@ export async function compatRoute(request, url, path, env, h) {
 		await env.DB.prepare("DELETE FROM levels WHERE code = ?").bind(code).run();
 		return out({ success: "Successfully deleted level", type: "delete", id: code });
 	}
-	if (m[2] === "/switch/promising") {
+	if (m[2] === "/switch/promising" || m[2] === "/switch/kaizo") {
+		const col = m[2] === "/switch/kaizo" ? "kaizo" : "promising";
 		if (!user.is_admin) return err("005", "Acceso no autorizado.");
 		if (bloq("admin_prometedores")) return NO();
-		await env.DB.prepare("UPDATE levels SET promising = 1 - promising WHERE code = ?").bind(code).run();
-		return ok("Successfully switched promising");
+		await env.DB.prepare(`UPDATE levels SET ${col} = 1 - ${col} WHERE code = ?`).bind(code).run();
+		return ok(`Successfully switched ${col}`);
 	}
 	return err("404", "Ruta no encontrada.");
 }

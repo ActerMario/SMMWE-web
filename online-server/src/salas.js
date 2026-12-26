@@ -39,7 +39,7 @@ export class Salas {
 		const par = new WebSocketPair();
 		const ws = par[1];
 		ws.accept();
-		const yo = { id: this.sigId++, nombre: "Jugador", pj: 0, cuenta: false, sala: null, ws };
+		const yo = { id: this.sigId++, nombre: "Jugador", pj: 0, ropa: "", cuenta: false, sala: null, ws };
 		this.socks.set(ws, yo);
 		ws.addEventListener("message", (e) => {
 			let m;
@@ -81,7 +81,7 @@ export class Salas {
 			modo: sala.modo,
 			host: sala.host,
 			estado: sala.estado,
-			jugadores: sala.jugadores.map((j, slot) => j ? { slot, id: j.id, nombre: j.nombre, pj: j.pj } : null),
+			jugadores: sala.jugadores.map((j, slot) => j ? { slot, id: j.id, nombre: j.nombre, pj: j.pj, ropa: j.ropa } : null),
 		};
 	}
 
@@ -207,6 +207,8 @@ export class Salas {
 			case "yo":
 				if (!yo.cuenta) yo.nombre = limpiar(m.nombre, MAX_NOMBRE) || "Jugador";
 				yo.pj = Math.max(0, Math.min(3, Number(m.pj) | 0));
+				// Ropa del creador: números separados por comas (vacía = la de siempre)
+				yo.ropa = /^[-\d,]{1,120}$/.test(String(m.ropa ?? "")) ? String(m.ropa) : "";
 				this.comprobarCuenta(yo, m.token);
 				if (sala) this.avisarSala(sala);
 				return;

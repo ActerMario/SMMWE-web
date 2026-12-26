@@ -78,6 +78,7 @@ function nivel(r) {
 		boos: int(r.dislikes),
 		clears: int(r.victorias),
 		promising: String(r.featured) === "1" ? 1 : 0,
+		kaizo: String(r.kaizo) === "1" ? 1 : 0,
 		created_at: fechaUnix(r.date),
 		author: String(r.author ?? ""),
 		vote: liked === "0" ? 1 : liked === "1" ? -1 : 0,
@@ -179,9 +180,11 @@ export async function puenteRoute(request, url, path, base) {
 		return ok({ token: crearSesion(o.id, o.auth_code), username: String(o.alias ?? o.username ?? alias) }, path === "/api/register" ? 201 : 200);
 	}
 	if (path === "/api/logout" || path === "/api/me/character" || path === "/api/me/ping") return ok({ ok: true });
-	if (path === "/api/rankings") return ok({ entries: [] });
+	if (path === "/api/endless/runs") return ok({ runs: [] });
+	if (path === "/api/endless/run") return ok({ ok: true });
+	if (path === "/api/rankings") return ok({ type: url.searchParams.get("type") ?? "", entries: [] });
 	// Ficha del creador: el servidor 3.5.1 no tiene estos datos
-	if (path === "/api/me/outfit") return ok({ ok: false });
+	if (path === "/api/me/outfit") return method === "GET" ? { status: 404, body: { error: "ruta_no_encontrada" } } : ok({ ok: false });
 	// Amigos y chat no existen en los servidores del 3.5.1
 	if (path === "/api/notifications") return ok({ items: [], unseen: 0, chat_unread: 0 });
 	if (path === "/api/friends") return ok({ friends: [], incoming: [], outgoing: [] });
@@ -198,6 +201,7 @@ export async function puenteRoute(request, url, path, base) {
 		const f = {};
 		const sort = q.get("sort");
 		if (sort === "promising") f.featured = "promising";
+		else if (sort === "kaizo") f.kaizo = "kaizo";
 		else if (sort === "popular") Object.assign(f, { featured: "notpromising", sort: "popular", last: "7d", filter: "likesTD" });
 		else if (sort === "oldest") f.sort = "antiguos";
 		if (q.get("played") === "1" || q.get("reaction") === "1") f.liked = ses ? ses.id : "1";
@@ -213,6 +217,8 @@ export async function puenteRoute(request, url, path, base) {
 		if (dif >= 1 && dif <= 4) f.dificultad = dif - 1;
 		if (q.get("cleared") === "1") f.historial = "0";
 		if (q.get("cleared") === "0") f.historial = "1";
+		if (q.get("kaizo") === "1") f.kaizo = "kaizo";
+		if (q.get("kaizo") === "0") f.kaizo = "notkaizo";
 		if (q.get("promising") === "1") f.featured = "promising";
 		if (q.get("promising") === "0") f.featured = "notpromising";
 		const tags = String(q.get("tags") ?? "").split(",").map((t) => int(t, -1)).filter((t) => t >= 0 && t < 14);

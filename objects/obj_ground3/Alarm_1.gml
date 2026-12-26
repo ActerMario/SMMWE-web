@@ -1,2 +1,2 @@
-size_y = (28 - (y / 16))
+if (global.zona == 0) size_y = (28 - (y / 16))
 

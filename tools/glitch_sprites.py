@@ -29,7 +29,7 @@ UI_PREF = set('letter letters'.split())
 
 
 def prefijo(s):
-    s = re.sub(r'^s3dw_', '', s)
+    s = re.sub(r'^(s3dw|snw)_', '', s)
     s = re.sub(r'^spr_(SMB3?_|SMB2_|NSMBU_)?', '', s)
     return s.split('_')[0]
 
@@ -38,7 +38,7 @@ def lista():
     sk = set(re.findall(r'"([^"]+)"', open(os.path.join(proj, 'scripts/scr_skin_lista/scr_skin_lista.gml'), encoding='utf8').read()))
     out = []
     for s in sorted(os.listdir(SPR)):
-        base = re.sub(r'^s3dw_', '', s)
+        base = re.sub(r'^(s3dw|snw)_', '', s)
         if s in sk or base in sk or OTROS.search(s) or UI.search(s) or PJ.search(s) or prefijo(s) in UI_PREF:
             continue
         if not os.path.exists(os.path.join(SPR, s, s + '.yy')):
@@ -183,13 +183,13 @@ def registrar(nombres):
 
 
 def escribir_lista(nombres):
-    bases = [s for s in nombres if not s.startswith('s3dw_')]
+    bases = [s for s in nombres if not s.startswith(('s3dw_', 'snw_'))]
     d = os.path.join(proj, 'scripts', 'scr_glitch_lista')
     os.makedirs(d, exist_ok=True)
     cuerpo = ',\n'.join('\t\t"%s"' % s for s in bases)
     open(os.path.join(d, 'scr_glitch_lista.gml'), 'w', encoding='utf8').write(
         '// Generado por tools/glitch_sprites.py: sprites con versión glitch (sgl_<nombre>; con 3D World,\n'
-        '// sgl_s3dw_<nombre> si existe)\nfunction glitch_lista() {\n\treturn [\n' + cuerpo + '\n\t]\n}\n')
+        '// sgl_s3dw_<nombre> si existe, y con Newer, sgl_snw_<nombre>)\nfunction glitch_lista() {\n\treturn [\n' + cuerpo + '\n\t]\n}\n')
     yy = os.path.join(d, 'scr_glitch_lista.yy')
     if not os.path.exists(yy):
         m = open(os.path.join(proj, 'scripts/scr_skin_lista/scr_skin_lista.yy'), encoding='utf8').read()

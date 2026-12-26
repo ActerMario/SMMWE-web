@@ -54,6 +54,17 @@ if (can_anim == 1)
             case 15:
                 riel_ventana_botones()
                 break
+            case 16:
+                pincho_ventana_botones()
+                break
+            case 17:
+                boton_ventana_botones()
+                break
+            case 18:
+                thwomp_ventana_botones()
+                break
+            case 19:   // solo el recordatorio de los elementales
+                break
             default:
                 event_user(0)
         }

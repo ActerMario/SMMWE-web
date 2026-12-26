@@ -18,7 +18,8 @@ snd3dw_stop(bgm_smwclear_castle)
 snd3dw_stop(scr_snd_skid())
 snd3dw_stop(snd_pmeter)
 snd3dw_stop(snd_boomboom_ruleta)
-if (global.dsm == 1)
+if (global.aniv_activo) room_goto(rm_aniversario)   // las vidas y el nivel ya están guardados
+else if (global.dsm == 1)
 {
     // Desafío de Mario Sin Fin: salir termina la partida (se guarda el récord en el mapa)
     if (global.sf_resultado != "skip")

@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 switch global.apariencia
 {
     case 0:

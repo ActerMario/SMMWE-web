@@ -1,12 +1,12 @@
 if (drag == 1)
 {
-    if ((place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_sounds) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id)))) || place_meeting(x, y, obj_arrow_lock))
+    if ((place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_sounds) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id)))) || place_meeting(x, y, obj_arrow_lock) || collision_rectangle(x + 2, y + 2, x + 13, y + 13, obj_groundparent, 0, 1) || collision_rectangle(x + 2, y + 2, x + 13, y + 13, obj_ground, 0, 1) || collision_rectangle(x + 2, y + 2, x + 13, y + 13, obj_slopes, 0, 1) || pegado_tapado(x, y))
         drop_lock = 1
     else
         drop_lock = 0
     depth = -19
-    x_draw = (mouse_x + xx)
-    y_draw = (mouse_y + yy)
+    x_draw = (raton_x() + xx)
+    y_draw = (raton_y() + yy)
     x = (mouse_x + xx)
     y = (mouse_y + yy)
     move_snap(16, 16)
@@ -72,6 +72,7 @@ else
     expand3 = 1
     x_start = x
     y_start = y
+    pegado_poner(id)   // sobre un enemigo, un objeto o el jugador se queda pegado
     global.editor_lock = 0
     global.resource_block = 0
 }

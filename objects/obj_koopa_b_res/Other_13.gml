@@ -9,6 +9,7 @@ with (instance_create(x, y, obj_enemy_dead))
 with (instance_create((x + 16), (y + 16), obj_koopa_res))
 {
     wings = other.wings
+    elem = other.elem
     paracaidas = other.paracaidas
     key = other.key
 }

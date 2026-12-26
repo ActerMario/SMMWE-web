@@ -1,5 +1,6 @@
-x = (camera_get_view_x(view_get_camera(0)) + x_pos)
-y = (camera_get_view_y(view_get_camera(0)) - obj_cursor.anim_top)
+x_ver = x_pos - global.vdx + 2 * global.vdx * (x_pos - 38) / 286
+x = (camera_get_view_x(view_get_camera(0)) + x_ver)
+y = (camera_get_view_y(view_get_camera(0)) - obj_cursor.anim_top - global.vdy)
 if (instance_exists(obj_card_block_sounds) && obj_card_block_sounds.modo_sonidos == 1)
 {
     sprite_card = spr_cards_sounds

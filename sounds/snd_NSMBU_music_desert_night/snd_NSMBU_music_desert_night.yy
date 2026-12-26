@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":52.363628,
   "exportDir":"",
   "name":"snd_NSMBU_music_desert_night",
   "parent":{

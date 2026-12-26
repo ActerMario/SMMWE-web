@@ -1,4 +1,5 @@
 function scr_play_to_edit() {
+	zona_suelos(false)
 	with (obj_base)
 	    instance_destroy()
 	with (obj_base_vuela)
@@ -160,6 +161,9 @@ function scr_play_to_edit() {
 	        instance_activate_object(obj_key_res)
 	    }
 	}
+	with (obj_keyflip)
+	    instance_destroy()
+	instance_activate_object(obj_keyflip_res)
 	if instance_exists(obj_galoomba)
 	{
 	    with (obj_galoomba)

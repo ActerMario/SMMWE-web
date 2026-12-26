@@ -63,6 +63,8 @@ function scr_init_globals() {
 	global.hongo_e = 0
 	global.bowser = 0
 	global.n64_music = 0
+	global.smm2_mus = 0
+	global.smm2_pide = 0
 	global.boss_music = 0
 	global.bowser_obj = 0
 	global.bonus_music = 0
@@ -127,6 +129,7 @@ function scr_init_globals() {
 	global.base_prev = 0
 	global.base_hud = 0
 	global.llave_base = 0
+	global.keyflip = 0
     global.carrieditem = noone
 	global.checkpoint = -4
 	global.checkpoint_x = 0
@@ -150,7 +153,7 @@ function scr_init_globals() {
 	global.starcoin = -1
 	global.onoffblock = 0
 	global.onoffblock2 = 0   // interruptor verde/rosa
-	global.estilo_3dw = 0    // 1 = Super Mario 3D World (con apariencia 3), scr_estilo_3dw
+	global.estilo_3dw = 0    // 1 = Super Mario 3D World, 2 = Newer (con apariencia 3), scr_estilo_3dw y scr_newer
 	global.pipetype = 0
 	global.cooldown = 0
 	global.minutos = 0

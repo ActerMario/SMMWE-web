@@ -1,3 +1,4 @@
+if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
 if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
 {
     if (global.cursor == 2 && global.editor_activity == 1)

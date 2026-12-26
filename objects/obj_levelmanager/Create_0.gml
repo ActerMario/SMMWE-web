@@ -1,3 +1,7 @@
+fondo_dibujando = false   // (ver Draw_72)
+cam_adel = 0; cam_base = x; cam_mira = x; cam_normal = x; cam_desv = 0; cam_mezcla = 0; cam_listo = 0; cam_par = 0; cam_corr = 0; cam_salto = 0; cam_paso = 0; cam_ver = 0; cam_des = x; cam_seg = x; cam_fin = x   // cámara invertida (scr_suave)
+fino_x = x   // cámara sin redondear, solo para dibujar (scr_suave)
+fino_y = y
 spd = 0
 tile = 0
 fallw = 0

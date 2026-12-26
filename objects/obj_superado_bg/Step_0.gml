@@ -8,7 +8,7 @@ else if (fase == 2 && t >= 26) { fase = 3; t = 0 }
 if (fase != 3)
     exit
 // Desafío de Mario Sin Fin: de vuelta al mapa (Mario avanza un punto)
-if (global.dsm == 1)
+if (global.dsm == 1 && !global.aniv_activo)
 {
     global.sf_resultado = "superado"
     global.online_return = 0
@@ -22,6 +22,13 @@ if (global.dsm == 1)
 if (!botones)
 {
     botones = true
+    // Super Anniversary World: Salir y Continuar (al siguiente nivel, o al final si era el último)
+    if (global.aniv_activo)
+    {
+        with (instance_create_depth(x, y, depth - 1, obj_aniv_boton)) { posx = 187; tipo = 2; image_index = 1; text = scr_language(161) }
+        with (instance_create_depth(x, y, depth - 1, obj_aniv_boton)) { posx = 280; tipo = (global.aniv_nivel >= 6) ? 4 : 3; image_index = 1; text = scr_language(152) }
+        exit
+    }
     with (instance_create_depth(x, y, depth - 1, obj_button_superado))
     {
         type = 0

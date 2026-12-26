@@ -8,7 +8,7 @@ if (global.mp_red && global.mp_cuenta >= 0)
 	{
 		var _txt = (_t < MP_CUENTA) ? string(3 - (_t div 60)) : tr("¡ADELANTE!", "GO!", "VAI!", "VIA!", "出发！")
 		var _fase = (_t < MP_CUENTA) ? (_t mod 60) : (_t - MP_CUENTA)
-		var _s = (_gw / 384) * ((_t < MP_CUENTA) ? 4 : 3) * (1 + max(0, 6 - _fase) * 0.08)
+		var _s = (pantalla_gk()) * ((_t < MP_CUENTA) ? 4 : 3) * (1 + max(0, 6 - _fase) * 0.08)
 		draw_set_font(global.font_google)
 		draw_set_halign(fa_center); draw_set_valign(fa_middle)
 		draw_set_colour(c_black)
@@ -19,7 +19,7 @@ if (global.mp_red && global.mp_cuenta >= 0)
 		// Competitivo: aviso arriba mientras dura la cuenta atrás
 		if (!is_undefined(global.mp_sala) && global.mp_sala.modo == "comp" && _t < MP_CUENTA)
 		{
-			var _k = _gw / 384, _av = tr("¡Gana quien llegue primero a la meta!", "First to the goal wins!", "Ganha quem chegar primeiro à meta!", "Vince chi arriva prima al traguardo!", "先到终点者获胜！")
+			var _k = pantalla_gk(), _av = tr("¡Gana quien llegue primero a la meta!", "First to the goal wins!", "Ganha quem chegar primeiro à meta!", "Vince chi arriva prima al traguardo!", "先到终点者获胜！")
 			draw_set_alpha(0.8); draw_set_colour(make_colour_rgb(40, 48, 60))
 			draw_roundrect_ext(_gw / 2 - 120 * _k, 6 * _k, _gw / 2 + 120 * _k, 26 * _k, 8 * _k, 8 * _k, false)
 			draw_set_alpha(1); draw_set_colour(c_white)
@@ -33,7 +33,7 @@ if (global.mp_red && global.mp_cuenta >= 0)
 // su color, su cara y una flechita hacia donde están
 if (global.mp_red && !instance_exists(obj_mariostart))
 {
-	var _k = _gw / 384, _c0 = view_get_camera(0)
+	var _k = pantalla_gk(), _c0 = view_get_camera(0)
 	var _vx = vista_dib_x, _vy = vista_dib_y, _vw = camera_get_view_width(_c0), _vh = camera_get_view_height(_c0)
 	var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
 	with (obj_mario)
@@ -42,7 +42,7 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 		var _px = x, _py = (bbox_top + bbox_bottom) / 2
 		if (_px >= _vx && _px <= _vx + _vw && _py >= _vy && _py <= _vy + _vh) continue
 		var _ix = clamp(_px, _vx + 18, _vx + _vw - 18), _iy = clamp(_py, _vy + 18, _vy + _vh - 18)
-		var _gx = round((_ix - _vx) * _k), _gy = round((_iy - _vy) * _k)
+		var _gx = round((_ix - _vx + global.pant_dx) * _k), _gy = round((_iy - _vy + global.pant_dy) * _k)
 		var _dir = point_direction(_ix, _iy, _px, _py)
 		var _pj = clamp(global.mj_jug[mj_j].pj, 0, 3), _col = _cols[_pj]
 		// Flechita del color del personaje, por fuera del círculo
@@ -66,7 +66,7 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 // Chat (en red): los últimos mensajes abajo a la izquierda; cada uno se va a los 10 segundos
 if (global.mp_red && array_length(global.mp_chat) > 0)
 {
-	var _k = _gw / 384, _ahora = get_timer() / 1000, _ly = _gh - 8 * _k
+	var _k = pantalla_gk(), _ahora = get_timer() / 1000, _ly = _gh - 8 * _k
 	var _ccol = [make_colour_rgb(255, 90, 90), make_colour_rgb(80, 220, 90), make_colour_rgb(110, 160, 255), make_colour_rgb(255, 130, 200)]
 	draw_set_font(global.font_google)
 	draw_set_halign(fa_left); draw_set_valign(fa_bottom)

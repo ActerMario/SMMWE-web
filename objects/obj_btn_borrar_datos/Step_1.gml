@@ -9,6 +9,10 @@ var dentro = function(_x, _y, _x1, _y1, _w, _h) { return (_x >= _x1 && _y >= _y1
 // Solo en la pantalla principal de Ajustes, junto a VSYNC (en Configurar los Controles VSYNC no está)
 en_ajustes = instance_exists(obj_settings_panel) && instance_exists(obj_vsync)
 var en_titulo = (instance_exists(obj_btn_invitado) || instance_exists(obj_btn_iniciar)) && !instance_exists(obj_settings_panel)
+if (!variable_instance_exists(id, "abx_base")) { abx_base = abx; aby_base = aby }
+aby = aby_base + aj_fila(aby_base)
+abx = abx_base - floor(global.vdx)   // en Ajustes, los botones de la izquierda van pegados a su lado
+if (room == rm_intro) { bx = 16 - global.vdx; by = 185 + global.vdy }
 visible = en_titulo || en_ajustes || confirmando
 if (!visible)
     exit

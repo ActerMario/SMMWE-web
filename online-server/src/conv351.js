@@ -23,7 +23,20 @@ function num(v, d) {
 	if (typeof v === "boolean") return v ? 1 : 0;
 	const n = Number(v);
 	return Number.isFinite(n) ? n : d;
+}
+// Elementales de los enemigos: en la web van juntos en "elem" (fuego + hielo*10 + roca*100 + aire*100000 +
+// energía*1000000); la 3.6.0 los guarda por separado. En los botones y los pinchos "elem" es otra cosa
+function elementales(e) {
+	const v = num(e.elem, 0);
+	if (!v) return {};
+	if (/^obj_(pswitch|spikeblock)_res$/.test(txt(e.object, ""))) return { elem: v };
+	const p = (d, m) => Math.floor(v / d) % m;
+	return { elem: v, fire: p(1, 10), ice: p(10, 10), rock: p(100, 1000), air: p(100000, 10), energy: p(1000000, 10) };
 }
+
+// Sonidos de Super Mario Maker 2 que solo tiene la web (scr_sfx): el juego de escritorio no los conoce
+const SOLO_WEB = /^obj_(carcajadas|buu|lanzaconfeti|casi|derrumbe|drama|tambor|rayo|gloria|maldad|publico|cantante|fiesta|guitarra|remix|mareo|tranquila|terror|latido|silencio)_snd_res$/;
+
 function txt(v, d) {
 	return v === undefined || v === null ? d : String(v);
 }
@@ -65,11 +78,12 @@ function area(main) {
 		S1: [s1],
 		S2: lista(main, "SUELO").map((e) => ({ yy: num(e.y_pos, 0), i: num(e.index, 0), xx: num(e.x_pos, 0) })),
 		S3: lista(main, "DECORACION").map((e) => ({ spr: txt(e.sprite, ""), yy: num(e.y_pos, 0), i: num(e.index, 0), ID: txt(e.object, ""), xx: num(e.x_pos, 0) })),
-		S4: lista(main, "NIVEL").map((e) => ({
+		S4: lista(main, "NIVEL").filter((e) => !SOLO_WEB.test(txt(e.object, ""))).map((e) => ({
 			ID: txt(e.object, ""), xx: num(e.x_pos, 0), yy: num(e.y_pos, 0),
 			sprout: num(e.sprout, 0), progress: num(e.progresivo, 0), wings: num(e.wings, 0),
 			rot: num(e.rotacion, 0), dir: num(e.direct_t, 0), parachute: num(e.paracaidas, 0),
 			key: num(e.key, 0), inup: num(e.inup, 0), w_mode: num(e.modo_water, 0), scl: num(e.s_scaley, 1),
+			...elementales(e),
 		})),
 		S5: lista(main, "TUBERIAS").map((e) => ({
 			xx: num(e.x_pos, 0), yy: num(e.y_pos, 0), sz: num(e.size, 0), rot: num(e.rotacion, 0),

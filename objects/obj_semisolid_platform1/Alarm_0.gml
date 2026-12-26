@@ -7,8 +7,8 @@ if (drag == 1)
     else
         drop_lock = 0
     depth = -19
-    x_draw = (mouse_x + xx)
-    y_draw = (mouse_y + yy)
+    x_draw = (raton_x() + xx)
+    y_draw = (raton_y() + yy)
     x = (mouse_x + xx)
     y = (mouse_y + yy)
     move_snap(16, 16)

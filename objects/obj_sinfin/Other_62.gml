@@ -7,7 +7,7 @@ if (_id == req_record)
 {
     req_record = -1
     r = online_parse_response()
-    if (r.ok) record = r.best
+    if (r.ok) { record = max(r.best, sinfin_record(global.sf_estrellas)) }
 }
 else if (_id == req_fin)
 {
@@ -41,12 +41,22 @@ else if (_id == req_datos)
     r = online_parse_response()
     if (!r.ok || !variable_struct_exists(r, "data") || !is_string(r.data) || string_length(r.data) < 41)
     {
+        // El nivel que se dejó a medias ya no está: toca otro
+        if (is_struct(global.sf_ultimo) && (r.ok || r.error == "nivel_no_encontrado"))
+        {
+            global.sf_ultimo = undefined
+            pedir_siguiente()
+            exit
+        }
         cargando = false
         listo = true
         mensaje = online_error_text(r.ok ? "nivel_invalido" : r.error)
         exit
     }
+    carpeta_niveles()
     online_write_level(global.directorio + ONLINE_TMP_LEVEL, r.data)
+    var _s = siguiente
+    global.sf_ultimo = { code: _s.code, name: _s.name, author: _s.author, likes: variable_struct_exists(_s, "likes") ? _s.likes : 0, plays: _s.plays, tag1: _s.tag1, tag2: _s.tag2, style: _s.style, theme: variable_struct_exists(_s, "theme") ? _s.theme : -1 }
     guardar_partida()
-    espera_jugar = 30
+    espera_jugar = 60
 }

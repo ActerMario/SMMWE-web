@@ -1,4 +1,5 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
+if (rueda_moviendo()) exit
 if (obj_levelmanager.editor == 1 && disabled == 0)
 {
     with (obj_card_item)
@@ -28,74 +29,18 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
         if (value == 11)
             other.id_card_11 = id
     }
-    if (obj != id_card_0.obj && obj != id_card_1.obj && obj != id_card_2.obj && obj != id_card_3.obj && obj != id_card_4.obj && obj != id_card_5.obj && obj != id_card_6.obj && obj != id_card_7.obj && obj != id_card_8.obj && obj != id_card_9.obj && obj != id_card_10.obj && obj != id_card_11.obj)
+    // Como en la 3.6.0: si ya está en la barra no da error, se pasa al final
+    var _cartas = [id_card_0, id_card_1, id_card_2, id_card_3, id_card_4, id_card_5, id_card_6, id_card_7, id_card_8, id_card_9, id_card_10, id_card_11]
+    var _desde = 0
+    for (var i = 0; i < 12; i++) if (_cartas[i].obj == obj) _desde = i
     {
         global.selected_card = -1
-        with (id_card_0)
+        for (var i = _desde; i < 11; i++)
         {
-            obj = other.id_card_1.obj
-            obj_draw = other.id_card_1.obj_draw
-            bg_color = other.id_card_1.bg_color
-        }
-        with (id_card_1)
-        {
-            obj = other.id_card_2.obj
-            obj_draw = other.id_card_2.obj_draw
-            bg_color = other.id_card_2.bg_color
-        }
-        with (id_card_2)
-        {
-            obj = other.id_card_3.obj
-            obj_draw = other.id_card_3.obj_draw
-            bg_color = other.id_card_3.bg_color
-        }
-        with (id_card_3)
-        {
-            obj = other.id_card_4.obj
-            obj_draw = other.id_card_4.obj_draw
-            bg_color = other.id_card_4.bg_color
-        }
-        with (id_card_4)
-        {
-            obj = other.id_card_5.obj
-            obj_draw = other.id_card_5.obj_draw
-            bg_color = other.id_card_5.bg_color
-        }
-        with (id_card_5)
-        {
-            obj = other.id_card_6.obj
-            obj_draw = other.id_card_6.obj_draw
-            bg_color = other.id_card_6.bg_color
-        }
-        with (id_card_6)
-        {
-            obj = other.id_card_7.obj
-            obj_draw = other.id_card_7.obj_draw
-            bg_color = other.id_card_7.bg_color
-        }
-        with (id_card_7)
-        {
-            obj = other.id_card_8.obj
-            obj_draw = other.id_card_8.obj_draw
-            bg_color = other.id_card_8.bg_color
-        }
-        with (id_card_8)
-        {
-            obj = other.id_card_9.obj
-            obj_draw = other.id_card_9.obj_draw
-            bg_color = other.id_card_9.bg_color
-        }
-        with (id_card_9)
-        {
-            obj = other.id_card_10.obj
-            obj_draw = other.id_card_10.obj_draw
-            bg_color = other.id_card_10.bg_color
-        }
-        with (id_card_10)
-        {
-            obj = other.id_card_11.obj
-            obj_draw = other.id_card_11.obj_draw
-            bg_color = other.id_card_11.bg_color
+            var _a = _cartas[i], _b = _cartas[i + 1]
+            _a.obj = _b.obj
+            _a.obj_draw = _b.obj_draw
+            _a.bg_color = _b.bg_color
         }
         with (obj_card_item)
             active = 0
@@ -140,8 +85,6 @@ if (obj_levelmanager.editor == 1 && disabled == 0)
         with (obj_panel_expand)
             instance_destroy()
     }
-    else
-        snd3dw_play(snd_wrong, 0, false)
 }
 else
     snd3dw_play(snd_wrong, 0, false)

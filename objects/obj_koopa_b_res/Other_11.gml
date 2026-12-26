@@ -7,6 +7,7 @@ global.koopa = 1
 with (instance_create(x, y, obj_koopa_red_b_res))
 {
     wings = other.wings
+    elem = other.elem
     paracaidas = other.paracaidas
     key = other.key
 }

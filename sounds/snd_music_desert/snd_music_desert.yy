@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":119.977959,
   "exportDir":"",
   "name":"snd_music_desert",
   "parent":{

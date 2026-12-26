@@ -1,4 +1,5 @@
 if (espera > 0) { espera--; exit }
+if (orienta) { zona_orienta_paso(); exit }
 var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
 var mx = mouse_x - cx, my = mouse_y - cy
 hover = -2

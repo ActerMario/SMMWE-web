@@ -5,7 +5,8 @@ settings = scr_language(19)
 controls = scr_language(20)
 language = scr_language(21)
 character = scr_language(22)
-sonidos = scr_language(23)
+sonidos = tr("Volumen general", "General volume", "Volume geral", "Volume generale", "主音量")
+musica = tr("Música", "Music", "Música", "Musica", "音乐")
 if (obj_persistent.modo_android == 0) && (global.keymod == 0)
 {
     ventana = scr_language(24)
@@ -92,7 +93,8 @@ switch global.w_scale
         break
 }
 
-instance_create((camera_get_view_x(view_get_camera(0)) + 232), (camera_get_view_y(view_get_camera(0)) + 150), obj_st_slider)
+instance_create((camera_get_view_x(view_get_camera(0)) + 232), (camera_get_view_y(view_get_camera(0)) + 138), obj_st_slider)
+aj_crear(aj_vx() + 232, aj_vy() + 167, obj_aj_musica)
 instance_create((camera_get_view_x(view_get_camera(0)) + 8), (camera_get_view_y(view_get_camera(0)) + 51), obj_settings_custom)
 instance_create((camera_get_view_x(view_get_camera(0)) + 8), (camera_get_view_y(view_get_camera(0)) + 101), obj_button_settings_idioma)
 if (obj_persistent.modo_android == 0)
@@ -102,6 +104,7 @@ else
 instance_create((camera_get_view_x(view_get_camera(0)) + 8), (camera_get_view_y(view_get_camera(0)) + 191), obj_selecting_fps)
 instance_create((camera_get_view_x(view_get_camera(0)) + 39), (camera_get_view_y(view_get_camera(0)) + 191), obj_button_creditos)
 instance_create_depth((camera_get_view_x(view_get_camera(0)) + 102), (camera_get_view_y(view_get_camera(0)) + 191),-19, obj_vsync)
+aj_abajo_crear()   // sombras y guardado automático (scr_ajustes2)
 // Botón "Borrar datos" al lado de VSYNC
 if (!instance_exists(obj_btn_borrar_datos))
     instance_create_depth(0, 0, -10000, obj_btn_borrar_datos)
@@ -137,31 +140,31 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 347), (camera_get
 }
 if (obj_persistent.modo_android == 0)
 {
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 101), obj_window_select))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 92), obj_window_select))
     {
         value = 0
         image_draw = 0
         active = other.act1
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 260), (camera_get_view_y(view_get_camera(0)) + 101), obj_window_select))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 260), (camera_get_view_y(view_get_camera(0)) + 92), obj_window_select))
     {
         value = 1
         image_draw = 1
         active = other.act2
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 289), (camera_get_view_y(view_get_camera(0)) + 101), obj_window_select))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 289), (camera_get_view_y(view_get_camera(0)) + 92), obj_window_select))
     {
         value = 2
         image_draw = 2
         active = other.act3
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 318), (camera_get_view_y(view_get_camera(0)) + 101), obj_window_select))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 318), (camera_get_view_y(view_get_camera(0)) + 92), obj_window_select))
     {
         value = 3
         image_draw = 3
         active = other.act4
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 347), (camera_get_view_y(view_get_camera(0)) + 101), obj_window_select))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 347), (camera_get_view_y(view_get_camera(0)) + 92), obj_window_select))
     {
         value = 4
         image_draw = 4
@@ -169,7 +172,7 @@ if (obj_persistent.modo_android == 0)
     }
 }
 else
-    instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 101), obj_button_settings_controls)
+    instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 92), obj_button_settings_controls)
 instance_create((camera_get_view_x(view_get_camera(0)) + 263), (camera_get_view_y(view_get_camera(0)) + 186), obj_button_settings_close)
 if (!instance_exists(obj_aj_flecha))
     instance_create_depth(camera_get_view_x(view_get_camera(0)) + 353, camera_get_view_y(view_get_camera(0)) + 5, depth - 1, obj_aj_flecha)

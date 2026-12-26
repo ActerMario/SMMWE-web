@@ -43,25 +43,44 @@ text[12] = "Contra jefes"
 text[13] = "En solitario"
 text[14] = "Link"
 text[15] = "---"
-if file_exists((global.directorio + global.levelguardabot))
+// Nivel dañado (3.6.0): la ficha se abre igual, con el sello gris y el aviso, y solo deja exportar, borrar o cerrar
+nivel_mal = true
+mundos = file_exists(global.directorio + global.levelguardabot) ? LoadJSONFromFile(global.directorio + global.levelguardabot) : 0
+_map = -1
+if (mundos != 0 && ds_map_exists(mundos, "MAIN"))
 {
-    mundos = LoadJSONFromFile((global.directorio + global.levelguardabot))
-    if (mundos == 0 || mundos == 0)
-    {
-        scr_toast(1, scr_language(103))
-        global.levelguardabot = ""
-        global.apariencia = 2
-        global.estilo_3dw = 0
-        global.condiciones = 0
-        global.condiciones_type = 0
-        global.condiciones_object = 0
-        global.condiciones_count = 0
-        instance_destroy()
-        exit
-    }
     _wrapper = ds_map_find_value(mundos, "MAIN")
-    _list = ds_map_find_value(_wrapper, "AJUSTES")
-    _map = ds_list_find_value(_list, 0)
+    if (ds_map_exists(_wrapper, "AJUSTES"))
+    {
+        _list = ds_map_find_value(_wrapper, "AJUSTES")
+        if (ds_list_size(_list) > 0)
+        {
+            _map = ds_list_find_value(_list, 0)
+            nivel_mal = !(ds_map_exists(_map, "apariencia") && ds_map_exists(_map, "entorno"))
+        }
+    }
+}
+if (nivel_mal)
+{
+    global.apariencia = 2
+    global.estilo_3dw = 0
+    global.condiciones = 0
+    global.condiciones_type = 0
+    global.condiciones_object = 0
+    global.condiciones_count = 0
+    global.etiqueta1_temp = 15
+    global.etiqueta2_temp = 15
+    index_stamp = 16
+    user = "---"
+    fecha = "---"
+    hora = "---"
+    global.user_gb = user
+    global.desc = scr_language(103)
+    instance_destroy(obj_bt_gb_play)
+    instance_destroy(obj_bt_gb_edit)
+}
+else
+{
     global.apariencia = ds_map_find_value(_map, "apariencia")
     global.estilo_3dw = estilo_3dw_de(_map)
     global.etiqueta1_temp = ds_map_find_value(_map, "etiqueta1")
@@ -70,7 +89,7 @@ if file_exists((global.directorio + global.levelguardabot))
     if (global.etiqueta1_temp == -1)
     {
         global.etiqueta1_temp = 15
-        index_stamp = global.etiqueta2_temp
+        index_stamp = (global.etiqueta2_temp == -1) ? 15 : global.etiqueta2_temp
     }
     if (global.etiqueta2_temp == -1)
         global.etiqueta2_temp = 15
@@ -143,7 +162,7 @@ if file_exists((global.directorio + global.levelguardabot))
 }
 
 // Como en SMM:WE 3.5.1: Editar, Jugar, Publicar y Exportar uno debajo de otro
-instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 126), -7, obj_bt_gb_publicar)
+if (!nivel_mal) instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 126), -7, obj_bt_gb_publicar)
 with (instance_create_depth((camera_get_view_x(view_get_camera(0)) + 184), (camera_get_view_y(view_get_camera(0)) + 147), -7, obj_bt_gb_publicar))
     modo = 1
 // Tamaño del nivel ("1/3000 KB")

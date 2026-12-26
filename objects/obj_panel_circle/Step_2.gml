@@ -1,3 +1,31 @@
+// Cambio de página: el circulito viene al medio y crece (scr_rueda)
+with (obj_panel_expand)
+{
+    if (value - 1 != ra)
+    {
+        rde = ra
+        ra = value - 1
+        rdir = (ra > rde) ? 1 : -1
+        rt = 0
+    }
+    else if (rt < 1)
+    {
+        rt = min(1, rt + 1 / 24)
+        if (rt >= 1)
+        {
+            // la carta que ha quedado debajo del ratón
+            with (obj_card_circle)
+            {
+                if (active == 0 && disabled == 0 && position_meeting(mouse_x, mouse_y, id))
+                {
+                    event_user(0)
+                    active = 1
+                    obj_panel_circle.image_selected = image_index
+                }
+            }
+        }
+    }
+}
 if (can_anim == 1)
 {
     if (anim < 1)

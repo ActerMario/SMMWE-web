@@ -1,12 +1,16 @@
 function scr_edit_to_play() {
+	pegado_empezar()   // (scr_pegados)
+	paredes_lista()   // (scr_suave) las paredes que paran la cámara
 	var plant;
 	if instance_exists(obj_ground)
 	{
+	    suelo_rejilla_abrir()   // (las piezas no se borran ni se mueven aquí)
 	    with (obj_ground)
 	    {
 	        visible = false
 	        event_user(3)
 	    }
+	    suelo_rejilla_cerrar()
 	}
 	if instance_exists(obj_slopes)
 	{
@@ -206,6 +210,7 @@ function scr_edit_to_play() {
 	    visible = false
 	    event_user(3)
 	}
+	artilugios_jugar()
 	if instance_exists(obj_torpedolauncher_res)
 	{
 	    with (obj_torpedolauncher_res)
@@ -238,7 +243,9 @@ function scr_edit_to_play() {
 	        event_user(3)
 	    }
 	}
-	if (global.apariencia == 0)
+	if (global.zona == 1)
+	    zona_suelos(true)   // la zona secundaria no tiene meta
+	else if (global.apariencia == 0)
 	{
 	    if instance_exists(obj_ground3)
 	    {
@@ -300,10 +307,11 @@ function scr_edit_to_play() {
 	}
 	if instance_exists(obj_tuberia_res)
 	{
+	    global.caminos_t = -1   // (el mapa de bloques de los caminos, con todo el nivel activo)
 	    with (obj_tuberia_res)
 	    {
 	        visible = false
-	        if (warp < 2)
+	        if (warp < 2 || warp == 3)
 	        {
 	            with (instance_create(x, y, obj_tuberia))
 	            {
@@ -327,6 +335,7 @@ function scr_edit_to_play() {
 	                w_xscale = other.t_xscale
 	                w_yscale = other.t_yscale
 	                enemigo = other.enemigo
+	                zona_id = other.zona_id
 	                switch other.t_direct_t
 	                {
 	                    case 0:
@@ -347,6 +356,7 @@ function scr_edit_to_play() {
 	                        break
 	                }
 
+	                tubo_camino_poner(other.id)
 	                switch other.direct_t
 	                {
 	                    case 0:
@@ -574,7 +584,8 @@ function scr_edit_to_play() {
 	    with (obj_rocangrejo_res)
 	    {
 	        visible = false
-	        instance_create((x + 8), y, obj_rocangrejo)
+	        with (instance_create((x + 8), y, obj_rocangrejo))
+	            elem_poner(other.elem)
 	    }
 	}
 	if instance_exists(obj_shell_drybones_res)
@@ -940,6 +951,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -953,6 +965,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -966,6 +979,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -979,6 +993,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1005,6 +1020,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1018,6 +1034,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1031,6 +1048,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1044,6 +1062,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            key = other.key
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1234,6 +1253,7 @@ function scr_edit_to_play() {
 	            modo_water = other.modo_water
 	            wings = other.wings
 	            paracaidas = other.paracaidas
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1247,6 +1267,7 @@ function scr_edit_to_play() {
 	            modo_water = other.modo_water
 	            wings = other.wings
 	            paracaidas = other.paracaidas
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1367,6 +1388,7 @@ function scr_edit_to_play() {
 	        {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1429,9 +1451,9 @@ function scr_edit_to_play() {
                 var h = 8
             else
                 h = 0
-            if (global.apariencia < 3)
+            // (en NSMBU también: desde la 3.6.0 el huevo suelto ya no desaparece, sale una seta de 1 vida)
             {
-				if wings = 0{
+				if (wings == 0 || global.apariencia == 3) {
                 with (instance_create((x + h), y, obj_egg))
                 {
                     wings = other.wings
@@ -1461,7 +1483,15 @@ function scr_edit_to_play() {
                     paracaidas = other.paracaidas
                 }
             }
-            else if (global.apariencia != 3)
+            else if (global.apariencia == 3)
+            {
+                with (instance_create(x, y, obj_egg))
+                {
+                    wings = other.wings
+                    paracaidas = other.paracaidas
+                }
+            }
+            else
             {
                 with (instance_create((x + 8), y, obj_egg_red))
                 {
@@ -1481,6 +1511,7 @@ function scr_edit_to_play() {
 	            wings = other.wings
 	            paracaidas = other.paracaidas
 	            inup = other.inup
+	            elem_poner(other.elem)
 	        }
 	    }
 	}
@@ -1531,6 +1562,7 @@ function scr_edit_to_play() {
 	            {
 	                wings = other.wings
 	                paracaidas = other.paracaidas
+	                elem_poner(other.elem)
 	            }
 	        }
 	    }
@@ -1590,6 +1622,7 @@ function scr_edit_to_play() {
 	        instance_create(x, (y - 16), obj_muncher_b)
 	    }
 	}
+	global.thw_aires = []   // Thwomps de aire de esta partida
 	if instance_exists(obj_thwomp_res)
 	{
 	    with (obj_thwomp_res)
@@ -1600,7 +1633,9 @@ function scr_edit_to_play() {
 	            direct_t = other.direct_t
 	            wings = other.wings
 	            paracaidas = other.paracaidas
-	            velocidad = clamp(other.progresivo, 0, 2)
+	            velocidad = clamp(other.progresivo mod 10, 0, 2)
+	            if (other.progresivo >= 10)
+	                thwomp_hacer_aire()
 	            if (other.object_index == obj_thwomp_rojo_res)
 	                thwomp_hacer_rojo()
 	            else if (other.object_index == obj_thwomp_hielo_res)
@@ -2035,6 +2070,7 @@ function scr_edit_to_play() {
 	        with (instance_create(x, y, obj_pswitch)){
 	            inup = other.inup
 				wings = other.wings
+				elem = other.elem
 			}
 	    }
 	}
@@ -2053,6 +2089,11 @@ function scr_edit_to_play() {
 	        visible = false
 	        instance_create(x, y, obj_key)
 	    }
+	}
+	with (obj_keyflip_res)
+	{
+	    visible = false
+	    instance_create(x, y, obj_keyflip)
 	}
 	if instance_exists(obj_nube_res)
 	{
@@ -2355,6 +2396,7 @@ function scr_edit_to_play() {
 	        }
 	    }
 	}
+	pegado_listos()
 	global.instance_deactivate = 1
 
 

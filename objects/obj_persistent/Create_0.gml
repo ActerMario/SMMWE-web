@@ -97,6 +97,8 @@ global.effect_star = 1
 global.idioma = 0
 global.apk_red = false      // web dentro de la APK (WebView) solo para el multijugador en red
 global.apk_red_ir = false
+global.ajustes_abrir = false
+global.rueda_sonidos_sec = 0   // última sección abierta en la rueda de los sonidos   // (app nativa) abrir los Ajustes al volver de la web
 global.apk_red_datos = ""
 global.apk_red_visible = false   // (web) si la web de la APK está a la vista
 global.red_abierta = false   // (APK nativa) si está abierta la web del multijugador en red
@@ -110,7 +112,17 @@ global.sf_activo = 0       // hay una partida en marcha
 global.sf_estrellas = 0    // dificultad 0-3
 global.sf_superados = 0    // niveles superados en esta partida
 global.sf_nodo = 0         // punto del camino del mapa
+global.sf_saltados = 0     // niveles saltados con Skip!
+global.sf_temas = [-1, -1, -1, -1, -1, -1]   // tema del nivel superado en cada punto del camino
+global.sf_ultimo = undefined                 // nivel que toca (si se deja a medias, se sigue con el mismo)
+global.pj_user = ""; global.pj_req = -1; global.pj_t = -100000; global.pj_sala = false   // tu personaje, de la cuenta (scr_web)
+global.sf_carga = 0        // esperando la partida de la nube (desde cuándo)
+global.sf_req = -1
+global.sf_envios = {}
 global.sf_jugados = ""     // códigos ya jugados (para no repetir)
+global.vol_musica = 1; pegado_init()
+global.sfx_vol = 1; global.sfx_vuelve = 0.1; global.sfx_tele = 0; global.musica_voces = []; global.camara_invertida = 0; global.camara_offset = 0   // (aj_api_cargar)
+aniv_iniciar()             // Super Anniversary World (scr_aniversario)
 global.sf_resultado = ""   // cómo acabó el último nivel: superado, skip, gameover, salir
 global.difficultyd = -1
 global.difficulty = 0
@@ -144,8 +156,8 @@ else
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V1.7.1"   // versión de la web (la del último release)
-global.descver = "Build ver. 3.5.1 Web " + global.ver + " - 19122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
+global.ver = "V3.0.0"   // versión de la web (la del último release)
+global.descver = "Build ver. 3.6.0 Web " + global.ver + " - 25122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
 admin_msg_t = 0          // cuándo empezó a verse el primero (get_timer, ms)
@@ -158,7 +170,7 @@ global.wdigits_NSMBU_points = font_add_sprite_ext(spr_NSMBU_numbers_points, "012
 global.big_digits = font_add_sprite_ext(spr_numbers_big, "0123456789", 0, 0)
 global.time_digits = font_add_sprite_ext(spr_numbers_time, "0123456789", 0, 0)
 global.time_digits_white = font_add_sprite_ext(spr_numbers_time_white, "0123456789", 0, 0)
-global.numbers_lives = font_add_sprite_ext(spr_numbers_lives, "0123456789", 0, 0)
+global.numbers_lives = font_add_sprite_ext(spr_numbers_lives, "0123456789/", 0, 0)
 directorio_temp = ""
 if IS_WEB
 {
@@ -169,8 +181,7 @@ if IS_WEB
 }
 else if (os_type == os_android)
 {
-    global.directorio_temp = getDire1("SMM_WE")
-    global.directorio = (global.directorio_temp + "/")
+    carpeta_niveles()   // (scr_online)
     global.directorio_temporal = (working_directory + "/temp/")
 }
 else
@@ -198,6 +209,7 @@ for (var _gp = 0; _gp < 5; _gp++)
 }
 math_set_epsilon(0.00001)
 application_surface_draw_enable(false)
+suave_iniciar()   // movimiento fino (scr_suave)
 global.mj_sala = false   // sala de Multijugador local abierta (ver obj_online_mundo)
 mj_init()
 tv_juego_antes = -1   // Android TV: si se está jugando un nivel
@@ -221,10 +233,10 @@ tv_central_salto = false
 #macro TV_MANTENER 500   // ms que hay que mantener atrás (B) o el central en Touch here (saltar)
 tv_pausa_soltar = false
 tv_es_boton = {}   // índice de objeto -> si es un botón (él o un padre tiene evento de ratón propio)
-tv_botones_nombres = ["obj_aj_api", "obj_aj_api_set", "obj_aj_flecha", "obj_aj_fps", "obj_aj_textura", "obj_alert_button", "obj_alert_close", "obj_apariencia", "obj_autoavance", "obj_bg_selection", "obj_bl", "obj_bl2", "obj_bt_close_water", "obj_bt_gb_close", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_import", "obj_btn_iniciar", "obj_btn_invitado", "obj_btn_reload", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_back", "obj_button_close", "obj_button_close_menu", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_notification_aceptar", "obj_button_notification_cancelar", "obj_button_ok", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_close", "obj_button_settings_close2", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_superado", "obj_button_time", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_ccred", "obj_change_view", "obj_condiciones", "obj_condiciones_button", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_continue_btn", "obj_create_account", "obj_creator_jugar_editar", "obj_etiquetas", "obj_expand", "obj_expand_paneles_top", "obj_expand_panels", "obj_expand_panels_left", "obj_gb_button", "obj_iname", "obj_iname_close", "obj_input", "obj_input_desc", "obj_input_rename", "obj_load_btn_c", "obj_logo_game", "obj_lp", "obj_lun", "obj_menu_editor", "obj_menu_editor_ext", "obj_next_before", "obj_night_change", "obj_noti_load_button", "obj_panel_save_load", "obj_panel_time", "obj_pausa_button", "obj_play_screen", "obj_profile", "obj_rename", "obj_rename_button2", "obj_rename_button3", "obj_rename_close", "obj_rename_input", "obj_selecting_fps", "obj_selecting_player", "obj_semisolid_platform1", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_sm4j_jump", "obj_tabs_condiciones", "obj_time", "obj_title_oprime", "obj_vsync", "obj_window_button", "obj_window_mario_button", "obj_window_select", "obj_zoomclose"]
+tv_botones_nombres = ["obj_aj_api", "obj_aj_api_set", "obj_aj_flecha", "obj_aj_fps", "obj_aj_camara", "obj_aj_musica", "obj_aj_offset", "obj_aj_textura", "obj_alert_button", "obj_alert_close", "obj_apariencia", "obj_autoavance", "obj_bg_selection", "obj_bl", "obj_bl2", "obj_bt_close_water", "obj_bt_gb_close", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_import", "obj_aniv_seta", "obj_aniv_boton", "obj_btn_iniciar", "obj_btn_invitado", "obj_btn_reload", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_back", "obj_button_close", "obj_button_close_menu", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_notification_aceptar", "obj_button_notification_cancelar", "obj_button_ok", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_close", "obj_button_settings_close2", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_superado", "obj_button_time", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_zona_boton", "obj_ccred", "obj_change_view", "obj_condiciones", "obj_condiciones_button", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_continue_btn", "obj_create_account", "obj_creator_jugar_editar", "obj_etiquetas", "obj_expand", "obj_expand_paneles_top", "obj_expand_panels", "obj_expand_panels_left", "obj_gb_button", "obj_iname", "obj_iname_close", "obj_input", "obj_input_desc", "obj_input_rename", "obj_load_btn_c", "obj_logo_game", "obj_lp", "obj_lun", "obj_menu_editor", "obj_menu_editor_ext", "obj_next_before", "obj_night_change", "obj_noti_load_button", "obj_panel_save_load", "obj_panel_time", "obj_pausa_button", "obj_play_screen", "obj_profile", "obj_rename", "obj_rename_button2", "obj_rename_button3", "obj_rename_close", "obj_rename_input", "obj_selecting_fps", "obj_selecting_player", "obj_semisolid_platform1", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_sm4j_jump", "obj_tabs_condiciones", "obj_time", "obj_title_oprime", "obj_vsync", "obj_aj_sombras", "obj_aj_autoguardado", "obj_window_button", "obj_window_mario_button", "obj_window_select", "obj_zoomclose"]
 tv_botones_set = {}
 tv_con_hover_set = {}   // objetos con efecto propio de ratón encima (evento Mouse Enter)
-var _tvh = ["obj_aj_api", "obj_aj_api_set", "obj_aj_fps", "obj_aj_textura", "obj_bg1", "obj_bl", "obj_bl2", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_create_account", "obj_creator_jugar_editar", "obj_dog", "obj_erase", "obj_etiquetas", "obj_expand", "obj_gb_button", "obj_logo_game", "obj_mario_editor", "obj_menu_editor", "obj_menu_editor_ext", "obj_night_change", "obj_panel_time", "obj_parent_resource", "obj_parent_sounds", "obj_play_screen", "obj_profile", "obj_rename_button3", "obj_robot", "obj_selecting_fps", "obj_selecting_player", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_tabs_condiciones", "obj_vsync", "obj_window_button", "obj_window_mario_button", "obj_window_select"]
+var _tvh = ["obj_aj_api", "obj_aj_api_set", "obj_aj_fps", "obj_aj_camara", "obj_aj_textura", "obj_bg1", "obj_bl", "obj_bl2", "obj_bt_gb_delete", "obj_bt_gb_edit", "obj_bt_gb_play", "obj_bt_rename", "obj_btn_header_1", "obj_btn_header_2", "obj_btn_header_3", "obj_btn_header_4", "obj_btn_header_parent", "obj_btn_settings_hd", "obj_btn_social", "obj_button_autoavance", "obj_button_creditos", "obj_button_home", "obj_button_meteoritos", "obj_button_parent", "obj_button_save_changes", "obj_button_save_load", "obj_button_sdog", "obj_button_settings_controls", "obj_button_settings_estrella", "obj_button_settings_idioma", "obj_button_settings_sm4j", "obj_button_settings_sombras", "obj_button_sombras", "obj_button_speed_water", "obj_button_trail", "obj_button_wings", "obj_card_autoavance", "obj_card_bg", "obj_card_block_sounds", "obj_card_bout", "obj_card_circle", "obj_card_condiciones", "obj_card_item", "obj_card_logo", "obj_card_rocket", "obj_zona_boton", "obj_configurar_controles", "obj_configurar_controles_reset", "obj_create_account", "obj_creator_jugar_editar", "obj_dog", "obj_erase", "obj_etiquetas", "obj_expand", "obj_gb_button", "obj_logo_game", "obj_mario_editor", "obj_menu_editor", "obj_menu_editor_ext", "obj_night_change", "obj_panel_time", "obj_parent_resource", "obj_parent_sounds", "obj_play_screen", "obj_profile", "obj_rename_button3", "obj_robot", "obj_selecting_fps", "obj_selecting_player", "obj_settings_button", "obj_settings_controls", "obj_settings_custom", "obj_tabs_condiciones", "obj_vsync", "obj_aj_sombras", "obj_aj_autoguardado", "obj_window_button", "obj_window_mario_button", "obj_window_select"]
 for (var _i = 0; _i < array_length(_tvh); _i++) tv_con_hover_set[$ _tvh[_i]] = true
 tv_con_hover = {}
 tv_tiene_hover = function(_obj)
@@ -260,6 +272,13 @@ tv_candidatos = function()
 {
     // [x1, y1, x2, y2, instancia o noone]
     var _v = tv_vista(), _r = []
+    if (instance_exists(obj_rueda_sonidos))
+    {
+        // la rueda de los sonidos tapa todo lo demás
+        var _ru = instance_find(obj_rueda_sonidos, 0), _rz = _ru.zonas(), _rx = _ru.x, _ry = _ru.y
+        for (var _i = 0; _i < array_length(_rz); _i++) array_push(_r, [_rx + _rz[_i][0], _ry + _rz[_i][1], _rx + _rz[_i][2], _ry + _rz[_i][3], noone])
+        return _r
+    }
     with (all)
     {
         if (visible && sprite_index >= 0 && bbox_right - bbox_left > 2 && bbox_right > _v[0] && bbox_left < _v[0] + _v[2] && bbox_bottom > _v[1] && bbox_top < _v[1] + _v[3] && other.tv_boton_ok(object_index))
@@ -272,6 +291,12 @@ tv_candidatos = function()
 tv_zonas_extra = function()
 {
     // zonas dibujadas a mano que se pueden elegir: Course World (o el login encima, que tapa lo de detrás)
+    if (instance_exists(obj_rueda_sonidos))
+    {
+        var _ru = instance_find(obj_rueda_sonidos, 0), _rz = _ru.zonas(), _rx = _ru.x, _ry = _ru.y, _rr = []
+        for (var _i = 0; _i < array_length(_rz); _i++) array_push(_rr, [_rx + _rz[_i][0], _ry + _rz[_i][1], _rx + _rz[_i][2], _ry + _rz[_i][3]])
+        return _rr
+    }
     if (instance_exists(obj_iname_control2)) return obj_iname_control2.tv_zonas
     // con un menú encima (el menú principal, ajustes, ventanas...) lo del Course World de detrás no cuenta
     if (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_ventana) || instance_exists(obj_window_alert)) return []

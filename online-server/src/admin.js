@@ -51,11 +51,12 @@ async function levels(url, env, h) {
 		args.push(`%${q.replace(/[\\%_]/g, (m) => "\\" + m)}%`, q.toUpperCase(), q);
 	}
 	if (filtro === "promising") where.push("l.promising = 1");
+	if (filtro === "kaizo") where.push("l.kaizo = 1");
 	if (filtro === "reported") where.push("l.code IN (SELECT code FROM level_reports)");
 	const w = where.length ? "WHERE " + where.join(" AND ") : "";
 	const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM levels l JOIN users u ON u.id = l.user_id ${w}`).bind(...args).first("n");
 	const { results } = await env.DB.prepare(
-		`SELECT ${h.LEVEL_COLUMNS}, l.clears, length(l.data) AS bytes,
+		`SELECT ${h.LEVEL_COLUMNS}, length(l.data) AS bytes,
 		 (SELECT COUNT(*) FROM level_reports r WHERE r.code = l.code) AS reports
 		 FROM levels l JOIN users u ON u.id = l.user_id ${w} ORDER BY l.created_at DESC LIMIT ? OFFSET ?`
 	).bind(...args, PAGE, page * PAGE).all();
@@ -108,15 +109,15 @@ export async function adminRoute(request, url, path, method, env, h) {
 	if (path === "/api/admin/reports" && method === "GET") { ex("admin_reportes"); return reports(env, h); }
 	if (path === "/api/admin/users" && method === "GET") { ex("admin_usuarios"); return users(url, env, h); }
 
-	let m = path.match(/^\/api\/admin\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/promising)?$/i);
+	let m = path.match(/^\/api\/admin\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/(?:promising|kaizo))?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();
 		if (m[2] && method === "POST") {
 			ex("admin_prometedores");
 			const body = await h.readJson(request);
-			const res = await env.DB.prepare("UPDATE levels SET promising = ? WHERE code = ?").bind(body.value ? 1 : 0, code).run();
+			const res = await env.DB.prepare(`UPDATE levels SET ${m[2].toLowerCase() === "/kaizo" ? "kaizo" : "promising"} = ? WHERE code = ?`).bind(body.value ? 1 : 0, code).run();
 			if (!res.meta.changes) throw new h.HttpError(404, "nivel_no_encontrado");
-			return h.json({ ok: true, promising: body.value ? 1 : 0 });
+			return h.json({ ok: true, value: body.value ? 1 : 0 });
 		}
 		if (!m[2] && method === "DELETE") { ex("admin_borrar"); return deleteLevel(code, env, h); }
 	}

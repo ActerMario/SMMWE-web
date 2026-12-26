@@ -15,7 +15,7 @@ else if (hspeed < 0 && hspeed > (-spd))
     if (hspeed <= (-spd))
         hspeed = (-spd)
 }
-if (fall == 0 && vspeed == 0 && gravity == 0 && instance_exists(obj_mario))
+if (fall == 0 && vspeed == 0 && gravity == 0 && instance_exists(obj_mario) && !rampa_debajo())
 {
     if ((!collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_solidtop, 1, 0)) && (!collision_rectangle(bbox_left, bbox_bottom, bbox_right, (bbox_bottom + 1), obj_physicssolid, 1, 0)))
     {

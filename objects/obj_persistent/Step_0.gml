@@ -1,3 +1,8 @@
+if (global.zona_negro == 2)   // por si no se llegara a salir por ninguna tubería
+{
+    zona_negro_t--
+    if (zona_negro_t <= 0) zona_abrir()
+}
 estilo_3dw_sync()   // sprites de 3D World si toca
 glitch_sync()   // sprites del tema glitch si toca
 if (!global.e3dw_activo) { global.rel_a = 0; global.rel_juego = false }   // sin relieve fuera de 3D World
@@ -19,7 +24,7 @@ if (tv_activo())
     else if (room == rm_title && instance_exists(obj_mario) && instance_exists(obj_title_oprime) && obj_title_oprime.sprite_index != spr_back_button_white)   // ya abierto el menú (Crear / Jugar) es el botón de volver
         _tv_modo = 2
     else if (room == rm_editor && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1
-        && !instance_exists(obj_edit_menu) && !instance_exists(obj_settings_panel) && !instance_exists(obj_panel_expand)
+        && !instance_exists(obj_edit_menu) && !instance_exists(obj_settings_panel) && !instance_exists(obj_panel_expand) && !instance_exists(obj_rueda_sonidos)
         && !instance_exists(obj_panelparent) && !instance_exists(obj_ventana) && !instance_exists(obj_gb_level)
         && !instance_exists(obj_ventana_verificar) && !instance_exists(obj_iname_control2))   // con un menú abierto, de botón en botón
         _tv_modo = 3
@@ -159,6 +164,36 @@ if (global.red_abierta && !IS_WEB && apkRedVisible() == 0)
     // se ha cerrado la web del multijugador en red: vuelve la música del juego nativo
     global.red_abierta = false
     audio_resume_all()
+    apk_red_llegar(apkRedDestino())
+}
+if (global.ajustes_abrir && room == rm_course_world && instance_exists(obj_cursor))
+{
+    global.ajustes_abrir = false
+    instance_create(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), obj_settings_panel)
+}
+if (room == rm_credito) vista_anclar(obj_ccred, 1, -1)
+if (room == rm_guardabot)   // solo el botón amarillo y la barrita van a la esquina; lo demás se queda junto a la máquina
+{
+    vista_anclar(obj_menu_editor_ext, 1, 0)
+    vista_anclar(obj_scrollbar2, 1, 0)
+}
+if (instance_exists(obj_panel_expand))   // rueda de objetos: los botones, pegados arriba, y la X, a la esquina
+{
+    var _ry = camera_get_view_y(view_get_camera(0)) - global.vdy, _rx = camera_get_view_x(view_get_camera(0))
+    with (obj_header) y = _ry + 13
+    with (obj_btn_header_parent) y = _ry + 13
+    with (obj_button_close) { x = _rx + 350 + global.vdx; y = _ry + 17 }
+}
+if (room == rm_aniversario)
+{
+    vista_anclar(obj_menu_editor_ext, 1, -1)
+    vista_anclar(obj_button_back, -1, 1)
+}
+if (room == rm_intro)
+{
+    vista_anclar(obj_btn_social, 1, 1)
+    vista_anclar(obj_version, -1, 1)
+    vista_anclar(obj_settings_button, 1, -1)
 }
 if IS_WEB
 {
@@ -204,6 +239,8 @@ if IS_WEB
     mp_procesar()
     ed_paso()
     web_fit_window()
+    suave_resolucion()
+    vista_recolocar()
     // Si cambia el tamaño de la página (girar el móvil...), se vuelven a colocar los botones táctiles
     if (modo_android == 1 && vk_ancho != window_get_width() && (vk_movimientos == 1 || vk_saltos == 1))
     {
@@ -386,6 +423,7 @@ if (snd3dw_playing(snd_boomboom_ruleta) && !audio_is_paused(snd_boomboom_ruleta)
 if (IS_WEB)
 {
     scr_texturas_aplicar()
+    pj_tex_paso()   // tu personaje importado (pantalla Maker)
     var _te = web_texturas_estado()
     if (_te == "\u0001")
     {
@@ -402,10 +440,11 @@ if (IS_WEB)
     }
 }
 
-// "Sigo conectado": con sesión iniciada, cada 15 s se avisa al servidor de en qué menú estás (el panel
+// "Sigo conectado": con sesión iniciada, cada minuto se avisa al servidor de en qué menú estás (el panel
 // /admin lo muestra) y el servidor devuelve los mensajes de los administradores (Other_62)
-if (online_logged_in() && aj_api_externo() == "" && get_timer() / 1000 - online_ping_t >= 15000)
+if (online_logged_in() && aj_api_externo() == "" && get_timer() / 1000 - online_ping_t >= 60000)
 {
     online_ping_t = get_timer() / 1000
     online_ping_id = online_request("POST", "/api/me/ping", { menu: online_menu() })
 }
+pj_cuenta_paso()   // tu personaje, igual en todos los dispositivos (scr_web)

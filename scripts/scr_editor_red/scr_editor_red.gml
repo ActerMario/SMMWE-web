@@ -68,6 +68,11 @@ function nivel_serializar() {
 	ds_map_add(_map2, "ground3_x", obj_ground3.x)
 	ds_map_add(_map2, "ground3_y", obj_ground3.y)
 	ds_map_add(_map2, "size", room_width)
+	if (zona_es_vertical())
+	{
+		ds_map_add(_map2, "vertical", 1)
+		ds_map_add(_map2, "alto", room_height)
+	}
 	ds_map_add(_map2, "water_level", obj_card_bout.pos_y)
 	ds_map_add(_map2, "water_level_limit", obj_card_bout.pos_y_limit)
 	ds_map_add(_map2, "water_level_speed", global.water_speed)
@@ -130,6 +135,7 @@ function nivel_serializar() {
 	        ds_map_add(_map, "inup", inup)
 	        ds_map_add(_map, "modo_water", modo_water)
 	        ds_map_add(_map, "s_scaley", s_scaley)
+	        if (elem != 0) ds_map_add(_map, "elem", elem)
 	    }
 	}
 	var _root_list4 = ds_list_create()
@@ -162,6 +168,11 @@ function nivel_serializar() {
 	        ds_map_add(_map4, "t_yscale", t_yscale)
 	        if (enemigo != "")
 	            ds_map_add(_map4, "enemigo", enemigo)
+	        if (warp == 3)
+	            ds_map_add(_map4, "zona_id", zona_id)
+	        global.caminos_t = -1   // (el mapa de bloques, al día)
+	        if (warp == 0 && tubo_tiene_camino())
+	            ds_map_add(_map4, "camino", 1)
 	    }
 	}
 	var _root_list5 = ds_list_create()
@@ -226,12 +237,7 @@ function nivel_serializar() {
 	ds_map_add_list(_wrapper, "CANNON", _root_list5)
 	ds_map_add_list(_wrapper, "PLATAFORMAS", _root_list7)
 	ds_map_add_list(_wrapper, "PUERTAS", _root_list8)
-	var _root_list_sub1 = ds_list_create()
-	var sub1 = ds_map_create()
-	ds_map_add_list(sub1, "AJUSTES", _root_list_sub1)
-	var mundo = ds_map_create()
-	ds_map_add_map(mundo, "MAIN", _wrapper)
-	ds_map_add_map(mundo, "SUB1", sub1)
+	var mundo = zona_mundo(_wrapper)   // las dos zonas (scr_zonas)
 	var _string = json_encode(mundo)
 	_string = string_replace_all(_string, ".000000", "")
 	var _string_code = base64_encode(_string)
@@ -267,8 +273,8 @@ function ed_datos(_t) {
 	{
 		case "S": return [_t, _n, x, y, image_index, rampa]
 		case "D": return [_t, _n, x, y, sprite_get_name(sprite_index), image_index]
-		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley]
-		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo]
+		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley, elem]
+		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo, zona_id]
 		case "C": return [_t, _n, x, y, direct, d, u, l, r]
 		case "P": return [_t, _n, x, y, sprite_get_name(sprite_index), color, depth, size_x, size_y, direct_t, wings]
 		case "U": return [_t, _n, x, y, door_x, door_y]
@@ -332,12 +338,14 @@ function ed_crear(_a) {
 			case "N":
 				sprout = _a[4]; progresivo = _a[5]; wings = _a[6]; rotacion = _a[7]; direct_t = _a[8]
 				paracaidas = _a[9]; key = _a[10]; inup = _a[11]; modo_water = _a[12]; s_scaley = _a[13]
+				elem = (array_length(_a) > 14) ? _a[14] : 0
 				break
 			case "T":
 				size = _a[4]; rotacion = _a[5]; R = _a[5]; direct_t = _a[6]; s_scalex = _a[7]; color = _a[8]; plant = _a[9]
 				image_xscale = _a[10]; image_yscale = _a[11]; warp = _a[12]; t_x_pos = _a[13]; t_y_pos = _a[14]; t_size = _a[15]
 				t_rotacion = _a[16]; t_direct_t = _a[17]; t_s_scalex = _a[18]; t_color = _a[19]; t_xscale = _a[20]; t_yscale = _a[21]
 				if (array_length(_a) > 22) enemigo = _a[22]
+				if (array_length(_a) > 23) zona_id = _a[23]
 				break
 			case "C": direct = _a[4]; d = _a[5]; u = _a[6]; l = _a[7]; r = _a[8]; break
 			case "P":
@@ -466,6 +474,7 @@ function ed_paso() {
 	{
 		if (global.ed_nivel_txt != "")
 		{
+			carpeta_niveles()
 			SaveStringToFile(global.directorio + ED_ARCHIVO, global.ed_nivel_txt)
 			global.ed_nivel_txt = ""
 			global.ed_esperando = false

@@ -435,6 +435,7 @@ if instance_exists(obj_goalcard_get)
     with (obj_goalcard_get)
         instance_destroy()
 }
+artilugios_borrar()
 if instance_exists(obj_cinta_parent)
 {
     with (obj_cinta_parent)

@@ -35,11 +35,12 @@ with (obj_ground2)
 }
 with (obj_ground3)
 {
-    room_width = 1152
+    if (!zona_es_vertical()) room_width = 1152
     x = 992
     y = 400
     size_y = 2
 }
+zona_suelos(false)
 global.instance_deactivate = 1
 ready = 0
 

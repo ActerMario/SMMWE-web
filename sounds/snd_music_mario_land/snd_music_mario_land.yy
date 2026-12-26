@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":50.526281,
   "exportDir":"",
   "name":"snd_music_mario_land",
   "parent":{

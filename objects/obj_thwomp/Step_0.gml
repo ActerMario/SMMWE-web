@@ -19,7 +19,16 @@ else
 }
 // Thwomp rojo con «todas las direcciones» (direct_t 0): ataca hacia donde esté Mario
 var _d = direct_t
-if (direct_t == 0)
+var _ya = false, _cerca = true   // _ya: sale ya; _cerca: sale al acercarse Mario
+if (aire == 1)
+{
+    // De aire: sale cuando el jugador se mueve hacia allí, esté donde esté
+    _cerca = false
+    _ya = thwomp_aire_mover()
+    if (direct_t == 0)
+        _d = dir_act
+}
+else if (direct_t == 0)
 {
     if (ready == 0)
         dir_act = thwomp_dir_mario()
@@ -32,7 +41,8 @@ if (direct_t == 0)
         _d = _al
     }
 }
-var _ya = (direct_t == 0 && _d != 0)
+if (aire == 0)
+    _ya = (direct_t == 0 && _d != 0)
 switch _d
 {
     case 0:
@@ -41,7 +51,7 @@ switch _d
     case 1:
         if (ready < 2)
             event_user(4)
-        if (ready == 0 && (_ya || (instance_exists(obj_mario) && obj_mario.x > (bbox_left - 32) && obj_mario.x < (bbox_right + 32) && y < (obj_mario.y + 17))))
+        if (ready == 0 && (_ya || (_cerca && instance_exists(obj_mario) && obj_mario.x > (bbox_left - 32) && obj_mario.x < (bbox_right + 32) && y < (obj_mario.y + 17))))
         {
             if (collision_rectangle(bbox_left, (bbox_bottom + 2), bbox_right, (bbox_bottom + 2), obj_solidtop, 0, 0) || collision_rectangle(bbox_left, (bbox_bottom + 2), bbox_right, (bbox_bottom + 2), obj_physicssolid, 0, 0) || collision_rectangle(bbox_left, (bbox_bottom + 2), bbox_right, (bbox_bottom + 2), obj_spring, 0, 0))
             {
@@ -125,7 +135,7 @@ switch _d
         break
     case 2:
         event_user(3)
-        if (ready == 0 && (_ya || (instance_exists(obj_mario) && obj_mario.x < (bbox_left + 4) && obj_mario.x > (bbox_left - 112) && obj_mario.y > (bbox_top - 40) && obj_mario.y < (bbox_bottom - 7))))
+        if (ready == 0 && (_ya || (_cerca && instance_exists(obj_mario) && obj_mario.x < (bbox_left + 4) && obj_mario.x > (bbox_left - 112) && obj_mario.y > (bbox_top - 40) && obj_mario.y < (bbox_bottom - 7))))
             ready = 1
         else if (ready == 1)
         {
@@ -186,7 +196,7 @@ switch _d
         break
     case 3:
         event_user(3)
-        if (ready == 0 && (_ya || (instance_exists(obj_mario) && obj_mario.x > (bbox_right - 4) && obj_mario.x < (bbox_right + 112) && obj_mario.y > (bbox_top - 40) && obj_mario.y < (bbox_bottom - 7))))
+        if (ready == 0 && (_ya || (_cerca && instance_exists(obj_mario) && obj_mario.x > (bbox_right - 4) && obj_mario.x < (bbox_right + 112) && obj_mario.y > (bbox_top - 40) && obj_mario.y < (bbox_bottom - 7))))
             ready = 1
         else if (ready == 1)
         {
@@ -251,7 +261,7 @@ switch _d
             event_user(3)
         else
             gravity = 0
-        if (ready == 0 && (_ya || (instance_exists(obj_mario) && obj_mario.x > (bbox_left - 32) && obj_mario.x < (bbox_right + 32) && obj_mario.y < (bbox_top + 2))))
+        if (ready == 0 && (_ya || (_cerca && instance_exists(obj_mario) && obj_mario.x > (bbox_left - 32) && obj_mario.x < (bbox_right + 32) && obj_mario.y < (bbox_top + 2))))
         {
             ready = 1
             vspeed = 0

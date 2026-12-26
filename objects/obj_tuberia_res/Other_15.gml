@@ -1,3 +1,4 @@
+if (warp == 3) exit   // su pareja está en la otra zona
 instance_activate_object(id_pipe)
 if instance_exists(id_pipe)
 {

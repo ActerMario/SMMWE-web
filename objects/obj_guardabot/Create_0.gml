@@ -26,6 +26,7 @@ else if global.idioma = 4
 else
 	gb_head = spr_guardabot_head
 gb_text_level = scr_language(172)
+carpeta_niveles()
 if IS_WEB
     web_index_list(global.directorio, my_list)
 else
@@ -42,3 +43,9 @@ alarm[0] = 60
 
 // Botón de importar .swe (arriba a la izquierda, como en el 3.5.1)
 instance_create((camera_get_view_x(view_get_camera(0)) + 15), (camera_get_view_y(view_get_camera(0)) + 32), obj_btn_import)
+// Pegatina del Super Anniversary World 2026 (3.6.0), debajo
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 0.5), (camera_get_view_y(view_get_camera(0)) + 63), obj_aniv_seta))
+{
+    image_xscale = 0.5
+    image_yscale = 0.5
+}

@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 image_speed = 0
 if (global.apariencia == 3)
 {

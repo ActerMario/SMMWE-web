@@ -1,9 +1,18 @@
 var mundos, _wrapper,_list, _map, _list2, j, z, _map2, o_ground, _list3, k, _map3, object, o_objecto, _list4, l, _map4, _list5, _map5, sprite, _list6, _map6, _list7, _map7, _list8, _map8;
-if (global.levelguardabot != "")
+var _pend = global.zona_pend   // solo se cambia de zona: el nivel viene de memoria (scr_zonas)
+if (!_pend)
 {
-    if file_exists((global.directorio + global.levelguardabot))
+    global.zona = 0
+    global.zona_otra = ""
+    global.zona_forma = ""
+}
+global.zona_vertical = 0
+room_height = 432
+if (global.levelguardabot != "" || _pend)
+{
+    if (_pend || file_exists((global.directorio + global.levelguardabot)))
     {
-        mundos = LoadJSONFromFile((global.directorio + global.levelguardabot))
+        mundos = zona_leer(global.directorio + global.levelguardabot)
         // Archivo dañado o ilegible: se avisa en vez de abrir el editor vacío sin decir nada
         if (!swe_351_es_mapa(mundos) || !ds_map_exists(mundos, "MAIN"))
         {
@@ -15,13 +24,14 @@ if (global.levelguardabot != "")
             instance_destroy()
             exit
         }
-        _wrapper = ds_map_find_value(mundos, "MAIN")
+        _wrapper = zona_elegir(mundos)
         _list = ds_map_find_value(_wrapper, "AJUSTES")
         _map = ds_list_find_value(_list, 0)
         // En el editor en red el nivel es del anfitrión: se puede editar igual
-        if (!global.ed_red && !autor_es_propio(ds_map_find_value(_map, "user")))
+        if (!_pend && !global.ed_red && !autor_es_propio(ds_map_find_value(_map, "user")))
         {
             ds_map_destroy(_wrapper)
+            global.zona_otra = ""
             scr_toast(1, scr_language(96))
             if instance_exists(obj_levelmanager)
                 obj_levelmanager.leveltime = 300
@@ -30,8 +40,13 @@ if (global.levelguardabot != "")
             instance_destroy()
             exit
         }
-        global.save_changes = global.levelguardabot
-        global.last_level = global.levelguardabot
+        if (_pend)
+            global.save_changes = global.zona_save
+        else
+        {
+            global.save_changes = global.levelguardabot
+            global.last_level = global.levelguardabot
+        }
         global.apariencia = ds_map_find_value(_map, "apariencia")
         if (global.apariencia > 3 || global.apariencia < 0)
             global.apariencia = choose(0, 1, 2, 3)
@@ -67,6 +82,8 @@ if (global.levelguardabot != "")
             room_width = 9216
         if (room_width < 384)
             room_width = 496
+        zona_medidas(_map)
+        zona_suelos(false)
         if instance_exists(obj_card_bout)
         {
             obj_card_bout.pos_y = ds_map_find_value(_map, "water_level")
@@ -117,8 +134,10 @@ if (global.levelguardabot != "")
         // Niveles de SMM:WE 3.5.1: recalcular cada pieza del suelo con el autoajuste de OpenWE
         if (ds_map_exists(mundos, "RECALCULAR_SUELO"))
         {
+            suelo_rejilla_abrir()
             with (obj_ground)
                 image_index = scr_auto_tile()
+            suelo_rejilla_cerrar()
         }
         _list3 = ds_map_find_value(_wrapper, "NIVEL")
         for (k = 0; k < ds_list_size(_list3); k++)
@@ -142,6 +161,7 @@ if (global.levelguardabot != "")
                 o_objecto.inup = ds_map_find_value(_map3, "inup")
                 o_objecto.modo_water = ds_map_find_value(_map3, "modo_water")
                 o_objecto.s_scaley = ds_map_find_value(_map3, "s_scaley")
+                o_objecto.elem = ds_map_exists(_map3, "elem") ? ds_map_find_value(_map3, "elem") : 0
             }
         }
         _list4 = ds_map_find_value(_wrapper, "TUBERIAS")
@@ -164,6 +184,10 @@ if (global.levelguardabot != "")
             o_objecto.image_yscale = ds_map_find_value(_map4, "yscale")
             if ds_map_exists(_map4, "enemigo")
                 o_objecto.enemigo = ds_map_find_value(_map4, "enemigo")
+            if ds_map_exists(_map4, "camino")
+                o_objecto.camino = true
+            if ds_map_exists(_map4, "zona_id")
+                o_objecto.zona_id = ds_map_find_value(_map4, "zona_id")
             if ds_map_exists(_map4, "warp")
             {
                 o_objecto.warp = ds_map_find_value(_map4, "warp")

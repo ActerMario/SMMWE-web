@@ -1,4 +1,4 @@
-x = ((camera_get_view_x(view_get_camera(0)) + 54) - obj_cursor.anim_left)
+x = ((camera_get_view_x(view_get_camera(0)) + 54) - obj_cursor.anim_left - global.vdx)
 if (instance_exists(obj_editormanager) && obj_editormanager.zoom == 2)
 {
     sprite_index = spr_expand_panels_left_big

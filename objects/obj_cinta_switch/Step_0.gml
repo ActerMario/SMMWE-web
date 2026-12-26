@@ -79,4 +79,6 @@ if (!snd3dw_playing(scr_snd_switchsong()))
 }
 else
     image_speed = 0
-
+if (instance_exists(obj_deadmario))
+    image_speed = 0
+cinta_llevar()

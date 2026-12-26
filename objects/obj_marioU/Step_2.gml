@@ -1,5 +1,6 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
+if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
 if (!arbol_suelto()) exit   // 3D World: encima de un árbol
 if (gato_ocupado()) exit   // 3D World: Mario gato trepando por una pared
 // Rampas del suelo: pegarse a la diagonal (como obj_mario; ver scr_auto_tile_slope)

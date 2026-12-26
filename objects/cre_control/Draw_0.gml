@@ -10,6 +10,8 @@ draw_text_color(x_pos, ((y + num) - yy), string_hash_to_newline(("Versión web")
 num += 12
 draw_text(x_pos, ((y + num) - yy), string_hash_to_newline(("Acter Mario")))
 num += 24
+draw_text_color(x_pos, ((y + num) - yy), string_hash_to_newline(("SMMWE Dev Team")), c_title, c_title, c_title, c_title, alpha)
+num += 24
 draw_text_color(x_pos, ((y + num) - yy), string_hash_to_newline((scr_language(32))), c_title, c_title, c_title, c_title, alpha)
 num += 12
 draw_text(x_pos, ((y + num) - yy), string_hash_to_newline(("Franyer Farías")))

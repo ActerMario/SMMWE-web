@@ -226,8 +226,8 @@ function swe_351_area(_s) {
 	ds_map_add_list(_wrapper, "DECORACION", _destino)
 
 	// --- NIVEL (S4) ---
-	// Sin equivalente en OpenWE (se descartan): air, pinkcoin, fire, claw, rock, energy,
-	// can_complement, sierra, bumper, ice
+	// Elementales de los enemigos (fire, ice, rock, air, energy): van juntos en elem (scr_elementales)
+	// Sin equivalente en OpenWE (se descartan): pinkcoin, claw, can_complement, sierra, bumper
 	_origen = swe_351_lista(_s, "S4")
 	_destino = ds_list_create()
 	if (_origen != -1)
@@ -254,6 +254,10 @@ function swe_351_area(_s) {
 			ds_map_add(_m, "inup", swe_351_num(_e, ["inup"], 0))
 			ds_map_add(_m, "modo_water", swe_351_num(_e, ["w_mode", "modo_water"], 0))
 			ds_map_add(_m, "s_scaley", swe_351_num(_e, ["scl", "s_scaley"], 1))
+			var _el = swe_351_num(_e, ["elem"], 0)
+			if (_el == 0 && elem_niveles(asset_get_index(_obj), 0) > 0 && string_pos("thwomp", _obj) == 0)
+				_el = clamp(swe_351_num(_e, ["fire"], 0), 0, 4) + clamp(swe_351_num(_e, ["ice"], 0), 0, 4) * 10 + clamp(swe_351_num(_e, ["rock"], 0), 0, 100) * 100 + clamp(swe_351_num(_e, ["air"], 0), 0, 1) * 100000 + clamp(swe_351_num(_e, ["energy"], 0), 0, 2) * 1000000
+			if (_el != 0) ds_map_add(_m, "elem", _el)
 			swe_351_lista_add(_destino, _m)
 		}
 	}

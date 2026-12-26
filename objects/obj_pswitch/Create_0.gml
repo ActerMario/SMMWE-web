@@ -28,4 +28,6 @@ press = 0
 mytop = instance_create(x, y, obj_solidtop)
 wings = 0
 wings_anim = 0
+elem = 0      // N / infinito (scr_artilugios)
+pisado = 0
 alarm[10] = 4

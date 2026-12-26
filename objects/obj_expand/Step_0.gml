@@ -1,6 +1,6 @@
 if (active == 0)
-    x = (camera_get_view_x(view_get_camera(0)) + 356)
+    x = (camera_get_view_x(view_get_camera(0)) + 356 + global.vdx)
 else
     x = camera_get_view_x(view_get_camera(0))
-y = (camera_get_view_y(view_get_camera(0)) - obj_cursor.anim_top)
+y = (camera_get_view_y(view_get_camera(0)) - obj_cursor.anim_top - global.vdy)
 

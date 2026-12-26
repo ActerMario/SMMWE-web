@@ -48,6 +48,8 @@ if (obj_levelmanager.editor == 1)
             crecer_h = 1
         else if (mouse_x < x && can_up == 0 && ((room_width > 384 && global.bg_level != "castle" && obj_editormanager.zoom == 0) || (room_width > 496 && global.bg_level == "castle" && obj_editormanager.zoom == 0) || (room_width > 768 && global.bg_level != "castle" && obj_editormanager.zoom != 0) || (room_width > 992 && global.bg_level == "castle" && obj_editormanager.zoom != 0)))
             crecer_h = 2
+        if (global.zona == 1)
+            exit   // (la zona secundaria solo se alarga)
         if (mouse_y < y && size_y < (size_limit_y + 1) && can_up == 0)
             crecer_v = 1
         else if (mouse_y > (y + 16) && can_up == 0 && size_y > 1)

@@ -119,6 +119,15 @@ function web_fit_window() {
 	var _bh = browser_height
 	if (_bw <= 0 || _bh <= 0)
 		return;
+	// En ordenador el lienzo va en píxeles reales de la pantalla (Windows al 125 %, zoom de la página...)
+	var _real = (os_browser != browser_not_a_browser && instance_exists(obj_persistent) && obj_persistent.modo_android == 0)
+	global.lienzo_d = 1
+	if (_real)
+	{
+		global.lienzo_d = web_lienzo_escala()
+		_bw = floor(_bw * global.lienzo_d + 0.01)
+		_bh = floor(_bh * global.lienzo_d + 0.01)
+	}
 	// En el móvil, al abrir el teclado (cuadros de texto) o al mostrarse/ocultarse la barra de
 	// direcciones solo cambia el alto de la página: el juego se encogía y se veía cortado. Solo se
 	// vuelve a ajustar si cambia el ancho (girar el móvil) o si es la primera vez.
@@ -129,12 +138,100 @@ function web_fit_window() {
 			return;
 		_ultimo_ancho = _bw
 	}
-	var _s = min(_bw / global.gw, _bh / global.gh)
-	var _w = floor(global.gw * _s)
-	var _h = floor(global.gh * _s)
+	// Opción de Pantalla de los ajustes: 1 16:9, 2 4:3, 3 estirada a toda la ventana, 4 completa sin estirar (se ve
+	// más por los lados). En el móvil y la tele, siempre la primera
+	var _modo = (_real && !global.tv_ligero) ? clamp(global.w_scale, 1, 4) : 1
+	var _dx = 0, _dy = 0
+	if (_modo == 2) _dy = 36
+	var _llena = false   // el lienzo tapa toda la ventana
+	if (_modo == 3 || _modo == 4)
+	{
+		// Hacia arriba: si no, quedaba una rayita sin tapar por los bordes (lo que sobra se sale de la página)
+		_bw = ceil(browser_width * global.lienzo_d - 0.01)
+		_bh = ceil(browser_height * global.lienzo_d - 0.01)
+		var _nl = ceil(_bw / 1920)
+		_bw = ceil(_bw / _nl)
+		_bh = ceil(_bh / _nl)
+		if (_bw mod global.gw != 0 && _bw mod 2 == 0) _bw += 1
+		if (_bh mod global.gh != 0) while (_bh mod 2 == 0 || _bh mod 3 == 0) _bh += 1
+		_bw *= _nl
+		_bh *= _nl
+		_llena = true
+	}
+	if (_modo == 4)
+	{
+		if (_bw / _bh > global.gw / global.gh) _dx = (global.gh * _bw / _bh - global.gw) / 2
+		else _dy = (global.gw * _bh / _bw - global.gh) / 2
+	}
+	var _gw = global.gw + 2 * _dx, _gh = global.gh + 2 * _dy   // lo que mide el lienzo en píxeles del juego
+	if (global.vista_modo != _modo || global.pant_dx != _dx || global.pant_dy != _dy)
+	{
+		global.vista_modo = _modo
+		global.pant_dx = _dx
+		global.pant_dy = _dy
+		web_vista_raton(_gw / global.gw, _gh / global.gh)
+		pantalla_gui()
+	}
+	var _s = min(_bw / _gw, _bh / _gh)
+	var _w = floor(_gw * _s)
+	var _h = floor(_gh * _s)
+	if (_llena) { _w = _bw; _h = _bh }
+	// La imagen se dibuja justo a este tamaño, sin suavizar (scr_suave). Salvo que sea un múltiplo exacto, se
+	// usan medidas impares: así el borde de un píxel del juego nunca cae justo en el centro de uno de la pantalla
+	// (ahí el redondeo bailaba y los dibujos cambiaban de forma al moverse)
+	if (!_llena && (!instance_exists(obj_persistent) || obj_persistent.modo_android == 0))
+	{
+		var _n = ceil(_w / 1920)
+		_w = floor(_w / _n)
+		_h = floor(_h / _n)
+		if (_w mod _gw != 0 && _w > _gw)
+		{
+			if (_w mod 2 == 0) _w -= 1
+			_h = floor(_w * _gh / _gw)
+			while (_h mod 2 == 0 || _h mod 3 == 0) _h -= 1
+		}
+		_w *= _n
+		_h *= _n
+	}
+	// Si solo faltan unos píxeles para llegar al borde de la ventana, se llega (quedaba una rayita negra)
+	if (_real && !_llena && (!instance_exists(obj_persistent) || obj_persistent.modo_android == 0))
+	{
+		var _nv = ceil(_bw / 1920)
+		if (_bh > _h && _bh - _h <= 6 * _nv)
+		{
+			_h = ceil(_bh / _nv)
+			if (_h mod _gh != 0) while (_h mod 2 == 0 || _h mod 3 == 0) _h += 1
+			_h *= _nv
+		}
+		if (_bw > _w && _bw - _w <= 6 * _nv)
+		{
+			_w = ceil(_bw / _nv)
+			if (_w mod _gw != 0 && _w mod 2 == 0) _w += 1
+			_w *= _nv
+		}
+	}
 	if (window_get_width() != _w || window_get_height() != _h)
 		window_set_size(_w, _h)
+	if (_real)
+	{
+		web_lienzo(_w, _h)
+		global.lienzo_x = web_lienzo_x()
+		global.lienzo_y = web_lienzo_y()
+	}
+	else
+	{
+		global.lienzo_x = (_bw - _w) / 2
+		global.lienzo_y = (_bh - _h) / 2
+	}
 }
+
+// La interfaz (GUI) cubre el lienzo entero; pantalla_gk() son sus píxeles por cada uno del juego
+function pantalla_gui() {
+	if (!instance_exists(obj_persistent)) exit
+	var _s = obj_persistent.filter + 1
+	display_set_gui_size((global.gw + 2 * global.pant_dx) * _s, (global.gh + 2 * global.pant_dy) * _s)
+}
+function pantalla_gk() { return display_get_gui_width() / (global.gw + 2 * global.pant_dx) }
 
 // Texto en el idioma del juego: 0 español, 1 inglés, 2 portugués, 3 italiano, 4 chino
 function tr(_es, _en, _pt, _it, _zh) {
@@ -151,6 +248,7 @@ function tr(_es, _en, _pt, _it, _zh) {
 // ¿Hay un menú abierto delante de algo que está a la profundidad _d? (los ajustes o el menú
 // principal amarillo). Sirve para que los botones de detrás no reaccionen al ratón ni a los clics.
 function menu_tapa(_d) {
+	if (instance_exists(obj_edit_menu) && obj_edit_menu.cerrando) return true   // el menú se está yendo
 	if (instance_exists(obj_settings_panel) && _d > obj_settings_panel.depth)
 		return true;
 	if (instance_exists(obj_edit_menu) && _d > obj_edit_menu.depth)
@@ -158,6 +256,9 @@ function menu_tapa(_d) {
 	// Ventana de confirmación (Sí / X) por delante
 	if (instance_exists(obj_ventana_verificar) && _d > obj_ventana_verificar.depth)
 		return true;
+	if (instance_exists(obj_rueda_sonidos) && _d > obj_rueda_sonidos.depth)
+		return true;
+	if (carro_tapa_boton()) return true   // (scr_carrito)
 	return false;
 }
 
@@ -378,12 +479,36 @@ function thwomp_res_convertir(_obj)
 		}
 		else
 		{
-			if (_dt == 0) { _dt = 1; _rot = 0 }   // el de hielo no tiene «todas las direcciones»
+			if (_dt == 0 && progresivo < 10) { _dt = 1; _rot = 0 }   // el de hielo no tiene «todas las direcciones»
 			direct_t = _dt
 			rotacion = _rot
 		}
 	}
 	instance_destroy()
+}
+
+// Mario encima de un Thwomp que hace daño (self = Thwomp). El salto giratorio y Yoshi rebotan; thw_spin
+// (obj_mario, Step) recuerda si venía girando, porque al tocar suelo stompstyle ya se ha puesto a 0
+function thwomp_mario_encima(_m)
+{
+	if (!instance_exists(_m) || _m.invincible == -1 || instance_exists(obj_slider))
+		exit
+	var _giro = (_m.stompstyle == 1 || (variable_instance_exists(_m, "thw_spin") && _m.thw_spin == 1))
+	if (_giro || global.yoshi == 1 || global.yoshi == 2)
+	{
+		if (_giro)
+			_m.stompstyle = 1
+		with (_m)
+			event_user(1)
+		snd3dw_stop(scr_snd_stomp())
+		snd3dw_play(scr_snd_stomp(), 0, false)
+		instance_create(_m.x, (_m.y + 22), obj_spinthump)
+	}
+	else
+	{
+		with (_m)
+			event_user(0)
+	}
 }
 
 // Fin del paso del Thwomp: la parte de arriba es un suelo semisólido (obj_thwomp_tope) para que los
@@ -404,7 +529,14 @@ function thwomp_tope_llevar()
 	with (obj_mario)
 	{
 		if (state < 2 && vspeed >= 0 && bbox_right >= _tl && bbox_left <= _tr && bbox_bottom >= (_tt - 2) && bbox_bottom <= (_tt + 1) && !place_meeting(x, y, _thw))
-			with (_thw) event_perform(ev_collision, obj_mario)   // dentro: other = este Mario
+		{
+			with (_thw)
+			{
+				mj_ctx_otro()   // dentro: other = este Mario
+				if (!variable_instance_exists(id, "hielo") || hielo == 0)
+					thwomp_mario_encima(other)
+			}
+		}
 	}
 	var _dx = x - xprevious
 	var _dy = y - yprevious
@@ -469,7 +601,7 @@ function thw_v()
 // Editor: estrella soltada encima de un Thwomp (self = obj_thwomp_res): sube la velocidad (máximo 2)
 function thwomp_res_estrella()
 {
-	if (progresivo >= 2)
+	if ((progresivo mod 10) >= 2)   // (las decenas son el aire)
 	{
 		snd3dw_play(snd_wrong, 0, false)
 		exit
@@ -481,6 +613,141 @@ function thwomp_res_estrella()
 		sprite_index = spr_effect_transform
 		image_speed = 0.3
 	}
+}
+
+// ---------- Thwomp de aire (torbellino metido en cualquier Thwomp, también con rayo) ----------
+// Se mueve cuando el jugador se mueve, esté donde esté: derecha, izquierda, saltar o mirar arriba =
+// arriba, agacharse = abajo. Con una sola dirección solo hace caso a esa; con todas (direct_t 0) a las
+// cuatro. No vuelve a moverse hasta que ha vuelto a su sitio (el rojo se queda donde choca, como siempre). En el editor se guarda en progresivo: +10 (las unidades siguen siendo las estrellas).
+#macro THW_AIRE_ESC 1.2
+#macro THW_AIRE_SALE 6
+
+function thwomp_res_aire()
+{
+	if (progresivo >= 10)
+	{
+		snd3dw_play(snd_wrong, 0, false)
+		exit
+	}
+	progresivo += 10
+	direct_t = 0
+	rotacion = 0
+	snd3dw_play(scr_snd_powerup(), 0, false)
+	with (instance_create(x, y, obj_smoke))
+	{
+		sprite_index = spr_effect_transform
+		image_speed = 0.3
+	}
+}
+
+// ¿Es un Thwomp de aire del editor?
+function progresivo_aire()
+{
+	return (object_index == obj_thwomp_res || object_is_ancestor(object_index, obj_thwomp_res)) && progresivo >= 10
+}
+
+// Jugando: el Thwomp recién creado es de aire (se apunta para que no se duerma lejos de la cámara)
+function thwomp_hacer_aire()
+{
+	aire = 1
+	array_push(global.thw_aires, id)
+}
+
+// Silueta transparente: más grande y alrededor con todas las direcciones (_xs, _ys: escala del Thwomp)
+function thwomp_aire_silueta(_x, _y, _xs, _ys, _col, _alpha)
+{
+	// Con una sola dirección: del mismo tamaño y asomando hacia donde apunta la flecha
+	if (direct_t != 0)
+	{
+		var _ox = 0, _oy = 0
+		if (direct_t == 1) _oy = THW_AIRE_SALE
+		if (direct_t == 2) _ox = -THW_AIRE_SALE
+		if (direct_t == 3) _ox = THW_AIRE_SALE
+		if (direct_t == 4) _oy = -THW_AIRE_SALE
+		draw_sprite_ext(sprite_index, image_index, _x + _ox * _ys, _y + _oy * _ys, _xs, _ys, 0, _col, _alpha)
+		exit
+	}
+	var _dx = (sprite_get_width(sprite_index) / 2 - sprite_get_xoffset(sprite_index)) * (1 - THW_AIRE_ESC) * _xs
+	var _dy = (sprite_get_height(sprite_index) / 2 - sprite_get_yoffset(sprite_index)) * (1 - THW_AIRE_ESC) * _ys
+	draw_sprite_ext(sprite_index, image_index, _x + _dx, _y + _dy, _xs * THW_AIRE_ESC, _ys * THW_AIRE_ESC, 0, _col, _alpha)
+}
+
+// Tecla de una dirección (1 abajo, 2 izquierda, 3 derecha, 4 arriba): 0 suelta, 1 pulsada, 2 recién pulsada.
+// En multijugador vale la de cualquier jugador
+function thwomp_aire_tecla(_d)
+{
+	var _k = global.abajo, _k2 = global.abajo, _k3 = global.abajo
+	if (_d == 2) { _k = global.izquierda; _k2 = _k; _k3 = _k }
+	if (_d == 3) { _k = global.derecha; _k2 = _k; _k3 = _k }
+	if (_d == 4) { _k = global.saltar; _k2 = global.saltar_spin; _k3 = global.arriba }
+	if (!global.mj_activo)
+	{
+		if (keyboard_check_pressed(_k) || keyboard_check_pressed(_k2) || keyboard_check_pressed(_k3)) return 2
+		if (keyboard_check(_k) || keyboard_check(_k2) || keyboard_check(_k3)) return 1
+		return 0
+	}
+	var _b = mj_bit(_k), _b2 = mj_bit(_k2), _b3 = mj_bit(_k3), _r = 0
+	for (var _j = 0; _j < array_length(global.mj_in); _j++)
+	{
+		var _e = global.mj_in[_j]
+		if ((mj_tiene(_e.c, _b) && !mj_tiene(_e.p, _b)) || (mj_tiene(_e.c, _b2) && !mj_tiene(_e.p, _b2)) || (mj_tiene(_e.c, _b3) && !mj_tiene(_e.p, _b3))) return 2
+		if (mj_tiene(_e.c, _b) || mj_tiene(_e.c, _b2) || mj_tiene(_e.c, _b3)) _r = 1
+	}
+	return _r
+}
+
+// ¿Tiene sitio para ir hacia allí? (si no, con la tecla pulsada daría golpes sin parar contra la pared)
+function thwomp_aire_libre(_d)
+{
+	if (_d == 1)
+	{
+		if (instance_exists(obj_slopeparent) && (rampa_superficie(bbox_left + 1, bbox_bottom - 14, bbox_bottom + 2) >= 0 || rampa_superficie(bbox_right - 1, bbox_bottom - 14, bbox_bottom + 2) >= 0))
+			return false
+		return !(thwomp_choca(bbox_left + 1, bbox_bottom + 1, bbox_right - 1, bbox_bottom + 2, obj_onewaygate_top) || collision_rectangle(bbox_left, bbox_bottom + 1, bbox_right, bbox_bottom + 2, obj_solidtop, 0, 0))
+	}
+	if (_d == 2)
+		return !(bbox_left <= 1 || thwomp_choca(bbox_left - 2, bbox_top + 1, bbox_left, bbox_bottom - 2, obj_onewaygate_right))
+	if (_d == 3)
+		return !(bbox_right >= room_width - 2 || thwomp_choca(bbox_right, bbox_top + 1, bbox_right + 2, bbox_bottom - 2, obj_onewaygate_left))
+	return !(bbox_top <= 1 || thwomp_choca(bbox_left + 1, bbox_top - 2, bbox_right - 1, bbox_top - 1, obj_onewaygate_bottom))
+}
+
+// Cada paso: mira hacia dónde se mueve el jugador. Devuelve true si tiene que salir ahora (y en dir_act
+// hacia dónde, con todas las direcciones). Manda la última tecla pulsada
+function thwomp_aire_mover()
+{
+	aire_t++
+	var _mejor = 0
+	for (var _d = 1; _d <= 4; _d++)
+	{
+		var _p = thwomp_aire_tecla(_d)
+		if (_p == 2) aire_orden[_d] = aire_t
+		if (_p == 0 || (direct_t != 0 && direct_t != _d)) continue
+		if (ready != 0 || !thwomp_aire_libre(_d)) continue
+		if (_mejor == 0 || aire_orden[_d] > aire_orden[_mejor]) _mejor = _d
+	}
+	// Moviéndose, esperando tras el golpe o volviendo a su sitio: no hace caso
+	if (ready != 0 || !instance_exists(obj_mario)) return false
+	if (direct_t == 0) dir_act = _mejor
+	return (_mejor != 0)
+}
+
+// Lejos de la cámara el juego duerme casi todo. Los Thwomps de aire siguen despiertos, con el terreno que
+// tienen alrededor (obj_levelmanager, End Step: primero la zona y al final ellos; los enemigos no)
+function thwomp_aire_zona()
+{
+	if (!variable_global_exists("thw_aires")) global.thw_aires = []
+	for (var _i = 0; _i < array_length(global.thw_aires); _i++)
+	{
+		var _t = global.thw_aires[_i]
+		if (instance_exists(_t))
+			instance_activate_region(_t.x - 80, _t.y - 80, 160, 160, true)
+	}
+}
+function thwomp_aire_despertar()
+{
+	for (var _i = 0; _i < array_length(global.thw_aires); _i++)
+		instance_activate_object(global.thw_aires[_i])
 }
 
 // Thwomp cayendo sobre una rampa: se apoya en el punto más alto de la rampa que tiene debajo
@@ -509,7 +776,7 @@ function thwomp_rampa()
 function thwomp_soltar_encima()
 {
 	var _o = object_index
-	if (_o != obj_podoboo_res && _o != obj_ice_res && _o != obj_star_res)
+	if (_o != obj_podoboo_res && _o != obj_ice_res && _o != obj_star_res && _o != obj_torbellino_res)
 		return false
 	var _t = collision_rectangle(x + 4, y + 4, x + 11, y + 11, obj_thwomp_res, false, true)
 	if (_t == noone)
@@ -518,6 +785,11 @@ function thwomp_soltar_encima()
 	{
 		with (_t)
 			thwomp_res_estrella()
+	}
+	else if (_o == obj_torbellino_res)
+	{
+		with (_t)
+			thwomp_res_aire()
 	}
 	else
 	{
@@ -535,12 +807,15 @@ function editor_meter_destino()
 {
 	var _o = object_index
 	var _t
-	if (_o == obj_podoboo_res || _o == obj_ice_res || _o == obj_star_res)
+	if (_o == obj_podoboo_res || _o == obj_ice_res || _o == obj_star_res || _o == obj_torbellino_res)
 	{
 		_t = collision_rectangle(x + 4, y + 4, x + 11, y + 11, obj_thwomp_res, false, true)
 		if (_t != noone)
 			return _t
 	}
+	_t = elem_destino()
+	if (_t != noone)
+		return _t
 	_t = base_destino()
 	if (_t != noone)
 		return _t
@@ -688,7 +963,7 @@ function base_burbuja(_x, _y, _llave, _n)
 	var _bx = round(_x) + 17, _by = round(_y) - 8, _h = 14
 	draw_set_alpha(0.8)
 	draw_set_colour(make_colour_rgb(52, 54, 66))
-	draw_roundrect_ext(_bx, _by, _bx + _w, _by + _h, 8, 8, false)
+	px_roundrect(_bx, _by, _bx + _w, _by + _h, 8, 8, false)
 	draw_triangle(_bx + 4, _by + _h - 1, _bx + 10, _by + _h - 1, _bx + 1, _by + _h + 6, false)
 	draw_set_alpha(1)
 	draw_set_colour(c_white)
@@ -733,6 +1008,206 @@ function base_llave_cambiar(_obj)
 	if (global.select_resource == _de)
 		global.select_resource = _obj
 	instance_destroy()
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Keyflip: la llave tumbada. Andando se empuja, con el botón de correr se coge y se lanza (como el
+// trampolín, obj_holdparent) y abre un Keybase al tocarlo: vale por una llave y se gasta.
+function keyflip_sprite()
+{
+	switch global.apariencia
+	{
+		case 1: return spr_SMB3_keyflip
+		case 2: return spr_keyflip
+		case 3: return spr_NSMBU_keyflip
+	}
+	return spr_SMB_keyflip
+}
+
+function keyflip_ventana(_flip)
+{
+	with (instance_create((x + 8), (y + 9), obj_ventana))
+	{
+		sprite_index = spr_windows_2
+		id_object = other.id
+		index_object1 = 146
+		index_object2 = 249
+		selected_1 = !_flip
+		selected_2 = _flip
+		number = 2.1
+	}
+}
+
+function keyflip_cambiar(_obj)
+{
+	with (instance_create(x, y, obj_smoke))
+	{
+		sprite_index = spr_effect_transform
+		image_speed = 0.3
+	}
+	global.keyflip = (_obj == obj_keyflip_res)
+	var _de = object_index
+	instance_create(x, y, _obj)
+	with (obj_card_item)
+	{
+		if (obj == _de)
+		{
+			obj = _obj
+			obj_draw = global.keyflip ? 249 : 146
+		}
+	}
+	if (global.select_resource == _de)
+		global.select_resource = _obj
+	instance_destroy()
+}
+
+// Juego (obj_keyflip, principio de paso): lo de encima, para poder subirse. Es fina (3 píxeles) para que la
+// llave no se apoye en ella misma, y no está mientras se lleva en la mano o se acaba de lanzar
+function keyflip_cima()
+{
+	var _hay = (cima != noone && instance_exists(cima))
+	if (held == 1 || inmune == 1)
+	{
+		if (_hay)
+		{
+			with (cima)
+				instance_destroy()
+		}
+		cima = noone
+		exit
+	}
+	if (!_hay)
+	{
+		cima = instance_create(x, bbox_top, obj_solidtop)
+		cima.image_yscale = 3 / 16
+		cima.visible = false
+	}
+	cima.x = x
+	cima.y = bbox_top
+}
+
+// Juego (obj_keyflip, fin de paso): si cae sobre un Mario se queda apoyada en su cabeza (no hace daño); no va
+// con él, así que al andar se cae por un lado
+function keyflip_cabeza()
+{
+	if (held == 1 || inmune == 1 || inwall == 1 || modo_lava == 1 || vspeed < 0)
+		exit
+	var _n = instance_number(obj_mario)
+	for (var i = 0; i < _n; i++)
+	{
+		var _m = instance_find(obj_mario, i)
+		if (_m.state > 2 || _m.bbox_right < bbox_left + 3 || _m.bbox_left > bbox_right - 3)
+			continue
+		var _q = bbox_bottom + 1 - _m.bbox_top
+		if (_q < 0 || _q > 9)
+			continue
+		// sin sitio encima (techo) no sube
+		if (_q > 0 && collision_rectangle(bbox_left + 1, bbox_top - _q, bbox_right - 1, bbox_top - 1, obj_solid, 0, 1))
+			continue
+		y = _m.bbox_top - 1 - (sprite_get_bbox_bottom(sprite_index) - sprite_get_yoffset(sprite_index))   // justo encima, sin temblar
+		vspeed = 0
+		gravity = 0
+		bouncy = 0
+		exit
+	}
+}
+
+// Mario (nadando): ¿lleva la Keyflip? Con ella no flota hacia arriba, como sí hace con lo demás en 3.5.1
+function keyflip_llevo()
+{
+	if (holding != 2) return false
+	var _n = instance_number(obj_keyflip)
+	for (var i = 0; i < _n; i++)
+	{
+		var _k = instance_find(obj_keyflip, i)
+		if (_k.held == 1) return true
+	}
+	return false
+}
+
+// Dibuja lo que se lleva en la mano; la Keyflip se da la vuelta mirando a la izquierda (se coge por el aro)
+function cogido_dibujar(_spr, _idx, _x, _y, _dir)
+{
+	if (_dir < 0 && (_spr == spr_SMB_keyflip || _spr == spr_SMB3_keyflip || _spr == spr_keyflip || _spr == spr_NSMBU_keyflip))
+		draw_sprite_ext(_spr, _idx, _x + 16, _y, -1, 1, 0, c_white, 1)
+	else
+		draw_sprite(_spr, _idx, _x, _y)
+}
+
+// ¿Hay pared en ese lado de la llave? (_d: 1 derecha, -1 izquierda)
+function keyflip_pared(_d)
+{
+	var _x = (_d > 0) ? bbox_right + 1 : bbox_left - 1
+	var _y1 = bbox_top + 4, _y2 = bbox_bottom - 4 - rampa_pie()
+	if (collision_rectangle(_x, _y1, _x, _y2, obj_solid, 0, 1)) return true
+	if (collision_rectangle(_x, _y1, _x, _y2, obj_physicssolid, 0, 1)) return true
+	if (collision_rectangle(_x, _y1, _x, _y2, obj_solidphy, 0, 1)) return true
+	if (collision_rectangle(_x, _y1, _x, _y2, obj_bullebill_base, 0, 1)) return true
+	return false
+}
+
+// Juego (obj_keyflip, fin de paso): Mario la empuja al andar contra ella; si no puede moverse, le para
+function keyflip_empujar()
+{
+	if (held == 1 || inmune == 1 || inwall == 1)
+		exit
+	var _n = instance_number(obj_mario)
+	for (var i = 0; i < _n; i++)
+	{
+		var _m = instance_find(obj_mario, i)
+		if (_m.hspeed == 0 || _m.state > 2 || _m.bbox_bottom <= bbox_top + 5 || _m.bbox_top >= bbox_bottom - 1)
+			continue
+		var _d = sign(_m.hspeed)
+		// tiene que ir hacia ella
+		if ((x + 8 - _m.x) * _d <= 0)
+			continue
+		var _ov = (_d > 0) ? (_m.bbox_right + 1 - bbox_left) : (bbox_right + 1 - _m.bbox_left)
+		if (_ov <= 0 || _ov > 12)
+			continue
+		var _q = min(_ov, abs(_m.hspeed) + 1)
+		while (_q > 0 && !keyflip_pared(_d))
+		{
+			var _p = min(1, _q)
+			x += _p * _d
+			_q -= _p
+			_ov -= _p
+		}
+		if (_q > 0)
+		{
+			_m.x -= min(_ov, abs(_m.hspeed) + 1) * _d
+			_m.hspeed = 0
+		}
+	}
+}
+
+// Juego (obj_base, Keybase): la Keyflip que lo toque (en la mano, empujada o lanzada) cuenta como una llave
+function keyflip_abrir()
+{
+	var _k = collision_rectangle(x - 3, y - 3, x + 34, y + 34, obj_keyflip, false, true)
+	if (_k == noone)
+		return false
+	var _desde = { x: _k.x, y: _k.y + 16 }
+	var _s = _k.sprite_index
+	with (_k)
+	{
+		if (held == 1)
+		{
+			with (mj_cual(true)) repeat (mj_cargar())
+			{
+				holding = 0
+				isduckhold = 0
+			}
+		}
+		instance_destroy()
+	}
+	cantidad--
+	espera = 24
+	base_vuela(_desde, _s)
+	if (global.apariencia == 3)
+		snd3dw_play(snd_NSMBU_getkey, 0, false)
+	else
+		snd3dw_play(snd_SMB3_getkey, 0, false)
+	return true
 }
 
 // Juego: llaves que aún piden los Keybase (para poder coger más llaves que puertas)
@@ -814,6 +1289,8 @@ function base_paso()
 		espera--
 		exit
 	}
+	if (tipo == 1 && keyflip_abrir())
+		exit
 	if (!instance_exists(obj_mario))
 		exit
 	var _m = instance_nearest(x + 16, y + 16, obj_mario)
@@ -967,7 +1444,7 @@ function burbujas_bajo_cursor()
 {
 	// Con un menú abierto (círculo de objetos, menú, ajustes, Guardabot, ventanas) el nivel queda
 	// detrás: las burbujas también (los menús van a la misma profundidad que los objetos)
-	if (instance_exists(obj_panel_circle) || instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel)
+	if (instance_exists(obj_panel_circle) || instance_exists(obj_rueda_sonidos) || instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel)
 		|| instance_exists(obj_ventana_verificar) || instance_exists(obj_gb_level)
 		|| instance_exists(obj_panelparent))   // apariencia, entorno, tiempo, autoavance, condiciones, guardar
 		exit
@@ -1037,6 +1514,84 @@ function skin_guardar()
 	file_text_write_string(_ft, string(global.skin_jugar))
 	file_text_close(_ft)
 }
+// ---- El personaje, la ropa y el "al jugar" van con la cuenta (3.0.0): iguales en todos los dispositivos ----
+// Lo que hay en los archivos es solo una copia; manda lo de la cuenta. Se baja al iniciar sesión y al volver a
+// entrar en Niveles Mundiales
+function pj_ropa_texto()
+{
+	var _s = ""
+	for (var _i = 0; _i < 19; _i++) _s += string(global.nm_ropa[_i]) + ","
+	_s += string(global.nm_piel)
+	for (var _i = 19; _i < array_length(global.nm_ropa); _i++) _s += "," + string(global.nm_ropa[_i])
+	return _s
+}
+function pj_subir()
+{
+	global.pj_req = -1   // si se estaba bajando, ya no vale: esto es más nuevo
+	if (online_logged_in()) online_request("POST", "/api/me/outfit", { outfit: pj_ropa_texto(), play: global.skin_jugar })
+}
+// Cada paso, en obj_persistent
+function pj_cuenta_paso()
+{
+	if (!online_logged_in()) { global.pj_user = ""; exit }
+	var _sala = (room == rm_course_world), _entra = (_sala && !global.pj_sala)
+	global.pj_sala = _sala
+	if (_entra && current_time - global.pj_t > 15000) global.pj_user = ""
+	if (global.pj_user == global.online_user || instance_exists(obj_mario) || aj_api_externo() != "") exit
+	if (current_time - global.pj_t < 5000) exit   // (si falló, se reintenta)
+	global.pj_t = current_time
+	global.pj_req = online_request("GET", "/api/me/outfit", undefined)
+}
+// Respuesta (en obj_persistent). Devuelve si era suya
+function pj_cuenta_respuesta()
+{
+	if (global.pj_req == -1 || async_load[? "id"] != global.pj_req) return false
+	if (async_load[? "status"] == 1) return true
+	global.pj_req = -1
+	var _r = online_parse_response()
+	if (!_r.ok || !variable_struct_exists(_r, "play"))
+	{
+		// Con un servidor de los de antes se queda lo de este dispositivo
+		if (variable_struct_exists(_r, "error") && _r.error == "ruta_no_encontrada") global.pj_user = global.online_user
+		return true
+	}
+	if (instance_exists(obj_mario)) return true   // jugando no se cambia: se vuelve a pedir después
+	global.pj_user = global.online_user
+	skin_cargar()
+	var _falta = (_r.play < 0)
+	if (_r.play >= 0) { global.skin_jugar = _r.play; skin_guardar() }
+	var _p = string_split(_r.outfit, ",")
+	if (array_length(_p) >= 20)
+	{
+		var _min = [0, 0, 0, 0, 0, 0, 0, 0, 0, -20, -20, -20, 0, 0, -20, -20, -20, -20, -20, 0, 0, 0, 0]
+		var _max = [12, 13, 13, 12, 12, 9, 6, 6, 6, 20, 20, 20, 4, 4, 20, 20, 20, 20, 20, 6, 6, 6, 6]
+		var _n = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 4, 4, 4, 4], _piel = 0
+		try
+		{
+			for (var _i = 0; _i < 19; _i++) _n[_i] = clamp(real(_p[_i]), _min[_i], _max[_i])
+			_piel = clamp(real(_p[19]), 0, 4)
+			for (var _i = 20; _i < min(array_length(_p), 24); _i++) _n[_i - 1] = clamp(real(_p[_i]), _min[_i - 1], _max[_i - 1])
+			global.nm_ropa = _n
+			global.nm_piel = _piel
+			var _ft = file_text_open_write(working_directory + "nm_ropa.dat")
+			file_text_write_string(_ft, pj_ropa_texto())
+			file_text_close(_ft)
+		}
+		catch (_e) { _falta = true }
+		if (global.jugador != _r.character)
+		{
+			global.jugador = clamp(_r.character, 0, 3)
+			with (obj_persistent) event_user(7)
+		}
+	}
+	else
+	{
+		_falta = true
+		online_send_character()
+	}
+	if (_falta) pj_subir()   // la cuenta aún no lo tenía: vale lo de este dispositivo para todos
+	return true
+}
 function skin_color(_v)
 {
 	var _cols = [c_white, make_colour_rgb(228, 24, 24), make_colour_rgb(40, 170, 60), make_colour_rgb(40, 100, 230), make_colour_rgb(250, 200, 0),
@@ -1051,7 +1606,9 @@ function skin_uniforme(_nombre, _col, _activo)
 // Pone el shader para dibujar el sprite _spr del jugador (si es uno de los marcados por
 // tools/skin_marcar.py: cada píxel lleva qué prenda es). Devuelve true si lo ha puesto (luego hay que
 // llamar a shader_reset)
-function skin_poner(_spr, _img = 0, _ropa = true)
+// _ropa: [ropa, piel] de quien se dibuja, o undefined si va con la de siempre. _dib: el sprite que se
+// dibuja de verdad si no es _spr (Luigi en NSMBU; ver jug_spr)
+function skin_poner(_spr, _img = 0, _ropa = undefined, _dib = _spr)
 {
 	skin_cargar()
 	if (!shader_is_compiled(sh_skin)) return false
@@ -1069,14 +1626,14 @@ function skin_poner(_spr, _img = 0, _ropa = true)
 	if (!ds_map_exists(global.skin_marcados, _spr)) return false
 	// En el tema glitch, Mario y Luigi van sin gorra
 	var _sin_gorra = glitch_activo() && ds_map_find_value(global.skin_marcados, _spr) == 1
-	_ropa = _ropa && global.skin_jugar == 1
-	if (!_ropa && !_sin_gorra) return false
+	var _con = is_array(_ropa)
+	if (!_con && !_sin_gorra) return false
 	shader_set(sh_skin)
-	if (_ropa)
+	if (_con)
 	{
-		var _r = global.nm_ropa
+		var _r = _ropa[0], _npiel = _ropa[1]
 		var _pieles = [make_colour_rgb(255, 183, 98), make_colour_rgb(255, 214, 170), make_colour_rgb(232, 160, 100), make_colour_rgb(176, 112, 64), make_colour_rgb(112, 68, 38)]
-		var _cpiel = _pieles[global.nm_piel]
+		var _cpiel = _pieles[_npiel]
 		skin_uniforme("u_gorra", skin_color(_r[0]), _r[0] > 0 && _r[0] < 13)
 		var _cami = _cpiel
 		if (_r[1] != 13) _cami = skin_color(_r[1])
@@ -1085,7 +1642,7 @@ function skin_poner(_spr, _img = 0, _ropa = true)
 		if (_r[2] == 13) skin_uniforme("u_peto", _cami, _r[1] > 0)
 		else skin_uniforme("u_peto", skin_color(_r[2]), _r[2] > 0)
 		skin_uniforme("u_zapa", skin_color(_r[4]), _r[4] > 0 && _r[4] < 13)
-		skin_uniforme("u_piel", _cpiel, global.nm_piel > 0)
+		skin_uniforme("u_piel", _cpiel, _npiel > 0)
 		skin_uniforme("u_pant", skin_color(_r[3]), _r[3] > 0 && _r[3] < 13)
 	}
 	else
@@ -1095,7 +1652,7 @@ function skin_poner(_spr, _img = 0, _ropa = true)
 	}
 	shader_set_uniform_f(shader_get_uniform(sh_skin, "u_sin_gorra"), _sin_gorra ? 1 : 0)
 	skin_uniforme("u_pelo", make_colour_rgb(110, 60, 24), true)
-	var _tex = sprite_get_texture(_spr, _img)
+	var _tex = sprite_get_texture(_dib, _img)
 	shader_set_uniform_f(shader_get_uniform(sh_skin, "u_tx"), texture_get_texel_width(_tex), texture_get_texel_height(_tex))
 	return true
 }
@@ -1103,12 +1660,249 @@ function skin_poner(_spr, _img = 0, _ropa = true)
 // draw_sprite_ext del jugador con su ropa del creador (si está activado y el sprite está marcado)
 function skin_dibujar(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
 {
-	// En multijugador solo el jugador 1 lleva su ropa (los demás, la de siempre)
-	var _otro = (variable_global_exists("mj_activo") && global.mj_activo && variable_instance_exists(id, "mj_j") && mj_j != 0)
-	var _sk = skin_poner(_spr, _img, !_otro)
-	draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
+	// En multijugador cada uno va con su personaje y su ropa (ver jug_spr y skin_de)
+	var _j = jug_num(), _dib = jug_spr(_spr)
+	if (_dib != _spr) _img = jug_img(_spr, _dib, _img)
+	var _otro_apl = (variable_global_exists("mj_activo") && global.mj_activo && variable_instance_exists(id, "mj_aplasta") && mj_aplasta > 0)
+	var _sk = skin_poner(_spr, _img, skin_de(_j), _dib)
+	// Otro jugador acaba de rebotar encima: se aplasta un poco y vuelve a su tamaño, sin despegar los pies
+	if (_otro_apl)
+	{
+		var _f = 0.35 * sin(pi * mj_aplasta / MJ_APLASTA_T)
+		_y += 32 * _f
+		_ys *= 1 - _f
+		_xs *= 1 + _f * 0.5
+	}
+	var _tuyo = pj_tex_spr(_spr, _dib, _j)   // tu personaje importado
+	if (_tuyo >= 0)
+	{
+		if _sk shader_reset()
+		_sk = false
+		_dib = _tuyo
+	}
+	draw_sprite_ext(_dib, _img, _x, _y, _xs, _ys, _rot, _col, _a)
 	if _sk
 		shader_reset()
+}
+
+// ---- Tu personaje importado (Niveles Mundiales → Maker) ----
+// Un pack con las imágenes de Mario, Luigi, Toad o Toadette (extensions/WebImport/web_import.js). Los sprites del juego
+// no se tocan: skin_dibujar cambia los de tu jugador por los del pack, así se puede quitar sin recargar.
+// global.pj_tex: ds_map sprite → sprite del pack; pj_tex_n: cuántas trae; pj_tex_pj: a quién cambia; pj_tex_usar: al jugar
+#macro PJ_TEX_FILE "nm_pj_tex.dat"
+function pj_tex_hay()
+{
+	return (variable_global_exists("pj_tex_n") && global.pj_tex_n > 0)
+}
+function pj_tex_guardar()
+{
+	var _ft = file_text_open_write(working_directory + PJ_TEX_FILE)
+	file_text_write_string(_ft, string(global.pj_tex_usar))
+	file_text_close(_ft)
+}
+// (en cada paso, desde obj_persistent)
+function pj_tex_paso()
+{
+	if (!variable_global_exists("pj_tex"))
+	{
+		global.pj_tex = ds_map_create()
+		global.pj_tex_n = 0
+		global.pj_tex_pj = 0
+		global.pj_tex_usar = 1
+		if file_exists(working_directory + PJ_TEX_FILE)
+		{
+			var _ft = file_text_open_read(working_directory + PJ_TEX_FILE)
+			global.pj_tex_usar = (string_trim(file_text_read_string(_ft)) == "0") ? 0 : 1
+			file_text_close(_ft)
+		}
+	}
+	var _e = web_pj_estado()
+	if (_e == "error" || _e == "ok 0")
+		scr_toast(1, tr("Ahí no hay imágenes de Mario, Luigi, Toad ni Toadette", "No Mario, Luigi, Toad or Toadette images there", "Aí não há imagens de Mario, Luigi, Toad nem Toadette", "Lì non ci sono immagini di Mario, Luigi, Toad o Toadette", "没有马力欧、路易吉、奇诺比奥或奇诺比珂的图片"))
+	else if (_e != "")
+	{
+		// Uno nuevo: fuera el de antes, y se pone el personaje al que cambia (el tuyo si lo trae)
+		pj_tex_vaciar()
+		var _c = string_split(web_pj_cuantos(), ","), _k = global.jugador
+		if (_k > 3 || real(_c[_k]) == 0)
+		{
+			_k = 0
+			for (var i = 1; i < 4; i++) if (real(_c[i]) > real(_c[_k])) _k = i
+			global.jugador = _k
+			with (obj_persistent) event_user(7)
+			online_send_character()
+		}
+		global.pj_tex_usar = 1
+		pj_tex_guardar()
+		scr_toast(0, tr("¡Personaje importado!", "Character imported!", "Personagem importado!", "Personaggio importato!", "角色已导入！"))
+	}
+	repeat (40)
+	{
+		var _t = web_pj_siguiente()
+		if (_t == "") exit
+		var _p = string_split(_t, "\n")
+		if (array_length(_p) < 3) continue
+		var _s = asset_get_index(_p[0])
+		if (_s < 0 || asset_get_type(_p[0]) != asset_sprite) continue
+		if (ds_map_exists(global.pj_tex, _s)) sprite_delete(ds_map_find_value(global.pj_tex, _s))
+		else global.pj_tex_n++
+		ds_map_set(global.pj_tex, _s, sprite_add(_p[2], max(1, tex_num(_p[1], 1)), false, false, sprite_get_xoffset(_s), sprite_get_yoffset(_s)))
+	}
+}
+function pj_tex_vaciar()
+{
+	var _k = ds_map_find_first(global.pj_tex)
+	while (!is_undefined(_k))
+	{
+		sprite_delete(ds_map_find_value(global.pj_tex, _k))
+		_k = ds_map_find_next(global.pj_tex, _k)
+	}
+	ds_map_clear(global.pj_tex)
+	global.pj_tex_n = 0
+}
+function pj_tex_borrar()
+{
+	web_pj_borrar()
+	pj_tex_vaciar()
+}
+// Sprite del pack con el que se dibuja al jugador _j, o -1 si va con el de siempre
+function pj_tex_spr(_spr, _dib, _j)
+{
+	if (!pj_tex_hay() || global.pj_tex_usar == 0) return -1
+	if (global.mj_activo)
+	{
+		if (_j < 0 || _j >= array_length(global.mj_jug)) return -1
+		var _g = global.mj_jug[_j]
+		if (global.mp_red) { if (_g.pad != MJ_RED_LOCAL) return -1 }
+		else if (_j != 0) return -1
+	}
+	var _q = _dib
+	if (!ds_map_exists(global.pj_tex, _q)) _q = _spr
+	if (!ds_map_exists(global.pj_tex, _q)) return -1
+	// (Luigi usa en NSMBU los mismos sprites que Mario)
+	if (global.jugador == 1 && string_pos("spr_NSMBU_mario", sprite_get_name(_q)) == 1) return -1
+	var _n = ds_map_find_value(global.pj_tex, _q)
+	return (sprite_get_width(_n) > 0) ? _n : -1
+}
+// Para los menús: [sprite, x, y, ancho, alto] del dibujo de estar quieto, o undefined
+function pj_tex_vista()
+{
+	if (!pj_tex_hay()) return undefined
+	var _v = web_pj_vista(clamp(global.jugador, 0, 3))
+	if (_v == "") return undefined
+	var _p = string_split(_v, ","), _s = asset_get_index(_p[0])
+	if (_s < 0 || !ds_map_exists(global.pj_tex, _s)) return undefined
+	var _n = ds_map_find_value(global.pj_tex, _s)
+	if (sprite_get_width(_n) <= 0) return undefined
+	return [_n, real(_p[1]), real(_p[2]), real(_p[3]), real(_p[4])]
+}
+
+// ---- Personaje y ropa de cada jugador en multijugador ----
+// Tu ropa en texto (los 19 valores de nm_ropa, la piel y los tamaños), para mandarla a la sala. Vacío
+// si no juegas con tu personaje del creador
+function skin_texto()
+{
+	skin_cargar()
+	if (global.skin_jugar != 1 || pj_tex_hay()) return ""
+	var _s = ""
+	for (var _i = 0; _i < 19; _i++) _s += string(global.nm_ropa[_i]) + ","
+	return _s + string(global.nm_piel)
+}
+// Texto de otro jugador → [ropa, piel], o undefined si no lleva o no vale
+function skin_leer(_s)
+{
+	if (!is_string(_s) || _s == "") return undefined
+	var _p = string_split(_s, ","), _r = []
+	if (array_length(_p) < 20) return undefined
+	try
+	{
+		// (colores: 0-13; el resto no se usa al jugar)
+		for (var _i = 0; _i < 19; _i++) _r[_i] = (_i < 5) ? clamp(floor(real(_p[_i])), 0, 13) : 0
+		return [_r, clamp(floor(real(_p[19])), 0, 4)]
+	}
+	catch (_e) { }
+	return undefined
+}
+// Ropa con la que se dibuja el jugador _j: en red cada uno la suya; en el mismo PC solo hay un
+// personaje del creador y es del jugador 1
+function skin_de(_j)
+{
+	skin_cargar()
+	var _mia = undefined
+	if (global.skin_jugar == 1 && !pj_tex_hay()) _mia = [global.nm_ropa, global.nm_piel]
+	if (!variable_global_exists("mj_activo") || !global.mj_activo) return _mia
+	if (_j < 0 || _j >= array_length(global.mj_jug)) return undefined
+	var _g = global.mj_jug[_j]
+	if (global.mp_red)
+	{
+		if (_g.pad == MJ_RED_LOCAL) return _mia
+		if (variable_struct_exists(_g, "ropa")) return _g.ropa
+		return undefined
+	}
+	if (_j == 0) return _mia
+	return undefined
+}
+// (en el Create de los objetos que sustituyen a un Mario: meta, puerta, muerte...) recuerda de qué
+// jugador es, para dibujarlo con su personaje y su ropa
+function jug_marcar()
+{
+	if (!global.mj_activo) exit
+	var _m = noone
+	try { if (instance_exists(other) && mj_es_mario(other.object_index)) _m = other.id } catch (_e) { }
+	if (_m == noone && instance_exists(global.mj_ctx) && variable_instance_exists(global.mj_ctx, "mj_j")) _m = global.mj_ctx
+	if (_m == noone && instance_exists(global.mj_dueno)) _m = global.mj_dueno
+	if (_m != noone && variable_instance_exists(_m, "mj_j")) jug_j = _m.mj_j
+}
+// (en el contexto de lo que se dibuja) número de jugador
+function jug_num()
+{
+	if (!variable_global_exists("mj_activo") || !global.mj_activo) return 0
+	if (variable_instance_exists(id, "mj_j")) return mj_j
+	if (variable_instance_exists(id, "jug_j")) return jug_j
+	return 0
+}
+// Sprite de NSMBU o 3D World con el que se dibuja a este jugador. Esos estilos cambian los sprites de
+// Mario por los de Luigi para todos a la vez (luigi_nsmbu_sync); aquí se coge el del personaje de cada uno
+function jug_spr(_spr, _j = jug_num())
+{
+	if (!variable_global_exists("mj_activo") || !global.mj_activo || global.apariencia != 3) return _spr
+	if (_j < 0 || _j >= array_length(global.mj_jug)) return _spr
+	var _luigi = (global.mj_jug[_j].pj == 1)
+	if (_luigi == global.lui_activo) return _spr
+	var _3dw = (global.estilo_3dw == 1), _nw = newer_es()
+	if (!variable_global_exists("jug_sprs")) global.jug_sprs = ds_map_create()
+	var _clave = string(real(_spr)) + (_luigi ? "l" : "m") + string(global.estilo_3dw)
+	if (ds_map_exists(global.jug_sprs, _clave)) return ds_map_find_value(global.jug_sprs, _clave)
+	var _n = sprite_get_name(_spr), _r = -1
+	if (_luigi)
+	{
+		if (_3dw) _r = asset_get_index("s3dl_" + _n)
+		if (_r < 0) _r = asset_get_index("slui_" + _n)
+	}
+	else
+	{
+		if (_3dw) _r = asset_get_index("s3dw_" + _n)
+		if (_nw) _r = asset_get_index("snw_" + _n)
+		if (_r < 0) _r = jug_copia(luigi_nsmbu_lista(), global.lui_copias, _n)
+		if (_r < 0 && _3dw) _r = jug_copia(luigi_gato_lista(), global.lui_gcopias, _n)
+	}
+	if (_r < 0) _r = _spr
+	ds_map_add(global.jug_sprs, _clave, _r)
+	return _r
+}
+function jug_copia(_l, _copias, _n)
+{
+	for (var _i = 0; _i < min(array_length(_l), array_length(_copias)); _i++)
+		if (_l[_i] == _n) return _copias[_i]
+	return -1
+}
+// Fotograma equivalente si el dibujo del otro personaje tiene más o menos fotogramas
+function jug_img(_spr, _dib, _img)
+{
+	if (_img < 0) _img = image_index
+	var _a = sprite_get_number(_spr), _b = sprite_get_number(_dib)
+	if (_a == _b || _a < 1) return _img
+	return floor((floor(_img) mod _a) * _b / _a)
 }
 
 // ---- Tema glitch ----
@@ -1163,11 +1957,13 @@ function glitch_sync()
 	// (-1: sin copia; si no, al rellenar el hueco GML pondría 0, que es un sprite de verdad)
 	if (array_length(global.gl_copias) < _n) global.gl_copias = array_create(_n, -1)
 	var _3dw = variable_global_exists("e3dw_activo") && global.e3dw_activo
+	var _nw = newer_es()
 	for (var i = 0; i < _n; i++)
 	{
 		var _s = asset_get_index(_l[i])
 		if (_s < 0) continue
 		var _g = -1
+		if (_nw) _g = asset_get_index("sgl_snw_" + _l[i])
 		if (_3dw) _g = asset_get_index("sgl_s3dw_" + _l[i])
 		if (_g < 0) _g = asset_get_index("sgl_" + _l[i])
 		if (_g < 0) continue
@@ -1211,6 +2007,7 @@ function glitch_estilo()
 function glitch_musica(_editor)
 {
 	var _e = glitch_estilo()   // "smb1_", "smb3_", "nsmbu_", "3dw_" o "" (SMW)
+	if (newer_es()) _e = "newer_"
 	var _n = "snd_music_glitch"
 	if (_e != "") _n += "_" + string_copy(_e, 1, string_length(_e) - 1)
 	if (_editor) _n += "_editor"
@@ -1240,6 +2037,39 @@ function apk_red_json()
 {
     return json_stringify({ token: online_logged_in() ? global.online_token : "", user: online_logged_in() ? global.online_user : "", jugador: global.jugador, idioma: global.idioma })
 }
+// (web de la APK) un botón del menú principal: la web se cierra, lista otra vez en el multijugador en red, y la
+// app nativa va a esa pantalla
+function apk_red_salir(_destino)
+{
+    snd3dw_play(snd_modo_historia, 0, false)
+    web_apk_ir(_destino)
+    room_restart()
+}
+// (app nativa) la web se ha cerrado con un botón del menú
+function apk_red_llegar(_destino)
+{
+    if (_destino == "") exit
+    audio_stop_all()
+    global.type_consult = -4
+    global.map_consult = -4
+    switch (_destino)
+    {
+        case "editor": room_goto(rm_editor); break
+        case "guardabot": room_goto(rm_guardabot); break
+        case "desafio":
+        case "mundiales":
+            if (_destino == "desafio") global.sf_abrir = 1
+            if (room == rm_course_world) room_restart(); else room_goto(rm_course_world)
+            break
+        case "salir": scr_init_globals(); room_goto(rm_title); break
+        case "sesion": online_logout(); room_goto(rm_title); break
+        case "ajustes":
+            // Niveles Mundiales, con los Ajustes abiertos
+            global.ajustes_abrir = true
+            if (room == rm_course_world) room_restart(); else room_goto(rm_course_world)
+            break
+    }
+}
 // (web) aplica esos datos
 function apk_red_aplicar(_apk)
 {
@@ -1265,4 +2095,106 @@ function tv_es_tele()
     if (TV_NATIVO) return apkEsTele() == 1
     if (IS_WEB) return web_tv_activo() == 1
     return false
+}
+
+// draw_sprite_ext sin girar, pintando solo lo que cae dentro del rectángulo (_x1, _y1) - (_x2, _y2)
+function dibujar_recortado(_spr, _img, _x, _y, _sx, _sy, _x1, _y1, _x2, _y2) {
+	var _px = _x - sprite_get_xoffset(_spr) * _sx, _py = _y - sprite_get_yoffset(_spr) * _sy
+	var _l = max(0, (_x1 - _px) / _sx), _t = max(0, (_y1 - _py) / _sy)
+	var _r = min(sprite_get_width(_spr), (_x2 - _px) / _sx), _b = min(sprite_get_height(_spr), (_y2 - _py) / _sy)
+	if (_r <= _l || _b <= _t) exit
+	draw_sprite_part_ext(_spr, _img, _l, _t, _r - _l, _b - _t, _px + _l * _sx, _py + _t * _sy, _sx, _sy, c_white, 1)
+}
+
+// Formas hechas con píxeles del juego, con el color y la transparencia puestos (draw_set_colour, draw_set_alpha).
+// Las de GameMaker salen lisas desde que la pantalla se dibuja a la resolución de la ventana (scr_suave).
+function px_caja(_x, _y, _w, _h) {
+	if (_w > 0 && _h > 0) draw_sprite_ext(spr_carro_punto, 0, _x, _y, _w, _h, 0, draw_get_colour(), draw_get_alpha())
+}
+function px_borde(_x1, _y1, _x2, _y2) {
+	px_caja(_x1, _y1, _x2 - _x1 + 1, 1)
+	px_caja(_x1, _y2, _x2 - _x1 + 1, 1)
+	px_caja(_x1, _y1 + 1, 1, _y2 - _y1 - 1)
+	px_caja(_x2, _y1 + 1, 1, _y2 - _y1 - 1)
+}
+// Cada fila de la forma empieza en _in[fila]; el borde llega hasta donde empieza la fila de fuera
+function px_filas(_x, _y, _w, _in, _borde) {
+	var _n = array_length(_in)
+	for (var i = 0; i < _n; i++)
+	{
+		var _a = _in[i]
+		if (!_borde) { px_caja(_x + _a, _y + i, _w - _a * 2, 1); continue }
+		if (i == 0 || i == _n - 1) { px_caja(_x + _a, _y + i, _w - _a * 2, 1); continue }
+		var _l = max(1, max(_in[i - 1], _in[i + 1]) - _a)
+		px_caja(_x + _a, _y + i, _l, 1)
+		px_caja(_x + _w - _a - _l, _y + i, _l, 1)
+	}
+}
+// Óvalo de _w x _h con la esquina en (_x, _y)
+function px_ovalo(_x, _y, _w, _h, _borde) {
+	var _in = []
+	for (var i = 0; i < _h; i++)
+	{
+		var _d = (i + 0.5 - _h / 2) / (_h / 2)
+		array_push(_in, min(round(_w / 2 - _w / 2 * sqrt(max(0, 1 - _d * _d))), floor((_w - 1) / 2)))
+	}
+	px_filas(_x, _y, _w, _in, _borde)
+}
+function px_circulo(_x, _y, _r, _borde) {
+	px_ovalo(round(_x - _r), round(_y - _r), round(_r * 2), round(_r * 2), _borde)
+}
+function px_elipse(_x1, _y1, _x2, _y2, _borde) {
+	px_ovalo(round(_x1), round(_y1), max(1, round(_x2 - _x1)), max(1, round(_y2 - _y1)), _borde)
+}
+// Como draw_roundrect_ext (los dos últimos tamaños son el diámetro de la esquina)
+function px_roundrect(_x1, _y1, _x2, _y2, _dx, _dy, _borde) {
+	var _w = _x2 - _x1 + 1, _h = _y2 - _y1 + 1, _r = min(floor(_dx / 2), floor(_h / 2))
+	var _in = []
+	for (var i = 0; i < _r; i++) array_push(_in, _r - round(sqrt(_r * _r - (_r - i - 0.5) * (_r - i - 0.5))))
+	for (var i = 0; i < _r; i++)
+	{
+		var _a = _in[i], _l = _w - _a * 2
+		if (_borde && i > 0) _l = max(1, _in[i - 1] - _a)
+		px_caja(_x1 + _a, _y1 + i, _l, 1)
+		px_caja(_x1 + _a, _y2 - i, _l, 1)
+		if (_borde && i > 0)
+		{
+			px_caja(_x2 + 1 - _a - _l, _y1 + i, _l, 1)
+			px_caja(_x2 + 1 - _a - _l, _y2 - i, _l, 1)
+		}
+	}
+	if (_borde)
+	{
+		px_caja(_x1, _y1 + _r, 1, _h - _r * 2)
+		px_caja(_x2, _y1 + _r, 1, _h - _r * 2)
+	}
+	else px_caja(_x1, _y1 + _r, _w, _h - _r * 2)
+}
+// Línea de cuadritos de 2x2
+function px_linea(_x1, _y1, _x2, _y2) {
+	var _n = max(1, abs(_x2 - _x1), abs(_y2 - _y1))
+	for (var i = 0; i <= _n; i++) px_caja(round(_x1 + (_x2 - _x1) * i / _n) - 1, round(_y1 + (_y2 - _y1) * i / _n) - 1, 2, 2)
+}
+// La X de cerrar: _n x _n
+function px_equis(_x, _y, _n) {
+	for (var i = 0; i < _n - 1; i++)
+	{
+		px_caja(_x + i, _y + i, 2, 2)
+		px_caja(_x + _n - 2 - i, _y + i, 2, 2)
+	}
+}
+// Estrellita de 5x5 o, si no es grande, de 3x3
+function px_estrella(_x, _y, _grande) {
+	if (_grande)
+	{
+		px_caja(_x + 2, _y, 1, 1)
+		px_caja(_x, _y + 1, 5, 1)
+		px_caja(_x + 1, _y + 2, 3, 2)
+		px_caja(_x, _y + 4, 2, 1)
+		px_caja(_x + 3, _y + 4, 2, 1)
+		exit
+	}
+	px_caja(_x + 1, _y, 1, 1)
+	px_caja(_x, _y + 1, 3, 1)
+	px_caja(_x + 1, _y + 2, 1, 1)
 }

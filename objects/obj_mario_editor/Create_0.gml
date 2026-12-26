@@ -21,6 +21,7 @@ y_start = 152
 prev_x = x
 prev_y = y
 drop_lock = 0
+depth = -8   // delante de las cartas de sonido
 laller = depth
 x_draw = x
 y_draw = y

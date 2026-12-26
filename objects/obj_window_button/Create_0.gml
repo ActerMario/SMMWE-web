@@ -2,6 +2,9 @@ image_speed = 0
 image_index = 0
 v_speed = 0.2
 effect_hover = 0
+icono = -1   // si no es -1, se dibuja este sprite en vez de una carta
+icono_f = 0
+icono_e = 1
 anim = 0
 if (obj_levelmanager.editor_sonidos == 1)
     sprite_object = spr_cards_sounds

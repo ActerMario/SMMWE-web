@@ -22,7 +22,7 @@ def familia(nombre):
     """(estilo, personaje) o None. Estilo: 0 SMB, 1 SMB3, 2 SMW, 3 NSMBU / 3D World"""
     m = re.match(r'^slui_', nombre)
     if m: return (3, 1)
-    m = re.match(r'^(s3dw_)?spr_(SMB_|SMB3_|NSMBU_)?(mario|luigi|toadette|toad)(_|jump_start$)', nombre)
+    m = re.match(r'^(s3dw_|snw_)?spr_(SMB_|SMB3_|NSMBU_)?(mario|luigi|toadette|toad)(_|jump_start$)', nombre)
     if not m: return None
     est = {'SMB_': 0, 'SMB3_': 1, None: 2, 'NSMBU_': 3}[m.group(2)]
     if m.group(1): est = 3
@@ -70,7 +70,8 @@ def papel(c, fam):
     rgb = c[:3]
     if est < 3:
         for k, cols in PALETAS[fam].items():
-            if rgb in cols: return k
+            # (sin los 2 bits de la marca: así se puede volver a marcar un sprite ya marcado)
+            if any(all(a >> 2 == b >> 2 for a, b in zip(rgb, q)) for q in cols): return k
         return None
     h, s, v = hsv(rgb)
     d = abs(h - TONO_PJ[pj]); d = min(d, 1 - d)
@@ -98,7 +99,7 @@ def componentes(puntos):
         res.append(comp)
     return res
 
-def clasificar(im, fam):
+def clasificar(im, fam, nombre=""):
     """{(x, y): grupo} de un fotograma"""
     est, pj = fam
     w, h = im.size
@@ -163,7 +164,44 @@ def clasificar(im, fam):
             # SMB3: el negro de dentro (no el contorno) debajo de la cara es el peto
             if cara_abajo < y < top + 0.9 * H and all(q in op for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))):
                 g[p] = PETO
+    if est == 0 and not toad and re.search('_(small|big|hen)_', nombre): smb_a_medida(g, op, pap, comps, top, bot, nombre)
     return g
+
+def smb_a_medida(g, op, pap, comps, top, bot, nombre):
+    """Mario y Luigi de SMB: el pelo, la camiseta y los zapatos son del mismo color, y también la gorra y el
+    peto. La cabeza mide siempre lo mismo, así que se separan por la altura desde la gorra y por trozos"""
+    P = [p for p, k in pap.items() if k == 'P']
+    if not P: return
+    filas = Counter(y for x, y in P)
+    gorra = min(y for y, n in filas.items() if n >= 3)
+    grande = '_big_' in nombre
+    barbilla = gorra + (10 if grande else 6)
+    entero = not re.search('drybones|shoe', nombre)   # en la bota y en el esqueleto no se ven los pies
+    cuerpo = max(1, bot - barbilla)
+    ox0, ox1 = min(q[0] for q in op), max(q[0] for q in op)
+    for p in P: g[p] = GORRA if p[1] <= gorra + (5 if grande else 3) else PETO
+    Z = {p for p, k in pap.items() if k == 'Z'}
+    for q in Z: g.pop(q, None)
+    for comp in componentes({p for p in Z if p[1] > barbilla}):
+        xs = [q[0] for q in comp]; ys = [q[1] for q in comp]
+        cy = sum(ys) / len(ys)
+        bajo = cy > barbilla + 0.5 * cuerpo
+        for q in comp: g[q] = CAMI
+        if not entero: continue
+        if bajo and len(comp) >= 4 and (max(ys) >= bot - 1 or max(xs) >= ox1 - 1 or min(xs) <= ox0 + 1):
+            for q in comp: g[q] = ZAPA
+        elif bajo and len(comp) <= 8:
+            for q in comp: g[q] = PETO   # las arrugas del pantalón
+        elif 'duck' not in nombre:
+            for q in comp:
+                if q[1] >= barbilla + 0.55 * cuerpo: g[q] = ZAPA
+    # La manga del brazo levantado: lo marrón que hay debajo de la mano, a un lado de la cara
+    if 'jump' not in nombre: return
+    for c in comps:
+        if len(c) < 4 or min(q[1] for q in c) > gorra: continue
+        hx0, hx1 = min(q[0] for q in c), max(q[0] for q in c)
+        for (x, y) in Z:
+            if max(q[1] for q in c) - 1 <= y <= barbilla and hx0 - 1 <= x <= hx1 + 1 and x >= ox1 - (2 if grande else 3): g[(x, y)] = CAMI
 
 def lista_sprites():
     out = []
@@ -181,7 +219,7 @@ def referencias(sprites):
         if not re.search(r'_(big|small)?_?(idle|walk)$', n): continue
         for rutas in fotogramas(n)[:2]:
             im = Image.open(rutas[0]).convert('RGBA')
-            for p, gr in clasificar(im, fam).items():
+            for p, gr in clasificar(im, fam, n).items():
                 v = round(max(im.getpixel(p)[:3]) / 255, 2)
                 cnt.setdefault((fam, gr), Counter())[v] += 1
     return {k: c.most_common(1)[0][0] for k, c in cnt.items()}
@@ -190,8 +228,8 @@ def tono(v, ref):
     f = v / max(ref, 0.05)
     return min(range(8), key=lambda i: abs(TONOS[i] - f))
 
-def marcar(im, fam, refs):
-    g = clasificar(im, fam)
+def marcar(im, fam, refs, nombre=""):
+    g = clasificar(im, fam, nombre)
     px = im.load()
     w, h = im.size
     for y in range(h):
@@ -209,9 +247,9 @@ def marcar(im, fam, refs):
             px[x, y] = (r, gg, b, 255)
     return im
 
-def pintar_prueba(im, fam, refs):
+def pintar_prueba(im, fam, refs, nombre=""):
     cols = {GORRA: (0, 200, 0), CAMI: (255, 230, 0), PETO: (40, 80, 255), ZAPA: (160, 0, 200), PIEL: (90, 50, 20), PANT: (0, 230, 230)}
-    g = clasificar(im, fam)
+    g = clasificar(im, fam, nombre)
     out = im.copy(); px = out.load()
     for p, gr in g.items():
         c = im.getpixel(p)
@@ -228,7 +266,7 @@ if __name__ == '__main__':
         for n, fam in sprites:
             if nombres is not None and not any(re.search(x, n) for x in nombres): continue
             ims = [Image.open(r[0]).convert('RGBA') for r in fotogramas(n)[:3]]
-            filas.append([i for im in ims for i in (im, pintar_prueba(im, fam, refs))])
+            filas.append([i for im in ims for i in (im, pintar_prueba(im, fam, refs, n))])
         S = 4
         todas = [i for f in filas for i in f]
         CW = max(i.width for i in todas) * S + 4; CH = max(i.height for i in todas) * S + 4
@@ -248,7 +286,7 @@ if __name__ == '__main__':
             if solo is not None and not re.search(solo, n): continue
             for rutas in fotogramas(n):
                 base = Image.open(rutas[0]).convert('RGBA')
-                g_im = marcar(base.copy(), fam, refs)
+                g_im = marcar(base.copy(), fam, refs, n)
                 for r in rutas:
                     im = Image.open(r).convert('RGBA')
                     if im.size != base.size: continue

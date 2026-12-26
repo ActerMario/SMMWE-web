@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 if (wings == 1)
 {
     if (global.apariencia == 3)

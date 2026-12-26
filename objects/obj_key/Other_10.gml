@@ -1,5 +1,8 @@
-snd3dw_stop(snd_SMB3_key_destroy)
-snd3dw_play(snd_SMB3_key_destroy, 0, false)
+var _sk = snd_SMB_key_destroy
+if (global.apariencia == 3) _sk = snd_NSMBU_key_destroy
+else if (global.apariencia == 2) _sk = snd_SMB3_key_destroy
+snd3dw_stop(_sk)
+snd3dw_play(_sk, 0, false)
 imdead = instance_create((x + 8), (y + 8), obj_enemy_dead)
 imdead.girar = 1
 imdead.direct = 1

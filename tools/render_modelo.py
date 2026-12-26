@@ -11,7 +11,7 @@ NS = '{http://www.collada.org/2005/11/COLLADASchema}'
 def cargar(dirm):
     dae = [f for f in os.listdir(dirm) if f.endswith('.dae')][0]
     r = E.parse(os.path.join(dirm, dae)).getroot()
-    tex = np.asarray(Image.open(os.path.join(dirm, 'Hammer_Alb.png')).convert('RGBA'), dtype=np.float32) / 255
+    tex = np.asarray(Image.open(os.path.join(dirm, [f for f in os.listdir(dirm) if f.endswith('_Alb.png')][0])).convert('RGBA'), dtype=np.float32) / 255
     mallas = []
     for g in r.iter(NS + 'geometry'):
         src = {}
@@ -34,6 +34,12 @@ def cargar(dirm):
                 m[i.get('semantic')] = src[s][p[:, int(i.get('offset'))]]
             mallas.append(m)
     return mallas, tex
+
+ESPEJO = False   # True: la textura se repite reflejada (la campana)
+def _rep(k):
+    if not ESPEJO: return k % 1
+    k = k % 2
+    return np.where(k < 1, k, 2 - k)
 
 def rot(yaw, pitch, roll):
     y, p, r = map(math.radians, (yaw, pitch, roll))
@@ -83,8 +89,8 @@ def render(mallas, tex, R, tam, sup=8, margen=0.04):
                 uv = m['TEXCOORD'][t:t+3]
                 u = a * uv[0, 0] + b * uv[1, 0] + cc * uv[2, 0]
                 v = a * uv[0, 1] + b * uv[1, 1] + cc * uv[2, 1]
-                tx = np.clip((u % 1) * tw, 0, tw - 1).astype(int)
-                ty = np.clip((1 - v % 1) * th, 0, th - 1).astype(int)
+                tx = np.clip(_rep(u) * tw, 0, tw - 1).astype(int)
+                ty = np.clip(_rep(1 - v) * th, 0, th - 1).astype(int)
                 col = tex[ty, tx, :3]
             else:
                 cl = m['COLOR'][t:t+3][:, :3]
@@ -100,6 +106,21 @@ def render(mallas, tex, R, tam, sup=8, margen=0.04):
     rgb = (a[..., :3] * a[..., 3:4]).sum((1, 3)) / np.maximum(a[..., 3].sum((1, 3)), 1e-6)[..., None]
     out = np.dstack([rgb, (alpha > 0.4).astype(np.float32)])
     return Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
+
+def render_pixel(mallas, tex, R, tam, ss=8, margen=0.0, borde=0.84):
+    """como render, pero sin suavizado: borde duro y en cada píxel un solo color (el del grupo que más ocupa)"""
+    b = np.asarray(render(mallas, tex, R, tam * ss, 1, margen)).astype(float)
+    b = b.reshape(tam, ss, tam, ss, 4).transpose(0, 2, 1, 3, 4).reshape(tam, tam, ss * ss, 4)
+    m = b[..., 3] > 0; c = m.mean(2) >= .5; o = np.zeros((tam, tam, 4), np.uint8)
+    yy, xx = np.mgrid[:ss, :ss]
+    w = np.exp(-(((yy - (ss - 1) / 2) ** 2 + (xx - (ss - 1) / 2) ** 2) / (ss * .45) ** 2)).ravel()
+    P = np.pad(c, 1); sombra = ~P[2:, 1:-1] | ~P[1:-1, 2:]
+    for y, x in np.argwhere(c):
+        k = m[y, x]; p = b[y, x][k][:, :3]; q = w[k]
+        d = np.abs(p[:, None] - p[None]).sum(-1)
+        z = d[(np.exp(-(d / 60) ** 2) * q[None]).sum(1).argmax()] < 70
+        o[y, x] = [*((p[z] * q[z][:, None]).sum(0) / q[z].sum() * (borde if sombra[y, x] else 1)), 255]
+    return Image.fromarray(o, 'RGBA')
 
 if __name__ == '__main__':
     d, out, yaw, pitch, roll, tam = sys.argv[1:7]

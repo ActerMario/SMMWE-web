@@ -1,3 +1,4 @@
+if (variable_instance_exists(id, "no_vuelve")) { instance_destroy(); exit }   // el de un enemigo de hielo no reaparece
 with (instance_create(xstart, ystart, obj_icicle))
 {
     image_xscale = 0.2

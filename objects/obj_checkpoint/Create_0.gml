@@ -1,5 +1,5 @@
 image_speed = 0
-if (room == global.checkpointroom)
+if (room == global.checkpointroom && global.zona == global.checkpoint_zona)
 {
     switch global.apariencia
     {

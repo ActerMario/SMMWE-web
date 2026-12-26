@@ -131,15 +131,15 @@ function online_level_payload(_file, _name) {
 	if (_mundos == 0)
 		return undefined
 	var _map = ds_list_find_value(ds_map_find_value(ds_map_find_value(_mundos, "MAIN"), "AJUSTES"), 0)
-	// Estilo en Niveles Mundiales: 4 = 3D World (en el nivel es apariencia 3 + estilo_3dw, scr_estilo_3dw)
+	// Estilo en Niveles Mundiales: 4 = 3D World y 5 = Newer (en el nivel es apariencia 3 + estilo_3dw, scr_estilo_3dw)
 	var _estilo = ds_map_find_value(_map, "apariencia")
-	if (_estilo == 3 && estilo_3dw_de(_map) == 1)
-		_estilo = 4
+	if (_estilo == 3) _estilo += estilo_3dw_de(_map)
 	var _payload = {
 		name: _name,
 		description: ds_map_exists(_map, "description") ? string(ds_map_find_value(_map, "description")) : "",
 		style: _estilo,
 		theme: online_theme_index(ds_map_find_value(_map, "entorno"), ds_map_find_value(_map, "modo_noche")),
+		theme2: online_tema_zona2(_mundos),
 		tag1: ds_map_find_value(_map, "etiqueta1"),
 		tag2: ds_map_find_value(_map, "etiqueta2"),
 		lang: global.idioma,
@@ -147,6 +147,21 @@ function online_level_payload(_file, _name) {
 	}
 	ds_map_destroy(_mundos)
 	return _payload
+}
+
+// Tema de la zona secundaria (-1 si no hay ninguna tubería que lleve a ella)
+function online_tema_zona2(_mundos) {
+	if (!ds_map_exists(_mundos, "SUB1")) return -1
+	var _sub = ds_map_find_value(_mundos, "SUB1")
+	if (!zona_es_area(_sub)) return -1
+	var _t = ds_map_find_value(ds_map_find_value(_mundos, "MAIN"), "TUBERIAS")
+	for (var i = 0; i < ds_list_size(_t); i++)
+		if (ds_map_find_value(ds_list_find_value(_t, i), "warp") == 3)
+		{
+			var _a = zona_ajuste(_sub)
+			return online_theme_index(ds_map_find_value(_a, "entorno"), ds_map_find_value(_a, "modo_noche"))
+		}
+	return -1
 }
 
 // Mismo orden que spr_cards_entorno / obj_gb_level
@@ -172,6 +187,52 @@ function online_theme_index(_entorno, _noche) {
 }
 
 // Guarda los datos descargados como .swe sin añadirlos al índice de Guardabot
+// Android: carpeta de los niveles. Es SMM_WE, a la vista en el almacenamiento del móvil; mientras no haya permiso para
+// escribir ahí se usa una carpeta propia del juego (si no, el nivel no se guardaba y la partida empezaba vacía y se
+// cerraba). Al dar el permiso, los niveles guardados en la propia se pasan a SMM_WE
+function carpeta_niveles() {
+	if (IS_WEB || os_type != os_android) exit
+	var _dentro = game_save_id + "Niveles", _ok = false
+	if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_granted)
+	{
+		var _fuera = getDire1("SMM_WE")
+		if (_fuera != "")
+		{
+			var _p = _fuera + "/_prueba.tmp", _b = buffer_create(1, buffer_fixed, 1)
+			buffer_write(_b, buffer_u8, 49)
+			buffer_save(_b, _p)
+			buffer_delete(_b)
+			if (file_exists(_p))
+			{
+				_ok = true
+				file_delete(_p)
+			}
+		}
+	}
+	if (!_ok)
+	{
+		if (!directory_exists(_dentro)) directory_create(_dentro)
+		global.directorio_temp = _dentro
+		global.directorio = _dentro + "/"
+		exit
+	}
+	global.directorio_temp = _fuera
+	global.directorio = _fuera + "/"
+	if (!directory_exists(_dentro)) exit
+	var _l = []
+	for (var _f = file_find_first(_dentro + "/*.swe", 0); _f != ""; _f = file_find_next()) array_push(_l, _f)
+	file_find_close()
+	for (var i = 0; i < array_length(_l); i++)
+	{
+		var _de = _dentro + "/" + _l[i], _a = global.directorio + _l[i]
+		if (_l[i] != ONLINE_TMP_LEVEL)   // (nunca encima de otro nivel con el mismo nombre)
+			for (var n = 2; file_exists(_a); n++) _a = global.directorio + string_replace(_l[i], ".swe", " (" + string(n) + ").swe")
+		else if (file_exists(_a)) file_delete(_a)
+		file_copy(_de, _a)
+		if (file_exists(_a)) file_delete(_de)
+	}
+}
+
 function online_write_level(_file, _data) {
 	// Se borra el anterior para que, si falla la escritura, nunca se cargue un nivel viejo
 	if (file_exists(_file))
@@ -225,7 +286,7 @@ function online_login_success(_token, _user, _remember, _password) {
 	global.online_token = _token
 	global.online_user = _user
 	online_apply_session()
-	online_send_character()
+	// (el personaje y la ropa se bajan de la cuenta: pj_cuenta_paso, en scr_web)
 	// Se recuerda siempre el usuario; la contraseña solo con "Guardar contraseña"
 	var _f = file_text_open_write(working_directory + ONLINE_LOGIN_FILE)
 	file_text_write_string(_f, _user)
@@ -321,42 +382,162 @@ function nivel_completado(_nombre) {
 
 // ---- Desafío de Mario Sin Fin: partida guardada por dificultad ----
 // Las vidas cuentan siempre: se guardan en cuanto se pierde una (aunque cierres el juego a mitad de nivel)
+// Desde la 3.0.0 la partida va con la cuenta (como en la 3.6.0): aquí queda una copia, y "pend" dice que aún no se
+// ha podido subir (sin conexión); al volver a entrar se sube
 function sinfin_archivo(_d) { return working_directory + "sinfin_" + string(_d) + ".dat"; }
+function sinfin_leer(_d)
+{
+	if (!file_exists(sinfin_archivo(_d))) return undefined;
+	var _f = file_text_open_read(sinfin_archivo(_d))
+	var _t = file_text_read_string(_f)
+	file_text_close(_f)
+	var _p = undefined
+	try { _p = json_parse(_t) } catch (_e) { _p = undefined }
+	if (!is_struct(_p)) return undefined;
+	if (!variable_struct_exists(_p, "vidas")) _p.vidas = 10
+	if (!variable_struct_exists(_p, "superados")) _p.superados = 0
+	if (!variable_struct_exists(_p, "nodo")) _p.nodo = 0
+	if (!variable_struct_exists(_p, "jugados")) _p.jugados = ""
+	if (!variable_struct_exists(_p, "saltados")) _p.saltados = 0
+	if (!variable_struct_exists(_p, "pend")) _p.pend = 1
+	if (!variable_struct_exists(_p, "temas")) _p.temas = [-1, -1, -1, -1, -1, -1]
+	if (!is_array(_p.temas)) _p.temas = [-1, -1, -1, -1, -1, -1]
+	if (!variable_struct_exists(_p, "ultimo")) _p.ultimo = undefined
+	if (!is_struct(_p.ultimo)) _p.ultimo = undefined
+	if (!variable_struct_exists(_p, "cuenta")) _p.cuenta = global.online_user   // de antes de la nube: de quien entra
+	return _p;
+}
+function sinfin_escribir(_d, _p)
+{
+	var _f = file_text_open_write(sinfin_archivo(_d))
+	file_text_write_string(_f, json_stringify(_p))
+	file_text_close(_f)
+}
 function sinfin_guardar()
 {
-	var _f = file_text_open_write(sinfin_archivo(global.sf_estrellas))
-	file_text_write_string(_f, json_stringify({ vidas: global.lives, superados: global.sf_superados, nodo: global.sf_nodo, jugados: global.sf_jugados }))
-	file_text_close(_f)
+	var _p = { vidas: global.lives, superados: global.sf_superados, nodo: global.sf_nodo, jugados: global.sf_jugados, saltados: global.sf_saltados, cuenta: global.online_user, pend: 1, temas: global.sf_temas, ultimo: is_struct(global.sf_ultimo) ? global.sf_ultimo : "" }
+	sinfin_record_guardar(global.sf_estrellas, global.sf_superados)
+	sinfin_escribir(global.sf_estrellas, _p)
+	sinfin_subir(global.sf_estrellas, _p)
+}
+function sinfin_subir(_d, _p)
+{
+	if (!online_logged_in()) exit
+	// (solo los últimos 40 niveles jugados: los demás no hacen falta para no repetir)
+	var _j = _p.jugados
+	while (string_count(",", _j) >= 40) _j = string_delete(_j, 1, string_pos(",", _j))
+	var _tm = ""
+	for (var i = 0; i < 6; i++)
+		_tm += ((i > 0) ? "," : "") + string((variable_struct_exists(_p, "temas") && i < array_length(_p.temas)) ? _p.temas[i] : -1)
+	if (!variable_struct_exists(_p, "ultimo")) _p.ultimo = undefined
+	var _r = online_request("POST", "/api/endless/run", { stars: _d + 1, lives: _p.vidas, cleared: _p.superados, node: _p.nodo, played: _j, skipped: _p.saltados, lost: sinfin_num_partida_de(_d), themes: _tm, last: is_struct(_p.ultimo) ? json_stringify(_p.ultimo) : "" })
+	global.sf_envios[$ string(_r)] = [_d, _p.vidas, _p.superados, _p.saltados]
 }
 // Game Over: se borra la partida y cambia la secuencia de niveles (la siguiente partida empieza por otro)
 function sinfin_game_over()
 {
-	if (file_exists(sinfin_archivo(global.sf_estrellas)))
-		file_delete(sinfin_archivo(global.sf_estrellas))
-	var _n = sinfin_num_partida() + 1
-	var _f = file_text_open_write(working_directory + "sinfin_n_" + string(global.sf_estrellas) + ".dat")
-	file_text_write_string(_f, string(_n))
-	file_text_close(_f)
+	sinfin_num_partida_poner(global.sf_estrellas, sinfin_num_partida() + 1)
+	// (se guarda sin vidas, que es "no hay partida", hasta que la nube lo sepa)
+	var _p = { vidas: 0, superados: 0, nodo: 0, jugados: "", saltados: 0, cuenta: global.online_user, pend: 1 }
+	sinfin_escribir(global.sf_estrellas, _p)
+	sinfin_subir(global.sf_estrellas, _p)
 }
-// Nueva partida: se pierde el progreso de las demás dificultades (como avisa SMM:WE 3.5.1)
-function sinfin_borrar_otras()
+// ¿Hay partida en esta dificultad? (de esta cuenta y con vidas)
+function sinfin_hay(_d)
 {
-	for (var _d = 0; _d < 4; _d++)
-		if (_d != global.sf_estrellas && file_exists(sinfin_archivo(_d)))
-			file_delete(sinfin_archivo(_d))
+	var _p = sinfin_leer(_d)
+	return is_struct(_p) && _p.vidas > 0 && string_lower(_p.cuenta) == string_lower(global.online_user);
 }
-// ¿Hay alguna partida guardada, en cualquier dificultad?
-function sinfin_hay_alguna()
+// Pide a la nube las partidas de las cuatro dificultades
+function sinfin_nube_pedir()
 {
-	for (var _d = 0; _d < 4; _d++)
-		if (file_exists(sinfin_archivo(_d)))
+	global.sf_carga = max(1, current_time)
+	global.sf_req = online_request("GET", "/api/endless/runs", undefined)
+}
+function sinfin_nube_fallo()
+{
+	global.sf_carga = 0
+	global.sf_req = -1
+	scr_toast(1, tr("No se pudo confirmar el progreso del desafío", "Could not confirm challenge progress", "Não foi possível confirmar o progresso do desafio", "Impossibile confermare i progressi della sfida", "无法确认挑战进度"))
+}
+// Respuestas de la nube (en obj_persistent, que está en todas las salas). Devuelve si era suya
+function sinfin_nube_respuesta()
+{
+	var _id = async_load[? "id"], _k = string(_id)
+	if (_id == global.sf_req && global.sf_req != -1)
+	{
+		if (async_load[? "status"] == 1) return true;
+		var _r = online_parse_response()
+		if (!_r.ok || !variable_struct_exists(_r, "runs"))
+		{
+			// (con un servidor de los de antes, sin partidas en la nube, se sigue con la de aquí)
+			if (!_r.ok && _r.error == "ruta_no_encontrada") { global.sf_carga = 0; global.sf_req = -1 }
+			else sinfin_nube_fallo()
 			return true;
+		}
+		global.sf_carga = 0
+		global.sf_req = -1
+		var _nube = [undefined, undefined, undefined, undefined]
+		for (var i = 0; i < array_length(_r.runs); i++) _nube[_r.runs[i].stars - 1] = _r.runs[i]
+		for (var _d = 0; _d < 4; _d++)
+		{
+			var _p = sinfin_leer(_d), _n = _nube[_d]
+			var _mia = is_struct(_p) && string_lower(_p.cuenta) == string_lower(global.online_user)
+			if (_mia && _p.pend) { sinfin_subir(_d, _p); continue }   // lo último se hizo sin conexión
+			if (is_struct(_n))
+			{
+				// (temas de los puntos superados y nivel dejado a medias; un servidor de los de antes no los da)
+				var _tms = [-1, -1, -1, -1, -1, -1], _ult = ""
+				if (variable_struct_exists(_n, "themes"))
+				{
+					var _tp = string_split(string(_n.themes), ",")
+					for (var i = 0; i < min(6, array_length(_tp)); i++)
+					{
+						try { array_set(_tms, i, real(_tp[i])) } catch (_e) { array_set(_tms, i, -1) }
+					}
+				}
+				else if (_mia) { _tms = _p.temas; if (is_struct(_p.ultimo)) _ult = _p.ultimo }
+				if (variable_struct_exists(_n, "last"))
+					{
+					if (string_length(_n.last) > 2)
+					{
+						try { _ult = json_parse(_n.last) } catch (_e) { _ult = "" }
+					}
+				}
+				sinfin_escribir(_d, { vidas: _n.lives, superados: _n.cleared, nodo: _n.node, jugados: _n.played, saltados: _n.skipped, cuenta: global.online_user, pend: 0, temas: _tms, ultimo: _ult })
+				sinfin_num_partida_poner(_d, _n.lost)
+			}
+			else if (is_struct(_p)) file_delete(sinfin_archivo(_d))   // era de otra cuenta, o en la nube ya no está
+		}
+		return true;
+	}
+	if (variable_struct_exists(global.sf_envios, _k))
+	{
+		if (async_load[? "status"] == 1) return true;
+		var _e = global.sf_envios[$ _k]
+		variable_struct_remove(global.sf_envios, _k)
+		var _r = online_parse_response()
+		if (_r.ok)
+		{
+			// Subida: si desde entonces no ha cambiado, ya no está pendiente
+			var _p = sinfin_leer(_e[0])
+			if (is_struct(_p) && _p.vidas == _e[1] && _p.superados == _e[2] && _p.saltados == _e[3]) { _p.pend = 0; sinfin_escribir(_e[0], _p) }
+		}
+		return true;
+	}
 	return false;
 }
 // Cuántas partidas se han perdido en esta dificultad (cambia el nivel con el que se empieza)
-function sinfin_num_partida()
+function sinfin_num_partida() { return sinfin_num_partida_de(global.sf_estrellas); }
+function sinfin_num_partida_poner(_d, _n)
 {
-	var _a = working_directory + "sinfin_n_" + string(global.sf_estrellas) + ".dat"
+	var _f = file_text_open_write(working_directory + "sinfin_n_" + string(_d) + ".dat")
+	file_text_write_string(_f, string(_n))
+	file_text_close(_f)
+}
+function sinfin_num_partida_de(_d)
+{
+	var _a = working_directory + "sinfin_n_" + string(_d) + ".dat"
 	if (!file_exists(_a))
 		return 0;
 	var _f = file_text_open_read(_a)
@@ -372,6 +553,25 @@ function sinfin_num_partida()
 function online_theme_imagen(_theme) {
 	var _img = [0, 1, 3, 8, 9, 7, 6, 4, 5, 2, 10, 11, 12, 13, 14]
 	return _img[clamp(_theme, 0, 14)];
+}
+
+// Imagen del tema de un nivel. Si por sus tuberías se va a una zona con otro tema, el icono cuadrado de cada
+// uno con una barrita en medio
+function online_tema_dibujar(_n, _x, _y) {
+	var _a = online_theme_imagen(_n.theme), _b = _a
+	if (variable_struct_exists(_n, "theme2"))
+		if (is_real(_n.theme2) && _n.theme2 >= 0) _b = online_theme_imagen(_n.theme2)
+	if (_a == _b)
+	{
+		draw_sprite(spr_nm_card_image, _a, _x, _y)
+		exit
+	}
+	draw_sprite(spr_nm_tema_cuadrado, _a, _x, _y)
+	draw_sprite(spr_nm_tema_cuadrado, _b, _x + 38, _y)
+	var _col = draw_get_colour()
+	draw_set_colour(c_white)
+	draw_rectangle(_x + 36, _y, _x + 37, _y + 37, false)
+	draw_set_colour(_col)
 }
 
 // ---- Autores propios ----
@@ -409,4 +609,36 @@ function autor_es_propio(_nombre) {
 	for (var i = 0; i < array_length(_l); i++)
 		if (_l[i] == _nombre) return true;
 	return false;
+}
+
+// Récord de Sin Fin guardado también aquí (por cuenta), para que no salga un 0 mientras contesta el servidor
+function sinfin_record_archivo(_d) { return working_directory + "sinfin_r_" + string(_d) + ".dat"; }
+function sinfin_record(_d)
+{
+	if (!file_exists(sinfin_record_archivo(_d))) return 0;
+	var _f = file_text_open_read(sinfin_record_archivo(_d))
+	var _t = file_text_read_string(_f)
+	file_text_close(_f)
+	var _p = undefined
+	try { _p = json_parse(_t) } catch (_e) { _p = undefined }
+	if (!is_struct(_p)) return 0;
+	return (_p.cuenta == string_lower(global.online_user)) ? _p.n : 0;
+}
+function sinfin_record_guardar(_d, _n)
+{
+	if (_n <= sinfin_record(_d)) exit
+	var _f = file_text_open_write(sinfin_record_archivo(_d))
+	file_text_write_string(_f, json_stringify({ cuenta: string_lower(global.online_user), n: _n }))
+	file_text_close(_f)
+}
+
+// ¿El nivel tiene récord de tiempo? (los servidores de antes no lo mandan)
+function online_tiene_record(_n) {
+	if (!variable_struct_exists(_n, "record_ms") || !variable_struct_exists(_n, "record_name")) return false
+	return (is_real(_n.record_ms) && _n.record_ms > 0 && is_string(_n.record_name))
+}
+// Un tiempo como en el juego original: 00:29:060 (minutos, segundos y milésimas)
+function online_tiempo(_ms) {
+	var _m = _ms div 60000, _s = (_ms div 1000) mod 60, _r = _ms mod 1000
+	return ((_m < 10) ? "0" : "") + string(_m) + ":" + ((_s < 10) ? "0" : "") + string(_s) + ":" + string_replace_all(string_format(_r, 3, 0), " ", "0")
 }

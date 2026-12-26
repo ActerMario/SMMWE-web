@@ -17,6 +17,7 @@ TABLA = {
     'snd_music_glitch_smb3': 'snd_SMB3_music_sky', 'snd_music_glitch_smb3_editor': 'snd_SMB3_editor_sky',
     'snd_music_glitch_editor': 'snd_editor_sky',   # SMW: la música es la del usuario (snd_music_glitch)
     'snd_music_glitch_nsmbu': 'snd_NSMBU_music_sky', 'snd_music_glitch_nsmbu_editor': 'snd_NSMBU_editor_sky',
+    'snd_music_glitch_newer': 'snw_snd_NSMBU_music_sky', 'snd_music_glitch_newer_editor': 'snw_snd_NSMBU_editor_sky',
     'snd_music_glitch_3dw': 's3dw_snd_NSMBU_music_sky', 'snd_music_glitch_3dw_editor': 's3dw_snd_NSMBU_editor_sky',
 }
 
@@ -35,6 +36,7 @@ y = open(yp, encoding='utf8', newline='').read()
 nl = '\r\n' if '\r\n' in y else '\n'
 modelo = 'snd_music_glitch'
 for nuevo, orig in TABLA.items():
+    if len(sys.argv) > 2 and not re.search(sys.argv[2], nuevo): continue
     w = wave.open(os.path.join(src, orig + '.wav'))
     sr, ch = w.getframerate(), w.getnchannels()
     x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch).astype(np.float64)

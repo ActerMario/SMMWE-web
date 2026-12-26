@@ -1,5 +1,9 @@
 // Animación de muerte de los que reaparecen (como obj_deadmario, sin reiniciar el nivel)
-for (var i = 0; i < array_length(muertes); i++) draw_sprite(muertes[i].s, muertes[i].img, round(muertes[i].x), muertes[i].y)
+for (var i = 0; i < array_length(muertes); i++) 
+{
+	jug_j = muertes[i].j   // (con el personaje y la ropa de quien ha muerto)
+	skin_dibujar(muertes[i].s, muertes[i].img, round(muertes[i].x), muertes[i].y, 1, 1, 0, c_white, 1)
+}
 // Encima de cada Mario, el número de jugador con su color
 if (!global.mj_activo || instance_exists(obj_menu_pausa) || instance_exists(obj_settings_panel)) exit
 var _cols = [make_colour_rgb(228, 32, 32), make_colour_rgb(20, 176, 30), make_colour_rgb(24, 84, 222), make_colour_rgb(238, 84, 160)]
@@ -29,7 +33,7 @@ with (obj_mario)
 	var _pj = global.mj_jug[mj_j].pj
 	// Justo encima del píxel más alto del sprite (se dibuja en y + 1); la punta de la flecha queda
 	// a un píxel del dibujo
-	var _arriba = round(y) + 1 + (sprite_get_bbox_top(sprite_index) - sprite_get_yoffset(sprite_index)) * abs(image_yscale)
+	var _arriba = suave_y(y) + 1 + (sprite_get_bbox_top(jug_spr(sprite_index)) - sprite_get_yoffset(jug_spr(sprite_index))) * abs(image_yscale)
 	var _ty = _arriba - 6
 	// En red: tu personaje lleva una flecha naranja encima (los demás, su número)
 	if (global.mp_red && global.mj_jug[mj_j].pad == MJ_RED_LOCAL)

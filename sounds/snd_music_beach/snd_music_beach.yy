@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":61.094604,
+  "duration":51.205147,
   "exportDir":"",
   "name":"snd_music_beach",
   "parent":{

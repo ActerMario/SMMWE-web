@@ -41,8 +41,9 @@ if (global.powerup == 0)
 }
 else if (global.apariencia == 3)
 {
-    snd3dw_stop(snd_NSMBU_powerup_second)
-    snd3dw_play(snd_NSMBU_powerup_second, 0, false)
+    var _sp = (random(100) < 5) ? snd_jwin : snd_NSMBU_powerup_second   // sorpresa de la 3.6.0
+    snd3dw_stop(_sp)
+    snd3dw_play(_sp, 0, false)
 }
 else
 {

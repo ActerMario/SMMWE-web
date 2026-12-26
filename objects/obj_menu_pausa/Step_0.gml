@@ -1,13 +1,26 @@
 /// @description Votos y botón de reportar (solo en la pausa de Niveles Mundiales)
+// Si la ventana cambia de tamaño con la pausa abierta, la cámara se mueve: el panel y los botones van con ella
+var _dcx = camera_get_view_x(view_get_camera(0)) - pausa_cx, _dcy = camera_get_view_y(view_get_camera(0)) - pausa_cy
+if (_dcx != 0 || _dcy != 0)
+{
+    pausa_cx += _dcx
+    pausa_cy += _dcy
+    x += _dcx
+    y += _dcy
+    with (obj_pausa_button) { base_x += _dcx; base_y += _dcy }
+    with (obj_settings_button) { base_x += _dcx; base_y += _dcy }
+}
+pausa_colocar()
 if (!pausa_nm)
     exit
 var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
-var mx = mouse_x - cx, my = mouse_y - cy
+var mx = mouse_x - cx - global.vdx / 2, my = mouse_y - cy
+var rx = mx - global.vdx / 2, ry = my - global.vdy   // el botón de reportar, en la esquina
 // Desafío de Mario Sin Fin: Skip! pasa al siguiente nivel sin contarlo como superado
 if (global.dsm == 1 && !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar))
 {
     var _sa = skip_hover
-    skip_hover = (mx >= 255 && my >= 183 && mx < 321 && my < 204)
+    skip_hover = (mx >= 255 && ry >= 183 && mx < 321 && ry < 204)
     if (skip_hover && !_sa)
     {
         snd3dw_stop(snd_paloma_move)
@@ -29,7 +42,7 @@ if (_libre)
 {
     if (point_distance(mx, my, 281, 71) < 27) voto_hover = 1
     else if (point_distance(mx, my, 341, 71) < 27) voto_hover = -1
-    reporte_hover = (mx >= 329 && my >= 183 && mx < 350 && my < 204)
+    reporte_hover = (rx >= 329 && ry >= 183 && rx < 350 && ry < 204)
 }
 if ((voto_hover != 0 && voto_hover != _antes) || (reporte_hover && !_antes_r))
 {

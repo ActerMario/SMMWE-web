@@ -1,11 +1,20 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && sprite_index == spr_buttons_plays)
 {
+    // Web de la APK (multijugador en red): la pantalla la abre la app nativa
+    if (global.apk_red)
+    {
+        press = 0
+        var _ds = ["editor", "desafio", "mundiales", "guardabot"]
+        apk_red_salir(_ds[image_index])
+        exit
+    }
     if instance_exists(obj_creator_jugar_editar)
         snd3dw_stop(obj_creator_jugar_editar.music_editor)
     snd3dw_stop(snd_titlemusic)
     snd3dw_stop(snd_titlemusic_modern)
     snd3dw_stop(snd_titlemusic_night)
+    snd3dw_stop(snd_titlemusic_night_normal)
 	snd3dw_stop(snd_titlemusic_smw)
 	snd3dw_stop(snd_titlemusic_navidad)
     snd3dw_stop(snd_super_experto)

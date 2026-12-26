@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":89.788185,
+  "duration":78.225125,
   "exportDir":"",
   "name":"snd_editor_ghost",
   "parent":{

@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snw_snd_NSMBU_editor_volcano",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":87.989320,
+  "exportDir":"",
+  "name":"snw_snd_NSMBU_editor_volcano",
+  "parent":{
+    "name":"Editor songs",
+    "path":"folders/Sounds/Editor songs.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snw_snd_NSMBU_editor_volcano",
+  "volume":1.0,
+}

@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":87.989320,
   "exportDir":"",
   "name":"snd_NSMBU_editor_volcano",
   "parent":{

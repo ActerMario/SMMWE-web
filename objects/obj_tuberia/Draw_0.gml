@@ -1,18 +1,19 @@
 // El enemigo que está saliendo, por detrás de la tubería
 tuberia_dibujar_juego()
+var _peg = tubo_pegado()   // con la boca contra un bloque de metal
 switch direct_t
 {
     case 0:
-        draw_sprite_ext(sprite, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1)
+        if (_peg) tubo_boca_lisa(part, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1); else draw_sprite_ext(sprite, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1)
         break
     case 1:
-        draw_sprite_ext(sprite, index, (x + (16 + (size * 16))), (y + 16), direct, 1, rotacion, c_white, 1)
+        if (_peg) tubo_boca_lisa(part, index, (x + (16 + (size * 16))), (y + 16), direct, 1, rotacion, c_white, 1); else draw_sprite_ext(sprite, index, (x + (16 + (size * 16))), (y + 16), direct, 1, rotacion, c_white, 1)
         break
     case 2:
-        draw_sprite_ext(sprite, index, (x + 16), (y + (16 + (size * 16))), direct, 1, rotacion, c_white, 1)
+        if (_peg) tubo_boca_lisa(part, index, (x + 16), (y + (16 + (size * 16))), direct, 1, rotacion, c_white, 1); else draw_sprite_ext(sprite, index, (x + 16), (y + (16 + (size * 16))), direct, 1, rotacion, c_white, 1)
         break
     case 3:
-        draw_sprite_ext(sprite, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1)
+        if (_peg) tubo_boca_lisa(part, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1); else draw_sprite_ext(sprite, index, (x + 16), (y + 16), direct, 1, rotacion, c_white, 1)
         break
 }
 

@@ -17,11 +17,11 @@ function scr_snd_mountain() {
 	        if (global.modo_noche == 0)
 	            return snd_music_mountain;
 	        else
-	            return snd_music_volcano;
+	            return (global.meteoritos == 1) ? snd_music_volcano : snd_music_volcano_calm;
 	        break
 	    case 3:
 	        if (global.modo_noche == 0)
-	            return snd_NSMBU_music_mountain;
+	            return (global.estilo_3dw == 0 && random(120) >= 119) ? snd_NSMBU_music_mountain_easter : snd_NSMBU_music_mountain;   // sorpresa de la 3.6.0: 1 de cada 120
 	        else
 	            return snd_NSMBU_music_volcano;
 	        break

@@ -60,6 +60,7 @@ if (room != rm_guardabot_play)
 if room == rm_editor or room == rm_title or room == rm_guardabot  or room = rm_course_world or room == rm_credito 
 {
 	global.dsm = 0
+	global.aniv_activo = 0
 }
 /*
 if (room == rm_title)

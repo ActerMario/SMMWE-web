@@ -1,6 +1,8 @@
 var semisolid, col_one_top, solidphy, col_one_bottom, block;
 if (inup == 0 && wings = 0)
 {
+    // Rampas del suelo (ver scr_auto_tile_slope)
+    if (rampa_pegar()) exit
     if (vspeed >= 0)
     {
         semisolid = collision_rectangle(bbox_left, (bbox_bottom - 1), bbox_right, (bbox_bottom + vspeed), obj_solidtop, 0, 0)

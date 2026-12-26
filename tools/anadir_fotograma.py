@@ -23,6 +23,11 @@ if mascara:
     im = Image.merge('RGBA', (r, g, b, a))
 fid = str(uuid.uuid4())
 n = len(frames)
+# el recuadro automático tiene que abarcar el dibujo nuevo, o Igor se cae en MergeMask sin decir el sprite
+caja = im.getchannel('A').getbbox()
+if caja and '"bboxMode":0' in s:
+    for k, v, f in (('left', caja[0], min), ('top', caja[1], min), ('right', caja[2] - 1, max), ('bottom', caja[3] - 1, max)):
+        s = re.sub(r'("bbox_%s":)(-?\d+)' % k, lambda m: m[1] + str(f(int(m[2]), v)), s, count=1)
 # entrada en "frames"
 ult = '{"$GMSpriteFrame":"v1","%Name":"' + frames[-1] + '","name":"' + frames[-1] + '","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},'
 i = s.index(ult) + len(ult)

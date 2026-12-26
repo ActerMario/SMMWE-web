@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":63.913583,
   "exportDir":"",
   "name":"snd_music_mountain",
   "parent":{

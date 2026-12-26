@@ -7,6 +7,7 @@ global.goomba = 1
 with (instance_create(x, y, obj_goombrat_res))
 {
     wings = other.wings
+    elem = other.elem
     paracaidas = other.paracaidas
     key = other.key
 }

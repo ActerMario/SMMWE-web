@@ -346,15 +346,16 @@ function fichaNivel(l) {
   const etq = [l.tag1, l.tag2].filter((t) => t >= 0 && t < ETIQUETAS.length).map((t) => ETIQUETAS[t]).join(" · ") || "---";
   return '<div class="ficha px">' +
     '<div class="mini">' + spr("spr_nm_card_image", TEMA_IMG[Math.max(0, Math.min(14, l.theme))], 2, "position:absolute;left:0;top:26px") +
-      spr("spr_carteles_small", Math.max(0, Math.min(4, l.style)), 2, "position:absolute;left:0;top:0") +
+      spr("spr_carteles_small", Math.max(0, Math.min(5, l.style)), 2, "position:absolute;left:0;top:0") +
       '<div class="fecha">' + fecha(l.created_at) + '</div></div>' +
-    '<div class="datos"><div class="nombre">' + (l.promising ? spr("spr_nm_icons", 8, 2, "margin-right:6px") : "") + esc(l.name) + '</div>' +
+    '<div class="datos"><div class="nombre">' + (l.promising ? spr("spr_nm_icons", 8, 2, "margin-right:6px") : "") + (l.kaizo ? spr("spr_nm_icons", 12, 2, "margin-right:6px") : "") + esc(l.name) + '</div>' +
       '<div class="fila"><span>' + spr("spr_nm_icons", 0) + l.likes + '</span><span>' + spr("spr_nm_icons", 6) + l.boos + '</span><span>' + spr("spr_nm_icons", 1) + l.plays + '</span><span>' + spr("spr_nm_icons", 7) + l.clears + '</span>' +
       (l.reports ? '<span class="etiqueta">' + l.reports + ' reporte' + (l.reports > 1 ? 's' : '') + '</span>' : '') + '</div>' +
       '<div class="fila"><span>' + spr("spr_nm_icons", 3) + esc(etq) + '</span></div>' +
       '<div class="fila"><span class="code">' + esc(l.code) + '</span><span>por ' + esc(l.author) + '</span></div></div>' +
     '<div class="acciones">' + (!puedo("admin_prometedores") ? '' :
-      '<button class="sprbtn" title="' + (l.promising ? 'Quitar de prometedores' : 'Añadir a prometedores') + '" data-star="' + esc(l.code) + '" data-v="' + (l.promising ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_star.src + ');background-size:84px 42px;background-position:' + (l.promising ? -42 : 0) + 'px 0"></button>') + (!puedo("admin_borrar") ? '' :
+      '<button class="sprbtn" title="' + (l.promising ? 'Quitar de prometedores' : 'Añadir a prometedores') + '" data-star="' + esc(l.code) + '" data-v="' + (l.promising ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_star.src + ');background-size:84px 42px;background-position:' + (l.promising ? -42 : 0) + 'px 0"></button>' +
+      '<button class="sprbtn" title="' + (l.kaizo ? 'Quitar de Kaizo' : 'Añadir a Kaizo') + '" data-kaizo="' + esc(l.code) + '" data-v="' + (l.kaizo ? 0 : 1) + '" style="background-image:url(' + S.spr_nm_btn_kaizo.src + ');background-size:84px 42px;background-position:' + (l.kaizo ? -42 : 0) + 'px 0"></button>') + (!puedo("admin_borrar") ? '' :
       '<button class="sprbtn" title="Borrar nivel" data-del="' + esc(l.code) + '" style="background-image:url(' + S.spr_nm_btn_delete.src + ');background-size:126px 42px"></button>') +
     '</div></div>';
 }
@@ -411,7 +412,7 @@ function confirmar(texto, soloAviso, textoSi) {
 }
 
 // Filtro de niveles con flechas (Todos / Prometedores / Reportados); en los extremos la flecha se apaga
-const FILTROS = [["", "Todos"], ["promising", "Prometedores"], ["reported", "Reportados"]];
+const FILTROS = [["", "Todos"], ["promising", "Prometedores"], ["kaizo", "Kaizo"], ["reported", "Reportados"]];
 function ponerFiltro(i) {
   i = Math.max(0, Math.min(FILTROS.length - 1, i));
   $("nf").value = FILTROS[i][0]; $("nftxt").textContent = FILTROS[i][1];
@@ -465,6 +466,7 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("button, canvas[data-fic]"); if (!b) return;
   const d = b.dataset;
   try {
+    if (d.kaizo) { await api("/api/admin/levels/" + d.kaizo + "/kaizo", "POST", { value: d.v === "1" }); cargarNiveles(); }
     if (d.star) { await api("/api/admin/levels/" + d.star + "/promising", "POST", { value: d.v === "1" }); cargarNiveles(); }
     else if (d.del && await confirmar("¿Borrar el nivel " + d.del + "?\\nNo se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
     else if (d.clr) { await api("/api/admin/reports/" + d.clr, "DELETE"); cargarReportes(); }

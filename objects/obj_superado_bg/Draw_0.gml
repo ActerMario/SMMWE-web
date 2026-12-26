@@ -3,16 +3,16 @@ var amarillo = make_colour_rgb(255, 206, 10), marino = make_colour_rgb(8, 42, 86
 // Como en el original: spr_superado_bg (43x24) es la pantalla en pequeño ampliada 9 veces
 if (fase == 0)
 {
-    draw_sprite_ext(spr_superado_bg, min(t * 0.5, 25), vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg, min(t * 0.5, 25), vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
     exit
 }
 if (fase == 1)
 {
-    draw_sprite_ext(spr_superado_bg, 25, vx, vy, 9, 9, 0, c_white, 1)
+    draw_sprite_ext(spr_superado_bg, 25, vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
     draw_sprite(texto_spr, min(t * 0.5, 20.5), vx + 85, vy + 104)
     exit
 }
-draw_sprite_ext(spr_superado_bg2, (fase == 2) ? min(t * 0.5, 12) : 12, vx, vy, 9, 9, 0, c_white, 1)
+draw_sprite_ext(spr_superado_bg2, (fase == 2) ? min(t * 0.5, 12) : 12, vista_x(), vista_y(), 9 * vista_w() / 384, 9 * vista_h() / 216, 0, c_white, 1)
 if (fase == 2)
     exit
 // Datos del nivel (mismas posiciones que el original)

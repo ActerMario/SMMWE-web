@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 /// @description Default enemy death script
 imdead = instance_create(x, y, obj_enemy_dead)
 imdead.sprite_index = sprite_index

@@ -1,3 +1,4 @@
+if (elem_aguanta()) exit   // elemental de roca
 // Pisada (solo pasa en 3D World, con stomp = 0): la planta se queda aplastada en el sitio un momento
 // (obj_stomped, como los enemigos pisados) y desaparece; no sale volando
 var _esc = 0.35

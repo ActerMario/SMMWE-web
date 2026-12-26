@@ -14,7 +14,7 @@ if (obj_levelmanager.editor == 1 && obj_editormanager.expand_open != 2 && ps == 
     }
     else if (!instance_exists(obj_condiciones))
     {
-        instance_create(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), obj_condiciones)
+        instance_create((camera_get_view_x(view_get_camera(0)) - global.vdx), (camera_get_view_y(view_get_camera(0)) - global.vdy), obj_condiciones)
         snd3dw_play(snd_panel_open, 0, false)
         obj_editormanager.expand_open = 1
         active = 1

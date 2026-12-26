@@ -42,8 +42,8 @@ if instance_exists(obj_mario)
             offsetnext = 0
             if (global.apariencia == 3 && object_index == obj_kuribo_drybones && (!(collision_rectangle(bbox_left, (bbox_bottom + 8), bbox_right, (bbox_bottom + vspeed), obj_lava_water_drybones, 0, 0))))
             {
-                snd3dw_stop(snd_NSMBU_step_block1)
-                snd3dw_play(snd_NSMBU_step_block2, 0, false)
+                snd3dw_stop(snd_NSMBU_step_drybones_shell)
+                snd3dw_play(snd_NSMBU_step_drybones_shell, 0, false)
             }
             else if (object_index == obj_kuriboshoe2)
             {

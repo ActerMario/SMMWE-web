@@ -1,6 +1,6 @@
 var pos;
-if (camera_get_view_y(view_get_camera(0)) >= (y + 16))
-    pos = camera_get_view_y(view_get_camera(0))
+if (vista_y() >= (y + 16))
+    pos = vista_y()
 else
     pos = (y + 4)
 // 3D World con relieve: la superficie se ve desde arriba como el suelo (el frente baja medio
@@ -22,7 +22,7 @@ if (global.apariencia == 3 && global.bg_level == "forest" && global.modo_noche =
     }
 }
 else
-		draw_sprite_ext(img_sprite, global.apariencia, camera_get_view_x(view_get_camera(0)), pos, ((camera_get_view_width(view_get_camera(0)) + 16) / 16), ((camera_get_view_height(view_get_camera(0)) + 16) / 16), 0, c_white, image_alpha)
+		draw_sprite_ext(img_sprite, global.apariencia, vista_x(), pos, ((vista_w() + 16) / 16), ((vista_h() + 16) / 16), 0, c_white, image_alpha)
 if ((global.bg_level == "forest" && global.modo_noche == 0) || global.bg_level == "beach")
 {
     if (global.apariencia > 1)

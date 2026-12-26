@@ -1,3 +1,4 @@
+if (global.zona == 1) exit   // la zona secundaria no tiene meta
 if (global.apariencia == 0)
 {
     if instance_exists(obj_ground3)

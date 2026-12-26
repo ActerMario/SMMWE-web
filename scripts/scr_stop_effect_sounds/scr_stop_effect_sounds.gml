@@ -16,6 +16,7 @@ function scr_stop_effect_sounds() {
     snd3dw_stop(snd_es_chisporreo)
     snd3dw_stop(snd_es_serpentina)
     snd3dw_stop(snd_es_nota_musical)
+    sfx_callar()
     snd3dw_stop(snd_n64)
     snd3dw_stop(snd_SMB_boss)
     snd3dw_stop(snd_SMB_boss_link)

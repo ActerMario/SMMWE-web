@@ -3,7 +3,8 @@ if (global.dsm == 0)
     var pos = 192
 else
     pos = 176
-if (global.apariencia == 3)
+var _e3dw = (global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1)
+if (global.apariencia == 3 && !_e3dw)
     var posyy = 124
 else
     var posyy = 100
@@ -19,7 +20,7 @@ else
 // Multijugador local: en la presentación salen todos los jugadores, cada uno con su personaje
 if (global.mj_activo && !global.mp_red && array_length(global.mj_jug) > 1)
 {
-    var _n = array_length(global.mj_jug), _sep = (global.apariencia == 3) ? 30 : 36
+    var _n = array_length(global.mj_jug), _sep = (global.apariencia == 3 && !_e3dw) ? 30 : 36
     var _x0 = camera_get_view_x(view_get_camera(0)) + pos - (_n - 1) * _sep / 2
     with (obj_mariostart_m) x = _x0
     for (var j = 1; j < _n; j++)

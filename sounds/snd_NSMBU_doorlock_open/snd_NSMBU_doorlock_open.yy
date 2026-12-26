@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":0.620159,
   "exportDir":"",
   "name":"snd_NSMBU_doorlock_open",
   "parent":{

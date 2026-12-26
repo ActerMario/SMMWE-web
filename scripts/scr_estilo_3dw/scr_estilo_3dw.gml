@@ -4,9 +4,15 @@
 // original. Así el resto del juego no cambia: las comprobaciones de "apariencia == 3" siguen igual.
 // El nivel lo guarda en la clave "estilo_3dw" (los que no la tienen son NSMBU).
 
-// Pone o quita los sprites de 3D World según el estilo actual (se llama cada paso desde
-// obj_persistent y al elegir estilo en el editor)
+// Pone o quita los sprites de 3D World y de Newer según el estilo actual (se llama cada paso desde
+// obj_persistent y al elegir estilo en el editor). Newer (scr_newer) se quita antes y se pone después,
+// para que las copias de los originales sean siempre las de NSMBU
 function estilo_3dw_sync() {
+	newer_sync(false)
+	estilo_3dw_poner()
+	newer_sync(true)
+}
+function estilo_3dw_poner() {
 	if (!variable_global_exists("estilo_3dw")) global.estilo_3dw = 0
 	if (!variable_global_exists("e3dw_activo"))
 	{
@@ -88,16 +94,19 @@ function estilo_3dw_mario_sync(_estilo) {
 	global.e3dw_mario = _quiero
 }
 
-// Estilo 3D World guardado en un nivel (0 si no lo tiene)
+// Estilo guardado en un nivel: 1 = 3D World, 2 = Newer (0 si no tiene)
 function estilo_3dw_de(_map) {
 	var _v = ds_map_find_value(_map, "estilo_3dw")
 	if (is_undefined(_v)) return 0
-	return (real(_v) == 1) ? 1 : 0
+	_v = real(_v)
+	if (_v == 1 || _v == 2) return _v
+	return 0
 }
 
-// Fotograma del logo del estilo actual en spr_carteles (5 = 3D World)
+// Fotograma del logo del estilo actual en spr_carteles (5 = 3D World, 6 = Newer)
 function estilo_logo() {
 	if (global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1) return 5
+	if (newer_es()) return 6
 	return global.apariencia
 }
 
@@ -152,12 +161,12 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_ground4", "spr_NSMBU_ground5", "spr_NSMBU_ground6_night", "spr_NSMBU_ground6",
 		"spr_NSMBU_ground7", "spr_NSMBU_ground8", "spr_NSMBU_ground9", "spr_NSMBU_ground_night",
 		"spr_NSMBU_ground", "spr_NSMBU_happymoon", "spr_NSMBU_hoja", "spr_NSMBU_ice_coinblock",
-		"spr_NSMBU_ice_coin", "spr_NSMBU_key_deads", "spr_NSMBU_key", "spr_NSMBU_koopa_red",
+		"spr_NSMBU_ice_coin", "spr_NSMBU_key_deads", "spr_NSMBU_key", "spr_NSMBU_keyflip", "spr_NSMBU_koopa_red",
 		"spr_NSMBU_koopa_red_wakeup", "spr_NSMBU_koopa", "spr_NSMBU_koopa_wakeup", "spr_NSMBU_mp1_overworld",
 		"spr_NSMBU_mp2_overworld", "spr_NSMBU_mp3_overworld", "spr_NSMBU_mushroom", "spr_NSMBU_musicblock",
 		"spr_NSMBU_noteblock", "spr_NSMBU_nube", "spr_NSMBU_oneway", "spr_NSMBU_onoffblock_off",
 		"spr_NSMBU_onoffblock_on", "spr_NSMBU_onoffblock_verde", "spr_NSMBU_onoffblock_rosa", "spr_riel_bola", "spr_NSMBU_onoffplatform_blue", "spr_NSMBU_onoffplatform_verde", "spr_NSMBU_onoffplatform_rosa", "spr_NSMBU_onoffplatform", "spr_NSMBU_pblock",
-		"spr_NSMBU_pinchos_night", "spr_NSMBU_pinchos", "spr_NSMBU_pink_coin", "spr_NSMBU_pipes_part",
+		"spr_NSMBU_pinchos_night", "spr_NSMBU_pinchos", "spr_NSMBU_spikeblock", "spr_NSMBU_nswitch", "spr_NSMBU_pink_coin", "spr_NSMBU_pipes_part",
 		"spr_NSMBU_pipes", "spr_NSMBU_platform_blue", "spr_NSMBU_platform", "spr_NSMBU_podoboo_b",
 		"spr_NSMBU_podoboo", "spr_NSMBU_points", "spr_NSMBU_pow_explode", "spr_NSMBU_pow",
 		"spr_NSMBU_pplant_deads", "spr_NSMBU_pplant", "spr_NSMBU_pswitch", "spr_NSMBU_qblock_dark",
@@ -235,6 +244,9 @@ function relieve_3dw_dibujar(_spr, _img, _x, _y, _xs, _ys, _alpha, _t0, _frente)
 	var _n = min(5, ceil(max(abs(relieve_3dw_dx(_cx)), abs(relieve_3dw_dy(_cy))) / 2))
 	for (var k = _n; k >= 1; k--)
 	{
+		// El suelo se dibuja capa a capa, de la del fondo a la de delante (rel_capa, 5 a 1): pieza a pieza, el lateral
+		// oscuro de una quedaba encima de la de al lado y salían rayitas verticales en las uniones de las rampas
+		if (global.rel_capa > 0 && ceil(k / _n * 5) != global.rel_capa) continue
 		var _v = round(215 - (k / _n) * 70)
 		relieve_3dw_pinta(_spr, _img, _x, _y, _t0 + k / _n, make_color_rgb(_v, _v, _v), _alpha)
 	}
@@ -260,6 +272,35 @@ function relieve_3dw_frente() {
 	// (las demás decoraciones las dibuja obj_relieve_3dw, en la parte de atrás del relieve)
 	if (!relieve_3dw_es_suelo()) exit
 	relieve_3dw_pinta(sprite_index, image_index, x, y, -0.5, image_blend, image_alpha)
+}
+
+// Todas las piezas de suelo de la cola (se vacía) y el suelo de la salida/meta, capa a capa
+function relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2) {
+	var _l = [], _n = 0
+	while (!ds_priority_empty(_pq))
+	{
+		var _p = ds_priority_delete_max(_pq)
+		_l[_n] = _p
+		_n++
+	}
+	ds_priority_destroy(_pq)
+	for (var c = 5; c >= 1; c--)
+	{
+		global.rel_capa = c
+		for (var i = 0; i < _n; i++)
+		{
+			var _q = _l[i]
+			with (_q)
+			{
+				// (en la primera capa se quitan las que no tienen borde: casi todas son de dentro del suelo)
+				relieve_3dw_pieza(_x1, _y1, _x2, _y2, -0.5)
+				if (c == 5 && variable_instance_exists(id, "rel_borde") && !rel_borde) _l[i] = noone
+			}
+		}
+		with (obj_ground2) relieve_3dw_suelo2(_x1, _x2, -0.5)
+		with (obj_ground3) relieve_3dw_suelo2(_x1, _x2, -0.5)
+	}
+	global.rel_capa = 0
 }
 
 // Relieve de una pieza (lo dibuja obj_relieve_3dw por detrás de todo el suelo)
@@ -291,7 +332,9 @@ function relieve_3dw_borde(_xo, _yo, _w, _h) {
 		rel_borde = false
 		var _px = [_xo + _w / 2, _xo + _w + 2, _xo - 2, _xo + _w + 2, _xo - 2], _py = [_yo - 2, _yo + _h / 2, _yo + _h / 2, _yo - 2, _yo - 2]
 		for (var i = 0; i < 5; i++)
-			if (!position_meeting(_px[i], _py[i], _o1) && !position_meeting(_px[i], _py[i], obj_modelsolid) && !relieve_3dw_tapa(_px[i], _py[i]) && !position_meeting(_px[i], _py[i], obj_ground) && !position_meeting(_px[i], _py[i], obj_ground2))
+			// (las rampas son obj_modelbgo_dec, igual que las decoraciones: ahí solo vale relieve_3dw_tapa,
+			// que distingue el suelo; si no, una decoración encima cortaba el relieve)
+			if ((_o1 == obj_modelbgo_dec || !position_meeting(_px[i], _py[i], _o1)) && !position_meeting(_px[i], _py[i], obj_modelsolid) && !relieve_3dw_tapa(_px[i], _py[i]) && !position_meeting(_px[i], _py[i], obj_ground) && !position_meeting(_px[i], _py[i], obj_ground2) && !position_meeting(_px[i], _py[i], obj_ground3))
 				rel_borde = true
 	}
 }
@@ -299,14 +342,12 @@ function relieve_3dw_borde(_xo, _yo, _w, _h) {
 // Relieve de un obj_ground2 (el suelo de la salida/meta): solo las piezas del borde
 function relieve_3dw_suelo2(_x1, _x2, _t0) {
 	if (x + size_x * 16 < _x1 || x > _x2 || !visible) exit
+	var _pz = suelo_piezas()
 	for (var v = 0; v < size_y; v++)
 		for (var h = 0; h < size_x; h++)
 		{
 			if (v != 0 && h != 0 && h != size_x - 1) continue
-			var _i = (v == 0) ? ((h == size_x - 1) ? 10 : 21) : ((h == size_x - 1) ? 24 : 47)
-			if (suelo_cerca(x + (h * 16), y + (v * 16)))
-				_i = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
-			relieve_3dw_dibujar(sprite_index, _i, x + (h * 16), y + (v * 16), 1, 1, 1, _t0, false)
+			relieve_3dw_dibujar(sprite_index, _pz[v * size_x + h], x + (h * 16), y + (v * 16), 1, 1, 1, _t0, false)
 		}
 }
 
@@ -773,7 +814,8 @@ function martillo_3dw() {
 }
 // (al empezar el Step de obj_marioU)
 function martillo_paso() {
-	if (!variable_instance_exists(id, "martillo_t")) { martillo_t = 0; martillo_golpe = false }
+	if (!variable_instance_exists(id, "martillo_t")) { martillo_t = 0; martillo_golpe = false; caja_tope = 0 }
+	caja_culazo()   // cajas de madera
 	if (!martillo_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0 || isswim == 1)
 	{
 		martillo_t = 0
@@ -797,6 +839,7 @@ function martillo_golpear() {
 	if (direct == 1) { _x1 = bbox_right - 2; _x2 = bbox_right + 22 }
 	else { _x1 = bbox_left - 22; _x2 = bbox_left + 2 }
 	var _y1 = bbox_top - 6, _y2 = bbox_bottom - 1
+	caja_3dw_zona(_x1, _y1, _x2, _y2)   // cajas de madera
 	var _l = ds_list_create(), _n, i, _o
 	// bloques duros: se rompen
 	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_block_rock, false, true, _l, false)
@@ -898,4 +941,75 @@ function martillo_dibujar() {
 		default: _hx = 2; _hy = 21; _a = -10
 	}
 	draw_sprite_ext(spr_NSMBU_martillo_mano, 0, round(x) + _hx * direct, round(y) + 1 + _hy, direct, 1, _a * direct, c_white, image_alpha)
+}
+
+// ── Cajas de madera (3D World) ──────────────────────────────────────────────────────────────────
+// La base vacía (obj_pipebase, u obj_base sin monedas ni llaves) es en 3D World una caja de madera
+// que se rompe: con el martillo (martillo_golpear), el gato, el culazo siendo grande
+// (caja_culazo), un caparazón, una bola de pinchos grande o una explosión
+function caja_3dw_es() {
+	if (!variable_global_exists("e3dw_activo") || !global.e3dw_activo) return false
+	return object_index == obj_pipebase || (object_index == obj_base && tipo < 0)
+}
+// (en la caja) se rompe en trozos
+function caja_3dw_romper() {
+	if (!caja_3dw_es()) exit
+	snd3dw_stop(scr_snd_break())
+	snd3dw_play(scr_snd_break(), 0, false)
+	for (var i = 0; i < 8; i++)
+	{
+		var _der = i mod 2
+		with (instance_create(x + (_der ? 24 : 8), y + 4 + (i div 2) * 8, obj_shard))
+		{
+			sprite_index = spr_3dw_caja_trozo
+			image_index = i mod 4
+			motion_set(_der ? (45 + (i div 2) * 10) : (135 - (i div 2) * 10), 5)
+			dir = _der ? 0 : 1
+		}
+	}
+	instance_destroy()
+}
+// Rompe todas las cajas del rectángulo; devuelve cuántas
+function caja_3dw_zona(_x1, _y1, _x2, _y2) {
+	var _l = ds_list_create(), _r = 0
+	var _n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_solid, false, true, _l, false)
+	for (var i = 0; i < _n; i++)
+	{
+		var _o = ds_list_find_value(_l, i)
+		with (_o) if (caja_3dw_es()) { _r++; caja_3dw_romper() }
+	}
+	ds_list_destroy(_l)
+	return _r
+}
+// (en Mario) Culazo siendo grande, justo antes de tocar la caja. Si se mantiene abajo sigue y rompe
+// también las de debajo; si no, solo la primera
+function caja_culazo() {
+	if (groundpount != 2) { caja_tope = 0; exit }
+	if (caja_tope == 1 || global.powerup == 0 || vspeed <= 0) exit
+	if (!variable_global_exists("e3dw_activo") || !global.e3dw_activo) exit
+	if (caja_3dw_zona(bbox_left + 1, bbox_bottom, bbox_right - 1, bbox_bottom + vspeed + 3) > 0 && !mj_k(global.abajo))
+		caja_tope = 1
+}
+// (en la caja, cada paso)
+function caja_3dw_paso() {
+	if (!caja_3dw_es()) exit
+	// El gato (arañazo o en picado) y las explosiones
+	var _romper = place_meeting(x, y, obj_penguin_attack) || place_meeting(x, y, obj_explosion) || place_meeting(x, y, obj_clown_explotion) || place_meeting(x, y, obj_gold_explosion)
+	// Un caparazón que acaba de rebotar contra ella (al rebotar deja un obj_blockbumper)
+	if (!_romper && collision_rectangle(x - 2, y + 4, x + 33, y + 27, obj_blockbumper, false, true)) _romper = true
+	// Un caparazón lanzado hacia arriba
+	if (!_romper)
+	{
+		var _s = collision_rectangle(x + 2, y + 31, x + 29, y + 36, obj_shell_held, false, true)
+		if (_s != noone && _s.vspeed < -1) _romper = true
+	}
+	// Una bola de pinchos grande rodando
+	if (!_romper)
+	{
+		var _b = collision_rectangle(x - 9, y + 2, x, y + 29, obj_spike_ball_b, false, true)
+		if (_b != noone && _b.hspeed > 0) _romper = true
+		_b = collision_rectangle(x + 31, y + 2, x + 40, y + 29, obj_spike_ball_b, false, true)
+		if (_b != noone && _b.hspeed < 0) _romper = true
+	}
+	if (_romper) caja_3dw_romper()
 }

@@ -1,5 +1,8 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
+if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
+// En NSMBU juega obj_marioU; mientras carga el nivel, este no tiene dibujos de ese estilo y en Android se cerraba
+if (global.apariencia == 3 && object_index == obj_mario) exit
 // Rampas del suelo: pegarse a la diagonal (ver scr_auto_tile_slope)
 if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
     rampa_pegar()

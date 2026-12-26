@@ -30,6 +30,7 @@ if (instance_exists(obj_lava_water) && (bbox_bottom - 8) > (obj_lava_water.y - 1
     {
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
+        key = 0   // una sola llave aunque le den dos veces en el mismo paso
     }
     instance_destroy()
 }
@@ -46,6 +47,7 @@ else if (instance_exists(obj_lava_water) && (bbox_bottom - 8) > (obj_lava_water.
     {
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
+        key = 0   // una sola llave aunque le den dos veces en el mismo paso
     }
     instance_destroy()
 }
@@ -55,6 +57,7 @@ else if ((bbox_top - 16) > room_height)
     {
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
+        key = 0   // una sola llave aunque le den dos veces en el mismo paso
     }
 }
 

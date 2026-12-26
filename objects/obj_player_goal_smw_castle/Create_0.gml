@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 with (obj_levelmanager)
     temp_ready = 0
 if (global.apariencia == 3)

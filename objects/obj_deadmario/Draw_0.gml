@@ -1,2 +1,2 @@
-skin_dibujar(sprite_index, image_index, round(x), y, 1, 1, 0, c_white, 1)
+skin_dibujar(sprite_index, image_index, suave(x), y, 1, 1, 0, c_white, 1)
 

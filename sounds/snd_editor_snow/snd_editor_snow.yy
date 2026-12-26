@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":47.631383,
   "exportDir":"",
   "name":"snd_editor_snow",
   "parent":{

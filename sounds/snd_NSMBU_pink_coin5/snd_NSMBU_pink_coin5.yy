@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":1.723356,
+  "duration":0.638141,
   "exportDir":"",
   "name":"snd_NSMBU_pink_coin5",
   "parent":{

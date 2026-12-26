@@ -1,3 +1,4 @@
+if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
 // Raíles: se pintan arrastrando (scr_rieles)
 if (global.select_resource == obj_rails_res)
 {

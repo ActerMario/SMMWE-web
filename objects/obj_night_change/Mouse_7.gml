@@ -1,3 +1,4 @@
+if (carro_tapa_boton()) exit   // ese clic solo cierra la barra del carrito
 ///@description Initialize events
 if (obj_levelmanager.editor == 1)
 {

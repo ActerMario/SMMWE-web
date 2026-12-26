@@ -22,7 +22,10 @@ if (instance_exists(obj_levelmanager) && global.resource_create == 1 && mouse_y 
     }
     else
     {
-        with (instance_create((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), global.select_resource))
+        var _puesto = instance_create((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), global.select_resource)
+        with (_puesto)
             expand3 = 1
+        pegado_poner(_puesto)
+        zona_pedir_puesta(_puesto)   // la tubería que pide el botón de la otra zona (scr_zonas)
     }
 }

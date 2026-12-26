@@ -382,6 +382,8 @@ int Get_Permission = 20;
 	}
 	public double apkEsTele() { return esTele() ? 1 : 0; }
 	public double apkRedVisible() { return WebCapa.estaVisible() ? 1 : 0; }
+	// La pantalla que se eligió en el menú de la web al cerrarla ("" = ninguna); se lee una vez
+	public String apkRedDestino() { return WebCapa.leerDestino(); }
 
 	public double apkAbrirRed(String datos)
 	{

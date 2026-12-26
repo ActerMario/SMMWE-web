@@ -1,4 +1,4 @@
-draw_sprite_ext(sprite_index, image_index, round(x), y, direct, 1, image_angle, c_white, 1)
+draw_sprite_ext(sprite_index, image_index, suave(x), y, direct, 1, image_angle, c_white, 1)
 if (wings == 1)
 {
     if (direct == 1)

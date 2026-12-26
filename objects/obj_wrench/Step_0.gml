@@ -1,4 +1,4 @@
-if (x < (camera_get_view_x(view_get_camera(0)) - 128) || (x > ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) + 128) && y < (camera_get_view_y(view_get_camera(0)) - 128)) || y > ((camera_get_view_y(view_get_camera(0)) + camera_get_view_height(view_get_camera(0))) + 128))
+if (x < (vista_x() - 128) || (x > ((vista_der()) + 128) && y < (vista_y() - 128)) || y > ((vista_aba()) + 128))
     instance_destroy()
 if (global.apariencia == 3 && (!instance_exists(obj_deadmario)))
     angle -= (15 * sign(hspeed))

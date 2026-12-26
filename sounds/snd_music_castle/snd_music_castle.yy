@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.0,
+  "duration":152.629501,
   "exportDir":"",
   "name":"snd_music_castle",
   "parent":{

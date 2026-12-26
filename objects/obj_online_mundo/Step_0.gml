@@ -36,7 +36,7 @@ if (global.mp_error != "")
 // pantalla y empieza a aparecer
 if (!is_undefined(fundido_pend))
 {
-    if (obj_persistent.done >= 1)
+    if (obj_persistent.done >= 1 && global.sf_carga == 0)
     {
         var _f = fundido_pend
         fundido_pend = undefined
@@ -62,7 +62,15 @@ if (_bloqueo || bloqueado_antes)
 var cx = camera_get_view_x(view_get_camera(0))
 var cy = camera_get_view_y(view_get_camera(0))
 var mx = mouse_x - cx, my = mouse_y - cy
+var _vb = floor(global.vdy)   // lo que se ve de más por arriba y por abajo (4:3 y ventanas altas): cada cosa, a su borde
 var clic = mouse_check_button_pressed(mb_left)
+if (_vb != vb_antes)   // si cambia el alto de la ventana, las listas no se quedan pasadas de largo
+{
+    vb_antes = _vb
+    form_scroll = clamp(form_scroll, 0, max(0, form_scroll_max - 2 * _vb))
+    if (pantalla == "lista") scroll = clamp(scroll, 0, max(0, array_length(niveles) * card_paso - 160 - 2 * _vb))
+    clasif_scroll = clamp(clasif_scroll, 0, max(0, array_length(clasif) * 30 - 150 - 2 * _vb))
+}
 
 // En Android, al entrar en un campo de texto se abre el cuadro de texto del sistema (como al iniciar
 // sesión o al poner el nombre de un nivel); lo que se escriba llega en el evento Async Diálogo (Other_63)
@@ -94,7 +102,7 @@ if (popup_id)
     var _ok = keyboard_check_pressed(vk_enter)
     if (clic)
     {
-        if dentro(mx, my, 358, 11, 15, 15) { popup_id = false; foco = ""; snd3dw_play(snd_back, 0, false) }
+        if dentro(mx, my, 358 + floor(global.vdx), 11 - _vb, 15, 15) { popup_id = false; foco = ""; snd3dw_play(snd_back, 0, false) }
         else if dentro(mx, my, 254, 72, 21, 18) _ok = true
         else if dentro(mx, my, 107, 72, 146, 18) { foco = "id"; keyboard_string = id_texto }
     }
@@ -118,15 +126,15 @@ if (pantalla == "hub")
     var _hh = ""
     if (!popup_id && !instance_exists(obj_edit_menu))
     {
-        if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
-        else if dentro(mx, my, 4, 4, 24, 24) _hh = "icono"
-        else if dentro(mx, my, 61, 38, 128, 38) _hh = "explorar"
-        else if dentro(mx, my, 195, 38, 128, 38) _hh = "clasif"
-        else if dentro(mx, my, 61, 141, 128, 38) _hh = "multi"
-        else if dentro(mx, my, 195, 141, 128, 38) _hh = "sinfin"
-        else if dentro(mx, my, 336, 42, 48, 27) _hh = "id"
-        else if dentro(mx, my, 0, 42, 48, 27) _hh = "amigos"
-        else if dentro(mx, my, 340, 100, 44, 76) _hh = "maker"
+        if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) _hh = "menu"
+        else if dentro(mx, my, 4 - global.vdx, 4 - _vb, 24, 24) _hh = "icono"
+        else if dentro(mx, my, 61, 38 - hub_sep(), 128, 38) _hh = "explorar"
+        else if dentro(mx, my, 195, 38 - hub_sep(), 128, 38) _hh = "clasif"
+        else if dentro(mx, my, 61, 141 + hub_sep(), 128, 38) _hh = "multi"
+        else if dentro(mx, my, 195, 141 + hub_sep(), 128, 38) _hh = "sinfin"
+        else if dentro(mx, my, 336 + global.vdx, 42 - hub_sep(), 48, 27) _hh = "id"
+        else if dentro(mx, my, -global.vdx, 42 - hub_sep(), 48, 27) _hh = "amigos"
+        else if dentro(mx, my, 340 + global.vdx, 100, 44, 76) _hh = "maker"
     }
     if (_hh != hub_hover && _hh != "")
     {
@@ -193,6 +201,8 @@ if (pantalla == "hub")
             exit
         }
         snd3dw_play(snd_aceptar, 0, false)
+        // La partida está en la nube (3.6.0): en negro, con la carga roja abajo a la derecha, hasta que llega
+        sinfin_nube_pedir()
         fundido(function() { pantalla = "sinfin"; instance_create_depth(0, 0, depth - 1, obj_sinfin) })
         exit
     }
@@ -321,12 +331,13 @@ if (pantalla == "maker")
         }
     }
     var _hh = ""
-    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
-    else if dentro(mx, my, 200, 4, 23, 23) _hh = "volver"
+    if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) _hh = "menu"
+    else if dentro(mx, my, 200, 4 - _vb, 23, 23) _hh = "volver"
     else if (maker_sel == "")
     {
-        if dentro(mx, my, 230, 92, 122, 22) _hh = "ropa"
-        else if dentro(mx, my, 256, 162, 96, 16) _hh = "cara"
+        if (dentro(mx, my, 230, 86, 122, 22) && !pj_tex_hay()) _hh = "ropa"
+        else if (dentro(mx, my, 256, 162, 96, 16) && !pj_tex_hay()) _hh = "cara"
+        else if dentro(mx, my, 256, 118, 96, 16) _hh = "importar"
         else if dentro(mx, my, 256, 140, 96, 16) _hh = "skinjugar"
         else if dentro(mx, my, 256, 184, 96, 16) _hh = "nombre"
     }
@@ -354,11 +365,34 @@ if (pantalla == "maker")
     }
     if (!clic) exit
     if (_hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if (_hh == "importar")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        if (!pj_tex_hay()) web_pj_elegir()   // .zip o PNG "spr_nombre_StripN.png", como las texturas
+        else
+        {
+            var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
+            _v.texto = tr("Se borrará el personaje que importaste.\n¿Quieres continuar?", "The character you imported will be deleted.\nDo you want to continue?", "O personagem que você importou será apagado.\nDeseja continuar?", "Il personaggio importato verrà eliminato.\nVuoi continuare?", "将删除你导入的角色。\n要继续吗？")
+            _v.accion = function() {
+                pj_tex_borrar()
+                scr_toast(0, tr("Personaje borrado", "Character deleted", "Personagem apagado", "Personaggio eliminato", "角色已删除"))
+            }
+        }
+        exit
+    }
+    if (_hh == "skinjugar" && pj_tex_hay())
+    {
+        global.pj_tex_usar = 1 - global.pj_tex_usar
+        pj_tex_guardar()
+        snd3dw_play(snd_select_guardabot, 0, false)
+        exit
+    }
     if (_hh == "skinjugar")
     {
         skin_cargar()
         global.skin_jugar = 1 - global.skin_jugar
         skin_guardar()
+        pj_subir()   // (va con la cuenta)
         snd3dw_play(snd_select_guardabot, 0, false)
         exit
     }
@@ -402,15 +436,15 @@ if (pantalla == "mj_local")
 {
     mj_sala_step()
     var _nj = mj_jugadores()
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 186, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 186 + _vb, 23, 23)))
     {
         snd3dw_play(snd_back, 0, false)
         fundido(function() { pantalla = "multi"; mj_hover = "" })
         exit
     }
     var _hh = ""
-    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
-    else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y, 44, 16)) _hh = "start"
+    if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) _hh = "menu"
+    else if (_nj >= 2 && dentro(mx, my, mj_start_x, mj_start_y + _vb, 44, 16)) _hh = "start"
     if (_hh != mj_hover && _hh != "")
     {
         snd3dw_stop(snd_panel_right_move)
@@ -441,10 +475,10 @@ if (pantalla == "mj_niveles")
     if (mj_tab == 0 && mj_busca != mj_busca_env && current_time - mj_busca_t > 700) mj_pedir_mundo()
     if (clic)
     {
-        if dentro(mx, my, 34, 193, 146, 18) { foco = "mj_busca"; keyboard_string = mj_busca; exit }
+        if dentro(mx, my, 34, 193 + _vb, 146, 18) { foco = "mj_busca"; keyboard_string = mj_busca; exit }
         foco = ""
     }
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 190, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 190 + _vb, 23, 23)))
     {
         snd3dw_play(snd_back, 0, false)
         if (mj_red_niv) { mj_red_niv = false; fundido(function() { pantalla = "red_sala"; mj_hover = "" }) }
@@ -452,17 +486,17 @@ if (pantalla == "mj_niveles")
         exit
     }
     var _lista = mj_lista()
-    var _max = max(0, array_length(_lista) * card_paso - 132)
+    var _max = max(0, array_length(_lista) * card_paso - 132 - 2 * _vb)
     var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
     if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
     // Barra de desplazamiento: se arrastra la barrita o se pulsa en el carril
-    if (_max > 0 && clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
+    if (_max > 0 && clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb)) arrastrando_barra = true
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
-    if (arrastrando_barra) { mj_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
+    if (arrastrando_barra) { mj_scroll = clamp((my - 58 + _vb - 8) / (134 + 2 * _vb), 0, 1) * _max; exit }
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     for (var t = 0; t < 2; t++)
-        if (mj_tab != t && dentro(mx, my, 72 + t * 124, 31, 118, 18))
+        if (mj_tab != t && dentro(mx, my, 72 + t * 124, 31 - _vb, 118, 18))
         {
             // En red solo valen los Niveles Mundiales (los de Guardabot solo los tiene este navegador)
             if (mj_red_niv) { snd3dw_stop(snd_wrong); snd3dw_play(snd_wrong, 0, false); exit }
@@ -472,9 +506,9 @@ if (pantalla == "mj_niveles")
             if (t == 0) mj_pedir_mundo() else mj_leer_locales()
             exit
         }
-    if (my > 50 && my < 188)
+    if (my > 50 - _vb && my < 188 + _vb)
         for (var i = 0; i < array_length(_lista); i++)
-            if dentro(mx, my, card_x, 56 + i * card_paso - mj_scroll, 252, 51)
+            if dentro(mx, my, card_x, 56 - _vb + i * card_paso - mj_scroll, 252, 51)
             {
                 if (req_datos != -1) exit
                 if (mj_red_niv)
@@ -522,7 +556,7 @@ if (pantalla == "mj_niveles")
 // --- Multijugador (de momento solo el menú) ---
 if (pantalla == "multi" || pantalla == "red")
 {
-    var _atras = keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23))
+    var _atras = keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23))
     if (_atras)
     {
         snd3dw_play(snd_back, 0, false)
@@ -532,7 +566,7 @@ if (pantalla == "multi" || pantalla == "red")
         exit
     }
     var _bs = mj_botones(), _hh = "", _accion = ""
-    if dentro(mx, my, 361, 4, 21, 22) _hh = "menu"
+    if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) _hh = "menu"
     for (var i = 0; i < array_length(_bs); i++)
         if dentro(mx, my, _bs[i][0], _bs[i][1], 112, 22) { _hh = _bs[i][2]; _accion = _bs[i][2] }
     if (_hh != mj_hover && _hh != "")
@@ -604,7 +638,7 @@ if (pantalla == "red_buscar")
     if (current_time > red_lista_t) { red_lista_t = current_time + 3000; mp_enviar({ t: "lista" }) }
     if (foco == "red_codigo" && keyboard_check_pressed(vk_escape)) { foco = ""; exit }
     var _unir = (foco == "red_codigo" && keyboard_check_pressed(vk_enter))
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23)))
     {
         snd3dw_play(snd_back, 0, false)
         foco = ""
@@ -648,7 +682,7 @@ if (pantalla == "red_buscar")
 // --- Partida rápida: buscando jugadores; el anfitrión empieza solo con un nivel popular al azar ---
 if (pantalla == "red_busca")
 {
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23)))
     {
         snd3dw_play(snd_back, 0, false)
         mp_enviar({ t: "salir" })
@@ -675,7 +709,7 @@ if (pantalla == "red_busca")
     else if (_quieto)
     {
         // Con 2 o 3: botón "Jugar" encima de 2/4 (lo puede pulsar cualquiera)
-        var _hj = dentro(mx, my, RED_JUGAR_X, RED_JUGAR_Y, 44, 16) && !instance_exists(obj_edit_menu)
+        var _hj = dentro(mx, my, RED_JUGAR_X, RED_JUGAR_Y + _vb, 44, 16) && !instance_exists(obj_edit_menu)
         if (_hj && mj_hover != "jugar") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
         mj_hover = _hj ? "jugar" : ""
         if (_hj && clic) { snd3dw_play(snd_aceptar, 0, false); _empezar = true }
@@ -712,7 +746,7 @@ if (pantalla == "red_presenta")
 if (pantalla == "red_sala")
 {
     var _s = global.mp_sala
-    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5, 185, 23, 23)))
+    if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23)))
     {
         snd3dw_play(snd_back, 0, false)
         mp_enviar({ t: "salir" })
@@ -735,14 +769,14 @@ if (pantalla == "red_sala")
     if (_h != 0)
     {
         global.jugador = (global.jugador + sign(_h) + 4) mod 4
-        mp_enviar({ t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador })
+        mp_enviar(mp_yo_msg())
         snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false)
     }
     if (_s.host != _s.yo) exit
     var _hh = ""
-    if dentro(mx, my, 34, 186, 112, 22) _hh = "publica"
-    else if dentro(mx, my, 150, 186, 112, 22) _hh = "modo"
-    else if dentro(mx, my, 266, 186, 112, 22) _hh = "elegir"
+    if dentro(mx, my, 34, 186 + _vb, 112, 22) _hh = "publica"
+    else if dentro(mx, my, 150, 186 + _vb, 112, 22) _hh = "modo"
+    else if dentro(mx, my, 266, 186 + _vb, 112, 22) _hh = "elegir"
     if (_hh != mj_hover && _hh != "") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
     mj_hover = _hh
     if (!clic) exit
@@ -785,38 +819,41 @@ if (pantalla == "clasif")
         fundido(function() { pantalla = "hub" })
         exit
     }
-    var _max = max(0, array_length(clasif) * 30 - 150)
+    var _max = max(0, array_length(clasif) * 30 - 150 - 2 * _vb)
     var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
     if (_rueda != 0) clasif_scroll = clamp(clasif_scroll + _rueda * 30, 0, _max)
-    if (clic && dentro(mx, my, 370, 56, 12, 154)) arrastrando_barra = true
+    if (clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb)) arrastrando_barra = true
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
-    if (arrastrando_barra) { clasif_scroll = clamp((my - 58 - 8) / 134, 0, 1) * _max; exit }
+    if (arrastrando_barra) { clasif_scroll = clamp((my - 58 + _vb - 8) / (134 + 2 * _vb), 0, 1) * _max; exit }
     if (!clic) exit
-    if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
     // Foto de un jugador: su ficha
     for (var i = 0; i < array_length(clasif); i++)
-        if (dentro(mx, my, 85, 60 + i * 30 - clasif_scroll + 2, 22, 22) && my > 48 && is_struct(clasif[i]))
+        if (dentro(mx, my, 85, 60 - _vb + i * 30 - clasif_scroll + 2, 22, 22) && my > 48 - _vb && is_struct(clasif[i]))
         {
             abrir_perfil_de(clasif[i].name)
             exit
         }
-    for (var _t = 0; _t < 2; _t++)
-        if (clasif_tab != _t && dentro(mx, my, _t * 193, 30, 191, 18))
+    for (var _t = 0; _t < 3; _t++)
+    {
+        var _pc = clasif_pest[_t]
+        if (clasif_tab != _pc[0] && dentro(mx, my, pest_x(_pc[1]), 30 - _vb, pest_x(_pc[2]) - pest_x(_pc[1]), 18))
         {
             snd3dw_play(snd_select_guardabot, 0, false)
-            clasif_tab = _t
+            clasif_tab = _pc[0]
             pedir_clasif()
             exit
         }
+    }
     // Sin Fin: el botón de la izquierda cambia la dificultad (1 a 4 estrellas)
-    if (clasif_tab == 1 && dentro(mx, my, 0, 93, 29, 35))
+    if (clasif_tab == 1 && dentro(mx, my, -global.vdx, 93, 29, 35))
     {
         snd3dw_play(snd_select_guardabot, 0, false)
         dificultad = (dificultad + 1) mod 4
         pedir_clasif()
         exit
     }
-    if dentro(mx, my, 5, 185, 23, 23)
+    if dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23)
     {
         snd3dw_play(snd_back, 0, false)
         fundido(function() { pantalla = "hub" })
@@ -854,29 +891,29 @@ if (keyboard_check_pressed(vk_escape))
 }
 var rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
 if (pantalla == "busqueda" && rueda != 0)
-    form_scroll = clamp(form_scroll + rueda * 20, 0, form_scroll_max)
+    form_scroll = clamp(form_scroll + rueda * 20, 0, max(0, form_scroll_max - 2 * _vb))
 if (pantalla == "lista" && rueda != 0)
-    scroll = clamp(scroll + rueda * 27, 0, max(0, array_length(niveles) * card_paso - 160))
+    scroll = clamp(scroll + rueda * 27, 0, max(0, array_length(niveles) * card_paso - 160 - 2 * _vb))
 // Barra de desplazamiento: se puede arrastrar la barrita (o pulsar en el carril para saltar)
-if ((pantalla == "lista" || pantalla == "busqueda") && clic && dentro(mx, my, 370, 56, 12, 154))
+if ((pantalla == "lista" || pantalla == "busqueda") && clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb))
     arrastrando_barra = true
 if (!mouse_check_button(mb_left))
     arrastrando_barra = false
 if (arrastrando_barra)
 {
-    var _f = clamp((my - 58 - 8) / 134, 0, 1)
+    var _f = clamp((my - 58 + _vb - 8) / (134 + 2 * _vb), 0, 1)
     if (pantalla == "lista")
-        scroll = _f * max(0, array_length(niveles) * card_paso - 160)
+        scroll = _f * max(0, array_length(niveles) * card_paso - 160 - 2 * _vb)
     else if (pantalla == "busqueda")
-        form_scroll = _f * form_scroll_max
+        form_scroll = _f * max(0, form_scroll_max - 2 * _vb)
     exit
 }
 
 if (!clic) exit
 
-if dentro(mx, my, 361, 4, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+if dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
 // Volver
-if dentro(mx, my, 5, 185, 23, 23)
+if dentro(mx, my, 5 - global.vdx, 185 + _vb, 23, 23)
 {
     snd3dw_play(snd_back, 0, false)
     foco = ""
@@ -888,25 +925,25 @@ if dentro(mx, my, 5, 185, 23, 23)
 // cuenta atrás tras un error)
 // (la cuenta atrás solo cuenta si se está mostrando el error / "sin resultados", no con la lista cargada)
 var _pest_bloq = (pantalla == "detalle" || cargando || (current_time < reintentar_t && array_length(niveles) == 0 && pantalla == "lista"))
-if (_pest_bloq && (dentro(mx, my, 0, 30, 384, 18) || dentro(mx, my, 4, 5, 20, 20)))
+if (_pest_bloq && (dentro(mx, my, -global.vdx, 30 - _vb, 384 + 2 * global.vdx, 18) || dentro(mx, my, 4 - floor(global.vdx), 5 - _vb, 20, 20)))
     exit
 for (var t = 0; t < 4; t++)
 {
-    if dentro(mx, my, t * 86, 30, 85, 18)
+    if dentro(mx, my, pest_x(t * 86), 30 - _vb, pest_x(t * 86 + 85) - pest_x(t * 86), 18)
     {
         // Como en 3.5.1, las pestañas no suenan al pulsarlas
         foco = ""
-        cambiar_pestana(t)
+        cambiar_pestana(pest_orden[t])
         exit
     }
 }
-if dentro(mx, my, 344, 30, 40, 18)
+if dentro(mx, my, pest_x(344), 30 - _vb, pest_x(384) - pest_x(344), 18)
 {
-    if online_logged_in() cambiar_pestana(4)
+    cambiar_pestana(3)   // la lupa: búsqueda (los jugados están en tu ficha)
     exit
 }
 // Tu icono: tus niveles publicados (se ve como la pestaña de la estrella)
-if dentro(mx, my, 4, 5, 20, 20)
+if dentro(mx, my, 4 - floor(global.vdx), 5 - _vb, 20, 20)
 {
     snd3dw_play(snd_select_guardabot, 0, false)
     if online_logged_in() cambiar_pestana(5)
@@ -915,12 +952,12 @@ if dentro(mx, my, 4, 5, 20, 20)
 // Paginación
 if (pantalla == "lista")
 {
-    if dentro(mx, my, 258, 9, 21, 12) && pagina > 0 { pagina = 0; pedir_lista(); exit }
-    if dentro(mx, my, 279, 9, 21, 12) && pagina > 0 { pagina -= 1; pedir_lista(); exit }
-    if dentro(mx, my, 321, 9, 21, 12) && pagina < paginas - 1 { pagina += 1; pedir_lista(); exit }
+    if dentro(mx, my, 258 + floor(global.vdx), 9 - _vb, 21, 12) && pagina > 0 { pagina = 0; pedir_lista(); exit }
+    if dentro(mx, my, 279 + floor(global.vdx), 9 - _vb, 21, 12) && pagina > 0 { pagina -= 1; pedir_lista(); exit }
+    if dentro(mx, my, 321 + floor(global.vdx), 9 - _vb, 21, 12) && pagina < paginas - 1 { pagina += 1; pedir_lista(); exit }
 }
 // Columna izquierda: ID y recargar / buscar
-if dentro(mx, my, 0, 96, 29, 34)
+if dentro(mx, my, -global.vdx, 96, 29, 34)
 {
     snd3dw_play(snd_abrir_menu, 0, false)
     popup_id = true
@@ -929,7 +966,7 @@ if dentro(mx, my, 0, 96, 29, 34)
     keyboard_string = ""
     exit
 }
-if dentro(mx, my, 0, 136, 29, 34)
+if dentro(mx, my, -global.vdx, 136, 29, 34)
 {
     snd3dw_play(snd_select_guardabot, 0, false)
     foco = ""
@@ -950,8 +987,8 @@ if (pantalla == "lista")
     }
     for (var i = 0; i < array_length(niveles); i++)
     {
-        var yy = card_y0 + i * card_paso - scroll
-        if (yy + 51 > 48 && dentro(mx, my, card_x, yy, 252, 51) && my > 48)
+        var yy = card_y0 - _vb + i * card_paso - scroll
+        if (yy + 51 > 48 - _vb && dentro(mx, my, card_x, yy, 252, 51) && my > 48 - _vb)
         {
             if tarjeta_foto(card_x, yy, mx, my) { abrir_perfil_de(niveles[i].author); exit }
             snd3dw_play(snd_aceptar, 0, false)
@@ -968,8 +1005,8 @@ if (pantalla == "lista")
 if (pantalla == "busqueda")
 {
     foco = ""
-    if (my < 48) exit
-    var sc = form_scroll
+    if (my < 48 - _vb) exit
+    var sc = form_scroll + _vb
     if dentro(mx, my, 42, 68 - sc, 146, 18) { foco = "nombre"; keyboard_string = f_nombre; exit }
     if dentro(mx, my, 208, 68 - sc, 146, 18) { foco = "creador"; keyboard_string = f_creador; exit }
     for (var f = 0; f < array_length(filtros); f++)
@@ -1016,8 +1053,9 @@ if (pantalla == "detalle" && is_struct(sel))
         else abrir_perfil_de(sel.author)
         exit
     }
-    if dentro(mx, my, dx + 233, dy + 89, 12, 12)
+    if dentro(mx, my, dx + 138, dy + 86, 110, 33)   // toda la caja, no solo el dibujo
     {
+        snd3dw_play(snd_aceptar, 0, false)
         clipboard_set_text(sel.code)
         scr_toast(0, txt.copiado)
         exit

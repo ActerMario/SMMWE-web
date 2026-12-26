@@ -6,6 +6,8 @@ else
     marioU = obj_mario
 if (moment == 0)
 {
+// la canción del nivel sigue por el mismo segundo que la del editor
+var seg_musica = musica_segundo(music_editor)
 no_instances_above_camera = true;
 if instance_exists(obj_parent_resource){
 with (obj_parent_resource) {
@@ -28,6 +30,19 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
         with (obj_levelmanager)
              camlock = 0;
 }
+		if (zona_es_vertical())   // la cámara sube y baja con el jugador
+		{
+			with (obj_levelmanager)
+			{
+				camlock = 0
+				if (instance_exists(obj_mario_editor))   // y empieza ya en él
+				{
+					x = obj_mario_editor.x
+					y = obj_mario_editor.y
+					speed = 0
+				}
+			}
+		}
 		scr_edit_to_play()
         if instance_exists(obj_player_trail)
         {
@@ -168,7 +183,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
                     mchange = 4
                 break
             default:
-                snd3dw_play(obj_levelmanager.levelmusic, 99, true)
+                musica_desde(obj_levelmanager.levelmusic, seg_musica)
         }
 
         var mario_c = instance_create((obj_mario_editor.x + 8), (obj_mario_editor.y - 16), obj_mario_temp)
@@ -200,8 +215,12 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
 }
 else
 {
+    // y al volver a editar, igual
+    var seg_vuelta = musica_segundo(obj_levelmanager.levelmusic)
     obj_levelmanager.editor = 1
     global.n64_music = 0
+    global.smm2_mus = 0
+    global.smm2_pide = 0
     global.bonus_music = 0
     global.boss_music = 0
     global.ef_repeat = 0
@@ -247,7 +266,7 @@ else
         snd3dw_stop(obj_levelmanager.sound_effect)
         obj_levelmanager.sound_effect = 0
     }
-    snd3dw_play(music_editor, 99, true)
+    musica_desde(music_editor, seg_vuelta)
     global.powerup = 0
     with (obj_levelmanager)
     {

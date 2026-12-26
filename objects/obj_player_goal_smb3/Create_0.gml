@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 mygoal = -1
 image_speed = 0
 gravity = 0.25

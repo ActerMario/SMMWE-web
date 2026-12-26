@@ -1,3 +1,4 @@
+autoguardar_paso()   // (scr_ajustes2)
 if (obj_levelmanager.editor == 1 && instance_exists(obj_mario_editor))
 {
 	camera_set_view_target(view_get_camera(0), id)
@@ -26,8 +27,9 @@ if (obj_levelmanager.editor == 1 && instance_exists(obj_mario_editor))
         else
             vspeed = 0
     }
+    var _tirador = camara_tirador()   // y arrastrando la salida o la meta (scr_carrito)
     // Mientras arrastras a Mario (move_view) la cámara la mueve el ratón: el teclado no debe ponerla a 0
-    if (obj_cursor.move_view == 0 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_water == 1) && instance_exists(obj_mario_editor) && (!instance_exists(obj_ventana_water)))
+    if (!_tirador && obj_cursor.move_view == 0 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_water == 1) && instance_exists(obj_mario_editor) && (!instance_exists(obj_ventana_water)))
     {
         if keyboard_check(global.lanzar_agarrar)
             move_velocity = 8

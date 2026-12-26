@@ -22,6 +22,7 @@ function mj_init() {
 	global.mj_jugador_orig = 0
 	mp_init()
 	ed_init()
+	zona_init()
 }
 
 // ---------- Controles ----------
@@ -102,6 +103,7 @@ function mj_k(_k) {
 	if (_b == 0) return keyboard_check(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
+	if (_b == 32 && global.mj_in[_j].tapa) return false   // esa pulsación ha sido para agarrar (scr_mj_contacto)
 	return mj_tiene(global.mj_in[_j].c, _b)
 }
 function mj_kp(_k) {
@@ -110,6 +112,7 @@ function mj_kp(_k) {
 	if (_b == 0) return keyboard_check_pressed(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
+	if (_b == 32 && global.mj_in[_j].tapa) return false
 	return mj_tiene(global.mj_in[_j].c, _b) && !mj_tiene(global.mj_in[_j].p, _b)
 }
 function mj_kr(_k) {
@@ -118,6 +121,7 @@ function mj_kr(_k) {
 	if (_b == 0) return keyboard_check_released(_k)
 	var _j = mj_j_de()
 	if (_j >= array_length(global.mj_in)) return false
+	if (_b == 32 && global.mj_in[_j].tapa) return false
 	return !mj_tiene(global.mj_in[_j].c, _b) && mj_tiene(global.mj_in[_j].p, _b)
 }
 
@@ -299,7 +303,7 @@ function mj_muerte() {
 	if (instance_exists(obj_mj_control))
 	{
 		var _n = (global.apariencia == 3)
-		array_push(obj_mj_control.muertes, { s: scr_mariodead(), x: x, y: y, vy: 0, t: 0, img: 0, vel: _n ? 1 : 0, espera: _n ? 40 : 30, nsmbu: _n })
+		array_push(obj_mj_control.muertes, { s: scr_mariodead(), j: (_yo != noone && variable_instance_exists(_yo, "mj_j")) ? _yo.mj_j : 0, x: x, y: y, vy: 0, t: 0, img: 0, vel: _n ? 1 : 0, espera: _n ? 40 : 30, nsmbu: _n })
 		if (_n) snd3dw_play(scr_NSMBU_snd_dead(global.dead_type), 0, false)
 		else snd3dw_play(scr_snd_dead(), 1, false)
 	}
@@ -311,7 +315,7 @@ function mj_muerte() {
 function mj_empezar(_jugadores) {
 	global.mj_jug = _jugadores
 	global.mj_in = []
-	for (var j = 0; j < array_length(_jugadores); j++) global.mj_in[j] = { c: 0, p: 0 }
+	for (var j = 0; j < array_length(_jugadores); j++) global.mj_in[j] = { c: 0, p: 0, tapa: false }
 	// Solo si no había ya una partida (si no, al acabar te quedabas con el personaje de otro)
 	if (!global.mj_activo) global.mj_jugador_orig = global.jugador
 	global.jugador = _jugadores[0].pj
@@ -484,13 +488,20 @@ function mp_conectar() {
 	if (web_mp_estado() == 0)
 	{
 		web_mp_conectar(mp_url())
-		var _yo = { t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador }
+		var _yo = mp_yo_msg()
 		if online_logged_in() _yo.token = global.online_token
 		global.mp_pend = [_yo]
 	}
 }
 
+// Quién eres para la sala: nombre, personaje y ropa del creador (si juegas con ella)
+function mp_yo_msg() {
+	return { t: "yo", nombre: online_logged_in() ? global.online_user : "Jugador", pj: global.jugador, ropa: skin_texto() }
+}
+
 function mp_enviar(_m) {
+	// Al entrar en una sala, tu ropa de ahora (puede haber cambiado desde que se conectó)
+	if (web_mp_estado() == 2 && (_m.t == "crear" || _m.t == "unir" || _m.t == "rapida")) web_mp_enviar(json_stringify(mp_yo_msg()))
 	if (web_mp_estado() == 2) web_mp_enviar(json_stringify(_m))
 	else { mp_conectar(); array_push(global.mp_pend, _m) }
 }
@@ -557,7 +568,8 @@ function mp_jugadores() {
 	var _j = global.mp_sala.jugadores
 	for (var s = 0; s < array_length(_j); s++)
 		if (!is_undefined(_j[s]) && is_struct(_j[s]))
-			array_push(_r, { pad: (s == global.mp_sala.yo) ? MJ_RED_LOCAL : MJ_RED, pj: _j[s].pj, slot: s, nombre: _j[s].nombre })
+			array_push(_r, { pad: (s == global.mp_sala.yo) ? MJ_RED_LOCAL : MJ_RED, pj: _j[s].pj, slot: s, nombre: _j[s].nombre,
+				ropa: skin_leer(variable_struct_exists(_j[s], "ropa") ? _j[s].ropa : "") })
 	return _r
 }
 
@@ -662,7 +674,7 @@ function mp_pausa_alternar() {
 	else if (!instance_exists(obj_player_goal_parent))
 	{
 		global.mp_pausa = 1
-		snd3dw_play(snd_pausa, 0, false)
+		snd3dw_play(scr_snd_pausa(), 0, false)
 		with (obj_mj_control) { pausa_hover = 0; pausa_pulsado = 0; pausa_voto = 0; pausa_rep = 0; pausa_aj = 0 }
 		if (!instance_exists(obj_cursor))
 		{
@@ -674,7 +686,7 @@ function mp_pausa_alternar() {
 }
 function mp_pausa_cerrar() {
 	global.mp_pausa = 0
-	snd3dw_play(snd_pausa, 0, false)
+	snd3dw_play(scr_snd_pausa(), 0, false)
 	with (obj_cursor) instance_destroy()
 	with (obj_nm_reportar) instance_destroy()
 }
@@ -686,8 +698,8 @@ function mp_pausa_paso() {
 	global.mp_pausa++
 	if (pausa_pulsado > 0) { pausa_pulsado -= 1; if (pausa_pulsado <= 0) { with (obj_cursor) instance_destroy(); mp_salir_partida() } exit }
 	var _libre = !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar)
-	var _s = display_get_gui_width() / 384
-	var _mx = device_mouse_x_to_gui(0) / _s, _my = device_mouse_y_to_gui(0) / _s
+	var _s = pantalla_gk()
+	var _mx = device_mouse_x_to_gui(0) / _s - global.pant_dx, _my = device_mouse_y_to_gui(0) / _s - global.pant_dy
 	var _a = [pausa_hover, pausa_voto, pausa_rep, pausa_aj]
 	// 1 Continuar, 2 Volver a empezar (bloqueado: en red no se puede reiniciar solo para uno), 3 Salir
 	pausa_hover = 0
@@ -871,7 +883,8 @@ function mj_reponer_buscar() {
 		{
 			other.reponer_vistos[$ string(real(id))] = true
 			array_push(other.reponer, { id: id, o: object_index, x: x, y: y, xs: image_xscale,
-				wings: variable_instance_exists(id, "wings") ? wings : 0, t: 0 })
+				wings: variable_instance_exists(id, "wings") ? wings : 0,
+				elem: (object_index == obj_pswitch) ? elem : 0, t: 0 })
 		}
 }
 function mj_reponer_paso() {
@@ -891,6 +904,7 @@ function mj_reponer_paso() {
 		if (_r.o == obj_pswitch && instance_exists(obj_pswitch_press)) continue
 		var _n = instance_create(_r.x, _r.y, _r.o)
 		_n.image_xscale = _r.xs
+		if (_r.o == obj_pswitch) _n.elem = _r.elem
 		if (variable_instance_exists(_n, "wings")) _n.wings = _r.wings
 		instance_create(_r.x + 8, _r.y + 8, obj_smoke)
 		_r.id = _n

@@ -131,7 +131,7 @@ if ((global.powerup == -38 && !martillo_3dw()))
 }
 else
 {
-    if (holding == 0 || holding == 3)
+    if (holding == 0 || holding == 3 || keyflip_llevo())
     {
         if (new_swim == 1)
         {

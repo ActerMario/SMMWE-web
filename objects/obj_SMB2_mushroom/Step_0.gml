@@ -1,10 +1,4 @@
 event_inherited()
-conveyor = collision_rectangle(bbox_left, bbox_top, bbox_right, (bbox_bottom + 1), obj_cinta_parent, 0, 0)
-if collision_rectangle(bbox_left, bbox_top, bbox_right, (bbox_bottom + 1), obj_cinta_parent, 0, 0)
-{
-hspeed = 0
-}
-else
 {
 if (wings == 0)
 {

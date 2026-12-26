@@ -81,6 +81,41 @@ if (x > (__view_get((0 << 0), 0) - 128) && (x + 16) < ((__view_get((0 << 0), 0) 
                 case obj_plant_fire:
                     index = snd_mb_fireplant
                     break
+                case obj_bobomb:
+                case obj_bobomb_hold:
+                case obj_bobomb_ready:
+                    index = snd_mb_bobomb
+                    break
+                case obj_spike:
+                    index = snd_mb_spike
+                    break
+                case obj_spike_ball:
+                case obj_spike_ball_b:
+                    index = snd_mb_spike_ball
+                    break
+                case obj_spring:
+                    index = snd_mb_spring
+                    break
+                case obj_spring_land:
+                    index = snd_mb_spring_land
+                    break
+                case obj_pswitch:
+                    index = snd_mb_pswitch
+                    break
+                case obj_block_pow_hold:
+                    index = snd_mb_pow
+                    break
+                case obj_getshoe:
+                    index = snd_mb_getshoe
+                    break
+                case obj_cannon:
+                case obj_cannon_red:
+                    index = snd_mb_cannon
+                    break
+                case obj_bullebill_base:
+                case obj_bullebill_base_red:
+                    index = snd_mb_bullebill_base
+                    break
                 default:
                     index = snd_mb_mario
             }

@@ -7,6 +7,9 @@ function scr_add3points(argument0, argument1, argument2) {
 	if (string_width(string_hash_to_newline(ntext)) > n_width)
 	{
 	    copy = string_copy(ntext, 0, n_length)
+	    // (con letras anchas ese número de letras no cabe: se quitan hasta que quepa)
+	    while (string_length(copy) > 1 && string_width(string_hash_to_newline(copy + "...")) > n_width + 6)
+	        copy = string_copy(copy, 1, string_length(copy) - 1)
 	    new_string = (copy + "...")
 	}
 	else

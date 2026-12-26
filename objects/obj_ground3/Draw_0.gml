@@ -6,6 +6,13 @@ if (!variable_instance_exists(id, "aj_x") || aj_x != x || aj_y != y || aj_sx != 
     with (obj_ground) if (object_index == obj_ground && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) event_user(5)
 }
 var castle_index;
+if (global.zona == 1)
+{
+    // Zona secundaria: no hay meta, solo el tirador para cambiar lo que mide
+    if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
+        draw_sprite_ext((draw_p == 1) ? spr_move_ground3_move : spr_move_ground3, (draw_p == 1) ? anim : 0, x, y, 1, 1, 0, c_white, 1)
+    exit
+}
 if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 {
     switch global.apariencia
@@ -97,25 +104,19 @@ if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
     }
 
 }
+// 3D World: el frente va adelantado, como el suelo de la salida (el relieve lo dibuja obj_relieve_3dw)
+var _rel = relieve_3dw_on() || relieve_3dw_ed()
+depth = _rel ? 248 : 278   // (delante de su relieve, obj_relieve_3dw, y de las sombras)
+var _pz = suelo_piezas()
 for (v = 0; v < size_y; v++)
 {
     for (h = 0; h < size_x; h++)
     {
-        if (v == 0)
-        {
-            if (h == 0)
-                image_index = 9
-            else
-                image_index = 21
-        }
-        else if (h == 0)
-            image_index = 18
+        image_index = _pz[v * size_x + h]
+        if (_rel)
+            relieve_3dw_pinta(sprite_index, image_index, x + (h * 16), y + (v * 16), -0.5, c_white, 1)
         else
-            image_index = 47
-        // Con suelo puesto al lado, esa casilla se une a él (autoajuste, como el suelo normal)
-        if (suelo_cerca(x + (h * 16), y + (v * 16)))
-            image_index = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
-        draw_sprite_ext(sprite_index, image_index, (x + (h * 16)), (y + (v * 16)), 1, 1, 0, c_white, 1)
+            draw_sprite_ext(sprite_index, image_index, (x + (h * 16)), (y + (v * 16)), 1, 1, 0, c_white, 1)
     }
 }
 if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))

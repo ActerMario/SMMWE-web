@@ -1,7 +1,9 @@
-if (titulo == 1 && effect_hover == 0)
-    draw_sprite(spr_titulo_ajustes, 0, x, y)
-else
-    draw_self()
+if (titulo == 1)
+{
+    draw_sprite((effect_hover == 1) ? spr_social_hover : spr_social, 5, x, y)
+    exit
+}
+draw_self()
 if (effect_hover == 1)
 {
     anim += 0.3

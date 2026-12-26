@@ -1,4 +1,8 @@
-if (transform == 4)
+if (transform == 6)
+    tubo_camino_ayuda()   // cómo se activa el camino de bloques (scr_tuberia_enemigos)
+else if (transform == 5)
+    zona_tuberia_verde()   // a la otra zona (scr_zonas)
+else if (transform == 4)
 {
     if (warp == 0 && size == 0)
     {

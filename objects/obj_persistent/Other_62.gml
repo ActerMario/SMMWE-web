@@ -1,4 +1,6 @@
 // Respuesta del aviso "sigo conectado": mensajes de los administradores para esta cuenta
+if (pj_cuenta_respuesta()) exit   // tu personaje, de la cuenta
+if (sinfin_nube_respuesta()) exit   // Desafío de Mario Sin Fin
 if (async_load[? "id"] != online_ping_id) exit
 online_ping_id = -1
 var _r = online_parse_response()

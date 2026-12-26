@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":1.182698,
+  "duration":0.646168,
   "exportDir":"",
   "name":"snd_SMB_pink_coin5",
   "parent":{

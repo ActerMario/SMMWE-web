@@ -15,6 +15,7 @@ w_posx = 0
 w_posy = 0
 w_direct = 0
 devs = 0
+camino = undefined   // recorriendo un camino de bloques (scr_tuberia_enemigos)
 blend_star = c_white
 flashAlpha = 1
 cp = 0

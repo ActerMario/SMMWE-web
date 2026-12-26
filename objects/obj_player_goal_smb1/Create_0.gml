@@ -1,3 +1,4 @@
+jug_marcar()   // multijugador: de qué jugador es
 flagpole = -1
 ready4 = 0
 in_solid = 0

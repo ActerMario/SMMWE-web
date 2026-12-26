@@ -12,7 +12,8 @@ bloqueado_antes = false
 pantalla = "hub"          // hub | lista | detalle | busqueda
 if (global.apk_red) pantalla = "red"   // web dentro de la APK: solo el multijugador en red
 popup_id = false          // ventana "IDENTIFICADOR"
-pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 jugados (estrella), 5 creados (tu icono)
+pestana = 0               // 0 prometedores, 1 populares, 2 novedades, 3 búsqueda, 4 jugados (estrella), 5 creados (tu icono), 8 kaizo
+pest_orden = [0, 8, 1, 2]  // las pestañas de izquierda a derecha, como en la 3.6.0 (la lupa pequeña es la 3)
 pagina = 0
 paginas = 1
 niveles = []
@@ -167,6 +168,8 @@ pedir_lista = function(_anadir = false) {
     var _q = "/api/levels?page=" + string(pagina) + "&size=" + string(por_pagina)
     if (pestana <= 2)
         _q += "&sort=" + pestanas_api[pestana]
+    else if (pestana == 8)
+        _q += "&sort=kaizo"
     else if (pestana == 4)
         _q += "&played=1" + ((perfil_de != "") ? "&of=" + url_enc(perfil_de) : "")                                         // estrella: niveles que has jugado
     else if (pestana == 5)
@@ -187,7 +190,7 @@ pedir_lista = function(_anadir = false) {
         if (filtros[2].valor > 0) _q += "&difficulty=" + string(filtros[2].valor)
         if (filtros[4].valor > 0) _q += "&cleared=" + ((filtros[4].valor == 1) ? "1" : "0")
         if (filtros[5].valor > 0) _q += "&reaction=" + ((filtros[5].valor == 1) ? "1" : "-1")
-        if (filtros[8].valor > 0) _q += "&lang=" + string(filtros[8].valor - 1)
+        if (filtros[8].valor > 0) _q += "&kaizo=" + ((filtros[8].valor == 1) ? "1" : "0")
         if (filtros[9].valor > 0) _q += "&promising=" + ((filtros[9].valor == 1) ? "1" : "0")
         if (array_length(etiquetas_sel) > 0)
         {
@@ -234,12 +237,37 @@ fundido = function(_accion) {
 // Barra de desplazamiento (igual en todas las pantallas, como en 3.5.1): carril fino y barrita
 // de tamaño fijo; _f va de 0 (arriba) a 1 (abajo)
 barra = function(_cx, _cy, _f, _c_carril = make_colour_rgb(0, 128, 112), _c_barrita = make_colour_rgb(52, 96, 100)) {
+    _cx += floor(global.vdx)   // pegada al borde de lo que se ve
     draw_set_color(_c_carril)
-    draw_rectangle(_cx + 374, _cy + 58, _cx + 377, _cy + 208, false)
-    var _ty = _cy + 58 + round(134 * clamp(_f, 0, 1))
+    var _vb = floor(global.vdy)
+    draw_rectangle(_cx + 374, _cy + 58 - _vb, _cx + 377, _cy + 208 + _vb, false)
+    var _ty = _cy + 58 - _vb + round((134 + 2 * _vb) * clamp(_f, 0, 1))
     draw_set_color(_c_barrita)
     draw_rectangle(_cx + 373, _ty, _cx + 378, _ty + 15, false)
     draw_rectangle(_cx + 372, _ty + 1, _cx + 379, _ty + 14, false)
+}
+
+// Pestañas de arriba: si la pantalla es más ancha se reparten de lado a lado. pest_x: dónde cae ahí una posición de
+// los 384 de siempre; pest_dibujar: la pestaña estirada solo por el centro, con sus esquinas igual
+pest_x = function(_v) {
+    return round(_v * (384 + 2 * global.vdx) / 384 - global.vdx)
+}
+pest_dibujar = function(_spr, _sub, _x, _y, _w, _esc, _col) {
+    var _sw = sprite_get_width(_spr), _sh = sprite_get_height(_spr), _b = 4
+    draw_sprite_part_ext(_spr, _sub, 0, 0, _b, _sh, _x, _y, _esc, _esc, _col, 1)
+    draw_sprite_part_ext(_spr, _sub, _b, 0, _sw - 2 * _b, _sh, _x + _b * _esc, _y, (_w - 2 * _b * _esc) / (_sw - 2 * _b), _esc, _col, 1)
+    draw_sprite_part_ext(_spr, _sub, _sw - _b, 0, _b, _sh, _x + _w - _b * _esc, _y, _esc, _esc, _col, 1)
+}
+// Fondo de dibujitos que se mueve: hasta los bordes de lo que se ve (si no, desaparecían de golpe antes de llegar)
+vb_antes = floor(global.vdy)
+// Menú de Niveles Mundiales: cuánto se separan los botones de arriba y los de abajo si se ve más alto
+hub_sep = function() { return round(0.35 * floor(global.vdy)) }
+mosaico = function(_spr, _cx, _cy, _w, _h, _alfa = 1) {
+    var _d = current_time / 35, _dx = _w - (_d mod _w), _dy = _h - (_d mod _h)
+    var _nx = ceil(global.vdx / _w) + 1, _ny = ceil(global.vdy / _h) + 1
+    for (var _i = -_nx; _i * _w < 384 + global.vdx; _i++)
+        for (var _j = -_ny; _j * _h < 216 + global.vdy; _j++)
+            draw_sprite_ext(_spr, 0, _cx + _i * _w + _dx, _cy + _j * _h + _dy, 1, 1, 0, c_white, _alfa)
 }
 
 // Esquinas animadas al pasar el ratón (las mismas que scr_anim_hover, para cualquier tamaño)
@@ -257,21 +285,20 @@ esquinas = function(_x, _y, _w, _h) {
 snd3dw_stop(snd_titlemusic)
 snd3dw_stop(snd_titlemusic_modern)
 snd3dw_stop(snd_titlemusic_night)
+snd3dw_stop(snd_titlemusic_night_normal)
 snd3dw_stop(snd_titlemusic_smw)
 snd3dw_stop(snd_titlemusic_navidad)
 if (!snd3dw_playing(snd_super_experto))
     snd3dw_play(snd_super_experto, 99, true)
 
 // ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
-// Historial y Reacción usan la cuenta (superados, jugados sin superar, votos); Idioma etiquetas es
-// el idioma del juego de quien publicó el nivel; Prometedores son los niveles de la última semana
+// Historial y Reacción usan la cuenta (superados, jugados sin superar, votos); Kaizo (en la
+// 3.6.0, donde antes estaba Idioma etiquetas) y Prometedores son los que llevan la calavera o la estrella
 var _cual = txt.cualquiera
 var _temas = [_cual]
 for (var i = 0; i < 14; i++) array_push(_temas, nombres_tema[i])
-var _idiomas = [_cual, tr("Español", "Spanish", "Espanhol", "Spagnolo", "西班牙语"), tr("Ingles", "English", "Inglês", "Inglese", "英语"),
-                tr("Portugues", "Portuguese", "Português", "Portoghese", "葡萄牙语"), tr("Italiano", "Italian", "Italiano", "Italiano", "意大利语"), tr("Chino", "Chinese", "Chinês", "Cinese", "中文")]
 filtros = [
-    { x: 42,  y: 99,  titulo: scr_language(117), opciones: [_cual, "SMB", "SMB3", "SMW", "NSMBU"], valor: 0 },
+    { x: 42,  y: 99,  titulo: scr_language(117), opciones: [_cual, "SMB", "SMB3", "SMW", "NSMBU", "SM3DW", "NEWER"], valor: 0 },
     { x: 208, y: 99,  titulo: scr_language(118), opciones: _temas, valor: 0 },
     { x: 42,  y: 130, titulo: scr_language(119), opciones: [_cual, scr_language(125), scr_language(126), scr_language(127), scr_language(128)], valor: 0 },
     { x: 208, y: 130, titulo: scr_language(120), opciones: [_cual, scr_language(129), scr_language(130), scr_language(131), scr_language(132), scr_language(133), scr_language(134), scr_language(135), scr_language(136)], valor: 0 },
@@ -279,7 +306,7 @@ filtros = [
     { x: 208, y: 160, titulo: scr_language(122), opciones: [_cual, scr_language(139), scr_language(140)], valor: 0 },
     { x: 42,  y: 190, titulo: scr_language(123), opciones: [scr_language(141), scr_language(142)], valor: 0 },
     { x: 208, y: 190, titulo: scr_language(193), opciones: [_cual, scr_language(192), scr_language(195)], valor: 0 },
-    { x: 42,  y: 220, titulo: scr_language(199), opciones: _idiomas, valor: 0 },
+    { x: 42,  y: 220, titulo: "KAIZO", opciones: [_cual, "Kaizo", tr("No Kaizo", "Not Kaizo", "Não Kaizo", "Non Kaizo", "非Kaizo")], valor: 0 },
     { x: 208, y: 220, titulo: scr_language(198), opciones: [_cual, scr_language(197), scr_language(196)], valor: 0 }
 ]
 dias_filtro = [0, 1, 2, 3, 4, 5, 6, 7, 30]
@@ -288,7 +315,8 @@ form_scroll = 0
 arrastrando_barra = false
 
 // ---- Clasificaciones (como en SMM:WE 3.5.1) ----
-clasif_tab = 0            // 0 prometedores (creadores con más ¡Genial!), 1 Desafío de Mario Sin Fin
+clasif_tab = 0            // 0 prometedores (creadores con más ¡Genial!), 1 Desafío de Mario Sin Fin, 2 Kaizo (récords en sus niveles)
+clasif_pest = [[0, 0, 95], [2, 97, 191], [1, 193, 384]]   // pestañas de izquierda a derecha, como en la 3.6.0: [cuál, desde, hasta]
 dificultad = 0            // Sin Fin: 0-3 = de 1 a 4 estrellas
 clasif = []
 clasif_hov = []
@@ -308,7 +336,9 @@ pedir_clasif = function() {
     clasif = []
     clasif_hov = []
     clasif_scroll = 0
-    var _q = (clasif_tab == 0) ? "/api/rankings?type=creators" : "/api/rankings?type=endless&stars=" + string(dificultad + 1)
+    var _q = "/api/rankings?type=creators"
+    if (clasif_tab == 1) _q = "/api/rankings?type=endless&stars=" + string(dificultad + 1)
+    if (clasif_tab == 2) _q = "/api/rankings?type=kaizo"
     req_clasif = online_request("GET", _q, undefined)
 }
 form_scroll_max = 155
@@ -319,7 +349,14 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
     global.sf_abrir = 0
     pantalla = "sinfin"
     snd3dw_stop(snd_super_experto)
-    instance_create_depth(0, 0, depth - 1, obj_sinfin)
+    if (global.sf_activo || !online_logged_in())
+        instance_create_depth(0, 0, depth - 1, obj_sinfin)
+    else
+    {
+        // Desde el menú principal también se espera a la partida de la nube (carga roja)
+        sinfin_nube_pedir()
+        fundido_pend = function() { instance_create_depth(0, 0, depth - 1, obj_sinfin) }
+    }
 }
 
 hub_hover = ""   // botón del menú de Niveles Mundiales bajo el ratón (para el sonido)
@@ -493,9 +530,9 @@ mj_bandera = function(_x, _suelo) {
     var _gris = make_colour_rgb(120, 120, 130)
     draw_set_colour(_gris)
     draw_rectangle(_x, _suelo - 34, _x + 1, _suelo - 2, false)
-    draw_roundrect_ext(_x - 4, _suelo - 3, _x + 5, _suelo, 2, 2, false)
+    px_roundrect(_x - 4, _suelo - 3, _x + 5, _suelo, 2, 2, false)
     draw_set_colour(make_colour_rgb(255, 200, 0))
-    draw_circle(_x + 0.5, _suelo - 36, 2, false)
+    px_circulo(_x + 0.5, _suelo - 36, 2, false)
     draw_sprite_ext(spr_SMB_flags, 1, _x + 18, _suelo - 33, -1, 1, 0, c_white, 1)
 }
 
@@ -510,17 +547,19 @@ texto_puntos = function(_x, _y, _t) {
     draw_set_halign(fa_center)
 }
 mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []) {
-    draw_sprite(spr_nm_bg, 0, _cx, _cy)
+    _cy -= floor(global.vdy)   // pegada arriba del todo
+    vista_cabecera(_cx, _cy)
+    draw_sprite_ext(spr_nm_robot, 0, _cx + 198, _cy + 13 + sin(current_time / 400) * 2, 1, 1, 360 - ((current_time * 0.08) mod 360), c_white, 1)   // el robot, como en las demás
     if (_fondo)
     {
         draw_set_colour(mj_naranja)
-        draw_rectangle(_cx, _cy + 28, _cx + 384, _cy + 216, false)
+        draw_rectangle(_cx - global.vdx, _cy + 28, _cx + 384 + global.vdx, _cy + 216 + 2 * global.vdy + 1, false)
     }
     // Recuadro del perfil: con jugadores conectados se alarga a la derecha y, tras una rayita,
     // salen las cabezas de sus personajes
     var _n = array_length(_cabezas)
     var _w = (_n > 0) ? 26 + _n * 19 : 20
-    var _px = _cx + 4, _py = _cy + 5
+    var _px = _cx + 4 - floor(global.vdx), _py = _cy + 5
     draw_sprite_part(spr_nm_profile, 0, 0, 0, 10, 20, _px, _py)
     if (_w > 20) draw_sprite_part_ext(spr_nm_profile, 0, 10, 0, 1, 20, _px + 10, _py, _w - 20, 1, c_white, 1)
     draw_sprite_part(spr_nm_profile, 0, 10, 0, 10, 20, _px + _w - 10, _py)
@@ -538,8 +577,8 @@ mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []
     draw_set_colour(c_white); draw_set_halign(fa_left); draw_set_valign(fa_middle)
     draw_text(_ix + 13, _cy + 16, _titulo)
     draw_set_valign(fa_top)
-    draw_sprite(spr_menu, 0, _cx + 361, _cy + 4)
-    if (dentro(_mx, _my, 361, 4, 21, 22) && !instance_exists(obj_edit_menu)) esquinas(_cx + 361, _cy + 4, 21, 22)
+    draw_sprite(spr_menu, 0, _cx + 361 + global.vdx, _cy + 4)
+    if (dentro(_mx, _my, 361 + global.vdx, 4 - floor(global.vdy), 21, 22) && !instance_exists(obj_edit_menu)) esquinas(_cx + 361 + global.vdx, _cy + 4, 21, 22)
 }
 
 // ================= MULTIJUGADOR LOCAL: SALA Y ELECCIÓN DE NIVEL =================
@@ -741,6 +780,7 @@ mj_pedir_mundo = function() {
 }
 mj_leer_locales = function() {
     mj_locales = []
+    carpeta_niveles()
     var _l = ds_list_create()
     if IS_WEB
         web_index_list(global.directorio, _l)
@@ -814,6 +854,7 @@ mj_pend_red = undefined// mensaje "empezar" del nivel que se está descargando
 // Usa el nivel descargado: jugarlo (también en multijugador) o guardarlo en Descargas
 usar_datos = function(r)
 {
+carpeta_niveles()
 if (!IS_WEB && !directory_exists(global.directorio))
     directory_create(global.directorio)
 if (accion_datos == "jugar")
@@ -823,6 +864,8 @@ if (accion_datos == "jugar")
     global.level_g = 1
     global.online_return = 1
     // Modo Niveles Mundiales de OpenWE: obj_mariostart muestra la presentación y la pausa los datos
+    global.ms = 0          // el tiempo empieza de cero (quedaba el de la bandera del nivel anterior)
+    global.ms_check = 0
     global.nm_play = 1
     global.level_name = sel.name
     global.author = sel.author
@@ -832,7 +875,7 @@ if (accion_datos == "jugar")
     global.intentos = string(sel.plays)
     global.tag1_pub = nombre_etiqueta(sel.tag1)
     global.tag2_pub = nombre_etiqueta(sel.tag2)
-    global.record = "0"
+    global.record = online_tiene_record(sel) ? online_tiempo(sel.record_ms) : "0"
     global.style_course = sel.style
     // Multijugador local: empieza la partida con los jugadores de la sala
     if (!is_undefined(mj_pend_jug)) { mj_empezar(mj_pend_jug); mj_pend_jug = undefined }
@@ -906,6 +949,8 @@ mm = {
     sinfin: tr("Desafío sin fin", "Endless Challenge", "Desafio sem fim", "Sfida infinita", "无尽挑战"),
     ropa: tr("Cambiar ropa", "Change Outfit", "Mudar roupa", "Cambia vestiti", "更换服装"),
     cara: tr("Cambiar cara", "Change Face", "Mudar rosto", "Cambia viso", "更换脸"),
+    importar: tr("Importar personaje", "Import character", "Importar personagem", "Importa personaggio", "导入角色"),
+    borrar_pj: tr("Borrar personaje", "Delete character", "Apagar personagem", "Elimina personaggio", "删除角色"),
     nombre: tr("Cambiar nombre", "Change Name", "Mudar nome", "Cambia nome", "更改名称"),
     jugar_si: tr("Al jugar: Sí", "In courses: On", "Ao jogar: Sim", "In gioco: Sì", "游戏中：开"),
     jugar_no: tr("Al jugar: No", "In courses: Off", "Ao jogar: Não", "In gioco: No", "游戏中：关"),
@@ -1023,7 +1068,8 @@ guardar_ropa = function() {
     file_text_write_string(_ft, _s)
     file_text_close(_ft)
     // En el servidor, para que los demás vean tu personaje
-    if (online_logged_in()) req_outfit = online_request("POST", "/api/me/outfit", { outfit: _s })
+    skin_cargar()
+    pj_subir()
 }
 // Accesorios (0 centro, 1 manga izquierda, 2 manga derecha): dónde van sin mover (columna y fila del
 // sprite) y cuánto pueden subir o bajar sin salirse de la camiseta
@@ -1102,11 +1148,12 @@ dibujar_pj_parte = function(_pj, _l, _t, _w, _h, _x, _y, _e, _ropa = global.nm_r
         if _dentro(_ps[0], _ps[1], _l, _t, _w, _h)
         {
             var _ex0 = _x + (_ps[0] - _l) * _e, _ey0 = _y + (_ps[1] - _t) * _ey
-            if (_est == -1) draw_sprite_ext(spr_nm_noentiendo, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, 0, c_white, 1)
-            else if (_est == -2) draw_sprite_ext(spr_nm_mauricio, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, 0, c_white, 1)
-            else if (_est == -4) draw_sprite_ext(spr_nm_fantasma, (current_month == 12) ? 1 : 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, 0, c_white, 1)   // en Navidad, el gorro
-            else if (_est == -3) draw_sprite_ext(spr_nm_carita, 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, 0, c_white, 1)
-            else draw_sprite_ext(spr_nm_icons, _est, _ex0 - nm_icon_cen[_est][0] * 0.5 * _te * _e, _ey0 - nm_icon_cen[_est][1] * 0.5 * _te * _ey, 0.5 * _te * _e, 0.5 * _te * _ey, 0, c_white, 1)
+            // (recortado a la parte que se ve: en los retratos asomaba por debajo del recuadro)
+            if (_est == -1) dibujar_recortado(spr_nm_noentiendo, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else if (_est == -2) dibujar_recortado(spr_nm_mauricio, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else if (_est == -4) dibujar_recortado(spr_nm_fantasma, (current_month == 12) ? 1 : 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)   // en Navidad, el gorro
+            else if (_est == -3) dibujar_recortado(spr_nm_carita, 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else dibujar_recortado(spr_nm_icons, _est, _ex0 - nm_icon_cen[_est][0] * 0.5 * _te * _e, _ey0 - nm_icon_cen[_est][1] * 0.5 * _te * _ey, 0.5 * _te * _e, 0.5 * _te * _ey, _x, _y, _x + _w * _e, _y + _h * _ey)
         }
     }
     // Accesorios en la camiseta, pequeñitos; los de las mangas un poco girados. Se pintan en una superficie
@@ -1138,21 +1185,42 @@ nm_esc_alto = function(_ropa) { return 1 + (_ropa[12] - 2) * 0.1 }
 nm_esc_ancho = function(_ropa) { return 1 + (_ropa[13] - 2) * 0.12 }
 // Personaje entero con su sombra; _x = centro, _y = arriba (con tamaño normal: los pies se quedan
 // siempre en el mismo sitio)
+// Tu personaje importado (si lo hay y lo que se dibuja eres tú: tu personaje con tu ropa). _x/_y: centro y pies
+pj_mio = function(_pj, _ropa) { return (_pj == global.jugador && _ropa == global.nm_ropa) ? pj_tex_vista() : undefined }
 dibujar_pj = function(_pj, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel) {
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v))
+    {
+        var _es = _e * min(1, 32 / max(_v[3], _v[4]))
+        draw_set_alpha(0.18); draw_set_colour(c_black)
+        px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
+        draw_set_alpha(1)
+        draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _v[4], _x - _v[3] * _es / 2, _y + 32 * _e - _v[4] * _es, _es, _es, c_white, 1)
+        exit
+    }
     var _ex = _e * nm_esc_ancho(_ropa), _ey = _e * nm_esc_alto(_ropa)
     draw_set_alpha(0.18); draw_set_colour(c_black)
-    draw_ellipse(_x - 7 * _ex, _y + 30.5 * _e, _x + 7 * _ex, _y + 33 * _e, false)
+    px_elipse(_x - 7 * _ex, _y + 30.5 * _e, _x + 7 * _ex, _y + 33 * _e, false)
     draw_set_alpha(1)
     dibujar_pj_parte(_pj, 0, 0, 32, 32, _x - 16 * _ex, _y + 32 * (_e - _ey), _ex, _ropa, _piel, _ey)
 }
 // Cabeza y hombros (16x16 del sprite) con la esquina en (_x, _y)
 dibujar_cabeza = function(_pj, _x, _y, _ropa = global.nm_ropa, _piel = global.nm_piel, _e = 1) {
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v)) { pj_busto(_v, _x, _y, 16 * _e, 16 * _e); exit }
     dibujar_pj_parte(_pj, 8, (_pj < 2) ? 0 : 2, 16, 16, _x, _y, _e, _ropa, _piel)
+}
+// Busto de tu personaje importado: la parte de arriba, apoyada abajo en un hueco de _w x _h
+pj_busto = function(_v, _x, _y, _w, _h) {
+    var _s = min(1, _w / _v[3]), _al = min(_v[4], floor(_h / _s))
+    draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _al, _x + (_w - _v[3] * _s) / 2, _y + _h - _al * _s, _s, _s, c_white, 1)
 }
 // Tu icono: cuadro amarillo de 24x24 (sin fondo azul) con la esquina en (_x, _y); el busto (16x16, a
 // tamaño normal para que no se deforme) centrado, apoyado abajo y llegando por encima de la mitad
 dibujar_icono = function(_x, _y, _pj = global.jugador, _ropa = global.nm_ropa, _piel = global.nm_piel) {
-    draw_set_colour(make_colour_rgb(255, 214, 0)); draw_roundrect_ext(_x, _y, _x + 23, _y + 23, 4, 4, false)
+    draw_set_colour(make_colour_rgb(255, 214, 0)); px_roundrect(_x, _y, _x + 23, _y + 23, 4, 4, false)
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v)) { pj_busto(_v, _x + 2, _y + 5, 20, 19); exit }
     // (más que el busto: cabeza y pecho, de 20x19, apoyado abajo y sin llegar arriba)
     dibujar_pj_parte(_pj, 6, (_pj < 2) ? 0 : 2, 20, 19, _x + 2, _y + 5, 1, _ropa, _piel)
 }
@@ -1196,8 +1264,8 @@ pj_struct = function(_n, _nombre) {
 }
 // Foto de un jugador: recuadro blanco de 22x22 con su busto, esquina en (_x, _y)
 dibujar_foto = function(_d, _x, _y, _hov) {
-    draw_set_colour(_hov ? make_colour_rgb(255, 246, 200) : c_white); draw_roundrect_ext(_x, _y, _x + 21, _y + 21, 4, 4, false)
-    draw_set_colour(make_colour_rgb(222, 214, 200)); draw_roundrect_ext(_x, _y, _x + 21, _y + 21, 4, 4, true)
+    draw_set_colour(_hov ? make_colour_rgb(255, 246, 200) : c_white); px_roundrect(_x, _y, _x + 21, _y + 21, 4, 4, false)
+    draw_set_colour(make_colour_rgb(222, 214, 200)); px_roundrect(_x, _y, _x + 21, _y + 21, 4, 4, true)
     dibujar_cabeza(_d[0], _x + 3, _y + 6, _d[1], _d[2])
     if (_hov) esquinas(_x, _y, 22, 22)
 }
@@ -1213,24 +1281,29 @@ perfil_pestana = function(_t) {
 // Una tarjeta de nivel (la del explorador): _x0/_y0 esquina de arriba a la izquierda
 tarjeta = function(n, x0, y0, _hov) {
     if (!variable_struct_exists(n, "hov")) n.hov = 0
-    n.hov = lerp(n.hov, _hov ? 1 : 0, 0.25)
-    draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, 1 + 0.03 * n.hov, 1, 0, c_white, 1)
-    draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), x0 + 2, y0 + 1)
+    n.hov = clamp(n.hov + (_hov ? 0.25 : -0.25), 0, 1)   // como la 3.6.0: 0.005 por paso hasta 1.02, y para en seco
+    draw_sprite_ext(spr_nm_card, 0, x0 + 126, y0, 1 + 0.02 * n.hov, 1, 0, c_white, 1)
+    draw_sprite(spr_carteles_small, clamp(n.style, 0, 5), x0 + 2, y0 + 1)
     draw_set_valign(fa_middle)
     draw_set_color(col_oscuro)
-    draw_text(x0 + 31, y0 + 6, recortar(n.name, 190))
-    draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), x0 + 2, y0 + 13)
-    draw_set_alpha(0.85); draw_set_color(make_colour_rgb(40, 46, 104))
-    draw_rectangle(x0 + 2, y0 + 43, x0 + 75, y0 + 50, false)
-    draw_set_alpha(1); draw_set_color(c_white)
-    draw_text(x0 + 4, y0 + 46, fecha(n.created_at))
+    // Clasificación del nivel, como en la 3.6.0: estrella naranja (prometedor) y calavera (kaizo)
+    var _kz = variable_struct_exists(n, "kaizo") && n.kaizo == 1, _pr = variable_struct_exists(n, "promising") && n.promising == 1
+    if (_pr) draw_sprite(spr_nm_icons, 8, x0 + 235, y0 + 2)
+    if (_kz) draw_sprite(spr_nm_icons, 12, x0 + (_pr ? 219 : 235), y0 + 2)
+    draw_text(x0 + 31, y0 + 5, recortar(n.name, 205 - 17 * _pr - 17 * _kz))
+    online_tema_dibujar(n, x0 + 2, y0 + 13)
+    draw_sprite(spr_nm_card_image_fade, 0, x0 + 2, y0 + 13)
+    draw_set_color(c_white)
+    draw_text(x0 + 4, y0 + 45, fecha(n.created_at))
     draw_set_color(col_oscuro)
     draw_sprite(spr_nm_icons, 0, x0 + 81, y0 + 18)
-    draw_text(x0 + 95, y0 + 21, string(variable_struct_exists(n, "likes") ? n.likes : 0))
-    draw_sprite(spr_nm_icons, 1, x0 + 117, y0 + 18)
-    draw_text(x0 + 131, y0 + 21, string(n.plays))
-    draw_sprite(spr_nm_icons, 3, x0 + 83, y0 + 37)
-    draw_text(x0 + 95, y0 + 39, nombre_etiqueta(n.tag1))
+    var _lk = string(variable_struct_exists(n, "likes") ? n.likes : 0)
+    draw_text(x0 + 95, y0 + 20, _lk)
+    var _px = x0 + 102 + string_width(_lk)   // las pisadas van pegadas a los corazones, como en la 3.6.0
+    draw_sprite(spr_nm_icons, 1, _px, y0 + 18)
+    draw_text(_px + 14, y0 + 20, string(n.plays))
+    draw_sprite(spr_nm_icons, 3, x0 + 81, y0 + 36)
+    draw_text(x0 + 95, y0 + 38, nombre_etiqueta(n.tag1))
     // El creador: su foto (se pulsa para ver su ficha) y su nombre debajo
     var _cx = camera_get_view_x(view_get_camera(0)), _cy = camera_get_view_y(view_get_camera(0))
     var _hf = _hov && point_in_rectangle(mouse_x, mouse_y, x0 + 223, y0 + 11, x0 + 245, y0 + 33)
@@ -1245,7 +1318,7 @@ tarjeta_foto = function(x0, y0, mx, my) { return dentro(mx, my, x0 + 223, y0 + 1
 // Botón redondeado de color con texto centrado (y esquinas animadas si el cursor está encima)
 boton_mm = function(_x, _y, _w, _h, _col, _txt, _col_txt, _hov) {
     draw_set_colour(_col)
-    draw_roundrect_ext(_x, _y, _x + _w, _y + _h, 6, 6, false)
+    px_roundrect(_x, _y, _x + _w, _y + _h, 6, 6, false)
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(_col_txt)
     draw_text(_x + _w / 2, _y + _h / 2 + 1, _txt)
     draw_set_halign(fa_left); draw_set_valign(fa_top)
@@ -1254,8 +1327,8 @@ boton_mm = function(_x, _y, _w, _h, _col, _txt, _col_txt, _hov) {
 // Lupa (pestaña ID del menú)
 lupa = function(_x, _y) {
     draw_set_colour(c_white)
-    draw_circle(_x, _y, 5, true); draw_circle(_x, _y, 4, true)
-    draw_line_width(_x + 3, _y + 3, _x + 7, _y + 7, 2)
+    px_circulo(_x, _y, 5, true); px_circulo(_x, _y, 4, true)
+    px_linea(_x + 3, _y + 3, _x + 7, _y + 7)
 }
 // Editor de la pantalla del creador: cuántas opciones tiene la pestaña abierta y cuál está puesta
 maker_n_opciones = function() {
@@ -1297,10 +1370,10 @@ dibujar_ficha = function(mx, my) {
     var dx = cx + det_x, dy = cy + det_y
     var alterna = (current_time div 2500) mod 2
     draw_sprite(spr_nm_card_expand, 0, dx, dy)
-    draw_sprite(spr_carteles_small, clamp(n.style, 0, 4), dx + 3, dy + 1)
+    draw_sprite(spr_carteles_small, clamp(n.style, 0, 5), dx + 3, dy + 1)
     draw_set_color(col_oscuro)
     draw_text(dx + 36, dy + 2, recortar(n.name, 205))
-    draw_sprite(spr_nm_card_image, online_theme_imagen(n.theme), dx + 3, dy + 14)
+    online_tema_dibujar(n, dx + 3, dy + 14)
     // Fecha sobre una franja gris semitransparente en la parte de abajo de la imagen (como en 3.5.1)
     draw_set_alpha(0.75); draw_set_color(make_colour_rgb(80, 80, 80))
     draw_rectangle(dx + 3, dy + 42, dx + 76, dy + 51, false)
@@ -1325,16 +1398,37 @@ dibujar_ficha = function(mx, my) {
     draw_text_ext(dx + 14, dy + 57, (n.description != "") ? n.description : txt.sin_desc, 12, 220)
     // Cajas: Record, Victorias, ID
     draw_set_halign(fa_center)
+    // La de la ID es un botón (copia la ID): se aclara con el ratón encima, como en la 3.6.0
+    draw_set_color((dentro(mx, my, det_x + 138, det_y + 86, 110, 33) && !instance_exists(obj_edit_menu) && !instance_exists(obj_ventana_verificar)) ? make_colour_rgb(254, 248, 227) : make_colour_rgb(255, 243, 211))
+    draw_rectangle(dx + 138, dy + 86, dx + 247, dy + 118, false)
     draw_set_color(col_gris)
-    draw_text(dx + 35, dy + 91, txt.record)
-    draw_text(dx + 102, dy + 91, txt.victorias)
-    draw_text(dx + 180, dy + 91, txt.id_nivel)
+    draw_text(dx + 35, dy + 87, txt.record)
+    draw_text(dx + 102, dy + 87, txt.victorias)
+    draw_text(dx + 193, dy + 87, txt.id_nivel)
     draw_set_color(col_oscuro)
-    draw_text(dx + 35, dy + 105, txt.sin_record)
-    draw_text(dx + 102, dy + 105, alterna ? "0%" : string(n.plays))
-    draw_text(dx + 193, dy + 107, n.code)
+    // Récord: el mejor tiempo y de quién es
+    if (online_tiene_record(n))
+    {
+        draw_text(dx + 35, dy + 100, online_tiempo(n.record_ms))
+        draw_text(dx + 35, dy + 110, recortar(n.record_name, 60))
+    }
+    else draw_text(dx + 35, dy + 103, txt.sin_record)
+    // Victorias: el porcentaje, alternando con cuántos lo han jugado y cuántos lo han superado
+    var _vic = variable_struct_exists(n, "clears") ? n.clears : 0
+    if (alterna)
+    {
+        draw_set_halign(fa_left)
+        draw_sprite(spr_nm_icons, 1, dx + 88, dy + 98)
+        draw_text(dx + 102, dy + 97, string(n.plays))
+        draw_rectangle(dx + 80, dy + 107, dx + 124, dy + 107, false)
+        draw_sprite(spr_nm_icons, 5, dx + 90, dy + 111)
+        draw_text(dx + 105, dy + 110, string(_vic))
+        draw_set_halign(fa_center)
+    }
+    else draw_text(dx + 102, dy + 100, string_format((n.plays > 0) ? min(100, _vic * 100 / n.plays) : 0, 1, 2) + "%")
+    draw_text(dx + 193, dy + 105, n.code)
     draw_set_halign(fa_left)
-    draw_sprite(spr_nm_icons, 11, dx + 235, dy + 90)
+    draw_sprite(spr_nm_icons, 11, dx + 237, dy + 87)
     // Botones
     // Descargar se queda bloqueado (gris) si ya tienes el nivel descargado
     var ya = (req_datos != -1 && accion_datos == "descargar") || file_exists(ruta_descarga(n))
@@ -1490,9 +1584,9 @@ amigos_aviso = function() { return is_struct(notifs) ? notifs.unseen + notifs.ch
 globo = function(_x, _y, _n) {
     if (_n <= 0) return;
     var _ha = draw_get_halign(), _va = draw_get_valign(), _co = draw_get_colour()
-    draw_set_colour(make_colour_rgb(230, 0, 18)); draw_circle(_x, _y, 6, false)
+    draw_set_colour(make_colour_rgb(230, 0, 18)); px_circulo(_x, _y, 6, false)
     draw_set_colour(c_white); draw_set_halign(fa_center); draw_set_valign(fa_middle)
-    draw_text_transformed(_x, _y + 1, (_n > 9) ? "9+" : string(_n), 0.8, 0.8, 0)
+    draw_text_transformed(_x + 0.5, _y - 1, (_n > 9) ? "9+" : string(_n), 0.8, 0.8, 0)
     draw_set_halign(_ha); draw_set_valign(_va); draw_set_colour(_co)
 }
 // Pestañas de la pantalla de amigos: [x, ancho]
@@ -1502,9 +1596,9 @@ AMIGOS_FILA = 27
 dibujar_amigos = function(mx, my) {
     var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
     var _bloq = amigo_popup || instance_exists(obj_edit_menu) || instance_exists(obj_ventana_verificar)
-    draw_set_alpha(0.45); draw_set_colour(c_black); draw_rectangle(cx, cy, cx + 384, cy + 216, false); draw_set_alpha(1)
+    draw_set_alpha(0.45); draw_set_colour(c_black); draw_rectangle(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, false); draw_set_alpha(1)
     var _am = make_colour_rgb(255, 222, 0), _osc = make_colour_rgb(60, 40, 30), _fondo = make_colour_rgb(238, 236, 226)
-    draw_set_colour(_am); draw_roundrect_ext(cx + 8, cy + 3, cx + 376, cy + 214, 8, 8, false)
+    draw_set_colour(_am); px_roundrect(cx + 8, cy + 3, cx + 376, cy + 214, 8, 8, false)
     draw_set_colour(_fondo); draw_rectangle(cx + 14, cy + 40, cx + 370, cy + 208, false)
     var _filas = amigos_filas()
     // Filas
@@ -1517,7 +1611,7 @@ dibujar_amigos = function(mx, my) {
         var _nuevo = (_f.tipo == "notif" && _d.seen == 0)
         draw_set_colour(_nuevo ? make_colour_rgb(255, 248, 210) : c_white)
         draw_rectangle(_x0, _yy, cx + 366, _yy + 24, false)
-        draw_set_colour(make_colour_rgb(222, 214, 200)); draw_rectangle(_x0, _yy, cx + 366, _yy + 24, true)
+        draw_set_colour(make_colour_rgb(222, 214, 200)); px_borde(_x0, _yy, cx + 366, _yy + 24)
         var _hf = dentro(mx, my, 20, _y0 + 1, 22, 22) && my > 40 && my < 208 && !_bloq && _nom != ""
         if (_nom != "") dibujar_foto(pj_de(_nom, _d.character, _d.outfit), _x0 + 2, _yy + 1, _hf)
         draw_set_valign(fa_middle); draw_set_halign(fa_left)
@@ -1538,7 +1632,7 @@ dibujar_amigos = function(mx, my) {
                 var _bx = cx + _bs[b][0], _by = _yy + 4, _hov = dentro(mx, my, _bs[b][0], _y0 + 4, _bs[b][1], 17) && my > 40 && my < 208 && !_bloq
                 var _ok = (_bs[b][2] == "aceptar" || _bs[b][2] == "chat")
                 draw_set_colour(_ok ? make_colour_rgb(255, 210, 0) : make_colour_rgb(228, 226, 218))
-                draw_roundrect_ext(_bx, _by, _bx + _bs[b][1] - 1, _by + 16, 4, 4, false)
+                px_roundrect(_bx, _by, _bx + _bs[b][1] - 1, _by + 16, 4, 4, false)
                 draw_set_colour(_osc); draw_set_halign(fa_center)
                 draw_text(_bx + _bs[b][1] / 2, _by + 8, _bs[b][3])
                 draw_set_halign(fa_left)
@@ -1562,13 +1656,13 @@ dibujar_amigos = function(mx, my) {
     draw_set_halign(fa_left); draw_set_colour(_osc); draw_text(cx + 58, cy + 14, am.amigos)
     // Añadir amigo
     var _ha = dentro(mx, my, 222, 6, 126, 16) && !_bloq
-    draw_set_colour(_ha ? make_colour_rgb(255, 250, 228) : c_white); draw_roundrect_ext(cx + 222, cy + 6, cx + 348, cy + 21, 6, 6, false)
-    draw_set_colour(make_colour_rgb(214, 170, 0)); draw_roundrect_ext(cx + 222, cy + 6, cx + 348, cy + 21, 6, 6, true)
+    draw_set_colour(_ha ? make_colour_rgb(255, 250, 228) : c_white); px_roundrect(cx + 222, cy + 6, cx + 348, cy + 21, 6, 6, false)
+    draw_set_colour(make_colour_rgb(214, 170, 0)); px_roundrect(cx + 222, cy + 6, cx + 348, cy + 21, 6, 6, true)
     draw_set_colour(_osc); draw_set_halign(fa_center); draw_text(cx + 285, cy + 14, "+ " + am.anadir)
     if (_ha) esquinas(cx + 222, cy + 6, 127, 16)
     // Cerrar
-    draw_set_colour(c_black); draw_roundrect_ext(cx + 352, cy + 5, cx + 369, cy + 22, 4, 4, false)
-    draw_set_colour(c_white); draw_line_width(cx + 356, cy + 9, cx + 365, cy + 18, 2); draw_line_width(cx + 365, cy + 9, cx + 356, cy + 18, 2)
+    draw_set_colour(c_black); px_roundrect(cx + 352, cy + 5, cx + 369, cy + 22, 4, 4, false)
+    draw_set_colour(c_white); px_equis(cx + 356, cy + 9, 10)
     if (dentro(mx, my, 352, 5, 18, 18) && !_bloq) esquinas(cx + 352, cy + 5, 18, 18)
     // Pestañas (con el número de solicitudes y notificaciones sin ver)
     var _nom_t = [am.amigos, am.solicitudes, am.notificaciones]
@@ -1587,7 +1681,7 @@ dibujar_amigos = function(mx, my) {
     if (amigo_popup)
     {
         draw_set_alpha(0.6); draw_set_color(make_colour_rgb(0, 20, 60))
-        draw_rectangle(cx, cy, cx + 384, cy + 216, false)
+        draw_rectangle(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, false)
         draw_set_alpha(1)
         draw_set_color(c_white); draw_set_halign(fa_center); draw_set_valign(fa_top)
         draw_text(cx + 184, cy + 56, am.id_jugador)
@@ -1604,7 +1698,7 @@ dibujar_amigos = function(mx, my) {
         {
             var _t = AMIGO_TECLAS[_k], _enc = dentro(mx, my, _t.x, _t.y, _t.w, 18)
             draw_set_colour(_enc ? make_colour_rgb(255, 222, 0) : c_white)
-            draw_roundrect_ext(cx + _t.x, cy + _t.y, cx + _t.x + _t.w - 1, cy + _t.y + 17, 6, 6, false)
+            px_roundrect(cx + _t.x, cy + _t.y, cx + _t.x + _t.w - 1, cy + _t.y + 17, 6, 6, false)
             draw_set_colour(c_black)
             var _txt = _t.c
             if (_txt == "<") _txt = "<-"
@@ -1618,9 +1712,9 @@ dibujar_amigos = function(mx, my) {
 CHAT_ANCHO = 190
 dibujar_chat = function(mx, my) {
     var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
-    draw_set_alpha(0.45); draw_set_colour(c_black); draw_rectangle(cx, cy, cx + 384, cy + 216, false); draw_set_alpha(1)
+    draw_set_alpha(0.45); draw_set_colour(c_black); draw_rectangle(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, false); draw_set_alpha(1)
     var _am = make_colour_rgb(255, 222, 0), _osc = make_colour_rgb(60, 40, 30), _fondo = make_colour_rgb(238, 236, 226)
-    draw_set_colour(_am); draw_roundrect_ext(cx + 8, cy + 3, cx + 376, cy + 214, 8, 8, false)
+    draw_set_colour(_am); px_roundrect(cx + 8, cy + 3, cx + 376, cy + 214, 8, 8, false)
     draw_set_colour(_fondo); draw_rectangle(cx + 14, cy + 26, cx + 370, cy + 186, false)
     // Mensajes de abajo arriba (el último abajo del todo); la rueda sube
     draw_set_halign(fa_left); draw_set_valign(fa_top)
@@ -1635,8 +1729,8 @@ dibujar_chat = function(mx, my) {
         if (_y + _h < cy + 26) break
         var _x0 = _m.mine ? cx + 364 - _w : cx + 20
         draw_set_colour(_m.mine ? make_colour_rgb(255, 222, 80) : c_white)
-        draw_roundrect_ext(_x0, _y, _x0 + _w, _y + _h, 6, 6, false)
-        draw_set_colour(make_colour_rgb(214, 200, 170)); draw_roundrect_ext(_x0, _y, _x0 + _w, _y + _h, 6, 6, true)
+        px_roundrect(_x0, _y, _x0 + _w, _y + _h, 6, 6, false)
+        draw_set_colour(make_colour_rgb(214, 200, 170)); px_roundrect(_x0, _y, _x0 + _w, _y + _h, 6, 6, true)
         draw_set_colour(_osc); draw_text_ext(_x0 + 5, _y + 3, _m.text, 11, CHAT_ANCHO)
     }
     draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_gris)
@@ -1650,17 +1744,17 @@ dibujar_chat = function(mx, my) {
     var _hf = dentro(mx, my, 36, 2, 22, 22)
     dibujar_foto(pj_de(chat_con, chat_pj, chat_outfit), cx + 36, cy + 2, _hf)
     draw_set_halign(fa_left); draw_set_colour(_osc); draw_text(cx + 64, cy + 14, chat_con)
-    draw_set_colour(c_black); draw_roundrect_ext(cx + 352, cy + 5, cx + 369, cy + 22, 4, 4, false)
-    draw_set_colour(c_white); draw_line_width(cx + 356, cy + 9, cx + 365, cy + 18, 2); draw_line_width(cx + 365, cy + 9, cx + 356, cy + 18, 2)
+    draw_set_colour(c_black); px_roundrect(cx + 352, cy + 5, cx + 369, cy + 22, 4, 4, false)
+    draw_set_colour(c_white); px_equis(cx + 356, cy + 9, 10)
     if (dentro(mx, my, 352, 5, 18, 18)) esquinas(cx + 352, cy + 5, 18, 18)
-    draw_set_colour(c_white); draw_roundrect_ext(cx + 16, cy + 191, cx + 306, cy + 208, 4, 4, false)
-    draw_set_colour(make_colour_rgb(214, 170, 0)); draw_roundrect_ext(cx + 16, cy + 191, cx + 306, cy + 208, 4, 4, true)
+    draw_set_colour(c_white); px_roundrect(cx + 16, cy + 191, cx + 306, cy + 208, 4, 4, false)
+    draw_set_colour(make_colour_rgb(214, 170, 0)); px_roundrect(cx + 16, cy + 191, cx + 306, cy + 208, 4, 4, true)
     var _vis = chat_texto
     while (string_width(_vis) > 280 && string_length(_vis) > 0) _vis = string_delete(_vis, 1, 1)
     if (chat_texto == "" && foco != "chat") { draw_set_colour(make_colour_rgb(150, 150, 150)); draw_text(cx + 21, cy + 200, am.escribe) }
     else { draw_set_colour(_osc); draw_text(cx + 21, cy + 200, _vis + ((foco == "chat" && (current_time div 500) mod 2 == 0) ? "|" : "")) }
     var _he = dentro(mx, my, 310, 191, 58, 18)
-    draw_set_colour((chat_texto != "") ? make_colour_rgb(255, 255, 255) : make_colour_rgb(240, 230, 190)); draw_roundrect_ext(cx + 310, cy + 191, cx + 367, cy + 208, 4, 4, false)
+    draw_set_colour((chat_texto != "") ? make_colour_rgb(255, 255, 255) : make_colour_rgb(240, 230, 190)); px_roundrect(cx + 310, cy + 191, cx + 367, cy + 208, 4, 4, false)
     draw_set_colour(_osc); draw_set_halign(fa_center); draw_text(cx + 338, cy + 200, am.enviar)
     if (_he) esquinas(cx + 310, cy + 191, 58, 18)
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)

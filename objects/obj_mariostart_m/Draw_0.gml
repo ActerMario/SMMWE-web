@@ -1,8 +1,8 @@
-if (global.apariencia == 3)
+if (global.apariencia == 3 && s_idle == spr_NSMBU_mariojump_start)
     var scale = 1
 else
     scale = 2
-skin_dibujar(sprite_index, image_index, round(x), y, scale, scale, 0, c_white, 1)
+skin_dibujar(sprite_index, image_index, suave(x), y, scale, scale, 0, c_white, 1)
 if (global.dsm == 1)
 {
 	if global.apariencia = 3

@@ -1,7 +1,7 @@
-// Estilo al azar entre los 5 (el 4 es 3D World: NSMBU con global.estilo_3dw)
-var _est = irandom_range(0, 4)
+// Estilo al azar entre los 6 (el 4 es 3D World y el 5 Newer: NSMBU con global.estilo_3dw)
+var _est = irandom_range(0, 5)
 global.apariencia = min(_est, 3)
-global.estilo_3dw = (_est == 4) ? 1 : 0
+global.estilo_3dw = max(0, _est - 3)
 global.bg_level = entorno[irandom_range(0, 11)]
 global.modo_noche = irandom_range(0, 1)
 if (global.apariencia == 3)

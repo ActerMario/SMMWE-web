@@ -9,7 +9,14 @@ if (global.levelmusic != levelmusic)
     global.levelmusic = levelmusic
 }
 global.yoshi = 0
+if (!is_undefined(global.zona_viaje))   // viene de la otra zona por una tubería
+{
+    global.yoshi = global.zona_viaje.yoshi
+    global.powerup = global.zona_viaje.powerup
+}
 global.n64_music = 0
+global.smm2_mus = 0
+global.smm2_pide = 0
 global.boss_music = 0
 global.bowser_obj = 0
 global.bonus_music = 0

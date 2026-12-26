@@ -1,5 +1,6 @@
 if (global.lives > 1 || global.dsm == 0){
-if (global.dsm == 1)
+if (global.aniv_activo) aniv_perder_vida()
+else if (global.dsm == 1)
 {
     global.lives--   // en el Desafío de Mario Sin Fin volver a empezar cuesta una vida
     sinfin_guardar()

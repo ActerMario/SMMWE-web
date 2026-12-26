@@ -1,6 +1,7 @@
 instance_create((camera_get_view_x(view_get_camera(0)) + 346), (camera_get_view_x(view_get_camera(0)) + 100), obj_expand_panels)
 instance_create((camera_get_view_x(view_get_camera(0)) + 58), (camera_get_view_x(view_get_camera(0)) + 100), obj_expand_panels_left)
 instance_create((camera_get_view_x(view_get_camera(0)) + 181), (camera_get_view_x(view_get_camera(0)) + 34), obj_expand_paneles_top)
+instance_create_depth(0, 0, -10, obj_zona_boton)   // cambiar de zona (scr_zonas)
 can_move = 0
 with (obj_levelmanager)
     alarm[2] = -1

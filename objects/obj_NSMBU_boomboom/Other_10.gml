@@ -2,6 +2,7 @@ if (key == 1)
 {
     with (instance_create((x - 8), (y - 8), obj_key_appear))
         vspeed = -4
+    key = 0   // una sola llave aunque le den dos veces en el mismo paso
 }
 imdead = instance_create(x, y, obj_enemy_dead)
 imdead.direct = (-direct)

@@ -10,6 +10,8 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && object_index 
                 if (mouse_x > (x + 96) && mouse_x < (x + 112) && mouse_y > y && mouse_y < (y + 16))
                 {
                     poder_girar = 1
+                    global.tirador_x = raton_x() - camera_get_view_x(view_get_camera(0))   // (scr_carrito)
+                    global.tirador_y = raton_y() - camera_get_view_y(view_get_camera(0))
                     draw_p = 1
                     obj_cursor.move_tuberia = 1
                     if instance_exists(obj_card_item)

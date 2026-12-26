@@ -11,6 +11,7 @@ texto = tr("Para poder publicar el nivel, debes comprobar\nque puedes superarlo.
 txt_si = tr("Sí", "Yes", "Sim", "Sì", "是")
 // Si quien la crea pone aquí una función, "Sí" la ejecuta en vez de empezar a comprobar el nivel
 accion = undefined
+orienta = false   // true = elegir la orientación de la zona 2 (scr_zonas)
 // Mientras está abierta, el Guardabot de detrás no responde
 if instance_exists(obj_guardabot)
     obj_guardabot.active = 0

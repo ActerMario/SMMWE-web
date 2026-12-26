@@ -1,3 +1,4 @@
+pegado_paso()   // sonidos pegados a enemigos y objetos (scr_pegados)
 // Monedas para los Coinbase (scr_web)
 base_monedas_seguir()
 if (temp_ready == 1 && instance_exists(obj_mario) && (!instance_exists(obj_mario_transform2)))
@@ -44,6 +45,7 @@ event_user(6)
 // Multijugador: la cámara sigue el punto medio entre los jugadores
 if (global.mj_activo && follow == obj_mario && instance_exists(obj_fallow_view))
     follow = instance_find(obj_fallow_view, 0)
+if (cam_adel != 0) { x = cam_base; cam_adel = 0 }   // lo que se adelantó la cámara no cuenta para seguir a Mario
 if instance_exists(obj_autoscroll)
 {
     if (camlock == 1)
@@ -157,6 +159,9 @@ else if instance_exists(follow)
 }
 else
     speed = 0
+camara_adelantar()   // (scr_suave) cámara invertida: se adelanta a Mario
+camara_paredes()   // (scr_suave) no pasa de largo de las paredes de suelo
+camara_fina()   // (scr_suave)
 x = round(x)
 y = round(y)
 event_user(11)
@@ -168,12 +173,15 @@ if (global.instance_deactivate == 1)
         {
             instance_deactivate_object(obj_ground2)
             instance_deactivate_object(obj_solidtop)
-            instance_activate_region((camera_get_view_x(view_get_camera(0)) - 128), -96, ((camera_get_view_width(view_get_camera(0)) + 128) + 128), (room_height + 192), true)
+            thwomp_aire_zona()
+            instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
             instance_deactivate_object(obj_deactivation)
-            instance_activate_region((camera_get_view_x(view_get_camera(0)) - 128), -96, ((camera_get_view_width(view_get_camera(0)) + 128) + 128), (room_height + 192), true)
+            instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
             instance_deactivate_object(obj_modelbgo)
 			instance_deactivate_object(obj_parent_sound_o)
-            instance_activate_region((camera_get_view_x(view_get_camera(0)) - 32), (camera_get_view_y(view_get_camera(0)) - 32), ((camera_get_view_width(view_get_camera(0)) + 32) + 32), ((camera_get_view_height(view_get_camera(0)) + 32) + 32), true)
+            instance_activate_region((vista_x() - 32), (vista_y() - 32), ((vista_w() + 32) + 32), ((vista_h() + 32) + 32), true)
+            thwomp_aire_despertar()
+            pegado_despertar()   // los sonidos pegados están aparcados lejos del nivel
             mj_activar_vistas()   // multijugador con pantalla dividida
             loop_m = 2
         }
@@ -193,21 +201,21 @@ else
 if (barrier == 0 && instance_exists(obj_mario) && !(global.mj_activo && !instance_exists(obj_autoscroll)))
 with (global.mj_activo ? obj_mario : id)
 {
-    if (obj_mario.x < (camera_get_view_x(view_get_camera(0)) + 5))
+    if (obj_mario.x < (max(vista_x(), 0) + 5))
     {
-        obj_mario.x = (camera_get_view_x(view_get_camera(0)) + 5)
+        obj_mario.x = (max(vista_x(), 0) + 5)
         if (obj_mario.hspeed < 0)
             obj_mario.hspeed = 0
         if instance_exists(obj_slider)
-            obj_slider.x = (camera_get_view_x(view_get_camera(0)) + 5)
+            obj_slider.x = (max(vista_x(), 0) + 5)
     }
-    else if (obj_mario.x > ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5))
+    else if (obj_mario.x > (min(vista_x() + vista_w(), room_width) - 5))
     {
-        obj_mario.x = ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5)
+        obj_mario.x = (min(vista_x() + vista_w(), room_width) - 5)
         if (obj_mario.hspeed > 0)
             obj_mario.hspeed = 0
         if instance_exists(obj_slider)
-            obj_slider.x = ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5)
+            obj_slider.x = (min(vista_x() + vista_w(), room_width) - 5)
     }
 }
 if (barrier == 0 && global.mj_activo && !instance_exists(obj_autoscroll))
@@ -218,15 +226,15 @@ with (obj_mario)
 }
 if (barrier == 0 && instance_exists(obj_mario_pballon))
 {
-    if (obj_mario_pballon.x < (camera_get_view_x(view_get_camera(0)) + 5))
+    if (obj_mario_pballon.x < (max(vista_x(), 0) + 5))
     {
-        obj_mario_pballon.x = (camera_get_view_x(view_get_camera(0)) + 5)
+        obj_mario_pballon.x = (max(vista_x(), 0) + 5)
         if (obj_mario_pballon.hspeed < 0)
             obj_mario_pballon.hspeed = 0
     }
-    else if (obj_mario_pballon.x > ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5))
+    else if (obj_mario_pballon.x > (min(vista_x() + vista_w(), room_width) - 5))
     {
-        obj_mario_pballon.x = ((camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0))) - 5)
+        obj_mario_pballon.x = (min(vista_x() + vista_w(), room_width) - 5)
         if (obj_mario_pballon.hspeed > 0)
             obj_mario_pballon.hspeed = 0
     }
@@ -484,12 +492,34 @@ else
                     snd3dw_play(levelmusic, 1, true)
             }
             global.n64_music = 2
+            global.smm2_mus = 0
             global.ef_repeat = 0
+        }
+        // Tranquila, Terror, Latido y Silencio (scr_sfx)
+        if (global.smm2_pide > 0)
+        {
+            var _sm = sfx_musica(global.smm2_pide)
+            if (global.bonus_music > 0 || global.boss_music > 0)
+                levelmusic_temp = _sm
+            else
+            {
+                if (global.smm2_mus == 0 && levelmusic != snd_n64)
+                    levelmusic_temp = levelmusic
+                snd3dw_stop(levelmusic)
+                levelmusic = _sm
+                if ((!snd3dw_playing(scr_snd_starman())) && (!snd3dw_playing(scr_snd_switchsong())))
+                    snd3dw_play(levelmusic, 1, true)
+                global.smm2_mus = global.smm2_pide
+                global.n64_music = 0
+            }
+            global.smm2_pide = 0
         }
     }
     else
     {
         global.n64_music = 0
+        global.smm2_mus = 0
+        global.smm2_pide = 0
         global.bonus_music = 0
         global.boss_music = 0
         global.ef_repeat = 0
@@ -497,7 +527,7 @@ else
     switch mchange
     {
         case 1:
-            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64)
+            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64 || global.smm2_mus > 0)
                 levelmusic_temp = snd_music_mario_land
             else
             {
@@ -520,7 +550,7 @@ else
             global.ef_repeat = 0
             break
         case 3:
-            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64)
+            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64 || global.smm2_mus > 0)
                 levelmusic_temp = levelmusic_original
             else
             {
@@ -533,7 +563,7 @@ else
             global.ef_repeat = 0
             break
         case 4:
-            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64)
+            if (global.bonus_music > 0 || global.boss_music > 0 || levelmusic == snd_n64 || global.smm2_mus > 0)
                 levelmusic_temp = scr_music_link()
             else
             {
@@ -552,7 +582,7 @@ else
     }
 
 }
-if (snd3dw_playing(snd_es_ahh) || snd3dw_playing(snd_es_ubsi) || instance_exists(obj_panel_expand))
+if (snd3dw_playing(snd_es_ahh) || snd3dw_playing(snd_es_ubsi) || instance_exists(obj_panel_expand) || instance_exists(obj_rueda_sonidos))
 {
     if (global.sounds_level == 1)
         var val_2 = 0
@@ -568,9 +598,9 @@ else
         val_2 = 1
     val = 1
 }
-audio_sound_gain(levelmusic, val_2, 0)
-audio_sound_gain(scr_snd_starman(), val, 0)
-audio_sound_gain(scr_snd_switchsong(), val, 0)
+audio_sound_gain(levelmusic, val_2 * sfx_volumen() * global.vol_musica, 0)
+audio_sound_gain(scr_snd_starman(), val * global.vol_musica, 0)
+audio_sound_gain(scr_snd_switchsong(), val * global.vol_musica, 0)
 
 
 

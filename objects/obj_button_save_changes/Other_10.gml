@@ -9,8 +9,7 @@ else if (os_type != os_android)
 }
 else
 {
-    global.directorio_temp = getDire1("SMM_WE")
-    global.directorio = (global.directorio_temp + "/")
+    carpeta_niveles()   // (scr_online)
 }
 var _string_code = nivel_serializar()
 SaveStringToFile((global.directorio + global.save_changes), _string_code)
@@ -34,5 +33,4 @@ if instance_exists(obj_robot)
         canpress = 0
     }
 }
-
-
+global.ag_t = current_time   // el guardado automático vuelve a contar

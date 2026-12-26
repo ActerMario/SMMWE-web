@@ -151,7 +151,7 @@ if (global.powerup == -29)
 }
 else
 {
-    if (holding == 0 || holding == 3)
+    if (holding == 0 || holding == 3 || keyflip_llevo())
     {
         if (vspeed > 1)
             vspeed = 1

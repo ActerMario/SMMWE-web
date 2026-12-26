@@ -17,6 +17,7 @@
     {"$GMSpriteFrame":"v1","%Name":"4a9e1a53-af3b-4e19-8702-e4d1e8afe6b3","name":"4a9e1a53-af3b-4e19-8702-e4d1e8afe6b3","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"10987f27-938e-4373-b2d9-a1858fc1c0c5","name":"10987f27-938e-4373-b2d9-a1858fc1c0c5","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"11309605-fa10-4ca9-a1a0-87c6cf3bd31e","name":"11309605-fa10-4ca9-a1a0-87c6cf3bd31e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"a8cd6340-8866-43bf-9a37-344408b824bd","name":"a8cd6340-8866-43bf-9a37-344408b824bd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -53,7 +54,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":5.0,
+    "length":6.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -87,6 +88,9 @@
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"11309605-fa10-4ca9-a1a0-87c6cf3bd31e","path":"sprites/sgl_spr_carteles_small/sgl_spr_carteles_small.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"aa77bacc-8909-4849-85ae-314c69edda76","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"a8cd6340-8866-43bf-9a37-344408b824bd","path":"sprites/sgl_spr_carteles_small/sgl_spr_carteles_small.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"8e11154c-da8c-4d27-b876-b6a9534df9bc","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

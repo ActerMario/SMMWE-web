@@ -33,6 +33,7 @@ if (happy == 1 && ready == 2)
             {
                 with (instance_create((x - 8), (y - 8), obj_key_appear))
                     vspeed = -4
+                key = 0   // una sola llave aunque le den dos veces en el mismo paso
             }
             instance_destroy()
             with (instance_create((round((bbox_left + bbox_right)) / 2), y, obj_score))
@@ -67,6 +68,7 @@ if (happy == 1 && ready == 2)
         {
             with (instance_create((x - 8), (y - 8), obj_key_appear))
                 vspeed = -4
+            key = 0   // una sola llave aunque le den dos veces en el mismo paso
         }
         instance_destroy()
         with (instance_create((round((bbox_left + bbox_right)) / 2), y, obj_score))

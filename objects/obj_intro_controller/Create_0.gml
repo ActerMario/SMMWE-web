@@ -1,4 +1,6 @@
 image_speed = 0
+we_ver = 1      // la intro de los viernes la esconde hasta el final
+we_esc = 1
 ready = 0
 omitir = 0
 alarm[0] = 30

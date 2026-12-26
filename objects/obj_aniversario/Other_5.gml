@@ -1,0 +1,1 @@
+snd3dw_stop(snd_anniversary)

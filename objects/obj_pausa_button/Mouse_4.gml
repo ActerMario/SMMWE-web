@@ -5,7 +5,7 @@ if ((!instance_exists(obj_settings_panel)) && !instance_exists(obj_nm_reportar) 
     {
         case 0:
             image_index = 1;
-            snd3dw_play(snd_pausa, 0, false);
+            snd3dw_play(scr_snd_pausa(), 0, false);
             c_button = 16777215;
             break;
         case 1:

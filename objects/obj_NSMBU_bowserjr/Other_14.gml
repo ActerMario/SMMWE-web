@@ -125,6 +125,7 @@ if (instance_exists(obj_lava_water) && bbox_bottom > (obj_lava_water.y - 12) && 
     {
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
+        key = 0   // una sola llave aunque le den dos veces en el mismo paso
     }
     if (global.bg_level == "forest")
         instance_create(x, (obj_lava_water.y - 26), obj_splash_posion)
@@ -145,6 +146,7 @@ else if ((bbox_top - 16) > room_height && global.bg_level != "castle" && global.
     {
         with (instance_create((x - 8), (y - 8), obj_key_appear))
             vspeed = -4
+        key = 0   // una sola llave aunque le den dos veces en el mismo paso
     }
     if instance_exists(obj_levelmanager)
     {

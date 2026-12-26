@@ -1,5 +1,5 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
-if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_editormanager.expand_open == 0 && object_index != obj_resource_empty && obj_levelmanager.editor_sonidos == 1 && instance_exists(obj_cursor) && obj_cursor.dont_move == 0 && (!instance_exists(obj_edit_menu)))
+if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_editormanager.expand_open == 0 && object_index != obj_resource_empty && obj_levelmanager.editor_sonidos == 1 && instance_exists(obj_cursor) && (obj_cursor.dont_move == 0 || (obj_cursor.dont_move == 2 && elem == 1)) && (!instance_exists(obj_edit_menu)))
 {
     if (global.editor_activity == 1)
     {

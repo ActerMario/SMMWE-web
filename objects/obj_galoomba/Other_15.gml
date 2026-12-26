@@ -10,6 +10,8 @@ if (global.apariencia == 2)
             imheld.vspeed = -3
     }
     imheld.direct = direct
+    imheld.key = key   // (al darle desde abajo se perdía la llave)
+    key = 0
     instance_destroy()
 }
 else

@@ -45,6 +45,7 @@ color = 0
 direct_t = 0
 transform = 0
 progresivo = 0
+elem = 0   // elementales, color del bloque de pinchos o tipo de botón (scr_artilugios)
 inup = 0
 modo_water = 0
 key = 0

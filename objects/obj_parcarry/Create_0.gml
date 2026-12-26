@@ -1,3 +1,5 @@
+held = 0
+cloud = 0
 instance_destroy()
 if (global.bg_level == "snow")
 {

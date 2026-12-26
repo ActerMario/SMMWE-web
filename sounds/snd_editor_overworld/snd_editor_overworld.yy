@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":89.78238,
+  "duration":31.909637,
   "exportDir":"",
   "name":"snd_editor_overworld",
   "parent":{

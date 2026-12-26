@@ -117,6 +117,8 @@ CREATE INDEX IF NOT EXISTS idx_admin_mensajes_user ON admin_mensajes (user_id, e
 
 -- Ropa del personaje de cada jugador (pantalla del creador de Niveles Mundiales)
 ALTER TABLE users ADD COLUMN outfit TEXT NOT NULL DEFAULT '';
+-- "Al jugar" (usar esa ropa en los niveles): 0 no, 1 sí, -1 nunca elegido
+ALTER TABLE users ADD COLUMN skin_play INTEGER NOT NULL DEFAULT -1;
 
 -- Amigos (pareja ordenada: user_a < user_b; status 0 = solicitud pendiente, 1 = amigos)
 CREATE TABLE IF NOT EXISTS friends (
@@ -150,3 +152,36 @@ CREATE TABLE IF NOT EXISTS chat (
 );
 CREATE INDEX IF NOT EXISTS idx_chat_par ON chat (from_id, to_id, id);
 CREATE INDEX IF NOT EXISTS idx_chat_to ON chat (to_id, seen);
+
+-- Tema de la zona secundaria de cada nivel (-1 = no tiene), para enseñar los dos en Niveles Mundiales
+ALTER TABLE levels ADD COLUMN theme2 INTEGER NOT NULL DEFAULT -1;
+
+-- Índices por jugador: sin ellos, cada "cuántos niveles ha jugado / superado X" leía la tabla entera y se
+-- gastaba el límite diario gratuito de lecturas de D1 (5 millones de filas). No cambian ni borran datos.
+CREATE INDEX IF NOT EXISTS idx_level_players_user ON level_players (user_id, code, created_at);
+CREATE INDEX IF NOT EXISTS idx_level_clears_user  ON level_clears (user_id, code);
+CREATE INDEX IF NOT EXISTS idx_level_votes_user   ON level_votes (user_id, code, vote);
+CREATE INDEX IF NOT EXISTS idx_sessions_user      ON sessions (user_id, created_at);
+
+-- 3.0.0 (novedades de la 3.6.0): niveles Kaizo y partidas del Desafío de Mario Sin Fin guardadas en la cuenta
+ALTER TABLE levels ADD COLUMN kaizo INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS endless_runs (
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  stars      INTEGER NOT NULL,
+  lives      INTEGER NOT NULL DEFAULT 0,
+  cleared    INTEGER NOT NULL DEFAULT 0,
+  node       INTEGER NOT NULL DEFAULT 0,
+  played     TEXT NOT NULL DEFAULT '',
+  skipped    INTEGER NOT NULL DEFAULT 0,
+  lost       INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  themes     TEXT NOT NULL DEFAULT '',
+  last       TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (user_id, stars)
+);
+
+-- 3.0.0: récord de tiempo de cada nivel (como en la 3.6.0): milisegundos (0 = nadie todavía) y quién lo tiene
+ALTER TABLE levels ADD COLUMN record_ms INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE levels ADD COLUMN record_user INTEGER NOT NULL DEFAULT 0;
+-- Para la clasificación Kaizo sin leer todos los niveles
+CREATE INDEX IF NOT EXISTS idx_levels_kaizo ON levels (kaizo, record_user);

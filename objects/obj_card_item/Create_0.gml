@@ -40,4 +40,4 @@ obj_sonidos = 0
 obj_draw_sonidos = 0
 bg_color_sonidos = 0
 disabled_sonidos = 0
-
+x_ver = 38   // dónde se ve: con la pantalla más ancha, las cartas se reparten de lado a lado

@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":41.103672,
+  "duration":170.228390,
   "exportDir":"",
   "name":"snd_NSMBU_editor_overworld",
   "parent":{

@@ -1,4 +1,4 @@
-if (instance_exists(obj_mario) && warp > 0)
+if (instance_exists(obj_mario) && warp > 0 && (warp != 3 || !global.mj_activo))   // (en multijugador no se cambia de zona)
 {
     if (direct_t == 0 && mj_k(global.abajo) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_solid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_physicssolid, 0, 0)) && (!collision_rectangle((x + 8), (y - 8), (x + 24), (y - 4), obj_bullebill_base, 0, 0)))
     {

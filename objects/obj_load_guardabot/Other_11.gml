@@ -23,7 +23,7 @@ if (global.levelguardabot != "")
             }
             exit;
         }
-        _wrapper = ds_map_find_value(mundos, "MAIN");
+        _wrapper = zona_elegir(mundos);   // la zona que toca (scr_zonas)
 
         if (!ds_map_exists(_wrapper, "AJUSTES"))
         {
@@ -136,6 +136,8 @@ if (global.levelguardabot != "")
             room_width = 9216
         if (room_width < 384)
             room_width = 496
+        zona_medidas(_map)
+        zona_suelos(true)
         pos_y = ds_map_find_value(_map, "water_level")
         pos_y_limit = ds_map_find_value(_map, "water_level_limit")
         global.water_speed = ds_map_find_value(_map, "water_level_speed")
@@ -157,8 +159,10 @@ if (global.levelguardabot != "")
         // Niveles de SMM:WE 3.5.1: recalcular cada pieza del suelo con el autoajuste de OpenWE
         if (ds_map_exists(mundos, "RECALCULAR_SUELO"))
         {
+            suelo_rejilla_abrir()
             with (obj_ground)
                 image_index = scr_auto_tile()
+            suelo_rejilla_cerrar()
         }
         _list3 = ds_map_find_value(_wrapper, "NIVEL")
         for (k = 0; k < ds_list_size(_list3); k++)
@@ -182,6 +186,7 @@ if (global.levelguardabot != "")
                 o_objecto.inup = ds_map_find_value(_map3, "inup")
                 o_objecto.modo_water = ds_map_find_value(_map3, "modo_water")
                 o_objecto.s_scaley = ds_map_find_value(_map3, "s_scaley")
+                o_objecto.elem = ds_map_exists(_map3, "elem") ? ds_map_find_value(_map3, "elem") : 0
             }
         }
         _list4 = ds_map_find_value(_wrapper, "TUBERIAS")
@@ -203,6 +208,10 @@ if (global.levelguardabot != "")
             o_objecto.image_yscale = ds_map_find_value(_map4, "yscale")
             if ds_map_exists(_map4, "enemigo")
                 o_objecto.enemigo = ds_map_find_value(_map4, "enemigo")
+            if ds_map_exists(_map4, "camino")
+                o_objecto.camino = true
+            if ds_map_exists(_map4, "zona_id")
+                o_objecto.zona_id = ds_map_find_value(_map4, "zona_id")
             if ds_map_exists(_map4, "warp")
             {
                 o_objecto.warp = ds_map_find_value(_map4, "warp")
@@ -309,6 +318,10 @@ if (global.levelguardabot != "")
 		        with (obj_levelmanager)
 		             camlock = 0
 		    }
+            if (zona_es_vertical())   // la cámara sube y baja con el jugador
+            {
+                with (obj_levelmanager) camlock = 0
+            }
             scr_edit_to_play()
             if instance_exists(obj_parent_resource)
             {
@@ -346,7 +359,7 @@ if (global.levelguardabot != "")
                         }
                     }
                 }
-                else if (room == global.checkpointroom)
+                else if (room == global.checkpointroom && global.zona == global.checkpoint_zona)
                 {
                     mario_u.x = global.checkpoint_x
                     mario_u.y = (global.checkpoint_y - 16)
@@ -361,7 +374,7 @@ if (global.levelguardabot != "")
             }
             if (global.autoavance != 0)
             {
-                if (room == global.checkpointroom)
+                if (room == global.checkpointroom && global.zona == global.checkpoint_zona)
                 {
                     switch global.autoavance
                     {
@@ -450,11 +463,21 @@ if (global.levelguardabot != "")
                     else if (global.modo_noche == 0)
                         __background_set((11 << 0), 0, -0.2)
             }
+            zona_llegar()   // si viene de la otra zona, sale por su tubería
             global.instance_deactivate = 1
             instance_destroy()
     }
     else if (room == rm_title)
         event_user(5)
+    else
+    {
+        // No está el archivo del nivel: se vuelve atrás con el aviso (antes empezaba un nivel vacío, y en Android se cerraba)
+        if (global.nm_play != 0) global.nm_fallo_carga = 1
+        else scr_toast(1, scr_language(96))
+        room_goto(rm_guardabot)
+    }
 }
 else if (room == rm_title)
     event_user(5)
+else
+    room_goto(rm_guardabot)

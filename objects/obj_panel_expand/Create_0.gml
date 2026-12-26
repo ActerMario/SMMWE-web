@@ -203,7 +203,13 @@ if (global.modo_noche == 1 && global.bg_level != "underwater")
     img_hidden_block = 12
 if (global.modo_noche == 1 && global.bg_level == "ground")
     img_1up = 123
+paginas = []      // cartas de cada página (rueda_apuntar)
+rt = 1            // animación al cambiar de página (scr_rueda): 0 a 1
+rde = 0           // página de la que sale
+ra = 0            // página a la que va
+rdir = 1
 value = (obj_editormanager.panel_circle + 1)
+ra = value - 1
 if (value == 1 || value == 2)
     header = 0
 else if (value == 3)
@@ -230,6 +236,7 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 192), (camera_get
 {
     can_anim = 1
     anim = 0.6
+    rueda_apuntar()
 }
 
 //image_speed = 0

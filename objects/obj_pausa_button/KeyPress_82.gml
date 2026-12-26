@@ -1,5 +1,5 @@
 // R: volver a empezar (no en el Desafío de Mario Sin Fin, donde el botón está bloqueado)
-if (!bloqueado && global.dsm != 1)
+if (!bloqueado && (global.dsm != 1 || global.aniv_activo))
 {
 if ((!instance_exists(obj_settings_panel)) && canpress == 1 && type == 1 && image_index == 0)
 {
