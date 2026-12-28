@@ -33,5 +33,5 @@ draw_sprite(spr_letters_white, 1, (camera_get_view_x(view_get_camera(0)) + 218),
 draw_sprite(spr_letters_white, 5, (camera_get_view_x(view_get_camera(0)) + 237), (camera_get_view_y(view_get_camera(0)) + 57))
 draw_sprite(spr_letters_white, 6, (camera_get_view_x(view_get_camera(0)) + 256), (camera_get_view_y(view_get_camera(0)) + 57))
 draw_sprite(spr_letters_white, 2, (camera_get_view_x(view_get_camera(0)) + 273), (camera_get_view_y(view_get_camera(0)) + 57))
-draw_sprite(spr_we, 1, (camera_get_view_y(view_get_camera(0)) + 214), (camera_get_view_y(view_get_camera(0)) + 90))
+draw_sprite(spr_we, 1, (camera_get_view_x(view_get_camera(0)) + 214), (camera_get_view_y(view_get_camera(0)) + 90))
 

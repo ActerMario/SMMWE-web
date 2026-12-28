@@ -1,4 +1,4 @@
-if (global.apariencia == 2)
+if (global.apariencia >= 2)
 {
     with (instance_create((x + 8), (y + 9), obj_ventana))
     {

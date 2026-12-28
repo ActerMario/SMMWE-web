@@ -1,9 +1,13 @@
-if (global.apariencia != 2)
+if (global.apariencia < 2)
 {
     instance_destroy()
     exit
 }
 global.yoshi = 1
+mj_fijo = noone   // multijugador: el jugador que va encima (y no el que esté más cerca)
+yo_paso = 0
+yo_f = 0
+ya_vs = 0
 color = 0
 turn = 0
 turning = 0

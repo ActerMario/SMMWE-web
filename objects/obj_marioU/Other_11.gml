@@ -11,7 +11,7 @@ if (state != 3)
     alarm[0] = 4
     airspin = 0
     airspin_count = 0
-    if (pmeter >= 6 && abs(hspeed) > (2.5 * (1 + instance_number(obj_invincibility))) && isduck == 0 && holding == 0 && stompstyle == 0)
+    if (!a3_estilo() && pmeter >= 6 && abs(hspeed) > (2.5 * (1 + instance_number(obj_invincibility))) && isduck == 0 && holding == 0 && stompstyle == 0)
     {
         if (triple_jump == 3)
             triple_jump = 0

@@ -45,32 +45,6 @@ function destroy(){
 }
 
 
-function change_urlID(urlID){
-	/*
-		Changes urlID of the webhook
-		
-		arg1: new webhook url ID (string)
-		returns: Nothing
-	*/	
-	
-	url_id = string(urlID);
-	_createURL()
-}
-
-
-function change_urlToken(urlToken){
-	/*
-		Changes urlToken of the webhook
-		
-		arg1: new webhook url Token (string)
-		returns: Nothing
-	*/	
-	
-	url_token = urlToken;
-	_createURL()
-}
-
-
 function execute(){
 	/*
 		Execute current webhook

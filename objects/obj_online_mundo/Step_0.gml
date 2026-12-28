@@ -1,3 +1,6 @@
+// El Mii grande se gira arrastrándolo; mientras se edita suena la música del Canal Mii
+m3_girar_paso(is_undefined(fundido_pend) && !bloqueado_antes && !instance_exists(obj_edit_menu))
+mii_musica(pantalla == "maker" && maker_sel == "mii")
 tv_rueda = tv_rueda_pend; tv_rueda_pend = 0   // Android TV: bajar/subir la lista con el mando
 // En la sala de Multijugador local los mandos no se convierten en teclas (obj_persistent):
 // así el teclado y cada mando son jugadores distintos
@@ -335,12 +338,14 @@ if (pantalla == "maker")
     else if dentro(mx, my, 200, 4 - _vb, 23, 23) _hh = "volver"
     else if (maker_sel == "")
     {
-        if (dentro(mx, my, 230, 86, 122, 22) && !pj_tex_hay()) _hh = "ropa"
+        if dentro(mx, my, 230, 58, 122, 22) _hh = "mii"
+        else if (dentro(mx, my, 230, 86, 122, 22) && !pj_tex_hay()) _hh = "ropa"
         else if (dentro(mx, my, 256, 162, 96, 16) && !pj_tex_hay()) _hh = "cara"
         else if dentro(mx, my, 256, 118, 96, 16) _hh = "importar"
         else if dentro(mx, my, 256, 140, 96, 16) _hh = "skinjugar"
         else if dentro(mx, my, 256, 184, 96, 16) _hh = "nombre"
     }
+    else if (maker_sel == "mii") _hh = mii_ed_encima(mx, my)
     else
     {
         var _np = array_length(maker_pest_iconos()), _pw = floor(172 / _np)
@@ -359,16 +364,20 @@ if (pantalla == "maker")
     if (keyboard_check_pressed(vk_escape) || (clic && _hh == "volver"))
     {
         snd3dw_play(snd_back, 0, false)
+        if (maker_sel == "mii") mii_guardar()
         if (maker_sel != "") maker_sel = ""
         else fundido(function() { pantalla = "hub" })
         exit
     }
     if (!clic) exit
     if (_hh == "menu") { snd3dw_play(snd_abrir_menu, 0, false); instance_create(cx, cy, obj_edit_menu); exit }
+    if (_hh == "mii") { snd3dw_play(snd_open_windows, 0, false); mii_abrir(); exit }
+    if (maker_sel == "mii") { mii_ed_clic(_hh); exit }
     if (_hh == "importar")
     {
         snd3dw_play(snd_aceptar, 0, false)
-        if (!pj_tex_hay()) web_pj_elegir()   // .zip o PNG "spr_nombre_StripN.png", como las texturas
+        if (!IS_WEB) scr_toast(1, tr("Importar personajes solo funciona en la versión web", "Importing characters only works in the web version", "Importar personagens só funciona na versão web", "Importare personaggi funziona solo nella versione web", "导入角色仅限网页版"))
+        else if (!pj_tex_hay()) web_pj_elegir()   // .zip con las texturas del personaje
         else
         {
             var _v = instance_create_depth(0, 0, depth - 100, obj_ventana_verificar)
@@ -580,15 +589,6 @@ if (pantalla == "multi" || pantalla == "red")
     if (_accion == "red")
     {
         snd3dw_play(snd_aceptar, 0, false)
-        // En la APK nativa el multijugador en red va con la versión web integrada (WebView): la
-        // partida en red necesita el motor web para ir igual en todos los aparatos
-        if (os_type == os_android && !IS_WEB)
-        {
-            apkAbrirRed(apk_red_json())
-            audio_pause_all()   // la música del juego nativo, parada mientras se ve la web
-            global.red_abierta = true
-            exit
-        }
         fundido(function() { pantalla = "red" })
         exit
     }
@@ -713,6 +713,7 @@ if (pantalla == "red_busca")
         if (_hj && mj_hover != "jugar") { snd3dw_stop(snd_panel_right_move); snd3dw_play(snd_panel_right_move, 0, false) }
         mj_hover = _hj ? "jugar" : ""
         if (_hj && clic) { snd3dw_play(snd_aceptar, 0, false); _empezar = true }
+        if (obj_persistent.prueba_red && _s.host == _s.yo) _empezar = true
     }
     if (!_empezar) exit
     if (array_length(mj_mundo) == 0)
@@ -839,7 +840,7 @@ if (pantalla == "clasif")
         var _pc = clasif_pest[_t]
         if (clasif_tab != _pc[0] && dentro(mx, my, pest_x(_pc[1]), 30 - _vb, pest_x(_pc[2]) - pest_x(_pc[1]), 18))
         {
-            snd3dw_play(snd_select_guardabot, 0, false)
+            // (como en la 3.6.0, las pestañas no suenan)
             clasif_tab = _pc[0]
             pedir_clasif()
             exit

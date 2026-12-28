@@ -58,13 +58,10 @@ function estilo_3dw_poner() {
 	global.e3dw_activo = _quiero
 }
 
-// Mario de 3D World (aparte: si juegas con Luigi, Luigi manda; ver luigi_nsmbu_sync, que al
-// quitarse pone global.e3dw_mario = false para que aquí se vuelva a poner)
+// Mario de 3D World (aparte: con otro personaje manda él; ver luigi_nsmbu_sync)
 function estilo_3dw_mario_sync(_estilo) {
 	if (!variable_global_exists("e3dw_mario")) { global.e3dw_mario = false; global.e3dw_mcopias = [] }
-	var _pj = global.jugador
-	if (variable_global_exists("mj_activo") && global.mj_activo) _pj = global.mj_jugador_orig
-	var _quiero = _estilo && !(_pj == 1 && global.apariencia == 3)
+	var _quiero = _estilo && !(pj_principal() >= 1 && global.apariencia == 3)
 	var _l = estilo_3dw_mario_lista()
 	var _n = array_length(_l)
 	// Los originales se guardan la primera vez (al arrancar, antes de que Luigi cambie nada)
@@ -78,7 +75,7 @@ function estilo_3dw_mario_sync(_estilo) {
 		}
 	if (_quiero == global.e3dw_mario) exit
 	// Con Luigi aún puesto se espera a que lo quite (si no, se mezclarían)
-	if (_quiero && variable_global_exists("lui_activo") && global.lui_activo) exit
+	if (_quiero && variable_global_exists("lui_puesto") && global.lui_puesto != 0) exit
 	for (var i = 0; i < _n; i++)
 	{
 		var _s = asset_get_index(_l[i])
@@ -92,6 +89,17 @@ function estilo_3dw_mario_sync(_estilo) {
 			sprite_assign(_s, global.e3dw_mcopias[i])
 	}
 	global.e3dw_mario = _quiero
+}
+// (antes de poner a otro personaje, ver luigi_nsmbu_sync)
+function estilo_3dw_mario_quitar() {
+	if (!variable_global_exists("e3dw_mario") || !global.e3dw_mario) exit
+	var _l = estilo_3dw_mario_lista(), _n = array_length(_l)
+	for (var i = 0; i < _n; i++)
+	{
+		var _s = asset_get_index(_l[i])
+		if (_s >= 0 && global.e3dw_mcopias[i] >= 0) sprite_assign(_s, global.e3dw_mcopias[i])
+	}
+	global.e3dw_mario = false
 }
 
 // Estilo guardado en un nivel: 1 = 3D World, 2 = Newer (0 si no tiene)
@@ -235,6 +243,15 @@ function relieve_3dw_pinta(_spr, _img, _x, _y, _t, _col, _alpha) {
 	draw_sprite_ext(_spr, _img, _L + _xo * _sx, _T + _yo * _sy, _sx, _sy, 0, _col, _alpha)
 }
 
+// Tabla: con _n capas, cuál toca en cada rel_capa (0 = ninguna). Antes se buscaba en cada pieza y cada capa
+function relieve_3dw_ks() {
+	var _t = array_create(36, 0)
+	for (var _n = 1; _n <= 5; _n++)
+		for (var _k = 1; _k <= _n; _k++)
+			_t[_n * 6 + ceil(_k / _n * 5)] = _k
+	return _t
+}
+
 // Dibuja una pieza de suelo con su relieve detrás. _t0 = dónde va el frente (en fracciones del
 // relieve: -0.5 jugando, 0 en el editor) ; _frente = dibujar también el frente
 function relieve_3dw_dibujar(_spr, _img, _x, _y, _xs, _ys, _alpha, _t0, _frente) {
@@ -242,11 +259,17 @@ function relieve_3dw_dibujar(_spr, _img, _x, _y, _xs, _ys, _alpha, _t0, _frente)
 	var _cx = _x - sprite_get_xoffset(_spr) + _w / 2, _cy = _y - sprite_get_yoffset(_spr) + _h / 2
 	// Una capa cada 2 píxeles (como mucho 5): se ve igual y se dibuja la mitad
 	var _n = min(5, ceil(max(abs(relieve_3dw_dx(_cx)), abs(relieve_3dw_dy(_cy))) / 2))
-	for (var k = _n; k >= 1; k--)
+	var _k1 = 1, _k2 = _n
+	// El suelo se dibuja capa a capa, de la del fondo a la de delante (rel_capa, 5 a 1): pieza a pieza, el lateral
+	// oscuro de una quedaba encima de la de al lado y salían rayitas verticales en las uniones de las rampas
+	if (global.rel_capa > 0)
 	{
-		// El suelo se dibuja capa a capa, de la del fondo a la de delante (rel_capa, 5 a 1): pieza a pieza, el lateral
-		// oscuro de una quedaba encima de la de al lado y salían rayitas verticales en las uniones de las rampas
-		if (global.rel_capa > 0 && ceil(k / _n * 5) != global.rel_capa) continue
+		_k1 = global.rel_ks[_n * 6 + global.rel_capa]
+		_k2 = _k1
+		if (_k1 == 0) exit
+	}
+	for (var k = _k2; k >= _k1; k--)
+	{
 		var _v = round(215 - (k / _n) * 70)
 		relieve_3dw_pinta(_spr, _img, _x, _y, _t0 + k / _n, make_color_rgb(_v, _v, _v), _alpha)
 	}
@@ -279,9 +302,14 @@ function relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2) {
 	var _l = [], _n = 0
 	while (!ds_priority_empty(_pq))
 	{
-		var _p = ds_priority_delete_max(_pq)
-		_l[_n] = _p
-		_n++
+		// (solo las que tienen borde: casi todas son de dentro del suelo y las tapan sus vecinas)
+		var _p = ds_priority_delete_max(_pq), _si = false
+		with (_p) _si = relieve_3dw_vale(_x1, _y1, _x2, _y2)
+		if (_si)
+		{
+			_l[_n] = _p
+			_n++
+		}
 	}
 	ds_priority_destroy(_pq)
 	for (var c = 5; c >= 1; c--)
@@ -290,12 +318,7 @@ function relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2) {
 		for (var i = 0; i < _n; i++)
 		{
 			var _q = _l[i]
-			with (_q)
-			{
-				// (en la primera capa se quitan las que no tienen borde: casi todas son de dentro del suelo)
-				relieve_3dw_pieza(_x1, _y1, _x2, _y2, -0.5)
-				if (c == 5 && variable_instance_exists(id, "rel_borde") && !rel_borde) _l[i] = noone
-			}
+			with (_q) relieve_3dw_dibujar(sprite_index, image_index, x, y, image_xscale, image_yscale, image_alpha, -0.5, false)
 		}
 		with (obj_ground2) relieve_3dw_suelo2(_x1, _x2, -0.5)
 		with (obj_ground3) relieve_3dw_suelo2(_x1, _x2, -0.5)
@@ -303,18 +326,26 @@ function relieve_3dw_capas(_pq, _x1, _y1, _x2, _y2) {
 	global.rel_capa = 0
 }
 
-// Relieve de una pieza (lo dibuja obj_relieve_3dw por detrás de todo el suelo)
-function relieve_3dw_pieza(_x1, _y1, _x2, _y2, _t0) {
-	if (!relieve_3dw_es_suelo() && object_index != obj_ground) exit   // las decoraciones no tienen relieve
-	if (x < _x1 || x > _x2 || y < _y1 || y > _y2 || !visible || sprite_index < 0) exit
+// ¿Lleva relieve esta pieza? (lo dibuja obj_relieve_3dw por detrás de todo el suelo)
+function relieve_3dw_vale(_x1, _y1, _x2, _y2) {
+	if (x < _x1 || x > _x2 || y < _y1 || y > _y2 || !visible || sprite_index < 0) return false
+	if (!relieve_3dw_es_suelo() && object_index != obj_ground) return false   // las decoraciones no tienen relieve
 	var _w = sprite_get_width(sprite_index), _h = sprite_get_height(sprite_index)
 	var _xo = x - sprite_get_xoffset(sprite_index), _yo = y - sprite_get_yoffset(sprite_index)
 	// ¿Tiene algún hueco arriba o a los lados? (se mira una vez; las de dentro las tapan sus vecinas)
-	// (las del editor se pueden mover, así que esas no se apuntan)
-	if (object_index == obj_ground || !variable_instance_exists(id, "rel_borde"))
+	// (las del editor se pueden mover: se vuelve a mirar cada vez que el relieve sale o se va, no en cada capa de cada
+	// fotograma, que iba a tirones)
+	if (object_index == obj_ground)
+	{
+		if (!variable_instance_exists(id, "rel_vez") || rel_vez != global.rel_vez)
+		{
+			rel_vez = global.rel_vez
+			relieve_3dw_borde(_xo, _yo, _w, _h)
+		}
+	}
+	else if (!variable_instance_exists(id, "rel_borde"))
 		relieve_3dw_borde(_xo, _yo, _w, _h)
-	if (!rel_borde) exit
-	relieve_3dw_dibujar(sprite_index, image_index, x, y, image_xscale, image_yscale, image_alpha, _t0, false)
+	return rel_borde
 }
 // ¿La pieza tiene algún hueco arriba o a los lados? (si no, el relieve lo tapan sus vecinas)
 // ¿Hay una pieza de suelo (obj_modelbgo) en ese punto? Las decoraciones encima no cuentan: si no,
@@ -342,7 +373,8 @@ function relieve_3dw_borde(_xo, _yo, _w, _h) {
 // Relieve de un obj_ground2 (el suelo de la salida/meta): solo las piezas del borde
 function relieve_3dw_suelo2(_x1, _x2, _t0) {
 	if (x + size_x * 16 < _x1 || x > _x2 || !visible) exit
-	var _pz = suelo_piezas()
+	if (global.rel_capa == 5 || !variable_instance_exists(id, "rel_pz")) rel_pz = suelo_piezas()   // (una vez por fotograma, no en cada capa)
+	var _pz = rel_pz
 	for (var v = 0; v < size_y; v++)
 		for (var h = 0; h < size_x; h++)
 		{
@@ -683,18 +715,20 @@ function estilo_3dw_mario_lista() {
 }
 
 // ── Mario gato (3D World) ───────────────────────────────────────────────────────────────────────
-// En 3D World la Súper Campana ocupa el hueco del champiñón hélice (como en Mario Maker 2): es el
-// mismo poder (global.powerup == -30) y sus sprites (s3dw_spr_NSMBU_mario_helice_*) son los del gato,
-// pero en vez de volar con la hélice: con correr araña (rompe bloques y daña enemigos, con
-// obj_penguin_attack), saltando contra una pared trepa por ella un rato y abajo en el aire se tira
-// en picado (y al caer sigue deslizándose)
+// La Súper Campana ocupa el hueco del traje de arcón (global.powerup == -43). Tiempos, velocidades, cajas de golpe y
+// sonidos sacados del código y los datos de Super Mario Maker 2 (gam/datos.md):
+//   gato_modo: 1 arañazo en el suelo · 8 el mismo, si se acaba el suelo · 2 arañazo saltando · 3 y al caer · 4 deslizante
+//              (agachado) · 5 picado · 6 caída del picado · 7 arañazo en el agua
+//   gato_pared: 1 trepa o está quieto · 2 empieza a resbalar · 3 cae
 function gato_3dw() {
 	return global.powerup == -43 && variable_global_exists("e3dw_activo") && global.e3dw_activo
 }
 function gato_ini() {
-	if (!variable_instance_exists(id, "gato_arana"))
+	if (!variable_instance_exists(id, "gato_modo"))
 	{
-		gato_arana = 0; gato_pared = 0; gato_picado = 0; gato_t = 0; gato_cd = 0; gato_pared_usada = false
+		gato_modo = 0; gato_t = 0; gato_cd = 0; gato_v = 0; gato_dir = 1; gato_dados = []; gato_bloque = false
+		gato_pared = 0; gato_veces = 0; gato_rec = 0; gato_quieto = 0; gato_suelta = 0; gato_arana = 0; gato_picado = 0
+		a3_orden = ""; a3_fijo = -1
 	}
 }
 function gato_muro(_d) {
@@ -705,191 +739,414 @@ function gato_muro(_d) {
 function gato_ocupado() {
 	return variable_instance_exists(id, "gato_pared") && (gato_pared > 0)
 }
-// (al empezar el Step de obj_marioU) true = está trepando por una pared y el resto del Step no toca
+function gato_voz(_n, _k) {
+	var _s = asset_get_index("snd_g3v_" + _n + string(1 + irandom(_k - 1)))
+	if (_s != -1) snd3dw_play(_s, 0, false)
+}
+function gato_empieza(_modo) {
+	gato_modo = _modo; gato_t = 0; gato_dados = []; gato_bloque = false; gato_dir = direct
+}
+function gato_acaba(_cd) {
+	gato_modo = 0; gato_cd = _cd
+}
+// (al empezar el Step de obj_marioU) true = está en una pared y el resto del Step no toca
 function gato_paso() {
 	gato_ini()
-	if (!gato_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0)
+	if (!martillo_3dw()) { a3_orden = ""; a3_fijo = -1 }
+	if (!gato_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0 || state >= 3)
 	{
-		gato_arana = 0; gato_pared = 0; gato_picado = 0
+		if (gato_pared > 0) snd3dw_stop(snd_g3_cae)
+		gato_modo = 0; gato_pared = 0
 		return false
 	}
+	var _suelo = (state < 2), _agua = (isswim == 1), _pie = bbox_bottom + 1
 	if (gato_cd > 0) gato_cd--
-	if (state < 2) gato_pared_usada = false
-	var _ataque = false
-	// Arañazo
-	if (gato_arana > 0)
+	if (gato_suelta > 0) gato_suelta--
+	if (_suelo) { gato_veces = 0; gato_rec = 0 }
+	// Empezar un ataque
+	if (gato_modo == 0 && gato_pared == 0 && gato_cd == 0 && holding == 0 && groundpount == 0 && walljump == 0 && mj_kp(global.lanzar_agarrar))
 	{
-		gato_arana++
-		if (gato_arana > 16) gato_arana = 0
-		else _ataque = true
+		if (_agua) { gato_empieza(7); snd3dw_play(snd_g3_agua, 0, false, 1, 0, 0.95); gato_voz("arana", 5) }
+		else if (_suelo && isduck == 1) { gato_empieza(4); gato_v = 2.5 * direct; snd3dw_play(snd_g3_desliza, 0, false); gato_voz("desli", 3) }
+		else if (_suelo) { gato_empieza(1); snd3dw_play(snd_g3_arana, 0, false); gato_voz("arana", 5) }
+		else { gato_empieza(2); snd3dw_play(snd_g3_arana, 0, false); gato_voz("aire", 5) }
 	}
-	else if (mj_kp(global.lanzar_agarrar) && holding == 0 && gato_pared == 0 && gato_picado == 0 && gato_cd == 0 && isduck == 0)
+	// Picado: abajo en el aire
+	if ((gato_modo == 0 || gato_modo == 2) && !_agua && !_suelo && gato_pared == 0 && mj_kp(global.abajo) && holding == 0 && groundpount == 0 && walljump == 0)
 	{
-		gato_arana = 1; gato_cd = 22; _ataque = true
-		snd3dw_play(snd_NSMBU_airspin, 0, false)
+		gato_empieza(5)
+		snd3dw_play(snd_g3_picado, 0, false)
+		gato_voz("pica", 3)
 	}
-	// En picado: en el aire va hacia abajo y adelante; al tocar el suelo sigue deslizándose
-	if (gato_picado == 0 && mj_kp(global.abajo) && state == 2 && gato_pared == 0 && holding == 0 && groundpount == 0 && walljump == 0)
-	{
-		gato_picado = 1; gato_arana = 0
-		snd3dw_play(snd_NSMBU_spinjump, 0, false)
-	}
-	if (gato_picado == 1)
-	{
-		hspeed = 3.2 * direct
-		if (vspeed < 3.4) vspeed = 3.4
-		if (state < 2) { gato_picado = 2; gato_t = 0; snd3dw_play(snd_NSMBU_penguin_slide, 0, false) }
-		_ataque = true
-	}
-	else if (gato_picado == 2)
+	if (gato_modo > 0)
 	{
 		gato_t++
-		hspeed *= 0.965
-		_ataque = true
-		if (abs(hspeed) < 0.4 || gato_t > 45 || state == 2 || mj_kp(global.saltar)) { gato_picado = 0; if (abs(hspeed) < 0.4) hspeed = 0 }
+		switch (gato_modo)
+		{
+			case 1: case 8:
+				if (gato_modo == 1 && !_suelo) gato_modo = 8
+				a3_orden = (gato_modo == 1) ? "g_arana" : "g_aire"
+				if (gato_t < 11) gato_golpe(10, 16, 12, 16)
+				if (gato_t >= 17) gato_acaba(5)
+				break
+			case 2: case 3:
+				if (gato_modo == 2 && _suelo) gato_modo = 3
+				a3_orden = (gato_modo == 2) ? "g_salto" : "g_salto2"
+				if (gato_t < 11) gato_golpe(10, 16, 12, 16)
+				if (gato_t >= ((gato_modo == 2) ? 14 : 17)) gato_acaba(20)
+				break
+			case 4:
+				a3_orden = "g_desliza"
+				if (gato_t > 12) gato_v = sign(gato_v) * max(0, abs(gato_v) - ((snow == 1) ? 0.0375 : 0.075))
+				gato_golpe(10, 8, 12, 8)
+				if (gato_muro(gato_dir)) { hspeed = gato_v * 0.5; gato_acaba(10) }
+				else if (gato_t >= 44 || !_suelo)
+				{
+					if (_suelo && !mj_k(global.izquierda) && !mj_k(global.derecha)) hspeed = 0
+					gato_acaba(10)
+				}
+				break
+			case 5:
+				a3_orden = "cat_picado"
+				gato_golpe(0, 14, 9, 15)
+				if (_suelo)
+				{
+					// Lo que tenga debajo
+					gato_bloque = false
+					golpe_bloque_3dw(x, _pie + 4, false)
+					gato_empieza(6)
+				}
+				else if (_agua) gato_acaba(0)
+				else if (gato_muro(gato_dir))
+				{
+					var _o = golpe_bloque_3dw((gato_dir > 0) ? bbox_right + 3 : bbox_left - 3, _pie - 12, false)
+					gato_acaba(0)
+					if (!_o) gato_agarra()
+				}
+				break
+			case 6:
+				a3_orden = "cat_tumbado"
+				if (gato_t >= 16 || !_suelo) gato_acaba(0)
+				break
+			case 7:
+				a3_orden = "g_agua"
+				if (gato_t < 11) gato_golpe(10, 16, 12, 16)
+				if (gato_t >= 17 || !_agua) gato_acaba(5)
+		}
+		if (gato_modo == 5) a3_fijo = -1
+		else a3_fijo = gato_t
+		if (gato_modo == 0) { a3_orden = ""; a3_fijo = -1 }
 	}
-	if (_ataque && !instance_exists(obj_penguin_attack))
-		instance_create(x + 5, y + 12, obj_penguin_attack)
-	// Trepar por la pared: saltando contra ella (una vez por salto)
-	if (gato_pared == 0 && state == 2 && !gato_pared_usada && gato_picado == 0 && holding == 0 && groundpount == 0
+	// Agarrarse a una pared: en el aire, cayendo y empujando hacia ella
+	if (gato_pared == 0 && gato_modo == 0 && state == 2 && !_agua && vspeed > 0 && gato_suelta == 0 && holding == 0 && groundpount == 0
 		&& ((direct == 1 && mj_k(global.derecha)) || (direct == -1 && mj_k(global.izquierda))) && gato_muro(direct))
-	{
-		gato_pared = 1; gato_pared_usada = true; gato_arana = 0; walljump = 0
-		snd3dw_stop(snd_NSMBU_desllizarse_walljump)
-	}
-	if (gato_pared > 0)
-	{
-		gato_pared++
-		var _hacia = (direct == 1) ? mj_k(global.derecha) : mj_k(global.izquierda)
-		if (mj_kp(global.saltar))
-		{
-			// salta hacia el otro lado
-			gato_pared = 0; direct = -direct; hspeed = 2.4 * direct; vspeed = -4.3; state = 2; jumpnow = 1
-			snd3dw_play(scr_jump(), 0, false)
-			return false
-		}
-		if (!_hacia) { gato_pared = 0; return false }
-		if (!gato_muro(direct))
-		{
-			// arriba del todo: se sube al borde
-			gato_pared = 0; vspeed = -3.2; hspeed = 1.2 * direct; state = 2
-			return false
-		}
-		gravity = 0; hspeed = 0; vspeed = 0; state = 2; walljump = 0
-		// (Mario se mueve con su propio código en el Fin de paso, que aquí no se hace: se mueve a mano)
-		var _v = (gato_pared < 80) ? -1.3 : 0.7
-		if (_v < 0 && collision_line(bbox_left + 1, bbox_top - 2, bbox_right - 1, bbox_top - 2, obj_solid, false, true)) _v = 0
-		if (_v > 0 && collision_line(bbox_left + 1, bbox_bottom + 1, bbox_right - 1, bbox_bottom + 2, obj_solid, false, true)) { gato_pared = 0; state = 0; return false }
-		y += _v
-		return true
-	}
+		gato_agarra()
+	if (gato_pared > 0) return gato_trepa()
 	return false
 }
-// Sprite del gato encima del normal (ver mario_spr)
+function gato_agarra() {
+	gato_veces++
+	gato_pared = (gato_veces >= 3) ? 3 : 1   // a la tercera ya no se sujeta
+	gato_rec = 0; gato_quieto = 0; gato_t = 0; gato_v = 0; walljump = 0
+	snd3dw_stop(snd_NSMBU_desllizarse_walljump)
+	snd3dw_play((gato_pared == 3) ? snd_g3_cae : snd_g3_pared, 0, gato_pared == 3)
+}
+function gato_trepa() {
+	var _hacia = (direct == 1) ? mj_k(global.derecha) : mj_k(global.izquierda)
+	var _fuera = (direct == 1) ? mj_k(global.izquierda) : mj_k(global.derecha)
+	if (mj_kp(global.saltar))
+	{
+		// salta hacia el otro lado
+		gato_deja()
+		direct = -direct; hspeed = 2.4 * direct; vspeed = -4.3; jumpnow = 1
+		snd3dw_play(scr_jump(), 0, false)
+		return false
+	}
+	if (_fuera) { gato_deja(); return false }
+	if (!gato_muro(direct))
+	{
+		// Arriba del todo: un salto normal hacia la pared
+		var _sube = (gato_v < 0)
+		gato_deja()
+		if (_sube)
+		{
+			vspeed = -3.95; hspeed = 1.2 * direct; jumpnow = 1
+			snd3dw_play(scr_jump(), 0, false)
+		}
+		return false
+	}
+	gravity = 0; hspeed = 0; vspeed = 0; state = 2; walljump = 0
+	a3_fijo = -1
+	if (gato_pared == 1)
+	{
+		var _vel = mj_k(global.lanzar_agarrar) ? 1.5 : 1, _v = 0
+		if (_hacia || mj_k(global.arriba)) _v = -_vel
+		if (mj_k(global.abajo)) _v = _vel
+		if (_v < 0 && collision_line(bbox_left + 1, bbox_top - 2, bbox_right - 1, bbox_top - 2, obj_solid, false, true)) _v = 0
+		gato_v = _v
+		if (_v == 0)
+		{
+			gato_quieto++
+			a3_orden = "g_quieto"
+			if (gato_quieto > 119) { gato_pared = 2; gato_t = 0 }
+		}
+		else
+		{
+			gato_quieto = 0
+			gato_t++
+			a3_orden = "cat_pared"
+			if ((gato_t mod 8) == 1) snd3dw_play(((gato_t div 8) mod 2) ? snd_g3_paso2 : snd_g3_paso1, 0, false)
+			gato_rec += abs(_v)
+			if (gato_rec > ((gato_veces == 1) ? 120 : 60)) { gato_pared = 2; gato_t = 0 }
+		}
+		if (gato_pared == 2) snd3dw_play(snd_g3_cae0, 0, false)
+	}
+	else if (gato_pared == 2)
+	{
+		gato_v = 0
+		gato_t++
+		a3_orden = "g_cae0"
+		if (gato_t >= 58) { gato_pared = 3; snd3dw_play(snd_g3_cae, 0, true) }
+	}
+	else
+	{
+		gato_v = min(2, gato_v + 0.085)
+		a3_orden = "g_cae"
+	}
+	if (gato_v > 0 && collision_line(bbox_left + 1, bbox_bottom + 1, bbox_right - 1, bbox_bottom + 1 + ceil(gato_v), obj_solid, false, true))
+	{
+		gato_deja()
+		return false
+	}
+	y += gato_v   // (Mario se mueve con su propio código en el Fin de paso, que aquí no se hace)
+	return true
+}
+// (trepando por un árbol) velocidades de SMM2: el gato sube a 1,875 y baja a 2,4375; los demás a 1 y 1,5 (corriendo, 1,25 y 1,875)
+function trepa_3dw() {
+	if (!arbol_3dw() || vspeed == 0) return
+	var _r = mj_k(global.lanzar_agarrar), _v
+	if (gato_3dw()) _v = (vspeed < 0) ? -1.875 : 2.4375
+	else _v = (vspeed < 0) ? (_r ? -1.25 : -1) : (_r ? 1.875 : 1.5)
+	if (isswim == 1) _v *= 0.5
+	vspeed = _v
+}
+function gato_deja() {
+	snd3dw_stop(snd_g3_cae)
+	gato_pared = 0; gato_suelta = 16; state = 2; a3_orden = ""
+}
+// (al empezar el Fin de paso) la velocidad que manda cada ataque
+function gato_fin() {
+	if (!variable_instance_exists(id, "gato_modo")) return
+	if (gato_modo == 4) { hspeed = gato_muro(gato_dir) ? 0 : gato_v; direct = gato_dir }
+	else if (gato_modo == 5)
+	{
+		direct = gato_dir
+		hspeed = gato_muro(gato_dir) ? 0 : 4 * gato_dir
+		if (state == 2) { vspeed = 3; gravity = 0 }
+	}
+	else if (gato_modo == 6) { hspeed = 0; direct = gato_dir }
+	else if (gato_modo == 7) { vspeed = min(vspeed, 1.5); hspeed = clamp(hspeed, -1.125, 1.125) }
+	else if (gato_modo > 0) direct = gato_dir
+	martillo_fin()
+}
+// Caja del golpe: centro _cx por delante y _cy por encima de los pies, y sus dos mitades
+function gato_golpe(_cx, _cy, _mx, _my) {
+	var _c = x + _cx * gato_dir, _h = bbox_bottom + 1 - _cy
+	golpe_enemigos_3dw(_c - _mx, _h - _my, _c + _mx, _h + _my - 1, 98, gato_dados)
+	if (gato_modo == 5 || gato_bloque) return
+	var _bx = x + 16 * gato_dir, _pie = bbox_bottom + 1
+	if (golpe_bloque_3dw(_bx, _pie - 8, false) || (gato_modo != 4 && golpe_bloque_3dw(_bx, _pie - 24, false))) gato_bloque = true
+}
+// Golpea el bloque que haya en ese punto. _duros: también rompe los bloques duros. true = había uno
+function golpe_bloque_3dw(_x, _y, _duros) {
+	if (caja_3dw_zona(_x, _y, _x, _y) > 0) return true
+	var _o = noone
+	if (_duros)
+	{
+		_o = collision_point(_x, _y, obj_block_rock, false, true)
+		if (_o != noone)
+		{
+			with (_o) if (alarm[0] < 0) alarm[0] = 1
+			return true
+		}
+	}
+	_o = collision_point(_x, _y, obj_blockparent, false, true)
+	if (_o == noone) return false
+	with (_o)
+	{
+		if (ready == 0)
+		{
+			snd3dw_play(snd_bump, 0, false)
+			if (object_index == obj_flipblock && global.apariencia != 2) alarm[2] = 1
+			else if (object_index == obj_noteblock) { ready = 1; vspeed = -1.5; event_user(0) }
+			else { ready = 1; vspeed = -2; alarm[0] = 4; event_user(0) }
+		}
+	}
+	return true
+}
+// Enemigos del rectángulo, cada uno una vez por golpe (_dados los recuerda)
+function golpe_enemigos_3dw(_x1, _y1, _x2, _y2, _dureza, _dados) {
+	var _l = ds_list_create()
+	for (var _t = 0; _t < 2; _t++)
+	{
+		ds_list_clear(_l)
+		var _n = collision_rectangle_list(_x1, _y1, _x2, _y2, _t ? obj_enemyparent_held : obj_enemyparent, false, true, _l, false)
+		for (var i = 0; i < _n; i++)
+		{
+			var _o = ds_list_find_value(_l, i), _ya = false
+			if (!instance_exists(_o)) continue
+			for (var k = 0; k < array_length(_dados); k++) if (_dados[k] == _o) _ya = true
+			if (_ya) continue
+			if (_t == 0 && (_o.hardness > _dureza || _o.stomp == 1)) continue
+			if (_t == 1 && _o.held != 0) continue
+			array_push(_dados, _o)
+			martillo_derrota(_o)
+		}
+	}
+	ds_list_destroy(_l)
+}
+// Sprite del gato encima del normal (ver mario_spr): solo se ve con ropa propia o en el tema glitch; si no, manda a3_orden
 function gato_spr() {
-	if (!variable_instance_exists(id, "gato_arana") || !gato_3dw()) return -1
+	if (!variable_instance_exists(id, "gato_modo") || !gato_3dw()) return -1
 	if (gato_pared > 0) return spr_NSMBU_mario_cat_pared
-	if (gato_picado == 1) return spr_NSMBU_mario_cat_picado
-	if (gato_picado == 2) return spr_NSMBU_mario_cat_tumbado
-	if (gato_arana > 0) return spr_NSMBU_mario_cat_arana
+	if (gato_modo == 5) return spr_NSMBU_mario_cat_picado
+	if (gato_modo == 4 || gato_modo == 6) return spr_NSMBU_mario_cat_tumbado
+	if (gato_modo > 0) return spr_NSMBU_mario_cat_arana
 	return -1
 }
 function gato_img() {
-	if (gato_pared > 0) return (gato_pared div 6) mod 4
-	if (gato_picado == 1) return (current_time div 80) mod 4
-	if (gato_picado == 2) return (gato_t div 8) mod 2
-	if (gato_arana > 0) return min(3, gato_arana div 4)
+	if (gato_pared > 0) return (gato_pared == 1 && gato_v == 0) ? 0 : (gato_t div 6) mod 4
+	if (gato_modo == 5) return (gato_t div 5) mod 4
+	if (gato_modo == 4 || gato_modo == 6) return (gato_t div 8) mod 2
+	if (gato_modo > 0) return min(3, gato_t div 4)
 	return 0
 }
 
 // ── Mario obrero (3D World) ─────────────────────────────────────────────────────────────────────
-// En 3D World el traje de pingüino es el Súper Martillo (como en Mario Maker 2): mismo poder
-// (global.powerup == -38) con los sprites de Mario/Luigi obrero (s3dw_/s3dl_spr_NSMBU_mario_penguin_*,
-// tools/crear_martillo.py). En vez de bolas de nieve y deslizarse, con el botón de lanzar da un
-// martillazo delante: rompe los bloques duros, golpea los demás bloques y derrota enemigos (también
-// a los Thwomps)
-#macro MARTILLO_DURA 44
+// El traje de pingüino es el Súper Martillo (global.powerup == -38), con los tiempos y golpes de Super Mario Maker 2:
+// el martillazo dura 35 pasos en el suelo (frena) y 25 en el aire; con arriba, sin izquierda ni derecha, pone una caja.
+//   martillo_modo: 1 suelo · 2 aire · 3 rebota contra una pared · 4 prepara la caja · 5 la pone
 function martillo_3dw() {
 	return global.powerup == -38 && variable_global_exists("e3dw_activo") && global.e3dw_activo
 }
-// (al empezar el Step de obj_marioU)
-function martillo_paso() {
-	if (!variable_instance_exists(id, "martillo_t")) { martillo_t = 0; martillo_golpe = false; caja_tope = 0 }
-	caja_culazo()   // cajas de madera
-	if (!martillo_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0 || isswim == 1)
+function martillo_ini() {
+	gato_ini()
+	if (!variable_instance_exists(id, "martillo_modo"))
 	{
-		martillo_t = 0
-		return
-	}
-	if (martillo_t > 0)
-	{
-		martillo_t++
-		if (martillo_t >= 14 && !martillo_golpe) martillo_golpear()
-		if (martillo_t > MARTILLO_DURA) martillo_t = 0
-	}
-	else if (mj_kp(global.lanzar_agarrar) && holding == 0 && isduck == 0 && walljump == 0 && groundpount == 0)
-	{
-		martillo_t = 1; martillo_golpe = false
-		snd3dw_play(snd_NSMBU_hammer_throw, 0, false)
+		martillo_modo = 0; martillo_t = 0; martillo_golpe = false; martillo_dir = 1; martillo_v = 0; martillo_dados = []; caja_tope = 0; martillo_cajas = []
 	}
 }
-function martillo_golpear() {
-	martillo_golpe = true
-	var _x1, _x2
-	if (direct == 1) { _x1 = bbox_right - 2; _x2 = bbox_right + 22 }
-	else { _x1 = bbox_left - 22; _x2 = bbox_left + 2 }
-	var _y1 = bbox_top - 6, _y2 = bbox_bottom - 1
-	caja_3dw_zona(_x1, _y1, _x2, _y2)   // cajas de madera
-	var _l = ds_list_create(), _n, i, _o
-	// bloques duros: se rompen
-	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_block_rock, false, true, _l, false)
-	for (i = 0; i < _n; i++)
+// ¿Está clavado en el martillazo (todavía no puede saltar)?
+function martillo_quieto() {
+	if (variable_instance_exists(id, "gato_modo") && gato_modo == 6) return true   // (el gato, recién caído del picado)
+	return variable_instance_exists(id, "martillo_modo") && ((martillo_modo == 1 && martillo_t < 25) || martillo_modo >= 3)
+}
+// (al empezar el Step de obj_marioU)
+function martillo_paso() {
+	martillo_ini()
+	caja_culazo()   // cajas de madera
+	if (!martillo_3dw() || global.yoshi != 0 || inclown != 0 || disablecontrols != 0 || isswim == 1 || state >= 3)
 	{
-		_o = ds_list_find_value(_l, i)
-		with (_o) if (alarm[0] < 0) alarm[0] = 1
+		martillo_modo = 0; martillo_t = 0
+		if (martillo_3dw()) { a3_orden = ""; a3_fijo = -1 }
+		return
 	}
-	ds_list_clear(_l)
-	// los demás bloques: como si los golpeara desde abajo (como el ataque del pingüino)
-	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_blockparent, false, true, _l, false)
-	for (i = 0; i < _n; i++)
+	a3_orden = ""; a3_fijo = -1
+	var _suelo = (state < 2), _lados = mj_k(global.izquierda) || mj_k(global.derecha)
+	if (martillo_modo == 0 && mj_kp(global.lanzar_agarrar) && holding == 0 && isduck == 0 && walljump == 0 && groundpount == 0)
 	{
-		_o = ds_list_find_value(_l, i)
-		with (_o)
+		martillo_t = 0; martillo_golpe = false; martillo_dados = []; martillo_dir = direct; martillo_v = hspeed
+		if (_suelo && mj_k(global.arriba) && !_lados)
 		{
-			if (ready == 0)
-			{
-				snd3dw_play(snd_bump, 0, false)
-				if (object_index == obj_flipblock && global.apariencia != 2)
-					alarm[2] = 1
-				else if (object_index == obj_noteblock)
-				{
-					ready = 1; vspeed = -1.5
-					event_user(0)
-				}
-				else
-				{
-					ready = 1; vspeed = -2; alarm[0] = 4
-					event_user(0)
-				}
-			}
+			martillo_modo = 4
+			martillo_v = 0
+			snd3dw_play(snd_g3_caja0, 0, false)
+		}
+		else
+		{
+			martillo_modo = _suelo ? 1 : 2
+			snd3dw_play(snd_g3_pre, 0, false, 1, 0, 1 + random(0.2))
 		}
 	}
-	ds_list_clear(_l)
-	// enemigos (los Thwomps también: tienen dureza 99)
-	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_enemyparent, false, true, _l, false)
-	for (i = 0; i < _n; i++)
+	if (martillo_modo == 0) exit
+	martillo_t++
+	switch (martillo_modo)
 	{
-		_o = ds_list_find_value(_l, i)
-		if (instance_exists(_o) && _o.hardness <= 99 && _o.stomp != 1) martillo_derrota(_o)
+		case 1: case 2:
+			if (martillo_modo == 2 && _suelo && martillo_t <= 11) { martillo_modo = 1; martillo_v = hspeed }
+			else if (martillo_modo == 1 && !_suelo) martillo_modo = 2
+			if (_suelo) martillo_v = sign(martillo_v) * max(0, abs(martillo_v) - ((snow == 1) ? 0.05 : 0.15))
+			if (martillo_t == ((martillo_modo == 1) ? 13 : 11)) snd3dw_play(snd_g3_golpe, 0, false)
+			martillo_golpear()
+			if (martillo_modo == 3) break
+			a3_orden = (martillo_modo == 1) ? "o_suelo" : "o_aire"
+			a3_fijo = martillo_t
+			if (martillo_t >= ((martillo_modo == 1) ? 35 : 25) || (martillo_t >= 25 && (_lados || mj_kp(global.saltar) || mj_kp(global.lanzar_agarrar)))) martillo_modo = 0
+			break
+		case 3:
+			martillo_v = sign(martillo_v) * max(0, abs(martillo_v) - 0.05)
+			if (martillo_t >= 22) martillo_modo = 0
+			break
+		case 4:
+			if (martillo_t >= 10) { martillo_modo = 5; martillo_t = 0 }
+			break
+		case 5:
+			if (martillo_t == 3) martillo_caja()
+			if (martillo_t >= 10) martillo_modo = 0
 	}
-	ds_list_clear(_l)
-	_n = collision_rectangle_list(_x1, _y1, _x2, _y2, obj_enemyparent_held, false, true, _l, false)
-	for (i = 0; i < _n; i++)
+	if (martillo_modo >= 3)
 	{
-		_o = ds_list_find_value(_l, i)
-		if (instance_exists(_o) && _o.held == 0) martillo_derrota(_o)
+		a3_orden = (martillo_modo == 3) ? "o_rebota" : ((martillo_modo == 4) ? "o_caja0" : "o_caja")
+		a3_fijo = martillo_t
 	}
-	ds_list_destroy(_l)
+	if (martillo_modo == 0) { a3_orden = ""; a3_fijo = -1 }
+}
+// (al empezar el Fin de paso, desde gato_fin)
+function martillo_fin() {
+	if (!variable_instance_exists(id, "martillo_modo") || martillo_modo == 0) exit
+	direct = martillo_dir
+	if (martillo_modo != 2) hspeed = gato_muro(sign(martillo_v)) ? 0 : martillo_v
+}
+function martillo_golpear() {
+	var _pie = bbox_bottom + 1, _t = martillo_t
+	if (_t > 10 && _t < 18)
+	{
+		var _c = x + (20 + min(2 * (_t - 10) - 8, 0)) * martillo_dir
+		golpe_enemigos_3dw(_c - 10, _pie - 28, _c + 10, _pie - 1, 99, martillo_dados)
+	}
+	if (_t < 11 || _t > 17 || martillo_golpe) return
+	var _bx = x + 22 * martillo_dir
+	if (golpe_bloque_3dw(_bx, _pie - 24, true) || golpe_bloque_3dw(_bx, _pie - 8, true))
+	{
+		martillo_golpe = true
+		snd3dw_play(snd_g3_da, 0, false)
+	}
+	else if (_t >= ((martillo_modo == 1) ? 12 : 11) && _t <= 14 && collision_point(x + 21 * martillo_dir, _pie - 13, obj_solid, true, true) != noone)
+	{
+		// La cabeza da en una pared: rebota y lo echa atrás
+		martillo_modo = 3; martillo_t = 0; martillo_v = -martillo_dir
+		snd3dw_play(snd_g3_rebote, 0, false)
+		if (global.jugador == 0 || global.jugador == 3) gato_voz("reb", 3)
+	}
+}
+// Pone una caja delante (como mucho 5: la más vieja desaparece)
+function martillo_caja() {
+	var _cx = round(x + 16 * martillo_dir) - 8, _cy = round(bbox_bottom + 1) - 16
+	if (martillo_dir > 0) _cx = max(_cx, ceil(bbox_right) + 1)
+	else _cx = min(_cx, floor(bbox_left) - 16)
+	if (collision_rectangle(_cx + 1, _cy + 1, _cx + 14, _cy + 14, obj_solid, true, true) != noone) exit
+	snd3dw_play(snd_g3_caja, 0, false)
+	var _o = instance_create(_cx, _cy, obj_caja_obra)
+	_o.image_index = 1 + clamp(global.jugador, 0, 3)
+	var _l = []
+	for (var i = 0; i < array_length(martillo_cajas); i++) if (instance_exists(martillo_cajas[i])) array_push(_l, martillo_cajas[i])
+	array_push(_l, _o)
+	if (array_length(_l) > 5)
+	{
+		with (_l[0]) caja_3dw_romper()
+		array_delete(_l, 0, 1)
+	}
+	martillo_cajas = _l
 }
 function martillo_derrota(_o) {
 	snd3dw_stop(scr_snd_kick())
@@ -907,12 +1164,13 @@ function martillo_derrota(_o) {
 }
 // Sprite del martillazo encima del normal (ver mario_spr): la patada de Mario/Luigi obrero
 function martillo_spr() {
-	if (!variable_instance_exists(id, "martillo_t") || martillo_t <= 0 || !martillo_3dw()) return -1
+	if (!variable_instance_exists(id, "martillo_modo") || martillo_modo == 0 || !martillo_3dw()) return -1
 	return spr_NSMBU_mario_penguin_shoot
 }
 function martillo_fot() {
 	// levanta el martillo (1-2), lo baja de golpe (3-4) y vuelve poco a poco a estar de pie (5-12)
-	var t = martillo_t
+	if (martillo_modo >= 3) return 12
+	var t = martillo_t * 44 / 35
 	if (t <= 4) return 1
 	if (t <= 10) return 2
 	if (t <= 13) return 3
@@ -924,7 +1182,7 @@ function martillo_img() {
 }
 // El martillo en la mano (en el Draw de Mario, después de dibujarlo)
 function martillo_dibujar() {
-	if (martillo_spr() < 0) return
+	if (martillo_spr() < 0 || martillo_modo >= 3 || (variable_instance_exists(id, "a3_ok") && a3_ok)) return   // (en la animación oficial ya va puesto)
 	// mano (desde el origen de Mario mirando a la derecha) y giro del martillo (0 = cabeza arriba)
 	var _f = martillo_fot(), _hx, _hy, _a
 	switch (_f)
@@ -949,17 +1207,18 @@ function martillo_dibujar() {
 // (caja_culazo), un caparazón, una bola de pinchos grande o una explosión
 function caja_3dw_es() {
 	if (!variable_global_exists("e3dw_activo") || !global.e3dw_activo) return false
-	return object_index == obj_pipebase || (object_index == obj_base && tipo < 0)
+	return object_index == obj_caja_obra || object_index == obj_pipebase || (object_index == obj_base && tipo < 0)
 }
 // (en la caja) se rompe en trozos
 function caja_3dw_romper() {
 	if (!caja_3dw_es()) exit
 	snd3dw_stop(scr_snd_break())
 	snd3dw_play(scr_snd_break(), 0, false)
-	for (var i = 0; i < 8; i++)
+	var _chica = (object_index == obj_caja_obra)
+	for (var i = 0; i < (_chica ? 4 : 8); i++)
 	{
 		var _der = i mod 2
-		with (instance_create(x + (_der ? 24 : 8), y + 4 + (i div 2) * 8, obj_shard))
+		with (instance_create(x + (_chica ? (_der ? 12 : 4) : (_der ? 24 : 8)), y + 4 + (i div 2) * 8, obj_shard))
 		{
 			sprite_index = spr_3dw_caja_trozo
 			image_index = i mod 4
@@ -993,23 +1252,125 @@ function caja_culazo() {
 // (en la caja, cada paso)
 function caja_3dw_paso() {
 	if (!caja_3dw_es()) exit
+	var _w = (object_index == obj_caja_obra) ? 16 : 32
 	// El gato (arañazo o en picado) y las explosiones
 	var _romper = place_meeting(x, y, obj_penguin_attack) || place_meeting(x, y, obj_explosion) || place_meeting(x, y, obj_clown_explotion) || place_meeting(x, y, obj_gold_explosion)
 	// Un caparazón que acaba de rebotar contra ella (al rebotar deja un obj_blockbumper)
-	if (!_romper && collision_rectangle(x - 2, y + 4, x + 33, y + 27, obj_blockbumper, false, true)) _romper = true
+	if (!_romper && collision_rectangle(x - 2, y + 4, x + _w + 1, y + _w - 5, obj_blockbumper, false, true)) _romper = true
 	// Un caparazón lanzado hacia arriba
 	if (!_romper)
 	{
-		var _s = collision_rectangle(x + 2, y + 31, x + 29, y + 36, obj_shell_held, false, true)
+		var _s = collision_rectangle(x + 2, y + _w - 1, x + _w - 3, y + _w + 4, obj_shell_held, false, true)
 		if (_s != noone && _s.vspeed < -1) _romper = true
 	}
 	// Una bola de pinchos grande rodando
 	if (!_romper)
 	{
-		var _b = collision_rectangle(x - 9, y + 2, x, y + 29, obj_spike_ball_b, false, true)
+		var _b = collision_rectangle(x - 9, y + 2, x, y + _w - 3, obj_spike_ball_b, false, true)
 		if (_b != noone && _b.hspeed > 0) _romper = true
-		_b = collision_rectangle(x + 31, y + 2, x + 40, y + 29, obj_spike_ball_b, false, true)
+		_b = collision_rectangle(x + _w - 1, y + 2, x + _w + 8, y + _w - 3, obj_spike_ball_b, false, true)
 		if (_b != noone && _b.hspeed < 0) _romper = true
 	}
 	if (_romper) caja_3dw_romper()
+}
+
+// ¿La meta es la del castillo (hacha y puente)? En 3D World, como en SMM2, siempre es el mástil
+function meta_castillo() {
+	return global.bg_level == "castle" && !(global.apariencia == 3 && global.estilo_3dw == 1)
+}
+
+// Meta y bandera de mitad de 3D World (modelos de SMM2). El tono es el de la luz de cada entorno en SMM2.
+// spr_3dw_meta: 0 asta con su base, 1 condición sin cumplir, 2 lo mismo en el castillo
+// spr_3dw_banderas: 80 dibujos de cada una: Bowser, la del castillo, Mario, Luigi, Toad y Toadette
+// spr_3dw_checkpoint: 38 de cada una (Bowser y los cuatro) y 40 de cada personaje al tocarla
+function meta_3dw() { return global.apariencia == 3 && global.estilo_3dw == 1 }
+function meta_3dw_tono() {
+	if (es_glitch()) return c_white
+	if (global.modo_noche == 1) return make_colour_rgb(185, 205, 240)
+	switch (global.bg_level)
+	{
+		case "underground": return make_colour_rgb(195, 224, 228)
+		case "airship": return make_colour_rgb(229, 243, 255)
+		case "ghost": return make_colour_rgb(148, 213, 188)
+		case "castle": return make_colour_rgb(195, 193, 167)
+		case "snow": return make_colour_rgb(193, 223, 247)
+		case "sky": return make_colour_rgb(223, 225, 223)
+		case "forest": return make_colour_rgb(213, 255, 201)
+		case "underwater": return make_colour_rgb(155, 201, 255)
+	}
+	return c_white
+}
+function meta_3dw_pinta(_s, _i, _x, _y, _som) {
+	if (_som) draw_sprite_ext(_s, _i, _x + 3, _y + 3, 1, 1, 0, c_black, 0.4)
+	else draw_sprite_ext(_s, _i, _x, _y, 1, 1, 0, meta_3dw_tono(), 1)
+}
+// (_x, _y) = la esquina del suelo de meta. _estado: 0 abierta, 1 condición sin cumplir
+function meta_3dw_asta(_x, _y, _estado, _som = false) {
+	var _i = 0
+	if (_estado == 1) _i = (global.bg_level == "castle") ? 2 : 1
+	meta_3dw_pinta(spr_3dw_meta, _i, _x + 12, _y - 8, _som)
+}
+// _baja: lo que ha bajado desde arriba
+function meta_3dw_bandera(_x, _y, _cual, _baja, _som = false) {
+	meta_3dw_pinta(spr_3dw_banderas, _cual * 80 + floor(current_time * 0.06) mod 80, _x + 12, _y - 145 + clamp(_baja, 0, 114), _som)
+}
+// (self = la bandera de la meta) la dibuja; _cual = -1: la del jugador
+function meta_3dw_ondea(_cual, _som = false) {
+	if (!instance_exists(obj_flagpole) || !instance_exists(obj_ground3)) exit
+	if (_cual < 0) _cual = 2 + bandera_pj()
+	meta_3dw_bandera(obj_ground3.x, obj_ground3.y, _cual, y - (obj_flagpole.y + 9), _som)
+}
+// (self = lo que hace sombra) true si la ha dibujado
+function meta_3dw_sombra() {
+	var _o = object_index
+	if (_o != obj_flagpole && _o != obj_SMB_flag && _o != obj_NSMBU_flag_mario && _o != obj_checkpoint && _o != obj_checkpoint_res) return false
+	if (!meta_3dw()) return false
+	if (_o == obj_flagpole)
+	{
+		if (instance_exists(obj_ground3)) meta_3dw_asta(obj_ground3.x, obj_ground3.y, (sprite_index == spr_NSMBU_flagpole_disabled) ? 1 : 0, true)
+	}
+	else if (_o == obj_SMB_flag) meta_3dw_ondea((global.bg_level == "castle") ? 1 : 0, true)
+	else if (_o == obj_NSMBU_flag_mario) meta_3dw_ondea(-1, true)
+	else if (_o == obj_checkpoint) checkpoint_3dw(true)
+	else draw_sprite_ext(spr_3dw_checkpoint, floor(current_time * 0.06) mod 38, x_draw + 3, y_draw + 17, s_scalex, s_scaley, rotacion, c_black, 0.4)
+	return true
+}
+// De qué personaje es la bandera (0 Mario, 1 Luigi, 2 Toad, 3 Toadette)
+function bandera_pj() {
+	var _p = pj_principal()
+	if (global.mj_activo)
+	{
+		var _j = jug_num()
+		if (_j >= 0 && _j < array_length(global.mj_jug)) _p = global.mj_jug[_j].pj
+	}
+	return (_p >= 0 && _p <= 3) ? _p : 0
+}
+function checkpoint_3dw(_som = false) {
+	var _f = floor(current_time * 0.06) mod 38
+	if (sprite_index == spr_NSMBU_checkpoint_mario) _f += 38 * (1 + bandera_pj())
+	else if (sprite_index == spr_NSMBU_checkpoint_move) _f = 190 + 40 * bandera_pj() + min(39, floor(image_index / image_number * 40))
+	if (_som) draw_sprite_ext(spr_3dw_checkpoint, _f, suave(x) + 3, y + 17, 1, 1, rotacion, c_black, 0.4)
+	else draw_sprite_ext(spr_3dw_checkpoint, _f, suave(x), y + 14, 1, 1, rotacion, meta_3dw_tono(), 1)
+}
+
+// Al abrir el panel de Apariencia: va subiendo aparte los dibujos de los demás estilos (tools/fix_calienta.py), para
+// que al elegir uno el juego (y el sonido) no se pare. Solo en la web; en los móviles justos de memoria, no.
+function apariencia_calienta() {
+	if (!IS_WEB || global.ligero > 0) exit
+	var _e = ["spr_SMB_", "spr_SMB3_", "spr_", "spr_NSMBU_", "s3dw_spr_NSMBU_", "snw_spr_NSMBU_"]
+	var _q = ["ground", "block", "qblock", "coin", "mario_big_idle"]
+	for (var i = 0; i < 6; i++)
+	{
+		for (var j = 0; j < 5; j++)
+		{
+			var _s = asset_get_index(_e[i] + _q[j])
+			if (_s >= 0 && sprite_exists(_s)) sprite_prefetch(_s)
+		}
+	}
+	var _c = ["spr_cards_SMB", "spr_cards_SMB3", "spr_cards_SMW", "spr_cards_NSMBU", "s3dw_spr_cards_NSMBU", "snw_spr_cards_NSMBU"]
+	for (var k = 0; k < 6; k++)
+	{
+		var _t = asset_get_index(_c[k])
+		if (_t >= 0) sprite_prefetch(_t)
+	}
 }

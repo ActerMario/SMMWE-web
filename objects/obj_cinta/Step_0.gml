@@ -16,4 +16,5 @@ else
     image_speed = 0
 if (instance_exists(obj_deadmario))
     image_speed = 0
+cinta_inc_seguir()
 cinta_llevar()

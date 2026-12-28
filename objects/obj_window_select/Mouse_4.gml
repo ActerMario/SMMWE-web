@@ -11,7 +11,7 @@ if (value == 4)
     exit
 }
 // En web: 16:9, 4:3, estirada y completa sin estirar (web_fit_window)
-if (disabled == 0 && (os_type != os_android) && active != 2)
+if (disabled == 0 && active != 2)
 {
     snd3dw_stop(snd_aceptar)
     snd3dw_play(snd_aceptar, 0, false)
@@ -26,7 +26,7 @@ if (disabled == 0 && (os_type != os_android) && active != 2)
         global.w_scale = (other.value + 1)
         if IS_WEB
             web_fit_window()
-        else
+        else if (os_type != os_android)   // (en la APK, apk_pantalla_paso)
         {
             filter = (other.value + 1)
             event_user(1)

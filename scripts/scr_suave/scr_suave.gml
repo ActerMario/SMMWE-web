@@ -163,7 +163,7 @@ function suave_resolucion() {
 	global.vdy = 0
 	global.vlx = 0
 	global.vly = 0
-	if (os_browser != browser_not_a_browser && obj_persistent.modo_android == 0 && !global.tv_ligero && _vw >= global.gw * 1.5)
+	if ((IS_WEB || os_type == os_windows) && obj_persistent.modo_android == 0 && !global.tv_ligero && _vw >= global.gw * 1.5)
 	{
 		var _n = ceil(_vw / 1920)
 		_w = round(_vw / _n)
@@ -175,11 +175,43 @@ function suave_resolucion() {
 	surface_resize(application_surface, _w, _h)
 }
 
+// APK: la opción de Pantalla de los ajustes, como web_fit_window en la web (1 16:9, 2 4:3, 3 estirada, 4 completa sin
+// estirar). El tamaño de la vista y los toques los arregla PickMe.java
+function apk_pantalla_paso() {
+	static _antes = ""
+	var _modo = clamp(global.w_scale, 1, 4), _dx = 0, _dy = 0, _pw = apkPantallaAncho(), _ph = apkPantallaAlto()
+	if (_modo == 2) _dy = 36
+	if (_modo == 4 && _pw > 0 && _ph > 0)
+	{
+		if (_pw / _ph > global.gw / global.gh) _dx = (global.gh * _pw / _ph - global.gw) / 2
+		else _dy = (global.gw * _ph / _pw - global.gh) / 2
+	}
+	var _es = string(_modo) + "," + string(_dx) + "," + string(_dy)
+	if (_es == _antes) exit
+	_antes = _es
+	global.vista_modo = _modo
+	global.pant_dx = _dx
+	global.pant_dy = _dy
+	pantalla_gui()
+	apkPantalla(_modo, _dx, _dy)
+}
+// Botones táctiles: cuánto se apartan hacia los bordes si se ve más de los 384x216, y ponerlos otra vez si cambia
+function vk_dx() { return floor(global.vdx) }
+function vk_dy() { return floor(global.vdy) }
+function vk_recolocar() {
+	if (modo_android != 1 || (vk_movimientos != 1 && vk_saltos != 1)) exit
+	if (vk_ancho == window_get_width() && vk_lados == vk_dx() * 1000 + vk_dy()) exit
+	var _mov = vk_movimientos, _sal = vk_saltos
+	if (_mov == 1) { event_user(4); event_user(2) }
+	if (_sal == 1) { event_user(5); event_user(3) }
+}
+
 // Lo mismo en 4:3 y en pantalla completa: la imagen mide los 384x216 más lo que se ve de más
 function vista_resolucion() {
 	var _n = ceil(window_get_width() / 1920)
 	var _k = window_get_width() / _n / (global.gw + 2 * global.pant_dx)
 	var _ky = window_get_height() / _n / (global.gh + 2 * global.pant_dy)
+	if (!IS_WEB && os_type == os_android) { _k = 2; _ky = 2 }   // en el móvil, 2x como siempre
 	if (_k <= 0 || _ky <= 0) exit
 	var _ex = 0, _ey = 0, _z = 1
 	if (vista_sala())
@@ -283,6 +315,46 @@ function camara_adelantar() {
 	x = cam_normal + cam_desv * 2 * (1 + global.camara_offset * 1.5) * cam_mezcla
 }
 
+// Como en la 3.6.0 V2: la cámara invertida solo cambia lo que se ve. Los objetos se despiertan, disparan y desaparecen
+// según la cámara normal, para que los niveles se comporten igual en los dos modos.
+// global.cam_dif: cuánto se separa la vista de donde estaría la cámara normal (0 con la cámara normal)
+function logica_x() { return vista_x() - global.cam_dif }
+function logica_der() { return vista_der() - global.cam_dif }
+function camara_dif() {
+	if (camara_quieta()) exit
+	if (editor != 0 || global.mj_activo || cam_mezcla == 0 || !instance_exists(follow) || instance_exists(obj_autoscroll) || fallow_mario == 1) { global.cam_dif = 0; exit }
+	var _w = camera_get_view_width(view_get_camera(0)) / 2, _a = _w + global.vlx, _b = max(_a, room_width - _w - global.vlx)
+	var _n = (cam_min > cam_max) ? (cam_min + cam_max) / 2 : clamp(clamp(cam_normal, _a, _b), cam_min, cam_max)
+	global.cam_dif = round(clamp(x, _a, _b)) - round(clamp(_n, _a, _b))
+}
+// Tras despertar lo cercano a la cámara normal: la decoración que se ve y, si la vista se separa mucho, lo que hay más
+// allá. Eso último sigue dormido (solo se dibuja): si se moviera, no llegaría igual que con la cámara normal.
+function camara_dormidos() {
+	global.cam_dorm = []
+	var _l = logica_x(), _v = vista_x(), _w = vista_w(), _a = _l - 128, _b = _l + _w + 128
+	var _x0 = max(_a, min(_l, _v) - 32), _x1 = min(_b, max(_l, _v) + _w + 32)
+	instance_activate_region(_x0, (vista_y() - 32), _x1 - _x0, ((vista_h() + 32) + 32), true)
+	if (abs(global.cam_dif) <= 112) exit
+	if (global.cam_dif > 0) { _x0 = _b; _x1 = _v + _w + 16 }
+	else { _x0 = _v - 16; _x1 = _a }
+	if (_x1 <= _x0) exit
+	instance_activate_region(_x0, -96, _x1 - _x0, room_height + 192, true)
+	with (obj_deactivation) camara_dormir(_a, _b)
+	with (obj_platform_parent) camara_dormir(_a, _b)
+}
+function camara_dormir(_a, _b) {
+	if (bbox_right >= _a && bbox_left <= _b) exit
+	if (visible && sprite_index >= 0) array_push(global.cam_dorm, [sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, image_blend, image_alpha])
+	instance_deactivate_object(id)
+}
+function camara_dormidos_dibujar() {
+	for (var _i = 0; _i < array_length(global.cam_dorm); _i++)
+	{
+		var _d = global.cam_dorm[_i]
+		draw_sprite_ext(_d[0], _d[1], _d[2], _d[3], _d[4], _d[5], _d[6], _d[7], _d[8])
+	}
+}
+
 // ---- La cámara se para contra las paredes ----
 // Pared: una columna de casillas de suelo o de bloques (los que se rompen, mientras sigan ahí) que tapa la pantalla de arriba abajo, sin ningún hueco a la
 // vista. La cámara se queda con media pared en el borde, sin enseñar lo que hay detrás.
@@ -355,7 +427,7 @@ function pared_buscar(_c, _dir, _f0, _f1, _n) {
 function camara_paredes() {
 	if (editor != 0 || global.mj_activo || !instance_exists(follow) || !variable_global_exists("cam_suelo") || instance_exists(obj_autoscroll) || fallow_mario == 1)
 	{
-		cam_corr = 0; cam_salto = 0; cam_ver = 0
+		cam_corr = 0; cam_salto = 0; cam_ver = 0; cam_min = -1000000; cam_max = 1000000
 		if (editor != 0) cam_par = 0
 		exit
 	}
@@ -365,6 +437,7 @@ function camara_paredes() {
 	var _c = floor(follow.x / 16), _n = ceil(_med / 8) + 2
 	var _pd = pared_buscar(_c + 1, 1, _f0, _f1, _n), _pi = pared_buscar(_c - 1, -1, _f0, _f1, _n)
 	var _max = (_pd >= 0) ? _pd * 16 + 8 - _med : 1000000, _min = (_pi >= 0) ? _pi * 16 + 8 + _med : -1000000
+	cam_min = _min; cam_max = _max
 	if (_min > _max) _ct = (_min + _max) / 2 - _des   // entre dos paredes más juntas que la pantalla: en medio
 	else _ct = clamp(_des, _min, _max) - _des
 	var _tele = (cam_par == 2 || abs(follow.x - cam_seg) > 48)   // una puerta o una tubería
@@ -421,6 +494,7 @@ function camara_suave_poner() {
 	var _m = instance_exists(obj_levelmanager) ? instance_find(obj_levelmanager, 0) : noone
 	if (_m == noone && global.vdx == 0 && global.vdy == 0) exit
 	var _c = view_get_camera(0), _t = camera_get_view_target(_c)
+	if (real(_t) < 0) _t = noone   // (en PC y Android, sin objetivo es -1, que además es "self": la cámara se iba a la esquina)
 	var _w = camera_get_view_width(_c), _h = camera_get_view_height(_c)
 	if (_w <= 0 || _h <= 0) exit
 	var _cx = camera_get_view_x(_c), _cy = camera_get_view_y(_c)
@@ -477,7 +551,7 @@ function camara_suave_poner() {
 	if (_mx0 > 0 || _my0 > 0)
 	{
 		camera_set_view_size(_c, _w + 2 * _mx0, _h + 2 * _my0)
-		web_vista(_mx0, _my0)
+		if (IS_WEB) web_vista(_mx0, _my0)
 		global.vista_puesta = true
 		global.vista_w0 = _w
 		global.vista_h0 = _h
@@ -492,7 +566,7 @@ function camara_suave_quitar() {
 	var _c = view_get_camera(0)
 	if (global.vista_puesta)
 	{
-		web_vista(0, 0)
+		if (IS_WEB) web_vista(0, 0)
 		global.vista_puesta = false
 		camera_set_view_size(_c, global.vista_w0, global.vista_h0)
 	}
@@ -510,12 +584,43 @@ function camara_suave_quitar() {
 	}
 	global.cam_hud = []
 }
+// Sombras: qué hace cada tipo de objeto, jugando (sombra_ju) y en el editor (sombra_ed). 0 = no hace sombra, 1 = normal,
+// 2 = se dibuja a su manera (ver obj_sombras), 3 = suelo. Se prepara una vez, al arrancar
+function sombra_tablas() {
+	global.sombra_ed = []
+	global.sombra_ju = []
+	for (var _o = 0; object_exists(_o); _o++)
+	{
+		var _e = (object_is_ancestor(_o, obj_parent_resource) || _o == obj_ground2 || _o == obj_mario_editor)
+		var _j = (_o != obj_levelmanager && _o != obj_editormanager)
+		// Ni las decoraciones, ni el cursor, ni los efectos de los sonidos (el de la N64 y demás se dibujan sobre la pantalla)
+		if (object_is_ancestor(_o, obj_decoracion_parent) || _o == obj_cursor || _o == obj_efecto_sonido || object_is_ancestor(_o, obj_efecto_sonido)
+			|| _o == obj_efecto_musica || object_is_ancestor(_o, obj_efecto_musica) || _o == obj_efecto_musica_bonus
+			|| _o == obj_effect_touch || _o == obj_effect_link)
+		{
+			_e = false
+			_j = false
+		}
+		var _t = 1
+		if (_o == obj_key_fallow || _o == obj_marioU || _o == obj_mario_editor || _o == obj_tuberia || _o == obj_tuberia_res || _o == obj_serpiente) _t = 2
+		if (_o == obj_modelbgo || _o == obj_modelsolid || _o == obj_modelbgo_dec || _o == obj_ground || _o == obj_ground2 || _o == obj_ground3) _t = 3
+		global.sombra_ed[_o] = _e ? _t : 0
+		global.sombra_ju[_o] = _j ? _t : 0
+	}
+}
 
 /// Sombra de los objetos que se dibujan por piezas (se llama dentro de cada uno, desde obj_sombras). Devuelve si ya la ha hecho
 function sombra_piezas() {
 	var _o = object_index, _i, _k, _s, _n
+	if (yo_sombra()) return true
+	if (meta_3dw_sombra()) return true
 	if (_o == obj_cinta || _o == obj_cinta_switch)
 	{
+		if (inc != 0)
+		{
+			cinta_inc_pinta(cinta_inc_spr(0), inc, size_x, x + 3, y + 3, floor(image_index), c_black, 0.4 * image_alpha)
+			return true
+		}
 		for (_i = 0; _i < size_x; _i++)
 		{
 			_s = sprite2
@@ -559,6 +664,11 @@ function sombra_piezas() {
 		return true
 	}
 	// En el editor
+	if ((_o == obj_cinta_res || _o == obj_cinta_on_res) && size_y > 3)
+	{
+		cinta_inc_pinta(cinta_inc_spr(0), cinta_inc(size_y), size_x, x_draw + 3, y_draw + 3, 0, c_black, 0.4 * image_alpha)
+		return true
+	}
 	if (_o == obj_cinta_res)
 	{
 		_k = (direct_t == 1) ? 0 : 3
@@ -581,6 +691,63 @@ function sombra_piezas() {
 	if (_o == obj_bullebill_base_res || _o == obj_bullebill_base_red_res)
 	{
 		for (_i = 0; _i < size_y; _i++) sombra_pieza(sprite_index, min(_i, 2), x_draw, y_draw + _i * 16)
+		return true
+	}
+	if (_o == obj_koopaling)
+	{
+		if (est != -1) kp_pintar(3, 3, c_black, 0.4 * image_alpha)
+		return true
+	}
+	if (_o == obj_koop_bala)
+	{
+		kb_pintar(3, 3, c_black, 0.4 * image_alpha)
+		return true
+	}
+	if (object_is_ancestor(_o, obj_koop_res))
+	{
+		kp_res_pinta(x_draw + 3, y_draw + 3, c_black, 0.4 * image_alpha)
+		return true
+	}
+	if (_o == obj_spiketop || _o == obj_pezhueso)
+	{
+		draw_sprite_ext(sprite_index, image_index, x + 3, y + 8 * esc + 3, direct * esc, esc, ang, c_black, 0.4 * image_alpha)
+		return true
+	}
+	if (_o == obj_spiketop_res || _o == obj_pezhueso_res)
+	{
+		e2_res_pinta(_o == obj_pezhueso_res, x_draw + 3, y_draw + 3, c_black, 0.4 * image_alpha)
+		return true
+	}
+	if (_o == obj_balancin_res)
+	{
+		sombra_pieza(balancin_sprite(), clamp(elem, 3, 15) - 3, x_draw + elem * 8, y_draw + 8)
+		return true
+	}
+	if (_o == obj_balancin)   // la tabla girada (su sprite es solo el rectángulo para chocar) y lo que el eje asoma por debajo
+	{
+		draw_sprite_ext(balancin_sprite(), clamp(ancho div 16, 3, 15) - 3, x + 3, y + 3, 1, 1, ang, c_black, 0.4 * image_alpha)
+		var _r = [5, 4, 3, 2]   // media anchura del eje en cada fila bajo el centro
+		if (global.apariencia == 1) { if (en_riel) _r = [7, 7, 6, 6, 5, 3]; else _r = [5, 5, 4, 3] }
+		else if (global.apariencia == 2) { if (en_riel) _r = [8, 8, 8, 8, 8, 7]; else _r = [6, 6, 5, 5, 4, 2] }
+		else if (global.apariencia == 3) _r = [6, 6, 5, 4, 3]
+		else if (en_riel) _r = [5, 5, 5, 4, 3]
+		var _c = dcos(ang), _n = dsin(ang), _w = 0, _v = 0
+		for (_i = (global.apariencia == 3) ? 0 : 1; _i < array_length(_r); _i++)
+		{
+			_w = _r[_i]
+			_v = _i + 1
+			draw_sprite_ext(spr_carro_punto, 0, x + 3 - _w * _c + _v * _n, y + 3 + _w * _n + _v * _c, _w * 2, 1, ang, c_black, 0.4 * image_alpha)
+		}
+		return true
+	}
+	if (_o == obj_serpiente_res)
+	{
+		for (_i = 0; _i < elem mod 100; _i++) sombra_pieza(serp_sprite(), 0, x_draw + _i * 16, y_draw)
+		return true
+	}
+	if (_o == obj_serpiente)
+	{
+		if (estado != 3) for (_i = 0; _i <= largo; _i++) sombra_pieza(serp_sprite(), 0, pz[_i][0], pz[_i][1] + cae[_i])
 		return true
 	}
 	if (_o == obj_pokey_res)

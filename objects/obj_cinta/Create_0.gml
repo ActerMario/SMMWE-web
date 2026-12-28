@@ -55,6 +55,8 @@ else
 }
 size_x = 4
 velocidad = 0
+inc = 0      // inclinada (ver scr_artilugios)
+inc_pz = []
 image_speed = 0
 direct_t = 0
 stop = 0

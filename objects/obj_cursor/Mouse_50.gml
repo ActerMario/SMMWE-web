@@ -1,4 +1,5 @@
 if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
+if (serp_clic(false)) exit   // tirador del camino de un bloque serpiente
 // Raíles: se pintan arrastrando (scr_rieles)
 if (global.select_resource == obj_rails_res)
 {

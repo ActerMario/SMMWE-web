@@ -5,7 +5,7 @@ if (instance_exists(obj_creator_jugar_editar) && obj_creator_jugar_editar.alarm[
     exit
 }
     var sx = obj_persistent.s
-back = background_create_from_surface(application_surface, 0, 0, (global.gw * sx), (global.gh * sx), false, false)
+back = background_create_from_surface(application_surface, 0, 0, (global.gw * 2), (global.gh * 2), false, false)
 if instance_exists(obj_lighting)
 {
     with (obj_lighting)

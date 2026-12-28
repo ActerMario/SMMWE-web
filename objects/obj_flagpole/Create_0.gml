@@ -68,6 +68,7 @@ with (mysolid)
     {
         sprite_index = spr_NSMBU_flag_base
         image_index = 0
+        if (meta_3dw()) image_alpha = 0   // (en 3D World la base va con el asta)
     }
     else
     {

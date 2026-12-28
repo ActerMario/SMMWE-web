@@ -1,4 +1,16 @@
 var vall;
+// Multijugador: llevaba a otro jugador en la boca
+if (mouthholder == obj_mario)
+{
+    snd3dw_play(snd_yoshi_spit, 0, false)
+    mj_yoshi_suelta(1)
+    locked = (obj_mario.vspeed == 0) ? 2 : 1
+    mouthsprite = noone
+    licking = 1
+    alarm[2] = 5
+    anim = 0
+    exit
+}
 snd3dw_play(snd_yoshi_spit, 0, false)
 if (obj_mario.isduck == 1)
 {
@@ -169,7 +181,7 @@ else
                 }
                 else if (object_index == obj_bones_yoshi || object_index == obj_bones_yoshi_one)
                     hspeed = (0.5 * sign(obj_mario.direct))
-                else if (sprite_index == spr_shell || sprite_index == spr_shell_red || sprite_index == spr_shell_buzzy_empty || sprite_index == spr_shell_spiny_empty)
+                else if (sprite_index == spr_NSMBU_shell || sprite_index == spr_NSMBU_shell_red || sprite_index == spr_NSMBU_shell_buzzy || sprite_index == spr_shell || sprite_index == spr_shell_red || sprite_index == spr_shell_buzzy_empty || sprite_index == spr_shell_spiny_empty)
                 {
                     prevhspeed = ((2.8 + abs(obj_mario.hspeed)) * sign(obj_mario.direct))
                     hspeed = ((2.8 + abs(obj_mario.hspeed)) * sign(obj_mario.direct))

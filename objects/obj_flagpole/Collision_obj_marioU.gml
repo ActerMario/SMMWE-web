@@ -1,6 +1,12 @@
+ // (con Yoshi: se baja para agarrarse al asta, como en NSMBU)
 var ytemp;
 if ((global.condiciones == 0) || ((global.condiciones == 1) && ((global.condiciones_clear == 1) && (check == 1))))
 {
+    if (global.yoshi == 1 && instance_exists(obj_yoshi2))
+    {
+        with (obj_yoshi2) event_user(1)
+        global.yoshi = 0
+    }
     if ((other.x > x) && (other.hspeed < 0))
     {
         if ((other.y > (y - 2)) || place_meeting((x - 4), (y + 16), obj_solid))

@@ -1,3 +1,5 @@
+if (global.hd && ready == 1) intro5_empieza()   // (scr_anim_hover)
+if (ready == 3) intro5_paso()
 if (ready == 1)
 {
     if (y >= camera_get_view_y(view_get_camera(0)))

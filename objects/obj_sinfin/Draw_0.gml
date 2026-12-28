@@ -56,7 +56,7 @@ if (pantalla == "menu")
     // Ondas de abajo y botones
     for (var fx = -8 * ceil(global.vdx / 8); fx < 384 + global.vdx; fx += 8)
         draw_sprite_ext(spr_DSM_footer, d, cx + fx, cy + 187 + _b, 0.5, 0.5, 0, c_white, 1)
-    draw_sprite(spr_back_button_white, 0, cx + 4 - _l, cy + 190 + _b)
+    draw_sprite(global.hd ? spr_nm_volver : spr_back_button_white, 0, cx + 4 - _l, cy + 190 + _b)
     draw_set_halign(fa_center); draw_set_valign(fa_middle)
     var _bot = hay_partida(d) ? ["continuar", "nueva"] : ["nueva"]
     for (var b = 0; b < array_length(_bot); b++)

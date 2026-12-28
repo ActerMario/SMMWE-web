@@ -16,7 +16,7 @@ else if (global.apariencia == 1)
     if ready
         draw_sprite_ext(sprite_index, -1, x, (suave_y(y) - 15), direct, 1, 0, c_white, 1)
 }
-else if (global.apariencia == 2)
+else if (global.apariencia >= 2)
 {
     draw_sprite_ext(sprite_index, -1, suave(x), (suave_y(y) + 1), 1, 1, 0, c_white, 1)
     if (wings == 1)

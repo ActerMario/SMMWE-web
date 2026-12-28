@@ -9,6 +9,7 @@ if (!instance_exists(obj_relleno))
 }
 if (editor == 0)
 {
+    camara_dormidos_dibujar()   // (scr_suave)
     if (global.apariencia == 3)
         event_user(10)
     else

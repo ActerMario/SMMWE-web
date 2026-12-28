@@ -1,4 +1,4 @@
-if (global.apariencia != 2)
+if (global.apariencia < 2)
 {
     instance_destroy()
     exit
@@ -12,8 +12,9 @@ mouthsprite = noone
 direct = 1
 swimming = 0
 modo_lava = 0
+quieto_t = 0   // fotogramas que lleva posado
 wings = 0
-if (global.apariencia != 3)
+if (global.apariencia >= 2)
 {
     alarm[0] = 60
     alarm[1] = 76

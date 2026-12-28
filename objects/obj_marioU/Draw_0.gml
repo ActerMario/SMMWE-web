@@ -13,8 +13,11 @@ if (instance_exists(obj_invincibility) && global.effect_star == 1)
 	//Make Mario flash
     shader_set(sha_blendreplace)
     if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
-        draw_sprite_ext(jug_spr(sprite_index), jug_img(sprite_index, jug_spr(sprite_index), image_index), (suave(x) + shake), (suave_y(y) + 1), 1, 1, 0, blend_star, obj_invincibility.flashAlpha)
-    else
+    {
+        if (!a3_dibuja(sprite_index, image_index, (suave(x) + shake), (suave_y(y) + 1), 1, 1, 0, blend_star, obj_invincibility.flashAlpha, jug_num()))
+            draw_sprite_ext(jug_spr(sprite_index), jug_img(sprite_index, jug_spr(sprite_index), image_index), (suave(x) + shake), (suave_y(y) + 1), 1, 1, 0, blend_star, obj_invincibility.flashAlpha)
+    }
+    else if (!a3_dibuja(mario_spr(), mario_img(), (suave(x) + shake), (suave_y(y) + 1), direct, 1, 0, blend_star, obj_invincibility.flashAlpha, jug_num()))
         draw_sprite_ext(jug_spr(mario_spr()), jug_img(mario_spr(), jug_spr(mario_spr()), mario_img()), (suave(x) + shake), (suave_y(y) + 1), direct, 1, 0, blend_star, obj_invincibility.flashAlpha)
 	//Reset flashing
     shader_reset()

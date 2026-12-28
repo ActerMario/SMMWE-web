@@ -1,3 +1,4 @@
+if (panel5_antes()) exit   // (scr_anim_hover)
 var posx;
 if global.idioma = 1
 posx = 8

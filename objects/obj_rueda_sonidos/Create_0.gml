@@ -3,7 +3,7 @@
 image_speed = 0
 pag = global.rueda_sonidos_sec
 t = 0
-esc = 0.6
+esc = global.hd ? 0.08 : 0.6
 rt = 1        // animación al cambiar de página (scr_rueda)
 rde = pag
 rdir = 1
@@ -133,10 +133,11 @@ clic = function(_k)
 }
 cambiar = function(_n, _flecha)
 {
+	if (rt < 1) exit   // hasta que no acaba de girar, no se le puede dar otra vez
 	var _antes = sec
 	rde = pag
 	rdir = (_flecha != 0) ? _flecha : ((_n > pag) ? 1 : -1)
-	rt = 0
+	rt = global.hd ? 0 : 0.999   // sin HD cambia de golpe, sin animación
 	pag = (_n + 8) mod 8
 	sec = pag_sec[pag]
 	global.rueda_sonidos_sec = pag
@@ -154,14 +155,15 @@ cambiar = function(_n, _flecha)
 }
 cerrar = function()
 {
+	rueda5_cierra(true)   // (scr_anim_hover)
 	cerrando = 15   // los clics no llegan al nivel hasta que se quita del todo
 	with (obj_cursor)
 	{
-		if (cont_panel_right == 3)
+		if (cont_panel_right == 3 || cont_panel_right == 1)
 			cont_panel_right = 2
-		if (cont_panel_left == 3)
+		if (cont_panel_left == 3 || cont_panel_left == 1)
 			cont_panel_left = 2
-		if (cont_panel_top == 3)
+		if (cont_panel_top == 3 || cont_panel_top == 1)
 			cont_panel_top = 2
 		cont_panel_creator = 2
 	}

@@ -133,6 +133,7 @@ if (disablecontrols == 0)
         }
         else
             vspeed = 0
+        trepa_3dw()   // 3D World: las velocidades de SMM2 en los árboles
         if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
         {
             if (isswim == 1)

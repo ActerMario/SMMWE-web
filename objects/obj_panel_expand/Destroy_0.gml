@@ -1,3 +1,4 @@
+rueda5_cierra(false)   // (scr_anim_hover)
 with (obj_button_close)
     instance_destroy()
 with (obj_next_before)

@@ -43,6 +43,17 @@ else
 }
 // Cuesta abajo según la rampa bajo el centro de los pies (scr_auto_tile_slope)
 var _cuesta = rampa_cuesta()
+if (type == 0 && global.apariencia == 3)
+{
+    // El de SMM2: la primera mitad de los dibujos, en llano; la segunda, inclinado cuesta abajo
+    if (_cuesta != 0) direct = _cuesta
+    else if (hspeed != 0) direct = sign(hspeed)
+    var _mit = sprite_get_number(sprite_index) div 2
+    image_speed = 0
+    if (string_pos("_desliza", sprite_get_name(sprite_index)) == 0) image_index = 0
+    else image_index = ((_cuesta != 0) ? _mit : 0) + (current_time div 60) mod max(1, _mit)
+    obj_mario.direct = direct
+}
 hspeed += 0.1 * _cuesta
 if (hspeed > 3)
     hspeed = 3

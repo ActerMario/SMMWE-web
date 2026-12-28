@@ -22,6 +22,7 @@ saliendo = false           // ha superado el sexto: sale por la derecha y el cam
 listo = false              // Mario ha llegado: sale el bocadillo "Jugar"
 X_SALIDA = 46              // esquina del camino bajo el castillo
 mensaje = ""
+danados = 0                // niveles dañados seguidos que se han cambiado por otro
 record = 0
 nodos_x = [110, 156, 202, 248, 294, 340]   // medidos sobre las capturas de 3.5.1
 camino_y = 155.3
@@ -39,6 +40,7 @@ txt = {
     salir: tr("Salir", "Exit", "Sair", "Esci", "退出"),
     record: "Record",
     fin: tr("Fin del desafío. Niveles superados: ", "Challenge over. Courses cleared: ", "Fim do desafio. Níveis superados: ", "Fine della sfida. Livelli superati: ", "挑战结束。通过关卡数："),
+    danado: tr("Ese nivel está dañado: toca otro", "That level is damaged: here is another", "Esse nível está danificado: vai outro", "Quel livello è danneggiato: eccone un altro", "该关卡已损坏，换一个"),
     nuevo_record: tr("¡Nuevo récord!", "New record!", "Novo recorde!", "Nuovo record!", "新纪录！")
 }
 
@@ -264,8 +266,8 @@ if (pantalla == "mapa")
 anim_hover = 0
 esquinas = function(_x, _y, _w, _h) {
     anim_hover += 0.3
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
 }

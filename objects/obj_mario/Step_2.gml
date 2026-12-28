@@ -4,8 +4,11 @@ if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
 // En NSMBU juega obj_marioU; mientras carga el nivel, este no tiene dibujos de ese estilo y en Android se cerraba
 if (global.apariencia == 3 && object_index == obj_mario) exit
 // Rampas del suelo: pegarse a la diagonal (ver scr_auto_tile_slope)
-if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
-    rampa_pegar()
+if (global.pp == 0 && state != 3 && inclown == 0)
+{
+    // Al caer sobre una rampa también se aterriza (si no, no se podía volver a saltar hasta pisar llano)
+    if (((isswim == 0) ? rampa_pegar() : rampa_pegar_agua()) && (jumpnow != 0 || state == 2)) event_user(15)
+}
 else
     en_rampa = 0
 /// @description Handles Mario's sprites

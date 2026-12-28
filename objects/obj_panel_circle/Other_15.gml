@@ -56,10 +56,9 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 181), (camera_get
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 145), (camera_get_view_y(view_get_camera(0)) + 142), obj_card_circle))
 {
-    obj = obj_ground
+    obj = obj_pezhueso_res
     image_index = 58
     mask_index = spr_circle_mask_6
-    disabled = 1
     value = 5
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 131), (camera_get_view_y(view_get_camera(0)) + 108), obj_card_circle))

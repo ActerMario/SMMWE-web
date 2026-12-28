@@ -1,24 +1,25 @@
-if (instance_exists(obj_mario) && instance_exists(obj_yoshi2))
+if (instance_exists(obj_mario) && instance_exists(yo))
 {
-    if (obj_yoshi2.sprite_index == spr_yoshi_lick)
+    if (yo.sprite_index == spr_yoshi_lick)
     {
-        tongue1x = ((obj_yoshi2.x - 3) + (19 * obj_yoshi2.direct))
-        tongue2x = ((t2 * obj_yoshi2.direct) + tongue1x)
-        tongue3x = ((t3 * obj_yoshi2.direct) + tongue1x)
-        tongue4x = ((t4 * obj_yoshi2.direct) + tongue1x)
+        tongue1x = ((yo.x - 3) + (19 * yo.direct))
+        tongue2x = ((t2 * yo.direct) + tongue1x)
+        tongue3x = ((t3 * yo.direct) + tongue1x)
+        tongue4x = ((t4 * yo.direct) + tongue1x)
     }
     else
     {
-        tongue1x = ((obj_yoshi2.x - 3) + (13 * obj_yoshi2.direct))
-        tongue2x = ((t2 * obj_yoshi2.direct) + tongue1x)
-        tongue3x = ((t3 * obj_yoshi2.direct) + tongue1x)
-        tongue4x = ((t4 * obj_yoshi2.direct) + tongue1x)
+        tongue1x = ((yo.x - 3) + (13 * yo.direct))
+        tongue2x = ((t2 * yo.direct) + tongue1x)
+        tongue3x = ((t3 * yo.direct) + tongue1x)
+        tongue4x = ((t4 * yo.direct) + tongue1x)
     }
-    x = round(((t5 * obj_yoshi2.direct) + tongue1x))
-    if (obj_yoshi2.locked == 2)
-        y = (obj_yoshi2.y + 4)
+    x = round(((t5 * yo.direct) + tongue1x))
+    if (yo.locked == 2)
+        y = (yo.y + 4)
     else
-        y = (obj_yoshi2.y - 7)
+        y = (yo.y - 7)
+    mj_lengua_paso()
     if (ready == 0)
     {
         if (t2 != 8)
@@ -47,22 +48,23 @@ if (instance_exists(obj_mario) && instance_exists(obj_yoshi2))
             t5 -= 4
         else
         {
-            obj_yoshi2.alarm[1] = 5
+            yo.alarm[1] = 5
+            mj_lengua_vuelve()   // multijugador: trae a otro jugador
             if hunger
             {
                 if (powerup != noone)
                 {
                     snd3dw_play(snd_yoshi_eat, 0, false)
-                    obj_yoshi2.powerup = powerup
+                    yo.powerup = powerup
                     powerup = noone
                 }
                 else if (berry != noone)
                 {
                     snd3dw_play(snd_yoshi_eat, 0, false)
-                    obj_yoshi2.berry = berry
+                    yo.berry = berry
                     berry = noone
                 }
-                else if (obj_yoshi2.mouthholder == noone)
+                else if (yo.mouthholder == noone)
                 {
                     snd3dw_play(snd_yoshi_eat, 0, false)
                     snd3dw_play(snd_coin, 0, false)
@@ -75,7 +77,7 @@ if (instance_exists(obj_mario) && instance_exists(obj_yoshi2))
 }
 else
 {
-    with (obj_yoshi2)
+    with (yo)
     {
         licking = 0
         locked = 0

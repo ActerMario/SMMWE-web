@@ -31,16 +31,16 @@ def pon(o,T,k,si,junto,der):
 def pieza(T,m):
     u,r,d,l,ul,ur,dl,dr=[m>>i&1 for i in range(8)]
     o=np.zeros((16,16,4),np.uint8)
+    # cada pieza oficial va entera: solo se parte por la mitad si le falta suelo por los dos lados opuestos
+    F='' if l and r else 'r' if l else 'l' if r else None;V='' if u and d else 'd' if u else 'u' if d else None
     for iy in(0,1):
         for ix in(0,1):
-            v=d if iy else u;h=r if ix else l;ys=slice(iy*8,iy*8+8);xs=slice(ix*8,ix*8+8)
-            vn='d' if iy else 'u';hn='r' if ix else 'l'
-            k=('c' if v and h else ('up' if not iy else 'd') if h else hn if v else vn+hn)
-            o[ys,xs]=T[k][ys,xs]
-    # la hierba cuelga más de media casilla: la pieza de arriba va entera (o hasta donde empieza el borde de abajo)
-    if not u:
+            vn=('d' if iy else 'u') if V is None else V;hn=('r' if ix else 'l') if F is None else F;ys=slice(iy*8,iy*8+8);xs=slice(ix*8,ix*8+8)
+            o[ys,xs]=T[('up' if vn=='u' and not hn else vn+hn) or 'c'][ys,xs]
+    # una sola fila: la hierba cuelga más de media casilla
+    if V is None:
         for ix in(0,1):
-            h=r if ix else l;xs=slice(ix*8,ix*8+8);b=16 if d else 12;o[:b,xs]=T['up' if h else 'ur' if ix else 'ul'][:b,xs]
+            hn=('r' if ix else 'l') if F is None else F;xs=slice(ix*8,ix*8+8);o[:12,xs]=T['u'+hn if hn else 'up'][:12,xs]
     # rincones: solo la hierba (lo que cambia respecto al interior), entera y con su borde redondo
     a=u and r and not ur;b=u and l and not ul;pon(o,T,'iur',a,b,True);pon(o,T,'iul',b,a,False)
     a=d and r and not dr;b=d and l and not dl;pon(o,T,'idr',a,b,True);pon(o,T,'idl',b,a,False)

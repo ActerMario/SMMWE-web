@@ -7,6 +7,11 @@ if (date == 1)
     draw_text(34 - global.vdx, 13 - global.vdy, string_hash_to_newline((day)))
     draw_set_alpha(1)
 }
+if (ready >= 3)
+{
+    intro5_dibuja()   // HD, como en la 5.0.0 (scr_anim_hover)
+    exit
+}
 draw_sprite(spr_letters_super, 0, (x + 96), (y + 36))
 // En diciembre, gorro de Papá Noel sobre la "S" de SUPER
 if (current_month == 12)

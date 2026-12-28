@@ -7,7 +7,7 @@ else
 if (moment == 0)
 {
 // la canción del nivel sigue por el mismo segundo que la del editor
-var seg_musica = musica_segundo(music_editor)
+var seg_musica = musica_segundo(music_editor), seg_t0 = get_timer()
 no_instances_above_camera = true;
 if instance_exists(obj_parent_resource){
 with (obj_parent_resource) {
@@ -125,7 +125,6 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
             with (obj_toast)
                 instance_destroy()
         }
-        snd3dw_play(snd_play_start_create, 0, false)
         if (global.apariencia == 3)
             snd3dw_play(snd_letsgo, 0, false)
 		
@@ -183,7 +182,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
                     mchange = 4
                 break
             default:
-                musica_desde(obj_levelmanager.levelmusic, seg_musica)
+                musica_cambia(music_editor, obj_levelmanager.levelmusic, seg_musica, seg_t0)
         }
 
         var mario_c = instance_create((obj_mario_editor.x + 8), (obj_mario_editor.y - 16), obj_mario_temp)
@@ -216,7 +215,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
 else
 {
     // y al volver a editar, igual
-    var seg_vuelta = musica_segundo(obj_levelmanager.levelmusic)
+    var seg_vuelta = musica_segundo(obj_levelmanager.levelmusic), seg_t0 = get_timer(), mus_nivel = obj_levelmanager.levelmusic
     obj_levelmanager.editor = 1
     global.n64_music = 0
     global.smm2_mus = 0
@@ -248,7 +247,6 @@ else
         event_user(4)
     alarm[5] = 10
     scr_reset_variables()
-    snd3dw_play(snd_play_start_create, 0, false)
     with (obj_persistent)
         alarm[6] = -1
     with (obj_goalcard)
@@ -266,7 +264,7 @@ else
         snd3dw_stop(obj_levelmanager.sound_effect)
         obj_levelmanager.sound_effect = 0
     }
-    musica_desde(music_editor, seg_vuelta)
+    musica_cambia(mus_nivel, music_editor, seg_vuelta, seg_t0)
     global.powerup = 0
     with (obj_levelmanager)
     {

@@ -1,3 +1,4 @@
+if (yo_sin_jinete()) exit   // multijugador: su jugador ha muerto o está en una tubería
 if mj_kp(global.saltar) and !mj_kr(global.saltar)
 	jump = 1
 else if mj_kr(global.saltar)
@@ -134,6 +135,7 @@ else
 #region Animations
 if instance_exists(obj_mario)
 {
+    if (obj_mario.state == 1) yo_paso += (0.12 + (abs(obj_mario.hspeed) * 0.14))
     if licking
     {
         if (obj_mario.vspeed == 0)

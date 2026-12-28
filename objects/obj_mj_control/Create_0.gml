@@ -1,5 +1,6 @@
 // Controla una partida de multijugador local (ver scr_multijugador)
 persistent = true
+chat_txt = undefined            // lo que se escribe en el chat (PC y Android; en la web es un cuadro de la página)
 resp_t = array_create(4, 0)     // cuándo reaparece cada jugador muerto (0 = no está esperando)
 muerto_en = array_create(4, undefined)  // dónde murió cada jugador que espera para reaparecer
 reponer = []

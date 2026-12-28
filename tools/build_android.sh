@@ -1,10 +1,10 @@
 #!/bin/bash
-# Compila los dos APK nativos de Android (GameMaker, VM) para subirlos al release de GitHub:
-#   SMMWE-Web-<versión>-estirado.apk  (imagen estirada a toda la pantalla, paquete com.heiring.smmweweb)
-#   SMMWE-Web-<versión>-bordes.apk    (16:9 con bandas negras, paquete com.heiring.smmwewebbordes)
-# Las apps instaladas buscan al arrancar el último release de ActerMario/SMMWE-web y, si es más nuevo,
-# descargan el .apk cuyo nombre contiene "estirado" o "bordes" (el de su variante). Por eso hay que
-# subir los dos .apk a cada release, con esas palabras en el nombre.
+# Compila los APK nativos de Android (GameMaker, VM) para subirlos al release de GitHub:
+#   SMMWE-Web-<versión>-bordes-64bits.apk  (casi todos los móviles; también emuladores y Chromebook)
+#   SMMWE-Web-<versión>-32bits.apk         (móviles antiguos)
+# Desde la 4.0.0 solo hay una app (paquete com.heiring.smmwewebbordes): 16:9, 4:3, estirada o completa se elige en
+# Ajustes. Las apps instaladas buscan el último release y descargan el .apk de su móvil: la 4.0.0 y siguientes, el que
+# lleva "64bits" o "32bits"; la 1.7.1 con bordes, el que lleva "bordes" (por eso solo uno tiene esa palabra).
 #
 # Uso: bash tools/build_android.sh [carpeta_salida]     (desde la carpeta del proyecto)
 # Variables opcionales:
@@ -62,14 +62,10 @@ EOF
 }
 
 FALLOS=0
-for VARIANTE in ${APK_VARIANTES:-estirado bordes}; do
+for VARIANTE in bordes; do
     restaurar
     poner version "\"$VER\""
-    if [ $VARIANTE = estirado ]; then
-        PROD=smmweweb; NOMBRE="SMMWE Web"; poner scale 1
-    else
-        PROD=smmwewebbordes; NOMBRE="SMMWE Web (bordes)"; poner scale 0
-    fi
+    PROD=smmwewebbordes; NOMBRE="SMMWE Web"; poner scale 1   # (toda la vista; las franjas las pone PickMe.java)
     poner package_product "\"$PROD\""
     poner display_name "\"$NOMBRE\""
     # El banner de Android TV es el del proyecto (con ${base_options_dir} sale el logo de GameMaker)
@@ -100,18 +96,33 @@ t = re.sub(r'storePassword "[^"\n]*"', lambda m: 'storePassword "%s"' % sp, t)
 t = re.sub(r'keyPassword "[^"\n]*"', lambda m: 'keyPassword "%s"' % kp, t)
 open(p, 'w', encoding='utf-8').write(t)
 EOF
+    # Gráficos HD (4.0.0): APK_HD = carpeta de la capa HD. Cambia las texturas dentro de game.droid
+    if [ -n "${APK_HD:-}" ]; then
+        DROID="$D/$PAQ/src/main/assets/game.droid"
+        [ -f "$DROID" ] || { echo "No encuentro $DROID"; FALLOS=1; continue; }
+        (cd "$APK_HD" && python nativo/hd_droid.py "$DROID" "$TMP/game-hd.droid" spr vn fo pi nw dv ci of rs s3 gl ui) || { echo "Falló la capa HD"; FALLOS=1; continue; }
+        mv "$TMP/hdsd.dat" "$TMP/hdsd-ok.dat"
+        # la de 32 bits va sin HD (solo las letras): los datos se cargan enteros en memoria y esos móviles tienen poca
+        (cd "$APK_HD" && python nativo/hd_droid.py "$DROID" "$TMP/game-ligera.droid") || { echo "Fallaron las letras"; FALLOS=1; continue; }
+        cp "$TMP/game-hd.droid" "$DROID"
+        # y lo que hace falta para poder quitarlo desde los ajustes
+        cp "$TMP/hdsd-ok.dat" "$D/$PAQ/src/main/assets/hdsd.dat"
+        mkdir -p "$D/$PAQ/src/main/jniLibs" "$D/$PAQ/src/main/java/com/actermario"
+        cp -r "$PROY/tools/red_nativa/jni/"* "$D/$PAQ/src/main/jniLibs/"
+        cp "$PROY/tools/red_nativa/CambiaHD.java" "$D/$PAQ/src/main/java/com/actermario/"
+    fi
     # Multijugador en red: la versión web (compilada antes con tools/build.sh) va dentro de la APK, en
     # assets/web, y la abre WebRed.java. Sin los .mp3 (Chromium usa los .ogg) ni los archivos que ya
     # están iguales en assets/ (WebRed los busca allí)
-    WEB="${APK_WEB:-$PROY/build/html5}"
-    [ -f "$WEB/index.html" ] || { echo "Falta la versión web en $WEB (bash tools/build.sh)"; FALLOS=1; continue; }
+    WEB="${APK_WEB:-}"   # (vacío = sin web dentro: el multijugador en red ya es nativo)
+    [ -z "$WEB" ] || [ -f "$WEB/index.html" ] || { echo "Falta la versión web en $WEB (bash tools/build.sh)"; FALLOS=1; continue; }
     PROY="$(cygpath -m "$PROY")" python -I - "$WEB" "$D/$PAQ/src/main/assets" <<'EOF2'
 import os, shutil, sys, subprocess, re
 web, assets = sys.argv[1:]
 dest = os.path.join(assets, "web")
 shutil.rmtree(dest, ignore_errors=True)
 n = tam = 0
-for raiz, _, archivos in os.walk(web):
+for raiz, _, archivos in (os.walk(web) if web else ()):
     for a in archivos:
         if a.endswith(".mp3"): continue
         org = os.path.join(raiz, a)
@@ -154,7 +165,7 @@ if "BannerNavidad" not in t:
                   '</activity-alias>\n') % (nombre, act_main, activo, banner)
     t = t.replace("</application>", alias + "</application>")
     open(man, "w", encoding="utf-8").write(t)
-if "WebRed" not in t:
+if web and "WebRed" not in t:
     act = ('<activity android:name=".WebRed" android:exported="false" android:hardwareAccelerated="true"'
            ' android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"'
            ' android:configChanges="orientation|keyboardHidden|keyboard|screenSize|screenLayout|smallestScreenSize|uiMode|navigation" />\n')
@@ -166,8 +177,9 @@ EOF2
     (cd "$D" && cmd //c "gradle\\gradlew.bat :$PAQ:assembleRelease") >> "$LOG" 2>&1
     APK="$D/$PAQ/build/outputs/apk/release/$PAQ-release.apk"
     if [ -f "$APK" ]; then
-        cp "$APK" "$SALIDA/SMMWE-Web-$VER-$VARIANTE.apk"
-        ls -la "$SALIDA/SMMWE-Web-$VER-$VARIANTE.apk"
+        BT=$(ls -d "$(cygpath -u "$SDK")"/build-tools/* | sort -V | tail -1)
+        KS_PASS="$KS_PASS" python -I "$PROY/tools/partir_apk.py" "$APK" "$(cygpath -m "$BT")" "$KS" "$KEY_ALIAS" \
+            "$SALIDA/SMMWE-Web-$VER-bordes-64bits.apk" "$SALIDA/SMMWE-Web-$VER-32bits.apk" ${APK_HD:+"$TMP/game-ligera.droid"} || FALLOS=1
     else
         grep -A4 "What went wrong" "$LOG" | head; FALLOS=1
     fi

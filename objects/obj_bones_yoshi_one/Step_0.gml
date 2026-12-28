@@ -2,6 +2,6 @@ if (global.bg_level == "underwater" || (global.bg_level == "sky" && global.modo_
     image_angle -= (6 * sign(hspeed))
 else
     image_angle -= (12 * sign(hspeed))
-if (x < (vista_x() - 32) || x > ((vista_der()) + 32) || y > ((vista_aba()) + 32))
+if (x < (logica_x() - 32) || x > ((logica_der()) + 32) || y > ((vista_aba()) + 32))
     instance_destroy()
 

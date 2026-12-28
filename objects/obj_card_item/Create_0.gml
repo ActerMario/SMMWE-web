@@ -35,6 +35,7 @@ effect_hover = 0
 shake_cards = 0
 shaking_timer = 0
 etop = 0
+etop_ver = 0   // lo que ha subido ya la carta al pasar el ratón (en HD sube poco a poco)
 anim = 0
 obj_sonidos = 0
 obj_draw_sonidos = 0

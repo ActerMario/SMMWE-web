@@ -282,9 +282,9 @@ function scr_edit_to_play() {
 	{
 	    if instance_exists(obj_ground3)
 	    {
-	        if (global.bg_level == "castle") && (!instance_exists(obj_axe_smw))
+	        if (meta_castillo()) && (!instance_exists(obj_axe_smw))
 	            instance_create((obj_ground3.x + 16), (obj_ground3.y - 16), obj_axe_smw)
-	        else if (global.bg_level != "castle")
+	        else if (!meta_castillo())
 	        {
 	            instance_create((obj_ground3.x + 8), (obj_ground3.y - 170), obj_flagpole)
 	            instance_create((obj_ground3.x + 80), (obj_ground3.y - 48), obj_SMB_castle)
@@ -1451,9 +1451,8 @@ function scr_edit_to_play() {
                 var h = 8
             else
                 h = 0
-            // (en NSMBU también: desde la 3.6.0 el huevo suelto ya no desaparece, sale una seta de 1 vida)
             {
-				if (wings == 0 || global.apariencia == 3) {
+				if (wings == 0) {
                 with (instance_create((x + h), y, obj_egg))
                 {
                     wings = other.wings
@@ -1475,17 +1474,9 @@ function scr_edit_to_play() {
         with (obj_egg_red_res)
         {
             visible = false
-            if (global.apariencia == 2)
+            if (global.apariencia >= 2)
             {
                 with (instance_create(x, y, obj_egg_red))
-                {
-                    wings = other.wings
-                    paracaidas = other.paracaidas
-                }
-            }
-            else if (global.apariencia == 3)
-            {
-                with (instance_create(x, y, obj_egg))
                 {
                     wings = other.wings
                     paracaidas = other.paracaidas

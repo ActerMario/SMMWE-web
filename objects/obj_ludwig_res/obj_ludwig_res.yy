@@ -3,19 +3,15 @@
   "%Name":"obj_ludwig_res",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":2,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"obj_ludwig_res",
   "overriddenProperties":[],
   "parent":{
-    "name":"Editor Res Objects",
-    "path":"folders/Objects/Editor Res Objects.yy",
+    "name":"Others",
+    "path":"folders/Objects/UI/Others.yy",
   },
-  "parentObjectId":{
-    "name":"obj_parent_resource",
-    "path":"objects/obj_parent_resource/obj_parent_resource.yy",
-  },
+  "parentObjectId":{"name":"obj_koop_res","path":"objects/obj_koop_res/obj_koop_res.yy",},
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -34,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_square",
-    "path":"sprites/spr_square/spr_square.yy",
+    "name":"spr_koop_res",
+    "path":"sprites/spr_koop_res/spr_koop_res.yy",
   },
   "spriteMaskId":null,
   "visible":true,

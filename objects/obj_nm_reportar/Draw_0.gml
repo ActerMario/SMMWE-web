@@ -37,10 +37,10 @@ for (var i = 0; i < 4; i++)
     if (hover == i && !_sel)
     {
         anim += 0.3
-        draw_sprite_ext(spr_nm_buttons_hover, anim, _bx, _by, 1, 1, 0, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim, _bx + 226, _by, 1, 1, 270, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim, _bx, _by + 19, 1, 1, 90, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim, _bx + 226, _by + 19, 1, 1, 180, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim, _bx, _by, 1, 1, 0, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim, _bx + 226, _by, 1, 1, 270, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim, _bx, _by + 19, 1, 1, 90, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim, _bx + 226, _by + 19, 1, 1, 180, c_white, 1)
     }
 }
 // Botón Reportar
@@ -51,9 +51,9 @@ draw_text(_rx + 56, _ry + 11, txt_reportar)
 if (hover == 4)
 {
     anim += 0.3
-    draw_sprite_ext(spr_nm_buttons_hover, anim, _rx, _ry, 1, 1, 0, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim, _rx + 112, _ry, 1, 1, 270, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim, _rx, _ry + 21, 1, 1, 90, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim, _rx + 112, _ry + 21, 1, 1, 180, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim, _rx, _ry, 1, 1, 0, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim, _rx + 112, _ry, 1, 1, 270, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim, _rx, _ry + 21, 1, 1, 90, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim, _rx + 112, _ry + 21, 1, 1, 180, c_white, 1)
 }
 draw_set_halign(fa_left); draw_set_valign(fa_top)

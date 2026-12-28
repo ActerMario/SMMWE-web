@@ -350,6 +350,7 @@ function scr_sprite_make_object(argument0, argument1, argument2) {
 	            return instance_create(argument0, argument1, obj_star);
 	        case spr_NSMBU_egg:
 	            return instance_create(argument0, argument1, obj_egg);
+	        case spr_NSMBU_egg_red:
 	        case spr_egg_red:
 	            return instance_create(argument0, argument1, obj_egg_red);
 	        case spr_NSMBU_key:

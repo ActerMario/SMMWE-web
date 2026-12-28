@@ -636,7 +636,7 @@ function zona_orienta_dibujar(_vx, _vy) {
 	var _oscuro = make_colour_rgb(89, 15, 16), _amarillo = make_colour_rgb(255, 204, 5)
 	draw_set_alpha(0.5)
 	draw_set_color(c_black)
-	draw_rectangle(_vx, _vy, _vx + 384, _vy + 216, false)
+	draw_rectangle(_vx - global.vdx - 1, _vy - global.vdy - 1, _vx + 384 + global.vdx, _vy + 216 + global.vdy, false)   // toda la pantalla, también los lados
 	draw_set_alpha(1)
 	draw_set_color(c_white)
 	draw_rectangle(_vx + 47, _vy + 38, _vx + 336, _vy + 177, false)
@@ -798,14 +798,6 @@ function zona_boton_llegar() {
 	instance_activate_object(obj_tuberia_res)
 	with (obj_tuberia_res) if (warp == 3 && zona_id == _n) _t = id
 	if (_t != noone) carro_camara(_t.x + 16 - 192, _t.y + 16 - 108)
-}
-
-// ¿Hay alguna tubería verde en esta zona? (las que quedan lejos de la cámara están desactivadas)
-function zona_hay_verde() {
-	instance_activate_object(obj_tuberia_res)
-	var _hay = false
-	with (obj_tuberia_res) if (warp == 3) _hay = true
-	return _hay
 }
 
 // (self = obj_tuberia_res) botón verde de la ventana: pone o quita la tubería a la otra zona

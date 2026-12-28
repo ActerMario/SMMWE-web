@@ -8,7 +8,22 @@ if (vista_cambiada)
 	if (vista_obj != noone) camera_set_view_target(view_get_camera(0), vista_obj)
 }
 // Chat en red: la T abre un cuadro de texto; lo que se escribe se manda a la sala
-if (global.mp_red)
+if (global.mp_red && !IS_WEB)
+{
+	if (is_undefined(chat_txt))
+	{
+		if (keyboard_check_pressed(ord("T")) && global.mp_pausa == 0) { chat_txt = ""; io_clear(); keyboard_string = "" }
+	}
+	else
+	{
+		if (string_length(keyboard_string) > 60) keyboard_string = string_copy(keyboard_string, 1, 60)
+		chat_txt = keyboard_string
+		var _env = keyboard_check_pressed(vk_enter)
+		if (_env && string_trim(chat_txt) != "") mp_enviar({ t: "chat", x: string_trim(chat_txt) })
+		if (_env || keyboard_check_pressed(vk_escape) || global.mp_pausa != 0) { chat_txt = undefined; io_clear() }
+	}
+}
+else if (global.mp_red)
 {
 	if (keyboard_check_pressed(ord("T")) && !web_chat_abierto() && global.mp_pausa == 0)
 	{

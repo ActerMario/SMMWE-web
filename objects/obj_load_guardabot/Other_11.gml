@@ -187,6 +187,7 @@ if (global.levelguardabot != "")
                 o_objecto.modo_water = ds_map_find_value(_map3, "modo_water")
                 o_objecto.s_scaley = ds_map_find_value(_map3, "s_scaley")
                 o_objecto.elem = ds_map_exists(_map3, "elem") ? ds_map_find_value(_map3, "elem") : 0
+                if (ds_map_exists(_map3, "ruta")) o_objecto.ruta = ds_map_find_value(_map3, "ruta")
             }
         }
         _list4 = ds_map_find_value(_wrapper, "TUBERIAS")

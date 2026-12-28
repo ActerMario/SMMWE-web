@@ -9,7 +9,7 @@ if instance_exists(obj_enemyparent)
 {
     with (obj_enemyparent)
     {
-        if (vspeed == 0 && hardness < 99 && object_index != obj_grinder && x < (vista_der() + 20) && x > (vista_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
+        if (vspeed == 0 && hardness < 99 && object_index != obj_grinder && x < (logica_der() + 20) && x > (logica_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
         {
             dead_h = 1
             event_user(0)
@@ -20,7 +20,7 @@ if instance_exists(obj_boomboom)
 {
     with (obj_boomboom)
     {
-        if (vspeed == 0 && x < (vista_der() + 20) && x > (vista_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
+        if (vspeed == 0 && x < (logica_der() + 20) && x > (logica_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
         {
             dead_h = 1
             event_user(0)
@@ -31,7 +31,7 @@ if instance_exists(obj_muncher)
 {
     with (obj_muncher)
     {
-        if (vspeed == 0 && x < (vista_der() + 20) && x > (vista_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
+        if (vspeed == 0 && x < (logica_der() + 20) && x > (logica_x() - 20) && y > (vista_y() - 20) && y < (vista_aba() + 20))
         {
             dead_h = 1
             event_user(0)

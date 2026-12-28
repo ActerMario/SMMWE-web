@@ -19,12 +19,14 @@ else if (global.apariencia == 2)
 }
 else
 {
-    sprite1 = spr_NSMBU_cinta_left
-    sprite2 = spr_NSMBU_cinta_middle
-    sprite3 = spr_NSMBU_cinta_right
+    sprite1 = spr_NSMBU_cinta_off_left
+    sprite2 = spr_NSMBU_cinta_off_middle
+    sprite3 = spr_NSMBU_cinta_off_right
 }
 size_x = 4
 velocidad = 0
+inc = 0      // inclinada (ver scr_artilugios)
+inc_pz = []
 image_speed = 0
 direct_t = 0
 

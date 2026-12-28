@@ -448,6 +448,7 @@ function scr_sprite_get_constant(argument0) {
 	            return -71;
 	        case spr_NSMBU_egg:
 	            return -74;
+	        case spr_NSMBU_egg_red:
 	        case spr_egg_red:
 	            return -75;
 	        case spr_NSMBU_waddlewing:

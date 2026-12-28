@@ -1,3 +1,4 @@
+mj_yoshi_suelta(0)   // multijugador: el que llevaba en la boca
 if (color == 0)
 {
     with (instance_create(x, y, obj_yoshi_abandon))

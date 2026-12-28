@@ -6,7 +6,7 @@ with (obj_panel_expand)
         rde = ra
         ra = value - 1
         rdir = (ra > rde) ? 1 : -1
-        rt = 0
+        rt = global.hd ? 0 : 0.999   // sin HD cambia de golpe, sin animación
     }
     else if (rt < 1)
     {
@@ -28,7 +28,12 @@ with (obj_panel_expand)
 }
 if (can_anim == 1)
 {
-    if (anim < 1)
+    // si el juego se para un momento al abrirla, la animación espera en vez de saltar
+    if (current_time - rueda_ult > 34) rueda_t0 += current_time - rueda_ult - 34
+    rueda_ult = current_time
+    if (global.hd && current_time - rueda_t0 < 390)
+        anim = rueda_crece(current_time - rueda_t0)
+    else if (!global.hd && anim < 1)
         anim += 0.07
     else
     {

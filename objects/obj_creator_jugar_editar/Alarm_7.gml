@@ -1,3 +1,4 @@
+if (moment == 0) exit
 if (!instance_exists(obj_mario_transform2))
 {
     event_user(3)

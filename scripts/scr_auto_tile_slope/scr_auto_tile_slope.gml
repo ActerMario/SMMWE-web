@@ -189,11 +189,23 @@ function rampa_dec_poner(_a) {
 
 // Altura (y) de la superficie de rampa en la columna _px buscando entre _y0 y _y1, o -1
 function rampa_superficie(_px, _y0, _y1) {
+	global.bal_quien = noone
+	if (instance_exists(obj_balancin))   // la tabla de un balancín (scr_balancin)
+	{
+		var _bs = balancin_superficie(_px, _y0, _y1)
+		if (_bs >= 0) return _bs
+	}
+	_px = floor(_px)   // (entre dos piezas, con decimales, no se tocaba ninguna y se quedaba clavado)
 	var _best = -1
 	var _cy = floor(_y0 / 16) * 16
 	while (_cy <= _y1)
 	{
 		var _i = collision_rectangle(_px, _cy, _px, _cy + 15, obj_slopeparent, false, true)
+		if (_i != noone && _i.object_index == obj_balancin)
+		{
+			_i = collision_rectangle(_px, _cy, _px, _cy + 15, obj_slopeleft, false, true)
+			if (_i == noone) _i = collision_rectangle(_px, _cy, _px, _cy + 15, obj_sloperight, false, true)
+		}
 		if (_i != noone)
 		{
 			var _fx = floor(_px) - _i.x
@@ -241,7 +253,16 @@ function rampa_pegar() {
 	var _s = rampa_superficie(_px, bbox_bottom - 14, bbox_bottom + _bajar)
 	if (_s >= 0 && bbox_bottom >= _s - 1 - _bajar && bbox_bottom <= _s + 13)
 	{
-		y += (_s - 1) - bbox_bottom
+		var _bq = global.bal_quien
+		if (_bq != noone && balancin_cargar(_bq, _px, en_rampa ? 0 : vspeed))
+		{
+			en_rampa = 0
+			return false
+		}
+		// En un balancín la altura lleva decimales, para que suba y baje suave (y se dibuja a medio píxel)
+		if (_bq != noone) y = floor(y)
+		y += (floor(_s) - 1) - bbox_bottom
+		if (_bq != noone) y += frac(_s)
 		vspeed = 0
 		gravity = 0
 		en_rampa = 1
@@ -251,11 +272,33 @@ function rampa_pegar() {
 	return false
 }
 
+// Mario nadando: anda por la rampa como en tierra; subiendo a nado no se mete dentro (la rampa lo empuja hacia arriba
+// sin frenarlo) y buceando cerca no se le pega
+function rampa_pegar_agua() {
+	if (!variable_instance_exists(id, "en_rampa")) en_rampa = 0
+	if (vspeed >= 0)
+	{
+		if (!en_rampa && state == 2 && instance_exists(obj_slopeparent))
+		{
+			var _s = rampa_superficie(x, bbox_bottom - 14, bbox_bottom + 2)
+			if (_s < 0 || bbox_bottom < _s - 3) return false
+		}
+		return rampa_pegar()
+	}
+	en_rampa = 0
+	if (!instance_exists(obj_slopeparent)) return false
+	var _t = rampa_superficie(x, bbox_bottom - 14, bbox_bottom)
+	if (_t >= 0 && bbox_bottom > _t - 1 && bbox_bottom <= _t + 13) y += (floor(_t) - 1) - bbox_bottom
+	return false
+}
+
 // Inclinación bajo la instancia: 1 si cuesta abajo es a la derecha ("\"), -1 a la izquierda
 // ("/"), 0 si no está en una rampa
 function rampa_cuesta() {
-	var _i = collision_rectangle(x, bbox_bottom - 14, x, bbox_bottom + 2, obj_slopeparent, false, true)
+	var _px = floor(x)
+	var _i = collision_rectangle(_px, bbox_bottom - 14, _px, bbox_bottom + 2, obj_slopeparent, false, true)
 	if (_i == noone) return 0
+	if (_i.object_index == obj_balancin) return (abs(_i.ang) < 12) ? 0 : -sign(_i.ang)
 	if (_i.object_index == obj_slopeleft) return 1
 	return -1
 }

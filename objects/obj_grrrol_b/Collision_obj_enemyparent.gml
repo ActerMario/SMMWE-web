@@ -1,7 +1,1 @@
-if (other.hardness < 99 && other.object_index != obj_grinder && other.object_index != obj_podoboo && other.object_index != obj_boo && other.object_index != obj_banzaibill && other.object_index != obj_bulletbill)
-{
-    snd3dw_play(scr_snd_kick(), 0, false)
-    with (other.id)
-        event_user(0)
-}
-
+comun_grrrol_Collision_obj_enemyparent()   // (scr_comun: igual en 3 objetos)

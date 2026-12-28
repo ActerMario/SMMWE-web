@@ -4,5 +4,4 @@ with (obj_button_autoavance)
 with (obj_button_ok)
     instance_destroy()
 obj_card_autoavance.active = 0
-
-
+panel5_cierra()

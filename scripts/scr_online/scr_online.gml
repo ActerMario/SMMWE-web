@@ -19,16 +19,6 @@ function online_load_session() {
 	}
 }
 
-function online_save_session(_token, _user) {
-	global.online_token = _token
-	global.online_user = _user
-	var _f = file_text_open_write(working_directory + ONLINE_SESSION_FILE)
-	file_text_write_string(_f, _token)
-	file_text_writeln(_f)
-	file_text_write_string(_f, _user)
-	file_text_close(_f)
-}
-
 function online_clear_session() {
 	global.online_token = ""
 	global.online_user = ""
@@ -105,6 +95,7 @@ function online_error_text(_code) {
 		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试");
 		case "nivel_no_encontrado": return tr("Ese nivel ya no existe", "That level no longer exists", "Esse nível não existe mais", "Questo livello non esiste più", "该关卡已不存在");
 		case "usuario_no_encontrado": return tr("No hay ningún jugador con ese ID", "No player with that ID", "Nenhum jogador com esse ID", "Nessun giocatore con questo ID", "没有该ID的玩家");
+		case "solicitud_no_encontrada": return tr("Esa solicitud ha caducado", "That request has expired", "Esse pedido expirou", "Questa richiesta è scaduta", "该请求已过期");
 		case "eres_tu": return tr("Ese ID es el tuyo", "That ID is yours", "Esse ID é o teu", "Questo ID è il tuo", "这是你自己的ID");
 		case "ya_amigos": return tr("Ya sois amigos", "You are already friends", "Já são amigos", "Siete già amici", "你们已经是好友了");
 		case "solicitud_enviada": return tr("Ya le has mandado una solicitud", "Request already sent", "Já enviaste um pedido", "Richiesta già inviata", "已发送过请求");
@@ -641,4 +632,14 @@ function online_tiene_record(_n) {
 function online_tiempo(_ms) {
 	var _m = _ms div 60000, _s = (_ms div 1000) mod 60, _r = _ms mod 1000
 	return ((_m < 10) ? "0" : "") + string(_m) + ":" + ((_s < 10) ? "0" : "") + string(_s) + ":" + string_replace_all(string_format(_r, 3, 0), " ", "0")
+}
+
+// ¿Se puede leer ese archivo de nivel? (lo mismo que comprueba obj_load_level al abrirlo)
+function nivel_se_lee(_archivo) {
+	var _m = LoadJSONFromFile(_archivo)
+	if (!swe_351_es_mapa(_m)) return false
+	var _ok = ds_map_exists(_m, "MAIN")
+	if (_ok) _ok = swe_351_es_mapa(ds_map_find_value(_m, "MAIN"))
+	ds_map_destroy(_m)
+	return _ok
 }

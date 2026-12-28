@@ -11,7 +11,7 @@ if instance_exists(obj_rainmaker)
 }
 music = obj_levelmanager.levelmusic
 var sx = obj_persistent.s
-back = background_create_from_surface(application_surface, 0, 0, (global.gw * sx), (global.gh * sx), false, false)
+back = background_create_from_surface(application_surface, 0, 0, (global.gw * 2), (global.gh * 2), false, false)
 instance_deactivate_all(true)
 /*
 audio_bus_main.effects[0] = undefined;

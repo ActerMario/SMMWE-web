@@ -95,8 +95,10 @@ online_load_session()
 online_apply_session()
 // Web dentro de la APK (parte en red): la app pasa la sesión, el personaje y el idioma, y se va
 // directo al multijugador en red
+global.volver_a = ""
 if IS_WEB
 {
+    global.volver_a = web_volver_leer()   // vuelve de quedarse sin gráfica (scr_web)
     var _apk = web_apk_datos()
     if (_apk != "")
     {
@@ -106,8 +108,6 @@ if IS_WEB
         if (!web_apk_visible()) audio_master_gain(0)   // cargada escondida: callada hasta que se vea
     }
 }
-else if (os_type == os_android)
-    apkPrecargarRed(apk_red_json())   // la web del multijugador en red se carga ya, escondida
 alarm[5] = 1
 snd3dw_play(snd_coin, 0, false)
 alarm[4] = 260
@@ -116,11 +116,7 @@ if (os_type == os_android && !IS_WEB)
 {
     // ¿Hay un release más nuevo en GitHub? Si lo hay, la extensión pregunta, descarga el APK y lo instala
     apkBuscarActualizacion(string_replace(global.ver, "V", ""), global.idioma, APK_URL_ACTUALIZACION)
-    // Permiso de la carpeta SMM_WE: unos segundos después, con el juego ya cargado. Pedirlo aquí abría la
-    // pantalla de permisos a mitad de la carga de la primera sala y Android cerraba la app (ANR; en
-    // Android TV, siempre)
-    call_later(6, time_source_units_seconds, function() {
-        if (os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
-            os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE");
-    })
+    // Permiso de la carpeta SMM_WE: en la pantalla de título (ver Step). Pedirlo aquí abría la pantalla
+    // de permisos a mitad de la carga y Android cerraba la app (ANR; en Android TV, siempre)
+    permiso_t = 180
 }

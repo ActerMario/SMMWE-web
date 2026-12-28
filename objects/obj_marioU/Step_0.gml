@@ -445,3 +445,4 @@ if (y < -96)
     }
 cinta_paso()   // cintas transportadoras (scr_artilugios)
 turbo_paso()   // paneles turbo
+gato_fin()     // 3D World: la velocidad de los ataques del gato y del martillo

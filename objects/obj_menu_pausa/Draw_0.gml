@@ -129,10 +129,10 @@ if (pausa_nm)
         if (skip_hover)
         {
             voto_anim += 0.3
-            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 183 + global.vdy, 1, 1, 0, c_white, 1)
-            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 183 + global.vdy, 1, 1, 270, c_white, 1)
-            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 203 + global.vdy, 1, 1, 90, c_white, 1)
-            draw_sprite_ext(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 203 + global.vdy, 1, 1, 180, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 183 + global.vdy, 1, 1, 0, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 183 + global.vdy, 1, 1, 270, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 203 + global.vdy, 1, 1, 90, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 203 + global.vdy, 1, 1, 180, c_white, 1)
         }
     }
     if (reporte_hover)
@@ -140,9 +140,9 @@ if (pausa_nm)
         voto_anim += 0.3
         // Esquinas animadas (scr_anim_hover usa el tamaño del sprite propio, que aquí no sirve)
         var _hx = vx + 329 + global.vdx / 2, _hy = vy + 183 + global.vdy
-        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx, _hy, 1, 1, 0, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy, 1, 1, 270, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx, _hy + 20, 1, 1, 90, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy + 20, 1, 1, 180, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, voto_anim, _hx, _hy, 1, 1, 0, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy, 1, 1, 270, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, voto_anim, _hx, _hy + 20, 1, 1, 90, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, voto_anim, _hx + 21, _hy + 20, 1, 1, 180, c_white, 1)
     }
 }

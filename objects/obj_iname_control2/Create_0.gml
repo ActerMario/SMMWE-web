@@ -7,7 +7,7 @@ index = 0
 texto = scr_language(18)
 c_color = make_color_rgb(16, 175, 244)
 var sx = obj_persistent.s
-back = background_create_from_surface(application_surface, 0, 0, (global.gw * sx), (global.gh * sx), false, false)
+back = background_create_from_surface(application_surface, 0, 0, (global.gw * 2), (global.gh * 2), false, false)
 instance_deactivate_all(true)
 instance_activate_object(obj_persistent)
 instance_activate_object(obj_cursor)
@@ -30,7 +30,7 @@ req = -1
 tv_zonas = []   // zonas para el mando de la tele (Draw)
 mensaje = ""
 es = (global.idioma == 0)
-txt_guardar = tr("Guardar contraseña", "Remember me", "Lembrar senha", "Ricorda password", "记住密码")
+txt_guardar = tr(global.hd ? "¿Guardar contraseña?" : "Guardar contraseña", "Remember me", "Lembrar senha", "Ricorda password", "记住密码")
 txt_crear = scr_language(188)
 txt_iniciar = tr("Iniciar sesión", "Log in", "Iniciar sessão", "Accedi", "登录")
 txt_titulo = tr("INICIAR SESIóN", "LOG IN", "INICIAR SESSÃO", "ACCEDI", "登录")   // como en 3.5.1 (la fuente usa la ó minúscula)

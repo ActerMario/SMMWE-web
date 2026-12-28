@@ -148,7 +148,7 @@ if instance_exists(obj_levelmanager)
             anim_creator = 0
     }
 }
-if (cont_panel_creator == 1 && anim_creator <= 84)
+if (cont_panel_creator == 1 && anim_creator <= 84 && !claqueta_quieta())
 {
     if (anim_creator < 84)
         anim_creator += 12

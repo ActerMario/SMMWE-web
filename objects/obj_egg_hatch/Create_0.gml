@@ -1,4 +1,4 @@
-if (global.apariencia != 2)
+if (global.apariencia < 2)
 {
     instance_destroy()
     exit

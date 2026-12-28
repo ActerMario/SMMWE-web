@@ -1,11 +1,6 @@
 if (ready == 1)
 {
-    if (global.apariencia == 3)
-    {
-        if (color == 0)
-			exit
-    }
-    else if (color == 0)
+    if (color == 0)
     {
         with (instance_create((x - 1), (y + 16), obj_yoshi_abandon))
             vspeed = -1.5

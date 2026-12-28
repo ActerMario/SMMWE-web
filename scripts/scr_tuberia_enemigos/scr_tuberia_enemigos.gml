@@ -23,6 +23,8 @@ function tuberia_juego(_res) {
 		case "obj_buzzybeetle_res": return [obj_buzzybeetle, 8, 0]
 		case "obj_buzzybeetle_b_res": return [obj_buzzybeetle_b, 16, 16]
 		case "obj_spiny_res": return [obj_spiny, 8, 0]
+		case "obj_spiketop_res": return [obj_spiketop, 8, 0]
+		case "obj_pezhueso_res": return [obj_pezhueso, 8, 0]
 		case "obj_bobomb_res": return [obj_bobomb, 8, 0]
 		case "obj_bobomb_ready_res": return [obj_bobomb_ready, 8, 0]
 		case "obj_bonybeetle_res": return [obj_bonybeetle, 8, 0]

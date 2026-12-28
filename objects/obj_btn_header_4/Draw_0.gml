@@ -1,6 +1,1 @@
-if (rueda_moviendo() && rueda_seccion(obj_panel_expand.rde) != rueda_seccion(obj_panel_expand.ra)) exit   // los dibuja obj_header
-draw_self();
-if (effect_hover == 1){
-    anim += 0.3
-    scr_anim_hover(x, y, anim, 2)
-}
+comun_btn_header_1_Draw_0()   // (scr_comun: igual en 4 objetos)

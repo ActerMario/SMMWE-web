@@ -20,7 +20,7 @@ function newer_lista() {
 		"spr_NSMBU_shard", "spr_NSMBU_shell", "spr_NSMBU_shell_b", "spr_NSMBU_shell_buzzy",
 		"spr_NSMBU_shell_buzzy_b", "spr_NSMBU_shell_buzzy_deads", "spr_NSMBU_shell_deads", "spr_NSMBU_shell_red",
 		"spr_NSMBU_shell_red_b", "spr_NSMBU_shell_red_deads", "spr_NSMBU_spiny", "spr_NSMBU_spiny_dead",
-		"spr_NSMBU_spiny_wings", "spr_NSMBU_star", "spr_NSMBU_thwomp", "spr_NSMBU_thwomp_b",
+		"spr_NSMBU_spiny_wings", "spr_NSMBU_star", "spr_NSMBU_spikeblock", "spr_NSMBU_thwomp", "spr_NSMBU_thwomp_b",
 		"spr_NSMBU_thwomp_hielo", "spr_NSMBU_thwomp_morado", "spr_NSMBU_thwomp_rojo", "spr_cards_NSMBU",
 		"spr_cheepcheep2_res", "spr_cheepcheep_res", "spr_goomba_b_res", "spr_goomba_res",
 		"spr_koopa_b_res", "spr_koopa_red_b_res", "spr_koopa_red_res", "spr_koopa_res",

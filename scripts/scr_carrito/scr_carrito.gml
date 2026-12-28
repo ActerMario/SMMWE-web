@@ -43,24 +43,29 @@ function carro_meta() {
 	if (carro_v()) return CARRO_X0 + CARRO_V_BASE + round(CARRO_V_PASO * clamp(((g_pulsa == 2) ? g_alto : room_height) / 216, 0, 12))
 	return CARRO_X0 + CARRO_BASE + round(CARRO_PASO * clamp(room_width / 384, 0, 24))
 }
+// Con la pantalla abierta a los lados, la cámara para antes de llegar al borde (como al dibujar, camara_suave_poner):
+// con dos topes distintos la barra se movía sola y la G alargaba y encogía el nivel sin parar
+function carro_lx() { return clamp((room_width - camera_get_view_width(view_get_camera(0))) / 2, 0, global.vdx) }
+function carro_ly() { return clamp((room_height - camera_get_view_height(view_get_camera(0))) / 2, 0, global.vdy) }
 function carro_max() {
-	if (carro_v()) return max(0, room_height - camera_get_view_height(view_get_camera(0)))
-	return max(0, room_width - camera_get_view_width(view_get_camera(0)))
+	if (carro_v()) return max(0, room_height - camera_get_view_height(view_get_camera(0)) - 2 * carro_ly())
+	return max(0, room_width - camera_get_view_width(view_get_camera(0)) - 2 * carro_lx())
 }
 // Dónde está la cámara contando desde el principio del nivel, y llevarla ahí
 function carro_cam() {
-	if (carro_v()) return carro_max() - camera_get_view_y(view_get_camera(0))
-	return camera_get_view_x(view_get_camera(0))
+	if (carro_v()) return clamp(carro_max() + carro_ly() - camera_get_view_y(view_get_camera(0)), 0, carro_max())
+	return clamp(camera_get_view_x(view_get_camera(0)) - carro_lx(), 0, carro_max())
 }
 function carro_cam_a(_p) {
-	if (carro_v()) carro_camara(0, carro_max() - _p)
-	else carro_camara(_p, camera_get_view_y(view_get_camera(0)))
+	if (carro_v()) carro_camara(0, carro_ly() + carro_max() - _p)
+	else carro_camara(carro_lx() + _p, camera_get_view_y(view_get_camera(0)))
 }
 
 function carro_camara(_x, _y) {
 	var _c = view_get_camera(0), _w = camera_get_view_width(_c), _h = camera_get_view_height(_c)
-	_x = clamp(round(_x), 0, max(0, room_width - _w))
-	_y = clamp(round(_y), 0, max(0, room_height - _h))
+	var _lx = carro_lx(), _ly = carro_ly()
+	_x = clamp(round(_x), _lx, max(_lx, room_width - _w - _lx))
+	_y = clamp(round(_y), _ly, max(_ly, room_height - _h - _ly))
 	with (obj_editormanager)
 	{
 		x = _x + _w / 2
@@ -73,12 +78,12 @@ function carro_camara(_x, _y) {
 function carro_ir(_fin) {
 	ir = true
 	ir_x = 0
-	if (_fin) ir_x = carro_max()
+	if (_fin) ir_x = room_width
 	ir_y = camera_get_view_y(view_get_camera(0))
 	if (carro_v())
 	{
 		ir_x = 0
-		ir_y = carro_max()
+		ir_y = room_height
 		if (_fin) ir_y = 0
 	}
 	if (global.zona == 0)   // (en la zona secundaria no hay ni salida ni meta)
@@ -89,6 +94,9 @@ function carro_ir(_fin) {
 		if (_fin) _s = obj_ground3
 		if (instance_exists(_s)) ir_y = clamp(_s.y - 150, 0, max(0, room_height - camera_get_view_height(view_get_camera(0))))
 	}
+	var _c = view_get_camera(0), _lx = carro_lx(), _ly = carro_ly()
+	ir_x = clamp(ir_x, _lx, max(_lx, room_width - camera_get_view_width(_c) - _lx))
+	ir_y = clamp(ir_y, _ly, max(_ly, room_height - camera_get_view_height(_c) - _ly))
 	snd3dw_play(snd_cambio_objecto, 0, false)
 }
 
@@ -153,7 +161,7 @@ function carro_g_paso() {
 		}
 		room_width += _d
 	}
-	carro_camara(carro_max(), camera_get_view_y(view_get_camera(0)))
+	carro_camara(room_width, camera_get_view_y(view_get_camera(0)))
 }
 
 // Al abrir, el carrito crece una vez, desaparece y la barra sale pequeña y medio
@@ -179,6 +187,7 @@ function carro_animar() {
 }
 
 function carro_paso() {
+	carro_colocar()   // con la cámara de ahora: el dibujado la puede haber movido
 	carro_animar()
 	zona_pedir_paso()   // (scr_zonas)
 	var _raton = mouse_check_button(mb_left)
@@ -309,10 +318,10 @@ function carro_tapa_boton() {
 
 // Esquinas del cursor encima de un botón de la barra (como scr_anim_hover)
 function carro_esquinas(_x, _y, _w, _h) {
-	draw_sprite_ext(spr_nm_buttons_hover, anim, _x, _y, 1, 1, 0, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, anim, _x + _w, _y, 1, 1, 270, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, anim, _x, _y + _h, 1, 1, 90, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, anim, _x, _y, 1, 1, 0, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, anim, _x + _w, _y, 1, 1, 270, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, anim, _x, _y + _h, 1, 1, 90, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
 }
 
 // Una pieza de la barra, a (_x, _y) de su esquina, con el tamaño y la transparencia de la animación
@@ -340,6 +349,7 @@ function carro_dibujar() {
 	if (obj_editormanager.zoom != 0) exit
 	zona_pedir_dibujar()   // (scr_zonas)
 	zona_pedir_aviso()     // el letrero, por delante de la tubería
+	autoguardar_aviso()    // (scr_ajustes2)
 	var _n = (global.zona == 1) ? 1 : 0
 	if (!global.carro_abierto && mueve != 2)
 	{

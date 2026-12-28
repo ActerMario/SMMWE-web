@@ -1,6 +1,3 @@
-if (global.apariencia == 3)
-    snd3dw_play(snd_letsgo, 0, false)
-else
 {
     switch global.jugador
     {

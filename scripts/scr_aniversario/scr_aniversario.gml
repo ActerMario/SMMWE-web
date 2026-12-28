@@ -84,12 +84,21 @@ function aniv_creditos() {
 
 // Deja listo para jugar un nivel de los que vienen con el juego
 function nivel_incluido(_archivo) {
-	var _b = buffer_load(_archivo)
-	if (_b < 0) return false;
-	var _t = buffer_read(_b, buffer_text)
-	buffer_delete(_b)
+	var _t = IS_WEB ? web_precarga_lee(_archivo) : ""   // si ya se bajó (web_precarga), sin esperar
+	if (_t == "")
+	{
+		var _b = buffer_load(_archivo)
+		if (_b < 0) return false;
+		_t = buffer_read(_b, buffer_text)
+		buffer_delete(_b)
+	}
 	carpeta_niveles()
 	online_write_level(global.directorio + ONLINE_TMP_LEVEL, _t)
 	return true;
 }
 function titulo_nivel(_n) { return nivel_incluido("titulo_" + string(_n) + ".swe"); }
+// Nivel que saldrá en el título (1-10; 11 y 12, un paisaje al azar): se elige antes para irlo bajando
+function titulo_elegir() {
+	global.titulo_n = irandom_range(1, 12)
+	if (IS_WEB && global.titulo_n <= 10) web_precarga("titulo_" + string(global.titulo_n) + ".swe")
+}

@@ -4,6 +4,7 @@ import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
 import { tieneBloqueo, leerBloqueos } from "./bloqueos.js";
 import { Salas } from "./salas.js";
 import { crearAmigos } from "./amigos.js";
+import { crearVinculos } from "./vinculos.js";
 export { Salas };
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
@@ -105,6 +106,12 @@ function makerIdFromCode(code) {
 let AMIGOS = null;
 function amigos() {
 	return AMIGOS ??= crearAmigos({ HttpError, json, readJson, cleanText, now, currentUser, makerIdFromCode });
+}
+
+// Vincular la cuenta con Discord
+let VINCULOS = null;
+function vinculos() {
+	return VINCULOS ??= crearVinculos({ HttpError, json, readJson, cleanText, now, currentUser, randomHex });
 }
 
 function cleanText(value, max) {
@@ -243,6 +250,30 @@ async function setCharacter(request, env) {
 	const character = Math.max(0, Math.min(3, toInt(body.character, 0)));
 	await env.DB.prepare("UPDATE users SET character = ? WHERE id = ?").bind(character, user.id).run();
 	return json({ ok: true, character });
+}
+
+// Cambiar la contraseña desde el bot de Discord (/setup con la cuenta ya creada). Solo lo puede llamar el
+// bot: la clave está en el secreto CLAVE_BOT, y si no se ha puesto, esta ruta no existe. La cuenta va por su
+// ID de jugador, que no cambia aunque se cambie el nombre. No sirve para cuentas de administrador.
+async function botPassword(request, env) {
+	const clave = env.CLAVE_BOT || "";
+	if (clave.length < 20) throw new HttpError(404, "ruta_no_encontrada");
+	if (!safeEqual(request.headers.get("Authorization") || "", "Bearer " + clave)) throw new HttpError(401, "no_autorizado");
+	const body = await readJson(request);
+	const password = String(body.password ?? "");
+	if (password.length < 6 || password.length > 72) throw new HttpError(400, "contrasena_invalida");
+	const user = await env.DB.prepare("SELECT id, username, is_admin, banned FROM users WHERE id = ?").bind(makerIdFromCode(body.id)).first();
+	if (!user) throw new HttpError(404, "usuario_no_encontrado");
+	if (user.is_admin) throw new HttpError(403, "cuenta_protegida");
+	if (user.banned) throw new HttpError(403, "cuenta_bloqueada");
+	const salt = randomHex(16);
+	const hash = await hashPassword(password, salt);
+	// Se cierran todas sus sesiones: si alguien más tenía la contraseña, se queda fuera
+	await env.DB.batch([
+		env.DB.prepare("UPDATE users SET pass_hash = ?, salt = ? WHERE id = ?").bind(hash, salt, user.id),
+		env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
+	]);
+	return json({ ok: true, username: user.username });
 }
 
 async function logout(request, env) {
@@ -683,7 +714,8 @@ async function setOutfit(request, env) {
 	const user = await currentUser(request, env);
 	const body = await readJson(request);
 	const outfit = String(body.outfit ?? "");
-	if (!/^[0-9,-]{0,80}$/.test(outfit)) throw new HttpError(400, "datos_no_validos");
+	// Detrás del último número puede ir el Mii (4.0.0): 18 ceros, si se usa y sus 46 valores de 3 cifras
+	if (!/^[0-9,-]{0,80}(\.0{18}[01]\d{138})?$/.test(outfit)) throw new HttpError(400, "datos_no_validos");
 	// El estampado 9 (el fantasma) es solo de Acter_Mario: a los demás se les quita
 	const partes = outfit.split(",");
 	if (partes[5] === "9" && String(user.username || "").toLowerCase() !== "acter_mario") partes[5] = "0";
@@ -716,6 +748,20 @@ async function setName(request, env) {
 	return json({ ok: true, username });
 }
 
+// /api/mii/<c cara | b cuerpo><ancho>_<código de Mii Studio>.png
+async function miiImagen(path, url, ctx) {
+	const m = /^\/api\/mii\/([cb])(96|270|512)_(00[0-9a-f]{92})\.png$/.exec(path);
+	if (!m) throw new HttpError(404, "ruta_no_encontrada");
+	const clave = new Request(url.origin + path), cache = caches.default;
+	const hay = await cache.match(clave);
+	if (hay) return hay;
+	const r = await fetch(`https://studio.mii.nintendo.com/miis/image.png?data=${m[3]}&type=${m[1] === "c" ? "face" : "all_body"}&width=${m[2]}&instanceCount=1`);
+	if (!r.ok || !String(r.headers.get("Content-Type")).startsWith("image/")) throw new HttpError(502, "mii_no_disponible");
+	const sale = new Response(await r.arrayBuffer(), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable", ...CORS } });
+	ctx.waitUntil(cache.put(clave, sale.clone()));
+	return sale;
+}
+
 // --- Router ---
 
 async function route(request, env, ctx) {
@@ -739,9 +785,13 @@ async function route(request, env, ctx) {
 		if (!env.SALAS) throw new HttpError(503, "multijugador_no_disponible");
 		return env.SALAS.get(env.SALAS.idFromName("global")).fetch(request);
 	}
+	// Dibujo de un Mii: lo hace Mii Studio (Nintendo), que no deja usarlo desde otras webs; de aquí sale con permiso
+	// y guardado para siempre (el mismo código es siempre el mismo dibujo)
+	if (path.startsWith("/api/mii/") && method === "GET") return miiImagen(path, url, ctx);
 	if (path === "/api/register" && method === "POST") return register(request, env);
 	if (path === "/api/login" && method === "POST") return login(request, env);
 	if (path === "/api/logout" && method === "POST") return logout(request, env);
+	if (path === "/api/bot/password" && method === "POST") return botPassword(request, env);
 	if (path === "/api/me" && method === "GET") { const yo = await currentUser(request, env); return json({ ...yo, blocks: leerBloqueos(yo.blocks) }); }
 	if (path === "/api/me/character" && method === "POST") return setCharacter(request, env);
 	if (path === "/api/me/name" && method === "POST") return setName(request, env);
@@ -751,6 +801,10 @@ async function route(request, env, ctx) {
 	// Amigos, notificaciones y chat (amigos.js)
 	if (path.startsWith("/api/friends") || path.startsWith("/api/notifications") || path === "/api/chat") {
 		const r = await amigos().ruta(request, url, path, method, env);
+		if (r) return r;
+	}
+	if (path.startsWith("/api/discord/")) {
+		const r = await vinculos()(request, url, path, method, env);
 		if (r) return r;
 	}
 	// El juego lo llama cada minuto mientras hay sesión: "sigo conectado"

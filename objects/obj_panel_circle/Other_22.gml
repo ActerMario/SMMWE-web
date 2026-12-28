@@ -20,12 +20,12 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 218), (camera_get
     mask_index = spr_circle_mask7_2
     value = 1
 }
+if (!variable_global_exists("serp_rapida")) global.serp_rapida = 0
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 233), (camera_get_view_y(view_get_camera(0)) + 111), obj_card_circle))
 {
-    obj = obj_ground
-    image_index = 171
+    obj = obj_serpiente_res
+    image_index = 171 + global.serp_rapida
     mask_index = spr_circle_mask7_3
-    disabled = 1
     value = 2
 }
 with (instance_create((camera_get_view_x(view_get_camera(0)) + 205), (camera_get_view_y(view_get_camera(0)) + 150), obj_card_circle))

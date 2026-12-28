@@ -10,6 +10,15 @@ draw_set_font(global.font_google)
 draw_set_color(c_white)
 draw_set_halign(fa_center)
 draw_text((x + 80), (y + 23), modo_registro ? string_upper(txt_titulo_registro) : txt_titulo)
+// Personajes constructores sobre el recuadro del usuario (como en la 5.0.0, quietos; solo en HD)
+if (global.hd && !modo_registro)
+{
+    draw_sprite(spr_login_toad, 0, x + 21, y + 63)
+    draw_sprite(spr_login_mario, 0, x + 51, y + 77)
+    draw_sprite(spr_login_toadette, 0, x + 68, y + 75)
+    draw_sprite(spr_login_luigi, 0, x + 124, y + 72)
+    draw_sprite(spr_login_yama, 0, x + 99, y + 51)
+}
 // Guardar contraseña (en modo crear cuenta ese hueco lo ocupa el tercer recuadro)
 draw_set_halign(fa_left)
 draw_set_valign(fa_middle)
@@ -24,7 +33,7 @@ if (mensaje != "")
 {
     draw_set_halign(fa_center)
     draw_set_color(make_color_rgb(255, 90, 90))
-    draw_text(x + 80, modo_registro ? y + 70 : y + 84, mensaje)
+    draw_text(x + 80, modo_registro ? y + 70 : (global.hd ? y + 42 : y + 84), mensaje)
 }
 // Enlaces ("Crear una cuenta" <-> "Iniciar sesión")
 var txt_enlace = modo_registro ? txt_iniciar : txt_crear

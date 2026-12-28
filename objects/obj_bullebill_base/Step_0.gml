@@ -34,7 +34,7 @@ if (gravity == 0)
 coli_red = collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_onoffplatform, 0, 0)
 coli_blue = collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_onoffplatform_blue, 0, 0)
 coli_flip = collision_rectangle(bbox_left, (bbox_top + 4), bbox_right, (bbox_bottom - 1), obj_flipblock, 0, 0)
-if ((coli_red && coli_red.image_index == 1 && obj_levelmanager.editor == 0 && x > vista_x() && x < (vista_der()) && y > vista_y() && y < vista_aba()) || (coli_blue && coli_blue.image_index == 1 && obj_levelmanager.editor == 0 && x > vista_x() && x < (vista_der())))
+if ((coli_red && coli_red.image_index == 1 && obj_levelmanager.editor == 0 && x > logica_x() && x < (logica_der()) && y > vista_y() && y < vista_aba()) || (coli_blue && coli_blue.image_index == 1 && obj_levelmanager.editor == 0 && x > logica_x() && x < (logica_der())))
     event_user(0)
 if (instance_exists(obj_lava_water) && (y + 8) >= (obj_lava_water.y - 12) && ((global.bg_level == "forest" && global.modo_noche == 0) || global.bg_level == "beach") && modo_lava == 0)
 {

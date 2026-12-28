@@ -5,3 +5,4 @@ texto[1] = scr_language(47)
 texto[2] = scr_language(48)
 texto[3] = scr_language(49)
 text = 0
+panel5_abre()   // (scr_anim_hover)

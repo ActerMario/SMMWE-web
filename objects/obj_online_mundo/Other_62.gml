@@ -1,5 +1,6 @@
 /// @description Respuestas del servidor
 var _id = async_load[? "id"]
+if (obj_persistent.prueba_red) show_debug_message("async62 id=" + string(_id) + " estado=" + string(async_load[? "status"]) + " http=" + string(async_load[? "http_status"]) + " mj=" + string(req_mj))
 if (async_load[? "status"] == 1)
     exit
 
@@ -41,6 +42,7 @@ if (_id == req_amigo_acc)
     {
         if (amigo_acc_tipo == "anadir") { snd3dw_play(snd_aceptar, 0, false); scr_toast(0, (variable_struct_exists(r, "friends") && r.friends) ? am.ya_amigos_ok : am.solicitud_ok) }
         else if (amigo_acc_tipo == "aceptar") scr_toast(0, am.ya_amigos_ok)
+        else if (amigo_acc_tipo == "discord_si") scr_toast(0, am.discord_ok)
     }
     else
     {

@@ -85,9 +85,9 @@ else if (helice_fly > 0 && helice_fly < 5)
     hspeedmax = (1 + abs((1 * instance_number(obj_invincibility))))
 else
     hspeedmax = (1.3 + abs((1 * instance_number(obj_invincibility))))
-if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2)
+if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 && !martillo_quieto())
 {
-    if (pmeter >= 6 && ((instance_exists(obj_invincibility) && abs(hspeed) > 3.5) || ((!instance_exists(obj_invincibility)) && abs(hspeed) > 2.5)) && isduck == 0 && holding == 0)
+    if (!a3_estilo() && pmeter >= 6 && ((instance_exists(obj_invincibility) && abs(hspeed) > 3.5) || ((!instance_exists(obj_invincibility)) && abs(hspeed) > 2.5)) && isduck == 0 && holding == 0)
     {
         if (triple_jump == 3)
             triple_jump = 0
@@ -182,14 +182,14 @@ if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding < 3 && isduck 
             hspeed = 1.2
         if instance_exists(obj_yoshi2)
         {
-            with (obj_yoshi2)
+            with (yo_mio())
                 event_user(1)
         }
     }
 }
 else if ((mj_kp(global.saltar) && disablecontrols == 0 && holding == 3 && jumpnow == 0 && state < 2) || (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && state == 2 && global.yoshi > 0 && vspeed != 0))
 {
-    if (pmeter >= 6 && ((instance_exists(obj_invincibility) && abs(hspeed) > 3.5) || ((!instance_exists(obj_invincibility)) && abs(hspeed) > 2.5)) && isduck == 0 && holding == 0)
+    if (!a3_estilo() && pmeter >= 6 && ((instance_exists(obj_invincibility) && abs(hspeed) > 3.5) || ((!instance_exists(obj_invincibility)) && abs(hspeed) > 2.5)) && isduck == 0 && holding == 0)
     {
         if (triple_jump == 3)
             triple_jump = 0
@@ -251,7 +251,7 @@ else if ((mj_kp(global.saltar) && disablecontrols == 0 && holding == 3 && jumpno
                 hspeed = 1.2
             if instance_exists(obj_yoshi2)
             {
-                with (obj_yoshi2)
+                with (yo_mio())
                     event_user(1)
             }
         }
@@ -362,7 +362,14 @@ if ((mj_kr(global.saltar) && jumpnow == 1) || (mj_kr(global.saltar_spin) && jump
     jumpnow = 2
 if (isduck == 1 && state != 2)
 {
-    if (slide == 1)
+    if (global.yoshi > 0 && en_rampa == 1 && isswim == 0 && rampa_cuesta() != 0)
+    {
+        // Yoshi agachado en una rampa: también resbala cuesta abajo
+        var _cy = rampa_cuesta()
+        hspeed = clamp(hspeed + 0.1 * _cy, -3, 3)
+        direct = _cy
+    }
+    else if (slide == 1)
     {
         if (hspeed > 0)
             hspeed -= 0.005
@@ -857,5 +864,6 @@ if (stompstyle == 1)
     if (state != 2)
         stompstyle = 0
 }
-
-
+// Agacharse en una rampa del suelo: resbalar cuesta abajo derribando enemigos (Mario Maker)
+if (mj_k(global.abajo) && disablecontrols == 0 && holding == 0 && state < 2 && en_rampa == 1 && slide == 0 && global.yoshi == 0 && isswim == 0 && (!instance_exists(obj_slider)))
+    instance_create(x, y, obj_slider)

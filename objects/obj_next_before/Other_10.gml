@@ -1,3 +1,4 @@
+if (rueda_moviendo()) exit   // hasta que no acaba de girar, no se le puede dar otra vez
 if (obj_levelmanager.editor == 1)
 {
     if (image_index == 0)

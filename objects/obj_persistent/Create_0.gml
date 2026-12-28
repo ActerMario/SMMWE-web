@@ -40,6 +40,7 @@ global.warp_item = -4
 global.warp_x = 0
 global.warp_y = 0
 global.hd = 1
+global.hd_hay = IS_WEB   // ¿lleva los gráficos HD dentro?
 global.meteoritos = 0
 global.shadows = 0
 global.user_gb = ""
@@ -79,6 +80,7 @@ global.controller = 1
 vk_movimientos = 0
 vk_saltos = 0
 vk_pausa = 0    // el botón de pausa táctil está puesto
+vk_lados = 0   // y lo que se veía de más por los lados
 vk_ancho = 0   // ancho de la ventana con el que se colocaron los botones táctiles (web)
 // En la web, desde un móvil o tableta también se usan los controles táctiles (como en la APK)
 // (y en el navegador de una tele: así los campos de texto abren el teclado de la tele)
@@ -101,7 +103,6 @@ global.ajustes_abrir = false
 global.rueda_sonidos_sec = 0   // última sección abierta en la rueda de los sonidos   // (app nativa) abrir los Ajustes al volver de la web
 global.apk_red_datos = ""
 global.apk_red_visible = false   // (web) si la web de la APK está a la vista
-global.red_abierta = false   // (APK nativa) si está abierta la web del multijugador en red
 tv_esc_soltar = false
 global.modo_noche = 0
 global.entorno = "ground"
@@ -121,7 +122,7 @@ global.sf_req = -1
 global.sf_envios = {}
 global.sf_jugados = ""     // códigos ya jugados (para no repetir)
 global.vol_musica = 1; pegado_init()
-global.sfx_vol = 1; global.sfx_vuelve = 0.1; global.sfx_tele = 0; global.musica_voces = []; global.camara_invertida = 0; global.camara_offset = 0   // (aj_api_cargar)
+global.sfx_vol = 1; global.sfx_vuelve = 0.1; global.sfx_tele = 0; global.musica_voces = []; global.camara_invertida = 0; global.cam_dif = 0; global.cam_dorm = []; global.camara_offset = 0   // (aj_api_cargar)
 aniv_iniciar()             // Super Anniversary World (scr_aniversario)
 global.sf_resultado = ""   // cómo acabó el último nivel: superado, skip, gameover, salir
 global.difficultyd = -1
@@ -141,23 +142,19 @@ global.showfps = 0
 scr_init_globals()
 global.gw = 384
 global.gh = 216
-if IS_WEB
-{
-    // font_add() con TTF no dibuja nada con WebGL en HTML5: usamos las fuentes del juego ya rasterizadas
-    global.font_google_legacy = fnt_web_legacy
-    global.font_google = fnt_web_main
-    window_set_cursor(cr_none)
-}
-else
-{
-    global.font_google_legacy = font_add("font_as.ttf", 12, 0, 0, 32, 128)
-    global.font_google = font_add("fontcjk.ttf", 12, 0, 0, 32, 128)
-}
+// Las letras del juego ya rasterizadas (font_add() con TTF no dibuja nada en HTML5, y en PC y Android no tendría la letra HD)
+global.font_google_legacy = fnt_web_legacy
+global.font_google = fnt_web_main
+if IS_WEB window_set_cursor(cr_none)
+prueba_red = false
+permiso_t = -1   // fotogramas en la pantalla de título que faltan para pedir el permiso de Android
+// Para probar en PC sin cuenta: SMMWE_PRUEBA=maker abre la pantalla del creador
+prueba = (os_type == os_windows && !IS_WEB) ? environment_get_variable("SMMWE_PRUEBA") : ""
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V3.0.0"   // versión de la web (la del último release)
-global.descver = "Build ver. 3.6.0 Web " + global.ver + " - 25122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
+global.ver = "V4.0.0"   // versión de la web (la del último release)
+global.descver = "Build ver. 3.6.0 V2 Web " + global.ver + " - 27122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
 admin_msg_t = 0          // cuándo empezó a verse el primero (get_timer, ms)
@@ -169,6 +166,17 @@ global.wdigits_NSMBU = font_add_sprite_ext(spr_NSMBU_numbers, "0123456789", 0, 0
 global.wdigits_NSMBU_points = font_add_sprite_ext(spr_NSMBU_numbers_points, "0123456789", 0, 0)
 global.big_digits = font_add_sprite_ext(spr_numbers_big, "0123456789", 0, 0)
 global.time_digits = font_add_sprite_ext(spr_numbers_time, "0123456789", 0, 0)
+global.rue5_t = -99999
+global.rue5_ok = 0
+global.pan5_pinta = 0
+global.sup5_x = [0, 0, 0, 0, 0]
+global.sup5_y = [0, 0, 0, 0, 0]
+global.sup5 = [-1, -1, -1, -1, -1]   // animaciones de la 5.0.0 (scr_anim_hover)
+global.pan5_t = 0
+global.pan5_dir = 0
+global.pan5_spr = spr_cronometro
+global.trans5 = 0
+global.trans5_t = 0
 global.time_digits_white = font_add_sprite_ext(spr_numbers_time_white, "0123456789", 0, 0)
 global.numbers_lives = font_add_sprite_ext(spr_numbers_lives, "0123456789/", 0, 0)
 directorio_temp = ""
@@ -216,6 +224,11 @@ tv_juego_antes = -1   // Android TV: si se está jugando un nivel
 // Teles flojas: si jugando no llega a la velocidad normal durante unos segundos, se quitan las
 // sombras (lo que más cuesta dibujar: repasa todo el nivel cada fotograma) para que no vaya a tirones
 global.tv_ligero = false
+global.rel_ks = relieve_3dw_ks()
+sombra_tablas()
+global.rel_vez = 0     // veces que ha salido o se ha ido el relieve de 3D World (ver relieve_3dw_pieza)
+global.ligero = 0      // móvil que no llega a los fps: 1 sin relieve de 3D World, 2 tampoco sombras (ver Step)
+ligero_t = 0
 tv_lento = 0
 
 // ---- Android TV: mando de la tele -------------------------------------------------------------

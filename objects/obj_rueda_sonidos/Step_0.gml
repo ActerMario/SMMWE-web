@@ -18,7 +18,8 @@ if (cerrando > 0)
 }
 t++
 anim += 0.3
-if (esc < 1)
+if (global.hd) esc = rueda_crece(t * 1000 / 60)
+else if (esc < 1)
 {
 	esc += 0.07
 	if (esc > 1) esc = 1
@@ -64,7 +65,7 @@ if (_tipo != encima || _val != encima_v)
 		snd3dw_play(snd_panel_right_move, 0, false)
 	}
 }
-if (t < 16) exit
+if (t < (global.hd ? 24 : 16)) exit
 if (mj_kp(global.izquierda)) cambiar(pag - 1, -1)
 else if (mj_kp(global.derecha)) cambiar(pag + 1, 1)
 else if (mouse_check_button_pressed(mb_left))

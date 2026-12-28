@@ -176,6 +176,14 @@ function mj_cual(_todos = false) {
 
 // Para los que acompañan a un Mario (la transformación del power-up...): pone en las globales las
 // de SU Mario. Si no, el power-up se lo lleva (o lo muestra) el Mario que se cargó el último
+// En las versiones nativas (Android y PC) no se puede interceptar "obj_mario.algo" como en la web: al compilarlas,
+// tools/nativo_mario.py cambia en la copia del código cada "obj_mario.algo" por "mj_uno().algo"
+function mj_uno() {
+	if (!global.mj_activo) return obj_mario
+	var _m = mj_cual(false)
+	return instance_exists(_m) ? _m : obj_mario
+}
+
 function mj_cargar_mio() {
 	if (!global.mj_activo) return 1
 	if (!variable_instance_exists(id, "mj_mio") || !instance_exists(mj_mio)) mj_cual(true)
@@ -323,15 +331,15 @@ function mj_empezar(_jugadores) {
 	global.mj_ctx = noone
 	global.mj_lider = noone
 	global.mj_activo = true
-	web_mj_instalar(obj_mario)
-	web_mj_activo(1)
+	if (IS_WEB) web_mj_instalar(obj_mario)
+	if (IS_WEB) web_mj_activo(1)
 	if (!instance_exists(obj_mj_control)) instance_create_depth(0, 0, -15000, obj_mj_control)
 }
 
 function mj_terminar() {
 	if (!global.mj_activo) exit
 	global.mj_activo = false
-	web_mj_activo(0)
+	if (IS_WEB) web_mj_activo(0)
 	global.jugador = global.mj_jugador_orig
 	global.mj_dueno = noone
 }
@@ -620,9 +628,19 @@ function mp_fin_nivel() {
 }
 
 // Entrada de este paso en red (en vez de leer los mandos de los jugadores)
+// Solo en las pruebas: el estado de cada jugador en cada fotograma, para comparar dos copias
+function mp_traza(_f) {
+	var _t = "T " + string(_f) + " n" + string(instance_count)
+	for (var j = 0; j < array_length(global.mj_in); j++) _t += " b" + string(global.mj_in[j].c)
+	with (obj_mario) _t += " | " + string(variable_instance_exists(id, "mj_j") ? mj_j : undefined) + " " + string_format(x, 0, 5) + " " + string_format(y, 0, 5) + " " + string_format(hspeed, 0, 5) + " " + string_format(vspeed, 0, 5) + " " + string_format(gravity, 0, 5) + " s" + string(state) + " " + object_get_name(object_index) + " " + sprite_get_name(sprite_index) + " " + string_format(image_index, 0, 4) + " " + string(bbox_left) + " " + string(bbox_right) + " " + string(bbox_top) + " " + string(bbox_bottom)
+	if (instance_count < 12) with (all) _t += " | " + object_get_name(object_index) + " a" + string(alarm[0]) + "," + string(alarm[1]) + "," + string(alarm[2]) + " y" + string_format(y, 0, 2) + " i" + string_format(image_alpha, 0, 3)
+	show_debug_message(_t)
+}
+
 function mp_actualizar_entrada() {
 	if (!global.mp_corriendo) exit
-	web_mp_local(global.mp_pausa > 0 ? 0 : mj_leer(MJ_RED_LOCAL))   // en el menú de pausa no te mueves
+	var _escribe = (instance_exists(obj_mj_control) && !is_undefined(obj_mj_control.chat_txt))
+	web_mp_local((global.mp_pausa > 0 || _escribe) ? 0 : mj_leer(MJ_RED_LOCAL))   // en el menú de pausa o escribiendo no te mueves
 	var _f = web_mp_frame()
 	for (var j = 0; j < array_length(global.mj_jug); j++)
 	{
@@ -662,6 +680,7 @@ function mp_actualizar_entrada() {
 		with (obj_mario) _s += floor(x) * 3 + floor(y) * 7
 		global.mp_desync = web_mp_suma(_f, _s)
 	}
+	if (obj_persistent.prueba_red) mp_traza(_f)
 	web_mp_avanzar()
 }
 
@@ -702,6 +721,7 @@ function mp_pausa_paso() {
 	var _mx = device_mouse_x_to_gui(0) / _s - global.pant_dx, _my = device_mouse_y_to_gui(0) / _s - global.pant_dy
 	var _a = [pausa_hover, pausa_voto, pausa_rep, pausa_aj]
 	// 1 Continuar, 2 Volver a empezar (bloqueado: en red no se puede reiniciar solo para uno), 3 Salir
+	if (!IS_WEB && os_type == os_android) { _mx = device_mouse_x_to_gui(0) * global.gw / display_get_gui_width(); _my = device_mouse_y_to_gui(0) * global.gh / display_get_gui_height() }   // (los toques ya llegan arreglados)
 	pausa_hover = 0
 	if (_libre && _mx >= MP_PAUSA_BX && _mx < MP_PAUSA_BX + sprite_get_width(spr_bt_parent))
 		for (var k = 0; k < 3; k++) if (k != 1 && _my >= MP_PAUSA_BY + k * 26 && _my < MP_PAUSA_BY + k * 26 + sprite_get_height(spr_bt_parent)) pausa_hover = k + 1
@@ -850,10 +870,10 @@ function mp_pausa_dibujar() {
 	draw_set_colour(c_white)
 }
 function mp_pausa_esquinas(_x, _y, _w, _h) {
-	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x, _y, 1, 1, 0, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y, 1, 1, 270, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x, _y + _h, 1, 1, 90, c_white, 1)
-	draw_sprite_ext(spr_nm_buttons_hover, pausa_anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, pausa_anim, _x, _y, 1, 1, 0, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, pausa_anim, _x + _w, _y, 1, 1, 270, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, pausa_anim, _x, _y + _h, 1, 1, 90, c_white, 1)
+	esquina_hover(spr_nm_buttons_hover, pausa_anim, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
 }
 
 // Multijugador: el botón P, el POW y los power-ups colocados en el nivel vuelven a salir en su
@@ -910,4 +930,60 @@ function mj_reponer_paso() {
 		_r.id = _n
 		_r.t = 0
 	}
+}
+
+// Solo en las pruebas: cómo choca y cómo sortea cada motor (se compara con lo mismo en la web)
+function mp_sonda() {
+	random_set_seed(12345); var _t = "S azar"
+	for (var i = 0; i < 8; i++) _t += " " + string_format(random(1), 0, 8)
+	for (var i = 0; i < 8; i++) _t += " " + string(irandom(99))
+	for (var i = 0; i < 8; i++) _t += " " + string(choose(1, 2, 3))
+	for (var i = 0; i < 8; i++) _t += " " + string_format(random_range(-3, 5), 0, 6)
+	for (var i = 0; i < 8; i++) _t += " " + string(irandom_range(10, 30))
+	show_debug_message(_t)
+	var _s = instance_create_depth(1000, 1000, 0, obj_solid)
+	_s.sprite_index = spr_square; _s.mask_index = spr_square
+	for (var p = 0; p < 2; p++) for (var k = 0; k < 4; k++)
+	{
+		_t = "S rect" + string(p) + " " + string(k) + " bb " + string(_s.bbox_left) + "," + string(_s.bbox_right) + "," + string(_s.bbox_top) + "," + string(_s.bbox_bottom) + " "
+		for (var d = -12; d <= 12; d++)
+		{
+			var _d = d / 4, _r = 0
+			if (k == 0) _r = collision_rectangle(_s.bbox_left - 5 + _d, 1002, _s.bbox_left + _d, 1006, obj_solid, p, 0)
+			if (k == 1) _r = collision_rectangle(_s.bbox_right + _d, 1002, _s.bbox_right + 5 + _d, 1006, obj_solid, p, 0)
+			if (k == 2) _r = collision_rectangle(1002, _s.bbox_top - 5 + _d, 1006, _s.bbox_top + _d, obj_solid, p, 0)
+			if (k == 3) _r = collision_rectangle(1002, _s.bbox_bottom + _d, 1006, _s.bbox_bottom + 5 + _d, obj_solid, p, 0)
+			_t += (_r != noone) ? "1" : "0"
+		}
+		show_debug_message(_t)
+	}
+	for (var p = 0; p < 2; p++) for (var k = 0; k < 4; k++)
+	{
+		_t = "S punto" + string(p) + " " + string(k) + " "
+		for (var d = -12; d <= 12; d++)
+		{
+			var _d = d / 4, _r = 0
+			if (k == 0) _r = collision_point(_s.bbox_left + _d, 1004, obj_solid, p, 0)
+			if (k == 1) _r = collision_point(_s.bbox_right + _d, 1004, obj_solid, p, 0)
+			if (k == 2) _r = collision_line(1002, _s.bbox_top + _d, 1006, _s.bbox_top + _d, obj_solid, p, 0)
+			if (k == 3) _r = collision_line(1002, _s.bbox_bottom + _d, 1006, _s.bbox_bottom + _d, obj_solid, p, 0)
+			_t += (_r != noone) ? "1" : "0"
+		}
+		show_debug_message(_t)
+	}
+	var _o = instance_create_depth(0, 0, 0, obj_solid); _o.sprite_index = spr_mario_small_idle; _o.mask_index = -1
+	for (var k = 0; k < 4; k++)
+	{
+		_t = "S sitio " + string(k) + " "
+		for (var d = -80; d <= 80; d++)
+		{
+			var _d = d / 4
+			with (_o) _t += place_meeting((k < 2) ? 1000 + ((k == 0) ? -8 : 24) + _d : 1008.25 * 1, (k < 2) ? 985 : 1000 + ((k == 2) ? -32 : 0) + _d, _s) ? "1" : "0"
+		}
+		show_debug_message(_t)
+	}
+	_t = "S cajas"
+	for (var d = 0; d < 8; d++) { _o.x = 1000 + d / 8; _o.y = 900 - d / 8; _t += " " + string(_o.bbox_left) + "," + string(_o.bbox_right) + "," + string(_o.bbox_top) + "," + string(_o.bbox_bottom) }
+	show_debug_message(_t)
+	instance_destroy(_o); instance_destroy(_s)
 }

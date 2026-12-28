@@ -52,5 +52,5 @@ switch obj_panel_expand.value
     default:
         image_index = 3
 }
-
-
+rueda_t0 = current_time
+rueda_ult = current_time

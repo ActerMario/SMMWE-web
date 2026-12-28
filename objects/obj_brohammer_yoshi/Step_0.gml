@@ -7,6 +7,6 @@ if (vspeed > 4)
     vspeed = 4
     gravity = 0
 }
-if (x < (vista_x() - 32) || x > ((vista_der()) + 32) || y > ((vista_aba()) + 32))
+if (x < (logica_x() - 32) || x > ((logica_der()) + 32) || y > ((vista_aba()) + 32))
     instance_destroy()
 

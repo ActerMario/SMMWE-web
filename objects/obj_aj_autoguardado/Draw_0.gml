@@ -1,5 +1,6 @@
 draw_self()
-draw_sprite_ext(spr_aj_disquete, 0, x, y, 0.2, 0.2, 0, c_white, 1)   // (icono a 5x)
+if (global.hd) draw_sprite_ext(spr_aj_disquete, 0, x, y, 0.2, 0.2, 0, c_white, 1)
+else draw_sprite(spr_aj_disquete_px, 0, x, y)
 draw_set_font(global.font_google)
 draw_set_color(tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16)))
 draw_set_halign(fa_left)

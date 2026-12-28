@@ -17,11 +17,10 @@ function newer_sync(_poner) {
 		global.nw_copias = []
 		global.nw_mcopias = []
 	}
-	var _q = newer_es(), _pj = global.jugador
-	if (variable_global_exists("mj_activo") && global.mj_activo) _pj = global.mj_jugador_orig
-	// Con Luigi, Luigi manda (luigi_nsmbu_sync)
-	var _m = _q && _pj != 1
-	if (_poner && variable_global_exists("lui_activo") && global.lui_activo) _m = false
+	var _q = newer_es()
+	// Con otro personaje, él manda (luigi_nsmbu_sync)
+	var _m = _q && pj_principal() < 1
+	if (_poner && variable_global_exists("lui_puesto") && global.lui_puesto != 0) _m = false
 	if (_q == _poner && _q != global.nw_activo)
 	{
 		glitch_quitar()   // (glitch_sync los vuelve a poner encima)
@@ -33,6 +32,13 @@ function newer_sync(_poner) {
 		newer_cambiar(newer_mario_lista(), global.nw_mcopias, _m)
 		global.nw_mario = _m
 	}
+}
+
+// (antes de poner a otro personaje, ver luigi_nsmbu_sync)
+function newer_mario_quitar() {
+	if (!variable_global_exists("nw_mario") || !global.nw_mario) exit
+	newer_cambiar(newer_mario_lista(), global.nw_mcopias, false)
+	global.nw_mario = false
 }
 
 // Pone los snw_ de la lista guardando lo que había (sprite_assign solo copia referencias), o lo devuelve

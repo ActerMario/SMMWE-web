@@ -25,16 +25,6 @@ function onoff_plat_res(_c) {
 	return obj_onoffplatform_res
 }
 
-function onoff_plat_juego(_res) {
-	switch (_res)
-	{
-		case obj_onoffplatform_blue_res: return obj_onoffplatform_blue
-		case obj_onoffplatform_verde_res: return obj_onoffplatform_verde
-		case obj_onoffplatform_rosa_res: return obj_onoffplatform_rosa
-	}
-	return obj_onoffplatform
-}
-
 function onoff_plat_es_res(_o) {
 	return (_o == obj_onoffplatform_res || _o == obj_onoffplatform_blue_res || _o == obj_onoffplatform_verde_res || _o == obj_onoffplatform_rosa_res)
 }

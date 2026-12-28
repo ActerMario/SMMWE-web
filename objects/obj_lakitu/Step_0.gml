@@ -13,9 +13,9 @@ if (activated == 1)
 {
     if instance_exists(obj_mario)
     {
-        if (x >= (camera_get_view_x(view_get_camera(0)) + ((camera_get_view_width(view_get_camera(0)) / 2) + lurerange)))
+        if (x >= ((camera_get_view_x(view_get_camera(0)) - global.cam_dif) + ((camera_get_view_width(view_get_camera(0)) / 2) + lurerange)))
             dir = 1
-        else if (x <= ((camera_get_view_x(view_current) + (camera_get_view_width(view_current) / 2)) - lurerange))
+        else if (x <= (((camera_get_view_x(view_current) - global.cam_dif) + (camera_get_view_width(view_current) / 2)) - lurerange))
             dir = -1
         if (x > obj_mario.x)
             direct = -1
@@ -44,17 +44,17 @@ if (activated == 1)
         timer++
     }
 }
-if (x >= ((camera_get_view_x(view_current) + camera_get_view_width(view_current)) + 64))
+if (x >= (((camera_get_view_x(view_current) - global.cam_dif) + camera_get_view_width(view_current)) + 64))
 {
     if (activated == 1)
-        x = (camera_get_view_x(view_current) + (camera_get_view_width(view_current) + 64))
+        x = ((camera_get_view_x(view_current) - global.cam_dif) + (camera_get_view_width(view_current) + 64))
 }
-else if (x <= (camera_get_view_x(view_current) - 64))
+else if (x <= ((camera_get_view_x(view_current) - global.cam_dif) - 64))
 {
     if (activated == 1)
-        x = (camera_get_view_x(view_current) - 64)
+        x = ((camera_get_view_x(view_current) - global.cam_dif) - 64)
 }
-if (x < (camera_get_view_x(view_current) + (camera_get_view_width(view_current) + 64)) && x > (camera_get_view_x(view_current) - 64))
+if (x < ((camera_get_view_x(view_current) - global.cam_dif) + (camera_get_view_width(view_current) + 64)) && x > ((camera_get_view_x(view_current) - global.cam_dif) - 64))
 {
     if (activated == 0)
     {

@@ -5,7 +5,6 @@ if (vdy_menu != floor(global.vdy))
 	var _e = floor(global.vdy) - vdy_menu
 	vdy_menu = floor(global.vdy)
 	with (obj_button_close_menu) y -= _e
-	with (obj_profile) y += _e
 	with (obj_settings_button) y += _e
 }
 if (vdx_menu != global.vdx)   // cambia el tamaño de la ventana con el menú abierto
@@ -14,7 +13,6 @@ if (vdx_menu != global.vdx)   // cambia el tamaño de la ventana con el menú ab
 	vdx_menu = global.vdx
 	with (obj_button_close_menu) x += _d
 	with (obj_button_home) x += _d
-	with (obj_profile) x += _d
 	with (obj_settings_button) x += _d
 }
 if (cerrando)

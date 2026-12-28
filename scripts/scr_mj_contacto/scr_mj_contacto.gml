@@ -35,7 +35,7 @@ function mj_contactos() {
 }
 
 function mj_contacto(_a, _b) {
-	if (mj_lo_lleva(_a) || mj_lo_lleva(_b)) exit
+	if (mj_lo_lleva(_a) || mj_lo_lleva(_b) || mj_en_boca(_a) || mj_en_boca(_b)) exit
 	var _ov = min(_a.bbox_right, _b.bbox_right) - max(_a.bbox_left, _b.bbox_left) + 1
 	if (_ov <= 0) exit
 	if (_a.bbox_bottom < _b.bbox_top || _b.bbox_bottom < _a.bbox_top) exit
@@ -113,7 +113,7 @@ function mj_agarrar_paso() {
 		with (obj_mario) if (id != _yo && variable_instance_exists(id, "mj_j") && mj_j == j)
 		{
 			if (bbox_right < _x1 || bbox_left > _x2 || bbox_bottom < _y1 + 4 || bbox_top > _y2 - 4) continue
-			if (state >= 3 || mj_yoshi > 0 || disablecontrols != 0 || mj_lleva_a(id) || mj_lo_lleva(id)) continue
+			if (state >= 3 || mj_yoshi > 0 || disablecontrols != 0 || mj_lleva_a(id) || mj_lo_lleva(id) || mj_en_boca(id)) continue
 			if (abs(x - _yo.x) < _dist)
 			{
 				_dist = abs(x - _yo.x)
@@ -165,6 +165,7 @@ function mj_soltar(_lanza) {
 // (al principio del Step y del End Step de cada Mario) si otro lo lleva, va encima de su cabeza sin moverse
 // por su cuenta. Con el salto se suelta. Devuelve true mientras va agarrado
 function mj_llevado_paso() {
+	if (mj_boca_paso()) return true   // está en la boca de un Yoshi
 	if (!global.mj_activo || mj_var(id, "mj_por") == noone) return false
 	if (!instance_exists(mj_por) || mj_var(mj_por, "mj_lleva") != id)   // el que lo llevaba ya no está
 	{
@@ -194,4 +195,104 @@ function mj_llevado_paso() {
 	image_index = 0
 	yview = _p.yview
 	return true
+}
+
+// ---------- Yoshi coge a otro jugador con la lengua ----------
+// La lengua lo trae a la boca, ahí se queda (no se lo traga ni le hace daño) y Yoshi lo escupe con el botón de siempre.
+// También sale si se bajan de Yoshi, si Yoshi se va o si entra en una tubería o una puerta.
+function mj_en_boca(_m) { return instance_exists(mj_var(_m, "mj_boca")) }
+
+// (en obj_tongue, cada paso) ¿toca a alguien?
+function mj_lengua_paso() {
+	if (!global.mj_activo || hunger != 0 || ready == 2 || mj_var(id, "mj_presa") != noone || !instance_exists(yo)) exit
+	if (yo.mouthholder != noone) exit
+	var _yo = yo, _x1 = min(tongue1x, x), _x2 = max(tongue1x, x) + 6, _y1 = y - 6, _y2 = y + 10, _p = noone
+	for (var j = 0; j < array_length(global.mj_jug); j++)
+		with (obj_mario) if (_p == noone && id != _yo.mj_fijo && variable_instance_exists(id, "mj_j") && mj_j == j)
+		{
+			if (bbox_right < _x1 || bbox_left > _x2 || bbox_bottom < _y1 || bbox_top > _y2) continue
+			if (state >= 3 || mj_yoshi > 0 || disablecontrols != 0 || mj_lleva_a(id) || mj_lo_lleva(id) || mj_en_boca(id)) continue
+			_p = id
+		}
+	if (_p == noone) exit
+	mj_presa = _p
+	ready = 1
+	alarm[0] = 4
+	_p.mj_boca = _yo.id
+	_p.holding = 0
+	snd3dw_play(snd_yoshi_eat, 0, false)
+}
+// (en obj_tongue, al volver a la boca)
+function mj_lengua_vuelve() {
+	var _p = mj_var(id, "mj_presa")
+	if (_p == noone || !instance_exists(_p) || mj_var(_p, "mj_boca") != yo) exit
+	yo.mj_dentro = _p
+	yo.mouthholder = obj_mario
+	yo.mouthsprite = noone
+}
+// (al principio del paso del jugador cogido) va con la lengua y luego dentro de la boca. true mientras siga ahí
+function mj_boca_paso() {
+	if (!global.mj_activo || mj_var(id, "mj_boca") == noone) return false
+	var _b = mj_boca, _yo = id, _l = noone
+	if (instance_exists(_b))
+	{
+		with (obj_tongue) if (mj_var(id, "mj_presa") == _yo) _l = id
+		if (_l == noone && mj_var(_b, "mj_dentro") != _yo) _b = noone
+	}
+	else _b = noone
+	if (_b == noone)   // ese Yoshi ya no está
+	{
+		mj_boca_sale(0, 1)
+		return false
+	}
+	if (_l != noone)
+	{
+		x = _l.x + 3
+		y = _l.y - 4
+	}
+	else
+	{
+		x = _b.x
+		y = _b.y - 6
+		visible = false
+	}
+	hspeed = 0
+	vspeed = 0
+	gravity = 0
+	direct = -_b.direct
+	state = 2
+	isduck = 0
+	stompstyle = 0
+	mask_index = spr_firemaker   // (diminuta: dentro no le da nada)
+	sprite_index = scr_marioidle()
+	image_index = 0
+	return true
+}
+// (en el jugador) sale de la boca: escupido hacia delante (1) o cayendo sin más (0)
+function mj_boca_sale(_lanza, _d) {
+	var _b = mj_var(id, "mj_boca")
+	mj_boca = noone
+	visible = true
+	mask_index = spr_smallmask   // (su paso pone la que toca)
+	state = 2
+	jumpnow = 2
+	gravity = 0
+	hspeed = 0
+	vspeed = 0
+	if (_lanza)
+	{
+		direct = _d
+		x += _d * 16
+		hspeed = _d * 3.4
+		vspeed = -1.5
+		if (!mj_libre(id, 0)) x -= _d * 16   // (pegado a una pared)
+	}
+}
+// (en obj_yoshi2) suelta al que lleve dentro
+function mj_yoshi_suelta(_lanza) {
+	var _p = mj_var(id, "mj_dentro"), _d = direct
+	mj_dentro = noone
+	if (mouthholder == obj_mario) mouthholder = noone
+	if (_p == noone || !instance_exists(_p)) exit
+	with (_p) mj_boca_sale(_lanza, _d)
 }

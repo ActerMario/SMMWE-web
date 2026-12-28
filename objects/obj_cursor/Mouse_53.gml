@@ -1,4 +1,5 @@
 if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
+if (serp_clic(true)) exit   // tirador del camino de un bloque serpiente
 if (room == rm_editor 
 and instance_exists(obj_levelmanager) 
 and obj_levelmanager.editor == 1 

@@ -21,7 +21,7 @@ function aj_api_cargar() {
 	global.autoguardado = clamp(floor(ini_read_real("juego", "autoguardado", 0)), 0, 7)
 	ini_close()
 	if (!variable_global_exists("unlock_fps")) global.unlock_fps = 0
-	global.ag_t = current_time; global.ag_de = ""; global.ag_f = 0   // guardado automático: desde cuándo cuenta, de qué nivel y pasos que faltan
+	global.ag_t = current_time; global.ag_de = ""; global.ag_f = 0; global.ag_aviso = -99999   // guardado automático: desde cuándo cuenta, de qué nivel y pasos que faltan
 }
 
 function aj_juego_guardar() {
@@ -95,6 +95,9 @@ function aj_pagina2_crear() {
 	if (global.api_manual == 1)
 		aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set)
 	if (obj_persistent.modo_android == 0) aj_crear(aj_vx() + 231, aj_vy() + 51, obj_aj_fps)   // (en móvil no sale, como en la 3.6.0)
+	else if (!IS_WEB)   // APK: 16:9, 4:3, estirada y completa sin estirar
+		for (var i = 0; i < 4; i++) with (aj_crear(aj_vx() + 231 + 29 * i, aj_vy() + 51, obj_window_select)) { value = i; image_draw = i; active = (clamp(global.w_scale, 1, 4) == i + 1) ? 1 : 0 }
+	if (IS_WEB || global.hd_hay) aj_crear(aj_vx() + 231, aj_vy() + 100, obj_btn_settings_hd)   // gráficos en HD (en la web lo aplica tools/hd/hd.py leyendo global.hd; en PC y Android, hd_paso)
 	aj_crear(aj_vx() + 8, aj_vy() + 144, obj_aj_camara)
 	aj_crear(aj_vx() + 12, aj_vy() + 176, obj_aj_offset)
 }
@@ -104,6 +107,8 @@ function aj_pagina2_destruir() {
 	instance_destroy(obj_aj_api)
 	instance_destroy(obj_aj_api_set)
 	instance_destroy(obj_aj_fps)
+	instance_destroy(obj_window_select)
+	instance_destroy(obj_btn_settings_hd)
 	instance_destroy(obj_aj_camara)
 	instance_destroy(obj_aj_offset)
 }
@@ -148,7 +153,7 @@ function aj_seguir_camara() {
 		{
 			if (!variable_instance_exists(id, "aj_desp")) { aj_desp = 0; aj_despy = 0 }
 			var _x0 = x + _dx - aj_desp   // donde iría en los 384 de siempre
-			aj_desp = (_x0 - _cx < 190) ? -_ancho : _ancho
+			aj_desp = (_x0 - _cx < 190 && object_index != obj_aj_autoguardado) ? -_ancho : _ancho   // (el autoguardado, al lado de Aceptar)
 			xstart += _x0 + aj_desp - x
 			x = _x0 + aj_desp
 			var _y0 = y + _dy - aj_despy
@@ -219,10 +224,21 @@ function autoguardar_paso() {
 			else if (!directory_exists(global.directorio)) directory_create(global.directorio)
 		}
 		SaveStringToFile(global.directorio + global.save_changes, nivel_serializar())
-		scr_toast(0, tr("Guardado automático", "Autosaved", "Salvo automaticamente", "Salvataggio automatico", "已自动保存"))
+		global.ag_aviso = current_time
 	}
 	global.instance_deactivate = 1
 	global.ag_t = current_time
+}
+
+// El disquete con el visto que sale abajo a la derecha al guardarse solo, como en la 5.0.0 (lo pide obj_zona_boton)
+function autoguardar_aviso() {
+	var _t = current_time - global.ag_aviso
+	if (_t < 0 || _t > 2200) exit
+	var _s = 1, _a = 1
+	if (_t < 200) _s = _t / 200 * 1.15
+	else if (_t < 300) _s = 1.15 - 0.15 * (_t - 200) / 100
+	else if (_t > 1900) _a = 1 - (_t - 1900) / 300
+	draw_sprite_ext(spr_ag_aviso, 0, vista_x() + vista_w() - 54, vista_y() + vista_h() - 35, _s, _s, 0, c_white, _a)
 }
 
 // ---- El menú principal empuja la pantalla ----
@@ -233,7 +249,6 @@ function menu_mover(_px) {
 	if (_d == 0) exit
 	with (obj_button_close_menu) x += _d
 	with (obj_button_home) x += _d
-	with (obj_profile) x += _d
 	with (obj_settings_button) x += _d
 }
 // Lo que ya hay dibujado (el nivel y sus botones) se vuelve a dibujar _px más a la izquierda

@@ -6,17 +6,19 @@ var _izq = (pag + 7) mod 8, _der = (pag + 1) mod 8
 if (rt < 1) rueda_anima(true, rt, rde, pag, rdir, _x, _y)
 else
 {
-	rueda_pinta(true, _izq, _x + 65, _y + 126, 0.5, 0, 0, 1)
-	rueda_pinta(true, _der, _x + 319, _y + 126, 0.5, 0, 0, 1)
-	draw_sprite(spr_next_before, 0, _x + 51, _y + 111)
-	draw_sprite(spr_next_before, 1, _x + 304, _y + 111)
+	rueda_pinta(true, _izq, _x + 65, _y + 126, 0.5 * esc, 0, 0, 1)
+	rueda_pinta(true, _der, _x + 319, _y + 126, 0.5 * esc, 0, 0, 1)
+	var _d5 = 14.5 * (1 - esc)
+	draw_sprite_ext(spr_next_before, 0, _x + 51 + _d5, _y + 111 + _d5, esc, esc, 0, c_white, 1)
+	draw_sprite_ext(spr_next_before, 1, _x + 304 + _d5, _y + 111 + _d5, esc, esc, 0, c_white, 1)
 }
 // Rueda
 if (rt >= 1)
 {
-draw_sprite_ext(spr_rueda_sonidos, pag, _x + 192, _y + 125, esc, esc, 0, c_white, 1)
-if (esc >= 1)
+if (esc < 1) rueda_pinta(true, pag, _x + 192, _y + 125, esc, 1, 1, 1)   // abriéndose, ya con sus sonidos
+else
 {
+	draw_sprite_ext(spr_rueda_sonidos, pag, _x + 192, _y + 125, 1, 1, 0, c_white, 1)
 	var _c = cartas[pag], _s = sitios[pag]
 	if (porcion >= 0 && objs[_c[porcion]] != -1)
 		draw_sprite(spr_rueda_sonidos_porcion, primera[pag] + porcion, _x + 192, _y + 125)
@@ -39,9 +41,11 @@ for (var _i = 0; _i < 5; _i++)
 {
 	if (_i == sec) continue
 	var _bx = _x + boton_x(_i)
+	if (global.hd) draw_sprite_ext(spr_rueda_sonidos_boton, _i, _bx, _y + 15, 1, 1, 0, c_black, 0.22)   // sombra de la 5.0.0
 	draw_sprite(spr_rueda_sonidos_boton, _i, _bx, _y + 13)
 	if (encima == "boton" && encima_v == _i) carro_esquinas(_bx, _y + 13, 22, 20)
 }
+if (global.hd) draw_sprite_ext(spr_rueda_sonidos_cabecera, sec, _x + 133, _y + 15, 1, 1, 0, c_black, 0.22)
 draw_sprite(spr_rueda_sonidos_cabecera, sec, _x + 133, _y + 13)
 draw_set_font(global.font_google)
 draw_set_color(make_colour_rgb(89, 15, 16))
@@ -59,6 +63,13 @@ if (_num > 1)
 	for (var _i = 0; _i < _num; _i++)
 	{
 		var _es = (pag_ini[sec] + _i == pag), _r = _es ? 2 : 1
+		if (global.hd)
+		{
+			var _hx = _x + 133 + 60 - (_num - 1) * 6 + _i * 12
+			draw_sprite_ext(spr_punto_rueda, 0, _hx, _y + 41, 1, 1, 0, c_black, _es ? 0.22 : 0.1)
+			draw_sprite_ext(spr_punto_rueda, 0, _hx, _y + 40, 1, 1, 0, _col, _es ? 1 : 0.45)
+			continue
+		}
 		var _cx = _x + 133 + 60 - (_num - 1) * 4 + _i * 8, _cy = _y + 40
 		draw_set_color(_es ? _col : merge_colour(_col, c_black, 0.35))
 		draw_rectangle(_cx - _r, _cy - 1, _cx + _r, _cy + 1, false)

@@ -5,4 +5,4 @@ with (obj_button_ok)
     instance_destroy()
 can_time = 0
 obj_panel_time.active = 0
-
+panel5_cierra()

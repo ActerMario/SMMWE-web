@@ -45,7 +45,7 @@ function rueda_apuntar()
 			}
 		}
 		with (obj_card_circle) instance_destroy()
-		array_push(_todas, [_l, (sprite_index == spr_panel_circle_7) ? 7 : 8, floor(image_index)])
+		array_push(_todas, [_l, (sprite_index == spr_panel_circle_7) ? 7 : 8, floor(image_index), image_selected])
 	}
 	type = _tipo
 	sprite_index = _spr
@@ -54,6 +54,7 @@ function rueda_apuntar()
 	obj_panel_expand.header = _cab
 	obj_header.page = _pag
 	posicion = obj_panel_expand.value - 1
+	image_selected = _todas[posicion][3]   // lo del medio, desde que empieza a abrirse
 	obj_panel_expand.paginas = _todas
 }
 // Página que hay al lado (-1 = ninguna). _n = cuántas hay si da la vuelta, 0 si no
@@ -72,7 +73,7 @@ function rueda_pinta(_son, _p, _cx, _cy, _e, _f, _c, _a)
 	var _ca = lerp(0.85, 1, _f) * _a, _cen = 0, _cs = -1, _ci = 0
 	if (_son)
 	{
-		if (_f < 1) draw_sprite_ext(spr_rueda_sonidos_mini, _p, _cx, _cy, _e, _e, 0, c_white, _a)
+		if (_f < 1) draw_sprite_ext(spr_rueda_sonidos_mini, _p, _cx, _cy, _e, _e, 0, c_white, (1 - _f) * _a)
 		if (_f > 0) draw_sprite_ext(spr_rueda_sonidos_sin, _p, _cx, _cy, _e, _e, 0, c_white, _f * _a)
 		var _l = obj_rueda_sonidos.cartas[_p], _s = obj_rueda_sonidos.sitios[_p]
 		for (var _i = 0; _i < array_length(_l); _i++)
@@ -87,7 +88,7 @@ function rueda_pinta(_son, _p, _cx, _cy, _e, _f, _c, _a)
 	else
 	{
 		var _g = obj_panel_expand.paginas[_p]
-		if (_f < 1) draw_sprite_ext(spr_rueda_mini, _p, _cx, _cy, _e, _e, 0, c_white, _a)
+		if (_f < 1) draw_sprite_ext(spr_rueda_mini, _p, _cx, _cy, _e, _e, 0, c_white, (1 - _f) * _a)
 		if (_f > 0) draw_sprite_ext((_g[1] == 7) ? spr_panel_circle_7_sin : spr_panel_circle_sin, _g[2], _cx, _cy, _e, _e, 0, c_white, _f * _a)
 		var _l = _g[0]
 		for (var _i = 0; _i < array_length(_l); _i++)
@@ -145,8 +146,15 @@ function cab_pinta(_barra, _boton, _i, _x, _y, _w)
 	_w = round(_w)
 	if (_w <= 22)
 	{
+		if (global.hd) draw_sprite_ext(_boton, _i, _x, _y + 2, 1, 1, 0, c_black, 0.22)
 		draw_sprite(_boton, _i, _x, _y)
 		exit
+	}
+	if (global.hd)
+	{
+		draw_sprite_part_ext(_barra, _i, 60, 0, 1, 22, _x + 10, _y + 2, _w - 20, 1, c_black, 0.22)
+		draw_sprite_part_ext(_barra, _i, 0, 0, 10, 22, _x, _y + 2, 1, 1, c_black, 0.22)
+		draw_sprite_part_ext(_barra, _i, 111, 0, 10, 22, _x + _w - 10, _y + 2, 1, 1, c_black, 0.22)
 	}
 	draw_sprite_part_ext(_barra, _i, 60, 0, 1, 22, _x + 10, _y, _w - 20, 1, c_white, 1)
 	draw_sprite_part(_barra, _i, 0, 0, 10, 22, _x, _y)

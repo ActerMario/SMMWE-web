@@ -1,3 +1,18 @@
+// Código de un Mii pegado (Maker → Mii)
+if (mii_peticion != -1 && ds_map_find_value(async_load, "id") == mii_peticion)
+{
+    mii_peticion = -1
+    if (ds_map_find_value(async_load, "status") && string(ds_map_find_value(async_load, "result")) != "")
+    {
+        if (mii_importar(string(ds_map_find_value(async_load, "result"))))
+        {
+            mii_sucio = true
+            mii_ir(maker_pest)
+        }
+        else scr_toast(1, mm.mii_mal)
+    }
+    exit
+}
 // Cuadro de texto del sistema (Android): lo escrito va al campo y se suelta el foco, para que al volver a
 // tocar el campo se abra otra vez. En el chat, además, se envía
 if (ds_map_find_value(async_load, "id") == peticion_texto)

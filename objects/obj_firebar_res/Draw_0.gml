@@ -1,10 +1,11 @@
+bal_ini()
 var xExtra, yExtra, xExtra2, yExtra2;
 if ((!instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0))
     exit
 if (drag == 1)
-    draw_sprite_ext(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1)
+    rejilla_pinta(grid_selected, drop_lock, x, y, image_xscale, image_yscale, 0, c_white, 1)
 else if (mouse_up == 1 && global.cursor == 0)
-    draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
+    rejilla_pinta(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
 draw_sprite(spr_firebar_base, image_index, x_draw, y_draw)
 for (h = 0; h < size_x; h++)
 {
@@ -20,5 +21,5 @@ if (drag == 0)
     draw_sprite_ext(spr_firebar_move, draw_p, ((x + 8) + xExtra2), ((y + 8) + yExtra2), 1, 1, 0, c_white, 1)
 }
 if (mouse_up == 1 && drag == 0 && global.cursor == 2)
-    draw_sprite_ext(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
-
+    rejilla_pinta(grid_selected, 0, x, y, image_xscale, image_yscale, 0, c_white, 1)
+bal_fin()

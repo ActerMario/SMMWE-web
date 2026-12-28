@@ -447,12 +447,6 @@ function thwomp_mario_muere(_m)
 		instance_destroy()
 }
 
-// Editor: fuego (-> rojo) o hielo (-> de hielo) soltado encima de un Thwomp (self = obj_thwomp_res)
-function thwomp_rojo_res_crear()
-{
-	thwomp_res_convertir(obj_thwomp_rojo_res)
-}
-
 function thwomp_res_convertir(_obj)
 {
 	if (object_index == _obj)
@@ -758,11 +752,13 @@ function thwomp_rampa()
 	var _y1 = bbox_bottom + max(vspeed, 0) + 2
 	var _a = rampa_superficie(bbox_left + 1, bbox_bottom - 14, _y1)
 	var _b = rampa_superficie(bbox_right - 1, bbox_bottom - 14, _y1)
+	var _bq = global.bal_quien
 	var _s = _a
 	if (_s < 0 || (_b >= 0 && _b < _s))
 		_s = _b
 	if (_s >= 0 && (bbox_bottom + max(vspeed, 0)) >= (_s - 1))
 	{
+		if (_bq != noone) balancin_golpazo(_bq, (bbox_left + bbox_right) / 2)
 		y += ((_s - 1) - bbox_bottom)
 		vspeed = 0
 		gravity = 0
@@ -1523,7 +1519,7 @@ function pj_ropa_texto()
 	for (var _i = 0; _i < 19; _i++) _s += string(global.nm_ropa[_i]) + ","
 	_s += string(global.nm_piel)
 	for (var _i = 19; _i < array_length(global.nm_ropa); _i++) _s += "," + string(global.nm_ropa[_i])
-	return _s
+	return _s + mii_sufijo()   // tu Mii, detrás del último número
 }
 function pj_subir()
 {
@@ -1572,6 +1568,7 @@ function pj_cuenta_respuesta()
 			_piel = clamp(real(_p[19]), 0, 4)
 			for (var _i = 20; _i < min(array_length(_p), 24); _i++) _n[_i - 1] = clamp(real(_p[_i]), _min[_i - 1], _max[_i - 1])
 			global.nm_ropa = _n
+			mii_lee(_r.outfit)
 			global.nm_piel = _piel
 			var _ft = file_text_open_write(working_directory + "nm_ropa.dat")
 			file_text_write_string(_ft, pj_ropa_texto())
@@ -1625,7 +1622,8 @@ function skin_poner(_spr, _img = 0, _ropa = undefined, _dib = _spr)
 	}
 	if (!ds_map_exists(global.skin_marcados, _spr)) return false
 	// En el tema glitch, Mario y Luigi van sin gorra
-	var _sin_gorra = glitch_activo() && ds_map_find_value(global.skin_marcados, _spr) == 1
+	// (en NSMBU y Newer ya hay dibujos sin gorra; ver pj_sin_gorra)
+	var _sin_gorra = glitch_activo() && !pj_sin_gorra() && ds_map_find_value(global.skin_marcados, _spr) == 1
 	var _con = is_array(_ropa)
 	if (!_con && !_sin_gorra) return false
 	shader_set(sh_skin)
@@ -1664,7 +1662,7 @@ function skin_dibujar(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
 	var _j = jug_num(), _dib = jug_spr(_spr)
 	if (_dib != _spr) _img = jug_img(_spr, _dib, _img)
 	var _otro_apl = (variable_global_exists("mj_activo") && global.mj_activo && variable_instance_exists(id, "mj_aplasta") && mj_aplasta > 0)
-	var _sk = skin_poner(_spr, _img, skin_de(_j), _dib)
+	var _sk = false
 	// Otro jugador acaba de rebotar encima: se aplasta un poco y vuelve a su tamaño, sin despegar los pies
 	if (_otro_apl)
 	{
@@ -1673,6 +1671,8 @@ function skin_dibujar(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a)
 		_ys *= 1 - _f
 		_xs *= 1 + _f * 0.5
 	}
+	if (a3_dibuja(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a, _j)) exit   // 3D World: animaciones oficiales (scr_anim3d)
+	_sk = skin_poner(_spr, _img, skin_de(_j), _dib)
 	var _tuyo = pj_tex_spr(_spr, _dib, _j)   // tu personaje importado
 	if (_tuyo >= 0)
 	{
@@ -1867,25 +1867,21 @@ function jug_spr(_spr, _j = jug_num())
 {
 	if (!variable_global_exists("mj_activo") || !global.mj_activo || global.apariencia != 3) return _spr
 	if (_j < 0 || _j >= array_length(global.mj_jug)) return _spr
-	var _luigi = (global.mj_jug[_j].pj == 1)
-	if (_luigi == global.lui_activo) return _spr
-	var _3dw = (global.estilo_3dw == 1), _nw = newer_es()
+	var _pjj = global.mj_jug[_j].pj
+	if (_pjj < 0 || _pjj > 3) _pjj = 0
+	if (_pjj <= 1 && pj_sin_gorra()) _pjj += 4
+	if (_pjj == global.lui_puesto div 10) return _spr
 	if (!variable_global_exists("jug_sprs")) global.jug_sprs = ds_map_create()
-	var _clave = string(real(_spr)) + (_luigi ? "l" : "m") + string(global.estilo_3dw)
+	var _clave = string(real(_spr)) + ":" + string(_pjj) + ":" + string(global.estilo_3dw)
 	if (ds_map_exists(global.jug_sprs, _clave)) return ds_map_find_value(global.jug_sprs, _clave)
 	var _n = sprite_get_name(_spr), _r = -1
-	if (_luigi)
-	{
-		if (_3dw) _r = asset_get_index("s3dl_" + _n)
-		if (_r < 0) _r = asset_get_index("slui_" + _n)
-	}
+	if (_pjj > 0) _r = pj_sprite(_n, _pjj, global.estilo_3dw)
 	else
 	{
-		if (_3dw) _r = asset_get_index("s3dw_" + _n)
-		if (_nw) _r = asset_get_index("snw_" + _n)
-		if (_r < 0) _r = jug_copia(luigi_nsmbu_lista(), global.lui_copias, _n)
-		if (_r < 0 && _3dw) _r = jug_copia(luigi_gato_lista(), global.lui_gcopias, _n)
+		if (global.estilo_3dw == 1) _r = asset_get_index("s3dw_" + _n)
+		else if (global.estilo_3dw == 2) _r = asset_get_index("snw_" + _n)
 	}
+	if (_r < 0) _r = jug_copia(luigi_nsmbu_lista(), global.lui_copias, _n)
 	if (_r < 0) _r = _spr
 	ds_map_add(global.jug_sprs, _clave, _r)
 	return _r
@@ -2032,11 +2028,6 @@ function tv_tocar(_x, _y) { if (TV_NATIVO) tvTocar(_x, _y); else web_tv_tocar(_x
 function tv_toque_ed(_a, _x, _y) { if (TV_NATIVO) tvToqueEd(_a, _x, _y); else web_tv_toque_ed(_a, _x, _y); }
 
 // ---- Multijugador en red de la APK (la web en la misma ventana, WebCapa.java) ----
-// Lo que la app nativa le pasa a la web: sesión, personaje e idioma
-function apk_red_json()
-{
-    return json_stringify({ token: online_logged_in() ? global.online_token : "", user: online_logged_in() ? global.online_user : "", jugador: global.jugador, idioma: global.idioma })
-}
 // (web de la APK) un botón del menú principal: la web se cierra, lista otra vez en el multijugador en red, y la
 // app nativa va a esa pantalla
 function apk_red_salir(_destino)
@@ -2044,31 +2035,6 @@ function apk_red_salir(_destino)
     snd3dw_play(snd_modo_historia, 0, false)
     web_apk_ir(_destino)
     room_restart()
-}
-// (app nativa) la web se ha cerrado con un botón del menú
-function apk_red_llegar(_destino)
-{
-    if (_destino == "") exit
-    audio_stop_all()
-    global.type_consult = -4
-    global.map_consult = -4
-    switch (_destino)
-    {
-        case "editor": room_goto(rm_editor); break
-        case "guardabot": room_goto(rm_guardabot); break
-        case "desafio":
-        case "mundiales":
-            if (_destino == "desafio") global.sf_abrir = 1
-            if (room == rm_course_world) room_restart(); else room_goto(rm_course_world)
-            break
-        case "salir": scr_init_globals(); room_goto(rm_title); break
-        case "sesion": online_logout(); room_goto(rm_title); break
-        case "ajustes":
-            // Niveles Mundiales, con los Ajustes abiertos
-            global.ajustes_abrir = true
-            if (room == rm_course_world) room_restart(); else room_goto(rm_course_world)
-            break
-    }
 }
 // (web) aplica esos datos
 function apk_red_aplicar(_apk)
@@ -2148,6 +2114,35 @@ function px_elipse(_x1, _y1, _x2, _y2, _borde) {
 }
 // Como draw_roundrect_ext (los dos últimos tamaños son el diámetro de la esquina)
 function px_roundrect(_x1, _y1, _x2, _y2, _dx, _dy, _borde) {
+	if (global.hd == 1)   // en HD, la curva a cuarto de píxel
+	{
+		var _S = 0.25, _W = _x2 - _x1 + 1, _H = _y2 - _y1 + 1, _R = min(_dx / 2, floor(_H / 2)) / _S
+		for (var i = 0; i < _R; i++)
+		{
+			var _e = (_R - round(sqrt(_R * _R - (_R - i - 0.5) * (_R - i - 0.5)))) * _S, _L = _W - _e * 2
+			if (_borde && i * _S >= 1)
+			{
+				var _q = _R - 1 / _S, _k = i - 1 / _S, _f = 1 + (_q - round(sqrt(max(0, _q * _q - (_q - _k - 0.5) * (_q - _k - 0.5))))) * _S - _e
+				px_caja(_x1 + _e, _y1 + i * _S, _f, _S)
+				px_caja(_x1 + _e, _y2 + 1 - (i + 1) * _S, _f, _S)
+				px_caja(_x2 + 1 - _e - _f, _y1 + i * _S, _f, _S)
+				px_caja(_x2 + 1 - _e - _f, _y2 + 1 - (i + 1) * _S, _f, _S)
+			}
+			else
+			{
+				px_caja(_x1 + _e, _y1 + i * _S, _L, _S)
+				px_caja(_x1 + _e, _y2 + 1 - (i + 1) * _S, _L, _S)
+			}
+		}
+		var _m = _R * _S
+		if (_borde)
+		{
+			px_caja(_x1, _y1 + _m, 1, _H - _m * 2)
+			px_caja(_x2, _y1 + _m, 1, _H - _m * 2)
+		}
+		else px_caja(_x1, _y1 + _m, _W, _H - _m * 2)
+		exit
+	}
 	var _w = _x2 - _x1 + 1, _h = _y2 - _y1 + 1, _r = min(floor(_dx / 2), floor(_h / 2))
 	var _in = []
 	for (var i = 0; i < _r; i++) array_push(_in, _r - round(sqrt(_r * _r - (_r - i - 0.5) * (_r - i - 0.5))))
@@ -2197,4 +2192,297 @@ function px_estrella(_x, _y, _grande) {
 	px_caja(_x + 1, _y, 1, 1)
 	px_caja(_x, _y + 1, 3, 1)
 	px_caja(_x + 1, _y + 2, 1, 1)
+}
+
+// ---- Dibujar tu personaje con su ropa ----
+// Da al objeto que la llama las funciones del personaje (dibujar_pj, dibujar_icono...). La lista de la ropa está
+// explicada en obj_online_mundo
+#macro NM_ROPA_FILE "nm_ropa.dat"
+#macro NM_QUITAR 13
+#macro NM_N_ROPA 23
+function pj_funciones()
+{
+nm_cols = [c_white, make_colour_rgb(228, 24, 24), make_colour_rgb(40, 170, 60), make_colour_rgb(40, 100, 230), make_colour_rgb(250, 200, 0),
+    make_colour_rgb(250, 120, 20), make_colour_rgb(250, 110, 180), make_colour_rgb(140, 60, 200), make_colour_rgb(40, 40, 48),
+    make_colour_rgb(245, 245, 245), make_colour_rgb(140, 140, 150), make_colour_rgb(130, 80, 40), make_colour_rgb(110, 200, 250)]
+nm_cols_piel = [make_colour_rgb(255, 183, 98), make_colour_rgb(255, 214, 170), make_colour_rgb(232, 160, 100), make_colour_rgb(176, 112, 64), make_colour_rgb(112, 68, 38)]
+// Color de la camiseta de siempre de cada personaje (se ve al quitarse el chaleco)
+nm_camiseta_orig = [make_colour_rgb(140, 115, 24), make_colour_rgb(26, 145, 46), c_white, c_white]
+nm_estampados = [-1, 9, 8, 2, 10, 7, -2, -3, -4]   // -1 logo de Noentiendo, -2 Super Hermanos Mauricio, -3 la carita, -4 el fantasma (solo Acter_Mario, el último); si no, fotograma de spr_nm_icons (en grande)
+nm_chapas = [9, 8, 10, 7, 5, 2]
+// Centro del dibujo de cada fotograma de spr_nm_icons (no todos están centrados en sus 10x9)
+nm_icon_cen = [[5, 4], [5, 4], [4.5, 4], [4.5, 4], [5, 4], [6, 4], [5, 4], [4.5, 4.5], [3.5, 4.5], [5, 4], [5, 4], [3.5, 4]]
+if (!variable_global_exists("nm_surf_base")) global.nm_surf_base = -1   // superficie de 32x32 donde se juntan las capas del personaje
+if (!variable_global_exists("nm_surf")) global.nm_surf = -1   // superficie para recortar los accesorios por el borde de la camiseta   // fotogramas de spr_nm_icons: corazón, estrella, corazón azul, meta, bandera, calavera
+// Límites de cada valor de nm_ropa y la ropa de siempre
+nm_ropa_min = [0, 0, 0, 0, 0, 0, 0, 0, 0, -20, -20, -20, 0, 0, -20, -20, -20, -20, -20, 0, 0, 0, 0]
+nm_ropa_max = [12, 13, 13, 12, 12, 9, 6, 6, 6, 20, 20, 20, 4, 4, 20, 20, 20, 20, 20, 6, 6, 6, 6]
+nm_ropa_def = function() { return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 4, 4, 4, 4] }
+// Tamaño del estampado o de un accesorio (0 estampado, 1-3 accesorios): 0-6, 4 = normal
+nm_tam_f = [0.4, 0.55, 0.7, 0.85, 1, 1.15, 1.3]
+nm_tam = function(_ropa, _el) {
+    var _v = 4
+    if (array_length(_ropa) > 19 + _el) _v = _ropa[19 + _el]
+    return nm_tam_f[_v]
+}
+// Texto de la ropa (el archivo y el servidor): los 19 valores de antes, la piel y luego los tamaños,
+// para que las versiones de antes lo sigan entendiendo igual
+ropa_texto = function(_r, _piel) {
+    var _s = ""
+    for (var _i = 0; _i < 19; _i++) _s += string(_r[_i]) + ","
+    _s += string(_piel)
+    for (var _i = 19; _i < NM_N_ROPA; _i++) _s += "," + string(_r[_i])
+    return _s
+}
+// Texto → [ropa, piel], o undefined si no vale (con o sin los tamaños)
+ropa_leer = function(_s) {
+    var _p = string_split(_s, ","), _n = array_length(_p)
+    if (_n != 20 && _n != NM_N_ROPA + 1) return undefined
+    var _r = nm_ropa_def(), _piel = 0
+    try
+    {
+        for (var _i = 0; _i < 19; _i++) _r[_i] = clamp(real(_p[_i]), nm_ropa_min[_i], nm_ropa_max[_i])
+        _piel = clamp(real(_p[19]), 0, 4)
+        if (_n > 20) for (var _i = 19; _i < NM_N_ROPA; _i++) _r[_i] = clamp(real(_p[_i + 1]), nm_ropa_min[_i], nm_ropa_max[_i])
+        // Sale con su Mii: el código va en un hueco de más
+        var _mi = mii_de_texto(_s)
+        if (!is_undefined(_mi) && _mi[0] == 1) _r[NM_N_ROPA] = mii_codigo(_mi[1])
+    }
+    catch (_e) { return undefined }
+    return [_r, _piel]
+}
+if (!variable_global_exists("nm_ropa"))
+{
+    global.nm_ropa = nm_ropa_def()
+    global.nm_ropa[1] = 1
+    global.nm_ropa[5] = 1
+    global.nm_piel = 0
+    if file_exists(working_directory + NM_ROPA_FILE)
+    {
+        var _ft = file_text_open_read(working_directory + NM_ROPA_FILE)
+        var _tx = file_text_read_string(_ft), _lr = ropa_leer(_tx)
+        mii_lee(_tx)
+        file_text_close(_ft)
+        if (!is_undefined(_lr)) { global.nm_ropa = _lr[0]; array_resize(global.nm_ropa, NM_N_ROPA); global.nm_piel = _lr[1] }
+    }
+}
+// (por si venía de antes sin los tamaños)
+while (array_length(global.nm_ropa) < NM_N_ROPA) array_push(global.nm_ropa, 4)
+guardar_ropa = function() {
+    // El fantasma (el último estampado) solo lo puede llevar Acter_Mario
+    if (global.nm_ropa[5] == array_length(nm_estampados) && !nm_es_acter()) global.nm_ropa[5] = 0
+    var _s = ropa_texto(global.nm_ropa, global.nm_piel) + mii_sufijo()
+    var _ft = file_text_open_write(working_directory + NM_ROPA_FILE)
+    file_text_write_string(_ft, _s)
+    file_text_close(_ft)
+    // En el servidor, para que los demás vean tu personaje
+    skin_cargar()
+    pj_subir()
+}
+// Accesorios (0 centro, 1 manga izquierda, 2 manga derecha): dónde van sin mover (columna y fila del
+// sprite) y cuánto pueden subir o bajar sin salirse de la camiseta
+nm_acc_base = function(_pj, _h) { return (_pj < 2) ? [[16, 17], [10, 16.5], [21, 16.5]][_h] : [[16, 21.5], [10, 20], [22, 20]][_h] }
+// Lo que se puede mover (0 estampado, 1-3 accesorios): dónde está sin mover [columna, fila], cuánto
+// puede moverse sin salirse del cuerpo [arriba, abajo, izquierda, derecha], en qué índices de nm_ropa
+// se guarda [vertical, horizontal] y dónde queda
+nm_el_base = function(_pj, _el) { return (_el == 0) ? ((_pj < 2) ? [16, 14.5] : [16, 19]) : nm_acc_base(_pj, _el - 1) }
+nm_el_lim = function(_pj, _el) {
+    if (_el == 0) return (_pj < 2) ? [-1, 4, -1, 1] : [-1, 3, -1, 1]
+    return (_pj < 2) ? [[-4, 1, -3, 3], [-2, 2, -1, 1], [-2, 2, -1, 1]][_el - 1] : [[-1, 1, -2, 2], [-2, 2, -1, 1], [-2, 2, -1, 1]][_el - 1]
+}
+nm_el_idx = function(_el) { return (_el == 0) ? [14, 15] : [8 + _el, 15 + _el] }
+nm_el_pos = function(_pj, _el, _ropa) {
+    var _b = nm_el_base(_pj, _el), _l = nm_el_lim(_pj, _el), _i = nm_el_idx(_el)
+    return [_b[0] + clamp(_ropa[_i[1]], _l[2], _l[3]), _b[1] + clamp(_ropa[_i[0]], _l[0], _l[1])]
+}
+// Parte (_l, _t, _w, _h) del personaje personalizado con escala _e (_ey en vertical, si es distinta),
+// con su esquina en (_x, _y)
+dibujar_pj_parte = function(_pj, _l, _t, _w, _h, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel, _ey = _e) {
+    _pj = clamp(_pj, 0, 3)
+    // Las capas (personaje, piel y ropa) se juntan primero a tamaño real en una superficie de 32x32 y
+    // luego se escala todo de una vez: escaladas por separado no casaban en los bordes y asomaba el
+    // rojo del sprite de debajo
+    var _fx = _x, _fy = _y, _fe = _e, _fey = _ey, _fl = _l, _ft = _t, _fw = _w, _fh = _h
+    if (!surface_exists(global.nm_surf_base)) global.nm_surf_base = surface_create(32, 32)
+    surface_set_target(global.nm_surf_base)
+    draw_clear_alpha(c_black, 0)
+    _x = 0; _y = 0; _e = 1; _ey = 1; _l = 0; _t = 0; _w = 32; _h = 32
+    var _spr = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
+    draw_sprite_part_ext(_spr, 0, _l, _t, _w, _h, _x, _y, _e, _ey, c_white, 1)
+    var _cpiel = nm_cols_piel[_piel]
+    if (_piel > 0) draw_sprite_part_ext(spr_nm_piel, _pj, _l, _t, _w, _h, _x, _y, _e, _ey, _cpiel, 1)
+    // Color con el que se ve la camiseta (sin camiseta, la piel)
+    var _ccam = (_ropa[1] == NM_QUITAR) ? _cpiel : ((_ropa[1] == 0) ? nm_camiseta_orig[_pj] : nm_cols[_ropa[1]])
+    // Gorra, camiseta y zapatos
+    var _pr = [0, 1, 4]
+    for (var _i = 0; _i < 3; _i++)
+    {
+        var _c = _pr[_i], _v = _ropa[_c]
+        if (_v > 0) draw_sprite_part_ext(spr_nm_ropa, _c * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, (_v == NM_QUITAR) ? _cpiel : nm_cols[_v], 1)
+    }
+    // Peto (spr_nm_ropa: 2 = de cintura para arriba, 3 = pantalón). En Mario y Luigi el peto tapa el
+    // pantalón: sin peto, arriba se ve la camiseta y abajo el pantalón. Toad y Toadette llevan chaleco y
+    // pantalón por separado
+    var _peto = _ropa[2], _pant = _ropa[3], _cubre = (_pj < 2)
+    if (_peto == NM_QUITAR)
+    {
+        draw_sprite_part_ext(spr_nm_ropa, 2 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, _ccam, 1)
+        // Sin peto tampoco se ven sus botones (Mario y Luigi: dos píxeles en la fila 19)
+        if (_pj < 2 && _t <= 19 && _t + _h > 19)
+        {
+            draw_set_colour(_ccam)
+            var _bts = [13, 18]
+            for (var _b = 0; _b < 2; _b++)
+                if (_bts[_b] >= _l && _bts[_b] < _l + _w)
+                    draw_rectangle(_x + (_bts[_b] - _l) * _e, _y + (19 - _t) * _ey, _x + (_bts[_b] + 1 - _l) * _e - 1, _y + (20 - _t) * _ey - 1, false)
+            draw_set_colour(c_white)
+        }
+    }
+    else if (_peto > 0) draw_sprite_part_ext(spr_nm_ropa, 2 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_peto], 1)
+    if (_cubre && _peto != NM_QUITAR)
+    {
+        if (_peto > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_peto], 1)
+    }
+    else if (_pant > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_pant], 1)
+    surface_reset_target()
+    draw_surface_part_ext(global.nm_surf_base, _fl, _ft, _fw, _fh, _fx, _fy, _fe, _fey, c_white, 1)
+    _x = _fx; _y = _fy; _e = _fe; _ey = _fey; _l = _fl; _t = _ft; _w = _fw; _h = _fh
+    // Lo de encima (logo y chapas) solo si se ve esa parte del personaje
+    var _dentro = function(_px, _py, _l, _t, _w, _h) { return (_px >= _l && _px <= _l + _w && _py >= _t && _py <= _t + _h) }
+    // Estampado en el pecho: el logo de Noentiendo o un dibujo
+    if (_ropa[5] > 0)
+    {
+        var _ps = nm_el_pos(_pj, 0, _ropa), _est = nm_estampados[_ropa[5] - 1], _te = nm_tam(_ropa, 0)
+        if _dentro(_ps[0], _ps[1], _l, _t, _w, _h)
+        {
+            var _ex0 = _x + (_ps[0] - _l) * _e, _ey0 = _y + (_ps[1] - _t) * _ey
+            // (recortado a la parte que se ve: en los retratos asomaba por debajo del recuadro)
+            if (_est == -1) dibujar_recortado(spr_nm_noentiendo, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else if (_est == -2) dibujar_recortado(spr_nm_mauricio, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else if (_est == -4) dibujar_recortado(spr_nm_fantasma, (current_month == 12) ? 1 : 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)   // en Navidad, el gorro
+            else if (_est == -3) dibujar_recortado(spr_nm_carita, 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)
+            else dibujar_recortado(spr_nm_icons, _est, _ex0 - nm_icon_cen[_est][0] * 0.5 * _te * _e, _ey0 - nm_icon_cen[_est][1] * 0.5 * _te * _ey, 0.5 * _te * _e, 0.5 * _te * _ey, _x, _y, _x + _w * _e, _y + _h * _ey)
+        }
+    }
+    // Accesorios en la camiseta, pequeñitos; los de las mangas un poco girados. Se pintan en una superficie
+    // (el personaje entero a escala 4) y se les resta spr_nm_recorte: lo que se sale de la camiseta se corta
+    if (_ropa[6] > 0 || _ropa[7] > 0 || _ropa[8] > 0)
+    {
+        if (!surface_exists(global.nm_surf)) global.nm_surf = surface_create(128, 128)
+        surface_set_target(global.nm_surf)
+        draw_clear_alpha(c_black, 0)
+        for (var _hu = 0; _hu < 3; _hu++)
+        {
+            if (_ropa[6 + _hu] <= 0) continue
+            var _pp = nm_el_pos(_pj, _hu + 1, _ropa), _fr = nm_chapas[_ropa[6 + _hu] - 1]
+            var _ang = [0, 20, -20][_hu], _es = 0.32 * 4 * nm_tam(_ropa, _hu + 1)
+            // spr_nm_icons tiene el origen arriba a la izquierda: se compensa para girarlo por el centro del dibujo
+            var _ox = nm_icon_cen[_fr][0] * _es, _oy = nm_icon_cen[_fr][1] * _es
+            var _rx = lengthdir_x(_ox, _ang) + lengthdir_x(_oy, _ang - 90), _ry = lengthdir_y(_ox, _ang) + lengthdir_y(_oy, _ang - 90)
+            draw_sprite_ext(spr_nm_icons, _fr, _pp[0] * 4 - _rx, _pp[1] * 4 - _ry, _es, _es, _ang, c_white, 1)
+        }
+        gpu_set_blendmode(bm_subtract)
+        draw_sprite_ext(spr_nm_recorte, _pj, 0, 0, 4, 4, 0, c_white, 1)
+        gpu_set_blendmode(bm_normal)
+        surface_reset_target()
+        draw_surface_part_ext(global.nm_surf, _l * 4, _t * 4, _w * 4, _h * 4, _x, _y, _e / 4, _ey / 4, c_white, 1)
+    }
+}
+// Tamaño (alto) y gordura (ancho): 0-4, 2 = normal
+nm_esc_alto = function(_ropa) { return 1 + (_ropa[12] - 2) * 0.1 }
+nm_esc_ancho = function(_ropa) { return 1 + (_ropa[13] - 2) * 0.12 }
+// Personaje entero con su sombra; _x = centro, _y = arriba (con tamaño normal: los pies se quedan
+// siempre en el mismo sitio)
+// Tu personaje importado (si lo hay y lo que se dibuja eres tú: tu personaje con tu ropa). _x/_y: centro y pies
+pj_mio = function(_pj, _ropa) { return (_pj == global.jugador && _ropa == global.nm_ropa) ? pj_tex_vista() : undefined }
+dibujar_pj = function(_pj, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel) {
+    var _mc = mii_de_ropa(_ropa)
+    if (_mc != "")
+    {
+        draw_set_alpha(0.18); draw_set_colour(c_black)
+        px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
+        draw_set_alpha(1)
+        if (mii_dibujar_cuerpo(_mc, _x, _y + 32 * _e, 31 * _e)) exit
+    }
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v))
+    {
+        var _es = _e * min(1, 32 / max(_v[3], _v[4]))
+        draw_set_alpha(0.18); draw_set_colour(c_black)
+        px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
+        draw_set_alpha(1)
+        draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _v[4], _x - _v[3] * _es / 2, _y + 32 * _e - _v[4] * _es, _es, _es, c_white, 1)
+        exit
+    }
+    var _ex = _e * nm_esc_ancho(_ropa), _ey = _e * nm_esc_alto(_ropa)
+    draw_set_alpha(0.18); draw_set_colour(c_black)
+    px_elipse(_x - 7 * _ex, _y + 30.5 * _e, _x + 7 * _ex, _y + 33 * _e, false)
+    draw_set_alpha(1)
+    dibujar_pj_parte(_pj, 0, 0, 32, 32, _x - 16 * _ex, _y + 32 * (_e - _ey), _ex, _ropa, _piel, _ey)
+}
+// Cabeza y hombros (16x16 del sprite) con la esquina en (_x, _y)
+dibujar_cabeza = function(_pj, _x, _y, _ropa = global.nm_ropa, _piel = global.nm_piel, _e = 1) {
+    var _mc = mii_de_ropa(_ropa)
+    if (_mc != "" && mii_dibujar_cara(_mc, _x - 2 * _e, _y - 1 * _e, 20 * _e, 16 * _e)) exit
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v)) { pj_busto(_v, _x, _y, 16 * _e, 16 * _e); exit }
+    dibujar_pj_parte(_pj, 8, (_pj < 2) ? 0 : 2, 16, 16, _x, _y, _e, _ropa, _piel)
+}
+// Busto de tu personaje importado: la parte de arriba, apoyada abajo en un hueco de _w x _h
+pj_busto = function(_v, _x, _y, _w, _h) {
+    var _s = min(1, _w / _v[3]), _al = min(_v[4], floor(_h / _s))
+    draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _al, _x + (_w - _v[3] * _s) / 2, _y + _h - _al * _s, _s, _s, c_white, 1)
+}
+// Tu icono: cuadro amarillo de 24x24 (sin fondo azul) con la esquina en (_x, _y); el busto (16x16, a
+// tamaño normal para que no se deforme) centrado, apoyado abajo y llegando por encima de la mitad
+dibujar_icono = function(_x, _y, _pj = global.jugador, _ropa = global.nm_ropa, _piel = global.nm_piel) {
+    draw_set_colour(make_colour_rgb(255, 214, 0)); px_roundrect(_x, _y, _x + 23, _y + 23, 4, 4, false)
+    // Como la 5.0.0: fondo blanco con el marco amarillo
+    draw_set_colour(c_white); px_roundrect(_x + 2, _y + 2, _x + 21, _y + 21, 2, 2, false)
+    var _mc = mii_de_ropa(_ropa)
+    if (_mc != "" && mii_dibujar_cara(_mc, _x + 2, _y + 3, 20, 19)) exit
+    var _v = pj_mio(_pj, _ropa)
+    if (!is_undefined(_v)) { pj_busto(_v, _x + 2, _y + 5, 20, 19); exit }
+    // (más que el busto: cabeza y pecho, de 20x19, apoyado abajo y sin llegar arriba)
+    dibujar_pj_parte(_pj, 6, (_pj < 2) ? 0 : 2, 20, 19, _x + 2, _y + 5, 1, _ropa, _piel)
+}
+}
+
+// (web) El navegador le ha quitado la gráfica al juego (web_import.js): se guarda dónde estaba y se recarga la página.
+// En el editor, también jugando, va el nivel entero con sus dos zonas
+function grafica_paso()
+{
+	if (web_grafica_perdida() == 0) exit
+	var _donde = "titulo", _zona = 0, _save = "", _txt = ""
+	if (room == rm_editor && !global.ed_red && instance_exists(obj_levelmanager) && !instance_exists(obj_load_level))
+	{
+		global.instance_deactivate = 0
+		zona_guardar_tmp()
+		_donde = "editor"
+		_zona = global.zona
+		_save = string(global.zona_save)
+		_txt = global.zona_txt
+	}
+	else if (room == rm_guardabot || room == rm_guardabot_play) _donde = "guardabot"
+	else if (room == rm_course_world) _donde = "mundiales"
+	else if (room == rm_logo) _donde = ""
+	web_volver_poner((_donde == "") ? "" : json_stringify({donde: _donde, zona: _zona, save: _save, txt: _txt}))
+}
+// Al arrancar de nuevo, sin la intro. (_t = lo que se guardó)
+function grafica_volver(_t)
+{
+	var _d = json_parse(_t)
+	if (_d.donde == "editor")
+	{
+		global.zona_txt = _d.txt
+		global.zona_save = (_d.save == "0") ? 0 : _d.save
+		global.zona = _d.zona
+		global.zona_otra = ""
+		global.zona_forma = ""
+		global.zona_pend = true
+		room_goto(rm_editor)
+	}
+	else if (_d.donde == "guardabot") room_goto(rm_guardabot)
+	else if (_d.donde == "mundiales") room_goto(rm_course_world)
+	else room_goto(rm_title)
 }

@@ -5,7 +5,9 @@ if (room == rm_title)
     // Sin ningún nivel tuyo que enseñar: uno de los diez niveles del título de la 3.6.0 (o, a veces, un paisaje al azar)
     if (global.levelguardabot == "" || !file_exists(global.directorio + global.levelguardabot))
     {
-        var _n = irandom_range(1, 12)
+        if (!variable_global_exists("titulo_n")) titulo_elegir()
+        var _n = global.titulo_n
+        titulo_elegir()   // el de la próxima vez
         if (_n <= 10 && titulo_nivel(_n))
         {
             global.levelguardabot = ONLINE_TMP_LEVEL

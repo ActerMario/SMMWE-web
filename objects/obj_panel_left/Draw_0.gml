@@ -1,3 +1,4 @@
+trans5_dibuja()   // cambio de apariencia o entorno (scr_anim_hover)
 if (global.vdy > 0)   // en 4:3 solo se estira el centro, para que siga pegado a la barra de arriba
 {
 	var _px = camera_get_view_x(view_get_camera(0)) - obj_cursor.anim_left - global.vdx, _py = vista_y() + 36

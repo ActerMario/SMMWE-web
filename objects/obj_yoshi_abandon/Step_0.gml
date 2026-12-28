@@ -1,4 +1,6 @@
 event_inherited()
+if (abs(vspeed) < 0.5) quieto_t++
+else quieto_t = 0
 if (modo_lava == 0)
 {
     if (mouthholder != noone)

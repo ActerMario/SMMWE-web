@@ -25,6 +25,8 @@ function pegado_macizo(_o)
 		case obj_cinta_on_res:
 		case obj_pinchos_res:
 		case obj_spikeblock_res:
+		case obj_balancin_res:
+		case obj_serpiente_res:
 			return true
 	}
 	return false

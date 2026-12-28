@@ -121,7 +121,8 @@ export function crearAmigos({ HttpError, json, readJson, cleanText, now, current
 		return json({
 			items: lst.results.map((r) => ({
 				id: r.id, type: r.type, from: r.from_name || "", character: Number(r.character) | 0, outfit: r.outfit || "",
-				code: r.code || "", level_name: r.level_name || "", created_at: r.created_at, seen: r.seen,
+				// En las de Discord, code es quién lo pide (no un nivel)
+				code: r.type === "discord" ? "" : r.code || "", discord: r.type === "discord" ? r.code : "", level_name: r.level_name || "", created_at: r.created_at, seen: r.seen,
 			})),
 			unseen: Number(sinVer.results[0]?.n) | 0,
 			chat_unread: Number(chat.results[0]?.n) | 0,

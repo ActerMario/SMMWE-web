@@ -6,6 +6,7 @@ if (global.mj_activo && instance_exists(global.mj_lider))
     if (_x2 < _x1) { x = global.mj_lider.x; y = global.mj_lider.y }
     else { x = (_x1 + _x2) / 2; y = (_y1 + _y2) / 2 }
     state = variable_instance_exists(global.mj_lider, "state") ? global.mj_lider.state : 0
+    if (state < 2 || !variable_instance_exists(id, "yview")) yview = y + 32   // en el suelo: a esa altura se queda la cámara
     exit
 }
 if instance_exists(obj_mario)

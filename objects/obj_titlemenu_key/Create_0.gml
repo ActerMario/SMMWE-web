@@ -5,7 +5,7 @@ keyDefault = 27
 ready = 0
 alarm[0] = 2
 var sx = obj_persistent.s
-back = background_create_from_surface(application_surface, 0, 0, (global.gw * sx), (global.gh * sx), false, false)
+back = background_create_from_surface(application_surface, 0, 0, (global.gw * 2), (global.gh * 2), false, false)
 for (i = 0; i < 8; i++)
 {
     temp_h[i] = layer_get_hspeed(i)

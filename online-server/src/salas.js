@@ -39,11 +39,12 @@ export class Salas {
 		const par = new WebSocketPair();
 		const ws = par[1];
 		ws.accept();
-		const yo = { id: this.sigId++, nombre: "Jugador", pj: 0, ropa: "", cuenta: false, sala: null, ws };
+		const yo = { id: this.sigId++, nombre: "Jugador", pj: 0, ropa: "", cuenta: false, sala: null, visto: Date.now(), ws };
 		this.socks.set(ws, yo);
 		ws.addEventListener("message", (e) => {
 			let m;
 			try { m = JSON.parse(e.data); } catch { return; }
+			yo.visto = Date.now();
 			try { this.mensaje(yo, m); } catch (err) { console.error(err); }
 		});
 		const cerrar = () => this.desconectar(yo);
@@ -141,6 +142,18 @@ export class Salas {
 		if (!this.socks.has(yo.ws)) return;
 		this.socks.delete(yo.ws);
 		this.salirSala(yo);
+	}
+
+	// Todos mandan un ping cada segundo o dos: quien lleva un rato callado tiene la pestaña o la app congelada (o se
+	// quedó sin red sin avisar) y sale de la sala, para que los demás no se queden esperándole
+	sacarCongelados(sala) {
+		const espera = sala.estado === "cargando" || sala.estado === "jugando" ? 20000 : 70000;
+		const ahora = Date.now();
+		for (const j of [...sala.jugadores]) {
+			if (!j || ahora - j.visto < espera) continue;
+			this.desconectar(j);
+			try { j.ws.close(1000, "sin respuesta"); } catch { }
+		}
 	}
 
 	comprobarListos(sala) {
@@ -338,6 +351,7 @@ export class Salas {
 			}
 			case "ping":
 				this.enviar(yo, { t: "pong", c: m.c });
+				if (sala) this.sacarCongelados(sala);
 				return;
 		}
 	}

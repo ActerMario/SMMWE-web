@@ -81,7 +81,7 @@ dentro = function(_mx, _my, _x, _y, _w, _h) {
 // como el perfil dentro de la tarjeta de un nivel: ese solo se elige al abrir el nivel)
 tv_guardar_zonas = function(cx, cy)
 {
-    if (!tv_grabando) return
+    if (!tv_grabando) exit
     tv_grabando = false
     var _z = tv_zonas_nuevas, _n = array_length(_z), _r = []
     for (var _i = 0; _i < _n; _i++)
@@ -267,17 +267,26 @@ mosaico = function(_spr, _cx, _cy, _w, _h, _alfa = 1) {
     var _nx = ceil(global.vdx / _w) + 1, _ny = ceil(global.vdy / _h) + 1
     for (var _i = -_nx; _i * _w < 384 + global.vdx; _i++)
         for (var _j = -_ny; _j * _h < 216 + global.vdy; _j++)
-            draw_sprite_ext(_spr, 0, _cx + _i * _w + _dx, _cy + _j * _h + _dy, 1, 1, 0, c_white, _alfa)
+        {
+            // En HD, a píxeles enteros de la pantalla: a medias los dibujitos cambiaban de forma al moverse
+            var _px = _cx + _i * _w + _dx, _py = _cy + _j * _h + _dy
+            if (global.hd)
+            {
+                _px = vista_x() + round((_px - vista_x()) * global.pantalla_k) / global.pantalla_k
+                _py = vista_y() + round((_py - vista_y()) * global.pantalla_ky) / global.pantalla_ky
+            }
+            draw_sprite_ext(_spr, 0, _px, _py, 1, 1, 0, c_white, _alfa)
+        }
 }
 
 // Esquinas animadas al pasar el ratón (las mismas que scr_anim_hover, para cualquier tamaño)
 anim_hover = 0
 esquinas = function(_x, _y, _w, _h) {
     anim_hover += 0.3
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
-    draw_sprite_ext(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x, _y, 1, 1, 0, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x + _w, _y, 1, 1, 270, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x, _y + _h, 1, 1, 90, c_white, 1)
+    esquina_hover(spr_nm_buttons_hover, anim_hover, _x + _w, _y + _h, 1, 1, 180, c_white, 1)
 }
 
 
@@ -549,7 +558,7 @@ texto_puntos = function(_x, _y, _t) {
 mj_cabecera = function(_cx, _cy, _mx, _my, _titulo, _fondo = true, _cabezas = []) {
     _cy -= floor(global.vdy)   // pegada arriba del todo
     vista_cabecera(_cx, _cy)
-    draw_sprite_ext(spr_nm_robot, 0, _cx + 198, _cy + 13 + sin(current_time / 400) * 2, 1, 1, 360 - ((current_time * 0.08) mod 360), c_white, 1)   // el robot, como en las demás
+    draw_sprite_ext(spr_nm_robot, 0, _cx + 198, _cy + (global.hd ? 10.5 : 13) + sin(current_time / 400) * 2, 1, 1, 360 - ((current_time * (global.hd ? 0.06 : 0.08)) mod 360), c_white, 1)   // el robot, como en las demás
     if (_fondo)
     {
         draw_set_colour(mj_naranja)
@@ -935,6 +944,11 @@ perfil_arrastrado = false
 lista_anadir = false      // la página pedida se añade a la lista (ficha: se carga más al bajar)
 maker_sel = ""            // "" | "ropa" | "cara": editor abierto a la derecha
 maker_pest = 0            // pestaña del editor
+m3_ini()
+mii_ini()
+mii_pag = 0               // página de opciones del editor de Mii
+mii_sucio = false         // hay cambios del Mii sin guardar
+mii_peticion = -1
 nombre_nuevo = ""
 mm_hover = ""
 mm = {
@@ -949,6 +963,12 @@ mm = {
     sinfin: tr("Desafío sin fin", "Endless Challenge", "Desafio sem fim", "Sfida infinita", "无尽挑战"),
     ropa: tr("Cambiar ropa", "Change Outfit", "Mudar roupa", "Cambia vestiti", "更换服装"),
     cara: tr("Cambiar cara", "Change Face", "Mudar rosto", "Cambia viso", "更换脸"),
+    mii_si: tr("Usarlo: Sí", "Use it: On", "Usar: Sim", "Usalo: Sì", "使用：开"),
+    mii_no: tr("Usarlo: No", "Use it: Off", "Usar: Não", "Usalo: No", "使用：关"),
+    mii_azar: tr("Al azar", "Random", "Aleatório", "A caso", "随机"),
+    mii_codigo: tr("Código", "Code", "Código", "Codice", "代码"),
+    mii_pega: tr("Pega el código de tu Mii (Mii Studio, CharInfo o FFSD)", "Paste your Mii code (Mii Studio, CharInfo or FFSD)", "Cole o código do seu Mii (Mii Studio, CharInfo ou FFSD)", "Incolla il codice del tuo Mii (Mii Studio, CharInfo o FFSD)", "粘贴你的 Mii 代码（Mii Studio、CharInfo 或 FFSD）"),
+    mii_mal: tr("Ese código no es de un Mii", "That is not a Mii code", "Esse código não é de um Mii", "Quel codice non è di un Mii", "这不是 Mii 代码"),
     importar: tr("Importar personaje", "Import character", "Importar personagem", "Importa personaggio", "导入角色"),
     borrar_pj: tr("Borrar personaje", "Delete character", "Apagar personagem", "Elimina personaggio", "删除角色"),
     nombre: tr("Cambiar nombre", "Change Name", "Mudar nome", "Cambia nome", "更改名称"),
@@ -995,235 +1015,7 @@ mm = {
 //   tamaño y gordura: 0-4 (2 = normal)
 //   tamaño del estampado y de los tres accesorios: índices 19-22, 0-6 (4 = normal, nm_tam)
 // global.nm_piel: 0 la de siempre, 1-4 otros tonos. Se guarda en un archivo
-#macro NM_ROPA_FILE "nm_ropa.dat"
-#macro NM_QUITAR 13
-nm_cols = [c_white, make_colour_rgb(228, 24, 24), make_colour_rgb(40, 170, 60), make_colour_rgb(40, 100, 230), make_colour_rgb(250, 200, 0),
-    make_colour_rgb(250, 120, 20), make_colour_rgb(250, 110, 180), make_colour_rgb(140, 60, 200), make_colour_rgb(40, 40, 48),
-    make_colour_rgb(245, 245, 245), make_colour_rgb(140, 140, 150), make_colour_rgb(130, 80, 40), make_colour_rgb(110, 200, 250)]
-nm_cols_piel = [make_colour_rgb(255, 183, 98), make_colour_rgb(255, 214, 170), make_colour_rgb(232, 160, 100), make_colour_rgb(176, 112, 64), make_colour_rgb(112, 68, 38)]
-// Color de la camiseta de siempre de cada personaje (se ve al quitarse el chaleco)
-nm_camiseta_orig = [make_colour_rgb(140, 115, 24), make_colour_rgb(26, 145, 46), c_white, c_white]
-nm_estampados = [-1, 9, 8, 2, 10, 7, -2, -3, -4]   // -1 logo de Noentiendo, -2 Super Hermanos Mauricio, -3 la carita, -4 el fantasma (solo Acter_Mario, el último); si no, fotograma de spr_nm_icons (en grande)
-nm_chapas = [9, 8, 10, 7, 5, 2]
-// Centro del dibujo de cada fotograma de spr_nm_icons (no todos están centrados en sus 10x9)
-nm_icon_cen = [[5, 4], [5, 4], [4.5, 4], [4.5, 4], [5, 4], [6, 4], [5, 4], [4.5, 4.5], [3.5, 4.5], [5, 4], [5, 4], [3.5, 4]]
-nm_surf_base = -1   // superficie de 32x32 donde se juntan las capas del personaje
-nm_surf = -1   // superficie para recortar los accesorios por el borde de la camiseta   // fotogramas de spr_nm_icons: corazón, estrella, corazón azul, meta, bandera, calavera
-#macro NM_N_ROPA 23
-// Límites de cada valor de nm_ropa y la ropa de siempre
-nm_ropa_min = [0, 0, 0, 0, 0, 0, 0, 0, 0, -20, -20, -20, 0, 0, -20, -20, -20, -20, -20, 0, 0, 0, 0]
-nm_ropa_max = [12, 13, 13, 12, 12, 9, 6, 6, 6, 20, 20, 20, 4, 4, 20, 20, 20, 20, 20, 6, 6, 6, 6]
-nm_ropa_def = function() { return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 4, 4, 4, 4] }
-// Tamaño del estampado o de un accesorio (0 estampado, 1-3 accesorios): 0-6, 4 = normal
-nm_tam_f = [0.4, 0.55, 0.7, 0.85, 1, 1.15, 1.3]
-nm_tam = function(_ropa, _el) {
-    var _v = 4
-    if (array_length(_ropa) > 19 + _el) _v = _ropa[19 + _el]
-    return nm_tam_f[_v]
-}
-// Texto de la ropa (el archivo y el servidor): los 19 valores de antes, la piel y luego los tamaños,
-// para que las versiones de antes lo sigan entendiendo igual
-ropa_texto = function(_r, _piel) {
-    var _s = ""
-    for (var _i = 0; _i < 19; _i++) _s += string(_r[_i]) + ","
-    _s += string(_piel)
-    for (var _i = 19; _i < NM_N_ROPA; _i++) _s += "," + string(_r[_i])
-    return _s
-}
-// Texto → [ropa, piel], o undefined si no vale (con o sin los tamaños)
-ropa_leer = function(_s) {
-    var _p = string_split(_s, ","), _n = array_length(_p)
-    if (_n != 20 && _n != NM_N_ROPA + 1) return undefined
-    var _r = nm_ropa_def(), _piel = 0
-    try
-    {
-        for (var _i = 0; _i < 19; _i++) _r[_i] = clamp(real(_p[_i]), nm_ropa_min[_i], nm_ropa_max[_i])
-        _piel = clamp(real(_p[19]), 0, 4)
-        if (_n > 20) for (var _i = 19; _i < NM_N_ROPA; _i++) _r[_i] = clamp(real(_p[_i + 1]), nm_ropa_min[_i], nm_ropa_max[_i])
-    }
-    catch (_e) { return undefined }
-    return [_r, _piel]
-}
-if (!variable_global_exists("nm_ropa"))
-{
-    global.nm_ropa = nm_ropa_def()
-    global.nm_ropa[1] = 1
-    global.nm_ropa[5] = 1
-    global.nm_piel = 0
-    if file_exists(working_directory + NM_ROPA_FILE)
-    {
-        var _ft = file_text_open_read(working_directory + NM_ROPA_FILE)
-        var _lr = ropa_leer(file_text_read_string(_ft))
-        file_text_close(_ft)
-        if (!is_undefined(_lr)) { global.nm_ropa = _lr[0]; global.nm_piel = _lr[1] }
-    }
-}
-// (por si venía de antes sin los tamaños)
-while (array_length(global.nm_ropa) < NM_N_ROPA) array_push(global.nm_ropa, 4)
-guardar_ropa = function() {
-    // El fantasma (el último estampado) solo lo puede llevar Acter_Mario
-    if (global.nm_ropa[5] == array_length(nm_estampados) && !nm_es_acter()) global.nm_ropa[5] = 0
-    var _s = ropa_texto(global.nm_ropa, global.nm_piel)
-    var _ft = file_text_open_write(working_directory + NM_ROPA_FILE)
-    file_text_write_string(_ft, _s)
-    file_text_close(_ft)
-    // En el servidor, para que los demás vean tu personaje
-    skin_cargar()
-    pj_subir()
-}
-// Accesorios (0 centro, 1 manga izquierda, 2 manga derecha): dónde van sin mover (columna y fila del
-// sprite) y cuánto pueden subir o bajar sin salirse de la camiseta
-nm_acc_base = function(_pj, _h) { return (_pj < 2) ? [[16, 17], [10, 16.5], [21, 16.5]][_h] : [[16, 21.5], [10, 20], [22, 20]][_h] }
-// Lo que se puede mover (0 estampado, 1-3 accesorios): dónde está sin mover [columna, fila], cuánto
-// puede moverse sin salirse del cuerpo [arriba, abajo, izquierda, derecha], en qué índices de nm_ropa
-// se guarda [vertical, horizontal] y dónde queda
-nm_el_base = function(_pj, _el) { return (_el == 0) ? ((_pj < 2) ? [16, 14.5] : [16, 19]) : nm_acc_base(_pj, _el - 1) }
-nm_el_lim = function(_pj, _el) {
-    if (_el == 0) return (_pj < 2) ? [-1, 4, -1, 1] : [-1, 3, -1, 1]
-    return (_pj < 2) ? [[-4, 1, -3, 3], [-2, 2, -1, 1], [-2, 2, -1, 1]][_el - 1] : [[-1, 1, -2, 2], [-2, 2, -1, 1], [-2, 2, -1, 1]][_el - 1]
-}
-nm_el_idx = function(_el) { return (_el == 0) ? [14, 15] : [8 + _el, 15 + _el] }
-nm_el_pos = function(_pj, _el, _ropa) {
-    var _b = nm_el_base(_pj, _el), _l = nm_el_lim(_pj, _el), _i = nm_el_idx(_el)
-    return [_b[0] + clamp(_ropa[_i[1]], _l[2], _l[3]), _b[1] + clamp(_ropa[_i[0]], _l[0], _l[1])]
-}
-// Parte (_l, _t, _w, _h) del personaje personalizado con escala _e (_ey en vertical, si es distinta),
-// con su esquina en (_x, _y)
-dibujar_pj_parte = function(_pj, _l, _t, _w, _h, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel, _ey = _e) {
-    _pj = clamp(_pj, 0, 3)
-    // Las capas (personaje, piel y ropa) se juntan primero a tamaño real en una superficie de 32x32 y
-    // luego se escala todo de una vez: escaladas por separado no casaban en los bordes y asomaba el
-    // rojo del sprite de debajo
-    var _fx = _x, _fy = _y, _fe = _e, _fey = _ey, _fl = _l, _ft = _t, _fw = _w, _fh = _h
-    if (!surface_exists(nm_surf_base)) nm_surf_base = surface_create(32, 32)
-    surface_set_target(nm_surf_base)
-    draw_clear_alpha(c_black, 0)
-    _x = 0; _y = 0; _e = 1; _ey = 1; _l = 0; _t = 0; _w = 32; _h = 32
-    var _spr = [spr_SMB_mario_big_idle, spr_SMB_luigi_big_idle, spr_SMB_toad_big_idle, spr_SMB_toadette_big_idle][_pj]
-    draw_sprite_part_ext(_spr, 0, _l, _t, _w, _h, _x, _y, _e, _ey, c_white, 1)
-    var _cpiel = nm_cols_piel[_piel]
-    if (_piel > 0) draw_sprite_part_ext(spr_nm_piel, _pj, _l, _t, _w, _h, _x, _y, _e, _ey, _cpiel, 1)
-    // Color con el que se ve la camiseta (sin camiseta, la piel)
-    var _ccam = (_ropa[1] == NM_QUITAR) ? _cpiel : ((_ropa[1] == 0) ? nm_camiseta_orig[_pj] : nm_cols[_ropa[1]])
-    // Gorra, camiseta y zapatos
-    var _pr = [0, 1, 4]
-    for (var _i = 0; _i < 3; _i++)
-    {
-        var _c = _pr[_i], _v = _ropa[_c]
-        if (_v > 0) draw_sprite_part_ext(spr_nm_ropa, _c * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, (_v == NM_QUITAR) ? _cpiel : nm_cols[_v], 1)
-    }
-    // Peto (spr_nm_ropa: 2 = de cintura para arriba, 3 = pantalón). En Mario y Luigi el peto tapa el
-    // pantalón: sin peto, arriba se ve la camiseta y abajo el pantalón. Toad y Toadette llevan chaleco y
-    // pantalón por separado
-    var _peto = _ropa[2], _pant = _ropa[3], _cubre = (_pj < 2)
-    if (_peto == NM_QUITAR)
-    {
-        draw_sprite_part_ext(spr_nm_ropa, 2 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, _ccam, 1)
-        // Sin peto tampoco se ven sus botones (Mario y Luigi: dos píxeles en la fila 19)
-        if (_pj < 2 && _t <= 19 && _t + _h > 19)
-        {
-            draw_set_colour(_ccam)
-            var _bts = [13, 18]
-            for (var _b = 0; _b < 2; _b++)
-                if (_bts[_b] >= _l && _bts[_b] < _l + _w)
-                    draw_rectangle(_x + (_bts[_b] - _l) * _e, _y + (19 - _t) * _ey, _x + (_bts[_b] + 1 - _l) * _e - 1, _y + (20 - _t) * _ey - 1, false)
-            draw_set_colour(c_white)
-        }
-    }
-    else if (_peto > 0) draw_sprite_part_ext(spr_nm_ropa, 2 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_peto], 1)
-    if (_cubre && _peto != NM_QUITAR)
-    {
-        if (_peto > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_peto], 1)
-    }
-    else if (_pant > 0) draw_sprite_part_ext(spr_nm_ropa, 3 * 4 + _pj, _l, _t, _w, _h, _x, _y, _e, _ey, nm_cols[_pant], 1)
-    surface_reset_target()
-    draw_surface_part_ext(nm_surf_base, _fl, _ft, _fw, _fh, _fx, _fy, _fe, _fey, c_white, 1)
-    _x = _fx; _y = _fy; _e = _fe; _ey = _fey; _l = _fl; _t = _ft; _w = _fw; _h = _fh
-    // Lo de encima (logo y chapas) solo si se ve esa parte del personaje
-    var _dentro = function(_px, _py, _l, _t, _w, _h) { return (_px >= _l && _px <= _l + _w && _py >= _t && _py <= _t + _h) }
-    // Estampado en el pecho: el logo de Noentiendo o un dibujo
-    if (_ropa[5] > 0)
-    {
-        var _ps = nm_el_pos(_pj, 0, _ropa), _est = nm_estampados[_ropa[5] - 1], _te = nm_tam(_ropa, 0)
-        if _dentro(_ps[0], _ps[1], _l, _t, _w, _h)
-        {
-            var _ex0 = _x + (_ps[0] - _l) * _e, _ey0 = _y + (_ps[1] - _t) * _ey
-            // (recortado a la parte que se ve: en los retratos asomaba por debajo del recuadro)
-            if (_est == -1) dibujar_recortado(spr_nm_noentiendo, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
-            else if (_est == -2) dibujar_recortado(spr_nm_mauricio, 0, _ex0, _ey0, 10 * _te * _e / 120, 10 * _te * _ey / 120, _x, _y, _x + _w * _e, _y + _h * _ey)
-            else if (_est == -4) dibujar_recortado(spr_nm_fantasma, (current_month == 12) ? 1 : 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)   // en Navidad, el gorro
-            else if (_est == -3) dibujar_recortado(spr_nm_carita, 0, _ex0, _ey0, 7 * _te * _e / 48, 7 * _te * _ey / 48, _x, _y, _x + _w * _e, _y + _h * _ey)
-            else dibujar_recortado(spr_nm_icons, _est, _ex0 - nm_icon_cen[_est][0] * 0.5 * _te * _e, _ey0 - nm_icon_cen[_est][1] * 0.5 * _te * _ey, 0.5 * _te * _e, 0.5 * _te * _ey, _x, _y, _x + _w * _e, _y + _h * _ey)
-        }
-    }
-    // Accesorios en la camiseta, pequeñitos; los de las mangas un poco girados. Se pintan en una superficie
-    // (el personaje entero a escala 4) y se les resta spr_nm_recorte: lo que se sale de la camiseta se corta
-    if (_ropa[6] > 0 || _ropa[7] > 0 || _ropa[8] > 0)
-    {
-        if (!surface_exists(nm_surf)) nm_surf = surface_create(128, 128)
-        surface_set_target(nm_surf)
-        draw_clear_alpha(c_black, 0)
-        for (var _hu = 0; _hu < 3; _hu++)
-        {
-            if (_ropa[6 + _hu] <= 0) continue
-            var _pp = nm_el_pos(_pj, _hu + 1, _ropa), _fr = nm_chapas[_ropa[6 + _hu] - 1]
-            var _ang = [0, 20, -20][_hu], _es = 0.32 * 4 * nm_tam(_ropa, _hu + 1)
-            // spr_nm_icons tiene el origen arriba a la izquierda: se compensa para girarlo por el centro del dibujo
-            var _ox = nm_icon_cen[_fr][0] * _es, _oy = nm_icon_cen[_fr][1] * _es
-            var _rx = lengthdir_x(_ox, _ang) + lengthdir_x(_oy, _ang - 90), _ry = lengthdir_y(_ox, _ang) + lengthdir_y(_oy, _ang - 90)
-            draw_sprite_ext(spr_nm_icons, _fr, _pp[0] * 4 - _rx, _pp[1] * 4 - _ry, _es, _es, _ang, c_white, 1)
-        }
-        gpu_set_blendmode(bm_subtract)
-        draw_sprite_ext(spr_nm_recorte, _pj, 0, 0, 4, 4, 0, c_white, 1)
-        gpu_set_blendmode(bm_normal)
-        surface_reset_target()
-        draw_surface_part_ext(nm_surf, _l * 4, _t * 4, _w * 4, _h * 4, _x, _y, _e / 4, _ey / 4, c_white, 1)
-    }
-}
-// Tamaño (alto) y gordura (ancho): 0-4, 2 = normal
-nm_esc_alto = function(_ropa) { return 1 + (_ropa[12] - 2) * 0.1 }
-nm_esc_ancho = function(_ropa) { return 1 + (_ropa[13] - 2) * 0.12 }
-// Personaje entero con su sombra; _x = centro, _y = arriba (con tamaño normal: los pies se quedan
-// siempre en el mismo sitio)
-// Tu personaje importado (si lo hay y lo que se dibuja eres tú: tu personaje con tu ropa). _x/_y: centro y pies
-pj_mio = function(_pj, _ropa) { return (_pj == global.jugador && _ropa == global.nm_ropa) ? pj_tex_vista() : undefined }
-dibujar_pj = function(_pj, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm_piel) {
-    var _v = pj_mio(_pj, _ropa)
-    if (!is_undefined(_v))
-    {
-        var _es = _e * min(1, 32 / max(_v[3], _v[4]))
-        draw_set_alpha(0.18); draw_set_colour(c_black)
-        px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
-        draw_set_alpha(1)
-        draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _v[4], _x - _v[3] * _es / 2, _y + 32 * _e - _v[4] * _es, _es, _es, c_white, 1)
-        exit
-    }
-    var _ex = _e * nm_esc_ancho(_ropa), _ey = _e * nm_esc_alto(_ropa)
-    draw_set_alpha(0.18); draw_set_colour(c_black)
-    px_elipse(_x - 7 * _ex, _y + 30.5 * _e, _x + 7 * _ex, _y + 33 * _e, false)
-    draw_set_alpha(1)
-    dibujar_pj_parte(_pj, 0, 0, 32, 32, _x - 16 * _ex, _y + 32 * (_e - _ey), _ex, _ropa, _piel, _ey)
-}
-// Cabeza y hombros (16x16 del sprite) con la esquina en (_x, _y)
-dibujar_cabeza = function(_pj, _x, _y, _ropa = global.nm_ropa, _piel = global.nm_piel, _e = 1) {
-    var _v = pj_mio(_pj, _ropa)
-    if (!is_undefined(_v)) { pj_busto(_v, _x, _y, 16 * _e, 16 * _e); exit }
-    dibujar_pj_parte(_pj, 8, (_pj < 2) ? 0 : 2, 16, 16, _x, _y, _e, _ropa, _piel)
-}
-// Busto de tu personaje importado: la parte de arriba, apoyada abajo en un hueco de _w x _h
-pj_busto = function(_v, _x, _y, _w, _h) {
-    var _s = min(1, _w / _v[3]), _al = min(_v[4], floor(_h / _s))
-    draw_sprite_part_ext(_v[0], 0, _v[1], _v[2], _v[3], _al, _x + (_w - _v[3] * _s) / 2, _y + _h - _al * _s, _s, _s, c_white, 1)
-}
-// Tu icono: cuadro amarillo de 24x24 (sin fondo azul) con la esquina en (_x, _y); el busto (16x16, a
-// tamaño normal para que no se deforme) centrado, apoyado abajo y llegando por encima de la mitad
-dibujar_icono = function(_x, _y, _pj = global.jugador, _ropa = global.nm_ropa, _piel = global.nm_piel) {
-    draw_set_colour(make_colour_rgb(255, 214, 0)); px_roundrect(_x, _y, _x + 23, _y + 23, 4, 4, false)
-    var _v = pj_mio(_pj, _ropa)
-    if (!is_undefined(_v)) { pj_busto(_v, _x + 2, _y + 5, 20, 19); exit }
-    // (más que el busto: cabeza y pecho, de 20x19, apoyado abajo y sin llegar arriba)
-    dibujar_pj_parte(_pj, 6, (_pj < 2) ? 0 : 2, 20, 19, _x + 2, _y + 5, 1, _ropa, _piel)
-}
+pj_funciones()   // tu personaje: ropa, piel y dibujo (scr_web; también lo usa obj_profile)
 pedir_perfil = function() {
     perfil = undefined
     req_perfil = online_request("GET", "/api/profile" + ((perfil_de != "") ? "?user=" + url_enc(perfil_de) : ""), undefined)
@@ -1345,6 +1137,155 @@ maker_valor = function() {
 }
 // Pestañas del editor: iconos de spr_nm_pest
 maker_pest_iconos = function() { return (maker_sel == "ropa") ? [0, 1, 2, 3, 4, 5, 11, 12, 13] : [7, 8, 9, 10] }
+// ---- Editor de Mii (maker_sel == "mii"): las opciones, los colores, los ajustes y las páginas. Los datos, en scr_mii ----
+mii_color_x = function(_n, _i) { return 289 - _n * 6.5 + _i * 13 }
+mii_pest_x = function(_i) { return 203 + floor(_i * 15.7) }
+mii_ajuste_x = function(_n, _i) { return round(289 - (_n * 34 - 2) / 2 + (_i div 2) * 34 + (_i mod 2) * 16) }
+mii_abrir = function() {
+    mii_editor_ini()
+    if (is_undefined(global.mii)) { global.mii = mii_defecto(); global.mii_usar = 1; mii_sucio = true }
+    maker_sel = "mii"
+    mii_ir(0)
+}
+// Abre una pestaña por la página donde está lo que llevas
+mii_ir = function(_t) {
+    maker_pest = _t; mii_pag = 0
+    var _pg = mii_paginas(_t)
+    if (array_length(global.mii_pest[_t].p) > 1) exit
+    for (var i = 0; i < array_length(_pg); i++)
+    {
+        var _q = _pg[i], _v = global.mii[_q[0][0]]
+        if (_v >= _q[1] && _v < _q[1] + _q[2]) mii_pag = i
+    }
+}
+// La música del Canal Mii mientras se edita; al salir, vuelve la de Niveles Mundiales
+mii_musica = function(_si) {
+    if (_si == snd3dw_playing(snd_mii_editar)) exit
+    if (_si) { snd3dw_stop(snd_super_experto); snd3dw_play(snd_mii_editar, 99, true) }
+    else { snd3dw_stop(snd_mii_editar); snd3dw_play(snd_super_experto, 99, true) }
+}
+mii_guardar = function() { if (mii_sucio) { mii_sucio = false; guardar_ropa() } }
+mii_ed_encima = function(mx, my) {
+    var _t = global.mii_pest[maker_pest], _pgs = mii_paginas(maker_pest), _pg = _pgs[mii_pag]
+    for (var i = 0; i < 11; i++) if dentro(mx, my, mii_pest_x(i), 33, 15, 16) return "t" + string(i)
+    for (var i = 0; i < _pg[2]; i++) if dentro(mx, my, 210 + (i mod 4) * 40, 53 + (i div 4) * 30, 38, 28) return "o" + string(i)
+    var _n = array_length(_t.l)
+    for (var i = 0; i < _n; i++) if dentro(mx, my, mii_color_x(_n, i), 144, 12, 11) return "c" + string(i)
+    _n = array_length(_t.a)
+    for (var i = 0; i < _n * 2; i++) if dentro(mx, my, mii_ajuste_x(_n, i), 158, 15, 14) return "a" + string(i)
+    if (array_length(_pgs) > 1)
+    {
+        if dentro(mx, my, 246, 174, 15, 13) return "<"
+        if dentro(mx, my, 317, 174, 15, 13) return ">"
+    }
+    for (var i = 0; i < 3; i++) if dentro(mx, my, 207 + i * 55, 189, 53, 15) return "b" + string(i)
+    return ""
+}
+mii_ed_clic = function(_h) {
+    if (_h == "") exit
+    var _t = global.mii_pest[maker_pest], _pgs = mii_paginas(maker_pest), _pg = _pgs[mii_pag], _l = string_char_at(_h, 1)
+    var _i = (string_length(_h) > 1) ? real(string_delete(_h, 1, 1)) : 0
+    snd3dw_play(snd_select_guardabot, 0, false)
+    if (_l == "t") { mii_ir(_i); exit }
+    if (_l == "<") { mii_pag = (mii_pag + array_length(_pgs) - 1) mod array_length(_pgs); exit }
+    if (_l == ">") { mii_pag = (mii_pag + 1) mod array_length(_pgs); exit }
+    if (_h == "b2") { mii_peticion = get_string_async(mm.mii_pega, ""); exit }
+    if (_l == "o") global.mii[_pg[0][0]] = _pg[1] + _i
+    else if (_l == "c")
+    {
+        var _q = _t.c[0], _v = _t.l[_i], _a = global.mii[_q]
+        // Las cejas y la barba que iban del color del pelo, con él
+        if (_q == MII_PELO_C)
+        {
+            if (global.mii[MII_CEJA_C] == _a) global.mii[MII_CEJA_C] = _v
+            if (global.mii[MII_BARBA_C] == _a) global.mii[MII_BARBA_C] = _v
+        }
+        global.mii[_q] = _v
+    }
+    else if (_l == "a")
+    {
+        var _aj = _t.a[_i div 2], _q = _aj[0], _paso = (_q == MII_ALTO || _q == MII_PESO) ? 8 : 1
+        if (_q == MII_PELO_GIRO) global.mii[_q] = _i mod 2
+        else global.mii[_q] = clamp(global.mii[_q] + ((_i mod 2 == 0) ? -_paso : _paso), (_q == MII_CEJA_Y) ? 3 : 0, global.mii_max[_q])
+    }
+    else if (_h == "b0") global.mii_usar = 1 - global.mii_usar
+    else if (_h == "b1") { global.mii = mii_azar(); mii_ir(maker_pest) }
+    mii_sucio = true
+}
+// Tu Mii a la izquierda, siempre entero: en 3D y animado, se gira arrastrándolo
+mii_ed_figura = function(_cx, _cy) { mii_dibujar_cuerpo(mii_codigo(global.mii), _cx + 97, _cy + 177, 142) }
+mii_ed_dibujar = function(_cx, _cy, _bloq) {
+    var _osc = make_colour_rgb(60, 40, 30), _cl = make_colour_rgb(255, 240, 120), _roj = make_colour_rgb(230, 0, 18)
+    var _t = global.mii_pest[maker_pest], _pgs = mii_paginas(maker_pest), _pg = _pgs[mii_pag], _n, _x, _y
+    draw_set_colour(make_colour_rgb(255, 228, 0)); px_roundrect(_cx + 200, _cy + 30, _cx + 378, _cy + 210, 6, 6, false)
+    for (var i = 0; i < 11; i++)
+    {
+        _x = _cx + mii_pest_x(i)
+        draw_set_colour((maker_pest == i) ? col_oscuro : _cl)
+        draw_rectangle(_x, _cy + 33, _x + 14, _cy + 48, false)
+        draw_sprite_ext(spr_mii_pest, i, _x + 0.5, _cy + 34, 1, 1, 0, (maker_pest == i) ? c_white : _osc, 1)
+    }
+    draw_set_colour(make_colour_rgb(250, 246, 222)); draw_rectangle(_cx + 206, _cy + 50, _cx + 372, _cy + 206, false)
+    // Opciones
+    var _sel = global.mii[_pg[0][0]] - _pg[1], _op = m3_opciones(global.mii, _pg[0][0], _pg[1], _pg[2], 36, 26), _dd = global.hd ? 2 : 1
+    for (var i = 0; i < _pg[2]; i++)
+    {
+        _x = _cx + 210 + (i mod 4) * 40; _y = _cy + 53 + (i div 4) * 30
+        draw_set_colour((_sel == i) ? make_colour_rgb(255, 244, 190) : c_white); draw_rectangle(_x, _y, _x + 37, _y + 27, false)
+        if (_op != -1) draw_surface_part_ext(_op, (i mod 4) * 36 * _dd, (i div 4) * 26 * _dd, 36 * _dd, 26 * _dd, _x + 1, _y + 1, 1 / _dd, 1 / _dd, c_white, 1)
+        if (_pg[0][0] == MII_GORRO && _pg[1] + i == 0) draw_sprite_ext(spr_button_close, 0, _x + 25, _y + 2, 0.5, 0.5, 0, c_white, 1)
+        draw_set_colour(make_colour_rgb(225, 215, 170)); px_borde(_x, _y, _x + 37, _y + 27)
+    }
+    if (_sel >= 0 && _sel < _pg[2])
+    {
+        _x = _cx + 210 + (_sel mod 4) * 40; _y = _cy + 53 + (_sel div 4) * 30
+        draw_set_colour(_roj)
+        for (var g = 0; g < 2; g++) px_borde(_x - 1 + g, _y - 1 + g, _x + 38 - g, _y + 28 - g)
+    }
+    // Colores
+    _n = array_length(_t.l)
+    for (var i = 0; i < _n; i++)
+    {
+        _x = _cx + floor(mii_color_x(_n, i)); _y = _cy + 144
+        draw_set_colour(mii_color(_t.c[0], _t.l[i])); draw_rectangle(_x, _y, _x + 11, _y + 10, false)
+        var _el = (global.mii[_t.c[0]] == _t.l[i])
+        draw_set_colour(_el ? _roj : make_colour_rgb(150, 140, 110)); px_borde(_x, _y, _x + 11, _y + 10)
+        if (_el) { draw_set_colour(c_white); px_borde(_x + 1, _y + 1, _x + 10, _y + 9) }
+    }
+    // Ajustes: subir, separar, agrandar, girar, estirar...
+    _n = array_length(_t.a)
+    for (var i = 0; i < _n * 2; i++)
+    {
+        _x = _cx + mii_ajuste_x(_n, i); _y = _cy + 158
+        draw_set_colour(_cl); draw_rectangle(_x, _y, _x + 14, _y + 13, false)
+        draw_set_colour(make_colour_rgb(225, 190, 0)); px_borde(_x, _y, _x + 14, _y + 13)
+        var _aj = _t.a[i div 2]
+        draw_sprite_ext(spr_mii_ajustes, _aj[1 + i mod 2], _x + 2, _y + 1, 1, 1, 0, _osc, 1)
+    }
+    // Páginas
+    if (array_length(_pgs) > 1)
+    {
+        draw_set_colour(_osc); draw_set_halign(fa_center); draw_set_valign(fa_middle)
+        draw_text(_cx + 289, _cy + 181, string(mii_pag + 1) + "/" + string(array_length(_pgs)))
+        draw_set_halign(fa_left); draw_set_valign(fa_top)
+        draw_sprite_ext(spr_mii_ajustes, 12, _cx + 248, _cy + 174, 1, 1, 0, _osc, 1)
+        draw_sprite_ext(spr_mii_ajustes, 13, _cx + 319, _cy + 174, 1, 1, 0, _osc, 1)
+    }
+    var _am = make_colour_rgb(255, 228, 0), _us = (global.mii_usar == 1)
+    boton_mm(_cx + 207, _cy + 189, 53, 15, _us ? make_colour_rgb(80, 200, 90) : make_colour_rgb(200, 200, 206), _us ? mm.mii_si : mm.mii_no, _osc, false)
+    boton_mm(_cx + 262, _cy + 189, 53, 15, _am, mm.mii_azar, _osc, false)
+    boton_mm(_cx + 317, _cy + 189, 53, 15, _am, mm.mii_codigo, _osc, false)
+    // Las esquinas de lo que tiene el ratón encima, después de todo
+    if (_bloq || mm_hover == "") exit
+    var _l = string_char_at(mm_hover, 1), _i = (string_digits(mm_hover) != "") ? real(string_digits(mm_hover)) : 0
+    if (_l == "t") esquinas(_cx + mii_pest_x(_i), _cy + 33, 15, 16)
+    else if (_l == "o") esquinas(_cx + 210 + (_i mod 4) * 40, _cy + 53 + (_i div 4) * 30, 38, 28)
+    else if (_l == "c") esquinas(_cx + floor(mii_color_x(array_length(_t.l), _i)), _cy + 144, 12, 11)
+    else if (_l == "a") esquinas(_cx + mii_ajuste_x(_n, _i), _cy + 158, 15, 14)
+    else if (_l == "<") esquinas(_cx + 246, _cy + 174, 15, 13)
+    else if (_l == ">") esquinas(_cx + 317, _cy + 174, 15, 13)
+    else if (_l == "b") esquinas(_cx + 207 + _i * 55, _cy + 189, 53, 15)
+}
 acc_arrastrando = ""   // barra que se está moviendo: "v" (arriba/abajo), "h" (a los lados) o ""
 // Barra de altura del accesorio (al lado del personaje grande, en la pantalla del creador): sale si
 // tienes un accesorio puesto y estás en su pestaña. Devuelve [x, y arriba, y abajo, y del tirador]
@@ -1372,7 +1313,11 @@ dibujar_ficha = function(mx, my) {
     draw_sprite(spr_nm_card_expand, 0, dx, dy)
     draw_sprite(spr_carteles_small, clamp(n.style, 0, 5), dx + 3, dy + 1)
     draw_set_color(col_oscuro)
-    draw_text(dx + 36, dy + 2, recortar(n.name, 205))
+    // En HD, la estrella (prometedor) y la calavera (kaizo) también en la ficha, como en la 5.0.0
+    var _fpr = global.hd && variable_struct_exists(n, "promising") && n.promising == 1, _fkz = global.hd && variable_struct_exists(n, "kaizo") && n.kaizo == 1
+    if (_fpr) draw_sprite(spr_nm_icons, 8, dx + 233, dy + 2)
+    if (_fkz) draw_sprite(spr_nm_icons, 12, dx + (_fpr ? 217 : 233), dy + 2)
+    draw_text(dx + 36, dy + 2, recortar(n.name, 205 - 17 * _fpr - 17 * _fkz))
     online_tema_dibujar(n, dx + 3, dy + 14)
     // Fecha sobre una franja gris semitransparente en la parte de abajo de la imagen (como en 3.5.1)
     draw_set_alpha(0.75); draw_set_color(make_colour_rgb(80, 80, 80))
@@ -1400,7 +1345,8 @@ dibujar_ficha = function(mx, my) {
     draw_set_halign(fa_center)
     // La de la ID es un botón (copia la ID): se aclara con el ratón encima, como en la 3.6.0
     draw_set_color((dentro(mx, my, det_x + 138, det_y + 86, 110, 33) && !instance_exists(obj_edit_menu) && !instance_exists(obj_ventana_verificar)) ? make_colour_rgb(254, 248, 227) : make_colour_rgb(255, 243, 211))
-    draw_rectangle(dx + 138, dy + 86, dx + 247, dy + 118, false)
+    if (global.hd) px_roundrect(dx + 138, dy + 90, dx + 247, dy + 122, 3, 3, false)   // (con las esquinas redondas, a la altura de las otras)
+    else draw_rectangle(dx + 138, dy + 86, dx + 247, dy + 118, false)
     draw_set_color(col_gris)
     draw_text(dx + 35, dy + 87, txt.record)
     draw_text(dx + 102, dy + 87, txt.victorias)
@@ -1428,7 +1374,7 @@ dibujar_ficha = function(mx, my) {
     else draw_text(dx + 102, dy + 100, string_format((n.plays > 0) ? min(100, _vic * 100 / n.plays) : 0, 1, 2) + "%")
     draw_text(dx + 193, dy + 105, n.code)
     draw_set_halign(fa_left)
-    draw_sprite(spr_nm_icons, 11, dx + 237, dy + 87)
+    draw_sprite(spr_nm_icons, 11, dx + 237, dy + (global.hd ? 92 : 87))   // copiar (en HD el recuadro empieza más abajo)
     // Botones
     // Descargar se queda bloqueado (gris) si ya tienes el nivel descargado
     var ya = (req_datos != -1 && accion_datos == "descargar") || file_exists(ruta_descarga(n))
@@ -1495,6 +1441,8 @@ am = {
     sin_notifs: tr("No hay notificaciones", "No notifications", "Sem notificações", "Nessuna notifica", "没有通知"),
     n_solicitud: tr("quiere ser tu amigo", "wants to be your friend", "quer ser teu amigo", "vuole essere tuo amico", "想成为你的好友"),
     n_aceptada: tr("ha aceptado tu solicitud", "accepted your request", "aceitou o teu pedido", "ha accettato la richiesta", "接受了你的请求"),
+    n_discord: tr("¿Vincular tu cuenta?", "Link your account?", "Vincular a tua conta?", "Collegare il tuo account?", "要绑定你的账号吗？"),
+    discord_ok: tr("¡Cuenta vinculada con Discord!", "Account linked to Discord!", "Conta vinculada ao Discord!", "Account collegato a Discord!", "账号已绑定Discord！"),
     n_nivel: tr("ha subido un nivel:", "uploaded a course:", "publicou um nível:", "ha caricato un livello:", "上传了关卡："),
     n_superado: tr("ha superado tu nivel:", "cleared your course:", "superou o teu nível:", "ha superato il tuo livello:", "通关了你的关卡："),
     escribe: tr("Escribe un mensaje...", "Write a message...", "Escreve uma mensagem...", "Scrivi un messaggio...", "输入消息..."),
@@ -1549,7 +1497,7 @@ amigos_filas = function() {
     var _f = []
     if (amigos_tab == 2)
     {
-        if (is_struct(notifs)) for (var i = 0; i < array_length(notifs.items); i++) array_push(_f, { tipo: "notif", d: notifs.items[i] })
+        if (is_struct(notifs)) for (var i = 0; i < array_length(notifs.items); i++) array_push(_f, { tipo: (notifs.items[i].type == "discord") ? "discord" : "notif", d: notifs.items[i] })
         return _f
     }
     if (!is_struct(amigos) || variable_struct_exists(amigos, "error")) return _f
@@ -1576,6 +1524,7 @@ notif_texto = function(_n) {
 amigos_botones = function(_tipo) {
     if (_tipo == "amigo") return [[224, 56, "chat", am.chat], [284, 56, "perfil", am.perfil], [344, 18, "quitar", "x"]]
     if (_tipo == "recibida") return [[244, 56, "aceptar", am.aceptar], [304, 56, "rechazar", am.rechazar]]
+    if (_tipo == "discord") return [[244, 56, "discord_si", am.aceptar], [304, 56, "discord_no", am.rechazar]]
     if (_tipo == "enviada") return [[304, 56, "cancelar", am.cancelar]]
     return []
 }
@@ -1607,8 +1556,8 @@ dibujar_amigos = function(mx, my) {
         var _y0 = 44 + i * AMIGOS_FILA - amigos_scroll
         if (_y0 > 210 || _y0 + 25 < 40) continue
         var _f = _filas[i], _d = _f.d, _x0 = cx + 18, _yy = cy + _y0
-        var _nom = (_f.tipo == "notif") ? _d.from : _d.name
-        var _nuevo = (_f.tipo == "notif" && _d.seen == 0)
+        var _nom = (_f.tipo == "notif") ? _d.from : ((_f.tipo == "discord") ? "" : _d.name)
+        var _nuevo = ((_f.tipo == "notif" || _f.tipo == "discord") && _d.seen == 0)
         draw_set_colour(_nuevo ? make_colour_rgb(255, 248, 210) : c_white)
         draw_rectangle(_x0, _yy, cx + 366, _yy + 24, false)
         draw_set_colour(make_colour_rgb(222, 214, 200)); px_borde(_x0, _yy, cx + 366, _yy + 24)
@@ -1624,13 +1573,19 @@ dibujar_amigos = function(mx, my) {
         }
         else
         {
-            draw_set_colour(_osc); draw_text(_x0 + 30, _yy + 12, recortar(_nom, 170))
+            if (_f.tipo == "discord")
+            {
+                // Alguien quiere vincular esta cuenta con su Discord
+                draw_set_colour(_osc); draw_text(_x0 + 6, _yy + 7, recortar("Discord: " + _d.discord, 214))
+                draw_set_colour(col_gris); draw_text(_x0 + 6, _yy + 18, recortar(am.n_discord, 214))
+            }
+            else { draw_set_colour(_osc); draw_text(_x0 + 30, _yy + 12, recortar(_nom, 170)) }
             if (_f.tipo == "enviada") { draw_set_colour(col_gris); draw_set_halign(fa_right); draw_text(cx + 300, _yy + 12, am.enviada); draw_set_halign(fa_left) }
             var _bs = amigos_botones(_f.tipo)
             for (var b = 0; b < array_length(_bs); b++)
             {
                 var _bx = cx + _bs[b][0], _by = _yy + 4, _hov = dentro(mx, my, _bs[b][0], _y0 + 4, _bs[b][1], 17) && my > 40 && my < 208 && !_bloq
-                var _ok = (_bs[b][2] == "aceptar" || _bs[b][2] == "chat")
+                var _ok = (_bs[b][2] == "aceptar" || _bs[b][2] == "chat" || _bs[b][2] == "discord_si")
                 draw_set_colour(_ok ? make_colour_rgb(255, 210, 0) : make_colour_rgb(228, 226, 218))
                 px_roundrect(_bx, _by, _bx + _bs[b][1] - 1, _by + 16, 4, 4, false)
                 draw_set_colour(_osc); draw_set_halign(fa_center)
@@ -1674,8 +1629,13 @@ dibujar_amigos = function(mx, my) {
         draw_rectangle(_tx, cy + 25, _tx + _tp[1] - 1, cy + 38, false)
         draw_set_halign(fa_center); draw_set_colour(_act ? c_white : _osc)
         draw_text(_tx + _tp[1] / 2, cy + 32, _nom_t[p])
-        if (!_act && dentro(mx, my, _tp[0], 25, _tp[1], 14) && !_bloq) esquinas(_tx, cy + 25, _tp[1], 14)
-        globo(_tx + _tp[1] - 8, cy + 31, _n_t[p])
+    }
+    // Después de todas: si no, la pestaña de al lado tapa las flechitas (y el globo, también encima)
+    for (var p = 0; p < 3; p++)
+    {
+        var _tp = amigos_tab_rect(p)
+        if (amigos_tab != p && dentro(mx, my, _tp[0], 25, _tp[1], 14) && !_bloq) esquinas(cx + _tp[0], cy + 25, _tp[1], 14)
+        globo(cx + _tp[0] + _tp[1] - 8, cy + 31, _n_t[p])
     }
     // Ventana "Añadir amigo": escribir su ID de jugador
     if (amigo_popup)
@@ -1843,7 +1803,7 @@ paso_amigos = function(mx, my, clic) {
         var _y0 = 44 + i * AMIGOS_FILA - amigos_scroll
         if (!dentro(mx, my, 18, _y0, 349, 25)) continue
         var _f = _filas[i], _d = _f.d
-        var _nom = (_f.tipo == "notif") ? _d.from : _d.name
+        var _nom = (_f.tipo == "notif") ? _d.from : ((_f.tipo == "discord") ? "" : _d.name)
         if (_nom != "" && dentro(mx, my, 20, _y0 + 1, 22, 22)) { abrir_perfil_de(_nom); return; }
         if (_f.tipo == "notif")
         {
@@ -1878,7 +1838,8 @@ paso_amigos = function(mx, my, clic) {
             {
                 snd3dw_play(snd_aceptar, 0, false)
                 amigo_acc_tipo = _que
-                if (_que == "cancelar") req_amigo_acc = online_request("POST", "/api/friends/remove", { name: _d.name })
+                if (_que == "discord_si" || _que == "discord_no") req_amigo_acc = online_request("POST", "/api/discord/answer", { accept: (_que == "discord_si") })
+                else if (_que == "cancelar") req_amigo_acc = online_request("POST", "/api/friends/remove", { name: _d.name })
                 else req_amigo_acc = online_request("POST", "/api/friends/answer", { name: _d.name, accept: (_que == "aceptar") })
             }
             return;
@@ -1920,4 +1881,63 @@ texto_al_campo = function() {
     else if (foco == "chat") { chat_texto = _t }
     else if (foco == "red_codigo") { red_codigo = string_upper(string_copy(string_letters(_t), 1, 4)); keyboard_string = red_codigo }
     else id_texto = string_upper(_t)
+}
+
+// Paseo del robot y del ovni por el espacio (HD): cada entrada empieza con recorridos distintos
+flota_t0 = current_time / 1000
+flota_s = current_time mod 9973
+
+// Desde el botón de tu perfil del menú amarillo
+if (variable_global_exists("perfil_abrir") && global.perfil_abrir)
+{
+    global.perfil_abrir = 0
+    perfil_de = ""
+    perfil_volver = "hub"
+    perfil_desde_hub = true
+    pantalla = "perfil"
+    perfil = undefined
+    perfil_pestana(0)
+}
+
+// Flor de «Cooperativo»: 11 x 11 píxeles, por filas de cuadraditos (de medio píxel en HD) para que quede simétrica
+flor_filas = -1
+flor_calcula = function(_c) {
+    var _n = round(11 / _c), _l = []
+    for (var _t = 0; _t < 2; _t++)
+        for (var j = 0; j < _n; j++)
+        {
+            var _v = abs((j + 0.5) * _c - 5.5), _a = -1
+            for (var i = 0; i <= _n; i++)
+            {
+                var _u = abs((i + 0.5) * _c - 5.5), _si = false
+                if (i < _n)
+                {
+                    if (_t == 0) _si = (point_distance(_u, _v, 2.8, 2.8) <= 2.75 || (_u < 2.1 && _v < 2.1))
+                    else _si = (point_distance(_u, _v, 0, 0) <= 1.6)
+                }
+                if (_si && _a < 0) _a = i
+                if (!_si && _a >= 0)
+                {
+                    array_push(_l, [_t, _a * _c - 5, j * _c - 5, i * _c - 5, (j + 1) * _c - 5])
+                    _a = -1
+                }
+            }
+        }
+    return _l
+}
+flor_dibuja = function(_x, _y, _c1, _c2) {
+    if (!is_array(flor_filas)) flor_filas = [flor_calcula(1), flor_calcula(0.5)]
+    var _l = flor_filas[global.hd ? 1 : 0]
+    draw_primitive_begin(pr_trianglelist)
+    for (var i = 0; i < array_length(_l); i++)
+    {
+        var _q = _l[i], _k = (_q[0] == 0) ? _c1 : _c2
+        draw_vertex_colour(_x + _q[1], _y + _q[2], _k, 1)
+        draw_vertex_colour(_x + _q[3], _y + _q[2], _k, 1)
+        draw_vertex_colour(_x + _q[1], _y + _q[4], _k, 1)
+        draw_vertex_colour(_x + _q[3], _y + _q[2], _k, 1)
+        draw_vertex_colour(_x + _q[3], _y + _q[4], _k, 1)
+        draw_vertex_colour(_x + _q[1], _y + _q[4], _k, 1)
+    }
+    draw_primitive_end()
 }

@@ -4,6 +4,7 @@
 // fondo ni la interfaz (en el editor, solo los recursos del nivel), ni lo invisible o lo que está fuera de la cámara.
 // 3D World jugando: por encima del relieve del suelo (obj_relieve_3dw, depth 250) y por debajo de lo demás
 if (global.tv_ligero) exit   // tele que no puede con ellas (ver obj_persistent)
+if (global.ligero == 2) exit    // móvil que no llega (ver obj_persistent)
 if (global.sombras == 0) exit   // quitadas en Ajustes
 depth = relieve_3dw_on() ? 249 : 279
 var _cam = view_get_camera(0)
@@ -12,24 +13,27 @@ var _vy = vista_y() - 32
 var _vw = vista_w() + 64
 var _vh = vista_h() + 64
 var _ed = (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
+// Qué hace cada tipo de objeto (0 no hace sombra, 1 normal, 2 se dibuja a su manera, 3 suelo): se mira una vez (sombra_tablas)
+var _tab = _ed ? global.sombra_ed : global.sombra_ju
+var _rel = relieve_3dw_on()
+var _vx2 = _vx + _vw, _vy2 = _vy + _vh
 with (all)
 {
-    // En el editor solo lo del nivel (recursos, el suelo del borde y Mario); jugando, todo menos los
-    // gestores (tienen un sprite de marcador que no se dibuja)
-    var _vale = _ed ? (object_is_ancestor(object_index, obj_parent_resource) || object_index == obj_ground2 || object_index == obj_mario_editor) : (object_index != obj_levelmanager && object_index != obj_editormanager)
-    if (object_is_ancestor(object_index, obj_decoracion_parent))
-        _vale = false
-    // Ni el cursor ni los efectos de los sonidos (el de la N64 y demás se dibujan sobre la pantalla)
-    if (object_index == obj_cursor || object_index == obj_efecto_sonido || object_is_ancestor(object_index, obj_efecto_sonido)
-        || object_index == obj_efecto_musica || object_is_ancestor(object_index, obj_efecto_musica) || object_index == obj_efecto_musica_bonus
-        || object_index == obj_effect_touch || object_index == obj_effect_link)
-        _vale = false
-    // Jugando, las decoraciones son obj_modelbgo sin ser suelo: tampoco. Y en 3D World con relieve el
-    // suelo se dibuja desplazado: su sombra salía donde no está (rayas oscuras raras)
-    if (object_index == obj_modelbgo_dec && !relieve_3dw_es_suelo())
-        _vale = false
-    if (relieve_3dw_on() && (object_index == obj_modelbgo || object_index == obj_modelsolid || object_index == obj_modelbgo_dec || object_index == obj_ground || object_index == obj_ground2 || object_index == obj_ground3))
-        _vale = false
+    var _tipo = _tab[object_index]
+    if (_tipo == 0) continue
+    if (_ed && variable_instance_exists(id, "puesto_q") && puesto_q == 1 && current_time - puesto_t < 160) continue   // (naciendo, scr_artilugios)
+    // Lo que no se ve se salta ya (casi todo el nivel)
+    if (_tipo != 2 && !(visible && image_alpha > 0 && depth > -12 && depth < 299 && bbox_right > _vx && bbox_left < _vx2 && bbox_bottom > _vy && bbox_top < _vy2)) continue
+    var _vale = true
+    if (_tipo == 3)
+    {
+        // En 3D World con relieve el suelo se dibuja desplazado: su sombra salía donde no está (rayas oscuras raras).
+        // Y jugando, las decoraciones son obj_modelbgo sin ser suelo: tampoco
+        if (_rel) continue
+        if (object_index == obj_modelbgo_dec && !relieve_3dw_es_suelo()) continue
+    }
+    if (_tipo == 2)   // (solo estos: el suelo y casi todo lo demás se salta las preguntas)
+    {
     // Llaves detrás de Mario: se dibujan en las posiciones guardadas (como en su Draw), no en x/y
     if (_vale && object_index == obj_key_fallow)
     {
@@ -45,11 +49,14 @@ with (all)
     {
         _vale = false
         if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
-            draw_sprite_ext(sprite_index, image_index, suave(x) + 3, suave_y(y) + 4, 1, 1, 0, c_black, 0.4 * image_alpha)
+            {
+                if (!a3_dibuja(sprite_index, image_index, suave(x) + 3, suave_y(y) + 4, 1, 1, 0, c_black, 0.4 * image_alpha, jug_num()))
+                    draw_sprite_ext(sprite_index, image_index, suave(x) + 3, suave_y(y) + 4, 1, 1, 0, c_black, 0.4 * image_alpha)
+            }
         else
         {
             var _ms = mario_spr()
-            if (sprite_exists(_ms))
+            if (sprite_exists(_ms) && !a3_dibuja(_ms, mario_img(), suave(x) + 3, suave_y(y) + 4, direct, 1, 0, c_black, 0.4 * image_alpha, jug_num()))
                 draw_sprite_ext(_ms, mario_img(), suave(x) + 3, suave_y(y) + 4, direct, 1, 0, c_black, 0.4 * image_alpha)
         }
     }
@@ -93,8 +100,10 @@ with (all)
         for (var _tn = 1; _tn <= size; _tn++)
             draw_sprite_ext(part, _ti, _tx + _tn * _tdx, _ty + _tn * _tdy, _tex, _tey, rotacion, c_black, _ta)
     }
+    if (_vale && object_index == obj_serpiente) _vale = !sombra_piezas()   // (no tiene sprite propio)
+    }
     // Cintas, plataformas, puentes, lianas, cañones...: se dibujan por piezas; su sprite_index (estirado para chocar) no es lo que se ve
-    if (_vale && visible && depth > -12 && depth < 299 && image_alpha > 0 && bbox_right > _vx && bbox_left < (_vx + _vw) && bbox_bottom > _vy && bbox_top < (_vy + _vh))
+    if (_vale && _tipo != 3 && visible && depth > -12 && depth < 299 && image_alpha > 0 && bbox_right > _vx && bbox_left < (_vx + _vw) && bbox_bottom > _vy && bbox_top < (_vy + _vh))
         _vale = !sombra_piezas()
     if (_vale && visible && depth > -12 && depth < 299 && sprite_index >= 0 && image_alpha > 0 && bbox_right > _vx && bbox_left < (_vx + _vw) && bbox_bottom > _vy && bbox_top < (_vy + _vh))
     {
@@ -107,7 +116,7 @@ with (all)
             if (variable_instance_exists(id, "s_scalex")) _sx = s_scalex
             if (variable_instance_exists(id, "s_scaley")) _sy = s_scaley
             if (variable_instance_exists(id, "rotacion") && object_index != obj_grrrol_res && object_index != obj_grrrol_b_res && object_index != obj_grrrol_new_res
-                && object_index != obj_thwomp_res && object_index != obj_thwomp_b_res && object_index != obj_soplete_res) _ang = rotacion
+                && object_index != obj_thwomp_res && object_index != obj_thwomp_hielo_res && object_index != obj_thwomp_morado_res && object_index != obj_thwomp_rojo_res && object_index != obj_thwomp_b_res && object_index != obj_soplete_res) _ang = rotacion
             if (object_index == obj_billbanzai_res || object_index == obj_billbanzai_red_res) _sx = 1
         }
         // Volteado según direct solo si el sprite tiene el origen en el centro (enemigos, Mario...). Los que lo tienen
@@ -121,6 +130,7 @@ with (all)
         // Thwomp de aire: su silueta también hace un poco de sombra
         if ((object_index == obj_thwomp && aire == 1) || (_ed && progresivo_aire()))
             thwomp_aire_silueta(_px + 3, _py + 3, _sx, _sy, c_black, 0.2)
-        draw_sprite_ext(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha)
+        if (!a3_dibuja(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha, jug_num()))
+            draw_sprite_ext(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha)
     }
 }

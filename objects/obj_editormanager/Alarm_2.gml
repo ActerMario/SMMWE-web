@@ -5,12 +5,12 @@ if (global.instance_deactivate == 1)
         instance_deactivate_object(obj_ground2)
         instance_deactivate_object(obj_solidtop)
         thwomp_aire_zona()
-        instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
+        instance_activate_region((logica_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
         instance_deactivate_object(obj_deactivation)
-        instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
+        instance_activate_region((logica_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
         instance_deactivate_object(obj_modelbgo)
 		instance_deactivate_object(obj_parent_sound_o)
-        instance_activate_region((vista_x() - 32), (vista_y() - 32), ((vista_w() + 32) + 32), ((vista_h() + 32) + 32), true)
+        camara_dormidos()   // (scr_suave) decoración a la vista y lo dormido que enseña la cámara invertida
 		instance_deactivate_object(obj_parent_save)
         thwomp_aire_despertar()   // Thwomps de aire: obedecen aunque estén lejos
         pegado_despertar()   // los sonidos pegados están aparcados lejos del nivel

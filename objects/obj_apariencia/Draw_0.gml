@@ -1,3 +1,4 @@
+if (panel5_antes()) exit   // (scr_anim_hover)
 var offset;
 if global.idioma = 3
 	offset = 15

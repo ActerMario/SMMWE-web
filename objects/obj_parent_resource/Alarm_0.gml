@@ -108,7 +108,7 @@ else
     play_sound = 0
     x_draw = x
     y_draw = y
-    if (object_index != obj_tuberia_res)
+    if (!puesto_anima(2) && object_index != obj_tuberia_res)
         expand3 = 1
     x_start = x
     y_start = y

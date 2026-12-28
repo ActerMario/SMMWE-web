@@ -2,7 +2,9 @@ if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_ventana_verificar)) exit
 snd3dw_stop(snd_aceptar)
 snd3dw_play(snd_aceptar, 0, false)
-if (tipo == 0)
+if (!IS_WEB)
+    scr_toast(1, tr("Las texturas solo se cambian en la versión web", "Textures can only be changed in the web version", "As texturas só mudam na versão web", "Le texture si cambiano solo nella versione web", "材质仅限网页版更换"))
+else if (tipo == 0)
     web_texturas_elegir()   // .zip o PNG "spr_nombre_StripN.png"; el aviso sale desde obj_persistent
 else
 {

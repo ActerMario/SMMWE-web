@@ -67,6 +67,7 @@ if (global.mp_red && !instance_exists(obj_mariostart))
 if (global.mp_red && array_length(global.mp_chat) > 0)
 {
 	var _k = pantalla_gk(), _ahora = get_timer() / 1000, _ly = _gh - 8 * _k
+	if (!is_undefined(chat_txt)) _ly -= 14 * _k
 	var _ccol = [make_colour_rgb(255, 90, 90), make_colour_rgb(80, 220, 90), make_colour_rgb(110, 160, 255), make_colour_rgb(255, 130, 200)]
 	draw_set_font(global.font_google)
 	draw_set_halign(fa_left); draw_set_valign(fa_bottom)
@@ -86,6 +87,19 @@ if (global.mp_red && array_length(global.mp_chat) > 0)
 		_ly -= 12 * _k
 	}
 	draw_set_alpha(1); draw_set_colour(c_white); draw_set_valign(fa_top)
+}
+// Lo que estás escribiendo en el chat (PC y Android)
+if (global.mp_red && !is_undefined(chat_txt))
+{
+	var _k = pantalla_gk(), _ly = _gh - 6 * _k
+	var _tx = (chat_txt == "") ? tr("Escribe y pulsa Enter", "Type and press Enter", "Escreva e pressione Enter", "Scrivi e premi Invio", "输入后按回车") : chat_txt + ((((get_timer() div 400000) mod 2) == 0) ? "|" : "")
+	draw_set_font(global.font_google)
+	draw_set_halign(fa_left); draw_set_valign(fa_bottom)
+	draw_set_alpha(0.75); draw_set_colour(c_black)
+	draw_rectangle(4 * _k, _ly - 11 * _k, max(120 * _k, 8 * _k + string_width(_tx) * _k * 0.75), _ly + 1 * _k, false)
+	draw_set_alpha((chat_txt == "") ? 0.6 : 1); draw_set_colour(c_white)
+	draw_text_transformed(6 * _k, _ly, _tx, _k * 0.75, _k * 0.75, 0)
+	draw_set_alpha(1); draw_set_valign(fa_top)
 }
 if (!split) exit
 draw_set_colour(c_black)

@@ -80,12 +80,15 @@ class Modelo:
             s.partes.append((vv if vv.shape[1]==3 else np.pad(vv,((0,0),(0,1))),nn,uv,a[:,3]))
         s.pares=[(m,o) for m,o,b,n in ((x[0],x[1],x[2],x[3]) for x in s.dib)]
     def mundo(s,pose=None,raiz=None):
-        W=[]
+        W=[];esc=[]
         for h in s.huesos:
             L=pose.get(h['n']) if pose else None
             S,R,T=h['s'],h['r'],h['t']
             if L: S=[a if b is None else b for a,b in zip(S,L[0])];R=[a if b is None else b for a,b in zip(R,L[1])];T=[a if b is None else b for a,b in zip(T,L[2])]
-            M=srt(S,R,T);W.append((W[h['p']] if h['p'] is not None else (raiz if raiz is not None else np.eye(4)))@M)
+            M=srt(S,R,T);esc.append(S)
+            if h['p'] is not None and h['fl']&0x20:   # lo que se estira un hueso no se lo pasa a los que cuelgan de él
+                e=esc[h['p']];M=np.diag([1/v if abs(v)>1e-4 else 1. for v in e]+[1.])@np.vstack([M[:3],[[0,0,0,1]]]);M[:3,3]=T
+            W.append((W[h['p']] if h['p'] is not None else (raiz if raiz is not None else np.eye(4)))@M)
         return W
     def malla(s,W):
         # matriz por nodo

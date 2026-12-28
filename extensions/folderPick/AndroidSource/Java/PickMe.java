@@ -184,7 +184,7 @@ int Get_Permission = 20;
 	// ---------------------------------------------------------------------------------------
 	// Actualizador del APK (SMMWE Web): mira el último release de GitHub y, si es más nuevo que
 	// la versión instalada, pregunta si actualizar, descarga el APK de la misma variante
-	// ("bordes" o "estirado", según el paquete) y abre el instalador de Android.
+	// (desde la 4.0.0, "64bits" o "32bits", según el móvil) y abre el instalador de Android.
 	// Desde GML: apkBuscarActualizacion(version_actual, idioma, url_api)
 	// ---------------------------------------------------------------------------------------
 	private static boolean apkBuscando = false;
@@ -210,6 +210,75 @@ int Get_Permission = 20;
 			pm.setComponentEnabledSetting(navidad ? normal : nav, no, android.content.pm.PackageManager.DONT_KILL_APP);
 		} catch (Throwable e) { Log.i("yoyo", "Banner: " + e); }
 	}
+
+	// Ajustes -> Pantalla: 1 16:9 con franjas, 2 4:3, 3 estirada, 4 completa sin estirar (scr_suave: apk_pantalla_paso).
+	// Se cambia el tamaño de la vista del juego dentro de la pantalla. Si se ve más de los 384x216 (_dx, _dy píxeles
+	// de más a cada lado), los toques se pasan a la medida de siempre: el motor cuenta 384x216 en toda la vista
+	private static int pantModo = 1;
+	private static volatile int pantAncho = 0, pantAlto = 0;
+	private static volatile float pantDx = 0, pantDy = 0;
+	private static boolean pantPuesta = false;
+
+	private static void pantColocar()
+	{
+		Activity act = RunnerActivity.CurrentActivity;
+		final android.view.View v = act.findViewById(R.id.demogl);
+		if (v == null || !(v.getParent() instanceof android.view.View)) return;
+		final android.view.View padre = (android.view.View) v.getParent();
+		if (!pantPuesta)
+		{
+			pantPuesta = true;
+			act.getWindow().getDecorView().setBackgroundColor(0xFF000000);
+			padre.addOnLayoutChangeListener(new android.view.View.OnLayoutChangeListener() {
+				public void onLayoutChange(android.view.View p, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+					if (r - l != or - ol || b - t != ob - ot) p.post(new Runnable() { public void run() { pantColocar(); } });
+				}
+			});
+			v.setOnTouchListener(new android.view.View.OnTouchListener() {
+				public boolean onTouch(android.view.View w, MotionEvent e) { pantToque(w, e); return false; }
+			});
+			v.setOnGenericMotionListener(new android.view.View.OnGenericMotionListener() {
+				public boolean onGenericMotion(android.view.View w, MotionEvent e) { if ((e.getSource() & InputDevice.SOURCE_CLASS_POINTER) != 0) pantToque(w, e); return false; }
+			});
+		}
+		int pw = padre.getWidth(), ph = padre.getHeight();
+		if (pw <= 0 || ph <= 0 || pw < ph) return;
+		if (pw == pantAncho && ph < pantAlto * 3 / 4) return;   // el teclado abierto: no se encoge el juego
+		pantAncho = pw;
+		pantAlto = ph;
+		int w = pw, h = ph;
+		if (pantModo == 1 || pantModo == 2)
+		{
+			float r = pantModo == 1 ? 16f / 9f : 4f / 3f;
+			if (pw > ph * r) w = Math.round(ph * r); else h = Math.round(pw / r);
+		}
+		android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+		if (lp.width == w && lp.height == h) return;
+		v.setLayoutParams(new android.widget.FrameLayout.LayoutParams(w, h, android.view.Gravity.CENTER));
+	}
+
+	private static void pantToque(android.view.View v, MotionEvent e)
+	{
+		float dx = pantDx, dy = pantDy;
+		if (dx == 0 && dy == 0) return;
+		android.graphics.Matrix m = new android.graphics.Matrix();
+		m.setScale((384 + 2 * dx) / 384, (216 + 2 * dy) / 216);
+		m.postTranslate(-dx * v.getWidth() / 384, -dy * v.getHeight() / 216);
+		e.transform(m);
+	}
+
+	public double apkPantalla(double modo, double dx, double dy)
+	{
+		final int m = (int) modo;
+		pantDx = (float) dx;
+		pantDy = (float) dy;
+		RunnerActivity.CurrentActivity.runOnUiThread(new Runnable() {
+			public void run() { pantModo = m; try { pantColocar(); } catch (Throwable e) { Log.i("yoyo", "Pantalla: " + e); } }
+		});
+		return 1;
+	}
+	public double apkPantallaAncho() { return pantAncho; }
+	public double apkPantallaAlto() { return pantAlto; }
 
 	public double apkBuscarActualizacion(String version, double idioma, String urlApi)
 	{
@@ -270,7 +339,7 @@ int Get_Permission = 20;
 		final String tag = j.optString("tag_name", "");
 		Log.i("yoyo", "Actualizador: instalada " + actual + ", última " + tag);
 		if (tag.length() == 0 || apkComparar(tag, actual) <= 0) return;
-		String variante = act.getPackageName().endsWith("bordes") ? "bordes" : "estirado";
+		String variante = Build.SUPPORTED_64_BIT_ABIS.length > 0 ? "64bits" : "32bits";
 		org.json.JSONArray assets = j.optJSONArray("assets");
 		String url = null;
 		if (assets != null)
@@ -503,4 +572,32 @@ int Get_Permission = 20;
 			synchronized (tvCola) { if (tvCola.length() < 16) tvCola.append(c); }
 		return true;
 	}
+
+	// Multijugador en red (RedNativa.java); las declara tools/nativo_mario.py en la copia que se compila
+	public double nat_mp_conectar(String url) { return RedNativa.conectar(url); }
+	public double nat_mp_estado() { return RedNativa.estado(); }
+	public double nat_mp_enviar(String t) { return RedNativa.enviar(t); }
+	public String nat_mp_recibir() { return RedNativa.recibir(); }
+	public double nat_mp_cerrar() { return RedNativa.cerrar(); }
+	public double nat_mp_retraso() { return RedNativa.retraso(); }
+	public double nat_mp_ping() { return RedNativa.ping(); }
+	public double nat_mp_directos() { return 0; }
+	public double nat_mp_empezar(double yo, String slots, double retraso) { return RedNativa.empezar(yo, slots, retraso); }
+	public double nat_mp_esperar_go() { return RedNativa.esperarGo(); }
+	public double nat_mp_terminar() { return RedNativa.terminar(); }
+	public double nat_mp_activo() { return RedNativa.activo(); }
+	public double nat_mp_frame() { return RedNativa.frame(); }
+	public double nat_mp_esperar() { return RedNativa.esperar(); }
+	public double nat_mp_avanzar() { return RedNativa.avanzar(); }
+	public double nat_mp_local(double bits) { return RedNativa.local(bits); }
+	public double nat_mp_bits(double slot, double f) { return RedNativa.bits(slot, f); }
+	public double nat_mp_suma(double f, double v) {
+		if (!RedNativa.prop("mp").isEmpty()) android.util.Log.i("smmwe-suma", String.format(java.util.Locale.ROOT, "%.0f %.0f", f, v));
+		return 0;
+	}
+	public double nat_mp_hd(double v) { return com.actermario.CambiaHD.pon(RunnerActivity.CurrentActivity, v); }
+	public String nat_mp_prueba() { return RedNativa.prop("prueba"); }
+	public String nat_mp_url() { return RedNativa.prop("url"); }
+	@Override public void onPause() { super.onPause(); RedNativa.pausada = true; }
+	@Override public void onResume() { super.onResume(); RedNativa.pausada = false; }
 }

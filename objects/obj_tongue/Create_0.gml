@@ -1,3 +1,4 @@
+yo = obj_yoshi2   // el Yoshi que la saca (multijugador: puede haber varios)
 hunger = 0
 foodsprite = noone
 foodindex = 0

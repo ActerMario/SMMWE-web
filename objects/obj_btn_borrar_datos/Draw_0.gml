@@ -29,10 +29,10 @@ if (en_ajustes)
     if (hover == 1)
     {
         anim_h += 0.3
-        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax, ay, 1, 1, 0, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax + abw, ay, 1, 1, 270, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax, ay + abh - 2, 1, 1, 90, c_white, 1)
-        draw_sprite_ext(spr_nm_buttons_hover, anim_h, ax + abw, ay + abh - 2, 1, 1, 180, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim_h, ax, ay, 1, 1, 0, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim_h, ax + abw, ay, 1, 1, 270, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim_h, ax, ay + abh - 2, 1, 1, 90, c_white, 1)
+        esquina_hover(spr_nm_buttons_hover, anim_h, ax + abw, ay + abh - 2, 1, 1, 180, c_white, 1)
     }
 }
 else

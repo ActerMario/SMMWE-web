@@ -43,7 +43,7 @@ if (_lider == noone)
 	exit
 }
 sin_nadie = 0
-if (!instance_exists(obj_fallow_view)) instance_create_depth(_lider.x, _lider.y, 0, obj_fallow_view)
+if (!instance_exists(obj_fallow_view)) with (instance_create_depth(_lider.x, _lider.y, 0, obj_fallow_view)) { state = 0; yview = y + 32 }
 
 // En la meta se quedan solo los que ya están (los demás no reaparecen)
 if (instance_exists(obj_player_goal_parent)) exit

@@ -32,7 +32,7 @@ if (ready == 1)
 }
 if ((instance_exists(obj_lava_water) && y > obj_lava_water.y && global.bg_level == "castle") || (instance_exists(obj_lava_water) && y > obj_lava_water.y && global.bg_level == "forest" && global.modo_noche == 1))
     instance_destroy()
-if (x < (vista_x() - 128) || (x > ((vista_der()) + 128) && y < (camera_get_view_y(view_get_camera(0))) || y > ((camera_get_view_y(view_get_camera(0))) + camera_get_view_y(view_get_camera(0))) + 128))
+if (x < (logica_x() - 128) || (x > ((logica_der()) + 128) && y < (camera_get_view_y(view_get_camera(0))) || y > ((camera_get_view_y(view_get_camera(0))) + camera_get_view_y(view_get_camera(0))) + 128))
     instance_destroy()
 
 

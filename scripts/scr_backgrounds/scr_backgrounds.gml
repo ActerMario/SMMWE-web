@@ -17,9 +17,190 @@ function scr_bg_capas() {
 	return _c;
 }
 
+/// Fondos oficiales de Super Mario Maker 2 (NSMBU y 3D World), sacados de sus modelos: una capa por profundidad.
+/// Devuelve -1 si el tema no tiene (otoño, playa y montaña, la noche de 3D World o Newer: siguen los de siempre), o:
+///   sp  sprites, de lejos a cerca          k   cuánto se mueve la capa por cada píxel de cámara
+///   x0  dónde empieza el dibujo            v   deriva propia (px por paso, + = a la derecha)
+///   n,t fotogramas y pasos que dura el ciclo   a   brillo que va y viene [mínimo, máximo, pasos] o -1
+/// (generado con las medidas de los modelos; se guarda para no rehacerlo en cada paso)
+function scr_bg_oficial() {
+	if (global.apariencia != 3 || es_glitch()) return -1;
+	var _e = (variable_global_exists("estilo_3dw") && global.estilo_3dw == 1) ? "3w_" : "wu_";
+	if (_e == "wu_" && newer_es()) return -1;
+	var _t = _e + global.bg_level + ((global.modo_noche == 1) ? "_n" : "");
+	if (!variable_global_exists("bgo_tema")) { global.bgo_tema = ""; global.bgo_datos = -1; }
+	if (global.bgo_tema == _t) return global.bgo_datos;
+	var _d = -1;
+	switch (_t)
+	{
+		case "3w_airship":
+			_d = { sp: [bgo_3w_airship_00, bgo_3w_airship_01, bgo_3w_airship_02, bgo_3w_airship_03, bgo_3w_airship_04, bgo_3w_airship_05, bgo_3w_airship_06, bgo_3w_airship_07, bgo_3w_airship_08, bgo_3w_airship_09],
+				k: [0.0916, 0.1392, 0.147, 0.147, 0.1816, 0.1816, 0.2465, 0.2465, 0.2626, 0.4133], x0: [-28.0898, -117.879, 103.5877, 103.5877, 180.7856, 180.7856, 105.9802, 105.9802, -244.4841, 432],
+				v: [0.034, 0.114, 0, 0, 0, 0, 0, 0, 0.62, 1.14], n: [1, 1, 1, 6, 1, 6, 1, 6, 1, 1], t: [0, 0, 0, 60, 0, 60, 0, 60, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "3w_castle":
+			_d = { sp: [bgo_3w_castle_00, bgo_3w_castle_01, bgo_3w_castle_02, bgo_3w_castle_03, bgo_3w_castle_04, bgo_3w_castle_05],
+				k: [0.0256, 0.055, 0.0835, 0.0835, 0.16, 0.2228], x0: [-54.1023, 58.3584, -20.3791, -20.3791, 429, 163.4066],
+				v: [0.057, 0, 0, 0, -0.04, 0], n: [1, 1, 1, 6, 1, 1], t: [0, 0, 0, 60, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1] }
+			break
+		case "3w_desert":
+			_d = { sp: [bgo_3w_desert_00, bgo_3w_desert_01, bgo_3w_desert_02, bgo_3w_desert_03],
+				k: [0.0583, 0.0755, 0.1282, 0.1282], x0: [39.8159, 77.4046, -39.5673, -39.5673],
+				v: [0.057, 0, 0, 0], n: [1, 1, 1, 8], t: [0, 0, 0, 335],
+				a: [-1, -1, -1, -1] }
+			break
+		case "3w_forest":
+			_d = { sp: [bgo_3w_forest_00, bgo_3w_forest_01, bgo_3w_forest_02, bgo_3w_forest_03],
+				k: [0.027, 0.0394, 0.0663, 0.1102], x0: [13.7099, 14.0037, -49.1036, 29.1953],
+				v: [0, 0, 0, 0], n: [1, 1, 1, 1], t: [0, 0, 0, 0],
+				a: [-1, -1, -1, -1] }
+			break
+		case "3w_ghost":
+			_d = { sp: [bgo_3w_ghost_00],
+				k: [0.3801], x0: [210.9026],
+				v: [0], n: [1], t: [0],
+				a: [-1] }
+			break
+		case "3w_ground":
+			_d = { sp: [bgo_3w_ground_00, bgo_3w_ground_01, bgo_3w_ground_02, bgo_3w_ground_03, bgo_3w_ground_04],
+				k: [0.0306, 0.0349, 0.0511, 0.0793, 0.1476], x0: [-22.7312, -43.5479, 172, -44, -76.2968],
+				v: [0.051, 0, 0, 0, 0], n: [1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1] }
+			break
+		case "3w_sky":
+			_d = { sp: [bgo_3w_sky_00, bgo_3w_sky_01, bgo_3w_sky_02],
+				k: [0.2, 0.2929, 0.293], x0: [78.7764, 276.9072, 70.9212],
+				v: [0, 0, -0.049], n: [1, 1, 1], t: [0, 0, 0],
+				a: [-1, -1, -1] }
+			break
+		case "3w_snow":
+			_d = { sp: [bgo_3w_snow_00, bgo_3w_snow_01, bgo_3w_snow_02, bgo_3w_snow_03, bgo_3w_snow_04, bgo_3w_snow_05],
+				k: [0.0332, 0.0387, 0.0614, 0.087, 0.1181, 0.1688], x0: [-166.111, 53.13, 250.1014, 24.1745, 161.8417, 20.3461],
+				v: [0, 0, 0, -0.067, -0.158, 0], n: [1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1] }
+			break
+		case "3w_underground":
+			_d = { sp: [bgo_3w_underground_00, bgo_3w_underground_01, bgo_3w_underground_02, bgo_3w_underground_03, bgo_3w_underground_04],
+				k: [0.1415, 0.1633, 0.2368, 0.2665, 0.3021], x0: [-56.9866, 250.7733, -174.2005, -136.2372, 56.7971],
+				v: [0, 0, 0, 0, 0], n: [1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1] }
+			break
+		case "3w_underwater":
+			_d = { sp: [bgo_3w_underwater_00, bgo_3w_underwater_01, bgo_3w_underwater_02],
+				k: [0.0492, 0.0608, 0.1061], x0: [-12.4377, 17.9064, -62],
+				v: [0, 0, 0], n: [1, 1, 1], t: [0, 0, 0],
+				a: [-1, -1, -1] }
+			break
+		case "wu_airship":
+			_d = { sp: [bgo_wu_airship_00, bgo_wu_airship_01, bgo_wu_airship_02, bgo_wu_airship_03, bgo_wu_airship_04, bgo_wu_airship_05, bgo_wu_airship_06, bgo_wu_airship_07],
+				k: [0.0245, 0.037, 0.0624, 0.0815, 0.1035, 0.2343, 0.3377, 0.505], x0: [-135.5431, 24, 12, 40, -36, 1000, 224, 1020],
+				v: [0, 0, 0.155, 0.17, 0.202, 0.545, 0.79, 1.18], n: [1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_airship_n":
+			_d = { sp: [bgo_wu_airship_n_00, bgo_wu_airship_n_01, bgo_wu_airship_n_02, bgo_wu_airship_n_03, bgo_wu_airship_n_04, bgo_wu_airship_n_05, bgo_wu_airship_n_06, bgo_wu_airship_n_07],
+				k: [0.0245, 0.037, 0.0624, 0.0815, 0.1035, 0.2343, 0.3377, 0.505], x0: [-135.5431, 20, 12, 40, -4, 1000, 224, 1020],
+				v: [0, 0, 0.155, 0.17, 0.202, 0.545, 0.79, 1.18], n: [1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_castle":
+			_d = { sp: [bgo_wu_castle_00, bgo_wu_castle_01, bgo_wu_castle_02, bgo_wu_castle_03],
+				k: [0.1718, 0.1719, 0.3287, 0.7708], x0: [-335.8789, -335.8789, -298.8339, -400],
+				v: [0, 0, 0, 0], n: [1, 1, 1, 1], t: [0, 0, 0, 0],
+				a: [-1, [0.35, 1, 1200], -1, -1] }
+			break
+		case "wu_castle_n":
+			_d = { sp: [bgo_wu_castle_n_00, bgo_wu_castle_n_01, bgo_wu_castle_n_02, bgo_wu_castle_n_03],
+				k: [0.0256, 0.0525, 0.0646, 0.1163], x0: [-96, -295.3214, -276, -308.1596],
+				v: [0, 0, 0, 0], n: [1, 1, 1, 1], t: [0, 0, 0, 0],
+				a: [-1, -1, -1, -1] }
+			break
+		case "wu_desert":
+			_d = { sp: [bgo_wu_desert_00, bgo_wu_desert_01, bgo_wu_desert_02, bgo_wu_desert_03, bgo_wu_desert_04, bgo_wu_desert_05, bgo_wu_desert_06, bgo_wu_desert_07, bgo_wu_desert_08],
+				k: [0.0409, 0.0434, 0.046, 0.0505, 0.0715, 0.072, 0.1147, 0.117, 0.1612], x0: [-260.4672, -96, -96, -96, -96, -96, -96, -749.1835, -96],
+				v: [0.55, 0, 0, 0, 0, 0, 0, 0.18, 0], n: [1, 1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_forest":
+			_d = { sp: [bgo_wu_forest_00, bgo_wu_forest_01, bgo_wu_forest_02, bgo_wu_forest_03, bgo_wu_forest_04, bgo_wu_forest_05],
+				k: [0.0295, 0.0487, 0.0717, 0.1039, 0.1538, 0.3141], x0: [-96, -242.1696, -422.6915, -90.9841, -225.1973, -360.9025],
+				v: [0, 0, 0, 0, 0, 0], n: [1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_ghost":
+			_d = { sp: [bgo_wu_ghost_00, bgo_wu_ghost_01, bgo_wu_ghost_02, bgo_wu_ghost_03],
+				k: [0.4323, 0.5327, 0.5327, 0.8872], x0: [-209.5912, -824.0314, -824.0314, -152],
+				v: [0, 0, 0, 0], n: [1, 1, 1, 1], t: [0, 0, 0, 0],
+				a: [-1, -1, [0.8, 1, 2000], -1] }
+			break
+		case "wu_ghost_n":
+			_d = { sp: [bgo_wu_ghost_n_00, bgo_wu_ghost_n_01],
+				k: [0.5331, 0.8872], x0: [52, -152],
+				v: [0, 0], n: [1, 1], t: [0, 0],
+				a: [-1, -1] }
+			break
+		case "wu_ground":
+			_d = { sp: [bgo_wu_ground_00, bgo_wu_ground_01, bgo_wu_ground_02, bgo_wu_ground_03, bgo_wu_ground_04, bgo_wu_ground_05, bgo_wu_ground_06, bgo_wu_ground_07, bgo_wu_ground_08, bgo_wu_ground_09],
+				k: [0.03, 0.032, 0.0445, 0.052, 0.055, 0.0597, 0.0649, 0.0714, 0.1013, 0.1302], x0: [-291.0751, -96, -96, -191.078, 593.2736, -396.785, -96, -96, -96, -96],
+				v: [0, 0, 0, 0.026, 0.073, 0.139, 0, 0, 0, 0], n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_underground_n":
+		case "wu_forest_n":
+		case "wu_sky_n":
+		case "wu_desert_n":
+		case "wu_snow_n":
+		case "wu_fall_n":
+		case "wu_beach_n":
+		case "wu_ground_n":
+			_d = { sp: [bgo_wu_ground_n_00, bgo_wu_ground_n_01, bgo_wu_ground_n_02],
+				k: [0.024, 0.029, 0.0301], x0: [-96, -374.4159, -400],
+				v: [0, 0.026, 0.026], n: [1, 1, 1], t: [0, 0, 0],
+				a: [-1, [0.3, 1, 1000], -1] }
+			break
+		case "wu_sky":
+			_d = { sp: [bgo_wu_sky_00, bgo_wu_sky_01, bgo_wu_sky_02, bgo_wu_sky_03, bgo_wu_sky_04, bgo_wu_sky_05, bgo_wu_sky_06, bgo_wu_sky_07],
+				k: [0.0245, 0.037, 0.0624, 0.0815, 0.1035, 0.2343, 0.3377, 0.505], x0: [-135.5431, 24, 12, 40, -36, 156, 224, 892],
+				v: [0, 0, 0.077, 0.085, 0.088, 0.41, 0.564, 0.81], n: [1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_snow":
+			_d = { sp: [bgo_wu_snow_00, bgo_wu_snow_01, bgo_wu_snow_02, bgo_wu_snow_03, bgo_wu_snow_04, bgo_wu_snow_05, bgo_wu_snow_06, bgo_wu_snow_07, bgo_wu_snow_08, bgo_wu_snow_09, bgo_wu_snow_10, bgo_wu_snow_11],
+				k: [0.0392, 0.0401, 0.0405, 0.0441, 0.047, 0.0473, 0.052, 0.0707, 0.1106, 0.1379, 0.2582, 0.4154], x0: [-141.616, -96, 28.0791, 485.8007, 391.6337, -239.6437, 328.0651, -185.4089, -34.092, 6.8387, -408.9359, -286.4909],
+				v: [0, 0, 0.02, 0.044, 0.086, 0, 0.156, 0, 0, 0, 0, 0], n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_underground":
+			_d = { sp: [bgo_wu_underground_00, bgo_wu_underground_01, bgo_wu_underground_02, bgo_wu_underground_03],
+				k: [0.45, 0.6, 0.7015, 0.8631], x0: [-300, 136, 492, 692],
+				v: [0, 0, 0, 0], n: [1, 1, 1, 1], t: [0, 0, 0, 0],
+				a: [-1, -1, -1, -1] }
+			break
+		case "wu_underwater":
+			_d = { sp: [bgo_wu_underwater_00, bgo_wu_underwater_01, bgo_wu_underwater_02, bgo_wu_underwater_03, bgo_wu_underwater_04, bgo_wu_underwater_05],
+				k: [0.1897, 0.245, 0.4346, 0.5, 0.5216, 0.6204], x0: [-346.1105, -451.6985, 16.6358, -1419.9261, 63.3735, -1282.7007],
+				v: [0, 0, 0, 0, 0, 0], n: [1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1] }
+			break
+		case "wu_underwater_n":
+			_d = { sp: [bgo_wu_underwater_n_00, bgo_wu_underwater_n_01, bgo_wu_underwater_n_02, bgo_wu_underwater_n_03, bgo_wu_underwater_n_04, bgo_wu_underwater_n_05],
+				k: [0.1897, 0.245, 0.4346, 0.5, 0.5216, 0.6204], x0: [-350.1105, -451.6985, 16.6358, -1419.9261, 63.3735, -1282.7007],
+				v: [0, 0, 0, 0, 0, 0], n: [1, 1, 1, 1, 1, 1], t: [0, 0, 0, 0, 0, 0],
+				a: [-1, -1, -1, -1, -1, -1] }
+			break
+	}
+	global.bgo_tema = _t;
+	global.bgo_datos = _d;
+	return _d;
+}
+
 /// Sprites de cada capa para el tema actual en NSMBU (o -1 si no es NSMBU)
 function scr_bg_sprites_nsmbu() {
 	if (global.apariencia != 3) return -1;
+	var _of = scr_bg_oficial();
+	if (is_struct(_of)) return _of.sp;
 	var _l3 = scr_bg_sprites_3dw();
 	if (is_array(_l3)) return _l3;
 	if (newer_es()) return newer_fondos();
@@ -150,11 +331,12 @@ function scr_backgrounds() {
 		layer_background_index(_b, 0);
 		layer_background_speed(_b, 0);
 		layer_background_blend(_b, newer_fondo_color());
+		layer_background_alpha(_b, 1);
 		if (i > 0) layer_set_visible(_c[i], true);
 	}
 	// Como en la 3.5.1: la capa 4 no se repite en horizontal en el desierto
 	if (_c[4] != -1 && layer_background_get_id(_c[4]) != -1)
-		layer_background_htiled(layer_background_get_id(_c[4]), global.bg_level != "desert");
+		layer_background_htiled(layer_background_get_id(_c[4]), global.bg_level != "desert" || is_struct(scr_bg_oficial()));
 	scr_bg_paralaje();
 }
 
@@ -224,11 +406,20 @@ function scr_bg_paralaje(_avanza = true) {
 	// Newer: sus capas, de la más lejana a la más cercana, y ninguna se mueve sola
 	var _nw = newer_es();
 	if (_nw) { _fx = [0.98, 0.93, 0.87, 0.8]; _sx = []; _fy = _fx; _oy = []; _deriva = false }
+	// Fondos oficiales: cada capa con la profundidad de su modelo
+	var _of = scr_bg_oficial(), _nof = 0;
+	if (is_struct(_of))
+	{
+		_nof = array_length(_of.k);
+		_fx = array_create(_nof, 0); _sx = array_create(_nof, 0); _oy = []; _deriva = true;
+		for (var i = 0; i < _nof; i++) { _fx[i] = 1 - _of.k[i]; _sx[i] = -10 * _of.v[i]; }
+		_fy = _fx;
+	}
 	if (!variable_global_exists("bg_spd")) global.bg_spd = 0;
 	if (_avanza && _deriva && _ed == 0) global.bg_spd += 0.1;
 	var spd = global.bg_spd;
 	// En 3D World las capas que en NSMBU son nubes llevan otras partes del paisaje: no se desplazan solas
-	if (variable_global_exists("e3dw_activo") && global.e3dw_activo) spd = 0;
+	if (variable_global_exists("e3dw_activo") && global.e3dw_activo && _nof == 0) spd = 0;
 
 	var _cx = camera_get_view_x(_cam);
 	var _dv = fondo_vertical(_cam);
@@ -240,7 +431,8 @@ function scr_bg_paralaje(_avanza = true) {
 	{
 		if (_c[i] == -1) continue;
 		var _s = (i < array_length(_sx)) ? _sx[i] : 0;
-		layer_x(_c[i], suave_c(_cx * _fx[i] - spd * _s));
+		var _x0 = (_nof > 0) ? _of.x0[i] : 0;
+		layer_x(_c[i], suave_c(_cx * _fx[i] + _x0 - spd * _s));
 	}
 	for (var i = 0; i < array_length(_fy) && i < 16; i++)
 	{
@@ -250,8 +442,19 @@ function scr_bg_paralaje(_avanza = true) {
 		layer_y(_c[i], suave_cy(_y + _dv));
 	}
 	if (!_avanza) return true;
+	if (_nof > 0) efx_capas();
+	// Fondos oficiales: fotogramas (banderas, arena) y luces que van y vienen, al compás de la deriva
+	for (var i = 0; i < _nof && i < 16; i++)
+	{
+		if (_c[i] == -1) continue;
+		var _bo = layer_background_get_id(_c[i]);
+		if (_bo == -1) continue;
+		if (_of.n[i] > 1) layer_background_index(_bo, floor(spd * 10 * _of.n[i] / _of.t[i]) mod _of.n[i]);
+		var _al = _of.a[i];
+		if (is_array(_al)) layer_background_alpha(_bo, _al[0] + (_al[1] - _al[0]) * (0.5 - 0.5 * cos(spd * 10 * 2 * pi / _al[2])));
+	}
 	// Capas animadas: solo se mueven jugando
-	if (_n == 0 && !_nw)
+	if (_n == 0 && !_nw && _nof == 0)
 	{
 		var _vel = (_ed == 1) ? 0 : 15;
 		var _anim = -1;

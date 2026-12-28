@@ -1,8 +1,13 @@
 // Si se mueve o cambia de tamaño, el suelo puesto a su lado vuelve a ajustar sus piezas
 if (!variable_instance_exists(id, "aj_x") || aj_x != x || aj_y != y || aj_sx != size_x || aj_sy != size_y)
 {
+    var _x1 = x - 32, _y1 = y - 32, _x2 = x + size_x * 16 + 31, _y2 = y + size_y * 16 + 31
+    if (variable_instance_exists(id, "aj_x"))   // y el que tocaba antes de moverse, que ya no está unido
+    {
+        _x1 = min(_x1, aj_x - 32); _y1 = min(_y1, aj_y - 32)
+        _x2 = max(_x2, aj_x + aj_sx * 16 + 31); _y2 = max(_y2, aj_y + aj_sy * 16 + 31)
+    }
     aj_x = x; aj_y = y; aj_sx = size_x; aj_sy = size_y
-    var _x1 = x - 16, _y1 = y - 16, _x2 = x + size_x * 16 + 15, _y2 = y + size_y * 16 + 15
     with (obj_ground) if (object_index == obj_ground && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) event_user(5)
 }
 // 3D World jugando: el frente va adelantado (el relieve lo dibuja obj_relieve_3dw)

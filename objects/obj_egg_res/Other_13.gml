@@ -1,4 +1,4 @@
-if (global.apariencia == 2)
+if (global.apariencia >= 2)
 {
     snd3dw_play(scr_snd_powerup(), 0, false)
     global.yoshi_egg = 1

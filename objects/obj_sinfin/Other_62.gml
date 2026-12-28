@@ -39,22 +39,32 @@ else if (_id == req_datos)
 {
     req_datos = -1
     r = online_parse_response()
-    if (!r.ok || !variable_struct_exists(r, "data") || !is_string(r.data) || string_length(r.data) < 41)
+    var _mal = (r.ok && (!variable_struct_exists(r, "data") || !is_string(r.data) || string_length(r.data) < 41)) || (!r.ok && r.error == "nivel_no_encontrado")
+    if (r.ok && !_mal)
     {
-        // El nivel que se dejó a medias ya no está: toca otro
-        if (is_struct(global.sf_ultimo) && (r.ok || r.error == "nivel_no_encontrado"))
-        {
-            global.sf_ultimo = undefined
-            pedir_siguiente()
-            exit
-        }
+        carpeta_niveles()
+        online_write_level(global.directorio + ONLINE_TMP_LEVEL, r.data)
+        _mal = !nivel_se_lee(global.directorio + ONLINE_TMP_LEVEL)
+    }
+    // Como en la 3.6.0 V2: con un nivel dañado (o que ya no está) toca otro, sin gastar vidas ni Skips
+    if (_mal && danados < 8)
+    {
+        danados++
+        global.sf_ultimo = undefined
+        guardar_partida()
+        scr_toast(1, txt.danado)
+        pedir_siguiente()
+        exit
+    }
+    if (!r.ok || _mal)
+    {
+        danados = 0
         cargando = false
         listo = true
         mensaje = online_error_text(r.ok ? "nivel_invalido" : r.error)
         exit
     }
-    carpeta_niveles()
-    online_write_level(global.directorio + ONLINE_TMP_LEVEL, r.data)
+    danados = 0
     var _s = siguiente
     global.sf_ultimo = { code: _s.code, name: _s.name, author: _s.author, likes: variable_struct_exists(_s, "likes") ? _s.likes : 0, plays: _s.plays, tag1: _s.tag1, tag2: _s.tag2, style: _s.style, theme: variable_struct_exists(_s, "theme") ? _s.theme : -1 }
     guardar_partida()

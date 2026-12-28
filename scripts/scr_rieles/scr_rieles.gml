@@ -266,6 +266,15 @@ function riel_puede_pintar() {
 		&& !place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_layout))
 }
 
+// ¿Está ocupada la casilla por suelo o por un bloque? Ahí no se ponen raíles. (En el editor el suelo
+// es obj_ground; obj_groundparent solo existe al jugar)
+function riel_bloqueado(_cx, _cy) {
+	var _x = _cx * 16, _y = _cy * 16
+	if (collision_rectangle(_x + 4, _y + 4, _x + 11, _y + 11, obj_ground, false, true) != noone) return true
+	if (collision_rectangle(_x + 4, _y + 4, _x + 11, _y + 11, obj_parent_resource_block, false, true) != noone) return true
+	return (collision_rectangle(_x, _y, _x + 15, _y + 15, obj_groundparent, true, true) != noone)
+}
+
 // ¿Hay un objeto del editor puesto en esta casilla?
 function riel_objeto_en(_cx, _cy) {
 	return collision_rectangle(_cx * 16 + 4, _cy * 16 + 4, _cx * 16 + 11, _cy * 16 + 11, obj_parent_resource, false, true)
@@ -299,7 +308,8 @@ function riel_objeto_propio(_m, _cx, _cy) {
 	var _r = noone
 	with (obj_parent_resource)
 	{
-		if (object_index == obj_rails_res) continue
+		// El suelo no va por los raíles: sin flecha
+		if (object_index == obj_rails_res || object_index == obj_ground || object_is_ancestor(object_index, obj_ground)) continue
 		if (bbox_right < _cx * 16 - 64 || bbox_left > _cx * 16 + 80 || bbox_bottom < _cy * 16 - 64 || bbox_top > _cy * 16 + 80) continue
 		var _c = riel_casilla_cosa(id, _m)
 		if (is_array(_c) && _c[0] == _cx && _c[1] == _cy) { _r = id; break }
@@ -356,7 +366,7 @@ function riel_pintar() {
 	while (_seguir)
 	{
 		if (_x >= 0 && _y >= 0 && _x * 16 < room_width - 2 && _y * 16 < room_height - 2 && !riel_hay(_m, _x, _y)
-			&& collision_rectangle(_x * 16, _y * 16, _x * 16 + 15, _y * 16 + 15, obj_groundparent, true, true) == noone)
+			&& !riel_bloqueado(_x, _y))
 		{
 			with (instance_create(_x * 16, _y * 16, obj_rails_res)) riel_registrar(_m)
 			_puesto = true
@@ -451,7 +461,7 @@ function riel_plat_bajar_res() {
 // Dónde va la flecha de dirección del raíl de la casilla _cx,_cy
 function riel_flecha_xy(_m, _cx, _cy) {
 	var _o = riel_objeto_propio(_m, _cx, _cy)
-	if (_o != noone && riel_flecha_propia(_o.object_index)) return [_o.x + 16 * (_o.size_x - 2) + 8, _o.y + 8]
+	if (_o != noone && riel_flecha_propia(_o.object_index)) return [_o.x + 16 * (_o.size_x - 2) + 8, _o.y + 8 - ((_o.object_index == obj_platform_res) ? 0 : cinta_inc(_o.size_y)) * (16 * (_o.size_x - 2) - 8)]
 	return [_cx * 16 + 8, _cy * 16 + 8]
 }
 
@@ -555,7 +565,7 @@ function riel_dibujar_guia() {
 			if (_dx == 0 && _dy == 0) continue
 			var _x = _cx + _dx, _y = _cy + _dy
 			if (_x < 0 || _y < 0 || _x * 16 >= room_width - 2 || _y * 16 >= room_height - 2 || riel_hay(_m, _x, _y)) continue
-			if (collision_rectangle(_x * 16, _y * 16, _x * 16 + 15, _y * 16 + 15, obj_groundparent, true, true) != noone) continue
+			if (riel_bloqueado(_x, _y)) continue
 			var _px = _x * 16 + 8, _py = _y * 16 + 8
 			draw_rectangle_colour(_px - 6, _py - 6, _px + 5, _py + 5, _osc, _osc, _osc, _osc, false)
 			draw_rectangle_colour(_px - 5, _py - 5, _px + 4, _py + 4, _rojo, _rojo, _rojo, _rojo, false)

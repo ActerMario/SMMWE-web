@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"ve_snd_NSMBU_helice_voice",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":6,
+  "conversionMode":0,
+  "duration":0.834467,
+  "exportDir":"",
+  "name":"ve_snd_NSMBU_helice_voice",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"ve_snd_NSMBU_helice_voice",
+  "volume":1.0,
+}

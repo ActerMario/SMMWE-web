@@ -13,4 +13,4 @@ if (global.condiciones == 0)
     global.condiciones_type = 0
     global.condiciones_count = 0
 }
-
+panel5_cierra()

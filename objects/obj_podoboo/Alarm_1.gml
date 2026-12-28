@@ -1,4 +1,4 @@
-if (x > (vista_x() - 32) && x < ((vista_der()) + 32))
+if (x > (logica_x() - 32) && x < ((logica_der()) + 32))
 {
     if instance_exists(obj_lava_water)
     {

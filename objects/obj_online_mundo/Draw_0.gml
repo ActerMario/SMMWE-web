@@ -30,11 +30,19 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
     var _bloq = (popup_id || instance_exists(obj_edit_menu) || _det_perfil || _det_amigos || pantalla == "amigos" || pantalla == "chat")
     // Degradado azul noche → azul verdoso, con dos ondas más claras y estrellas (como el original)
     var c_arriba = make_colour_rgb(0, 25, 58), c_abajo = make_colour_rgb(16, 92, 128)
-    draw_rectangle_colour(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, c_arriba, c_arriba, c_abajo, c_abajo, false)
+    if (global.hd)
+    {
+        // Como la 5.0.0: morado arriba, azul noche en medio y un poco más verdoso abajo
+        var _cm = make_colour_rgb(2, 40, 90)
+        c_arriba = make_colour_rgb(38, 38, 134); c_abajo = make_colour_rgb(2, 60, 97)
+        draw_rectangle_colour(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 84, c_arriba, c_arriba, _cm, _cm, false)
+        draw_rectangle_colour(cx - global.vdx, cy + 84, cx + 384 + global.vdx, cy + 216 + global.vdy, _cm, _cm, c_abajo, c_abajo, false)
+    }
+    else draw_rectangle_colour(cx - global.vdx, cy - global.vdy, cx + 384 + global.vdx, cy + 216 + global.vdy, c_arriba, c_arriba, c_abajo, c_abajo, false)
     var ondas = [[70, 28, 0.010, 0.0, 0.18], [150, 22, 0.014, 2.0, 0.14]]
     for (var o = 0; o < 2; o++)
     {
-        draw_set_alpha(ondas[o][4]); draw_set_colour(make_colour_rgb(70, 150, 190))
+        draw_set_alpha(global.hd ? 0.07 : ondas[o][4]); draw_set_colour(global.hd ? make_colour_rgb(150, 90, 200) : make_colour_rgb(70, 150, 190))
         draw_primitive_begin(pr_trianglestrip)
         for (var wx = -8 * ceil(global.vdx / 8); wx <= 384 + 8 * ceil(global.vdx / 8); wx += 8)
         {
@@ -45,7 +53,17 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         draw_primitive_end()
     }
     draw_set_alpha(1)
-    for (var s = 0; s < 36; s++)
+    if (global.hd)
+    {
+        // Muchas más estrellas, redondeadas: tres azules por cada amarilla
+        var _sw2 = 384 + 2 * ceil(global.vdx), _sh2 = 216 + 2 * floor(global.vdy)
+        for (var s = 0; s < 110; s++)
+        {
+            var _vs = ((s mod 3) + 1) * 4, _fs = ((s mod 4) == 0) ? 2 : ((s mod 9) == 5 ? 3 : ((s mod 2) ? 1 : 0))
+            draw_sprite(spr_nm_estrella, _fs, cx + ((s * 97 + 13 - t * _vs) mod _sw2 + _sw2) mod _sw2 - ceil(global.vdx), cy + (s * 61 + (s div 27) * 19 + 7) mod _sh2 - floor(global.vdy))
+        }
+    }
+    else for (var s = 0; s < 36; s++)
     {
         // Estrellas desplazándose hacia la izquierda (las lejanas más despacio)
         var vel = ((s mod 3) + 1) * 6
@@ -56,7 +74,24 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
     draw_sprite(spr_nm_planet_3, 0, cx + 110, cy + 18)
     draw_sprite(spr_nm_planet_2, 0, cx + 275, cy + 71)
     draw_sprite(spr_nm_planet_1, 0, cx + 14, cy + 106)
-    draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 2.5) * 3, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
+    if (global.hd)
+    {
+        // El robot y el ovni cruzan la pantalla de lado a lado haciendo olas (medido en la 5.0.0: el robot a 24 px/s, sube y baja
+        // 20 px cada 5,2 s y da la vuelta a 25 grados/s). Solo cambian de altura cuando ya están fuera
+        for (var _i = 0; _i < 2; _i++)
+        {
+            var _lado = 34 + global.vdx
+            var _dur = (384 + 2 * _lado) / (_i ? 24.2 : 36)
+            var _tf = t - flota_t0 + _dur * 0.3, _k = floor(_tf / _dur) * 2 + _i + flota_s, _u = (_tf mod _dur) / _dur
+            var _a = abs(frac(sin(_k * 12.9898) * 43758.5453)), _b = abs(frac(sin(_k * 78.233) * 43758.5453))
+            var _dir = (_b < 0.5) ? 1 : -1
+            var _fx = cx + 192 + _dir * (_u - 0.5) * (384 + 2 * _lado)
+            var _my = (_a < 0.4) ? 58 : ((_a < 0.7) ? 108 : 160)
+            if (_i == 0) draw_sprite_ext(spr_nm_ovni, (current_time div 150) mod 4, _fx, cy + _my + sin(t * 2 * pi / 9) * 26, 1, 1, sin(t * 0.7) * 10, c_white, 1)
+            else draw_sprite_ext(spr_nm_robot, 0, _fx, cy + _my + sin(t * 2 * pi / 5.2) * 20, 1, 1, 360 - ((t * 25) mod 360), c_white, 1)
+        }
+    }
+    else draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 2.5) * 3, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
 
     // --- Pantalla del creador: el personaje a la izquierda y los botones a la derecha ---
     if (pantalla == "maker")
@@ -66,7 +101,9 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         // Peana gris debajo del personaje
         draw_set_colour(make_colour_rgb(205, 205, 210)); px_elipse(cx + 60, cy + 168, cx + 134, cy + 184, false)
         draw_set_colour(make_colour_rgb(232, 232, 236)); px_elipse(cx + 62, cy + 167, cx + 132, cy + 181, false)
-        dibujar_pj(global.jugador, cx + 97, cy + 46, 4)
+        global.mii_tapado = (maker_sel == "ropa" || maker_sel == "cara")   // cambiando la ropa se ve a tu personaje
+        if (maker_sel == "mii") mii_ed_figura(cx, cy)
+        else dibujar_pj(global.jugador, cx + 97, cy + 46, 4)
         // Barras para mover el estampado o el accesorio (vertical a la derecha, horizontal encima)
         var _ab = acc_barra()
         if (!is_undefined(_ab))
@@ -123,6 +160,7 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         {
             // Con un personaje importado no se le puede cambiar la ropa ni la cara (en gris)
             var _imp = pj_tex_hay(), _gris = make_colour_rgb(150, 150, 158), _osc2 = make_colour_rgb(95, 95, 104)
+            boton_mm(cx + 230, cy + 58, 122, 22, _am, "Mii", _osc, mm_hover == "mii" && !_bloq)
             boton_mm(cx + 230, cy + 86, 122, 22, _imp ? _gris : _am, mm.ropa, _imp ? _osc2 : _osc, mm_hover == "ropa" && !_bloq)
             boton_mm(cx + 256, cy + 118, 96, 16, _imp ? make_colour_rgb(228, 60, 50) : _am, _imp ? mm.borrar_pj : mm.importar, _imp ? c_white : _osc, mm_hover == "importar" && !_bloq)
             boton_mm(cx + 256, cy + 162, 96, 16, _imp ? _gris : _am, mm.cara, _imp ? _osc2 : _osc, mm_hover == "cara" && !_bloq)
@@ -132,6 +170,7 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
             boton_mm(cx + 256, cy + 140, 96, 16, _sj ? make_colour_rgb(80, 200, 90) : make_colour_rgb(200, 200, 206), _sj ? mm.jugar_si : mm.jugar_no, _osc, mm_hover == "skinjugar" && !_bloq)
             boton_mm(cx + 256, cy + 184, 96, 16, _am, mm.nombre, _osc, mm_hover == "nombre" && !_bloq)
         }
+        else if (maker_sel == "mii") mii_ed_dibujar(cx, cy, _bloq)
         else
         {
             // Editor amarillo a la derecha: pestañas con iconos arriba y cuadrícula de opciones
@@ -208,12 +247,13 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
             if (_txt != "") draw_text(_tx, _ty, _txt)
             draw_set_halign(fa_left); draw_set_valign(fa_top)
         }
-        draw_sprite(spr_back_button_white, 0, cx + 200, cy - _vb + 4)
+        draw_sprite((global.hd && maker_sel == "") ? spr_nm_volver : spr_back_button_white, 0, cx + 200, cy - _vb + 4)
         if (mm_hover == "volver" && !_bloq) esquinas(cx + 200, cy - _vb + 4, 23, 23)
         draw_sprite(spr_menu, 0, cx + 361 + global.vdx, cy - _vb + 4)
         if (dentro(mx, my, 361 + global.vdx, 4 - _vb, 21, 22) && !_bloq) esquinas(cx + 361 + global.vdx, cy - _vb + 4, 21, 22)
         exit
     }
+    global.mii_tapado = false
 
     // Tu icono arriba a la izquierda (abre la ficha del creador)
     dibujar_icono(cx + 4 - global.vdx, cy - _vb + 4)
@@ -231,7 +271,7 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         if (hov) esquinas(cx + bx[i], cy + by[i], 128, 38)
         draw_set_halign(fa_center); draw_set_valign(fa_middle)
         draw_set_color(c_white)
-        draw_text(cx + bx[i] + 64, cy + by[i] + 28, lab[i])
+        draw_text(cx + bx[i] + 64, cy + by[i] + (global.hd ? 24 : 28), lab[i])   // (5.0.0: más pegado al icono)
     }
     draw_set_halign(fa_left); draw_set_valign(fa_top)
     draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 102)
@@ -281,6 +321,9 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         {
             draw_set_alpha(0.5); draw_set_colour(c_black); draw_rectangle(cx + 14, cy + 40, cx + 370, cy + 208, false); draw_set_alpha(1)
             if (is_struct(sel)) dibujar_ficha(mx, my)
+            // Volver (lo cierra el paso, como tocar fuera de la ficha)
+            draw_sprite(spr_back_button_white, 0, cx + 27, cy + 180)
+            if (dentro(mx, my, 27, 180, 23, 23) && !instance_exists(obj_edit_menu) && !instance_exists(obj_nm_reportar) && !instance_exists(obj_ventana_verificar)) esquinas(cx + 27, cy + 180, 23, 23)
         }
         draw_set_valign(fa_top); draw_set_color(c_white)
         exit
@@ -431,7 +474,12 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
             if (_act) gpu_set_fog(false, c_white, 0, 0)
         }
         draw_set_halign(fa_left)
-        if (!_act && dentro(mx, my, _tp[0], 25, _tp[1], 14) && !_bloq) esquinas(_tx, cy + 25, _tp[1], 14)
+    }
+    // Después de todas: si no, la pestaña de al lado tapa las flechitas
+    for (var p = 0; p < 5; p++)
+    {
+        var _tp = perfil_tab_rect(p)
+        if (perfil_tab != p && dentro(mx, my, _tp[0], 25, _tp[1], 14) && !_bloq) esquinas(cx + _tp[0], cy + 25, _tp[1], 14)
     }
     // Encima, el nivel que has abierto
     if (_det_perfil)
@@ -977,10 +1025,7 @@ if (pantalla == "multi" || pantalla == "red")
             if (_b[2] == "coop")
             {
                 // Flor de cuatro pétalos con el centro claro
-                for (var p = 0; p < 4; p++)
-                    px_circulo(_ix + lengthdir_x(3.4, 45 + p * 90), _iy + lengthdir_y(3.4, 45 + p * 90), 2.3, false)
-                draw_set_colour(make_colour_rgb(235, 120, 40))
-                px_circulo(_ix, _iy, 1.4, false)
+                flor_dibuja(_ix, _iy, mj_marron, make_colour_rgb(235, 120, 40))
             }
             else
                 for (var p = 0; p < 3; p++)
@@ -1001,7 +1046,7 @@ if (pantalla == "multi" || pantalla == "red")
         draw_text(_tx, cy + _b[1] + 11, _b[3])
         if (dentro(mx, my, _b[0], _b[1], 112, 22) && !instance_exists(obj_edit_menu)) esquinas(cx + _b[0], cy + _b[1], 112, 22)
     }
-    draw_sprite(spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)
+    draw_sprite((global.hd && pantalla == "multi") ? spr_nm_volver : spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)
     // Aviso de que todavía no funciona
     if (current_time < mj_aviso_t)
     {
@@ -1075,7 +1120,7 @@ if (pantalla == "clasif")
     }
     // Cabecera
     vista_cabecera(cx, cy - _vb)
-    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy - _vb + 13 + sin(t * 2.5) * 2, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
+    draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy - _vb + (global.hd ? 10.5 : 13) + sin(t * 2.5) * 2, 1, 1, 360 - ((t * (global.hd ? 60 : 80)) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
     draw_sprite(spr_nm_profile, 0, cx + 4 - floor(global.vdx), cy - _vb + 5)
     dibujar_icono(cx + 2 - floor(global.vdx), cy - _vb + 3)   // tu personaje personalizado (pantalla Maker)
     draw_sprite(spr_nm_mode_icon, 2, cx + 35 - floor(global.vdx), cy - _vb + 8)
@@ -1111,7 +1156,7 @@ if (pantalla == "clasif")
         draw_sprite_ext(spr_lb_difficulty, dificultad, cx - global.vdx, cy + 93, 0.5, 0.5, 0, c_white, 1)
         if (dentro(mx, my, -global.vdx, 93, 29, 35) && !instance_exists(obj_edit_menu)) esquinas(cx - global.vdx, cy + 93, 29, 35)
     }
-    draw_sprite(spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)
+    draw_sprite(global.hd ? spr_nm_volver : spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)
     draw_set_color(c_white)
     exit
 }
@@ -1213,13 +1258,13 @@ if (pantalla == "detalle" && is_struct(sel)) dibujar_ficha(mx, my)
 
 // --- Cabecera (encima de las tarjetas al desplazar) ---
 vista_cabecera(cx, cy - _vb)
-draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy - _vb + 13 + sin(t * 2.5) * 2, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
+draw_sprite_ext(spr_nm_robot, 0, cx + 198, cy - _vb + (global.hd ? 10.5 : 13) + sin(t * 2.5) * 2, 1, 1, 360 - ((t * (global.hd ? 60 : 80)) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
 draw_sprite(spr_nm_profile, 0, cx + 4 - floor(global.vdx), cy - _vb + 5)
 dibujar_icono(cx + 2 - floor(global.vdx), cy - _vb + 3)   // tu personaje personalizado (pantalla Maker)
 if (dentro(mx, my, 4 - floor(global.vdx), 5 - _vb, 20, 20) && !popup_id && !instance_exists(obj_edit_menu)) esquinas(cx + 4 - floor(global.vdx), cy - _vb + 5, 20, 20)
 draw_sprite(spr_nm_mode_icon, 0, cx + 35 - floor(global.vdx), cy - _vb + 8)
 draw_set_color(c_white); draw_set_valign(fa_middle)
-draw_text(cx + 54 - floor(global.vdx), cy - _vb + 16, txt.explorar)
+draw_text(cx + 54 - floor(global.vdx), cy - _vb + (global.hd ? 13 : 16), txt.explorar)
 draw_sprite(spr_nm_pages, 0, cx + 258 + floor(global.vdx), cy - _vb + 9)
 // Los botones de página se aclaran al pasar el cursor
 if (!popup_id && !instance_exists(obj_edit_menu))
@@ -1272,7 +1317,7 @@ if (pantalla == "busqueda")
     draw_sprite(spr_nm_search_button, 0, cx - global.vdx, cy + 139)
 else
     draw_sprite(spr_nm_refresh, dentro(mx, my, -global.vdx, 136, 29, 34) ? 1 : 0, cx - global.vdx, cy + 136)
-draw_sprite(spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)
+draw_sprite(global.hd ? spr_nm_volver : spr_back_button_white, 0, cx + 5 - global.vdx, cy + 185 + _vb)   // en HD, con el planeta de la 5.0.0
 
 // --- Ventana IDENTIFICADOR ---
 if (popup_id)

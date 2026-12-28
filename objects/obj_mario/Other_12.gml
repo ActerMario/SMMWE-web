@@ -204,7 +204,7 @@ if ((mj_kp(global.saltar_spin) && global.apariencia == 2 && disablecontrols == 0
             hspeed = 1.2
         if instance_exists(obj_yoshi2)
         {
-            with (obj_yoshi2)
+            with (yo_mio())
                 event_user(1)
         }
     }
@@ -260,7 +260,7 @@ else if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 2 && j
         holding = 0
         if instance_exists(obj_yoshi2)
         {
-            with (obj_yoshi2)
+            with (yo_mio())
                 event_user(1)
         }
         if instance_exists(obj_kuriboshoe)
@@ -275,7 +275,14 @@ if ((mj_kr(global.saltar) && jumpnow == 1) || (mj_kr(global.saltar_spin) && jump
     jumpnow = 2
 if (isduck == 1 && state != 2)
 {
-    if (snow == 1)
+    if (global.yoshi > 0 && en_rampa == 1 && isswim == 0 && rampa_cuesta() != 0)
+    {
+        // Yoshi agachado en una rampa: también resbala cuesta abajo
+        var _cy = rampa_cuesta()
+        hspeed = clamp(hspeed + 0.1 * _cy, -3, 3)
+        direct = _cy
+    }
+    else if (snow == 1)
     {
         if (hspeed > 0)
             hspeed -= 0.01

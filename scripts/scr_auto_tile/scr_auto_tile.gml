@@ -326,10 +326,11 @@ function suelo_cerca(_px, _py) {
 
 // (self = obj_ground2 / obj_ground3) Piezas del suelo de la salida o de la meta, por filas. Mirar qué
 // suelo hay al lado cuesta mucho y se dibujan varias veces por fotograma (relieve de 3D World): se
-// guardan y se vuelven a mirar cada 100 ms, o al momento si el suelo cambia de sitio o de tamaño
+// guardan y se vuelven a mirar cada 100 ms (1 s jugando), o al momento si el suelo cambia de sitio o de tamaño
 function suelo_piezas() {
-    if (variable_instance_exists(id, "pz_t") && current_time < pz_t && current_time > pz_t - 200 && pz_x == x && pz_y == y && pz_sx == size_x && pz_sy == size_y && pz_s == sprite_index) return pz
+    if (variable_instance_exists(id, "pz_t") && current_time < pz_t && current_time > pz_t - 1100 && pz_x == x && pz_y == y && pz_sx == size_x && pz_sy == size_y && pz_s == sprite_index) return pz
     pz_t = current_time + 100
+    if (instance_exists(obj_levelmanager) && obj_levelmanager.editor == 0) pz_t = current_time + 1000   // jugando el suelo ya no cambia
     pz_x = x
     pz_y = y
     pz_sx = size_x

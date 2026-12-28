@@ -1,3 +1,34 @@
+if (permiso_t > 0 && room == rm_title && delta_time < 150000)   // (con el juego ya fluido: ver Other_2)
+{
+    permiso_t--
+    if (permiso_t == 0 && os_check_permission("android.permission.WRITE_EXTERNAL_STORAGE") == os_permission_denied)
+        os_request_permission("android.permission.WRITE_EXTERNAL_STORAGE")
+}
+if (prueba != "" && get_timer() > 9000000)   // (ver Create)
+{
+    if (room != rm_course_world) { if (instance_exists(obj_login_control) && get_timer() < 180000000) room_goto(rm_course_world) }
+    else if instance_exists(obj_online_mundo)
+    {
+        global.online_token = "x"
+        global.online_user = "prueba"
+        with (obj_online_mundo)
+        {
+            pantalla = "maker"
+            if (other.prueba == "mii") mii_abrir()
+            if (other.prueba == "red")   // partida rápida que empieza sola
+            {
+                global.mp_sala = undefined
+                mp_enviar({ t: "rapida", modo: "coop" })
+                red_busca_modo = "coop"; red_busca_t = 0; mj_busca = ""
+                mj_pedir_mundo()
+                pantalla = "red_busca"
+                other.prueba_red = true
+                mp_sonda()
+            }
+        }
+        prueba = ""
+    }
+}
 if (global.zona_negro == 2)   // por si no se llegara a salir por ninguna tubería
 {
     zona_negro_t--
@@ -5,10 +36,23 @@ if (global.zona_negro == 2)   // por si no se llegara a salir por ninguna tuber�
 }
 estilo_3dw_sync()   // sprites de 3D World si toca
 glitch_sync()   // sprites del tema glitch si toca
-if (!global.e3dw_activo) { global.rel_a = 0; global.rel_juego = false }   // sin relieve fuera de 3D World
+// Móviles que no pueden: unos 3 segundos seguidos por debajo de 45 fps con un nivel delante → se quita el relieve
+// de 3D World y, si sigue igual, las sombras. (Solo en móviles y teles; en el PC no se toca nada)
+if (global.ligero < 2 && modo_android == 1 && instance_exists(obj_levelmanager))
+{
+    if (fps > 0 && fps < 45) ligero_t++ else ligero_t = max(0, ligero_t - 2)
+    if (ligero_t > 60)
+    {
+        ligero_t = 0
+        if (global.ligero == 0 && global.e3dw_activo) global.ligero = 1
+        else global.ligero = 2
+    }
+}
+else ligero_t = 0
+if (!global.e3dw_activo || global.ligero > 0) { global.rel_a = 0; global.rel_juego = false }   // sin relieve fuera de 3D World
 if (global.e3dw_activo && !instance_exists(obj_relieve_3dw)) instance_create_depth(0, 0, 250, obj_relieve_3dw)   // relieve del suelo
-luigi_nsmbu_sync()   // sprites de Luigi en NSMBU/3D World si toca
-luigi_gato_sync()   // Luigi gato en 3D World si toca
+a3_paso()   // 3D World: reloj y páginas de las animaciones oficiales (scr_anim3d)
+luigi_nsmbu_sync()   // Luigi, Toad y Toadette en NSMBU, 3D World y Newer si toca
 if (tv_activo())
 {
     if (!global.tv_ligero && instance_exists(obj_levelmanager))
@@ -159,13 +203,6 @@ if (tv_activo())
     }
     tv_bits_antes = _tv_b
 }
-if (global.red_abierta && !IS_WEB && apkRedVisible() == 0)
-{
-    // se ha cerrado la web del multijugador en red: vuelve la música del juego nativo
-    global.red_abierta = false
-    audio_resume_all()
-    apk_red_llegar(apkRedDestino())
-}
 if (global.ajustes_abrir && room == rm_course_world && instance_exists(obj_cursor))
 {
     global.ajustes_abrir = false
@@ -197,6 +234,14 @@ if (room == rm_intro)
 }
 if IS_WEB
 {
+    grafica_paso()
+    if (global.volver_a != "" && room != rm_editor)
+    {
+        var _va = global.volver_a
+        global.volver_a = ""
+        alarm[4] = -1   // sin la intro
+        grafica_volver(_va)
+    }
     // Web dentro de la APK: directo al multijugador en red, sin esperar a la advertencia
     if (global.apk_red_ir && room != rm_course_world)
     {
@@ -242,12 +287,16 @@ if IS_WEB
     suave_resolucion()
     vista_recolocar()
     // Si cambia el tamaño de la página (girar el móvil...), se vuelven a colocar los botones táctiles
-    if (modo_android == 1 && vk_ancho != window_get_width() && (vk_movimientos == 1 || vk_saltos == 1))
-    {
-        var _mov = vk_movimientos, _sal = vk_saltos
-        if (_mov == 1) { event_user(4); event_user(2) }
-        if (_sal == 1) { event_user(5); event_user(3) }
-    }
+    vk_recolocar()
+}
+else
+{
+    mp_procesar()   // multijugador en red (el servidor es el mismo que en la web)
+    ed_paso()
+    if (os_type == os_android) apk_pantalla_paso()
+    suave_resolucion()
+    vista_recolocar()
+    vk_recolocar()
 }
 // Los botones táctiles solo se ven mientras se juega (como en la APK): fuera de un nivel, editando,
 // en el menú de pausa o con los controles táctiles desactivados se quitan

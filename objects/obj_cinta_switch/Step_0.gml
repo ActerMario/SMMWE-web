@@ -16,9 +16,9 @@ if (!snd3dw_playing(scr_snd_switchsong()))
         }
         else if (global.apariencia == 3)
         {
-            sprite1 = spr_NSMBU_cinta_left
-            sprite2 = spr_NSMBU_cinta_middle
-            sprite3 = spr_NSMBU_cinta_right
+            sprite1 = spr_NSMBU_cinta_on_left
+            sprite2 = spr_NSMBU_cinta_on_middle
+            sprite3 = spr_NSMBU_cinta_on_right
         }
         else
         {
@@ -54,9 +54,9 @@ if (!snd3dw_playing(scr_snd_switchsong()))
         }
         else if (global.apariencia == 3)
         {
-            sprite1 = spr_NSMBU_cinta_left
-            sprite2 = spr_NSMBU_cinta_middle
-            sprite3 = spr_NSMBU_cinta_right
+            sprite1 = spr_NSMBU_cinta_off_left
+            sprite2 = spr_NSMBU_cinta_off_middle
+            sprite3 = spr_NSMBU_cinta_off_right
         }
         else
         {
@@ -81,4 +81,5 @@ else
     image_speed = 0
 if (instance_exists(obj_deadmario))
     image_speed = 0
+cinta_inc_seguir()
 cinta_llevar()

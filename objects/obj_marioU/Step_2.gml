@@ -3,9 +3,13 @@ if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
 if (!arbol_suelto()) exit   // 3D World: encima de un árbol
 if (gato_ocupado()) exit   // 3D World: Mario gato trepando por una pared
+gato_fin()   // 3D World: la velocidad de los ataques del gato y del martillo
 // Rampas del suelo: pegarse a la diagonal (como obj_mario; ver scr_auto_tile_slope)
-if (global.pp == 0 && state != 3 && inclown == 0 && isswim == 0)
-    rampa_pegar()
+if (global.pp == 0 && state != 3 && inclown == 0)
+{
+    // Al caer sobre una rampa también se aterriza (si no, no se podía volver a saltar hasta pisar llano)
+    if (((isswim == 0) ? rampa_pegar() : rampa_pegar_agua()) && (jumpnow != 0 || state == 2)) event_user(15)
+}
 else
     en_rampa = 0
 if instance_exists(obj_levelmanager)
@@ -303,7 +307,7 @@ else if (isduck == 0)
                 }
                 else if (sprite_index == scr_NSMBU_walkhome())
                 {
-					if global.jugador = 0
+					if pj_como_mario()
 						var wkhm = 9
 					else
 						var wkhm = 6
@@ -319,7 +323,7 @@ else if (isduck == 0)
                 }
                 else if (sprite_index == scr_NSMBU_acrouch())
                 {
-					if global.jugador = 0
+					if pj_como_mario()
 						var acrh = 10
 					else
 						var acrh = 6
@@ -353,7 +357,7 @@ else if (isduck == 0)
                     }
                     sprite_index = scr_NSMBU_ground_idle()
                 }
-                if (isswim == 0 && inclown == 0 && global.powerup != -38 && global.jugador == 0 && flip < 7)
+                if (isswim == 0 && inclown == 0 && global.powerup != -38 && pj_como_mario() && flip < 7)
                 {
                     if (flip < 6)
                         flip += 0.01
@@ -1383,7 +1387,7 @@ else if (isduck == 1)
         }
         else if (sprite_index == scr_NSMBU_crouch_fall())
         {
-				if global.jugador = 0
+				if pj_como_mario()
 					var crh_f = 7
 				else
 					var crh_f = 9

@@ -7,26 +7,9 @@ if (obj_levelmanager.editor == 1 && global.resource_create == 0 && obj_levelmana
         {
             if (obj_parent_resource.alarm[0] == -1 && alarm[0] == -1)
             {
-                if ((mouse_x > (x + ((16 * size_x) - 16))) && ((mouse_x < (x + (16 * size_x))) && ((mouse_y > y) && (mouse_y < (y + 16)))))
+                if (!cinta_ed_coger())
                 {
-                    if (poder_girar == 0)
-                    {
-                        snd3dw_play(snd_change_arrow, 0, false)
-                        draw_p = 1
-                    obj_cursor.move_tuberia = 1
-                        poder_girar = 1
-                    }
-                }
-                else if ((mouse_x > (riel_flecha_propia_x() - 8)) && ((mouse_x < (riel_flecha_propia_x() + 8)) && ((mouse_y > y) && (mouse_y < (y + 16)))))
-                {
-                    snd3dw_play(snd_change_arrow, 0, false)
-                    if (direct_t == 3)
-                        direct_t = 1
-                    else
-                        direct_t = 3
-                }
-                else
-                {
+                    cinta_ed_flecha()
                     snd3dw_play(snd_ground_bomb, 0, false)
                     xx = (x - mouse_x)
                     yy = (y - mouse_y)

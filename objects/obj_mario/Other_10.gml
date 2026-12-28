@@ -14,13 +14,15 @@ if (invincible == 0)
                 yoshi = obj_yoshi_blue
             else if instance_exists(obj_yoshi2)
                 yoshi = obj_yoshi2
+            if (global.mj_activo) yoshi = yo_mio()
             if instance_exists(yoshi)
             {
-                if (yoshi == obj_yoshi_red)
+                with (yoshi) mj_yoshi_suelta(0)   // multijugador: el que llevaba en la boca
+                if (yoshi.object_index == obj_yoshi_red)
                     var yoshis = obj_yoshi_runaway_red
-                else if (yoshi == obj_yoshi_blue)
+                else if (yoshi.object_index == obj_yoshi_blue)
                     yoshis = obj_yoshi_runaway_blue
-                else if (yoshi == obj_yoshi2)
+                else
                     yoshis = obj_yoshi_runaway
                 var yoshi_r = instance_create(yoshi.x, yoshi.y, yoshis)
                 if (yoshi.mouthholder != noone)

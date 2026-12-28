@@ -32,7 +32,9 @@ switch global.apariencia
 
 if (global.yoshi > 0)
 {
-    if (global.yoshi == 1)
+    if (global.yoshi == 1 && global.apariencia == 3)
+        yo_dibujar(yo_color_de(), yo_llena_de(), yo_anda(60), suave(x), suave_y(y) + 33, direct, image_alpha, true)
+    else if (global.yoshi == 1)
     {
         if instance_exists(obj_yoshi_red)
             draw_sprite_ext(spr_yoshi_red, image_index, suave(x), (suave_y(y) + 17), direct, 1, 0, c_white, image_alpha)

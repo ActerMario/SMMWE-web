@@ -201,7 +201,7 @@ else
             holding = 0
             if instance_exists(obj_yoshi2)
             {
-                with (obj_yoshi2)
+                with (yo_mio())
                     event_user(1)
             }
             if instance_exists(obj_kuriboshoe)

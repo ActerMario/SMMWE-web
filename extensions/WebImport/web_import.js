@@ -546,7 +546,7 @@ function web_pj_elegir() {
 	__pj_estado = "";
 	var entrada = document.createElement("input");
 	entrada.type = "file";
-	entrada.accept = ".zip,.png";
+	entrada.accept = ".zip";
 	entrada.multiple = true;
 	entrada.style.display = "none";
 	entrada.onchange = function () {
@@ -577,6 +577,7 @@ function web_pj_elegir() {
 function web_pj_estado() { var r = __pj_estado; __pj_estado = ""; return r; }
 function web_pj_siguiente() { return __pj_cola.length ? __pj_cola.shift() : ""; }
 // Cuántas imágenes trae de cada uno: "mario,luigi,toad,toadette"
+function web_mii_base() { return window.MII_URL || ""; }
 function web_pj_cuantos() { return __pj_n.join(","); }
 // "sprite,x,y,ancho,alto" del dibujo para los menús, o ""
 function web_pj_vista(k) { return __pj_vistas[k] || ""; }
@@ -584,6 +585,33 @@ function web_pj_borrar() {
 	__pj_cola = []; __pj_n = [0, 0, 0, 0]; __pj_vistas = {};
 	__pj_abrir(function (db) { if (db) try { db.transaction("archivos", "readwrite").objectStore("archivos").clear(); } catch (e) { } });
 	return 1;
+}
+
+// Con la pestaña quieta mucho rato el navegador puede quitarle la gráfica al juego: el lienzo se queda en blanco y ya no
+// vuelve. Al mirar otra vez la página, el juego guarda lo que hay (scr_web: grafica_paso), se recarga y vuelve al mismo sitio.
+var __gl_perdida = false;
+document.addEventListener("webglcontextlost", function (e) {
+	if (!e.target || e.target.id !== "canvas") return;
+	e.preventDefault();
+	__gl_perdida = true;
+	e.target.style.visibility = "hidden";
+	document.body.style.background = "#000";
+	var ver = function () {   // si el juego no contesta, se recarga igual
+		if (document.hidden) return;
+		document.removeEventListener("visibilitychange", ver);
+		setTimeout(function () { location.reload(); }, 5000);
+	};
+	document.addEventListener("visibilitychange", ver);
+	ver();
+}, true);
+function web_grafica_perdida() { return __gl_perdida && !document.hidden ? 1 : 0; }
+function web_volver_poner(t) {
+	try { sessionStorage.setItem("smmwe_volver", t); } catch (e) { }
+	location.reload();
+	return 1;
+}
+function web_volver_leer() {
+	try { var t = sessionStorage.getItem("smmwe_volver") || ""; sessionStorage.removeItem("smmwe_volver"); return t; } catch (e) { return ""; }
 }
 
 function web_recargar() { setTimeout(function () { location.reload(); }, 300); return 1; }
@@ -1223,3 +1251,50 @@ function web_full_cambiar() {
 	} else __full_entrar(true);
 	return 1;
 }
+
+// Archivos incluidos que se van bajando antes de hacer falta (el motor los pide parando el juego)
+var __precarga = {};
+function web_precarga(archivo) {
+	if (__precarga[archivo] !== undefined) return 1;
+	__precarga[archivo] = "";
+	fetch("html5game/" + archivo).then(function (r) { return r.ok ? r.text() : ""; })
+		.then(function (t) { if (t) __precarga[archivo] = t; else delete __precarga[archivo]; })
+		.catch(function () { delete __precarga[archivo]; });
+	return 1;
+}
+function web_precarga_lee(archivo) { return __precarga[archivo] || ""; }
+
+// ---- El cuadro para escribir del motor (get_string_async), con el aspecto del juego ----
+(function () {
+	if (typeof document === "undefined" || !document.head) return;
+	var c = document.createElement("style");
+	c.textContent = "div.gm4html5_login{background:#ffe400!important;color:#3c281e!important;border:0!important;border-radius:12px!important;box-shadow:0 6px 0 rgba(0,0,0,.35)!important;width:min(420px,86vw)!important;height:auto!important;padding:16px!important;box-sizing:border-box!important;font:600 18px 'Source Sans 3','Source Sans Pro',system-ui,sans-serif!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;margin:0!important;transform:translate(-50%,-50%)!important;position:fixed!important;z-index:50!important}"
+		+ "div.gm4html5_login table{width:100%}div.gm4html5_login label{color:#3c281e!important;font:inherit!important}"
+		+ "div.gm4html5_login input[type=text]{width:100%;box-sizing:border-box;margin:8px 0 4px;padding:9px 10px;border:3px solid #3c281e;border-radius:6px;background:#fff;color:#3c281e;font:inherit;outline:0}"
+		+ "div.gm4html5_login_button,div.gm4html5_cancel_button{float:none!important;display:inline-block!important;width:50%!important;padding:4px!important;box-sizing:border-box!important;margin:0!important}"
+		+ "div.gm4html5_login input[type=button]{width:100%;padding:9px 0;border:0;border-radius:6px;background:#560d18;color:#fff;font:inherit;cursor:pointer}"
+		+ "div.gm4html5_login input[type=button]:hover{filter:brightness(1.35)}";
+	document.head.appendChild(c);
+	var es = !/^en/i.test(navigator.language || "es");
+	new MutationObserver(function () {
+		var t = document.getElementById("gm4html5_input_text_id"), a = document.getElementById("gm4html5_input_ok_button_id"), x = document.getElementById("gm4html5_input_cancel_button_id");
+		if (!t || !a || !x || t.dataset.listo) return;
+		t.dataset.listo = "1"; a.value = es ? "Aceptar" : "OK"; x.value = es ? "Cancelar" : "Cancel";
+		setTimeout(function () { t.focus(); t.select(); }, 30);
+		t.addEventListener("keydown", function (e) {
+			e.stopPropagation();
+			if (e.key === "Enter" && a.onmouseup) { e.preventDefault(); a.onmouseup(); }
+			else if (e.key === "Escape" && x.onmouseup) { e.preventDefault(); x.onmouseup(); }
+		});
+	}).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+// Bajar un archivo del juego antes de usarlo (buffer_load espera parado a que llegue; así ya está guardado)
+var __bin = {};
+function web_bin_pide(t) {
+	if (__bin[t] !== undefined) return 1;
+	__bin[t] = 0;
+	fetch("html5game/" + t).then(function (r) { return r.arrayBuffer(); }).then(function () { __bin[t] = 1; }, function () { __bin[t] = 1; });
+	return 1;
+}
+function web_bin_listo(t) { return __bin[t] === 0 ? 0 : 1; }

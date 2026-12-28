@@ -1,8 +1,13 @@
 // Si se mueve o cambia de tamaño, el suelo puesto a su lado vuelve a ajustar sus piezas
 if (!variable_instance_exists(id, "aj_x") || aj_x != x || aj_y != y || aj_sx != size_x || aj_sy != size_y)
 {
+    var _x1 = x - 32, _y1 = y - 32, _x2 = x + size_x * 16 + 31, _y2 = y + size_y * 16 + 31
+    if (variable_instance_exists(id, "aj_x"))   // y el que tocaba antes de moverse, que ya no está unido
+    {
+        _x1 = min(_x1, aj_x - 32); _y1 = min(_y1, aj_y - 32)
+        _x2 = max(_x2, aj_x + aj_sx * 16 + 31); _y2 = max(_y2, aj_y + aj_sy * 16 + 31)
+    }
     aj_x = x; aj_y = y; aj_sx = size_x; aj_sy = size_y
-    var _x1 = x - 16, _y1 = y - 16, _x2 = x + size_x * 16 + 15, _y2 = y + size_y * 16 + 15
     with (obj_ground) if (object_index == obj_ground && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) event_user(5)
 }
 var castle_index;
@@ -60,7 +65,7 @@ if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
                 draw_sprite(spr_SMW_meta_res, 0, x, (y - 137))
             break
         case 3:
-            if (global.bg_level == "castle")
+            if (meta_castillo())
             {
                 draw_sprite(spr_hacha_res, 3, x, y)
                 draw_sprite(spr_hacha2_res, 3, x, y)
@@ -97,7 +102,13 @@ if ((instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1))
 					castle_index = 9
 				else
 					castle_index = 0
-                draw_sprite(spr_NSMBU_meta_res, castle_index, (x - 4), (y - 168))
+                if (meta_3dw())
+                {
+                    meta_3dw_asta(x, y, 0)
+                    meta_3dw_bandera(x, y, (global.bg_level == "castle") ? 1 : 0, 0)
+                }
+                else
+                    draw_sprite(spr_NSMBU_meta_res, castle_index, (x - 4), (y - 168))
                 draw_sprite(spr_NSMBU_castle, castle_index, (x + 80), (y - 48))
             }
             break

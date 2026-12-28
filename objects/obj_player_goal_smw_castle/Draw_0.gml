@@ -1,4 +1,6 @@
-if (global.yoshi == 1)
+if (global.yoshi == 1 && global.apariencia == 3)
+    yo_dibujar(yo_color_de(), yo_llena_de(), (vspeed < 0) ? 18 : ((vspeed > 0) ? 21 : ((pose == 1 || hspeed == 0) ? yo_quieto() : yo_anda(60))), suave(x), suave_y(y) + 32 + h, direct, image_alpha, true)
+else if (global.yoshi == 1)
 {
     if instance_exists(obj_yoshi_red)
     {

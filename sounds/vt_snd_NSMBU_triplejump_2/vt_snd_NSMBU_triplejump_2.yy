@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"vt_snd_NSMBU_triplejump_2",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":6,
+  "conversionMode":0,
+  "duration":1.078277,
+  "exportDir":"",
+  "name":"vt_snd_NSMBU_triplejump_2",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"vt_snd_NSMBU_triplejump_2",
+  "volume":1.0,
+}

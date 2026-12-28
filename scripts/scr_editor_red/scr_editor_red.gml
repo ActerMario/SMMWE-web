@@ -136,6 +136,7 @@ function nivel_serializar() {
 	        ds_map_add(_map, "modo_water", modo_water)
 	        ds_map_add(_map, "s_scaley", s_scaley)
 	        if (elem != 0) ds_map_add(_map, "elem", elem)
+	        if (object_index == obj_serpiente_res) ds_map_add(_map, "ruta", ruta)
 	    }
 	}
 	var _root_list4 = ds_list_create()
@@ -273,7 +274,7 @@ function ed_datos(_t) {
 	{
 		case "S": return [_t, _n, x, y, image_index, rampa]
 		case "D": return [_t, _n, x, y, sprite_get_name(sprite_index), image_index]
-		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley, elem]
+		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley, elem, (object_index == obj_serpiente_res) ? ruta : ""]
 		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo, zona_id]
 		case "C": return [_t, _n, x, y, direct, d, u, l, r]
 		case "P": return [_t, _n, x, y, sprite_get_name(sprite_index), color, depth, size_x, size_y, direct_t, wings]
@@ -339,6 +340,7 @@ function ed_crear(_a) {
 				sprout = _a[4]; progresivo = _a[5]; wings = _a[6]; rotacion = _a[7]; direct_t = _a[8]
 				paracaidas = _a[9]; key = _a[10]; inup = _a[11]; modo_water = _a[12]; s_scaley = _a[13]
 				elem = (array_length(_a) > 14) ? _a[14] : 0
+				if (_o == obj_serpiente_res && array_length(_a) > 15) ruta = _a[15]
 				break
 			case "T":
 				size = _a[4]; rotacion = _a[5]; R = _a[5]; direct_t = _a[6]; s_scalex = _a[7]; color = _a[8]; plant = _a[9]

@@ -23,3 +23,10 @@ draw_set_font(global.font_google_legacy)
 draw_text(0, 0, "Aa")
 draw_set_font(global.font_google)
 surface_reset_target()
+
+// Enter, clic o toque: no hace falta esperar los 4 segundos
+if (!variable_instance_exists(id, "logo_t")) logo_t = current_time
+if (current_time - logo_t > 700 && (keyboard_check_pressed(vk_enter) || mouse_check_button_pressed(mb_left)))
+{
+    with (obj_persistent) if (alarm[4] > 1) alarm[4] = 1
+}

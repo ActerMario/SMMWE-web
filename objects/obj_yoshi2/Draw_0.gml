@@ -1,3 +1,9 @@
+if (yo_sin_jinete(false)) exit
+if (global.apariencia == 3)
+{
+    if instance_exists(obj_mario) yo_montado()
+    exit
+}
 if instance_exists(obj_mario)
 {
 var offsety;

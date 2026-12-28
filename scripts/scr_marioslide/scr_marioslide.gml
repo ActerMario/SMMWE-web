@@ -1,4 +1,24 @@
 function scr_marioslide() {
+	// NSMBU, 3D World y Newer: el de SMM2 (primera mitad en llano, segunda inclinado cuesta abajo)
+	if (global.apariencia == 3)
+	{
+	    switch global.powerup
+	    {
+	        case 0:
+	            return spr_NSMBU_mario_small_desliza;
+	        case 1:
+	            return spr_NSMBU_mario_big_desliza;
+	        case 2:
+	            return spr_NSMBU_mario_fire_desliza;
+	        case -30:
+	            return spr_NSMBU_mario_helice_desliza;
+	        case -43:
+	            return spr_NSMBU_mario_arcon_desliza;
+	        case -38:
+	            return spr_NSMBU_mario_penguin_desliza;
+	    }
+	    return undefined;
+	}
 	if (global.apariencia == 1)
 	{
 	    if (global.jugador == 0)

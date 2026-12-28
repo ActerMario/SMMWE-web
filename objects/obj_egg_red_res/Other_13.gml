@@ -1,4 +1,4 @@
-if (global.apariencia == 2)
+if (global.apariencia >= 2)
 {
     snd3dw_play(snd_remove_hongo_enemigos, 0, false)
     with (instance_create(x, y, obj_enemy_dead))

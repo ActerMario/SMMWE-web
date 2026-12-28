@@ -1,3 +1,4 @@
+bal_paso()   // balanceo de lo que se lleva en la mano
 autoguardar_paso()   // (scr_ajustes2)
 if (obj_levelmanager.editor == 1 && instance_exists(obj_mario_editor))
 {

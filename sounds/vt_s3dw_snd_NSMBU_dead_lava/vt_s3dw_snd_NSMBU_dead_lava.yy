@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"vt_s3dw_snd_NSMBU_dead_lava",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":6,
+  "conversionMode":0,
+  "duration":2.46712,
+  "exportDir":"",
+  "name":"vt_s3dw_snd_NSMBU_dead_lava",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"vt_s3dw_snd_NSMBU_dead_lava",
+  "volume":1.000,
+}

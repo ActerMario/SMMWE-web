@@ -1,4 +1,5 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
+if (rueda_moviendo()) exit   // hasta que no acaba de girar, no se le puede dar otra vez
 if visible == 1
 {
 obj_panel_expand.value = 4

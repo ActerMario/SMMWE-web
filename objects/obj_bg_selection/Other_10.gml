@@ -5,4 +5,4 @@ with (obj_bg1)
 with (obj_night_change)
     instance_destroy()
 obj_card_bg.active = 0
-
+panel5_cierra()

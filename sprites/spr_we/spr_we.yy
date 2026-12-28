@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":13,
   "bbox_left":0,
-  "bbox_right":73,
+  "bbox_right":108,
   "bbox_top":0,
   "collisionKind":0,
   "collisionTolerance":0,
@@ -24,7 +24,7 @@
   ],
   "name":"spr_we",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"Title",
     "path":"folders/Sprites/UI/Title.yy",
@@ -79,7 +79,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":0,
+    "xorigin":35,
     "yorigin":0,
   },
   "swatchColours":null,
@@ -90,5 +90,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":74,
+  "width":109,
 }

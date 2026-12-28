@@ -63,6 +63,12 @@ if (can_anim == 1)
             case 18:
                 thwomp_ventana_botones()
                 break
+            case 21:
+                st_ventana_botones()
+                break
+            case 20:
+                serp_ventana_botones()
+                break
             case 19:   // solo el recordatorio de los elementales
                 break
             default:

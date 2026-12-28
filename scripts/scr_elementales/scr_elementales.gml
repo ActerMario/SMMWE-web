@@ -286,17 +286,6 @@ function elem_recordatorio()
 	}
 }
 
-// Ventana de los Thwomps: normal, rojo, de hielo y morado (con el recordatorio al lado)
-function thwomp_ventana()
-{
-	with (instance_create((x + 16), (y + 9), obj_ventana))
-	{
-		id_object = other.id
-		sprite_index = spr_windows_4
-		number = 18
-	}
-}
-
 function thwomp_ventana_botones()
 {
 	if (!instance_exists(id_object)) exit

@@ -4,7 +4,7 @@
   "bboxMode":2,
   "bbox_bottom":55,
   "bbox_left":0,
-  "bbox_right":61,
+  "bbox_right":55,
   "bbox_top":0,
   "collisionKind":0,
   "collisionTolerance":0,
@@ -12,24 +12,24 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"8e51f5f9-25fa-4a7d-9750-f2bbe6d51657","name":"8e51f5f9-25fa-4a7d-9750-f2bbe6d51657","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"9e56265f-9ed6-42b5-a665-31c31a4a0dd7","name":"9e56265f-9ed6-42b5-a665-31c31a4a0dd7","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"7a8e363b-acaa-4233-b1a3-a727d860ef04","name":"7a8e363b-acaa-4233-b1a3-a727d860ef04","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"41a49c6a-3685-4a58-a45c-6193e6a0fd37","name":"41a49c6a-3685-4a58-a45c-6193e6a0fd37","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"fb0c5c53-5810-4ef2-9012-fe20c99d9519","name":"fb0c5c53-5810-4ef2-9012-fe20c99d9519","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"03906a73-1cc7-414b-a901-9019cf0a5427","name":"03906a73-1cc7-414b-a901-9019cf0a5427","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"ed6007cb-d66c-48a0-b7d1-d4d33576c451","name":"ed6007cb-d66c-48a0-b7d1-d4d33576c451","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"7b7d738f-3740-478f-86d8-cbb2287eff79","name":"7b7d738f-3740-478f-86d8-cbb2287eff79","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":56,
+  "height":66,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"a9b29820-ed7e-4273-a2f2-2d3761509424","blendMode":0,"displayName":"default","isLocked":false,"name":"a9b29820-ed7e-4273-a2f2-2d3761509424","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"46788906-3fd6-41a2-8a12-697f69cc57e0","blendMode":0,"displayName":"default","isLocked":false,"name":"46788906-3fd6-41a2-8a12-697f69cc57e0","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"s3dl_spr_NSMBU_mario_penguin_stun",
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"NSMBU",
-    "path":"folders/Sprites/Player/Mario/Big/NSMBU.yy",
+    "name":"Pinguino",
+    "path":"folders/Sprites/Player/Mario/Pinguino.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -72,17 +72,17 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8e51f5f9-25fa-4a7d-9750-f2bbe6d51657","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"8fc58395-60a7-4fd4-9091-f7b6cfedb27a","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"fb0c5c53-5810-4ef2-9012-fe20c99d9519","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"0e28ab38-1735-49fb-a6b2-4d6dfe20c498","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9e56265f-9ed6-42b5-a665-31c31a4a0dd7","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"0f71f384-de85-4f1a-99fa-8ee0bcfa4937","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"03906a73-1cc7-414b-a901-9019cf0a5427","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"b0fa0fe0-90e0-4333-9612-b4a1ade77c14","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7a8e363b-acaa-4233-b1a3-a727d860ef04","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"077ac877-7074-407d-9090-6bdee037af77","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"ed6007cb-d66c-48a0-b7d1-d4d33576c451","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"15def9a4-650c-4f2b-8028-9d2767a7d5d2","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"41a49c6a-3685-4a58-a45c-6193e6a0fd37","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"cd009e83-7bf2-409e-bac6-f0f7ed76175d","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7b7d738f-3740-478f-86d8-cbb2287eff79","path":"sprites/s3dl_spr_NSMBU_mario_penguin_stun/s3dl_spr_NSMBU_mario_penguin_stun.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"a4b98719-0cfe-4cb7-b4f1-d73293bec4ea","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":{
@@ -90,7 +90,7 @@
       "y":0.0,
     },
     "volume":1.0,
-    "xorigin":31,
+    "xorigin":28,
     "yorigin":18,
   },
   "swatchColours":null,
@@ -101,5 +101,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":62,
+  "width":56,
 }

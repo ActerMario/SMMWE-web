@@ -31,10 +31,18 @@ function snd3dw_activo() {
 
 // Lo mismo con Newer (scr_newer): sus sonidos son los snw_*
 function snd3dw_play(_s, _prio, _loop, _gain = 1, _off = 0, _pitch = 1) {
-	var _t = -1, _clave = string(_s);
+	var _t = -1, _clave = string(_s), _orig = _s;
 	if (snd3dw_activo()) _t = snd3dw_de(_s);
 	else if (newer_es()) _t = snd3dw_de(_s, "snw_");
 	if (_t != -1) _s = _t;
+	// Luigi, Toad y Toadette con su voz (vl_, vt_, ve_ + el nombre del sonido)
+	if (variable_global_exists("jugador") && global.jugador >= 1 && global.jugador <= 3)
+	{
+		var _pv = (global.jugador == 1) ? "vl_" : ((global.jugador == 2) ? "vt_" : "ve_");
+		var _vz = snd3dw_de(_s, _pv);
+		if (_vz == -1) _vz = snd3dw_de(_orig, _pv);   // (sin la suya de este estilo: la de siempre, nunca la de Mario)
+		if (_vz != -1) _s = _vz;
+	}
 	var _mus = musica_es(_clave, _s, _prio, _loop)   // la música tiene su propio volumen en Ajustes (3.6.0)
 	var _v = audio_play_sound(_s, _prio, _loop, _mus ? _gain * global.vol_musica : _gain, _off, _pitch);
 	if (_mus) array_push(global.musica_voces, [_v, _gain])
@@ -91,6 +99,42 @@ function musica_segundo(_s) {
 	return _p
 }
 
+/// Del segundo _seg de la canción _de al mismo punto en _a (editor <-> nivel): van por el mismo segundo, dando la
+/// vuelta si una es más corta (musica_tabla() guarda lo que dura cada una y si la del nivel tiene otra entrada)
+function musica_pareja(_de, _a, _seg) {
+	var _pre = ""
+	if (global.apariencia == 3 && global.estilo_3dw == 1) _pre = "s3dw_"
+	if (global.apariencia == 3 && global.estilo_3dw == 2) return _seg   // las de Newer van a la par
+	var _t = musica_tabla(), _n1 = audio_get_name(_de), _n2 = audio_get_name(_a), _ida = true
+	var _r = _t[$ _pre + _n1 + "|" + _pre + _n2]
+	if (is_undefined(_r))
+	{
+		_r = _t[$ _pre + _n2 + "|" + _pre + _n1]
+		_ida = false
+	}
+	if (is_undefined(_r)) return _seg
+	var _of = _r[2]
+	if (_ida)
+	{
+		// En qué repetición iba la del editor, para volver a esa misma
+		var _p = (_seg mod _r[0]) + _of
+		if (_p < 0) _p += _r[1]
+		global.musica_rep = floor(_p / _r[1])
+		return _p mod _r[1]
+	}
+	var _k = variable_global_exists("musica_rep") ? global.musica_rep : 0
+	var _q = (_seg mod _r[1]) - _of
+	if (_q + _k * _r[1] < _r[0]) _q += _k * _r[1]
+	return ((_q mod _r[0]) + _r[0]) mod _r[0]
+}
+
+/// Pasa de una canción a otra sin perder el compás: para la primera y sigue la segunda por el mismo punto.
+/// _seg y _t0: por dónde iba la primera y cuándo se miró (get_timer)
+function musica_cambia(_de, _a, _seg, _t0) {
+	snd3dw_stop(_de)
+	return musica_desde(_a, musica_pareja(_de, _a, _seg + (get_timer() - _t0) / 1000000))
+}
+
 /// Pone una canción en bucle por el segundo que se le diga (si dura menos, da la vuelta)
 function musica_desde(_s, _seg) {
 	var _v = snd3dw_play(_s, 99, true)
@@ -110,6 +154,15 @@ function snd3dw_stop(_s) {
 	var _t = snd3dw_de(_s), _u = snd3dw_de(_s, "snw_");
 	if (_t != -1) audio_stop_sound(_t);
 	if (_u != -1) audio_stop_sound(_u);
+	// y las voces de los otros personajes
+	if (os_browser != browser_not_a_browser) exit
+	var _pv = ["vl_", "vt_", "ve_"];
+	for (var i = 0; i < 3; i++)
+	{
+		var _a = snd3dw_de(_s, _pv[i]), _b = (_t != -1) ? snd3dw_de(_t, _pv[i]) : -1;
+		if (_a != -1) audio_stop_sound(_a);
+		if (_b != -1) audio_stop_sound(_b);
+	}
 }
 
 function snd3dw_pause(_s) {

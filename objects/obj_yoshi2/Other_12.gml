@@ -21,11 +21,11 @@ if instance_exists(obj_mario)
         x_mario = (round(x) + obj_mario.shake)
         y_mario = (round(y) - f)
     }
-    draw_sprite_ext(sprite_mario, index_mario, x_mario, y_mario, obj_yoshi2.direct, 1, 0, c_white, obj_mario.image_alpha)
+    draw_sprite_ext(sprite_mario, index_mario, x_mario, y_mario, direct, 1, 0, c_white, obj_mario.image_alpha)
     if (instance_exists(obj_invincibility) && global.effect_star == 1)
     {
         shader_set(sha_blendreplace)
-        draw_sprite_ext(sprite_mario, index_mario, x_mario, y_mario, obj_yoshi2.direct, 1, 0, obj_mario.blend_star, obj_invincibility.flashAlpha)
+        draw_sprite_ext(sprite_mario, index_mario, x_mario, y_mario, direct, 1, 0, obj_mario.blend_star, obj_invincibility.flashAlpha)
         shader_reset()
     }
 }

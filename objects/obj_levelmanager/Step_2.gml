@@ -162,6 +162,7 @@ else
 camara_adelantar()   // (scr_suave) cámara invertida: se adelanta a Mario
 camara_paredes()   // (scr_suave) no pasa de largo de las paredes de suelo
 camara_fina()   // (scr_suave)
+camara_dif()   // (scr_suave) cuánto se separa la vista de la cámara normal
 x = round(x)
 y = round(y)
 event_user(11)
@@ -174,12 +175,12 @@ if (global.instance_deactivate == 1)
             instance_deactivate_object(obj_ground2)
             instance_deactivate_object(obj_solidtop)
             thwomp_aire_zona()
-            instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
+            instance_activate_region((logica_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
             instance_deactivate_object(obj_deactivation)
-            instance_activate_region((vista_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
+            instance_activate_region((logica_x() - 128), -96, ((vista_w() + 128) + 128), (room_height + 192), true)
             instance_deactivate_object(obj_modelbgo)
 			instance_deactivate_object(obj_parent_sound_o)
-            instance_activate_region((vista_x() - 32), (vista_y() - 32), ((vista_w() + 32) + 32), ((vista_h() + 32) + 32), true)
+            camara_dormidos()   // (scr_suave) decoración a la vista y lo dormido que enseña la cámara invertida
             thwomp_aire_despertar()
             pegado_despertar()   // los sonidos pegados están aparcados lejos del nivel
             mj_activar_vistas()   // multijugador con pantalla dividida

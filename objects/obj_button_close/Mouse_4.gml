@@ -4,11 +4,11 @@ if (obj_levelmanager.editor == 1)
     snd3dw_play(snd_close_palette2, 0, false)
     with (obj_cursor)
     {
-        if (cont_panel_right == 3)
+        if (cont_panel_right == 3 || cont_panel_right == 1)
             cont_panel_right = 2
-        if (cont_panel_left == 3)
+        if (cont_panel_left == 3 || cont_panel_left == 1)
             cont_panel_left = 2
-        if (cont_panel_top == 3)
+        if (cont_panel_top == 3 || cont_panel_top == 1)
             cont_panel_top = 2
         cont_panel_creator = 2
     }

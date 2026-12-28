@@ -32,7 +32,7 @@ def pintar(ms,T,R,y1,lado=None):
     """ms: mallas; y1: altura del mundo que cae en la fila 0. Lo que tapa por los lados se repite"""
     C=np.zeros((H*SS,W*SS,4));L=[]
     for mi,m in enumerate(ms):
-        for i in range(len(m[1])):L.append((round(m[1][i,:,2].mean()),mi,i))
+        for i in range(len(m[1])):L.append((round(m[1][i,:,2].mean())+(8 if 'nuki' in m[0][0]+str(m[0][1]) else 0),mi,i))   # el borde de hierba, por delante de su roca
     L.sort()
     for _,mi,i in L:
         (nm,ly,cu),v,no,uv=ms[mi]
