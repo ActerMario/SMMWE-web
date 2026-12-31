@@ -226,6 +226,10 @@ function web_open_url(url) {
 
 // ---------------------------------------------------------------------------------------------
 // ¿Se está jugando en un móvil o tableta (pantalla táctil sin ratón)? Activa los controles táctiles.
+// ¿La última pulsación ha sido con el dedo? (portátiles y tabletas con ratón: así también sale el teclado de la pantalla)
+var __dedo = 0;
+if (typeof window !== "undefined") window.addEventListener("pointerdown", function (e) { __dedo = (e.pointerType === "touch") ? 1 : 0; }, true);
+function web_toco_dedo() { return __dedo; }
 function web_es_tactil() {
 	try {
 		var tactil = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
@@ -464,6 +468,154 @@ function web_texturas_borrar() {
 	__tex_cola = []; __tex_sonidos = {}; __tex_colores = {}; __tex_ini = {}; __tex_ini_ver++;
 	__tex_abrir(function (db) { if (db) try { db.transaction("archivos", "readwrite").objectStore("archivos").clear(); } catch (e) {} });
 	return n;
+}
+
+// Tu personaje (Niveles Mundiales → Maker): un pack con las imágenes de Mario, Luigi, Toad o Toadette que solo
+// cambia a tu jugador. Va aparte de las texturas de los Ajustes y se guarda en este navegador.
+var __pj_db = null, __pj_cola = [], __pj_estado = "", __pj_n = [0, 0, 0, 0], __pj_vistas = {};
+function __pj_abrir(cb) {
+	if (__pj_db) { cb(__pj_db); return; }
+	try {
+		var p = indexedDB.open("smmwe_personaje", 1);
+		p.onupgradeneeded = function () { p.result.createObjectStore("archivos"); };
+		p.onsuccess = function () { __pj_db = p.result; cb(__pj_db); };
+		p.onerror = function () { cb(null); };
+	} catch (e) { cb(null); }
+}
+// 0 Mario, 1 Luigi, 2 Toad, 3 Toadette o -1 si el sprite no es de un jugador
+function __pj_cual(nombre) {
+	if (/^spr_(cursor|flag|nm|menu|toast|icon)_/i.test(nombre)) return -1;
+	var m = /^spr_(?:(?:SMB|SMB2|SMB3|SMW|NSMBU)_)?(mario|luigi|toadette|toad)_/i.exec(nombre);
+	return m ? ["mario", "luigi", "toad", "toadette"].indexOf(m[1].toLowerCase()) : -1;
+}
+function __pj_filtrar(lista) {
+	return __tex_unicos(lista.filter(function (x) {
+		var t = x && __tex_nombre(x.nombre);
+		return t && t.tipo === "spr" && __pj_cual(t.nombre) >= 0;
+	}));
+}
+// Con qué imagen se le enseña en los menús: la de estar quieto, mejor la grande
+function __pj_puntos(nombre) {
+	var i = [/^spr_SMB_[a-z]+_big_idle$/i, /^spr_SMB3_[a-z]+_big_idle$/i, /^spr_(mario|luigi|toad|toadette)_big_idle$/i, /^spr_NSMBU_[a-z]+_big_idle$/i, /_big_idle$/i, /_small_idle$/i, /_idle$/i, /_big_walk$/i, /_walk$/i]
+		.findIndex(function (r) { return r.test(nombre); });
+	return i < 0 ? 99 : i;
+}
+function __pj_poner(todo) {
+	__pj_n = [0, 0, 0, 0]; __pj_vistas = {};
+	var mejor = [null, null, null, null];
+	todo.forEach(function (x) {
+		var t = __tex_nombre(x.nombre), k = __pj_cual(t.nombre), q = __pj_puntos(t.nombre);
+		__pj_n[k]++;
+		if (!mejor[k] || q < mejor[k].q) mejor[k] = { q: q, t: t, blob: x.blob };
+	});
+	// Lo que ocupa de verdad el dibujo dentro de su primer fotograma
+	return Promise.all(mejor.map(function (m, k) {
+		if (!m) return null;
+		return createImageBitmap(m.blob).then(function (im) {
+			var w = Math.max(1, Math.floor(im.width / m.t.imagenes)), h = im.height;
+			var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+			var cx = cv.getContext("2d"); cx.drawImage(im, 0, 0);
+			var d = cx.getImageData(0, 0, w, h).data, l = w, t = h, r = -1, b = -1;
+			for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 20) {
+				if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y;
+			}
+			if (r >= 0) __pj_vistas[k] = [m.t.nombre, l, t, r - l + 1, b - t + 1].join(",");
+		}, function () { });
+	})).then(function () {
+		return Promise.all(todo.map(function (x) {
+			return new Promise(function (listo) {
+				var t = __tex_nombre(x.nombre), lector = new FileReader();
+				lector.onload = function () { __pj_cola.push(t.nombre + "\n" + t.imagenes + "\n" + lector.result); listo(); };
+				lector.onerror = listo;
+				lector.readAsDataURL(x.blob);
+			});
+		}));
+	});
+}
+// Al arrancar: el que estuviera guardado
+__pj_abrir(function (db) {
+	if (!db) return;
+	try {
+		var c = db.transaction("archivos", "readonly").objectStore("archivos").openCursor(), hay = [];
+		c.onsuccess = function () {
+			var cur = c.result;
+			if (!cur) { if (hay.length) __pj_poner(__pj_filtrar(hay)); return; }
+			hay.push({ nombre: cur.key, blob: cur.value });
+			cur.continue();
+		};
+	} catch (e) { }
+});
+// Abre el selector. web_pj_estado(): "" nada, "\u0001" cancelado, "ok N" (0: no trae ningún personaje) o "error"
+function web_pj_elegir() {
+	__pj_estado = "";
+	var entrada = document.createElement("input");
+	entrada.type = "file";
+	entrada.accept = ".zip";
+	entrada.multiple = true;
+	entrada.style.display = "none";
+	entrada.onchange = function () {
+		Promise.all(Array.prototype.slice.call(entrada.files || []).map(function (a) {
+			if (/\.zip$/i.test(a.name)) return a.arrayBuffer().then(__tex_zip);
+			return [{ nombre: a.name, blob: a }];
+		})).then(function (grupos) {
+			var todo = __pj_filtrar([].concat.apply([], grupos));
+			if (!todo.length) { __pj_estado = "ok 0"; return; }
+			__pj_cola = [];
+			__pj_abrir(function (db) {
+				if (!db) return;
+				try {
+					var st = db.transaction("archivos", "readwrite").objectStore("archivos");
+					st.clear();
+					todo.forEach(function (x) { st.put(x.blob, x.nombre.split(/[\\/]/).pop()); });
+				} catch (e) { }
+			});
+			return __pj_poner(todo).then(function () { __pj_estado = "ok " + todo.length; });
+		}).catch(function () { __pj_estado = "error"; });
+		entrada.remove();
+	};
+	document.body.appendChild(entrada);
+	entrada.click();
+	setTimeout(function () { entrada.remove(); }, 60000);
+	return 1;
+}
+function web_pj_estado() { var r = __pj_estado; __pj_estado = ""; return r; }
+function web_pj_siguiente() { return __pj_cola.length ? __pj_cola.shift() : ""; }
+// Cuántas imágenes trae de cada uno: "mario,luigi,toad,toadette"
+function web_mii_base() { return window.MII_URL || ""; }
+function web_pj_cuantos() { return __pj_n.join(","); }
+// "sprite,x,y,ancho,alto" del dibujo para los menús, o ""
+function web_pj_vista(k) { return __pj_vistas[k] || ""; }
+function web_pj_borrar() {
+	__pj_cola = []; __pj_n = [0, 0, 0, 0]; __pj_vistas = {};
+	__pj_abrir(function (db) { if (db) try { db.transaction("archivos", "readwrite").objectStore("archivos").clear(); } catch (e) { } });
+	return 1;
+}
+
+// Con la pestaña quieta mucho rato el navegador puede quitarle la gráfica al juego: el lienzo se queda en blanco y ya no
+// vuelve. Al mirar otra vez la página, el juego guarda lo que hay (scr_web: grafica_paso), se recarga y vuelve al mismo sitio.
+var __gl_perdida = false;
+document.addEventListener("webglcontextlost", function (e) {
+	if (!e.target || e.target.id !== "canvas") return;
+	e.preventDefault();
+	__gl_perdida = true;
+	e.target.style.visibility = "hidden";
+	document.body.style.background = "#000";
+	var ver = function () {   // si el juego no contesta, se recarga igual
+		if (document.hidden) return;
+		document.removeEventListener("visibilitychange", ver);
+		setTimeout(function () { location.reload(); }, 5000);
+	};
+	document.addEventListener("visibilitychange", ver);
+	ver();
+}, true);
+function web_grafica_perdida() { return __gl_perdida && !document.hidden ? 1 : 0; }
+function web_volver_poner(t) {
+	try { sessionStorage.setItem("smmwe_volver", t); } catch (e) { }
+	location.reload();
+	return 1;
+}
+function web_volver_leer() {
+	try { var t = sessionStorage.getItem("smmwe_volver") || ""; sessionStorage.removeItem("smmwe_volver"); return t; } catch (e) { return ""; }
 }
 
 function web_recargar() { setTimeout(function () { location.reload(); }, 300); return 1; }
@@ -911,6 +1063,14 @@ function web_chat_leer() { return __chat_cola.length ? __chat_cola.shift() : "";
 // vuelve al juego nativo
 function web_apk_datos() { try { return (window.SMMWEApk && String(window.SMMWEApk.datos())) || ""; } catch (e) { return ""; } }
 function web_apk_cerrar() { try { if (window.SMMWEApk) window.SMMWEApk.cerrar(); } catch (e) { } return 1; }
+// Igual, pero diciéndole a la app a qué pantalla tiene que ir ("editor", "guardabot"...)
+function web_apk_ir(destino) {
+	try {
+		if (window.SMMWEApk && window.SMMWEApk.irA) window.SMMWEApk.irA(String(destino));
+		else if (window.SMMWEApk) window.SMMWEApk.cerrar();
+	} catch (e) { }
+	return 1;
+}
 // La web va en la misma ventana que el juego nativo (WebCapa.java): escondida hasta entrar en el
 // multijugador en red. visible() = si se ve; Atrás del teléfono llama a web_apk_atras (= Escape)
 function web_apk_visible() { try { return (window.SMMWEApk && window.SMMWEApk.visible && window.SMMWEApk.visible()) ? 1 : 0; } catch (e) { return 1; } }
@@ -997,3 +1157,148 @@ function web_tv_toque_ed(a, x, y) {
 	else { __tv_abajo = false; __tv_raton("mouseup", x, y); }
 	return 1;
 }
+
+// ---------------------------------------------------------------------------------------------
+// El lienzo mide píxeles reales de la pantalla y cae justo en uno. Con Windows al 125 % (o con zoom en la página)
+// el navegador lo volvía a estirar, y centrado podía caer en medio píxel: salían escalones en los bordes rectos.
+var __lienzo = { clave: "", x: 0, y: 0 };
+function web_lienzo_escala() { return window.devicePixelRatio || 1; }
+function web_lienzo(w, h) {
+	var c = document.getElementById("canvas"), d = window.devicePixelRatio || 1;
+	if (!c) return 0;
+	__lienzo.x = Math.floor((window.innerWidth * d - w) / 2);
+	__lienzo.y = Math.floor((window.innerHeight * d - h) / 2);
+	var clave = [w, h, d, __lienzo.x, __lienzo.y].join();
+	if (clave === __lienzo.clave && c.style.transform === "none") return 1;
+	__lienzo.clave = clave;
+	var s = c.style;
+	s.transform = "none";
+	s.right = s.bottom = "auto";
+	s.left = (__lienzo.x / d) + "px";
+	s.top = (__lienzo.y / d) + "px";
+	s.width = (w / d) + "px";
+	s.height = (h / d) + "px";
+	return 1;
+}
+// Pantalla: lo que se ve de más mientras se dibuja, y por cuánto se multiplica el ratón (tools/fix_vista.py)
+function web_vista(dx, dy) { window.__vista = (dx > 0 || dy > 0) ? [dx, dy] : null; return 1; }
+function web_vista_raton(fx, fy) { window.__vistar = (fx != 1 || fy != 1) ? [fx, fy] : null; return 1; }
+function web_lienzo_x() { return __lienzo.x; }
+function web_lienzo_y() { return __lienzo.y; }
+
+// "Unlock FPS" (Ajustes, segunda página): el motor da un paso por cada imagen, así que iba a lo que tardase en
+// pintar. Con esto da hasta 300 pasos por segundo y solo pinta uno de cada varios
+var __fps = { libre: false, puesto: false, cupo: 0, antes: 0, canal: null, cola: null };
+function web_fps_libre(on) {
+	__fps.libre = !!on;
+	if (!on) { try { draw_enable_drawevent(true); } catch (e) {} }
+	if (__fps.puesto || typeof window._JE3 !== "function") return 1;
+	__fps.puesto = true;
+	var base = window._JE3;
+	__fps.canal = new MessageChannel();
+	__fps.canal.port1.onmessage = function () {
+		var cb = __fps.cola;
+		__fps.cola = null;
+		if (!cb) return;
+		draw_enable_drawevent(!__fps.libre);
+		cb();
+	};
+	window._JE3 = function (cb) {
+		if (__fps.libre && !__mp.activo && __fps.cupo > 0) {
+			__fps.cupo--;
+			__fps.cola = cb;
+			__fps.canal.port2.postMessage(0);
+			return;
+		}
+		base(function (t) {
+			if (__fps.libre) {
+				var ahora = performance.now();
+				__fps.cupo = Math.max(0, Math.min(6, Math.round((ahora - __fps.antes) * 0.3)) - 1);
+				__fps.antes = ahora;
+			} else __fps.cupo = 0;
+			draw_enable_drawevent(true);
+			cb(t);
+		});
+	};
+	return 1;
+}
+
+// ---- Pantalla completa de verdad (Ajustes > Pantalla > FULL), como F11 ----
+// El navegador solo deja entrar justo después de una pulsación: se intenta al momento y, si dice que no,
+// al soltar el botón. Con Escape bloqueado (Chrome y Edge) Escape sigue sirviendo en el juego; se sale con
+// el mismo botón, con F11 o manteniendo Escape.
+var __full_pend = false;
+function __full_el() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function web_full_puede() {
+	if (window.SMMWEApk) return 0;
+	var e = document.documentElement;
+	return ((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (e.requestFullscreen || e.webkitRequestFullscreen)) ? 1 : 0;
+}
+function web_full_activo() { return __full_el() ? 1 : 0; }
+function __full_entrar(repetir) {
+	var e = document.documentElement, p;
+	try { p = e.requestFullscreen ? e.requestFullscreen({ navigationUI: "hide" }) : e.webkitRequestFullscreen(); } catch (x) { __full_pend = repetir; return; }
+	if (p && p.then) p.then(function () {
+		__full_pend = false;
+		try { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(["Escape"]).catch(function () { }); } catch (x) { }
+	}, function () { __full_pend = repetir; });
+}
+function __full_soltar() { if (__full_pend) { __full_pend = false; if (!__full_el()) __full_entrar(false); } }
+window.addEventListener("pointerup", __full_soltar, true);
+window.addEventListener("keyup", __full_soltar, true);
+function web_full_cambiar() {
+	__full_pend = false;
+	if (__full_el()) {
+		try { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } catch (x) { }
+		var p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+		if (p && p.catch) p.catch(function () { });
+	} else __full_entrar(true);
+	return 1;
+}
+
+// Archivos incluidos que se van bajando antes de hacer falta (el motor los pide parando el juego)
+var __precarga = {};
+function web_precarga(archivo) {
+	if (__precarga[archivo] !== undefined) return 1;
+	__precarga[archivo] = "";
+	fetch("html5game/" + archivo).then(function (r) { return r.ok ? r.text() : ""; })
+		.then(function (t) { if (t) __precarga[archivo] = t; else delete __precarga[archivo]; })
+		.catch(function () { delete __precarga[archivo]; });
+	return 1;
+}
+function web_precarga_lee(archivo) { return __precarga[archivo] || ""; }
+
+// ---- El cuadro para escribir del motor (get_string_async), con el aspecto del juego ----
+(function () {
+	if (typeof document === "undefined" || !document.head) return;
+	var c = document.createElement("style");
+	c.textContent = "div.gm4html5_login{background:#ffe400!important;color:#3c281e!important;border:0!important;border-radius:12px!important;box-shadow:0 6px 0 rgba(0,0,0,.35)!important;width:min(420px,86vw)!important;height:auto!important;padding:16px!important;box-sizing:border-box!important;font:600 18px 'Source Sans 3','Source Sans Pro',system-ui,sans-serif!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;margin:0!important;transform:translate(-50%,-50%)!important;position:fixed!important;z-index:50!important}"
+		+ "div.gm4html5_login table{width:100%}div.gm4html5_login label{color:#3c281e!important;font:inherit!important}"
+		+ "div.gm4html5_login input[type=text]{width:100%;box-sizing:border-box;margin:8px 0 4px;padding:9px 10px;border:3px solid #3c281e;border-radius:6px;background:#fff;color:#3c281e;font:inherit;outline:0}"
+		+ "div.gm4html5_login_button,div.gm4html5_cancel_button{float:none!important;display:inline-block!important;width:50%!important;padding:4px!important;box-sizing:border-box!important;margin:0!important}"
+		+ "div.gm4html5_login input[type=button]{width:100%;padding:9px 0;border:0;border-radius:6px;background:#560d18;color:#fff;font:inherit;cursor:pointer}"
+		+ "div.gm4html5_login input[type=button]:hover{filter:brightness(1.35)}";
+	document.head.appendChild(c);
+	var es = !/^en/i.test(navigator.language || "es");
+	new MutationObserver(function () {
+		var t = document.getElementById("gm4html5_input_text_id"), a = document.getElementById("gm4html5_input_ok_button_id"), x = document.getElementById("gm4html5_input_cancel_button_id");
+		if (!t || !a || !x || t.dataset.listo) return;
+		t.dataset.listo = "1"; a.value = es ? "Aceptar" : "OK"; x.value = es ? "Cancelar" : "Cancel";
+		setTimeout(function () { t.focus(); t.select(); }, 30);
+		t.addEventListener("keydown", function (e) {
+			e.stopPropagation();
+			if (e.key === "Enter" && a.onmouseup) { e.preventDefault(); a.onmouseup(); }
+			else if (e.key === "Escape" && x.onmouseup) { e.preventDefault(); x.onmouseup(); }
+		});
+	}).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+// Bajar un archivo del juego antes de usarlo (buffer_load espera parado a que llegue; así ya está guardado)
+var __bin = {};
+function web_bin_pide(t) {
+	if (__bin[t] !== undefined) return 1;
+	__bin[t] = 0;
+	fetch("html5game/" + t).then(function (r) { return r.arrayBuffer(); }).then(function () { __bin[t] = 1; }, function () { __bin[t] = 1; });
+	return 1;
+}
+function web_bin_listo(t) { return __bin[t] === 0 ? 0 : 1; }
