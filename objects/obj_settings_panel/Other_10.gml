@@ -92,5 +92,5 @@ else
     instance_create((camera_get_view_x(view_get_camera(0)) + 231), (camera_get_view_y(view_get_camera(0)) + 92), obj_button_settings_controls)
 	instance_destroy(obj_button_settings_close2)
 	instance_create((camera_get_view_x(view_get_camera(0)) + 263), (camera_get_view_y(view_get_camera(0)) + 186), obj_button_settings_close)
-
-
+// En red no se puede cambiar de personaje a mitad de partida (desincronizaría a los demás)
+if (global.mp_red) with (obj_selecting_player) instance_destroy()

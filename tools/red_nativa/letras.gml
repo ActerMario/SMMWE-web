@@ -73,6 +73,14 @@ function vn_fin_paso() {
 	var _c = view_get_camera(0)
 	global.vn_ex = camera_get_view_x(_c)
 	global.vn_ey = camera_get_view_y(_c)
+	// Estos se colocan en el paso, antes de que el motor lleve la cámara a su sitio: jugando con la pantalla ancha
+	// quedaban lejos de donde se ven, y no se podían pulsar
+	with (obj_creator_jugar_editar) if (instance_exists(obj_cursor))
+	{
+		x = global.vn_ex + 4 - obj_cursor.anim_creator - global.vdx
+		y = global.vn_ey + 186 + global.vdy
+	}
+	with (obj_button_superado) { x = global.vn_ex + x1; y = global.vn_ey + 148 }
 	global.vn_esala = room
 }
 function vn_fin_sala() { vn_raton_cierra(); global.vn_esala = -1 }

@@ -5,6 +5,18 @@ var _c = view_get_camera(0)
 vista_dib_x = camera_get_view_x(_c)
 vista_dib_y = camera_get_view_y(_c)
 if (!global.mp_red || split || instance_exists(obj_autoscroll) || !instance_exists(obj_fallow_view)) { vista_off_x = -1; exit }
+// Con Ajustes abiertos se dibuja con la cámara de la partida: sus botones y el ratón van con ella (si no, los botones
+// se quedaban en un sitio y los textos en otro)
+if (instance_exists(obj_settings_panel))
+{
+	vista_x = vista_dib_x
+	vista_y = vista_dib_y
+	var _ta = camera_get_view_target(_c)
+	if (real(_ta) >= 0) vista_obj = _ta
+	camera_set_view_target(_c, noone)
+	vista_cambiada = true
+	exit
+}
 var _yo = mp_mi_mario()
 // Muerto (esperando a reaparecer): la cámara se queda donde estaba, no se va con los demás
 // (en la burbuja, con el jugador al que se acerca: así se la ve entrar por un lado)

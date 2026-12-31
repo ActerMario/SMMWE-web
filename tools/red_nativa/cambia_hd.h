@@ -17,26 +17,37 @@ struct CambiaHD {
 	// (GameMaker, al cargar, le suma algo al número de página: "des", lo mismo a todas)
 	static int16_t pag(const unsigned char *e) { int16_t v; memcpy(&v, e + 20, 2); return v; }
 	bool igual(const unsigned char *e, size_t o) const { return !memcmp(e, &f[o], 20) && (int16_t)(pag(&f[o]) + des) == pag(e); }
-	bool es(const unsigned char *b) {
-		uint32_t v; memcpy(&v, b + 4, 4); if (v != tam) return false;
-		if (memcmp(b + tp, "TPAG", 4)) return false;
-		memcpy(&v, b + tp + 4, 4); if (v != tpn) return false;
-		if (n) des = pag(b + u(20)) - pag(&f[46]);
-		for (uint32_t i = 0; i < n; i++) { size_t o = 20 + (size_t)i * 48; const unsigned char *e = b + u(o); if (!igual(e, o + 4) && !igual(e, o + 26)) return false; }
+	// La memoria se lee siempre pidiéndole la copia al sistema (lee): mientras se busca, el juego puede soltar un trozo, y
+	// leerlo directamente cerraba el juego al abrirlo
+	bool (*lee)(void *, const void *, size_t) = 0; std::vector<unsigned char> tb, tr;
+	// (primera: aún no se sabe "des"; los datos vienen con las fichas HD puestas)
+	bool es(const unsigned char *b, bool primera) {
+		uint32_t v; if (tpn > 1u << 28 || !lee(&v, b + 4, 4) || v != tam) return false;
+		tb.resize((size_t)tpn + 8); if (!lee(&tb[0], b + tp, tb.size())) return false;
+		if (memcmp(&tb[0], "TPAG", 4)) return false;
+		memcpy(&v, &tb[4], 4); if (v != tpn) return false;
+		for (uint32_t i = 0; i < n; i++) {
+			size_t o = 20 + (size_t)i * 48, e = u(o); if (e < tp || e - tp + 22 > tb.size()) return false;
+			const unsigned char *q = &tb[e - tp]; if (!i && primera) des = pag(q) - pag(&f[o + 26]);
+			if (!igual(q, o + 4) && !igual(q, o + 26)) return false;
+		}
 		return true;
 	}
 	// un trozo de memoria que se puede leer
 	void busca(unsigned char *a, size_t l) {
-		size_t hasta = (size_t)tp + 8 + tpn;
-		for (size_t o = 0; l > hasta && o < l - hasta; o += 4) {
-			if (o >= 1u << 20 && l < tam) return;
-			if (!memcmp(a + o, "FORM", 4) && a + o != &f[0] && es(a + o)) { base.push_back(a + o); o += hasta; }
+		const size_t T = 1u << 20; size_t hasta = (size_t)tp + 8 + tpn; if (l <= hasta) return;
+		tr.resize(T);
+		for (size_t o = 0; o < l - hasta; o += T) {
+			if (o && l < tam) return;
+			size_t c = l - o < T ? l - o : T; if (!lee(&tr[0], a + o, c)) continue;
+			for (size_t k = 0; k + 4 <= c && o + k < l - hasta; k += 4)
+				if (!memcmp(&tr[k], "FORM", 4) && a + o + k != &f[0] && es(a + o + k, true)) { base.push_back(a + o + k); return; }
 		}
 	}
 	int pon(bool hd, bool (*abre)(void *, size_t)) {
 		int k = 0;
 		for (unsigned char *b : base) {
-			if (!abre(b + tp, tpn + 8)) continue;
+			if (!es(b, false) || !abre(b + tp, tpn + 8)) continue;
 			for (uint32_t i = 0; i < n; i++) { size_t o = 20 + (size_t)i * 48; const unsigned char *q = &f[o + (hd ? 26 : 4)]; int16_t p = pag(q) + des; memcpy(b + u(o), q, 20); memcpy(b + u(o) + 20, &p, 2); }
 			k++;
 		}

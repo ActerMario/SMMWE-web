@@ -209,6 +209,7 @@ function vk_recolocar() {
 
 // Lo mismo en 4:3 y en pantalla completa: la imagen mide los 384x216 más lo que se ve de más
 function vista_resolucion() {
+	if (window_get_width() <= 0 || window_get_height() <= 0) exit   // minimizada: mide 0, y dividir entre 0 cerraba el juego
 	var _n = ceil(window_get_width() / 1920)
 	var _k = window_get_width() / _n / (global.gw + 2 * global.pant_dx)
 	var _ky = window_get_height() / _n / (global.gh + 2 * global.pant_dy)

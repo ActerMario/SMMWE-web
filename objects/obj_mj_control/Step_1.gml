@@ -13,6 +13,7 @@ if (global.mp_red && !split && instance_exists(obj_levelmanager))
 {
 	var _cl = view_get_camera(0), _cw = camera_get_view_width(_cl), _ch = camera_get_view_height(_cl)
 	camera_set_view_pos(_cl, clamp(round(obj_levelmanager.x - _cw / 2), 0, max(0, room_width - _cw)), clamp(round(obj_levelmanager.y - _ch / 2), 0, max(0, room_height - _ch)))
+	with (obj_settings_panel) aj_seguir_camara()   // Ajustes abiertos: los botones van con ella antes de mirar el ratón o crear otros
 }
 // Chat en red: la T abre un cuadro de texto; lo que se escribe se manda a la sala
 if (global.mp_red && !IS_WEB)

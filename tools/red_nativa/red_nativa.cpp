@@ -196,11 +196,12 @@ FN double nat_mp_suma(double f, double v) { if (registro) { fprintf(registro, "%
 
 // ---------- Quitar y poner los gráficos HD ----------
 #include "cambia_hd.h"
+static bool hd_lee(void *d, const void *s, size_t n) { SIZE_T k = 0; return ReadProcessMemory(GetCurrentProcess(), s, d, n, &k) && k == n; }
 static bool hd_abre(void *p, size_t n) { DWORD v; return VirtualProtect(p, n, PAGE_READWRITE, &v) != 0; }
 FN double nat_mp_hd(double v) {
 	static CambiaHD H; static bool listo = false;
 	if (!listo) {
-		listo = true; wchar_t r[MAX_PATH]; GetModuleFileNameW(0, r, MAX_PATH); if (wchar_t *b = wcsrchr(r, L'\\')) wcscpy(b + 1, L"hdsd.dat");
+		listo = true; H.lee = hd_lee; wchar_t r[MAX_PATH]; GetModuleFileNameW(0, r, MAX_PATH); if (wchar_t *b = wcsrchr(r, L'\\')) wcscpy(b + 1, L"hdsd.dat");
 		std::vector<unsigned char> d;
 		if (FILE *f = _wfopen(r, L"rb")) { fseek(f, 0, SEEK_END); d.resize(ftell(f)); rewind(f); if (fread(d.data(), 1, d.size(), f) != d.size()) d.clear(); fclose(f); }
 		if (d.size() && H.carga(d.data(), d.size())) {

@@ -323,7 +323,8 @@ int Get_Permission = 20;
 		// Cada app se actualiza con la suya: la que no lleva los gráficos HD (hdsd.dat) sigue sin ellos
 		boolean hd = false;
 		try { act.getAssets().open("hdsd.dat").close(); hd = true; } catch (Exception e) {}
-		String variante = !hd ? "32bits-sin-hd" : (Build.SUPPORTED_64_BIT_ABIS.length > 0 ? "64bits" : "32bits-con-hd");
+		boolean b64 = Build.SUPPORTED_64_BIT_ABIS.length > 0;
+		String variante = b64 ? (hd ? "64bits" : "64bits-sin-hd") : (hd ? "32bits-con-hd" : "32bits-sin-hd");
 		org.json.JSONArray assets = j.optJSONArray("assets");
 		String url = null;
 		if (assets != null)

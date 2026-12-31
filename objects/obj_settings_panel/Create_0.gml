@@ -1,4 +1,5 @@
 image_speed = 0
+aj_cx = camera_get_view_x(view_get_camera(0)); aj_cy = camera_get_view_y(view_get_camera(0))   // la cámara con la que se crean los botones (aj_seguir_camara)
 abierto_t = current_time   // (aj_recien, scr_web)
 c_letters = tex_col("SettingsMenuColor", make_colour_rgb(89, 15, 16))
 idioma = global.idioma

@@ -1,4 +1,5 @@
 // Animación de muerte de los que reaparecen (como obj_deadmario, sin reiniciar el nivel)
+if (instance_exists(obj_settings_panel)) exit   // (nada por encima de Ajustes)
 for (var i = 0; i < array_length(muertes); i++) 
 {
 	jug_j = muertes[i].j   // (con el personaje y la ropa de quien ha muerto)

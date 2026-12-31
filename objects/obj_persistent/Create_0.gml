@@ -171,7 +171,7 @@ prueba = (os_type == os_windows && !IS_WEB) ? environment_get_variable("SMMWE_PR
 global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
-global.ver = "V6.0.0"   // versión de la web (la del último release)
+global.ver = "V6.0.1"   // versión de la web (la del último release)
 global.descver = "Build ver. 3.6.0 V2 Web " + global.ver + " - 31122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}

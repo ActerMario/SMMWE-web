@@ -59,9 +59,10 @@ function pj_principal()
 }
 
 function luigi_nsmbu_sync() {
-	var _l = luigi_nsmbu_lista(), _n = array_length(_l)
+	var _l, _n
 	if (!variable_global_exists("lui_puesto"))
 	{
+		_l = luigi_nsmbu_lista(); _n = array_length(_l)
 		global.lui_puesto = 0      // personaje * 10 + estilo ; 0 = Mario
 		global.lui_copias = []
 		// Los originales se guardan al arrancar, antes de que nadie cambie nada
@@ -76,6 +77,7 @@ function luigi_nsmbu_sync() {
 	if (_pj >= 1 && _pj <= 3 && global.apariencia == 3) _q = _pj * 10 + global.estilo_3dw
 	if (_pj <= 1 && _pj >= 0 && pj_sin_gorra()) _q = (4 + _pj) * 10 + global.estilo_3dw
 	if (_q == global.lui_puesto) exit
+	_l = luigi_nsmbu_lista(); _n = array_length(_l)
 	// Con otro personaje, él manda: el Mario de 3D World y el de Newer se quitan antes (y al volver a Mario se vuelven a poner)
 	if (_q != 0)
 	{

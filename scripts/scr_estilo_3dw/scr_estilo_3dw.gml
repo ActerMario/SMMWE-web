@@ -8,6 +8,14 @@
 // obj_persistent y al elegir estilo en el editor). Newer (scr_newer) se quita antes y se pone después,
 // para que las copias de los originales sean siempre las de NSMBU
 function estilo_3dw_sync() {
+	// Al cambiar de estilo se sueltan los dibujos del anterior: si no, se iban sumando y, tras un nivel de Wii, iba todo lento
+	static _antes = -1
+	if (!IS_WEB)
+	{
+		var _e = global.apariencia * 10 + (variable_global_exists("estilo_3dw") ? global.estilo_3dw : 0)
+		if (_antes != -1 && _antes != _e) dibujos_suelta()
+		_antes = _e
+	}
 	newer_sync(false)
 	estilo_3dw_poner()
 	newer_sync(true)
@@ -58,10 +66,23 @@ function estilo_3dw_poner() {
 	global.e3dw_activo = _quiero
 }
 
+// Suelta las láminas de dibujos cargadas en la gráfica; las que hagan falta vuelven solas al dibujarlas
+function dibujos_suelta() {
+	if (IS_WEB) exit
+	var _g = texturegroup_get_names()
+	for (var i = 0; i < array_length(_g); i++)
+	{
+		if (string_copy(_g[i], 1, 2) == "__") continue   // (las del motor)
+		var _t = texturegroup_get_textures(_g[i])
+		for (var j = 0; j < array_length(_t); j++) texture_flush(_t[j])
+	}
+}
+
 // Mario de 3D World (aparte: con otro personaje manda él; ver luigi_nsmbu_sync)
 function estilo_3dw_mario_sync(_estilo) {
 	if (!variable_global_exists("e3dw_mario")) { global.e3dw_mario = false; global.e3dw_mcopias = [] }
 	var _quiero = _estilo && !(pj_principal() >= 1 && global.apariencia == 3)
+	if (_quiero == global.e3dw_mario && array_length(global.e3dw_mcopias) > 0) exit
 	var _l = estilo_3dw_mario_lista()
 	var _n = array_length(_l)
 	// Los originales se guardan la primera vez (al arrancar, antes de que Luigi cambie nada)

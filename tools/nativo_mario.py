@@ -114,3 +114,6 @@ def toca_nat():
     print("toca", k); assert k > 600
 toca_nat()
 print("cambiados", n)
+sys.path.insert(0, AQ)
+import grupos_dibujos
+grupos_dibujos.pon(R)
