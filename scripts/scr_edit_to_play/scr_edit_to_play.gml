@@ -2058,7 +2058,11 @@ function scr_edit_to_play() {
 	    with (obj_pswitch_res)
 	    {
 	        visible = false
-	        with (instance_create(x, y, obj_pswitch)){
+	        if (elem mod 10 == 3)
+	        {
+	            with (instance_create(x, y, obj_onoffblock)) { verde = (other.elem >= 10) ? 3 : 2; sprite_index = bloque_p_sprite() }
+	        }
+	        else with (instance_create(x, y, obj_pswitch)){
 	            inup = other.inup
 				wings = other.wings
 				elem = other.elem

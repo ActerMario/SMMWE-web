@@ -30,6 +30,15 @@ with (all)
         // En 3D World con relieve el suelo se dibuja desplazado: su sombra salía donde no está (rayas oscuras raras).
         // Y jugando, las decoraciones son obj_modelbgo sin ser suelo: tampoco
         if (_rel) continue
+        // El suelo de la salida y el de la meta son un solo objeto: casilla a casilla, que los bordes de las nubes no son rectos
+        if (object_index == obj_ground2 || object_index == obj_ground3)
+        {
+            var _gz = suelo_piezas()
+            for (var _gv = 0; _gv < size_y; _gv++)
+                for (var _gh = 0; _gh < size_x; _gh++)
+                    draw_sprite_ext(sprite_index, _gz[_gv * size_x + _gh], x + _gh * 16 + 3, y + _gv * 16 + 3, 1, 1, 0, c_black, 0.4 * image_alpha)
+            continue
+        }
         if (object_index == obj_modelbgo_dec && !relieve_3dw_es_suelo()) continue
     }
     if (_tipo == 2)   // (solo estos: el suelo y casi todo lo demás se salta las preguntas)
@@ -48,7 +57,8 @@ with (all)
     if (_vale && object_index == obj_marioU && visible && image_alpha > 0)
     {
         _vale = false
-        if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
+        if (tubot_dentro()) tubot_mario_dibuja(true)
+        else if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
             {
                 if (!a3_dibuja(sprite_index, image_index, suave(x) + 3, suave_y(y) + 4, 1, 1, 0, c_black, 0.4 * image_alpha, jug_num()))
                     draw_sprite_ext(sprite_index, image_index, suave(x) + 3, suave_y(y) + 4, 1, 1, 0, c_black, 0.4 * image_alpha)
@@ -130,7 +140,10 @@ with (all)
         // Thwomp de aire: su silueta también hace un poco de sombra
         if ((object_index == obj_thwomp && aire == 1) || (_ed && progresivo_aire()))
             thwomp_aire_silueta(_px + 3, _py + 3, _sx, _sy, c_black, 0.2)
-        if (!a3_dibuja(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha, jug_num()))
+        // Rampa suave en el editor: se ve su pieza, no la normal (Draw de obj_ground)
+        var _svs = (_ed && object_index == obj_ground && suave_i >= 0) ? suave_spr(sprite_index) : -1
+        if (_svs >= 0) draw_sprite_ext(_svs, suave_i, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha)
+        else if (!a3_dibuja(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha, jug_num()))
             draw_sprite_ext(sprite_index, image_index, _px + 3, _py + 3, _sx, _sy, _ang, c_black, 0.4 * image_alpha)
     }
 }

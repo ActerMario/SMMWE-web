@@ -1,0 +1,11 @@
+pz = []
+ruta = "DDD"
+ini = [x, y]
+fin = [x, y]
+f_ini = 1
+f_fin = 3
+van = []
+tx = [x]
+ty = [y]
+ta = [0]
+largo_t = 0

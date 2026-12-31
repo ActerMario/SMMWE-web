@@ -7,6 +7,8 @@ req = -1
 espera_envio = 0
 codigo = ""
 error_txt = ""
+com_lock = -1         // comentarios: 0 se ven siempre, 1 solo tras superar el nivel (se pregunta antes de publicar)
+opc = -1
 hover = false
 anim = 0
 archivo = global.levelguardabot
@@ -39,5 +41,6 @@ publicar = function() {
         error_txt = online_error_text("nivel_invalido")
         exit
     }
+    _datos.comments_lock = max(0, com_lock)
     req = online_request("POST", "/api/levels", _datos)
 }

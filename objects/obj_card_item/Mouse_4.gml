@@ -1,6 +1,10 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (instance_exists(obj_levelmanager) && instance_exists(obj_erase) && obj_erase.active == 0 && disabled == 0)
 {
+    global.carta_saca = id   // por si se arrastra hasta el nivel (obj_cursor, Step_1)
+    global.carta_saca_x = mouse_x - camera_get_view_x(view_get_camera(0))
+    global.carta_saca_y = mouse_y - camera_get_view_y(view_get_camera(0))
+    global.carta_va = false
     if (obj_levelmanager.editor == 1 && (obj_editormanager.expand_open == 0 || obj_levelmanager.editor_sonidos == 1) && obj_draw == obj_soplete_invert_global && instance_number(obj_pink_coin) == 5)
     {
         snd3dw_stop(snd_wrong)

@@ -34,3 +34,28 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 205), (camera_get
     mask_index = spr_circle_mask7_4
     value = 3
 }
+// Los de 3D World (ideas de CapitainTOD)
+if (arbol_3dw())
+{
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 157), (camera_get_view_y(view_get_camera(0)) + 150), obj_card_circle))
+    {
+        obj = obj_warpbox_res
+        image_index = 261
+        mask_index = spr_circle_mask7_5
+        value = 4
+    }
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 129), (camera_get_view_y(view_get_camera(0)) + 111), obj_card_circle))
+    {
+        obj = obj_pyonchu_res
+        image_index = 262
+        mask_index = spr_circle_mask7_6
+        value = 5
+    }
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 144), (camera_get_view_y(view_get_camera(0)) + 74), obj_card_circle))
+    {
+        obj = obj_tubot_res
+        image_index = 265
+        mask_index = spr_circle_mask7_7
+        value = 6
+    }
+}

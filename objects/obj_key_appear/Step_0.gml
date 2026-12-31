@@ -1,6 +1,6 @@
 if (vspeed == 0 && ready == 0)
 {
-    if (global.keys < instance_number(obj_door_lock))
+    if (global.keys < instance_number(obj_door_lock) + base_llaves_faltan())
     {
         alarm[0] = 60
         ready = 1

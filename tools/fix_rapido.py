@@ -58,3 +58,7 @@ pon('yyfplus',2,D+'A+B;');pon('yyfminus',2,D+'A-B;');pon('yyftime',2,D+'A*B;')
 pon('yyGetReal',1,'if(typeof A==="number")return A;');pon('yyGetInt32',1,'if(typeof A==="number")return ~~A;');pon('yyGetBool',1,'if(typeof A==="boolean")return A;')
 open(p,'w',encoding='utf-8',errors='surrogateescape',newline='').write(s)
 print('rapido: parcheado'+(' SIN: '+', '.join(mal) if mal else ''))
+
+import os,subprocess
+sys.stdout.flush()
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"fix_choques.py"),p])

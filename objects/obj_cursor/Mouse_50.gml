@@ -1,4 +1,8 @@
+if (global.carta_saca != noone && global.select_resource != obj_rails_res) exit   // se está llevando una carta de la barra
 if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
+if (cubeta_clic(false)) exit   // rellenar (scr_artilugios)
+if (rampa_pulsa()) exit   // apretada sobre una rampa: su tipo (scr_auto_tile_slope)
+if (tubot_clic(false)) exit   // un tubo transparente
 if (serp_clic(false)) exit   // tirador del camino de un bloque serpiente
 // Raíles: se pintan arrastrando (scr_rieles)
 if (global.select_resource == obj_rails_res)
@@ -24,7 +28,7 @@ if (room == rm_editor
 		&& global.select_resource != obj_resource_empty 
 		&& (((!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_resource, 1, 1))) 
 		&& (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_resource)))) 
-		|| collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_sounds, 1, 1)) 
+		|| (collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_sounds, 1, 1) && !casilla_ocupada())) 
 		&& obj_creation_preview.place == 0 && (obj_cursor.dont_move == 0 
 		|| obj_cursor.dont_move == 2) && (!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_arrow_lock, 0, 1))) 
 		&& (global.select_resource == obj_ground 

@@ -1,7 +1,7 @@
 // Sprites con versión de Newer (snw_<nombre>). La escribe tools/newer/importar.py lista
 function newer_lista() {
 	return [
-		"spr_NSMBU_block", "spr_NSMBU_block_dark", "spr_NSMBU_block_gold", "spr_NSMBU_block_night",
+		"spr_NSMBU_balancin", "spr_NSMBU_pboton", "spr_NSMBU_block", "spr_NSMBU_block_dark", "spr_NSMBU_block_gold", "spr_NSMBU_block_night",
 		"spr_NSMBU_block_rock", "spr_NSMBU_boo_overworld", "spr_NSMBU_boo_overworld_res", "spr_NSMBU_buzzybeetle",
 		"spr_NSMBU_buzzybeetle_b", "spr_NSMBU_buzzybeetle_b_wings", "spr_NSMBU_buzzybeetle_res", "spr_NSMBU_buzzybeetle_wings",
 		"spr_NSMBU_cheepcheep", "spr_NSMBU_cheepcheep2", "spr_NSMBU_coin", "spr_NSMBU_goomba",

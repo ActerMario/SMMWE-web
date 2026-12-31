@@ -592,7 +592,7 @@ function riel_es_interfaz(_o) {
 	var _n = object_get_name(_o)
 	var _p = ["menu", "panel", "button", "btn", "expand", "editor", "creator", "cursor", "erase", "robot", "grid", "arrow_lock", "logo", "preview", "window", "alert", "noti", "pausa", "settings"]
 	for (var _k = 0; _k < array_length(_p); _k++) if (string_pos(_p[_k], _n) > 0) return true
-	return (_o == obj_dog)
+	return (_o == obj_dog || _o == obj_cubeta)
 }
 
 function riel_excluido(_o) {
@@ -898,6 +898,7 @@ function riel_mover() {
 // Sprite del bloque on/off: _verde 0 = rojo (ON) / azul (OFF), 1 = verde (ON) / rosa (OFF);
 // _estado = su interruptor (0 ON, 1 OFF)
 function onoff_sprite(_verde, _estado) {
+	if (_verde >= 2) return bloque_p_sprite()
 	var _k = (_verde ? 2 : 0) + (_estado ? 1 : 0)
 	switch (global.apariencia)
 	{

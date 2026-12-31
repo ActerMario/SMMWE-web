@@ -2,6 +2,7 @@
 /// el texto animado y después la franja amarilla con los datos del nivel, los votos y los botones
 // Desde el Guardabot (no Niveles Mundiales) se hace lo mismo que en las demás metas
 if (global.aniv_activo) aniv_superado()
+else if (global.hist_activo) hist_superado()
 else if (global.nm_play == 0 && global.level_g == 1)
 {
     nivel_marcar_completado(global.levelguardabot)
@@ -23,6 +24,12 @@ if (global.nm_play != 0 && online_logged_in() && string(global.level_id) != "")
 }
 else
     req_clear = -1
+// Contrarreloj Ninji: el tiempo con el recorrido (obj_persistent recoge la respuesta)
+if (global.nj_activo && online_logged_in())
+{
+    global.nj_res = { ms: round(global.ms + global.ms_check), record: false, pos: 0 }
+    global.nj_req = online_request("POST", "/api/ninji/" + string(global.nj_semana), { ms: round(global.ms + global.ms_check), ghost: nj_texto(global.nj_rec) })
+}
 primero = false       // "1st Clear!" si eres el primero en superarlo
 t = 0
 fase = 0              // 0 mosaico, 1 texto, 2 la franja se forma, 3 pantalla final
@@ -35,7 +42,7 @@ milis = round(global.ms + global.ms_check)   // como el original
 // Datos del nivel: el de Niveles Mundiales o el del Guardabot
 if (global.aniv_activo)
     nombre = global.aniv_nombres[clamp(global.aniv_nivel - 1, 0, 5)]
-else if (global.nm_play != 0)
+else if (global.nm_play != 0 || global.hist_activo)
     nombre = global.level_name
 else
     nombre = string_copy(global.levelguardabot, 1, max(0, string_length(global.levelguardabot) - 4))

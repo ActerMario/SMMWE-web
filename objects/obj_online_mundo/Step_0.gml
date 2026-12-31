@@ -48,14 +48,16 @@ if (!is_undefined(fundido_pend))
     }
     exit
 }
+lis_paso()
+det_x = 63
 // La ficha del nivel abierta desde tu ficha de creador va un poco más arriba (para caber en el marco)
 det_y = (pantalla == "detalle" && (volver_a == "perfil" || volver_a == "amigos")) ? 41 : 49
 // Notificaciones de amigos: se miran cada 30 s mientras hay sesión
 if (online_logged_in() && current_time > notifs_t && req_notifs == -1) pedir_notifs()
 // El Desafío de Mario Sin Fin (obj_sinfin) tiene su propia pantalla
-if (pantalla == "sinfin")
+if (pantalla == "sinfin" || pantalla == "supermundo")
     exit
-var _bloqueo = (instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel))
+var _bloqueo = (instance_exists(obj_edit_menu) || (instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios)) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control) || instance_exists(obj_settings_panel) || instance_exists(obj_comentarios))
 if (_bloqueo || bloqueado_antes)
 {
     bloqueado_antes = _bloqueo
@@ -71,7 +73,7 @@ if (_vb != vb_antes)   // si cambia el alto de la ventana, las listas no se qued
 {
     vb_antes = _vb
     form_scroll = clamp(form_scroll, 0, max(0, form_scroll_max - 2 * _vb))
-    if (pantalla == "lista") scroll = clamp(scroll, 0, max(0, array_length(niveles) * card_paso - 160 - 2 * _vb))
+    if (pantalla == "lista") scroll = clamp(scroll, 0, lis_max(array_length(niveles), 160 + 2 * _vb))
     clasif_scroll = clamp(clasif_scroll, 0, max(0, array_length(clasif) * 30 - 150 - 2 * _vb))
 }
 
@@ -80,7 +82,7 @@ if (_vb != vb_antes)   // si cambia el alto de la ventana, las listas no se qued
 if (foco != foco_antes)
 {
     foco_antes = foco
-    if (foco != "" && obj_persistent.modo_android == 1)
+    if (foco != "" && teclado_movil())
     {
         peticion_foco = foco
         peticion_texto = get_string_async(titulo_campo(foco), keyboard_string)
@@ -138,6 +140,8 @@ if (pantalla == "hub")
         else if dentro(mx, my, 336 + global.vdx, 42 - hub_sep(), 48, 27) _hh = "id"
         else if dentro(mx, my, -global.vdx, 42 - hub_sep(), 48, 27) _hh = "amigos"
         else if dentro(mx, my, 340 + global.vdx, 100, 44, 76) _hh = "maker"
+        else if dentro(mx, my, 8 - global.vdx, 157 + floor(global.vdy), 48, 48) _hh = "super"
+        else if dentro(mx, my, 112, 187 + floor(global.vdy), 160, 22) _hh = "ninji"
     }
     if (_hh != hub_hover && _hh != "")
     {
@@ -192,6 +196,21 @@ if (pantalla == "hub")
         fundido(function() { pantalla = "clasif"; clasif_tab = 0; pedir_clasif() })
         exit
     }
+    if (_hh == "ninji")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        fundido(function() { pantalla = "supermundo"; instance_create_depth(0, 0, depth - 1, obj_nj_menu) })   // a negro, como los demás
+        exit
+    }
+    if (_hh == "super")
+    {
+        snd3dw_play(snd_aceptar, 0, false)
+        global.sm_abrir = "lista"
+        pantalla = "supermundo"
+        with (instance_create_depth(0, 0, depth - 1, obj_supermundo)) visto = false
+        sm_paso(true)   // con la animación de SMM2
+        exit
+    }
     // Multijugador (1.2.0; en 3.5.1 aquí estaba Juego Local, sin usar)
     if (_hh == "multi") { snd3dw_play(snd_aceptar, 0, false); fundido(function() { pantalla = "multi"; mj_hover = "" }); exit }
     if (_hh == "sinfin")
@@ -242,6 +261,25 @@ if (pantalla == "perfil")
         else fundido(function() { pantalla = "hub"; pestana = 0 })
         exit
     }
+    if (perfil_tab == 0 && is_struct(perfil) && !variable_struct_exists(perfil, "error"))
+    {
+        perfil_t = clamp(perfil_t + (perfil_mas ? 1 : -1), 0, 8)
+        var _q = pf_caja()
+        if (clic && dentro(mx, my, _q[0] - _q[2] / 2, _q[1] - _q[3] / 2, _q[2], _q[3]))
+        {
+            perfil_mas = !perfil_mas
+            snd3dw_play(snd_select_guardabot, 0, false)
+            exit
+        }
+        // Jugar su supermundo
+        if (clic && perfil_t == 0 && dentro(mx, my, 268, 146, 83, 22) && variable_struct_exists(perfil, "world") && is_struct(perfil.world))
+        {
+            snd3dw_play(snd_aceptar, 0, false)
+            global.sm_abrir = "juega:" + perfil.world.code
+            fundido(function() { pantalla = "supermundo"; instance_create_depth(0, 0, depth - 1, obj_supermundo) })
+            exit
+        }
+    }
     if (perfil_tab > 0)
     {
         var _max = max(0, array_length(niveles) * card_paso - 160)
@@ -254,7 +292,7 @@ if (pantalla == "perfil")
         }
         perfil_arr_y = my
         if (clic) { perfil_arr_y0 = my; perfil_arrastrado = false }
-        if (rueda != 0) perfil_scroll = clamp(perfil_scroll + rueda * 27, 0, _max)
+        perfil_scroll = lista_rueda("perfil", perfil_scroll, rueda * 40, _max)
         // Al llegar abajo se pide la página siguiente
         if (!cargando && pagina < paginas - 1 && perfil_scroll >= _max - 10 && array_length(niveles) > 0)
         {
@@ -495,9 +533,10 @@ if (pantalla == "mj_niveles")
         exit
     }
     var _lista = mj_lista()
-    var _max = max(0, array_length(_lista) * card_paso - 132 - 2 * _vb)
+    var _max = lis_max(array_length(_lista), 132 + 2 * _vb)
     var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
-    if (_rueda != 0) mj_scroll = clamp(mj_scroll + _rueda * 30, 0, _max)
+    if (_rueda != 0) lis_meta = -1
+    if (lis_meta < 0) mj_scroll = lista_rueda("mj", mj_scroll, _rueda * 45, _max)
     // Barra de desplazamiento: se arrastra la barrita o se pulsa en el carril
     if (_max > 0 && clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb)) arrastrando_barra = true
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
@@ -512,14 +551,24 @@ if (pantalla == "mj_niveles")
             snd3dw_play(snd_select_guardabot, 0, false)
             mj_tab = t
             mj_scroll = 0
+            lis_cierra()
             if (t == 0) mj_pedir_mundo() else mj_leer_locales()
             exit
         }
+    if (flecha_toca(186 + _vb, mx, my)) exit
     if (my > 50 - _vb && my < 188 + _vb)
         for (var i = 0; i < array_length(_lista); i++)
-            if dentro(mx, my, card_x, 56 - _vb + i * card_paso - mj_scroll, 252, 51)
+        {
+            var _yy = 56 - _vb + lis_y(i) - mj_scroll
+            if dentro(mx, my, card_x, _yy, 252, 51 + FICHA_MAS * lis_k(i))
             {
                 if (req_datos != -1) exit
+                // Los mundiales se abren primero en la propia lista; se empieza con el botón Jugar de su ficha
+                if (mj_tab == 0)
+                {
+                    if (i != ab_i || my < _yy + 53) { lis_toca(i, mj_scroll, 132 + 2 * _vb); exit }
+                    if (ab_t < 10 || !dentro(mx, my, card_x + 167, _yy + 139, 81, 22)) exit
+                }
                 if (mj_red_niv)
                 {
                     // El anfitrión elige: el servidor avisa a todos y cada uno lo descarga
@@ -559,6 +608,7 @@ if (pantalla == "mj_niveles")
                 }
                 exit
             }
+        }
     exit
 }
 
@@ -822,7 +872,7 @@ if (pantalla == "clasif")
     }
     var _max = max(0, array_length(clasif) * 30 - 150 - 2 * _vb)
     var _rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
-    if (_rueda != 0) clasif_scroll = clamp(clasif_scroll + _rueda * 30, 0, _max)
+    clasif_scroll = lista_rueda("clasif", clasif_scroll, _rueda * 45, _max)
     if (clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb)) arrastrando_barra = true
     if (!mouse_check_button(mb_left)) arrastrando_barra = false
     if (arrastrando_barra) { clasif_scroll = clamp((my - 58 + _vb - 8) / (134 + 2 * _vb), 0, 1) * _max; exit }
@@ -891,10 +941,13 @@ if (keyboard_check_pressed(vk_escape))
     exit
 }
 var rueda = (mouse_wheel_down() - mouse_wheel_up() + tv_rueda)
-if (pantalla == "busqueda" && rueda != 0)
-    form_scroll = clamp(form_scroll + rueda * 20, 0, max(0, form_scroll_max - 2 * _vb))
-if (pantalla == "lista" && rueda != 0)
-    scroll = clamp(scroll + rueda * 27, 0, max(0, array_length(niveles) * card_paso - 160 - 2 * _vb))
+if (pantalla == "busqueda")
+    form_scroll = lista_rueda("form", form_scroll, rueda * 34, max(0, form_scroll_max - 2 * _vb))
+if (pantalla == "lista")
+{
+    if (rueda != 0) lis_meta = -1
+    if (lis_meta < 0) scroll = lista_rueda("lista", scroll, rueda * 45, lis_max(array_length(niveles), 160 + 2 * _vb))
+}
 // Barra de desplazamiento: se puede arrastrar la barrita (o pulsar en el carril para saltar)
 if ((pantalla == "lista" || pantalla == "busqueda") && clic && dentro(mx, my, 370 + floor(global.vdx), 56 - _vb, 12, 154 + 2 * _vb))
     arrastrando_barra = true
@@ -904,7 +957,7 @@ if (arrastrando_barra)
 {
     var _f = clamp((my - 58 + _vb - 8) / (134 + 2 * _vb), 0, 1)
     if (pantalla == "lista")
-        scroll = _f * max(0, array_length(niveles) * card_paso - 160 - 2 * _vb)
+    { scroll = _f * lis_max(array_length(niveles), 160 + 2 * _vb); lis_meta = -1 }
     else if (pantalla == "busqueda")
         form_scroll = _f * max(0, form_scroll_max - 2 * _vb)
     exit
@@ -977,8 +1030,10 @@ if dentro(mx, my, -global.vdx, 136, 29, 34)
 }
 
 // --- Lista: abrir un nivel ---
+ficha_linea = false
 if (pantalla == "lista")
 {
+    if (flecha_toca(212 + _vb, mx, my)) exit
     // Sin resultados: botón Reintentar (se activa tras la cuenta atrás de 3 s, como en el original)
     if (!cargando && array_length(niveles) == 0 && current_time >= reintentar_t && dentro(mx, my, 136, 126, 112, 22))
     {
@@ -988,18 +1043,27 @@ if (pantalla == "lista")
     }
     for (var i = 0; i < array_length(niveles); i++)
     {
-        var yy = card_y0 - _vb + i * card_paso - scroll
-        if (yy + 51 > 48 - _vb && dentro(mx, my, card_x, yy, 252, 51) && my > 48 - _vb)
+        var yy = card_y0 - _vb + lis_y(i) - scroll
+        if (dentro(mx, my, card_x, yy, 252, 51 + FICHA_MAS * lis_k(i)) && my > 48 - _vb)
         {
-            if tarjeta_foto(card_x, yy, mx, my) { abrir_perfil_de(niveles[i].author); exit }
-            snd3dw_play(snd_aceptar, 0, false)
+            if (i == ab_i && ab_t >= 10 && (my >= yy + 53 || dentro(mx, my, card_x + 216, yy + 17, 22, 22)))
+            {
+                // Un botón de la ficha abierta: lo mira la parte de abajo
+                sel = niveles[i]
+                volver_a = "lista"
+                det_x = card_x
+                det_y = yy
+                ficha_linea = true
+                break
+            }
+            if (i != ab_i && tarjeta_foto(card_x, yy, mx, my)) { abrir_perfil_de(niveles[i].author); exit }
             sel = niveles[i]
             volver_a = "lista"
-            pantalla = "detalle"
+            lis_toca(i, scroll, 160 + 2 * _vb)
             exit
         }
     }
-    exit
+    if (!ficha_linea) exit
 }
 
 // --- Búsqueda: campos, selectores y etiquetas (todo se desplaza con form_scroll) ---
@@ -1043,9 +1107,16 @@ if (pantalla == "busqueda")
 }
 
 // --- Ficha del nivel ---
-if (pantalla == "detalle" && is_struct(sel))
+if ((pantalla == "detalle" || ficha_linea) && is_struct(sel))
 {
     var dx = det_x, dy = det_y
+    // Comentarios del nivel
+    if dentro(mx, my, dx + 27, dy + 139, 21, 21)
+    {
+        snd3dw_play(snd_abrir_menu, 0, false)
+        com_abre(sel)
+        exit
+    }
     // Foto del creador: abre su ficha (si ya estabas en ella, vuelves)
     if dentro(mx, my, dx + 216, dy + 17, 22, 22)
     {

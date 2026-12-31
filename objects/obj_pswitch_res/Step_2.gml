@@ -23,6 +23,15 @@ else
     inup = 0
 if (obj_levelmanager.editor == 1 && elem != 0)
 {
-    sprite_index = boton_sprite()
-    image_index = boton_fotograma(elem, false)
+    if (elem mod 10 == 3)
+    {
+        sprite_index = bloque_p_sprite()
+        image_index = (elem >= 10) ? 1 : 0
+        inup = 0
+    }
+    else
+    {
+        sprite_index = boton_sprite()
+        image_index = boton_fotograma(elem, false)
+    }
 }

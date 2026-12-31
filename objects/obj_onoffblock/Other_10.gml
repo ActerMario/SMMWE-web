@@ -1,3 +1,11 @@
+if (verde >= 2)   // bloque P (scr_artilugios)
+{
+    if (enable != 0) exit
+    enable = (verde == 2) ? 2 : 1
+    alarm[4] = (verde == 2) ? -1 : 12
+    bloque_p_golpe()
+    exit
+}
 switch global.apariencia
 {
     case 0:
@@ -21,7 +29,7 @@ if (enable == 0)
         global.onoffblock2 = (global.onoffblock2 == 0) ? 1 : 0
     else
         global.onoffblock = (global.onoffblock == 0) ? 1 : 0
-    with (obj_onoffblock)
+    with (obj_onoffblock) if (verde < 2)
     {
         sprite_index = onoff_sprite(verde, verde ? global.onoffblock2 : global.onoffblock)
         enable = 1

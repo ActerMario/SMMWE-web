@@ -6,6 +6,7 @@
 import re, sys
 
 js = sys.argv[1]
+def sonando_m(t): return re.search(r'prototype\.play=function\(\)\{if\(g_WebAudioContext===null\)return;(?:this\.__pide=0;)?this\.(\w+)=true;', t).group(1)
 s = open(js, encoding='utf8').read()
 if '__sndCache' in s:
     print('audio streaming: ya parcheado')
@@ -67,4 +68,18 @@ else:
           'fetch(u).then(function(r){return r.ok?r.arrayBuffer():null;}).then(function(b){if(b)window.__sndRaw[u]=b;}).catch(function(){}).then(sig);};'
           'for(var k=0;k<4;k++)sig();},1000);})();\n') % (__import__('json').dumps(cortos, separators=(',', ':')), fn)
     print('audio: descarga previa de %d efectos' % len(cortos))
+# Si la descarga de una canción falla (un corte de un momento), el motor no la volvía a pedir y se quedaba muda
+if '__sndOtra' in s:
+    print('audio: reintentos ya puestos')
+else:
+    m5 = re.search(r'(const (\w+)=new XMLHttpRequest\(\);\2\.open\("GET",\w+,true\);\2\.responseType="arraybuffer";\2\.onload=\(\)=>\{const \w+=\2\.response;if\(\2\.status<200\|\|\2\.status>=300\)\{)(.*?)\2\.send\(\);', s, re.S)
+    if not m5 or '__tk' not in m5.group(3) or m5.group(3).count('this.start(') != 1:
+        print('audio: NO se pudieron poner los reintentos'); sys.exit(1)
+    x = m5.group(2)
+    cu, k = re.subn(r'(this\.start\(\w+\);\})\);', r'\1).catch(__sndOtra);', m5.group(3), count=1)
+    if k != 1: print('audio: NO se pudieron poner los reintentos (2)'); sys.exit(1)
+    s = (s[:m5.start()] + 'const __sndOtra=()=>{if(this.__tk!==__tk||this.%s!==true)return false;this.__re=(this.__re||0)+1;if(this.__re>8){this.__re=0;return false;}'
+         'setTimeout(()=>{if(this.__tk===__tk&&this.%s===true)this.play();},250*this.__re);return true;};' % (sonando_m(s), sonando_m(s))
+         + m5.group(1) + 'if(__sndOtra())return;' + cu + x + '.onerror=__sndOtra;' + x + '.send();' + s[m5.end():])
+    print('audio: reintentos puestos')
 open(js, 'w', encoding='utf8').write(s)

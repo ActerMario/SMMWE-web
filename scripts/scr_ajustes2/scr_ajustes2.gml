@@ -18,6 +18,8 @@ function aj_api_cargar() {
 	global.camara_invertida = ini_read_real("juego", "camara", 0)
 	global.camara_offset = clamp(ini_read_real("juego", "offset", 0), 0, 1)
 	global.sombras = (ini_read_real("juego", "sombras", 1) == 0) ? 0 : 1
+	global.rendimiento = (ini_read_real("juego", "rendimiento", 0) == 1) ? 1 : 0   // Modo rendimiento (obj_aj_rendimiento)
+	global.perro_deshace = (ini_read_real("juego", "perro", 0) == 1) ? 1 : 0   // Perrazo deshace en vez de alejar la vista (obj_aj_perro)
 	global.autoguardado = clamp(floor(ini_read_real("juego", "autoguardado", 0)), 0, 7)
 	ini_close()
 	if (!variable_global_exists("unlock_fps")) global.unlock_fps = 0
@@ -30,6 +32,8 @@ function aj_juego_guardar() {
 	ini_write_real("juego", "camara", global.camara_invertida)
 	ini_write_real("juego", "offset", global.camara_offset)
 	ini_write_real("juego", "sombras", global.sombras)
+	ini_write_real("juego", "rendimiento", global.rendimiento)
+	ini_write_real("juego", "perro", global.perro_deshace)
 	ini_write_real("juego", "autoguardado", global.autoguardado)
 	ini_close()
 }
@@ -82,11 +86,14 @@ function aj_pagina1_destruir() {
 	instance_destroy(obj_button_settings_estrella)
 	instance_destroy(obj_button_settings_controls)
 	instance_destroy(obj_button_settings_sm4j)
+	instance_destroy(obj_button_tactil)
 	instance_destroy(obj_window_select)
 	instance_destroy(obj_st_slider)
 	instance_destroy(obj_aj_musica)
 }
 
+// PC: la opción de Pantalla está en la página de la flechita y lo demás de su columna se junta un poco
+function aj_pc() { return (!IS_WEB && os_type == os_windows && obj_persistent.modo_android == 0) }
 function aj_pagina2_crear() {
 	global.keymod = 2
 	with (aj_crear(aj_vx() + 8, aj_vy() + 51, obj_aj_textura)) tipo = 0
@@ -94,12 +101,16 @@ function aj_pagina2_crear() {
 	aj_crear(aj_vx() + 8, aj_vy() + 101, obj_aj_api)
 	if (global.api_manual == 1)
 		aj_crear(aj_vx() + 86, aj_vy() + 101, obj_aj_api_set)
-	if (obj_persistent.modo_android == 0) aj_crear(aj_vx() + 231, aj_vy() + 51, obj_aj_fps)   // (en móvil no sale, como en la 3.6.0)
+	var _pc = aj_pc()
+	if (_pc) for (var i = 0; i < 5; i++) with (aj_crear(aj_vx() + 231 + 29 * i, aj_vy() + 44, obj_window_select)) { value = i; image_draw = i; active = (clamp(global.w_scale, 1, 4) == i + 1) ? 1 : 0 }
+	if (obj_persistent.modo_android == 0) aj_crear(aj_vx() + 231, aj_vy() + (_pc ? 80 : 51), obj_aj_fps)   // (en móvil no sale, como en la 3.6.0)
 	else if (!IS_WEB)   // APK: 16:9, 4:3, estirada y completa sin estirar
 		for (var i = 0; i < 4; i++) with (aj_crear(aj_vx() + 231 + 29 * i, aj_vy() + 51, obj_window_select)) { value = i; image_draw = i; active = (clamp(global.w_scale, 1, 4) == i + 1) ? 1 : 0 }
-	if (IS_WEB || global.hd_hay) aj_crear(aj_vx() + 231, aj_vy() + 100, obj_btn_settings_hd)   // gráficos en HD (en la web lo aplica tools/hd/hd.py leyendo global.hd; en PC y Android, hd_paso)
+	if (IS_WEB || global.hd_hay) aj_crear(aj_vx() + 231, aj_vy() + (_pc ? 122 : 100), obj_btn_settings_hd)   // gráficos en HD (en la web lo aplica tools/hd/hd.py leyendo global.hd; en PC y Android, hd_paso)
 	aj_crear(aj_vx() + 8, aj_vy() + 144, obj_aj_camara)
+	aj_crear(aj_vx() + 231, aj_vy() + (_pc ? 156 : 144), obj_aj_rendimiento)
 	aj_crear(aj_vx() + 12, aj_vy() + 176, obj_aj_offset)
+	aj_crear(aj_vx() + 130, aj_vy() + 189, obj_aj_perro)
 }
 
 function aj_pagina2_destruir() {
@@ -110,6 +121,8 @@ function aj_pagina2_destruir() {
 	instance_destroy(obj_window_select)
 	instance_destroy(obj_btn_settings_hd)
 	instance_destroy(obj_aj_camara)
+	instance_destroy(obj_aj_rendimiento)
+	instance_destroy(obj_aj_perro)
 	instance_destroy(obj_aj_offset)
 }
 
@@ -147,7 +160,7 @@ function aj_seguir_camara() {
 	// Si la pantalla es más ancha, los de la izquierda se van a la izquierda y los de la derecha a la derecha
 	// (aj_desp: lo que ya se ha movido cada uno)
 	var _ancho = floor(global.vdx)
-	var _objs = [obj_st_slider, obj_settings_custom, obj_button_settings_idioma, obj_button_settings_sombras, obj_btn_settings_hd, obj_selecting_player, obj_selecting_fps, obj_button_creditos, obj_vsync, obj_aj_sombras, obj_aj_autoguardado, obj_button_settings_close, obj_button_settings_close2, obj_button_settings_estrella, obj_button_settings_controls, obj_button_settings_sm4j, obj_window_select, obj_aj_textura, obj_aj_api, obj_aj_api_set, obj_aj_fps, obj_aj_musica, obj_aj_camara, obj_aj_offset, obj_configurar_controles_reset, obj_settings_controls]
+	var _objs = [obj_st_slider, obj_settings_custom, obj_button_settings_idioma, obj_button_settings_sombras, obj_btn_settings_hd, obj_aj_rendimiento, obj_aj_perro, obj_selecting_player, obj_selecting_fps, obj_button_creditos, obj_vsync, obj_aj_sombras, obj_aj_autoguardado, obj_button_settings_close, obj_button_settings_close2, obj_button_settings_estrella, obj_button_settings_controls, obj_button_settings_sm4j, obj_button_tactil, obj_window_select, obj_aj_textura, obj_aj_api, obj_aj_api_set, obj_aj_fps, obj_aj_musica, obj_aj_camara, obj_aj_offset, obj_configurar_controles_reset, obj_settings_controls]
 	for (var _i = 0; _i < array_length(_objs); _i++) {
 		with (_objs[_i])
 		{
@@ -167,7 +180,7 @@ function aj_seguir_camara() {
 // ---- Sombras y guardado automático (como en la 5.0.0) ----
 function aj_abajo_crear() {
 	aj_crear(aj_vx() + 133, aj_vy() + 191, obj_aj_sombras)
-	aj_crear(aj_vx() + 175, aj_vy() + 191, obj_aj_autoguardado)
+	aj_crear(aj_vx() + 178, aj_vy() + 191, obj_aj_autoguardado)
 }
 function autoguardar_segundos() {
 	var _s = [0, 30, 60, 120, 180, 300, 600, 1800]
@@ -285,4 +298,190 @@ if instance_exists(obj_guardabot)
     with (obj_guardabot)
         can_anim = 1
 }
+}
+
+// ================= MANDOS TÁCTILES A TU GUSTO (como en la 5.0.0) =================
+// global.tactil[estilo][botón] = [x, y, ancho, alto, opacidad, lado]; lado: -1 pegado a la izquierda, 1 a la derecha, 0 al centro
+#macro TACTIL_ARCHIVO "tactil.dat"
+// Dibujo, sitio de siempre, lado y teclas que toca (cuál, y su trozo dentro del dibujo)
+function tactil_piezas(_e) {
+	if (_e == 1) return [
+		[spr_keyup_sm4j, 32, 80, 32, 64, -1, [[0, 0, 0, 32, 64]]],
+		[spr_keydown_sm4j, 32, 178, 32, 64, -1, [[1, 0, 0, 32, 64]]],
+		[spr_keyleft_sm4j, -34, 144, 64, 32, -1, [[2, 0, 0, 64, 32]]],
+		[spr_keyright_sm4j, 66, 144, 64, 32, -1, [[3, 0, 0, 64, 32]]],
+		[spr_key_a_sm4j, 320, 158, 64, 64, 1, [[4, 0, 0, 64, 64]]],
+		[spr_key_al_sm4j, 320, 30, 64, 64, 1, [[5, 0, 0, 64, 64]]],
+		[spr_keyu_b_sm4j, 256, 158, 64, 64, 1, [[6, 0, 0, 64, 64]]],
+		[spr_key_br_sm4j, 320, 94, 64, 64, 1, [[8, 0, 0, 64, 64]]],
+		[spr_key_p_sm4j, 176, 184, 32, 32, 0, [[7, 0, 0, 32, 32]]]]
+	return [
+		[spr_pad_3ds, 14, 118, 72, 72, -1, [[0, 20, -16, 32, 48], [1, 20, 40, 32, 48], [2, -20, 20, 48, 32], [3, 45, 20, 48, 32]]],
+		[spr_nkey_a, 300, 158, 32, 32, 1, [[4, 0, 0, 32, 32]]],
+		[spr_nkey_z, 340, 182, 56, 20, 1, [[5, 0, -6, 32, 32]]],
+		[spr_nkey_b, 337, 51, 32, 32, 1, [[6, 0, -16, 36, 51], [8, -19, 67, 32, 32]]],
+		[spr_nkey_pause, 184, 193, 16, 16, 0, [[7, 0, 0, 16, 16]]]]
+}
+function tactil_nuevo(_e) {
+	var _p = tactil_piezas(_e), _r = []
+	for (var _i = 0; _i < array_length(_p); _i++) array_push(_r, [_p[_i][1], _p[_i][2], _p[_i][3], _p[_i][4], 0.2, _p[_i][5]])
+	return _r
+}
+function tactil_cargar() {
+	global.tactil = [tactil_nuevo(0), tactil_nuevo(1)]
+	if (!file_exists(working_directory + TACTIL_ARCHIVO)) exit
+	try
+	{
+		var _f = file_text_open_read(working_directory + TACTIL_ARCHIVO), _t = file_text_read_string(_f)
+		file_text_close(_f)
+		var _d = json_parse(_t)
+		for (var _e = 0; _e < 2; _e++)
+		{
+			var _l = _d[_e], _n = global.tactil[_e]
+			if (!is_array(_l) || array_length(_l) != array_length(_n)) continue
+			for (var _i = 0; _i < array_length(_n); _i++)
+			{
+				var _q = _l[_i], _z = _n[_i], _w = _z[2], _h = _z[3]
+				_z[@ 0] = clamp(real(_q[0]), -160, 480)
+				_z[@ 1] = clamp(real(_q[1]), -160, 320)
+				_z[@ 2] = clamp(real(_q[2]), _w * 0.3, _w * 3.1)
+				_z[@ 3] = clamp(real(_q[3]), _h * 0.3, _h * 3.1)
+				_z[@ 4] = clamp(real(_q[4]), 0.05, 1)
+				_z[@ 5] = clamp(round(real(_q[5])), -1, 1)
+			}
+		}
+	}
+	catch (_err) { global.tactil = [tactil_nuevo(0), tactil_nuevo(1)] }
+}
+function tactil_guardar() {
+	var _f = file_text_open_write(working_directory + TACTIL_ARCHIVO)
+	file_text_write_string(_f, json_stringify(global.tactil))
+	file_text_close(_f)
+}
+function tactil_estilo() { return (global.sm4j_style == 1) ? 1 : 0 }
+// Dónde se toca cada tecla (0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 saltar, 5 giro, 6 agarrar, 7 pausa, 8 BR), en los 384x216
+function tactil_tecla(_k) {
+	var _e = tactil_estilo(), _p = tactil_piezas(_e), _l = global.tactil[_e]
+	for (var _i = 0; _i < array_length(_p); _i++)
+	{
+		var _t = _p[_i][6], _q = _l[_i], _ex = _q[2] / _p[_i][3], _ey = _q[3] / _p[_i][4]
+		for (var _j = 0; _j < array_length(_t); _j++)
+		{
+			var _z = _t[_j]
+			if (_z[0] == _k) return [_q[0] + _q[5] * vk_dx() + _z[1] * _ex, _q[1] + vk_dy() + _z[2] * _ey, _z[3] * _ex, _z[4] * _ey];
+		}
+	}
+	return [0, 0, 1, 1]
+}
+function tactil_pulsada(_k) {
+	switch (_k)
+	{
+		case 0: return keyboard_check(global.arriba)
+		case 1: return keyboard_check(global.abajo)
+		case 2: return keyboard_check(global.izquierda)
+		case 3: return keyboard_check(global.derecha)
+		case 4: return keyboard_check(global.saltar)
+		case 5: return keyboard_check(global.saltar_spin)
+		case 6: return keyboard_check(global.lanzar_agarrar) || (global.sm4j_style == 1 && global.key_br == 1)
+		case 8: return global.key_br == 1
+	}
+	return false
+}
+// _que: 1 los de moverse, 2 los demás, 3 todos (en el editor)
+function tactil_dibuja(_que, _pausa) {
+	var _e = tactil_estilo(), _p = tactil_piezas(_e), _l = global.tactil[_e]
+	var _x = camera_get_view_x(view_get_camera(0)), _y = camera_get_view_y(view_get_camera(0)) + vk_dy()
+	for (var _i = 0; _i < array_length(_p); _i++)
+	{
+		var _t = _p[_i][6], _k = _t[0][0], _q = _l[_i], _on = false
+		if ((_que & ((_k < 4) ? 1 : 2)) == 0 || (_k == 7 && !_pausa)) continue
+		if (_que != 3) { _on = tactil_pulsada(_k); if (_k == 0 && _e == 0) _on = _on || tactil_pulsada(1) || tactil_pulsada(2) || tactil_pulsada(3) }
+		draw_sprite_ext(_p[_i][0], _on ? 1 : 0, _x + _q[0] + _q[5] * vk_dx(), _y + _q[1], _q[2] / _p[_i][3], _q[3] / _p[_i][4], 0, c_white, _q[4])
+	}
+}
+// Lo que se ve del dibujo (algunos tienen mucho hueco alrededor): izquierda, arriba, ancho y alto, en los 384x216
+function tactil_caja(_i) {
+	var _e = tactil_estilo(), _ps = tactil_piezas(_e), _z = _ps[_i], _s = _z[0], _q = global.tactil[_e][_i], _ex = _q[2] / _z[3], _ey = _q[3] / _z[4]
+	var _a = sprite_get_bbox_left(_s), _b = sprite_get_bbox_top(_s)
+	return [_q[0] + _q[5] * vk_dx() + _a * _ex, _q[1] + vk_dy() + _b * _ey, (sprite_get_bbox_right(_s) + 1 - _a) * _ex, (sprite_get_bbox_bottom(_s) + 1 - _b) * _ey]
+}
+// Pone un botón en ese sitio de la pantalla y decide de qué lado cuelga
+function tactil_pon(_i, _x, _y) {
+	var _q = global.tactil[tactil_estilo()][_i], _c = _x + _q[2] / 2
+	_q[@ 5] = (_c < 144) ? -1 : ((_c > 240) ? 1 : 0)
+	_q[@ 0] = _x - _q[5] * vk_dx()
+	_q[@ 1] = _y - vk_dy()
+}
+
+// ================= RITMO DE YOSHI =================
+// Al montar en Yoshi se le suma a la música su percusión, como en SMM2 (Super Mario World y New Super Mario Bros. U, de día)
+function yoshi_ritmo_de(_m) {
+	switch (_m)
+	{
+		case snd_music_ground: return snd_yo_ground
+		case snd_music_underground: return snd_yo_underground
+		case snd_music_castle: return snd_yo_castle
+		case snd_music_underwater: return snd_yo_underwater
+		case snd_music_ghost: return snd_yo_ghost
+		case snd_music_airship: return snd_yo_airship
+		case snd_music_sky: return snd_yo_sky
+		case snd_music_forest: return snd_yo_forest
+		case snd_music_desert: return snd_yo_desert
+		case snd_music_snow: return snd_yo_snow
+		case snd_NSMBU_music_overworld: return snd_yo_u_overworld
+		case snd_NSMBU_music_underground: return snd_yo_u_underground
+		case snd_NSMBU_music_castle: return snd_yo_u_castle
+		case snd_NSMBU_music_underwater: return snd_yo_u_underwater
+		case snd_NSMBU_music_ghost: return snd_yo_u_ghost
+		case snd_NSMBU_music_airship: return snd_yo_u_airship
+		case snd_NSMBU_music_sky: return snd_yo_u_sky
+		case snd_NSMBU_music_forest: return snd_yo_u_forest
+		case snd_NSMBU_music_desert: return snd_yo_u_desert
+		case snd_NSMBU_music_snow: return snd_yo_u_snow
+	}
+	return -1
+}
+function yoshi_ritmo_paso() {
+	var _cual = -1, _voz = -1
+	if (instance_exists(obj_yoshi2) && instance_exists(obj_levelmanager) && (global.apariencia == 2 || (global.apariencia == 3 && global.estilo_3dw == 0)))
+	{
+		var _m = obj_levelmanager.levelmusic
+		_cual = yoshi_ritmo_de(_m)
+		if (_cual != -1)
+		{
+			_voz = global.bucle_voz[$ string(_m)]
+			if (is_undefined(_voz) || !audio_is_playing(_voz) || audio_is_paused(_voz)) _cual = -1
+		}
+	}
+	if (_cual != global.yo_ritmo)
+	{
+		if (global.yo_ritmo != -1) audio_stop_sound(global.yo_ritmo)
+		global.yo_ritmo = _cual
+		global.yo_voz = -1
+		global.yo_t = 0
+	}
+	if (_cual == -1) exit
+	if (global.yo_voz == -1 || !audio_is_playing(global.yo_voz))
+	{
+		if (global.yo_t > 0) { global.yo_t--; exit }   // (en la web, la primera vez tarda en llegar: no se pide en cada fotograma)
+		audio_stop_sound(_cual)
+		global.yo_voz = audio_play_sound(_cual, 98, true)
+		audio_sound_gain(global.yo_voz, 0, 0)
+		audio_sound_set_track_position(global.yo_voz, audio_sound_get_track_position(_voz))
+		global.yo_t = 60
+		exit
+	}
+	// A la par de la canción, también al acelerarse cuando queda poco tiempo
+	audio_sound_pitch(global.yo_voz, (global.timer > -1 && global.timer < 101) ? 1.1 : 1)
+	audio_sound_gain(global.yo_voz, global.vol_musica, 60)
+	global.yo_c = (global.yo_c + 1) mod 20
+	if (global.yo_c == 0)
+	{
+		var _a = audio_sound_get_track_position(_voz), _b = audio_sound_get_track_position(global.yo_voz), _d = abs(_a - _b)
+		if (_d > 0.05 && _d < audio_sound_length(_cual) - 0.05) audio_sound_set_track_position(global.yo_voz, _a)
+	}
+}
+
+function aj_tactil_crear() {   // solo en móvil
+	if (obj_persistent.modo_android == 1) aj_crear(aj_vx() + 137, aj_vy() + 142, obj_button_tactil)
 }

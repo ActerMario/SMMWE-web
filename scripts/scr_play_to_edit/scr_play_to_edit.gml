@@ -137,6 +137,7 @@ function scr_play_to_edit() {
 		}
 	}
 	/**/
+	instance_activate_object(obj_pswitch_res)   // (también si era un bloque P)
 	if instance_exists(obj_pswitch)
 	{
 	    with (obj_pswitch)

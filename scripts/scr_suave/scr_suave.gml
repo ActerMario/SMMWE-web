@@ -20,6 +20,7 @@ function suave_iniciar() {
 	global.vista_modo = 1
 	global.vista_ant = [0, 0, 0, -1]   // vdx, vdy, ancho de la cámara y sala del paso anterior
 	global.vista_puesta = false
+	global.vuelta_t = -99999     // (ver vuelta_giro)
 }
 
 // La lógica sigue con sus 384x216 (así todo pasa igual que siempre); solo al dibujar la cámara se abre por los
@@ -163,7 +164,7 @@ function suave_resolucion() {
 	global.vdy = 0
 	global.vlx = 0
 	global.vly = 0
-	if ((IS_WEB || os_type == os_windows) && obj_persistent.modo_android == 0 && !global.tv_ligero && _vw >= global.gw * 1.5)
+	if ((IS_WEB || os_type == os_windows) && obj_persistent.modo_android == 0 && !global.tv_ligero && global.rendimiento == 0 && _vw >= global.gw * 1.5)
 	{
 		var _n = ceil(_vw / 1920)
 		_w = round(_vw / _n)
@@ -211,7 +212,7 @@ function vista_resolucion() {
 	var _n = ceil(window_get_width() / 1920)
 	var _k = window_get_width() / _n / (global.gw + 2 * global.pant_dx)
 	var _ky = window_get_height() / _n / (global.gh + 2 * global.pant_dy)
-	if (!IS_WEB && os_type == os_android) { _k = 2; _ky = 2 }   // en el móvil, 2x como siempre
+	if ((!IS_WEB && os_type == os_android) || global.rendimiento == 1) { _k = 2; _ky = 2 }   // en el móvil, 2x como siempre
 	if (_k <= 0 || _ky <= 0) exit
 	var _ex = 0, _ey = 0, _z = 1
 	if (vista_sala())
@@ -295,7 +296,11 @@ function raton_y() {
 // (fórmula leída de obj_levelmanager/Step_0 de la 3.6.0: dos seguimientos lentos al 12 %; lo que se retrasa la
 // mirada, con tope de 50, se suma por delante multiplicado por 2 * (1 + offset), con offset de 0 a 1.5)
 // Si Mario muere, la cámara se queda quieta donde estaba (antes perdía de golpe lo adelantado y daba un tirón)
-function camara_quieta() { return (editor == 0 && !global.mj_activo && !instance_exists(follow) && instance_exists(obj_deadmario) && cam_listo > 0) }
+// Igual mientras Mario está dentro de una tubería o una puerta y no hay a quién seguir (se saltaba las paredes)
+function camara_quieta() {
+	if (editor != 0 || global.mj_activo || instance_exists(follow) || cam_listo == 0) return false
+	return instance_exists(obj_deadmario) || (!instance_exists(obj_autoscroll) && fallow_mario != 1)
+}
 function camara_adelantar() {
 	if (camara_quieta()) { x = cam_fin; cam_listo = 2; exit }
 	if (cam_listo == 2) cam_listo = 0
@@ -425,6 +430,7 @@ function pared_buscar(_c, _dir, _f0, _f1, _n) {
 // En obj_levelmanager, con la cámara ya colocada en su sitio. cam_par: 0 empieza el nivel, 1 jugando, 2 recién salido
 // de una tubería a otra zona
 function camara_paredes() {
+	if (camara_quieta()) { cam_par = 2; exit }   // (al volver Mario se coloca ya contra la pared)
 	if (editor != 0 || global.mj_activo || !instance_exists(follow) || !variable_global_exists("cam_suelo") || instance_exists(obj_autoscroll) || fallow_mario == 1)
 	{
 		cam_corr = 0; cam_salto = 0; cam_ver = 0; cam_min = -1000000; cam_max = 1000000
@@ -614,6 +620,15 @@ function sombra_piezas() {
 	var _o = object_index, _i, _k, _s, _n
 	if (yo_sombra()) return true
 	if (meta_3dw_sombra()) return true
+	if (ideas_sombra()) return true
+	if (_o == obj_tubot_res) { tubot_pinta(spr_3dw_tubot, pz, x_draw - x + 3, y_draw - y + 3, c_black, 0.6 * m_alpha); return true }
+	if (_o == obj_tubot) { tubot_pinta(spr_3dw_tubot, pz, 3, 3, c_black, 0.6); return true }
+	if (_o == obj_tubot_luz) return true
+	if (_o == obj_keyflip)   // se gira con Mario (cogido_dibujar)
+	{
+		draw_sprite_ext(sprite_index, image_index, suave(x) + 3 + ((mira < 0) ? 16 : 0), y + 3, mira, 1, 0, c_black, 0.4 * image_alpha)
+		return true
+	}
 	if (_o == obj_cinta || _o == obj_cinta_switch)
 	{
 		if (inc != 0)
@@ -647,7 +662,7 @@ function sombra_piezas() {
 	}
 	if (_o == obj_vine_green)
 	{
-		if (arbol_3dw()) return false
+		if (arbol_3dw()) { arbol_sombra(x, y, size_y); return true }
 		for (_i = 0; _i < size_y; _i++)
 		{
 			_k = 1
@@ -757,7 +772,7 @@ function sombra_piezas() {
 	}
 	if (_o == obj_vine_res)
 	{
-		if (arbol_3dw()) return false
+		if (arbol_3dw()) { arbol_sombra(x_draw, y_draw, size_y); return true }
 		for (_i = 0; _i < size_y; _i++)
 		{
 			_k = 1
@@ -799,4 +814,66 @@ function sombra_fila(_s, _n, _x, _y, _b = 0) {
 		else if (_i == _n - 1) _k = _b + 2
 		sombra_pieza(_s, _k, _x + _i * 16, _y)
 	}
+}
+// La rueda del ratón mueve las listas poco a poco: _c, el nombre de la lista; _s, dónde está; _d, lo que se pide; _max, el tope
+function lista_rueda(_c, _s, _d, _max) {
+	if (!variable_instance_exists(id, "rs_c")) { rs_c = ""; rs_p = 0 }
+	if (rs_c != _c || mouse_check_button_pressed(mb_left)) { rs_c = _c; rs_p = 0 }
+	rs_p += _d
+	if (rs_p == 0) return _s
+	var _k = max(1, global.pantalla_ky), _m = round(rs_p * 0.22 * _k) / _k   // (a píxeles enteros de la pantalla)
+	if (_m == 0 || abs(rs_p) <= 1 / _k) _m = (abs(rs_p) <= 1 / _k) ? rs_p : sign(rs_p) / _k
+	rs_p -= _m
+	var _n = clamp(_s + _m, 0, _max)
+	if (_n != _s + _m) rs_p = 0
+	return _n
+}
+// Lo que hay que mover un texto con fa_middle para que quede de verdad en el medio (la letra en HD cae más abajo)
+function texto_dy() { return -2.5 }   // (igual con la letra normal y con la HD: las dos tienen la línea de base en el mismo sitio)
+// ¿Se escribe con el teclado del móvil? En un móvil o tableta, y en cualquier pantalla que se acabe de tocar con el dedo
+function teclado_movil() {
+	if (obj_persistent.modo_android == 1) return true
+	if (IS_WEB) return (web_toco_dedo() == 1)
+	return false
+}
+
+// ---------- Subterráneo de noche: el nivel se ve del revés, como en Super Mario Maker 2 ----------
+// Es solo dibujo: se le da la vuelta a lo ya dibujado y encima van el marcador y los botones, del derecho. Los choques
+// y la red no se enteran, y en los mandos se cambian arriba y abajo (mj_vuelta). Lo hace obj_vuelta (por delante del nivel y por detrás de lo demás)
+function vuelta_es() {
+	if (global.bg_level != "underground" || global.modo_noche != 1) return false
+	if (room != rm_editor && room != rm_guardabot_play) return false
+	return !instance_exists(obj_levelmanager) || obj_levelmanager.editor == 0
+}
+// Dónde se ve una altura del nivel
+function vuelta_y(_y) { return vuelta_es() ? 2 * vista_y() + vista_h() - _y : _y }
+function vuelta_dibujar() {
+	var _ed = instance_exists(obj_levelmanager) ? obj_levelmanager.editor : ed_antes
+	var _es = vuelta_es()
+	// Al pasar de editar a jugar (y al volver) gira con su animación y su sonido; al cambiar de zona, sin más, que ya hay telón
+	if (room == rm_editor && _ed != ed_antes && _es != es_antes)
+	{
+		global.vuelta_t = current_time
+		snd3dw_play(snd_vuelta, 0, false)
+	}
+	ed_antes = _ed
+	es_antes = _es
+	if (!_es) exit
+	var _s = relleno_foto(), _k = surface_get_width(_s) / (global.gw * 2), _ky = surface_get_height(_s) / (global.gh * 2)
+	gpu_set_blendenable(false)
+	if (view_get_visible(1))   // pantalla dividida: cada cuadro el suyo
+	{
+		var _c = view_get_camera(view_current), _rx = view_get_xport(view_current) * _k, _ry = view_get_yport(view_current) * _ky, _rw = view_get_wport(view_current) * _k, _rh = view_get_hport(view_current) * _ky
+		var _vw = camera_get_view_width(_c), _vh = camera_get_view_height(_c)
+		draw_surface_part_ext(_s, _rx, _ry, _rw, _rh, camera_get_view_x(_c), camera_get_view_y(_c) + _vh, _vw / _rw, -_vh / _rh, c_white, 1)
+	}
+	else draw_surface_ext(_s, vista_x(), vista_y() + vista_h(), vista_w() / surface_get_width(_s), -vista_h() / surface_get_height(_s), 0, c_white, 1)
+	gpu_set_blendenable(true)
+	with (obj_levelmanager) event_user((global.apariencia == 3) ? 10 : 9)   // el marcador
+}
+// La animación: de -1 (como estaba) a 1 (del revés), frenando. Medida fotograma a fotograma en Super Mario Maker 2
+function vuelta_giro() {
+	var _t = (current_time - global.vuelta_t) / 530
+	if (_t < 0 || _t >= 1) return 1
+	return 1 - 2 * sqr(1 - _t)
 }

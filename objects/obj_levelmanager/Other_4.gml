@@ -5,7 +5,7 @@ if (room == rm_editor)
 }
 if (global.levelmusic != levelmusic)
 {
-    snd3dw_stop(global.levelmusic)
+    if (!global.quiz_sigue || global.levelmusic != snd_hi_quiz) snd3dw_stop(global.levelmusic)
     global.levelmusic = levelmusic
 }
 global.yoshi = 0
@@ -65,3 +65,5 @@ if (room == rm_guardabot_play || room == rm_title)
         }
     }
 }
+com_nivel_empieza()   // los comentarios del nivel (scr_comentarios)
+if (room == rm_guardabot_play && global.nm_play == 1 && !global.mj_activo) est_suma("tries")   // para la ficha

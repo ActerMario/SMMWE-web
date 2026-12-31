@@ -5,7 +5,7 @@ nombre, sprite = sys.argv[1], sys.argv[2]
 proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dst = os.path.join(proj, 'objects', nombre)
 s = open(os.path.join(proj, 'objects', 'obj_toast', 'obj_toast.yy'), encoding='utf8').read()
-tipos = {'Create': 0, 'Destroy': 1, 'Alarm': 2, 'Step': 3, 'Mouse': 6, 'Other': 7, 'Draw': 8}
+tipos = {'Create': 0, 'Destroy': 1, 'Alarm': 2, 'Step': 3, 'Mouse': 6, 'Other': 7, 'Draw': 8, 'CleanUp': 12}
 ev = []
 for f in sorted(os.listdir(dst)):
     m = re.match(r'([A-Za-z]+)_(\d+)\.gml$', f)

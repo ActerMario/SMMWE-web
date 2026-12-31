@@ -47,7 +47,7 @@ text[15] = "---"
 nivel_mal = true
 mundos = file_exists(global.directorio + global.levelguardabot) ? LoadJSONFromFile(global.directorio + global.levelguardabot) : 0
 _map = -1
-if (mundos != 0 && ds_map_exists(mundos, "MAIN"))
+if (!nivel_roto(mundos))   // (scr_repara)
 {
     _wrapper = ds_map_find_value(mundos, "MAIN")
     if (ds_map_exists(_wrapper, "AJUSTES"))
@@ -75,7 +75,9 @@ if (nivel_mal)
     fecha = "---"
     hora = "---"
     global.user_gb = user
-    global.desc = scr_language(103)
+    global.desc = tr("Este nivel presenta un error. Pulsa Reparar\npara intentar recuperarlo.", "This level has an error. Press Repair\nto try to recover it.", "Este nível apresenta um erro. Aperte Consertar\npara tentar recuperá-lo.", "Questo livello presenta un errore. Premi Ripara\nper provare a recuperarlo.", "该关卡出现错误。\n请点击“修复”尝试恢复。")
+    // Un botón para intentar arreglarlo, donde iría Jugar
+    with (instance_create_depth(camera_get_view_x(view_get_camera(0)) + 184, camera_get_view_y(view_get_camera(0)) + 126, -7, obj_bt_gb_publicar)) modo = 2
     instance_destroy(obj_bt_gb_play)
     instance_destroy(obj_bt_gb_edit)
 }
@@ -150,6 +152,7 @@ else
     global.condiciones_type = ds_map_find_value(_map, "condiciones_type")
     global.condiciones_object = ds_map_find_value(_map, "condiciones_object")
     global.condiciones_count = ds_map_find_value(_map, "condiciones_count")
+    cond_revisa()   // (scr_condiciones)
 	if ds_map_exists(_map, "description")
 		global.desc = ds_map_find_value(_map,"description")
 	else

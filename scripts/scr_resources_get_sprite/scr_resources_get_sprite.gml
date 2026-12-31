@@ -24,6 +24,8 @@ function scr_resources_get_sprite(argument0)
             return spr_grid_selected_48x48;
         case obj_dashpanel_res:
             return spr_grid_selected_48x16;
+        case obj_tubot_res:
+            return spr_grid_selected_32x32;
         case obj_spikeblock_res:
         case obj_torpedolauncher_res:
             return spr_grid_selected_32x32;

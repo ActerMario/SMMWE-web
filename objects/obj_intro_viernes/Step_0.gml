@@ -80,16 +80,16 @@ if (_f == 932)
     llave_puerta = 0
     snd3dw_play(snd_doorlock_open, 0, false)
 }
-if (llave_puerta >= 0) { llave_puerta += 0.3; if (llave_puerta >= sprite_get_number(spr_doorlock_anim_key)) llave_puerta = -1 }
+if (llave_puerta >= 0) { llave_puerta += 0.3; if (llave_puerta >= sprite_get_number(spr_in5_doorlock_anim_key)) llave_puerta = -1 }
 
 // ---------- Puerta ----------
-if (_f == 952) { pspr = spr_doorlock_unlock; pfr = 0; pvel = 0; brillo = 0 }
-if (_f == 980 || _f == 1290) { pspr = spr_doorlock_unlock; pfr = 0; pvel = 0.15; snd3dw_play(snd_door, 0, false) }
-if (_f == 1150 || _f == 1370) { pspr = spr_doorlock_unlock_close; pfr = 0; pvel = 0.2; snd3dw_play(snd_door_close, 0, false) }
+if (_f == 952) { pspr = spr_in5_doorlock_unlock; pfr = 0; pvel = 0; brillo = 0 }
+if (_f == 980 || _f == 1290) { pspr = spr_in5_doorlock_unlock; pfr = 0; pvel = 0.15; snd3dw_play(snd_door, 0, false) }
+if (_f == 1150 || _f == 1370) { pspr = spr_in5_doorlock_unlock_close; pfr = 0; pvel = 0.2; snd3dw_play(snd_door_close, 0, false) }
 pfr += pvel
 if (pfr > sprite_get_number(pspr) - 1)
 {
-    if (pspr == spr_doorlock_anim) pfr = 0
+    if (pspr == spr_in5_doorlock_anim) pfr = 0
     else pfr = sprite_get_number(pspr) - 1
     pvel = 0
 }

@@ -1,4 +1,4 @@
-draw_sprite_ext(sprite_index, image_index, suave(x), y, direct, image_yscale, image_angle, c_white, 1)
+goomba_dibujar()   // (scr_ideas_tod)
 if (wings == 1)
 {
     switch global.apariencia

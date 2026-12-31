@@ -1,6 +1,6 @@
 image_speed = 0
 image_index = 0
-cond_count = global.condiciones_count
+cond_count = clamp(global.condiciones_count, 0, 3)
 texto[0] = scr_language(46)
 texto[1] = scr_language(47)
 texto[2] = scr_language(48)
@@ -8,6 +8,7 @@ texto[3] = scr_language(49)
 alarm[0] = 180
 start = 0
 lose = 0
+gana = 0   // condición cumplida (scr_condiciones)
 position = 57
 ready = 0
 alpha = 0

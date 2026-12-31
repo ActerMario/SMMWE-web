@@ -27,6 +27,8 @@ if (!instance_exists(obj_mariostart))
     instance_activate_all()
 }
 
+red_reparte()
+
 //Delete the screenshot
 if sprite_exists(back)
     sprite_delete(back)

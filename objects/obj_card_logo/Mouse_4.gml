@@ -1,6 +1,19 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1 && instance_exists(obj_card_logo))
 {
+    // La que ya está puesta: solo se cierra el panel
+    if (apariencia == global.apariencia && (apariencia != 3 || es3dw == global.estilo_3dw))
+    {
+        with (obj_apariencia) event_user(0)
+        exit
+    }
+    // Al salir de 3D World se pierde lo que solo existe allí: se avisa antes
+    if (arbol_3dw() && es3dw != 1)
+    {
+        if (estilo_ok == 0) { estilo_3dw_avisa(id); exit }
+        estilo_ok = 0
+        estilo_3dw_limpia()
+    }
     trans5_empieza(250)
     __background_set( e__BG.Visible, 1, 0 )
     __background_set( e__BG.Visible, 2, 0 )

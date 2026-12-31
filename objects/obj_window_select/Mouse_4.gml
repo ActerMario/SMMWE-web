@@ -1,7 +1,23 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
+// PC, página 1: los tamaños de la ventana (con la pantalla estirada o completa se cambia con el ratón, como cualquier ventana)
+if (tamano)
+{
+    if (active == 2) exit
+    snd3dw_stop(snd_aceptar)
+    snd3dw_play(snd_aceptar, 0, false)
+    if (value == 4) obj_persistent.fullscreen = !obj_persistent.fullscreen
+    else { obj_persistent.filter = value + 1; obj_persistent.fullscreen = 0 }
+    exit
+}
 // FULL se suma a la opción elegida: entra y sale de la pantalla completa
 if (value == 4)
 {
+    if (!IS_WEB && os_type == os_windows)
+    {
+        snd3dw_stop(snd_aceptar)
+        snd3dw_play(snd_aceptar, 0, false)
+        obj_persistent.fullscreen = !obj_persistent.fullscreen
+    }
     if (IS_WEB && active != 2)
     {
         snd3dw_stop(snd_aceptar)
@@ -26,11 +42,7 @@ if (disabled == 0 && active != 2)
         global.w_scale = (other.value + 1)
         if IS_WEB
             web_fit_window()
-        else if (os_type != os_android)   // (en la APK, apk_pantalla_paso)
-        {
-            filter = (other.value + 1)
-            event_user(1)
-        }
+        // (en la APK, apk_pantalla_paso; en PC, pc_ventana_paso)
     }
 }
 

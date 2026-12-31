@@ -194,3 +194,88 @@ CREATE TABLE IF NOT EXISTS discord_links (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_discord_links_user ON discord_links (user_id, status);
+
+-- 4.0.0: Supermundos (uno publicado por jugador, como en SMM2) y Contrarrelojes Ninji
+CREATE TABLE IF NOT EXISTS worlds (
+  user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  code       TEXT NOT NULL UNIQUE,
+  data       TEXT NOT NULL,
+  theme      INTEGER NOT NULL DEFAULT 0,
+  worlds     INTEGER NOT NULL DEFAULT 1,
+  courses    INTEGER NOT NULL DEFAULT 0,
+  plays      INTEGER NOT NULL DEFAULT 0,
+  clears     INTEGER NOT NULL DEFAULT 0,
+  likes      INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_worlds_created ON worlds (created_at DESC);
+-- Quién ha jugado, superado y dado ¡Genial! a cada supermundo
+CREATE TABLE IF NOT EXISTS world_players (
+  code    TEXT NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  cleared INTEGER NOT NULL DEFAULT 0,
+  liked   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (code, user_id)
+);
+-- Un nivel cada semana (semanas contadas desde el lunes 5 de enero de 1970)
+CREATE TABLE IF NOT EXISTS ninji_events (
+  week INTEGER PRIMARY KEY,
+  code TEXT NOT NULL
+);
+-- El mejor tiempo de cada jugador en cada evento, con su recorrido
+CREATE TABLE IF NOT EXISTS ninji_runs (
+  week       INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ms         INTEGER NOT NULL,
+  ghost      TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (week, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_ninji_ms ON ninji_runs (week, ms);
+
+-- 4.0.0: comentarios en los niveles (como en SMM2) y estadísticas de la ficha del jugador
+ALTER TABLE levels ADD COLUMN comments INTEGER NOT NULL DEFAULT 0;
+-- 0: los comentarios se ven cuando quieras; 1: solo después de superar el nivel
+ALTER TABLE levels ADD COLUMN comments_lock INTEGER NOT NULL DEFAULT 0;
+-- type: 0 texto, 1 dibujo, 2 sello. x, y, zone: dónde estaba el jugador al escribirlo
+CREATE TABLE IF NOT EXISTS level_comments (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  code       TEXT NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type       INTEGER NOT NULL,
+  body       TEXT NOT NULL,
+  emotion    INTEGER NOT NULL DEFAULT 0,
+  x          INTEGER NOT NULL DEFAULT 0,
+  y          INTEGER NOT NULL DEFAULT 0,
+  zone       INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_comments_code ON level_comments (code, id DESC);
+CREATE INDEX IF NOT EXISTS idx_comments_user ON level_comments (user_id, created_at);
+CREATE TABLE IF NOT EXISTS comment_reports (
+  comment_id INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, user_id)
+);
+-- Partidas en compañía, intentos y vidas perdidas
+CREATE TABLE IF NOT EXISTS user_stats (
+  user_id   INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  vs_plays  INTEGER NOT NULL DEFAULT 0,
+  vs_wins   INTEGER NOT NULL DEFAULT 0,
+  rating    INTEGER NOT NULL DEFAULT 0,
+  co_plays  INTEGER NOT NULL DEFAULT 0,
+  co_clears INTEGER NOT NULL DEFAULT 0,
+  tries     INTEGER NOT NULL DEFAULT 0,
+  deaths    INTEGER NOT NULL DEFAULT 0
+);
+-- 4.0.0: la partida del Modo Historia, en la cuenta
+CREATE TABLE IF NOT EXISTS story_runs (
+  user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  m          INTEGER NOT NULL DEFAULT 0,
+  h          TEXT NOT NULL DEFAULT '',
+  p          TEXT NOT NULL DEFAULT '',
+  fin        INTEGER NOT NULL DEFAULT 0,
+  seen       INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+);

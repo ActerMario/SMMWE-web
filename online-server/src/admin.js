@@ -96,7 +96,7 @@ async function users(url, env, h) {
 async function deleteLevel(code, env, h) {
 	const res = await env.DB.prepare("DELETE FROM levels WHERE code = ?").bind(code).run();
 	if (!res.meta.changes) throw new h.HttpError(404, "nivel_no_encontrado");
-	for (const t of ["level_players", "level_votes", "level_reports", "level_clears"])
+	for (const t of ["level_players", "level_votes", "level_reports", "level_clears", "level_comments"])
 		await env.DB.prepare(`DELETE FROM ${t} WHERE code = ?`).bind(code).run();
 	return h.json({ ok: true });
 }
@@ -120,6 +120,26 @@ export async function adminRoute(request, url, path, method, env, h) {
 			return h.json({ ok: true, value: body.value ? 1 : 0 });
 		}
 		if (!m[2] && method === "DELETE") { ex("admin_borrar"); return deleteLevel(code, env, h); }
+	}
+	// Comentarios denunciados: verlos, borrarlos o descartar la denuncia
+	if (path === "/api/admin/comments" && method === "GET") {
+		ex("admin_reportes");
+		const { results } = await env.DB.prepare(`SELECT c.id, c.code, c.type, c.body, c.created_at, u.username AS author, l.name, COUNT(*) AS reports
+			FROM comment_reports r JOIN level_comments c ON c.id = r.comment_id JOIN users u ON u.id = c.user_id LEFT JOIN levels l ON l.code = c.code
+			GROUP BY c.id ORDER BY reports DESC, c.id DESC LIMIT 100`).all();
+		return h.json({ comments: results });
+	}
+	m = path.match(/^\/api\/admin\/comments\/(\d{1,12})(\/report)?$/);
+	if (m && method === "DELETE") {
+		ex("admin_reportes");
+		const id = Number(m[1]);
+		if (!m[2]) {
+			const code = await env.DB.prepare("SELECT code FROM level_comments WHERE id = ?").bind(id).first("code");
+			await env.DB.prepare("DELETE FROM level_comments WHERE id = ?").bind(id).run();
+			if (code) await env.DB.prepare("UPDATE levels SET comments = (SELECT COUNT(*) FROM level_comments WHERE code = ?1) WHERE code = ?1").bind(code).run();
+		}
+		await env.DB.prepare("DELETE FROM comment_reports WHERE comment_id = ?").bind(id).run();
+		return h.json({ ok: true });
 	}
 	m = path.match(/^\/api\/admin\/reports\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})$/i);
 	if (m && method === "DELETE") {

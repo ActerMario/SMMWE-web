@@ -68,9 +68,13 @@ if PL == "android":
 else:
     # "Jugando" en Discord
     F.append(("pres_poner", "11", 2))
+    F.append(("ventana", "2222", 2))
+    F.append(("ventana_paso", "", 2))
+    f = R + "/scripts/scr_suave/scr_suave.gml"
+    open(f, "a", encoding="utf8", newline="").write(open(AQ + "/red_nativa/ventana.gml", encoding="utf8").read())
     f = R + "/scripts/scr_multijugador/scr_multijugador.gml"
     open(f, "a", encoding="utf8", newline="").write(open(AQ + "/red_nativa/presencia.gml", encoding="utf8").read())
-    open(R + "/objects/obj_persistent/Step_1.gml", "a", encoding="utf8", newline="").write("\npresencia_paso()\n")
+    open(R + "/objects/obj_persistent/Step_1.gml", "a", encoding="utf8", newline="").write("\npresencia_paso()\npc_ventana_paso()\n")
     d = R + "/extensions/RedNativa"
     os.makedirs(d, exist_ok=True)
     shutil.copyfile(AQ + "/red_nativa/RedNativa.dll", d + "/RedNativa.dll")
@@ -86,5 +90,27 @@ else:
     m = re.search(r'    \{"id":\{"name":"WebImport"[^\n]*\n', s)
     s = s[:m.end()] + m[0].replace("WebImport", "RedNativa") + s[m.end():]
     open(f, "w", encoding="utf8", newline="").write(s)
-open(R + "/objects/obj_persistent/Step_1.gml", "a", encoding="utf8", newline="").write("\nhd_paso()\n")
+open(R + "/objects/obj_persistent/Step_1.gml", "a", encoding="utf8", newline="").write("\nhd_paso()\nvn_raton_abre()\n")
+# El ratón con la pantalla ancha: la cámara se abre mientras el motor reparte los eventos de ratón (red_nativa/letras.gml)
+open(R + "/objects/obj_persistent/Step_2.gml", "a", encoding="utf8", newline="").write("\nvn_fin_paso()\n")
+for f, a in ((R + "/objects/obj_persistent/Step_0.gml", ""), (R + "/objects/obj_persistent/Other_5.gml", ""), (R + "/scripts/scr_suave/scr_suave.gml", "function camara_suave_poner() {\n")):
+    s = open(f, encoding="utf8", newline="").read().replace("\r\n", "\n")
+    assert s.count(a) == 1 or a == ""
+    s = s.replace(a, a + "\tvn_raton_cierra()\n") if a else ("vn_fin_sala()\n" if "Other_5" in f else "vn_raton_cierra()\n") + s
+    open(f, "w", encoding="utf8", newline="").write(s)
+# Cuando varios objetos tocan a la vez, collision_rectangle y compañía devuelven uno cualquiera (aquí, según un árbol interno):
+# en una partida en red se elige siempre el más antiguo, como en la web (tools/fix_orden.py). Solo donde se usa el objeto devuelto
+def toca_nat():
+    k = 0
+    p = re.compile(r"((?<![=!<>])=[ \t]*|\breturn[ \t]+)(collision_rectangle|collision_line|collision_point|instance_place|instance_position)(?=[ \t]*\()")
+    for f in glob.glob(R + "/scripts/*/*.gml") + glob.glob(R + "/objects/*/*.gml"):
+        s = open(f, encoding="utf8", errors="surrogateescape", newline="").read()
+        t, q = p.subn(r"\1toca_\2", s)
+        if q: k += q; open(f, "w", encoding="utf8", errors="surrogateescape", newline="").write(t)
+    g = "\nfunction toca_elige(_r, _l) {\n\tfor (var _i = ds_list_size(_l) - 1; _i >= 0; _i--) if (real(_l[| _i]) < real(_r)) _r = _l[| _i]\n\treturn _r\n}\n"
+    for n, a in (("collision_rectangle", "_a, _b, _c, _d, _o, _p, _q"), ("collision_line", "_a, _b, _c, _d, _o, _p, _q"), ("collision_point", "_a, _b, _o, _p, _q"), ("instance_place", "_a, _b, _o"), ("instance_position", "_a, _b, _o")):
+        g += "function toca_%s(%s) {\n\tstatic _l = ds_list_create()\n\tvar _r = %s(%s)\n\tif (!global.mp_red || _r == noone) return _r\n\tds_list_clear(_l)\n\tif (%s_list(%s, _l, false) < 2) return _r\n\treturn toca_elige(_r, _l)\n}\n" % (n, a, n, a, n, a)
+    open(R + "/scripts/scr_multijugador/scr_multijugador.gml", "a", encoding="utf8", newline="").write(g)
+    print("toca", k); assert k > 600
+toca_nat()
 print("cambiados", n)

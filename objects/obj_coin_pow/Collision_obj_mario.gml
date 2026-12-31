@@ -30,13 +30,13 @@ else
     switch type
     {
         case 50:
-            global.coins += 50
+            global.coins += 50; cond_suma(49)
             break
         case 30:
-            global.coins += 30
+            global.coins += 30; cond_suma(48)
             break
         default:
-            global.coins += 10
+            global.coins += 10; cond_suma(47)
     }
 
     with (instance_create(x, y, obj_score))

@@ -50,6 +50,7 @@ if (pantalla == "menu")
     {
         snd3dw_play(snd_back, 0, false)
         parar_musica()
+        snd3dw_stop(snd_super_experto)
         snd3dw_play(snd_super_experto, 99, true)
         with (obj_online_mundo)
             fundido(function() { pantalla = "hub"; with (obj_sinfin) instance_destroy() })

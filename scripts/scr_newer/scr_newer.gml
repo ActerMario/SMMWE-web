@@ -53,7 +53,7 @@ function newer_cambiar(_l, _copias, _poner) {
 		{
 			var _p = asset_get_index("snw_" + _l[i])
 			if (_p < 0) continue
-			if (_copias[i] < 0) _copias[@ i] = sprite_duplicate(spr_firemaker)
+			if (_copias[i] < 0) _copias[@ i] = sprite_hueco()
 			sprite_assign(_copias[i], _s)
 			sprite_assign(_s, _p)
 		}

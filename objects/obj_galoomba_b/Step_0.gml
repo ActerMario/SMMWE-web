@@ -121,4 +121,4 @@ if (wings == 1 && paracaidas == 0)
         }
     }
 }
-
+goomba_caza()

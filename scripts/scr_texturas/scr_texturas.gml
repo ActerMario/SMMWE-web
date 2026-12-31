@@ -107,12 +107,12 @@ function tex_caja_sprite(_q) {
 	if (_h == "dibujo" || _h == "precisa")
 	{
 		sprite_collision_mask(_spr, true, 0, 0, 0, 0, 0, bboxkind_precise, 0)
-		return
+		exit
 	}
 	if (_h == "imagen" || _h == "auto" || _h == "image")
 	{
 		sprite_collision_mask(_spr, false, 0, 0, 0, 0, 0, bboxkind_rectangular, 0)
-		return
+		exit
 	}
 	var _c = tex_caja_texto(_h)
 	if (is_undefined(_c))

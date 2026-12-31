@@ -6,3 +6,4 @@ else
 effect_hover = 0
 anim = 0
 press = 1
+duerme = 0   // guardando: el nivel se despierta entero solo al final

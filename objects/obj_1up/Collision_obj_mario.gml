@@ -26,6 +26,7 @@ if (rotten == 1)
 }
 else
 {
+    cond_suma(43)   // (scr_condiciones)
     switch global.apariencia
     {
         case 2:

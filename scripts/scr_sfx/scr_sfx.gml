@@ -2,7 +2,7 @@
 // copian los del juego: dibujos sacados de él (spr_sfx_*), con sus mismos números de partículas y cambios de color.
 // El número (tipo) es el de la carta en la rueda (obj_rueda_sonidos).
 
-function sfx_es_musica(_t) { return _t == 21 || _t == 42 || _t == 43 || _t == 44 || _t == 19 || _t == 23 || _t == 45 || _t == 46 }
+function sfx_es_musica(_t) { return _t == 21 || _t == 42 || _t == 43 || _t == 44 || _t == 19 || _t == 23 || _t == 45 || _t == 46 || _t == 47 }
 // La canción que se queda puesta en el nivel
 function sfx_musica(_t) {
 	switch (_t)
@@ -10,6 +10,7 @@ function sfx_musica(_t) {
 		case 19: return snd_sfx_19_mus
 		case 45: return snd_sfx_45_mus
 		case 46: return snd_sfx_46_mus
+		case 47: return snd_sfx_47_mus   // la cucaracha (escondida: cinco toques en el centro de la rueda de Música)
 		case 23:   // la del jefe es distinta en cada apariencia
 			if (global.apariencia == 0) return snd_sfx_23_mus_0
 			if (global.apariencia == 1) return snd_sfx_23_mus_1
@@ -27,8 +28,10 @@ function sfx_bucle(_s) {
 	switch (_s)
 	{
 		case snd_sfx_19_mus: return 9.518
+		case snd_hi_quiz: return 18.7075   // (la del Modo Historia: la entrada suena una sola vez)
 		case snd_sfx_45_mus: return 4.091
 		case snd_sfx_46_mus: return 9.863
+		case snd_sfx_47_mus: return 0.45
 		case snd_sfx_23_mus_0: return 6.022
 		case snd_sfx_23_mus_1: return 4.675
 		case snd_sfx_23_mus_2: return 2.174
@@ -44,7 +47,7 @@ function sfx_callar() {
 		snd_sfx_28, snd_sfx_29, snd_sfx_30, snd_sfx_31_0, snd_sfx_31_1, snd_sfx_31_2, snd_sfx_31_3, snd_sfx_31_4, snd_sfx_31_5, snd_sfx_31_6, snd_sfx_31_7, snd_sfx_32,
 		snd_sfx_33, snd_sfx_34, snd_sfx_35, snd_sfx_36, snd_sfx_37, snd_sfx_38, snd_sfx_39_0, snd_sfx_39_1, snd_sfx_40_0, snd_sfx_40_1, snd_sfx_40_2, snd_sfx_41_0,
 		snd_sfx_41_1, snd_sfx_41_2, snd_sfx_42, snd_sfx_43, snd_sfx_44, snd_sfx_19_mus, snd_sfx_21_mus, snd_sfx_23_mus_0, snd_sfx_23_mus_1, snd_sfx_23_mus_2,
-		snd_sfx_23_mus_3, snd_sfx_23_mus_4, snd_sfx_42_mus, snd_sfx_43_mus, snd_sfx_44_mus, snd_sfx_45_mus, snd_sfx_46_mus]
+		snd_sfx_23_mus_3, snd_sfx_23_mus_4, snd_sfx_42_mus, snd_sfx_43_mus, snd_sfx_44_mus, snd_sfx_45_mus, snd_sfx_46_mus, snd_sfx_47, snd_sfx_47_mus]
 	for (var i = 0; i < array_length(_l); i++) snd3dw_stop(_l[i])
 	with (obj_sfx) instance_destroy()
 	global.sfx_tele = 0
@@ -72,6 +75,7 @@ function sfx_sonido(_t) {
 		case 40: return snd_sfx_40_0
 		case 41: return snd_sfx_41_0
 		case 42: return snd_sfx_42
+		case 47: return snd_sfx_47
 		case 43: return snd_sfx_43
 		case 44: return snd_sfx_44
 	}
@@ -125,6 +129,7 @@ function sfx_empezar() {
 		case 19: dura = 60; break
 		case 45: dura = 60; break
 		case 46: dura = 60; break
+		case 47: dura = 60; break
 		case 23: dura = 75; break
 		case 31: dura = 130; global.sfx_tele = 120; break   // dos segundos sin música
 		case 32: dura = 330; break
@@ -527,8 +532,9 @@ function sfx_dibujar() {
 		case 19:   // Galaxy, Mario Kart y Sunshine: el logo de su consola, que se acerca, encoge y se va
 		case 45:
 		case 46:
-			var _p = t / dura, _e = ((tipo == 19) ? 250 : ((tipo == 45) ? 200 : 160)) / 256 * lerp(1, 0.25, _p)
-			draw_sprite_ext(spr_sfx_logos, (tipo == 19) ? 0 : tipo - 44, _mx, _my, _e, _e, 0, c_white, 1 - abs(_p * 2 - 1))
+		case 47:   // y la foto de la cucaracha
+			var _p = t / dura, _e = ((tipo == 19 || tipo == 47) ? 250 : ((tipo == 45) ? 200 : 160)) / 256 * lerp(1, 0.25, _p)
+			draw_sprite_ext((tipo == 47) ? spr_sfx_foto_cuca : spr_sfx_logos, (tipo == 45 || tipo == 46) ? tipo - 44 : 0, _mx, _my, _e, _e, 0, c_white, 1 - abs(_p * 2 - 1))
 			break
 		case 23:   // Jefe: la cara de Bowsy en rojo sobre quien lo toca, y la pantalla se oscurece un momento
 			var _p = t / dura, _os = 0.75 * max(0, 1 - abs(t / 60 * 2 - 1)), _e = 200 / 256 * lerp(1, 0.25, _p)

@@ -1,3 +1,5 @@
+if (giro == 0)
+    giro = (number != 19 && sprite_index != -1 && x - sprite_get_width(sprite_index) < vista_x() + 1) ? -1 : 1
 if (can_anim == 1)
 {
     if (anim < 1)
@@ -69,16 +71,25 @@ if (can_anim == 1)
             case 20:
                 serp_ventana_botones()
                 break
+            case 22:
+                rampa_ventana_botones()
+                break
             case 19:   // solo el recordatorio de los elementales
                 break
             default:
                 event_user(0)
         }
 
+        if (giro == -1)
+        {
+            var _dx = sprite_get_width(sprite_index) + 14
+            with (obj_window_button) x += _dx
+            with (obj_button_wings) x += _dx
+        }
         anim = 1
         can_anim = 0
     }
-    image_xscale = anim
+    image_xscale = anim * giro
     image_yscale = anim
 }
 if (can_anim2 == 1)
@@ -97,7 +108,7 @@ if (can_anim2 == 1)
         anim -= 0.1
     else
         instance_destroy()
-    image_xscale = anim
+    image_xscale = anim * giro
     image_yscale = anim
 }
 

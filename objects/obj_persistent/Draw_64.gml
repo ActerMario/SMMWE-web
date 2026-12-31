@@ -42,7 +42,15 @@ if (global.pant_dx > 0 || global.pant_dy > 0) draw_clear(c_black)   // franjas d
 var _gx = _gs, _gy = _gs
 if (global.pant_dx > 0) _gx = display_get_gui_width() / (global.gw + 2 * global.pant_dx)
 if (global.pant_dy > 0) _gy = display_get_gui_height() / (global.gh + 2 * global.pant_dy)
-draw_surface_stretched(application_surface, (global.pant_dx - _ex) * _gx, port_y + (global.pant_dy - _ey) * _gy, (global.gw + 2 * _ex) * _gx, (global.gh + 2 * _ey) * _gy)
+var _giro = vuelta_giro()   // (scr_suave) el nivel dándose la vuelta: se aplasta hasta una raya y se abre del otro lado
+if (_giro < 1)
+{
+    var _ga = (global.gh + 2 * _ey) * _gy, _gt = port_y + (global.pant_dy - _ey) * _gy
+    draw_set_alpha(1)
+    draw_rectangle_colour((global.pant_dx - _ex) * _gx, _gt, (global.pant_dx - _ex + global.gw + 2 * _ex) * _gx, _gt + _ga, c_black, c_black, c_black, c_black, false)
+    draw_surface_ext(application_surface, (global.pant_dx - _ex) * _gx, _gt + _ga / 2 * (1 - _giro), (global.gw + 2 * _ex) * _gx / surface_get_width(application_surface), _ga * _giro / surface_get_height(application_surface), 0, c_white, 1)
+}
+else draw_surface_stretched(application_surface, (global.pant_dx - _ex) * _gx, port_y + (global.pant_dy - _ey) * _gy, (global.gw + 2 * _ex) * _gx, (global.gh + 2 * _ey) * _gy)
 if (_suave) gpu_set_texfilter(false)
 shader_reset()
 gpu_set_blendenable(1)

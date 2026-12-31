@@ -1,5 +1,6 @@
 mj_cargar()
 /// @description Draws Mario
+if (tubot_mario_dibuja()) exit   // 3D World: por dentro de un tubo transparente
 //Draw Mario
 if (stompstyle == 1 || (helice_fly > 0 && helice_fly < 5))
 {

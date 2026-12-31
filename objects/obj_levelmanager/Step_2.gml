@@ -30,7 +30,7 @@ else if instance_exists(obj_lighting)
     with (obj_lighting)
         instance_destroy()
 }
-if (global.condiciones_count == 2 && (!instance_exists(obj_condiciones)) && ((global.bg_level != "forest" && global.bg_level != "beach") || (instance_exists(obj_arrow_lock) && instance_exists(obj_lava_water) && obj_lava_water.y > obj_arrow_lock.y)))
+if (global.condiciones_type == 0 && global.condiciones_count == 2 && (!instance_exists(obj_condiciones)) && ((global.bg_level != "forest" && global.bg_level != "beach") || (instance_exists(obj_arrow_lock) && instance_exists(obj_lava_water) && obj_lava_water.y > obj_arrow_lock.y)))
     global.condiciones_count = 0
 if (keyboard_check_pressed(vk_control) && obj_persistent.modo_android == 1)
 {
@@ -261,6 +261,7 @@ if (editor == 1)
 }
 if (global.condiciones == 1 && editor == 0)
 {
+    if (global.condiciones_type != 0) cond_paso()   // (scr_condiciones)
     if (global.condiciones_type == 0)
     {
         switch global.condiciones_count

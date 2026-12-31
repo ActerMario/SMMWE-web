@@ -1,7 +1,8 @@
 /// @description Respuestas del servidor: el voto y si eres el primero en superarlo
-if (async_load[? "status"] == 1)
+var _al = red_resp()
+if (_al[? "status"] == 1)
     exit
-if (async_load[? "id"] == req_clear)
+if (_al[? "id"] == req_clear)
 {
     req_clear = -1
     var rc = online_parse_response()
@@ -9,7 +10,7 @@ if (async_load[? "id"] == req_clear)
         primero = true
     exit
 }
-if (async_load[? "id"] != req_voto)
+if (_al[? "id"] != req_voto)
     exit
 req_voto = -1
 var r = online_parse_response()

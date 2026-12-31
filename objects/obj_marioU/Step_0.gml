@@ -3,6 +3,7 @@ if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
 mj_agarrar_paso()
 thw_spin = stompstyle   // para thwomp_mario_encima
+if (tubot_mario()) exit   // 3D World: por dentro de un tubo transparente
 if (arbol_paso()) exit   // 3D World: encima de un árbol
 if (gato_paso()) exit   // 3D World: Mario gato trepando por una pared
 martillo_paso()   // 3D World: Mario obrero, el martillazo
@@ -97,6 +98,7 @@ else
     }
 
 }
+salto_largo_paso()   // (scr_ideas_tod)
 if (new_swim == 0 && snd3dw_playing(snd_NSMBU_swim2))
     snd3dw_stop(snd_NSMBU_swim2)
 if collision_rectangle(bbox_right, (bbox_top + 4), (bbox_right + 1), (bbox_bottom - 1 - rampa_pie()), obj_solid, 1, 0)

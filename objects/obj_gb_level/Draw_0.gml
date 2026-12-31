@@ -19,7 +19,7 @@ draw_sprite_ext(spr_stamps_new, index_stamp, (camera_get_view_x(view_get_camera(
 if (global.condiciones == 0)
     draw_text((camera_get_view_x(view_get_camera(0)) + 53), (camera_get_view_y(view_get_camera(0)) + 160), string_hash_to_newline(text[15]));
 else
-    draw_sprite(spr_cond_hud, global.condiciones_count, (camera_get_view_x(view_get_camera(0)) + 53), (camera_get_view_y(view_get_camera(0)) + 160));
+    cond_marca((camera_get_view_x(view_get_camera(0)) + 53), (camera_get_view_y(view_get_camera(0)) + 160));
 draw_sprite(spr_carteles, estilo_logo(), (camera_get_view_x(view_get_camera(0)) + 300), (camera_get_view_y(view_get_camera(0)) + 84));
 draw_sprite(spr_cards_entorno, entorno_image, (camera_get_view_x(view_get_camera(0)) + 302), (camera_get_view_y(view_get_camera(0)) + 111));
 draw_sprite(spr_day_night_icon, modo_noche, (camera_get_view_x(view_get_camera(0)) + 330), (camera_get_view_y(view_get_camera(0)) + 121));

@@ -4,7 +4,10 @@ import { puenteServidor, puenteRoute, PuenteError } from "./puente.js";
 import { tieneBloqueo, leerBloqueos } from "./bloqueos.js";
 import { Salas } from "./salas.js";
 import { crearAmigos } from "./amigos.js";
+import { crearMundos } from "./mundos.js";
 import { crearVinculos } from "./vinculos.js";
+import { crearComentarios } from "./comentarios.js";
+import { fichaExtra, sumarStats } from "./estadisticas.js";
 export { Salas };
 // Servidor online de OpenWE: cuentas y niveles mundiales.
 // Cloudflare Worker + D1. Sin dependencias.
@@ -104,6 +107,14 @@ function makerIdFromCode(code) {
 
 // Amigos, notificaciones y chat: se crea al primer uso (necesita funciones de este archivo)
 let AMIGOS = null;
+let MUNDOS = null;
+let COMENTARIOS = null;
+function comentarios() {
+	return COMENTARIOS ??= crearComentarios({ HttpError, json, readJson, cleanText, toInt, now, currentUser, exigir });
+}
+function mundos() {
+	return MUNDOS ??= crearMundos({ HttpError, json, readJson, toInt, now, currentUser, exigir, newLevelCode, hashSemilla });
+}
 function amigos() {
 	return AMIGOS ??= crearAmigos({ HttpError, json, readJson, cleanText, now, currentUser, makerIdFromCode });
 }
@@ -286,7 +297,7 @@ async function logout(request, env) {
 // --- Niveles ---
 
 const LEVEL_COLUMNS =
-	"l.code, l.name, l.description, l.style, l.theme, l.theme2, l.tag1, l.tag2, l.plays, l.clears, l.likes, l.boos, l.promising, l.kaizo, l.created_at, l.record_ms, (SELECT ru.username FROM users ru WHERE ru.id = l.record_user) AS record_name, u.username AS author, u.character AS author_character, u.outfit AS author_outfit";
+	"l.code, l.name, l.description, l.style, l.theme, l.theme2, l.tag1, l.tag2, l.plays, l.clears, l.likes, l.boos, l.promising, l.kaizo, l.created_at, l.comments, l.comments_lock, l.record_ms, (SELECT ru.username FROM users ru WHERE ru.id = l.record_user) AS record_name, u.username AS author, u.character AS author_character, u.outfit AS author_outfit";
 
 const SORTS = {
 	recent: "l.created_at DESC",
@@ -491,11 +502,11 @@ async function publishLevel(request, env) {
 		const code = newLevelCode();
 		try {
 			await env.DB.prepare(
-				"INSERT INTO levels (code, user_id, name, description, style, theme, theme2, tag1, tag2, data, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+				"INSERT INTO levels (code, user_id, name, description, style, theme, theme2, tag1, tag2, data, created_at, lang, comments_lock) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 			).bind(
 				code, user.id, name, cleanText(body.description, 120),
 				toInt(body.style, 0), toInt(body.theme, 0), Math.max(-1, Math.min(14, toInt(body.theme2, -1))), toInt(body.tag1, -1), toInt(body.tag2, -1),
-				data, now(), Math.max(-1, Math.min(4, toInt(body.lang, -1)))
+				data, now(), Math.max(-1, Math.min(4, toInt(body.lang, -1))), toInt(body.comments_lock, 0) === 1 ? 1 : 0
 			).run();
 			await amigos().avisarNivelNuevo(env, user.id, code);   // aviso a tus amigos
 			return json({ code }, 201);
@@ -511,6 +522,7 @@ async function deleteLevel(request, code, env) {
 	exigir(user, "borrar_propios");
 	const res = await env.DB.prepare("DELETE FROM levels WHERE code = ? AND user_id = ?").bind(code, user.id).run();
 	if (!res.meta.changes) throw new HttpError(404, "nivel_no_encontrado");
+	try { await env.DB.prepare("DELETE FROM level_comments WHERE code = ?").bind(code).run(); } catch {}
 	return json({ ok: true });
 }
 
@@ -620,6 +632,27 @@ async function endlessRecord(request, url, env) {
 
 // Partidas de Sin Fin guardadas en la cuenta, una por dificultad. lives = 0: no hay partida (Game Over), pero se
 // recuerda "lost" (partidas perdidas), que cambia el nivel con el que empieza la siguiente
+// Modo Historia: encargos hechos (h, uno por cifra), partes del castillo (p: 0, 1 en obras, 2 terminada) y monedas.
+// Al guardar se junta con lo que ya había: lo hecho en otro dispositivo no se pierde
+async function historia(request, env, method) {
+	const user = await currentUser(request, env);
+	try {
+		const a = await env.DB.prepare("SELECT m, h, p, fin, seen FROM story_runs WHERE user_id = ?").bind(user.id).first();
+		if (method === "GET") return json(a ?? { m: 0, h: "", p: "", fin: 0, seen: 0 });
+		const b = await readJson(request);
+		if (!/^[01]{120}$/.test(b.h) || !/^[012]{12}$/.test(b.p)) throw new HttpError(400, "datos_no_validos");
+		const mayor = (x, y) => (y && y.length === x.length) ? [...x].map((c, i) => (c > y[i] ? c : y[i])).join("") : x;
+		const entre = (v, z) => Math.max(0, Math.min(z, toInt(v, 0)));
+		await env.DB.prepare(
+			"INSERT INTO story_runs (user_id, m, h, p, fin, seen, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (user_id) DO UPDATE SET m = ?2, h = ?3, p = ?4, fin = ?5, seen = ?6, updated_at = ?7"
+		).bind(user.id, entre(b.m, 99999), mayor(b.h, a?.h), mayor(b.p, a?.p), Math.max(entre(b.fin, 1), a?.fin ?? 0), Math.max(entre(b.seen, 2), a?.seen ?? 0), now()).run();
+		return json({ ok: true });
+	} catch (e) {
+		if (/no such table/i.test(String(e?.message ?? e))) throw new HttpError(404, "ruta_no_encontrada");   // falta la migración: se sigue con lo del dispositivo
+		throw e;
+	}
+}
+
 async function endlessRuns(request, env) {
 	const user = await currentUser(request, env);
 	exigir(user, "sinfin");
@@ -694,6 +727,7 @@ async function profile(request, url, env) {
 		if (k >= 0 && k < 4) { endless[k] = Number(r.best) | 0; endlessRank[k] = Number(r.puesto) | 0; }
 	}
 	return json({
+		...(await fichaExtra(env, uid, now())),
 		name: u.username, character: Number(u.character) | 0,
 		uploaded: Number(n.n) | 0, maker_points: pts, plays: Number(n.plays) | 0,
 		cleared: Number(sup.results[0]?.n) | 0, played: Number(jug.results[0]?.n) | 0,
@@ -797,10 +831,18 @@ async function route(request, env, ctx) {
 	if (path === "/api/me/name" && method === "POST") return setName(request, env);
 	if (path === "/api/me/outfit" && method === "GET") return getOutfit(request, env);
 	if (path === "/api/me/outfit" && method === "POST") return setOutfit(request, env);
+	// Partidas, intentos y vidas perdidas para la ficha
+	if (path === "/api/me/stats" && method === "POST") { const yo = await currentUser(request, env); await sumarStats(env, yo.id, await readJson(request)); return json({ ok: true }); }
+	if (path === "/api/me/story" && (method === "GET" || method === "POST")) return historia(request, env, method);
 	if (path === "/api/profile" && method === "GET") return profile(request, url, env);
 	// Amigos, notificaciones y chat (amigos.js)
 	if (path.startsWith("/api/friends") || path.startsWith("/api/notifications") || path === "/api/chat") {
 		const r = await amigos().ruta(request, url, path, method, env);
+		if (r) return r;
+	}
+	// Supermundos y Contrarrelojes Ninji (mundos.js)
+	if (path.startsWith("/api/worlds") || path.startsWith("/api/ninji")) {
+		const r = await mundos().ruta(request, url, path, method, env);
 		if (r) return r;
 	}
 	if (path.startsWith("/api/discord/")) {
@@ -824,6 +866,10 @@ async function route(request, env, ctx) {
 	if (path === "/api/levels" && method === "GET") return listLevels(request, url, env);
 	if (path === "/api/levels" && method === "POST") return publishLevel(request, env);
 
+	if (path.startsWith("/api/levels/")) {
+		const r = await comentarios().ruta(request, url, path, method, env);
+		if (r) return r;
+	}
 	const m = path.match(/^\/api\/levels\/([0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3})(\/data|\/vote|\/report|\/clear)?$/i);
 	if (m) {
 		const code = m[1].toUpperCase();

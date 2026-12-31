@@ -1,5 +1,5 @@
 image_index = write
-if (obj_persistent.modo_android == 0)
+if (!teclado_movil())
 {
     if (write == 1)
     {

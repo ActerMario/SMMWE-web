@@ -62,6 +62,10 @@ if room == rm_editor or room == rm_title or room == rm_guardabot  or room = rm_c
 	global.dsm = 0
 	global.aniv_activo = 0
 }
+// Modo Historia: al salir de un encargo se vuelve a la obra, no al Guardabot
+if (room == rm_guardabot && global.hist_activo) { room_goto(rm_course_world); exit }
+if (room == rm_editor || room == rm_title) global.hist_activo = 0
+if (room == rm_title) global.nm_vuelta = undefined   // (ver obj_online_mundo)
 /*
 if (room == rm_title)
 	{

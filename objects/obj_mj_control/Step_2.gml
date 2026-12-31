@@ -2,6 +2,12 @@
 if (!global.mj_activo) exit
 // Animación de muerte de los que reaparecen (se dibuja en Draw)
 if (!instance_exists(obj_menu_pausa))
+for (var i = array_length(burb_pop) - 1; i >= 0; i--)
+{
+	burb_pop[i].t++
+	if (burb_pop[i].t > 14) array_delete(burb_pop, i, 1)
+}
+if (!instance_exists(obj_menu_pausa))
 for (var i = array_length(muertes) - 1; i >= 0; i--)
 {
 	var _d = muertes[i]
@@ -14,7 +20,7 @@ for (var i = array_length(muertes) - 1; i >= 0; i--)
 }
 if (instance_exists(obj_menu_pausa) || instance_exists(obj_mariostart)) exit
 mj_contactos()   // choques y rebotes entre jugadores
-if (instance_exists(obj_player_goal_parent) && global.mp_red) mp_fin_nivel()
+if (instance_exists(obj_player_goal_parent) && global.mp_red) { est_suma("co_clears"); mp_fin_nivel() }
 // En red, durante la cuenta atrás nadie pasa de la barrera de salida
 if (global.mp_red && global.mp_cuenta >= 0 && web_mp_frame() < global.mp_cuenta + MP_CUENTA)
 	with (obj_mario)

@@ -32,6 +32,7 @@ function snd3dw_activo() {
 // Lo mismo con Newer (scr_newer): sus sonidos son los snw_*
 function snd3dw_play(_s, _prio, _loop, _gain = 1, _off = 0, _pitch = 1) {
 	var _t = -1, _clave = string(_s), _orig = _s;
+	sonido_red_pon(_s, _loop)
 	if (snd3dw_activo()) _t = snd3dw_de(_s);
 	else if (newer_es()) _t = snd3dw_de(_s, "snw_");
 	if (_t != -1) _s = _t;
@@ -143,14 +144,34 @@ function musica_desde(_s, _seg) {
 	return _v
 }
 
+// En red, el juego no puede preguntar al altavoz si algo suena todavía (en un equipo puede tardar en cargar y en otro no, y el
+// botón P acabaría en momentos distintos): se cuenta en fotogramas. La duración, en centésimas, es igual en todas las versiones
+function sonido_red() { return variable_global_exists("mp_red") && global.mp_red }
+function sonido_red_pon(_s, _loop) {
+	if (!sonido_red()) exit
+	if (_loop && _s != scr_snd_switchsong()) exit   // (la música y los demás bucles no deciden nada en el juego)
+	variable_struct_set(global.mp_sonido, string(_s), _loop ? 1000000000 : web_mp_frame() + ceil(round(audio_sound_length(_s) * 100) * 0.6) + 1)
+}
 function snd3dw_playing(_s) {
+	if (sonido_red())
+	{
+		var _k = string(_s)
+		if (variable_struct_exists(global.mp_sonido, _k)) return web_mp_frame() < variable_struct_get(global.mp_sonido, _k)
+		if (_s == scr_snd_switchsong()) return false
+	}
 	if (audio_is_playing(_s)) return true;
 	var _t = snd3dw_de(_s), _u = snd3dw_de(_s, "snw_");
 	return (_t != -1 && audio_is_playing(_t)) || (_u != -1 && audio_is_playing(_u));
 }
 
+function snd3dw_pausado(_s) {
+	var _t = snd3dw_de(_s), _u = snd3dw_de(_s, "snw_")
+	return audio_is_paused(_s) || (_t != -1 && audio_is_paused(_t)) || (_u != -1 && audio_is_paused(_u))
+}
+
 function snd3dw_stop(_s) {
 	audio_stop_sound(_s);
+	if (sonido_red() && variable_struct_exists(global.mp_sonido, string(_s))) variable_struct_remove(global.mp_sonido, string(_s))
 	var _t = snd3dw_de(_s), _u = snd3dw_de(_s, "snw_");
 	if (_t != -1) audio_stop_sound(_t);
 	if (_u != -1) audio_stop_sound(_u);

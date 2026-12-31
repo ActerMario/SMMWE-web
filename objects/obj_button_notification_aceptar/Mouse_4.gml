@@ -12,8 +12,8 @@ and obj_input_desc.new_texto != "" {
         {
             with (instance_create((camera_get_view_x(view_get_camera(0)) + 357), (camera_get_view_y(view_get_camera(0)) + 192), obj_load_image))
                 pos = 1
-            global.instance_deactivate = 0
-            alarm[0] = 12
+            duerme = 1
+            alarm[0] = 9
         }
     }
 }

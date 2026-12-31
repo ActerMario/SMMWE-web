@@ -61,21 +61,54 @@ function online_request(_method, _path, _body) {
 	return _id
 }
 
+// Durante el fundido de entrada a una pantalla todo está desactivado y las respuestas del servidor se perderían:
+// obj_persistent las guarda y las reparte al terminar. red_resp() da la que toca, la guardada o la que acaba de llegar.
+function red_resp() {
+	if (global.red_hay) return global.red_mapa
+	return async_load
+}
+function red_guarda() {
+	if (array_length(global.red_guardadas) < 40)
+		array_push(global.red_guardadas, [async_load[? "id"], async_load[? "status"], async_load[? "result"], async_load[? "http_status"]])
+}
+function red_reparte() {
+	var _g = global.red_guardadas
+	global.red_guardadas = []
+	for (var _i = 0; _i < array_length(_g); _i++)
+	{
+		var _r = _g[_i]
+		global.red_mapa[? "id"] = _r[0]
+		global.red_mapa[? "status"] = _r[1]
+		global.red_mapa[? "result"] = _r[2]
+		global.red_mapa[? "http_status"] = _r[3]
+		global.red_hay = true
+		with (obj_online_mundo) event_perform(ev_other, 62)
+		with (obj_supermundo) event_perform(ev_other, 62)
+		with (obj_nj_menu) event_perform(ev_other, 62)
+		with (obj_sinfin) event_perform(ev_other, 62)
+		with (obj_comentarios) event_perform(ev_other, 62)
+		with (obj_com_nivel) event_perform(ev_other, 62)
+		with (obj_guardabot) event_perform(ev_other, 62)
+		with (obj_superado_bg) event_perform(ev_other, 62)
+		global.red_hay = false
+	}
+}
+
 // Convierte la respuesta de una petición (async_load) en un struct; añade .ok y .error.
 function online_parse_response() {
-	var _res = {}
-	var _text = async_load[? "result"]
+	var _res = {}, _al = red_resp()
+	var _text = _al[? "result"]
 	if (is_string(_text) && _text != "")
 	{
 		try { _res = json_parse(_text) } catch (_e) { _res = {} }
 	}
 	if (!is_struct(_res))
 		_res = {}
-	var _code = async_load[? "http_status"]
-	_res.ok = (async_load[? "status"] == 0 && _code >= 200 && _code < 300)
+	var _code = _al[? "http_status"]
+	_res.ok = (_al[? "status"] == 0 && _code >= 200 && _code < 300)
 	_res.status = _code
 	if (!_res.ok && !variable_struct_exists(_res, "error"))
-		_res.error = (async_load[? "status"] < 0) ? "sin_conexion" : "error_" + string(_code)
+		_res.error = (_al[? "status"] < 0) ? "sin_conexion" : "error_" + string(_code)
 	return _res
 }
 
@@ -90,7 +123,10 @@ function online_error_text(_code) {
 		case "credenciales_incorrectas": return tr("Usuario o contraseña incorrectos", "Wrong username or password", "Usuário ou senha incorretos", "Utente o password errati", "用户名或密码错误");
 		case "sesion_invalida": case "sin_sesion": return tr("Inicia sesión otra vez", "Please log in again", "Inicie sessão novamente", "Accedi di nuovo", "请重新登录");
 		case "demasiados_intentos": return tr("Demasiados intentos. Espera 5 minutos", "Too many attempts. Wait 5 minutes", "Muitas tentativas. Espere 5 minutos", "Troppi tentativi. Attendi 5 minuti", "尝试次数过多，请等待5分钟");
+		case "nivel_ajeno": return tr("En tus mundos solo puedes poner niveles tuyos", "You can only use your own courses in your worlds", "Nos teus mundos só podes pôr níveis teus", "Nei tuoi mondi puoi mettere solo livelli tuoi", "你的世界里只能放自己的关卡");
 		case "nivel_invalido": return tr("El nivel está dañado", "The level file is damaged", "O nível está danificado", "Il livello è danneggiato", "关卡文件已损坏");
+		case "mundo_invalido": return tr("El supermundo no está completo", "The Super World is not complete", "O supermundo não está completo", "Il super mondo non è completo", "超级世界不完整");
+		case "mundo_no_encontrado": return tr("Ese supermundo ya no existe", "That Super World no longer exists", "Esse supermundo já não existe", "Questo super mondo non esiste più", "该超级世界已不存在");
 		case "nivel_demasiado_grande": return tr("El nivel es demasiado grande", "The level is too big", "O nível é grande demais", "Il livello è troppo grande", "关卡太大");
 		case "demasiadas_publicaciones": return tr("Has publicado muchos niveles; espera un rato", "Too many uploads, wait a bit", "Muitas publicações; espere um pouco", "Troppe pubblicazioni, aspetta un po'", "发布过多，请稍后再试");
 		case "nivel_no_encontrado": return tr("Ese nivel ya no existe", "That level no longer exists", "Esse nível não existe mais", "Questo livello non esiste più", "该关卡已不存在");
@@ -102,7 +138,12 @@ function online_error_text(_code) {
 		case "demasiados_amigos": return tr("Tienes demasiados amigos", "Too many friends", "Tens amigos demais", "Troppi amici", "好友太多了");
 		case "no_sois_amigos": return tr("Ya no sois amigos", "You are not friends", "Não são amigos", "Non siete amici", "你们不是好友");
 		case "demasiados_mensajes": return tr("Vas muy rápido; espera un poco", "Slow down a bit", "Muito rápido; espera um pouco", "Rallenta un po'", "发送太快了");
-		case "no_disponible": return tr("No disponible en este servidor", "Not available on this server", "Indisponível neste servidor", "Non disponibile su questo server", "此服务器不可用");
+		case "ruta_no_encontrada": case "no_disponible": return tr("No disponible en este servidor", "Not available on this server", "Indisponível neste servidor", "Non disponibile su questo server", "此服务器不可用");
+		case "comentario_vacio": return tr("Primero escribe o dibuja algo", "Write or draw something first", "Escreva ou desenhe algo primeiro", "Prima scrivi o disegna qualcosa", "请先写点或画点什么");
+		case "dibujo_invalido": case "sello_invalido": case "datos_no_validos": return tr("No se pudo publicar el comentario", "The comment could not be posted", "Não foi possível publicar o comentário", "Impossibile pubblicare il commento", "评论发布失败");
+		case "comentario_no_encontrado": return tr("Ese comentario ya no existe", "That comment no longer exists", "Esse comentário já não existe", "Questo commento non esiste più", "该评论已不存在");
+		case "demasiados_comentarios": return tr("Vas muy rápido: espera un poco para comentar", "Slow down: wait a bit before commenting", "Muito rápido: espere um pouco para comentar", "Rallenta: aspetta un po' prima di commentare", "评论太快了，请稍等");
+		case "sin_permiso": return tr("No puedes hacer eso", "You can't do that", "Você não pode fazer isso", "Non puoi farlo", "没有权限");
 		case "sin_conexion": return tr("No se pudo conectar con el servidor", "Could not reach the server", "Não foi possível conectar ao servidor", "Impossibile connettersi al server", "无法连接服务器");
 	}
 	// Algo que un administrador le ha bloqueado a esta cuenta (bloqueado_publicar, bloqueado_votar...)
@@ -642,4 +683,11 @@ function nivel_se_lee(_archivo) {
 	if (_ok) _ok = swe_351_es_mapa(ds_map_find_value(_m, "MAIN"))
 	ds_map_destroy(_m)
 	return _ok
+}
+
+// Texto en varias líneas que nunca se sale de su caja: si no cabe, se hace más pequeño
+function texto_en_caja(_x, _y, _t, _sep, _w, _h) {
+	var _e = 1
+	while (_e > 0.5 && string_height_ext(_t, _sep, _w / _e) * _e > _h) _e -= 0.05
+	draw_text_ext_transformed(_x, _y, _t, _sep, _w / _e, _e, _e, 0)
 }

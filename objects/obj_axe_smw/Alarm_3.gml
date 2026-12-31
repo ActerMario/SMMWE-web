@@ -10,7 +10,7 @@ if ((!snd3dw_playing(snd_SMB_course_clear_castle)) && (!snd3dw_playing(snd_SMB_c
     else if (global.level_g == 1)
     {
         // Nivel de los Niveles Mundiales: pantalla de ¡NIVEL SUPERADO! con los votos (como en 3.5.1)
-        if (global.nm_play != 0)
+        if (global.nm_play != 0 || global.hist_activo)
         {
             instance_create(camera_get_view_x(view_get_camera(0)), camera_get_view_y(view_get_camera(0)), obj_superado_bg)
             exit

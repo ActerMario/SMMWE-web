@@ -49,6 +49,11 @@
 #macro MII_NARIZ 44
 #macro MII_NARIZ_Y 45
 #macro MII_GORRO 46              // 0 ninguno, 1-32 los de Super Mario Maker 2
+#macro MII_CAMISA 47             // la ropa de Super Mario Maker 2: 0 la del color del Mii, 1-33 camisetas
+#macro MII_PANTALON 48           // 0 los de siempre, 1-21
+#macro MII_TRAJE 49              // 0 ninguno, 1-28 (tapa la camiseta y el pantalón)
+#macro MII_PANTALON_C 50         // color de los de siempre: 0 el suyo, 1-12 los del Mii
+#macro MII_T 51                  // cuántos números son en total
 
 function mii_ini()
 {
@@ -58,11 +63,11 @@ function mii_ini()
 	global.mii_usar = 0         // 1 = sales con tu Mii en Niveles Mundiales
 	global.mii_tapado = false   // cambiando la ropa o la cara de Mario se ve a Mario
 	global.mii_img = ds_map_create()
-	global.mii_max = [99, 5, 127, 6, 99, 7, 7, 59, 12, 18, 6, 99, 11, 8, 23, 12, 18, 9, 11, 11, 11, 11, 1, 99, 7, 8, 20, 99, 1, 131, 127, 8, 1, 16, 30, 6, 99, 8, 35, 18, 8, 5, 16, 8, 17, 18, 32]
+	global.mii_max = [99, 5, 127, 6, 99, 7, 7, 59, 12, 18, 6, 99, 11, 8, 23, 12, 18, 9, 11, 11, 11, 11, 1, 99, 7, 8, 20, 99, 1, 131, 127, 8, 1, 16, 30, 6, 99, 8, 35, 18, 8, 5, 16, 8, 17, 18, 32, 33, 21, 28, 12]
 }
 function mii_defecto()
 {
-	return [8, 0, 64, 3, 8, 4, 4, 2, 2, 12, 3, 1, 6, 4, 6, 2, 10, 0, 0, 0, 0, 0, 0, 8, 4, 0, 10, 1, 0, 33, 64, 4, 0, 2, 20, 3, 19, 4, 23, 13, 4, 0, 10, 4, 1, 9, 0]
+	return [8, 0, 64, 3, 8, 4, 4, 2, 2, 12, 3, 1, 6, 4, 6, 2, 10, 0, 0, 0, 0, 0, 0, 8, 4, 0, 10, 1, 0, 33, 64, 4, 0, 2, 20, 3, 19, 4, 23, 13, 4, 0, 10, 4, 1, 9, 0, 0, 0, 0, 0]
 }
 // Un Mii al azar (las partes en su sitio normal, para que salga una cara)
 function mii_azar()
@@ -83,6 +88,7 @@ function mii_azar()
 	_m[MII_BOCA] = irandom(35)
 	_m[MII_BOCA_C] = 19 + irandom(4)
 	_m[MII_COLOR] = irandom(11)
+	_m[MII_PANTALON_C] = irandom(12)
 	_m[MII_ALTO] = 30 + irandom(70)
 	_m[MII_PESO] = 30 + irandom(70)
 	if (irandom(4) == 0) _m[MII_GAFAS] = 1 + irandom(7)
@@ -91,6 +97,12 @@ function mii_azar()
 	if (irandom(5) == 0) _m[MII_MAQUI] = irandom(11)
 	if (_g == 0 && irandom(4) == 0) { _m[MII_BIGOTE] = irandom(5); _m[MII_BARBA] = irandom(5) }
 	if (irandom(3) == 0) _m[MII_GORRO] = 1 + irandom(31)
+	if (irandom(3) == 0) _m[MII_TRAJE] = 1 + irandom(27)
+	else
+	{
+		if (irandom(3) > 0) _m[MII_CAMISA] = 1 + irandom(32)
+		if (irandom(3) > 0) _m[MII_PANTALON] = 1 + irandom(20)
+	}
 	return _m
 }
 function mii_hex2(_v)
@@ -98,11 +110,11 @@ function mii_hex2(_v)
 	var _d = "0123456789abcdef"
 	return string_char_at(_d, (_v div 16) + 1) + string_char_at(_d, (_v mod 16) + 1)
 }
-// Código: el de Mii Studio (47 bytes: cada uno mezclado con el anterior) y un byte más con el gorro
+// Código: el de Mii Studio (47 bytes: cada uno mezclado con el anterior) y uno más por el gorro y cada prenda
 function mii_codigo(_m)
 {
 	var _s = "00", _p = 0
-	for (var i = 0; i <= MII_N; i++)
+	for (var i = 0; i < MII_T; i++)
 	{
 		_p = (7 + (_m[i] ^ _p)) & 255
 		_s += mii_hex2(_p)
@@ -117,7 +129,12 @@ function mii_sufijo()
 	var _s = ".000000000000000000" + string(global.mii_usar)
 	for (var i = 0; i < MII_N; i++)
 	{
-		var _n = string(global.mii[i] + ((i == MII_GENERO) ? global.mii[MII_GORRO] * 2 : 0))   // el gorro va con el género: así el servidor no cambia
+		var _e = global.mii[i]   // el gorro y la ropa van subidos a números pequeños: así el servidor no cambia
+		if (i == MII_GENERO) _e += global.mii[MII_GORRO] * 2
+		else if (i == MII_COLOR) _e += global.mii[MII_CAMISA] * 12
+		else if (i == MII_PELO_GIRO) _e += (global.mii[MII_PANTALON] + global.mii[MII_PANTALON_C] * 22) * 2
+		else if (i == MII_LUNAR) _e += global.mii[MII_TRAJE] * 2
+		var _n = string(_e)
 		while (string_length(_n) < 3) _n = "0" + _n
 		_s += _n
 	}
@@ -137,6 +154,9 @@ function mii_de_texto(_s)
 		{
 			var _v = real(string_copy(_s, _p + 20 + i * 3, 3))
 			if (i == MII_GENERO) { _m[MII_GORRO] = clamp(_v div 2, 0, 32); _v = _v mod 2 }
+			else if (i == MII_COLOR) { _m[MII_CAMISA] = clamp(_v div 12, 0, 33); _v = _v mod 12 }
+			else if (i == MII_PELO_GIRO) { _m[MII_PANTALON] = (_v div 2) mod 22; _m[MII_PANTALON_C] = clamp(_v div 44, 0, 12); _v = _v mod 2 }
+			else if (i == MII_LUNAR) { _m[MII_TRAJE] = clamp(_v div 2, 0, 28); _v = _v mod 2 }
 			_m[i] = clamp(_v, 0, global.mii_max[i])
 		}
 		return [(string_char_at(_s, _p + 19) == "1") ? 1 : 0, _m]
@@ -170,7 +190,7 @@ function mii_de_codigo(_cod)
 	if (ds_map_exists(global.mii_cod, _cod)) return ds_map_find_value(global.mii_cod, _cod)
 	if (ds_map_size(global.mii_cod) > 300) ds_map_clear(global.mii_cod)
 	var _m = mii_defecto(), _p = 0, _d = "0123456789abcdef"
-	for (var i = 0; i <= MII_N; i++)
+	for (var i = 0; i < MII_T && string_length(_cod) >= 4 + i * 2; i++)
 	{
 		var _v = (string_pos(string_char_at(_cod, 3 + i * 2), _d) - 1) * 16 + string_pos(string_char_at(_cod, 4 + i * 2), _d) - 1
 		_m[i] = clamp(((_v - 7 + 256) mod 256) ^ _p, 0, global.mii_max[i])
@@ -196,7 +216,7 @@ function mii_dibujar_cara(_cod, _x, _y, _w, _h)
 		var _pw = round(_w * _d), _ph = round(_h * _d), _e = min(_pw / 7.6, _ph / ((_gr > 0) ? 8.9 : 7.5)), _ca = m3_cara_de(_m, _cod, false), _sf = surface_create(_pw, _ph)
 		surface_set_target(_sf)
 		draw_clear_alpha(c_black, 0)
-		m3_modelo(_m, _ca, _pw / 2, _ph, _e, 0, 0, 0, false)
+		m3_modelo(_m, _ca, _pw / 2, _ph, _e, 0, 0, 0, 0)
 		surface_reset_target()
 		_s = sprite_create_from_surface(_sf, 0, 0, _pw, _ph, false, false, 0, 0)
 		surface_free(_sf)
@@ -221,16 +241,25 @@ function mii_dibujar_cuerpo(_cod, _x, _y, _alto)
 {
 	m3_ini()
 	if (!m3_listo()) return true
-	var _d = global.hd ? 2 : 1, _m = mii_de_codigo(_cod), _t = ceil(_alto * 0.9) * 2 * _d, _e = 1, _yaw = 0, _pit = 0, _sm = global.m3.sf
+	var _d = global.hd ? 2 : 1, _m = mii_de_codigo(_cod), _t = ceil(_alto * 0.9) * 2 * _d, _e = 1, _yaw = 0, _pit = 0, _zo = 1, _sm = global.m3.sf
 	if (_alto > 90)
 	{
-		array_push(global.m3_zonas, [_x - _alto * 0.42, _y - _alto * 1.12, _x + _alto * 0.42, _y + 4])
+		array_push(global.m3_zonas, [_x - _alto * 0.42, _y - _alto * 1.12, _x + _alto * 0.42, _y + 4, global.m3_zoom])
+		if (global.m3_zoom) _zo = global.m3_giro.zoom
+		global.m3_zoom = false
 		_yaw = global.m3_giro.yaw
 		_pit = global.m3_giro.pit
 	}
 	// los muy altos (o con gorro) se dibujan un poco más pequeños para que quepan
 	var _total = (_m[MII_ALTO] * 0.77 / 128 + 0.5) * 7.57 + 6.7 + ((_m[MII_GORRO] > 0) ? 1.4 : 0)
+	var _mesa = (_alto > 90 && global.m3_mesa)   // la peana de SMM2, vista un poco desde arriba
+	global.m3_mesa = false
+	if (_mesa) _pit += 10
 	_e = _alto * _d / max(13.4, _total / ((_alto > 90) ? 1.12 : 1.04))
+	// Al acercarlo, el centro sube del cuerpo a la cabeza
+	var _cen = _alto * _d / 2 / _e
+	_cen = lerp(_cen, _total - 3.6, clamp((_zo - 1) / 1.4, 0, 1))
+	_e *= _zo
 	m3_postura()
 	var _ca = m3_cara_de(_m, _cod, (current_time mod 3700) < 130), _s = ds_map_exists(_sm, _t) ? ds_map_find_value(_sm, _t) : -1
 	if (_s == -1 || !surface_exists(_s))
@@ -240,8 +269,14 @@ function mii_dibujar_cuerpo(_cod, _x, _y, _alto)
 	}
 	surface_set_target(_s)
 	draw_clear_alpha(c_black, 0)
-	m3_modelo(_m, _ca, _t / 2, _t / 2, _e, _alto * _d / 2 / _e, _yaw, _pit, true)
+	m3_modelo(_m, _ca, _t / 2, _t / 2, _e, _cen, _yaw, _pit, 1, _mesa ? _alto * _zo * _d / 13.4 * 0.685 / _e : 0)
 	surface_reset_target()
+	if (_zo > 1)   // (acercado, solo lo que cabe en su recuadro)
+	{
+		var _rw = floor(_alto * 0.67) * _d, _r1 = floor(_alto * 0.62) * _d, _r2 = floor(_alto * 0.54) * _d
+		draw_surface_part_ext(_s, _t / 2 - _rw, _t / 2 - _r1, _rw * 2, _r1 + _r2, round(_x * _d) / _d - _rw / _d, round((_y - _alto / 2) * _d) / _d - _r1 / _d, 1 / _d, 1 / _d, c_white, 1)
+		return true
+	}
 	draw_surface_ext(_s, round(_x * _d) / _d - _t / _d / 2, round((_y - _alto / 2) * _d) / _d - _t / _d / 2, 1 / _d, 1 / _d, 0, c_white, 1)
 	return true
 }
@@ -366,8 +401,18 @@ function mii_editor_ini()
 		{ p: [[MII_BIGOTE, 315, 6], [MII_BARBA, 321, 6]], c: [MII_BARBA_C], l: _pelo, a: [[MII_BIGOTE_Y, 0, 1], [MII_BIGOTE_TAM, 4, 5]] },
 		{ p: [[MII_LUNAR, 327, 2]], c: [], l: [], a: [[MII_LUNAR_Y, 0, 1], [MII_LUNAR_X, 12, 13], [MII_LUNAR_TAM, 4, 5]] },
 		{ p: [[MII_GENERO, 329, 2]], c: [MII_COLOR], l: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], a: [[MII_ALTO, 1, 0], [MII_PESO, 9, 8]] },
-		{ p: [[MII_GORRO, 0, 33]], c: [], l: [], a: [] }
+		{ p: [[MII_GORRO, 0, 33]], c: [], l: [], a: [] },
+		{ p: [[MII_CAMISA, 0, 34]], c: [MII_COLOR], l: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], a: [] },
+		{ p: [[MII_PANTALON, 0, 22]], c: [MII_PANTALON_C], l: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], a: [] },
+		{ p: [[MII_TRAJE, 0, 29]], c: [MII_COLOR], l: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], a: [] }
 	]
+}
+// Cuántos colores se enseñan: los de la ropa, solo con la lisa puesta
+function mii_pest_col(_t)
+{
+	if (_t == 11 || _t == 13) { if (global.mii[MII_CAMISA] > 0 || global.mii[MII_TRAJE] > 0) return 0 }
+	if (_t == 12) { if (global.mii[MII_PANTALON] > 0 || global.mii[MII_TRAJE] > 0) return 0 }
+	return array_length(global.mii_pest[_t].l)
 }
 // Páginas de una pestaña: cada una, [parte, primera opción, cuántas] (12 por página; las listas cortas no se mezclan)
 function mii_paginas(_t)
@@ -381,5 +426,6 @@ function mii_color(_q, _v)
 {
 	if (_q == MII_PIEL) return global.mii_rgb_piel[_v]
 	if (_q == MII_COLOR) return global.mii_rgb_ropa[_v]
+	if (_q == MII_PANTALON_C) return (_v == 0) ? make_colour_rgb(80, 72, 66) : global.mii_rgb_ropa[_v - 1]
 	return global.mii_rgb[min(_v, array_length(global.mii_rgb) - 1)]
 }

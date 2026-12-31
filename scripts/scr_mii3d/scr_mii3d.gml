@@ -9,8 +9,10 @@ function m3_ini()
 {
 	if (variable_global_exists("m3")) exit
 	global.m3 = { ok: false, pedido: false, dat: -1, base: 0, idx: undefined, vb: ds_map_create(), an: ds_map_create(), f: -1, caras: ds_map_create(), ord: [], sf: ds_map_create(),
-		op: -1, opk: "", celda: -1, tmp: -1 }
+		op: -1, opk: "", opf: array_create(12, -1), opt: 0, celda: -1, tmp: -1, ropa: array_create(6, -1), rani: ds_map_create(), mesa: -1 }
 	global.m3_pose = array_create(240, 0)
+	global.m3_firme = undefined                 // de pie, para enseñar la ropa
+	global.m3_mesa = false                      // el próximo Mii grande, en su peana
 	global.m3_ant = array_create(240, 0)
 	global.m3_quieto = array_create(240, 0)     // solo la cabeza, sin cuerpo
 	global.m3_quieto[M3_CAB * 12] = 1; global.m3_quieto[M3_CAB * 12 + 5] = 1; global.m3_quieto[M3_CAB * 12 + 10] = 1
@@ -21,7 +23,8 @@ function m3_ini()
 	global.m3_mez = 0           // cuándo se cambió de animación (se mezclan)
 	global.m3_cuadro = -1
 	global.m3_zonas = []
-	global.m3_giro = { yaw: 0, pit: 0, vy: 0, vp: 0, cogido: false, mx: 0, my: 0, mov: 0, vista: 0 }
+	global.m3_giro = { yaw: 0, pit: 0, vy: 0, vp: 0, cogido: false, mx: 0, my: 0, mov: 0, vista: 0, zoom: 1, zq: 1, dos: -1 }
+	global.m3_zoom = false   // (el siguiente Mii grande se puede acercar: el del editor)
 	global.m3_ojo_g = [3,4,4,4,3,4,4,4,3,4,4,4,4,3,3,4,4,4,3,3,4,3,4,3,3,4,3,4,4,3,4,4,4,3,3,3,4,4,3,3,3,4,4,3,3,3,3,3,3,3,3,3,4,4,4,4,3,4,4,3]
 	global.m3_ceja_g = [6,6,5,7,6,7,6,7,4,7,6,8,5,5,6,6,7,7,6,6,5,6,7,5]
 	global.m3_gor = [[1, 4.08, 0.411], [1, 4.15, 0.382], [3, 1.62, 1.23], [2, 3.24, 0.584], [2, 2.98, 0.689], [3, 1.13, 1.429], [2, 2.77, 0.771], [2, 3.55, 0.506], [1, 4.13, 0.289], [2, 2.96, 0.704], [2, 3.4, 0.65], [1, 4.21, 0.195], [0, 4.47, 0.092], [2, 2.75, 0.785], [2, 2.9, 0.726], [1, 3.75, 0.379], [1, 4.34, 0.194], [0, 9.59, -0.036], [0, 9.59, -0.036], [1, 4.07, 0.336], [2, 3.24, 0.584], [2, 2.93, 0.707], [2, 3.17, 0.611], [2, 3.24, 0.584], [2, 3.24, 0.584], [1, 4.0, 0.408], [1, 4.15, 0.382], [0, 7.34, 0.105], [2, 3.19, 0.603], [2, 3.19, 0.603], [0, 9.59, -0.036], [2, 2.49, 0.885]]
@@ -97,6 +100,103 @@ function m3_anim(_n)
 	var _b = m3_trozo("a_" + _n)
 	ds_map_add(global.m3.an, _n, _b)
 	return _b
+}
+// ---- La ropa y la peana de Super Mario Maker 2 (hechas con mii3/ropa.py; la lista va en el índice de mii3d.dat) ----
+function m3_prenda(_q, _v)
+{
+	var _r = global.m3.idx._ropa, _l   // (en HTML5, un índice detrás de una condición entre paréntesis no va)
+	if (_q == MII_CAMISA) _l = _r.Tops
+	else if (_q == MII_PANTALON) _l = _r.Bottoms
+	else _l = _r.All
+	return _l[_v - 1];
+}
+// Dibujo de una tela: [sprite, cuadro], o undefined si aún se está cargando. _i = celda (-1: la animada _an)
+function m3_tela(_i, _an)
+{
+	var _m = global.m3, _s
+	if (_i < 0)
+	{
+		var _a = variable_struct_get(_m.idx._ropa_an, _an), _n = _a[0], _c = _a[2], _f = 0, _t = (current_time * 0.06) mod _a[1]
+		if (!ds_map_exists(_m.rani, _an)) ds_map_add(_m.rani, _an, sprite_add("mii3_an_" + _an + ".png", _n, false, false, 0, 0))
+		_s = ds_map_find_value(_m.rani, _an)
+		if (!m3_esta(_s, 64)) return undefined
+		for (var j = 0; j < array_length(_c); j += 2) { if (_c[j] > _t) break; _f = _c[j + 1] }
+		return [_s, _f]
+	}
+	var _h = _i div 16
+	if (_m.ropa[_h] == -1) _m.ropa[_h] = sprite_add("mii3_ropa" + string(_h) + ".png", 16, false, false, 0, 0)
+	_s = _m.ropa[_h]
+	if (!m3_esta(_s, 256)) return undefined
+	return [_s, _i mod 16]
+}
+function m3_prenda_lista(_q, _v)
+{
+	if (_v <= 0) return true
+	var _p = m3_prenda(_q, _v), _l = _p[2], _ok = true
+	for (var i = 0; i < array_length(_l); i++) if (is_undefined(m3_tela(_l[i][1], _p[1]))) _ok = false
+	return _ok
+}
+// _piel: el color que se ve donde la tela no tapa
+function m3_pon_tela(_k, _t, _mu, _mv, _piel, _esc = 1, _del = 0)
+{
+	m3_pon(_k, _piel, 4, 4, _esc, 0, 0, sprite_get_texture(_t[0], _t[1]), sprite_get_uvs(_t[0], _t[1]), _del, 1, 0, [_mu, _mv, 0])
+}
+function m3_vestir(_q, _v, _piel)
+{
+	// la camiseta, una pizca por delante: si no, la cintura del pantalón asoma en puntitos al moverse
+	var _p = m3_prenda(_q, _v), _l = _p[2], _del = (_q == MII_CAMISA) ? 0.2 : 0
+	for (var i = 0; i < array_length(_l); i++) m3_pon_tela(_l[i][0], m3_tela(_l[i][1], _p[1]), _l[i][2], _l[i][3], _piel, 1, _del)
+}
+#macro M3_CELDA_MESA 84             // la siguiente (85) es la misma sin el texto «Mii»
+// La peana, con el sombreador ya puesto. _esc = su tamaño; deja puesta la postura de solo la cabeza
+function m3_mesa_pon(_esc, _celda = M3_CELDA_MESA)
+{
+	var _t = m3_tela(_celda, "")
+	if (is_undefined(_t)) return false
+	shader_set_uniform_f_array(global.m3.u.h, global.m3_quieto)
+	shader_set_uniform_f(global.m3.u.e, 1, 1, 1)
+	m3_pon_tela("mesa", _t, 0, 0, c_white, _esc)
+	m3_pon_tela("mesa_gira", _t, 0, 0, c_white, _esc)
+	m3_pon("mesa_bajo", make_colour_rgb(184, 153, 120), 0, 3, _esc)   // la parte de abajo, lisa
+	m3_pon("mesa_som", c_black, 0, 3, _esc, 0, 0, -1, undefined, 0, 0.2)
+	return true
+}
+// La peana sola, para los personajes que no son un Mii: (_x, _y) = entre los pies, _alto lo que mediría el Mii
+function m3_mesa_sola(_x, _y, _alto)
+{
+	m3_ini()
+	if (!m3_listo()) exit
+	var _a = global.m3, _d = global.hd ? 2 : 1, _t = ceil(_alto * 0.7) * _d
+	if (_a.mesa != -1) { if (surface_exists(_a.mesa)) { if (surface_get_width(_a.mesa) != _t) { surface_free(_a.mesa); _a.mesa = -1 } } }
+	if (_a.mesa == -1 || !surface_exists(_a.mesa))
+	{
+		if (is_undefined(m3_tela(M3_CELDA_MESA, ""))) exit
+		_a.mesa = surface_create(_t, _t)
+		surface_set_target(_a.mesa)
+		draw_clear_alpha(c_black, 0)
+		m3_abre(_t / 2, _t / 2, _alto * _d / 13.4, 0, 0, 14)
+		m3_mesa_pon(0.685, M3_CELDA_MESA + 1)
+		m3_cierra()
+		surface_reset_target()
+	}
+	draw_surface_ext(_a.mesa, _x - _t / _d / 2, _y - _t / _d / 2, 1 / _d, 1 / _d, 0, c_white, 1)
+}
+function m3_abre(_x, _y, _e, _alt, _yaw, _pit)
+{
+	var _u = global.m3.u
+	gpu_set_ztestenable(true)
+	gpu_set_zwriteenable(true)
+	gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha)
+	shader_set(sh_mii)
+	shader_set_uniform_f(_u.g, dcos(_yaw), dsin(_yaw), dcos(_pit), dsin(_pit))
+	shader_set_uniform_f(_u.v, _x, _y, _e, _alt)
+}
+function m3_cierra()
+{
+	shader_reset()
+	gpu_set_blendmode(bm_normal)
+	gpu_set_ztestenable(false)
+	gpu_set_zwriteenable(false)
 }
 // Cambia de animación. _n = "" → una al azar de las suyas
 function m3_haz(_n)
@@ -233,34 +333,51 @@ function m3_pon(_k, _c, _modo, _luz, _esc = 1, _y = 0, _z = 0, _tex = -1, _uv = 
 	else shader_set_uniform_f(_u.uv, _uv[0], _uv[1], _uv[2] - _uv[0], _uv[3] - _uv[1])
 	vertex_submit(m3_pieza(_k), pr_trianglelist, _tex)
 }
-// El Mii entero (_cuerpo) o solo la cabeza en la superficie abierta: (_x, _y) = dónde cae la altura _alt; _e = píxeles por unidad
+// El Mii entero (_cuerpo 1), sin la cabeza (2) o solo la cabeza (0) en la superficie abierta: (_x, _y) = dónde cae la altura _alt; _e = píxeles por unidad
 // (la cabeza mide 6,7; de pie, uno normal, 13)
-function m3_modelo(_m, _cara, _x, _y, _e, _alt, _yaw, _pit, _cuerpo)
+function m3_modelo(_m, _cara, _x, _y, _e, _alt, _yaw, _pit, _cuerpo, _mesa = 0)
 {
 	var _a = global.m3, _u = _a.u, _h = _m[MII_ALTO], _sy = 1, _sx = 1
 	var _piel = mii_color(MII_PIEL, _m[MII_PIEL]), _pelo = mii_color(MII_PELO_C, _m[MII_PELO_C]), _ropa = mii_color(MII_COLOR, _m[MII_COLOR])
 	var _g = _m[MII_GORRO] - 1, _gor = (_g >= 0) ? global.m3_gor[_g] : undefined, _cen = global.m3_cen[_m[MII_CARA]]
 	if (_g >= 0) { if (!m3_esta((_g < 16) ? _a.gor0 : _a.gor1, 256)) { _g = -1; _gor = undefined } }
-	if (_cuerpo)
+	if (_cuerpo > 0)
 	{
 		_sy = (_h * 0.77 / 128 + 0.5) * 0.685
 		_sx = (_m[MII_PESO] * (_h * 0.47 / 128 + 0.4) / 128 + _h * 0.23 / 128 + 0.4) * 0.685
 	}
-	gpu_set_ztestenable(true)
-	gpu_set_zwriteenable(true)
-	gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha)
-	shader_set(sh_mii)
-	shader_set_uniform_f_array(_u.h, _cuerpo ? global.m3_pose : global.m3_quieto)
-	shader_set_uniform_f(_u.e, _sx, _sy, _sx)
-	shader_set_uniform_f(_u.g, dcos(_yaw), dsin(_yaw), dcos(_pit), dsin(_pit))
-	shader_set_uniform_f(_u.v, _x, _y, _e, _alt)
-	if (_cuerpo)
-	{
-		m3_pon((_m[MII_GENERO] == 1) ? "c_chica_ropa" : "c_chico_ropa", _ropa, 0, 2)
-		m3_pon("c_chico_piernas", make_colour_rgb(80, 72, 66), 0, 2)
-	}
+	m3_abre(_x, _y, _e, _alt, _yaw, _pit)
 	var _calvo = (_m[MII_PELO] == 30 && _g < 0), _filtro = gpu_get_texfilter()
 	gpu_set_texfilter(true)
+	if (_mesa > 0) m3_mesa_pon(_mesa)
+	shader_set_uniform_f_array(_u.h, (_cuerpo == 0) ? global.m3_quieto : ((_cuerpo == 2) ? global.m3_firme : global.m3_pose))
+	shader_set_uniform_f(_u.e, _sx, _sy, _sx)
+	if (_cuerpo > 0)
+	{
+		// mientras llega el dibujo de una prenda, la ropa de siempre
+		var _tj = _m[MII_TRAJE], _ca = _m[MII_CAMISA], _pa = _m[MII_PANTALON]
+		if (_tj > 0) { if (!m3_prenda_lista(MII_TRAJE, _tj)) _tj = 0; else { _ca = 0; _pa = 0 } }
+		if (_ca > 0) { if (!m3_prenda_lista(MII_CAMISA, _ca)) _ca = 0 }
+		if (_pa > 0) { if (!m3_prenda_lista(MII_PANTALON, _pa)) _pa = 0 }
+		if (_tj > 0) m3_vestir(MII_TRAJE, _tj, _piel)
+		else
+		{
+			if (_ca > 0) m3_vestir(MII_CAMISA, _ca, _piel)
+			else m3_pon((_m[MII_GENERO] == 1 && _pa == 0) ? "c_chica_ropa" : "c_chico_ropa", _ropa, 0, 2)
+			if (_pa > 0)
+			{
+				if (_ca == 0) m3_pon("c_talle", _ropa, 0, 2, 1, 0, 0, -1, undefined, -0.2)   // la camiseta lisa acaba más arriba
+				m3_vestir(MII_PANTALON, _pa, _piel)
+			}
+			else m3_pon("c_chico_piernas", mii_color(MII_PANTALON_C, _m[MII_PANTALON_C]), 0, 2)
+		}
+		if (_cuerpo == 2)
+		{
+			gpu_set_texfilter(_filtro)
+			m3_cierra()
+			exit
+		}
+	}
 	m3_pon("cab" + string(_m[MII_CARA]), _piel, 1, 0, 1, 0, 0, surface_get_texture(_cara), undefined, 0, 1, _calvo ? 0 : 0.28)
 	var _n = _m[MII_NARIZ], _s = (_m[MII_NARIZ_TAM] * 0.175 + 0.4) * 0.87, _ny = 0.334 - 0.0141 * _m[MII_NARIZ_Y]
 	m3_pon("nar" + string(_n), _piel, 0, 0, _s, _ny, _cen[0] + 0.04)
@@ -291,11 +408,30 @@ function m3_modelo(_m, _cara, _x, _y, _e, _alt, _yaw, _pit, _cuerpo)
 		m3_pon("gaf" + string(_ga), _gc, 0, 2, _ge, _gy, _cen[3] + 0.055)
 		if (_ga > 5) m3_pon("cri" + string(_ga), _gc, 0, 2, _ge, _gy, _cen[3] + 0.055, -1, undefined, 0, (_ga == 7) ? 0.9 : 0.5)
 	}
-	shader_reset()
 	gpu_set_texfilter(_filtro)
-	gpu_set_blendmode(bm_normal)
-	gpu_set_ztestenable(false)
-	gpu_set_zwriteenable(false)
+	m3_cierra()
+}
+
+// Disco tumbado que gira con el Mii (la peana y la sombra): _yc es el centro de giro, _baja lo que hay de ahí a los pies y _gr
+// el grosor. Visto por debajo tapa al Mii: por eso se llama antes de dibujarlo (_delante false) y después (true)
+function m3_disco(_x, _yc, _baja, _r, _gr, _pit, _arriba, _canto, _debajo, _delante)
+{
+	var _s = dsin(_pit) + 0.2 * dcos(_pit), _c = dcos(_pit)   // siempre se ve un poco desde arriba
+	if (_delante != (_s < 0)) exit
+	var _p = global.hd ? 0.5 : 1, _h = max(_p, _r * min(1, abs(_s))), _t = _yc + _baja * _c, _b = _t + _gr * _c
+	for (var _k = (_gr > 0) ? 0 : 1; _k < 2; _k++)
+	{
+		var _y1 = min(_t, _b), _y2 = max(_t, _b)   // primero todo el bulto con el color del canto y luego la cara que se ve
+		if (_k == 1) { _y1 = (_s < 0) ? _b : _t; _y2 = _y1 }
+		draw_set_colour((_k == 0) ? _canto : ((_s < 0) ? _debajo : _arriba))
+		for (var _y = floor((_y1 - _h) / _p) * _p; _y < _y2 + _h; _y += _p)
+		{
+			var _m = _y + _p / 2, _d = ((_m < _y1) ? _y1 - _m : ((_m > _y2) ? _m - _y2 : 0)) / _h
+			if (_d >= 1) continue
+			var _w = round(_r * sqrt(1 - _d * _d) / _p) * _p
+			px_caja(_x - _w, _y, _w * 2, _p)
+		}
+	}
 }
 
 // ---- Girarlo con el ratón o el dedo ----
@@ -308,11 +444,31 @@ function m3_girar_paso(_puede)
 	if (array_length(_z) == 0)
 	{
 		_g.vista += 1
-		if (_g.vista > 3) { _g.yaw = 0; _g.pit = 0; _g.vy = 0; _g.vp = 0; _g.cogido = false }
+		if (_g.vista > 3) { _g.yaw = 0; _g.pit = 0; _g.vy = 0; _g.vp = 0; _g.cogido = false; _g.zoom = 1; _g.zq = 1; _g.dos = -1 }
 		exit
 	}
 	_g.vista = 0
 	var _x = mouse_x, _y = mouse_y
+	// Acercarlo: con la rueda del ratón encima o separando dos dedos
+	var _zi = -1
+	for (var i = 0; i < array_length(_z); i++) if (_z[i][4]) _zi = i
+	if (_zi >= 0)
+	{
+		var _zr = _z[_zi]
+		if (_puede && _x >= _zr[0] && _x < _zr[2] && _y >= _zr[1] && _y < _zr[3])
+			_g.zq = clamp(_g.zq * power(1.18, mouse_wheel_up() - mouse_wheel_down()), 1, 3.2)
+		if (device_mouse_check_button(0, mb_left) && device_mouse_check_button(1, mb_left))
+		{
+			var _ax = device_mouse_x(0), _ay = device_mouse_y(0), _d2 = point_distance(_ax, _ay, device_mouse_x(1), device_mouse_y(1))
+			if (_g.dos > 0) _g.zq = clamp(_g.zq * max(_d2, 4) / _g.dos, 1, 3.2)
+			else if (!_puede || !(_g.cogido || (_ax >= _zr[0] && _ax < _zr[2] && _ay >= _zr[1] && _ay < _zr[3]))) _d2 = -1
+			_g.dos = (_d2 < 0) ? -1 : max(_d2, 4)
+			if (_g.dos > 0) { _g.cogido = false; _g.vy = 0; _g.vp = 0 }
+		}
+		else _g.dos = -1
+		_g.zoom = lerp(_g.zoom, _g.zq, 0.3)
+		if (abs(_g.zoom - _g.zq) < 0.004) _g.zoom = _g.zq
+	}
 	if (_puede && !_g.cogido && mouse_check_button_pressed(mb_left))
 	{
 		for (var i = 0; i < array_length(_z); i++)
@@ -353,10 +509,11 @@ function m3_girar_paso(_puede)
 // ---- Las opciones del editor (12 por página), todas de una vez: solo se rehacen al cambiar algo ----
 function m3_opcion(_mb, _q, _v, _w, _h, _d)
 {
-	var _m = [], _a = global.m3, _e = 2.7, _alt = 3.7, _yaw = 0, _cu = false
-	array_copy(_m, 0, _mb, 0, MII_N + 1)
+	var _m = [], _a = global.m3, _e = 2.7, _alt = 3.7, _yaw = 0, _cu = 0
+	array_copy(_m, 0, _mb, 0, MII_T)
 	_m[_q] = _v
-	var _rasgo = !(_q == MII_PELO || _q == MII_GORRO || _q == MII_GENERO)
+	var _rasgo = !(_q == MII_PELO || _q == MII_GORRO || _q == MII_GENERO || _q >= MII_CAMISA)
+	if (_q >= MII_CAMISA) { _m[MII_ALTO] = 64; _m[MII_PESO] = 64; _yaw = 15; _cu = 2; if (_q != MII_TRAJE) _m[MII_TRAJE] = 0 }
 	if (_rasgo) { _m[MII_PELO] = 30; _m[MII_GORRO] = 0; if (_q != MII_GAFAS) _m[MII_GAFAS] = 0 }
 	switch (_q)
 	{
@@ -373,7 +530,10 @@ function m3_opcion(_mb, _q, _v, _w, _h, _d)
 		case MII_BIGOTE: _e = 6; _alt = (51.456 - 33.2 - 1.076 * _m[MII_BIGOTE_Y]) / 6.4; break
 		case MII_BARBA: _e = 4; _alt = 1.9; break
 		case MII_LUNAR: _e = 4; _alt = 3; break
-		case MII_GENERO: _e = 1.7; _alt = 6.9; _cu = true; break
+		case MII_GENERO: _e = 1.7; _alt = 6.9; _cu = 1; break
+		case MII_CAMISA: _e = 4.2; _alt = 4.7; _m[MII_PANTALON] = 0; break
+		case MII_PANTALON: _e = 4.6; _alt = 2.3; break
+		case MII_TRAJE: _e = 3.7; _alt = 3.35; break
 	}
 	_a.tmp = m3_cara(_a.tmp, _m, false)
 	if (_a.celda != -1) { if (surface_exists(_a.celda)) { if (surface_get_width(_a.celda) != _w * _d) { surface_free(_a.celda); _a.celda = -1 } } }
@@ -384,6 +544,43 @@ function m3_opcion(_mb, _q, _v, _w, _h, _d)
 	surface_reset_target()
 	return _a.celda
 }
+// Dibuja la opción i en su hueco de la superficie de todas
+function m3_opcion_pega(_m, _q, _v0, _i, _w, _h, _d)
+{
+	var _c = m3_opcion(_m, _q, _v0 + _i, _w, _h, _d)
+	surface_set_target(global.m3.op)
+	gpu_set_blendenable(false)
+	draw_surface(_c, (_i mod 4) * _w * _d, (_i div 4) * _h * _d)
+	gpu_set_blendenable(true)
+	surface_reset_target()
+}
+// Fotograma de ahora de la prenda animada que se ve en una opción (-1 si no se mueve)
+function m3_opcion_cuadro(_m, _q, _v)
+{
+	if (_q < MII_CAMISA) return -1
+	var _pq = _q, _pv = _v
+	if (_q == MII_PANTALON) { _pq = MII_CAMISA; _pv = _m[MII_CAMISA]; if (_v > 0) { _pq = _q; _pv = _v } }
+	if (_pv <= 0) return -1
+	var _p = m3_prenda(_pq, _pv)
+	if (_p[1] == "") return -1
+	var _t = m3_tela(-1, _p[1])
+	if (is_undefined(_t)) return -1
+	return _t[1]
+}
+// Las camisetas animadas también se mueven en la rejilla: solo se rehace la que cambia de fotograma (4 por paso como mucho)
+function m3_opciones_mueve(_m, _q, _v0, _n, _w, _h, _d)
+{
+	var _a = global.m3, _k = 0
+	for (var i = 0; i < _n && _k < 4; i++)
+	{
+		var _j = (i + _a.opt) mod _n, _f = m3_opcion_cuadro(_m, _q, _v0 + _j)
+		if (_f == _a.opf[_j]) continue
+		_a.opf[_j] = _f
+		_k += 1
+		m3_opcion_pega(_m, _q, _v0, _j, _w, _h, _d)
+	}
+	_a.opt = (_a.opt + 4) mod 12
+}
 // Superficie de 4 x 3 opciones de _w x _h con las _n que hay desde _v0 (o -1 si aún no está cargado)
 function m3_opciones(_m, _q, _v0, _n, _w, _h)
 {
@@ -391,22 +588,35 @@ function m3_opciones(_m, _q, _v0, _n, _w, _h)
 	if (!m3_listo()) return -1
 	var _d = global.hd ? 2 : 1, _a = global.m3
 	if (_q == MII_GORRO) { if (!m3_esta(_a.gor0, 256) || !m3_esta(_a.gor1, 256)) return -1 }
+	if (_q >= MII_CAMISA)
+	{
+		var _falta = false
+		for (var i = 0; i < _n; i++) if (!m3_prenda_lista(_q, _v0 + i)) _falta = true
+		if (_q == MII_PANTALON) { if (!m3_prenda_lista(MII_CAMISA, _m[MII_CAMISA])) _falta = true }
+		if (_falta) return -1
+	}
 	var _k = mii_codigo(_m) + "_" + string(_q) + "_" + string(_v0) + "_" + string(_d)
-	if (_k == _a.opk && surface_exists(_a.op)) return _a.op
+	if (_k == _a.opk && surface_exists(_a.op))
+	{
+		if (_q >= MII_CAMISA) m3_opciones_mueve(_m, _q, _v0, _n, _w, _h, _d)
+		return _a.op
+	}
 	if (_a.op != -1) { if (surface_exists(_a.op)) { if (surface_get_width(_a.op) != _w * 4 * _d) surface_free(_a.op) } }
 	if (_a.op == -1 || !surface_exists(_a.op)) _a.op = surface_create(_w * 4 * _d, _h * 3 * _d)
 	if (_q == MII_GENERO) m3_postura()
+	if (is_undefined(global.m3_firme))
+	{
+		global.m3_firme = array_create(240, 0)
+		var _b = m3_anim("animWaitNintendo")
+		for (var i = 0; i < 240; i++) global.m3_firme[i] = buffer_peek(_b, i * 4, buffer_f32)
+	}
 	surface_set_target(_a.op)
 	draw_clear_alpha(c_black, 0)
 	surface_reset_target()
 	for (var i = 0; i < _n; i++)
 	{
-		var _c = m3_opcion(_m, _q, _v0 + i, _w, _h, _d)
-		surface_set_target(_a.op)
-		gpu_set_blendenable(false)
-		draw_surface(_c, (i mod 4) * _w * _d, (i div 4) * _h * _d)
-		gpu_set_blendenable(true)
-		surface_reset_target()
+		_a.opf[i] = m3_opcion_cuadro(_m, _q, _v0 + i)
+		m3_opcion_pega(_m, _q, _v0, i, _w, _h, _d)
 	}
 	_a.opk = _k
 	return _a.op

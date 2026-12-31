@@ -14,9 +14,22 @@ if (global.levelguardabot != "" || _pend)
     {
         mundos = zona_leer(global.directorio + global.levelguardabot)
         // Archivo dañado o ilegible: se avisa en vez de abrir el editor vacío sin decir nada
-        if (!swe_351_es_mapa(mundos) || !ds_map_exists(mundos, "MAIN"))
+        if (_pend ? (!swe_351_es_mapa(mundos) || !ds_map_exists(mundos, "MAIN")) : nivel_roto(mundos))
         {
-            scr_toast(1, tr("No se pudo leer el nivel: ", "Could not read the level: ", "Não foi possível ler o nível: ", "Impossibile leggere il livello: ", "无法读取关卡：") + string(global.levelguardabot))
+            if (!_pend && !global.ed_red)
+            {
+                global.repara_nivel = global.levelguardabot
+                repara_pregunta(method(obj_persistent.id, function() {   // (este objeto se borra ahora mismo)
+                    var _n = repara_guardado(global.repara_nivel)
+                    if (_n == "") exit
+                    scr_toast(0, global.repara_aviso)
+                    global.repara_aviso = ""
+                    global.last_level = _n
+                    room_restart()
+                }))
+            }
+            else
+                scr_toast(1, tr("No se pudo leer el nivel: ", "Could not read the level: ", "Não foi possível ler o nível: ", "Impossibile leggere il livello: ", "无法读取关卡：") + string(global.levelguardabot))
             if instance_exists(obj_levelmanager)
                 obj_levelmanager.leveltime = 300
             event_user(1)
@@ -70,6 +83,16 @@ if (global.levelguardabot != "" || _pend)
         {
             obj_ground2.y = ds_map_find_value(_map, "ground2")
             obj_ground2.size_y = ((432 - obj_ground2.y) / 16)
+            // Si el suelo de salida es más alto que antes, Mario se queda encima y no enterrado
+            with (obj_mario_editor)
+            {
+                if (y > obj_ground2.y && x >= obj_ground2.x && x < obj_ground2.x + obj_ground2.size_x * 16)
+                {
+                    y = obj_ground2.y
+                    y_draw = y
+                    prev_y = y
+                }
+            }
         }
         if instance_exists(obj_ground3)
         {
@@ -98,15 +121,7 @@ if (global.levelguardabot != "" || _pend)
         global.condiciones_type = ds_map_find_value(_map, "condiciones_type")
         global.condiciones_object = ds_map_find_value(_map, "condiciones_object")
         global.condiciones_count = ds_map_find_value(_map, "condiciones_count")
-        if (global.condiciones != 0 && global.condiciones != 1)
-            global.condiciones = 0
-        if (global.condiciones_type != 0 || global.condiciones_object != 0)
-        {
-            global.condiciones_type = 0
-            global.condiciones_object = 0
-        }
-        if (global.condiciones_count > 3 || global.condiciones_count < 0)
-            global.condiciones_count = 0
+        cond_revisa()   // (scr_condiciones)
         if ds_map_exists(_map, "ds_s")
             global.sounds_level = ds_map_find_value(_map, "ds_s")
         if (global.sounds_level != 0 && global.sounds_level != 1)

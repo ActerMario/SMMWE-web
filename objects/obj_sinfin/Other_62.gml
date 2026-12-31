@@ -1,6 +1,7 @@
 /// @description Respuestas del servidor
-var _id = async_load[? "id"]
-if (async_load[? "status"] == 1)
+var _al = red_resp()
+var _id = _al[? "id"]
+if (_al[? "status"] == 1)
     exit
 var r
 if (_id == req_record)

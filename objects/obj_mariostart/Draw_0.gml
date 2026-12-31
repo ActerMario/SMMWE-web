@@ -17,6 +17,13 @@ if (global.aniv_activo)
     draw_text(_ax + 342 - string_width(_au), _ay + 48, _au)
     draw_sprite_ext(spr_user_icon, 0, _ax + 343, _ay + 50, 1.5, 1.5, image_angle, c_color, 1)
 }
+else if (global.nm_play == 0 && global.levelguardabot == ONLINE_TMP_LEVEL)
+{
+    // Modo Historia, Supermundos...: el nivel se ha copiado a un archivo de paso, cuyo nombre no hay que enseñar
+    var _nx = camera_get_view_x(view_get_camera(0)), _ny = camera_get_view_y(view_get_camera(0))
+    draw_text(_nx + round((384 - string_width(level_name)) / 2), _ny + 28, level_name)
+    if (global.hist_activo) draw_text(_nx + 26, _ny + 48, string(global.hist_nivel + 1) + "/" + string(HIST_N))
+}
 else if (global.nm_play != 0)
 {
     distancia = round(((384 - string_width(string_hash_to_newline((level_name)))) / 2));

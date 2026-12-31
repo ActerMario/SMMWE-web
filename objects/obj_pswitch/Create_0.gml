@@ -30,4 +30,6 @@ wings = 0
 wings_anim = 0
 elem = 0      // N / infinito (scr_artilugios)
 pisado = 0
+hundido = 0   // infinito: lo que le queda aplastado
+hundido_f = 18
 alarm[10] = 4

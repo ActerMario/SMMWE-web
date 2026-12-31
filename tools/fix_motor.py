@@ -14,9 +14,13 @@ m = p.findall(s)
 hecho = "/*alarmas*/" in s
 if len(m) != 1 and not hecho: print("motor: alarmas NO encontradas", len(m)); sys.exit(1)
 if not hecho:
+  # object_index no sirve para agrupar: es una referencia (un objeto) y todos caerían en el mismo grupo. Se usa su número
+  tipo = re.findall(r"get object_index\(\)\{return [\w$]+\([\w$]+,this\.([\w$]+)\)", s)
+  if len(tipo) != 1: print("motor: tipo de objeto NO encontrado", len(tipo)); sys.exit(1)
+  tipo = tipo[0]
   m = p.search(s); fn, _, lista, _, cont, _, _, creada, _, n, ev, _, obj, tiene, _, hacer = m.groups()
   s = s[:m.start()] + ("function %(fn)s(){/*alarmas*/var L=%(lista)s,c=%(cont)s,P=[],i,t,k,o,e,a,g;"
-    "for(i=0;i<L.length;i++){o=L[i];if(!o.marked&&o.%(creada)s<=c)(P[o.object_index]||(P[o.object_index]=[])).push(o);}"
+    "for(i=0;i<L.length;i++){o=L[i];if(!o.marked&&o.%(creada)s<=c)(P[o.%(tipo)s]||(P[o.%(tipo)s]=[])).push(o);}"
     "var K=Object.keys(P);for(t=0;t<%(n)s;t++){e=%(ev)s|(t+1);for(k=0;k<K.length;k++){g=P[K[k]];if(!g[0].%(obj)s.%(tiene)s[e])continue;"
     "for(i=0;i<g.length;i++){o=g[i];if(o.marked||!o.active||!o.%(obj)s.%(tiene)s[e])continue;a=~~(o.alarm[t]);if(a>=0){a--;o.alarm[t]=a;}"
     "if(a===0)o.%(hacer)s(e,0,o,o);}}}}" % locals()) + s[m.end():]

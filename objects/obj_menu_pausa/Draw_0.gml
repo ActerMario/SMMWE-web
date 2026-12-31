@@ -17,7 +17,7 @@ if (global.nm_play != 0)
     var icon_pausa = 1
 else
     icon_pausa = 0
-if (global.dsm == 1) icon_pausa = 3   // castillo (Desafío de Mario Sin Fin)
+if (global.dsm == 1 && !global.sm_activo) icon_pausa = 3   // castillo (Desafío de Mario Sin Fin)
 if (global.aniv_activo) icon_pausa = 4   // Super Anniversary World
 // Multijugador local: icono y título del modo
 if (global.mj_activo) mp_icono_mj(_lx + 6, _ly + 10)
@@ -39,7 +39,7 @@ draw_set_font(global.font_google)
 draw_set_color(c_white)
 if (global.nm_play != 0)
 {
-	title = (global.dsm == 1) ? scr_language(111) : scr_language(14)   // "Desafío de Mario Sin Fin"
+	title = global.sm_activo ? tr("Supermundos", "Super Worlds", "Supermundos", "Super mondi", "超级世界") : ((global.dsm == 1) ? scr_language(111) : scr_language(14))   // "Desafío de Mario Sin Fin"
     var texto = global.level_name
     if (string_width(string_hash_to_newline(texto)) > 205)
     {
@@ -57,10 +57,10 @@ if (global.nm_play != 0)
 }
 else
 {
-	title = scr_language(15)
-    texto = global.levelguardabot
+	title = global.hist_activo ? scr_language(13) : scr_language(15)
+    texto = global.hist_activo ? global.level_name : global.levelguardabot
     level = scr_add3points(texto, 205, 40)  
-	author = global.user_gb
+	author = global.hist_activo ? "SMM:WE" : global.user_gb
 	likes = "--"
 	intentos = "--"
     tag1 = global.tag1_pub
@@ -88,8 +88,10 @@ if record == "0"
 else
     draw_text(((_lx + 44) - round((string_width(string_hash_to_newline((record))) / 2))), (_ly + 145), string_hash_to_newline((record)))
 }
-if cond_cont != 0
-	draw_text((_lx + 26), (_ly + 63), string_hash_to_newline(textcnd[cond_cont]))
+if (global.condiciones == 1 && global.condiciones_type != 0)
+	texto_cabe((_lx + 26), (_ly + 63), cond_texto(), 170)   // (scr_condiciones)
+else if cond_cont != 0
+	draw_text((_lx + 26), (_ly + 63), string_hash_to_newline(textcnd[clamp(cond_cont, 0, 3)]))
 else
 	draw_text((_lx + 26), (_ly + 63), string_hash_to_newline("--"))	
 // Abajo a la izquierda (como en 3.5.1): triángulo y el nombre de quien está jugando
@@ -108,7 +110,7 @@ if (pausa_nm)
     for (var v = 0; v < 2; v++)
     {
         var _voto = (v == 0) ? 1 : -1
-        var _bx = vx + 281 + v * 60, _by = vy + 71
+        var _bx = vx + 281 + v * 60, _by = vy + voto_y
         var _elegido = (global.nm_voto == _voto)
         var _sc = (voto_hover == _voto) ? 1.06 : 1
         // Fondo: blanco, o rojo/azul si es tu voto; gris sin sesión
@@ -123,7 +125,7 @@ if (pausa_nm)
         draw_set_halign(fa_left); draw_set_valign(fa_top)
     }
     draw_sprite(spr_nm_button_report, 0, vx + 329 + global.vdx / 2, vy + 183 + global.vdy)
-    if (global.dsm == 1)
+    if (global.dsm == 1 && !global.sm_activo)
     {
         draw_sprite(spr_skip, 0, vx + 255, vy + 183 + global.vdy)
         if (skip_hover)
@@ -133,6 +135,34 @@ if (pausa_nm)
             esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 183 + global.vdy, 1, 1, 270, c_white, 1)
             esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 255, vy + 203 + global.vdy, 1, 1, 90, c_white, 1)
             esquina_hover(spr_nm_buttons_hover, voto_anim, vx + 321, vy + 203 + global.vdy, 1, 1, 180, c_white, 1)
+        }
+    }
+    if (com_boton)
+    {
+        var _oc = make_colour_rgb(89, 15, 16)
+        draw_sprite(spr_bt_parent, 0, vx + 255, vy + 88)
+        draw_sprite_ext(spr_com_iconos, 1, vx + 271, vy + 98.5, 0.24, 0.24, 0, _oc, 1)
+        draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_oc)
+        draw_text(vx + 318, vy + 98.5 + texto_dy(), tr("Comentar", "Comment", "Comentar", "Commenta", "评论"))
+        draw_set_halign(fa_left)
+        var _tx = vx + 255 + global.vdx / 2, _ty = vy + 183 + global.vdy
+        if (global.dsm == 0)
+        {
+            draw_set_color(c_white); px_roundrect(_tx, _ty, _tx + 70, _ty + 19, 5, 5, false)
+            draw_set_color((global.com_ver == 1) ? make_colour_rgb(80, 190, 130) : make_colour_rgb(200, 195, 190)); px_roundrect(_tx + 3, _ty + 3, _tx + 16, _ty + 16, 4, 4, false)
+            if (global.com_ver == 1) draw_sprite_ext(spr_com_iconos, 9, _tx + 10, _ty + 10, 0.18, 0.18, 0, c_white, 1)
+            draw_set_color(_oc)
+            texto_cabe(_tx + 19, _ty + 9.5 + texto_dy() * min(1, 49 / string_width(tr("Comentarios", "Comments", "Comentários", "Commenti", "评论"))), tr("Comentarios", "Comments", "Comentários", "Commenti", "评论"), 49)
+        }
+        draw_set_valign(fa_top)
+        if (com_hover != 0)
+        {
+            voto_anim += 0.3
+            var _qx = (com_hover == 1) ? vx + 255 : _tx, _qy = (com_hover == 1) ? vy + 88 : _ty, _qw = (com_hover == 1) ? 112 : 71, _qh = (com_hover == 1) ? 21 : 20
+            esquina_hover(spr_nm_buttons_hover, voto_anim, _qx, _qy, 1, 1, 0, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, _qx + _qw, _qy, 1, 1, 270, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, _qx, _qy + _qh, 1, 1, 90, c_white, 1)
+            esquina_hover(spr_nm_buttons_hover, voto_anim, _qx + _qw, _qy + _qh, 1, 1, 180, c_white, 1)
         }
     }
     if (reporte_hover)

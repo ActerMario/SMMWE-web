@@ -1,6 +1,12 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (obj_levelmanager.editor == 1)
 {
+    // El que ya está puesto: solo se cierra el panel (ni cuadritos, ni sonido, ni música desde el principio)
+    if (bg_s == global.bg_level && (es_glitch_card == 1) == es_glitch())
+    {
+        with (obj_bg_selection) event_user(0)
+        exit
+    }
     trans5_empieza(250)
     global.glitch = es_glitch_card
     snd3dw_play(snd_seleccion_entorno1, 0, false)

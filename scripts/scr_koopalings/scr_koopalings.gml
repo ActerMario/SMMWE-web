@@ -356,6 +356,7 @@ function kp_morir()
 {
 	if (muerto) exit
 	muerto = true
+	cond_cae(id)   // (scr_condiciones)
 	kp_estado(KE_MUERE)
 	kp_pose(KA_DANO)
 	hspeed = 1.5 * lado

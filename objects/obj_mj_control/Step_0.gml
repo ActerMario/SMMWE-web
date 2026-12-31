@@ -54,16 +54,23 @@ for (var j = 0; j < _n; j++)
 	with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == j) _yo = id
 	// dentro de una tubería no está muerto
 	with (obj_player_warp) if (variable_instance_exists(id, "mj_j") && mj_j == j) _yo = id
-	if (_yo == noone && !mj_fuera(j))
+	if (mj_fuera(j) || _yo != noone) burb[j] = undefined
+	if (is_struct(burb[j])) mj_burbuja_paso(j)
+	else if (_yo == noone && !mj_fuera(j))
 	{
 		// Muerto (o sin crear): reaparece encima del líder al cabo de un rato
 		if (resp_t[j] == 0) resp_t[j] = current_time + 3000
 		if (current_time >= resp_t[j] && !instance_exists(obj_deadmario) && !instance_exists(obj_mario_transform2))
 		{
 			resp_t[j] = 0
+			if (mj_burbuja_usa())
+			{
+				mj_burbuja_nueva(j, _lider)
+				continue
+			}
 			muerto_en[j] = undefined
-			// En red se vuelve al inicio del nivel, como jugando solo; en local, encima del líder
-			var _m = global.mp_red ? mj_crear_jugador(j, inicio_x - 12 * j, inicio_y) : mj_crear_jugador(j, _lider.x, _lider.y - 24)
+			// Competitivo: se vuelve al inicio del nivel, como jugando solo
+			var _m = mj_crear_jugador(j, inicio_x - 12 * j, inicio_y)
 			_m.vspeed = 0
 			instance_create(_m.x, _m.y, obj_smoke)
 			with (_lider) mj_cargar()

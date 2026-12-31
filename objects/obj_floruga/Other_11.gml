@@ -4,6 +4,8 @@ if (state == 0)
 {
     with (instance_create((((bbox_left + bbox_right) / 2) - 8), y, obj_score))
         event_user(0)
+    var _ca = global.cond_activa   // (solo pierde la flor: no cuenta para la condición especial)
+    global.cond_activa = false
     with (instance_create(x, y, obj_enemy_dead))
     {
         sprite_index = spr_wiggler_flower
@@ -11,6 +13,7 @@ if (state == 0)
         image_speed = 0
         direct = other.direct
     }
+    global.cond_activa = _ca
     speed = 0
     state = 1
     closeness = 8

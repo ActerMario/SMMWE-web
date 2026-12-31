@@ -146,4 +146,13 @@ if instance_exists(obj_card_item)
         }
 
     }
+    // La barra se queda como la dejaste (los sonidos que hayas ido eligiendo)
+    if (variable_global_exists("barra_sonidos") && is_array(global.barra_sonidos))
+    {
+        with (obj_card_item)
+        {
+            var _b = global.barra_sonidos[value]
+            if (is_array(_b)) { obj = _b[0]; obj_draw = _b[1]; bg_color = _b[2] }
+        }
+    }
 }

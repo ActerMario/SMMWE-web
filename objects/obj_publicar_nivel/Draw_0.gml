@@ -19,7 +19,21 @@ draw_sprite_ext(spr_expand_bg, 2, vista_x(), vista_y(), vista_w() / 16, vista_h(
 draw_sprite_stretched(spr_window_alert, 0, vx + 84, vy + 55, 216, 100)
 draw_set_halign(fa_center); draw_set_valign(fa_top)
 draw_set_color(oscuro)
-if (fase == 1)
+if (fase == 4)
+{
+    draw_text_ext(vx + 192, vy + 64, tr("¿Cuándo se podrán leer los comentarios?", "When can players read the comments?", "Quando os comentários poderão ser lidos?", "Quando si potranno leggere i commenti?", "何时可以查看评论？"), 12, 200)
+    var _o4 = [tr("En cualquier momento", "At any time", "A qualquer momento", "In qualsiasi momento", "随时"), tr("Tras superar el nivel", "After clearing the course", "Após superar o nível", "Dopo aver superato il livello", "通关后")]
+    draw_set_valign(fa_middle)
+    for (var i = 0; i < 2; i++)
+    {
+        var _b4 = vy + 98 + i * 26
+        draw_set_color(make_colour_rgb(222, 205, 180)); px_roundrect(vx + 116, _b4 + 1, vx + 267, _b4 + 20, 6, 6, false)
+        draw_set_color((opc == i) ? make_colour_rgb(255, 206, 0) : make_colour_rgb(255, 250, 236)); px_roundrect(vx + 116, _b4, vx + 267, _b4 + 19, 6, 6, false)
+        draw_set_color(oscuro)
+        draw_text(vx + 192, _b4 + 10, _o4[i])
+    }
+}
+else if (fase == 1)
 {
     draw_text(vx + 192, vy + 103, txt_publicando)
     draw_sprite_ext(spr_load_image, 0, vx + 350, vy + 186, 1, 1, -t * 8, c_white, 1)

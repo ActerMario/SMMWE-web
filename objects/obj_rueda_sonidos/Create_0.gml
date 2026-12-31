@@ -47,7 +47,7 @@ switch (global.idioma)
 	default: nombres = ["Emociones", "Sobresaltos", "Reacciones", "Animaciones", "Música"]; break
 }
 sec = pag_sec[pag]
-while (array_length(objs) < 47) array_push(objs, -1)
+while (array_length(objs) < 48) array_push(objs, -1)
 // Los de Super Mario Maker 2 (scr_sfx)
 objs[19] = obj_galaxia_snd_res
 objs[23] = obj_jefe_snd_res
@@ -75,6 +75,20 @@ objs[41] = obj_mareo_snd_res
 objs[42] = obj_tranquila_snd_res
 objs[43] = obj_terror_snd_res
 objs[44] = obj_silencio_snd_res
+objs[47] = obj_cucaracha_snd_res
+// Huevo de pascua: tocando cinco veces el centro de la rueda de Música sale La cucaracha
+dib = [0, 1, 2, 3, 4, 5, 6, 7]   // qué dibujo de rueda usa cada página
+toques = 0
+cucaracha = function()
+{
+	if (array_length(cartas[6]) > 5) exit
+	cartas[6] = [42, 43, 20, 21, 44, 47]
+	sitios[6] = sitios[7]
+	primera[6] = 41
+	dib[6] = 7
+}
+if (!variable_global_exists("cucaracha_ok")) global.cucaracha_ok = false
+if (global.cucaracha_ok) cucaracha()
 primero_ok = function()
 {
 	var _c = cartas[pag]
@@ -201,6 +215,7 @@ elegir = function(_f)
 		_ya.obj_draw = _f
 		_ya.bg_color = sec
 	}
+	barra_sonidos_guarda()
 	_ya.active = 1
 	global.selected_card = -1
 	if (_ya.value < 11) global.selected_card = _ya.value

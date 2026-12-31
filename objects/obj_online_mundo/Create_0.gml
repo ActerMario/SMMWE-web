@@ -1,6 +1,7 @@
 /// @description Niveles Mundiales (diseño de SMM:WE 3.5.1, servidor online propio)
 online_load_session()
 online_apply_session()
+est_envia()   // lo jugado, para la ficha
 
 es = (global.idioma == 0)
 col_oscuro = tex_col("OnlineLevelsColor", make_colour_rgb(89, 15, 16))      // texto de tarjetas
@@ -164,6 +165,7 @@ pedir_lista = function(_anadir = false) {
     {
         niveles = []
         scroll = 0
+        lis_cierra()
     }
     var _q = "/api/levels?page=" + string(pagina) + "&size=" + string(por_pagina)
     if (pestana <= 2)
@@ -229,6 +231,7 @@ cambiar_pestana = function(_p) {
 // Fundido como al entrar en Niveles Mundiales (lo dibuja obj_persistent): se oscurece, se hace
 // el cambio de pantalla (_accion) y vuelve a aparecer desde negro
 fundido_pend = undefined
+capa_hub = 0          // qué parte del menú se dibuja (Draw)
 fundido = function(_accion) {
     fundido_pend = _accion
     with (obj_persistent) { mode = 1; done = 0 }
@@ -262,7 +265,7 @@ pest_dibujar = function(_spr, _sub, _x, _y, _w, _esc, _col) {
 vb_antes = floor(global.vdy)
 // Menú de Niveles Mundiales: cuánto se separan los botones de arriba y los de abajo si se ve más alto
 hub_sep = function() { return round(0.35 * floor(global.vdy)) }
-mosaico = function(_spr, _cx, _cy, _w, _h, _alfa = 1) {
+mosaico = function(_spr, _cx, _cy, _w, _h, _alfa = 1, _esc = 1) {
     var _d = current_time / 35, _dx = _w - (_d mod _w), _dy = _h - (_d mod _h)
     var _nx = ceil(global.vdx / _w) + 1, _ny = ceil(global.vdy / _h) + 1
     for (var _i = -_nx; _i * _w < 384 + global.vdx; _i++)
@@ -275,7 +278,7 @@ mosaico = function(_spr, _cx, _cy, _w, _h, _alfa = 1) {
                 _px = vista_x() + round((_px - vista_x()) * global.pantalla_k) / global.pantalla_k
                 _py = vista_y() + round((_py - vista_y()) * global.pantalla_ky) / global.pantalla_ky
             }
-            draw_sprite_ext(_spr, 0, _px, _py, 1, 1, 0, c_white, _alfa)
+            draw_sprite_ext(_spr, 0, _px, _py, _esc, _esc, 0, c_white, _alfa)
         }
 }
 
@@ -297,7 +300,8 @@ snd3dw_stop(snd_titlemusic_night)
 snd3dw_stop(snd_titlemusic_night_normal)
 snd3dw_stop(snd_titlemusic_smw)
 snd3dw_stop(snd_titlemusic_navidad)
-if (!snd3dw_playing(snd_super_experto))
+if (global.hist_activo || global.hist_abrir) snd3dw_stop(snd_super_experto)   // el Modo Historia usa esta sala, pero no es de Niveles Mundiales
+else if (!snd3dw_playing(snd_super_experto))
     snd3dw_play(snd_super_experto, 99, true)
 
 // ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
@@ -337,7 +341,23 @@ reintentos_datos = 0
 if (variable_global_exists("nm_fallo_carga") && global.nm_fallo_carga)
 {
     global.nm_fallo_carga = 0
-    scr_toast(1, scr_language(96))
+    // Si es un nivel de la lista, se ofrece arreglarlo y volver a entrar
+    if (global.levelguardabot == ONLINE_TMP_LEVEL && file_exists(global.directorio + ONLINE_TMP_LEVEL) && is_undefined(global.mp_sala) && !global.mj_activo && global.sf_activo == 0 && global.hist_activo == 0)
+    {
+        repara_v = variable_global_exists("nm_vuelta") ? global.nm_vuelta : undefined
+        repara_pregunta(function() {
+            var _c = nivel_repara(global.directorio + ONLINE_TMP_LEVEL, global.directorio + ONLINE_TMP_LEVEL)
+            if (!_c.ok) { snd3dw_play(snd_wrong, 0, false); scr_toast(1, repara_texto_no()); exit }
+            global.nm_vuelta = repara_v
+            global.level_g = 1
+            global.online_return = 1
+            global.ms = 0
+            global.ms_check = 0
+            global.nm_play = 1
+            room_goto(rm_guardabot_play)
+        })
+    }
+    else scr_toast(1, scr_language(96))
 }
 pedir_clasif = function() {
     cargando = true
@@ -366,6 +386,25 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
         sinfin_nube_pedir()
         fundido_pend = function() { instance_create_depth(0, 0, depth - 1, obj_sinfin) }
     }
+}
+
+// Modo Historia (obj_historia): se entra desde el menú principal o se vuelve de un encargo
+if (global.hist_activo || global.hist_abrir)
+{
+    pantalla = "supermundo"
+    instance_create_depth(0, 0, depth - 1, obj_historia)
+}
+// Vuelta de un nivel de un supermundo, o se entra desde el menú principal (Crear un mundo, Mundobot)
+else if (global.sm_activo || global.sm_abrir != "")
+{
+    pantalla = "supermundo"
+    instance_create_depth(0, 0, depth - 1, obj_supermundo)
+}
+// Vuelta de una contrarreloj Ninji
+else if (global.nj_activo)
+{
+    pantalla = "supermundo"
+    instance_create_depth(0, 0, depth - 1, obj_nj_menu)
 }
 
 hub_hover = ""   // botón del menú de Niveles Mundiales bajo el ratón (para el sonido)
@@ -804,6 +843,7 @@ mj_leer_locales = function() {
 mj_abrir_niveles = function() {
     pantalla = "mj_niveles"
     mj_scroll = 0
+    lis_cierra()
     mj_leer_locales()
     if (mj_tab == 0) mj_pedir_mundo()
 }
@@ -886,6 +926,11 @@ if (accion_datos == "jugar")
     global.tag2_pub = nombre_etiqueta(sel.tag2)
     global.record = online_tiene_record(sel) ? online_tiempo(sel.record_ms) : "0"
     global.style_course = sel.style
+    // Al salir del nivel se vuelve aquí mismo: la pestaña, la página y la ficha del nivel
+    global.nm_vuelta = undefined
+    if (((pantalla == "detalle" && (volver_a == "lista" || volver_a == "busqueda")) || (pantalla == "lista" && ab_i >= 0)) && is_undefined(mj_pend_jug) && is_undefined(mj_pend_red))
+        global.nm_vuelta = { pestana: pestana, pagina: pagina, paginas: paginas, niveles: niveles, sel: sel, scroll: scroll, volver_a: volver_a, ab: (pantalla == "lista") ? ab_i : -1,
+            f_nombre: f_nombre, f_creador: f_creador, filtros: filtros, etiquetas_sel: etiquetas_sel, perfil_de: perfil_de }
     // Multijugador local: empieza la partida con los jugadores de la sala
     if (!is_undefined(mj_pend_jug)) { mj_empezar(mj_pend_jug); mj_pend_jug = undefined }
     // Multijugador en red: con los jugadores de la sala, la semilla y el retraso del servidor
@@ -939,6 +984,7 @@ perfil_de = ""       // ficha abierta: "" la tuya, o el nombre de otro jugador
 req_nombre = -1
 perfil_tab = 0            // 0 resumen, 1 subidos, 2 me gusta, 3 jugados
 perfil_scroll = 0
+precarga_mw = 0
 perfil_arr_y0 = 0
 perfil_arrastrado = false
 lista_anadir = false      // la página pedida se añade a la lista (ficha: se carga más al bajar)
@@ -1061,10 +1107,185 @@ dibujar_foto = function(_d, _x, _y, _hov) {
     dibujar_cabeza(_d[0], _x + 3, _y + 6, _d[1], _d[2])
     if (_hov) esquinas(_x, _y, 22, 22)
 }
+// Lista de niveles de la ficha (se dibuja aparte y se recorta: ver recorte en scr_supermundo)
+perfil_pinta = [0, 0, 0, 0, false]
+perfil_lista = function() {
+    var _q = perfil_pinta
+    for (var i = 0; i < array_length(niveles); i++)
+    {
+        var _y0 = 46 + i * card_paso - perfil_scroll
+        if (_y0 > 208 || _y0 + 51 < 40) continue
+        tarjeta(niveles[i], _q[0] + card_x, _q[1] + _y0, dentro(_q[2], _q[3], card_x, _y0, 252, 51) && _q[3] > 40 && _q[3] < 208 && !_q[4])
+    }
+}
+// Ninji durmiendo del botón de Contrarrelojes (la animación de SMM2: 220 fotogramas)
+ninji_duerme = function(_x, _y, _k) {
+    var _f = (current_time * 0.06) mod 220, _u = _k / 0.7   // _u: lo que mide una unidad de su pantalla
+    var _i = (_f < 24 || _f >= 120) ? 2 : ((_f < 70 || _f >= 117) ? 0 : 1)
+    draw_sprite_ext(spr_nj_duerme, _i, _x, _y, _k, _k, 0, c_white, 1)
+    var _bu = [[-28, 20, 10, 25, 0.4, 45, 0], [-35, 26, 10, 39, 0.6, 69, 0], [-42, 34, 10, 56, 0.8, 119, 1]]
+    for (var b = 0; b < 3; b++)
+    {
+        var _p = _bu[b], _e = (_f < _p[3]) ? _p[4] * clamp((_f - _p[2]) / (_p[3] - _p[2]), 0, 1) : lerp(_p[4], _p[6], clamp((_f - _p[3]) / (_p[5] - _p[3]), 0, 1))
+        if (_f >= 120) _e = 0
+        if (_e > 0) draw_sprite_ext(spr_nj_duerme, 4, _x + (3 + _p[0] * 0.9) * _u, _y - (-3 + _p[1] * 0.9) * _u, _e * 0.225 * _u, _e * 0.225 * _u, 0, c_white, 1)
+    }
+    if (_f >= 120 && _f < 130) draw_sprite_ext(spr_nj_duerme, 3, _x + (3 - 37.8) * _u, _y - (-3 + 30.6) * _u, 0.68 * _u, 0.68 * _u, 0, c_white, 1)
+}
+// ---- Resumen de la ficha, como en SMM2 (Nwk_PlayInfo_00): al tocar el recuadro de tu personaje se agranda y salen los detalles ----
+perfil_mas = false        // se ven los detalles
+perfil_t = 0              // de 0 a 8 fotogramas
+pf_num = function(_k) { return (is_struct(perfil) && variable_struct_exists(perfil, _k) && is_real(perfil[$ _k])) ? perfil[$ _k] : 0; }
+pf_txt = {
+    detalles: tr("Detalles", "More Info", "Detalhes", "Dettagli", "详细"),
+    genial: tr("«¡Genial!» recibidos", "Likes Received", "«Fixe!» recebidos", "«Bello!» ricevuti", "收到的赞"),
+    puntos: tr("Puntos de creador", "Maker Points", "Pontos de criador", "Punti creatore", "创作者积分"),
+    valora: tr("Valoración", "Versus Rating", "Classificação", "Valutazione", "对战等级"),
+    medallas: tr("Medallas obtenidas", "Medals", "Medalhas obtidas", "Medaglie ottenute", "获得的奖章"),
+    sinfin: tr("Desafío de Mario sin fin", "Endless Challenge", "Desafio sem fim", "Sfida infinita", "无尽挑战"),
+    sf: [tr("Récord en modo fácil", "Easy High Score", "Recorde no modo fácil", "Record in modalità facile", "简单纪录"), tr("Récord en modo normal", "Normal High Score", "Recorde no modo normal", "Record in modalità normale", "普通纪录"),
+        tr("Récord en modo difícil", "Expert High Score", "Recorde no modo difícil", "Record in modalità difficile", "困难纪录"), tr("Récord en modo muy difícil", "Super Expert High Score", "Recorde no modo muito difícil", "Record in modalità molto difficile", "超难纪录")],
+    vs: tr("Competitivo", "Multiplayer Versus", "Competitivo", "Competitiva", "对战"),
+    vs_f: [tr("Victorias", "Wins", "Vitórias", "Vittorie", "胜利"), tr("Partidas", "Plays", "Partidas", "Partite", "场次")],
+    co: tr("Cooperativo", "Multiplayer Co-op", "Cooperativo", "Cooperativa", "合作"),
+    co_f: [tr("Superados", "Clears", "Superados", "Superati", "通关"), tr("Partidas", "Plays", "Partidas", "Partite", "场次")],
+    hist: tr("Historial de juego", "Play History", "Histórico de jogo", "Cronologia di gioco", "游戏记录"),
+    hist_f: [tr("Niveles jugados", "Courses Played", "Níveis jogados", "Livelli giocati", "玩过的关卡"), tr("Niveles superados", "Courses Cleared", "Níveis superados", "Livelli superati", "通关的关卡"),
+        tr("Intentos", "Attempts", "Tentativas", "Tentativi", "尝试次数"), tr("Vidas perdidas", "Lives Lost", "Vidas perdidas", "Vite perse", "失去的生命")],
+    sin_mundo: tr("No se ha publicado\nningún mundo.", "No uploaded\nSuper World.", "Nenhum mundo\npublicado.", "Nessun mondo\npubblicato.", "没有上传\n的世界。"),
+    mundos: tr("Mundos:", "Worlds:", "Mundos:", "Mondi:", "世界："),
+    niveles: tr("Niveles:", "Courses:", "Níveis:", "Livelli:", "关卡："),
+    jugar: tr("Jugar", "Play", "Jogar", "Gioca", "游玩"),
+    med: [tr("Puntos de creador (periodo sin límite)", "Maker Points (All-Time)", "Pontos de criador (sempre)", "Punti creatore (sempre)", "创作者积分（总计）"),
+        tr("Puntos de creador (última semana)", "Maker Points (Weekly)", "Pontos de criador (semana)", "Punti creatore (settimana)", "创作者积分（每周）"),
+        tr("Superados", "Number of Clears", "Superados", "Livelli superati", "通关数"), tr("Superados en primer lugar", "Number of First Clears", "Superados em primeiro lugar", "Superati per primo", "首次通关数"),
+        tr("Récords en posesión", "Number of World Records", "Recordes atuais", "Record detenuti", "世界纪录数"), tr("Contrarrelojes Ninji superadas", "Ninji Speedruns cleared", "Contrarrelógios Ninji superados", "Gare Ninji superate", "忍者竞速通关数"),
+        tr("Desafío de Mario sin fin (fácil)", "Endless Challenge (Easy)", "Desafio sem fim (fácil)", "Sfida infinita (facile)", "无尽挑战（简单）"), tr("Desafío de Mario sin fin (normal)", "Endless Challenge (Normal)", "Desafio sem fim (normal)", "Sfida infinita (normale)", "无尽挑战（普通）"),
+        tr("Desafío de Mario sin fin (difícil)", "Endless Challenge (Expert)", "Desafio sem fim (difícil)", "Sfida infinita (difficile)", "无尽挑战（困难）"), tr("Desafío de Mario sin fin (muy difícil)", "Endless Challenge (Super Expert)", "Desafio sem fim (muito difícil)", "Sfida infinita (molto difficile)", "无尽挑战（超难）")]
+}
+// Recuadro del personaje en este momento: [centro x, centro y, ancho, alto]
+pf_caja = function() {
+    var _u = sm_curva(perfil_t, 0, 8), _v = sm_curva(perfil_t, 2, 6)
+    return [lerp(75, 113, _u), lerp(124.5, 87.5, _v), lerp(101, 185, _u), lerp(156, 86, _v)];
+}
+pf_valor = function() {   // letra de la valoración y lo que llevas para la siguiente
+    var _v = pf_num("rating"), _c = [0, 1000, 2000, 3000, 4000, 6000], _l = ["D", "C", "B", "A", "S", "S+"], _i = 5
+    while (_i > 0 && _v < _c[_i]) _i--
+    return [_l[_i], (_i == 5) ? 1 : (_v - _c[_i]) / (_c[_i + 1] - _c[_i])];
+}
+pf_filas = function(_x, _y, _w, _h, _titulo, _filas, _val, _a) {
+    var _n = array_length(_filas), _p = (_h - 2) / _n
+    draw_set_alpha(_a); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_oscuro)
+    draw_text(_x + _w / 2, _y - 8, _titulo)
+    draw_set_alpha(_a * 0.75); draw_set_colour(c_white); px_roundrect(_x, _y, _x + _w, _y + _h, 5, 5, false); draw_set_alpha(_a)
+    for (var i = 0; i < _n; i++)
+    {
+        var _yy = _y + 1 + _p * (i + 0.5)
+        if (i > 0) { draw_set_colour(make_colour_rgb(222, 214, 200)); px_caja(_x + 4, _yy - _p / 2, _w - 8, 1) }
+        draw_set_colour(col_oscuro); draw_set_halign(fa_left)
+        texto_cabe(_x + 7, _yy, _filas[i], _w - 48)
+        draw_set_halign(fa_right); draw_text(_x + _w - 7, _yy, string(_val[i]))
+    }
+    draw_set_alpha(1)
+}
+perfil_resumen = function(cx, cy, mx, my, _bloq) {
+    var _q = pf_caja(), _a0 = 1 - sm_curva(perfil_t, 0, 3), _a1 = sm_curva(perfil_t, 5, 8), _cl = c_white
+    // El recuadro del personaje
+    var _x0 = _q[0] - _q[2] / 2, _y0 = _q[1] - _q[3] / 2, _hv = (dentro(mx, my, _x0, _y0, _q[2], _q[3]) && !_bloq)
+    draw_set_colour(c_white); px_roundrect(cx + _x0, cy + _y0, cx + _x0 + _q[2], cy + _y0 + _q[3], 6, 6, false)
+    draw_rectangle_colour(cx + _x0 + 2, cy + _y0 + 2, cx + _x0 + _q[2] - 2, cy + _y0 + _q[3] - 2, make_colour_rgb(196, 200, 206), make_colour_rgb(196, 200, 206), make_colour_rgb(228, 230, 232), make_colour_rgb(228, 230, 232), false)
+    var _dp = (perfil_de == "") ? [global.jugador, global.nm_ropa, global.nm_piel] : pj_de(perfil.name, perfil.character, variable_struct_exists(perfil, "outfit") ? perfil.outfit : "")
+    var _e = lerp(4, 2.05, sm_curva(perfil_t, 0, 8))
+    dibujar_pj(_dp[0], cx + _q[0], cy + _q[1] - 16.5 * _e, _e, _dp[1], _dp[2])
+    draw_set_valign(fa_middle)
+    // El signo de la esquina: cuatro cuadraditos (y «Detalles»), o cuatro flechas para volver
+    draw_sprite_ext(spr_pf_iconos, (perfil_t < 4) ? 4 : 5, cx + _x0 + _q[2] - 9, cy + _y0 + _q[3] - 9, 0.15, 0.15, 0, c_white, 1)
+    if (_a0 > 0)
+    {
+        draw_set_alpha(_a0); draw_set_halign(fa_right); draw_set_colour(col_oscuro)
+        draw_text(cx + _x0 + _q[2] - 18, cy + _y0 + _q[3] - 9, pf_txt.detalles); draw_set_alpha(1)
+    }
+    if (_hv) esquinas(cx + _x0, cy + _y0, _q[2], _q[3])
+    if (_a1 > 0)   // ---- Detalles ----
+    {
+        var _va = pf_valor()
+        draw_sprite_ext(spr_pf_iconos, 0, cx + 31, cy + 54, 0.15, 0.15, 0, col_oscuro, _a1)
+        draw_set_alpha(_a1); draw_set_colour(col_oscuro); draw_set_halign(fa_left)
+        draw_text(cx + 39, cy + 54, string(pf_num("maker_points")))
+        if (variable_struct_exists(perfil, "maker_id")) { draw_set_colour(make_colour_rgb(100, 96, 92)); draw_text(cx + 27, cy + 122, "ID: " + perfil.maker_id) }
+        draw_set_colour(col_oscuro); draw_set_halign(fa_right); draw_text_transformed(cx + 200, cy + 55, _va[0], 1.4, 1.4, 0)
+        draw_text(cx + 186, cy + 55, string(pf_num("rating")))
+        draw_set_alpha(1)
+        pf_filas(cx + 22, cy + 148, 181, 56, pf_txt.sinfin, pf_txt.sf, is_array(perfil.endless) ? perfil.endless : [0, 0, 0, 0], _a1)
+        pf_filas(cx + 212, cy + 60, 149, 27, pf_txt.vs, pf_txt.vs_f, [pf_num("vs_wins"), pf_num("vs_plays")], _a1)
+        pf_filas(cx + 212, cy + 104, 149, 27, pf_txt.co, pf_txt.co_f, [pf_num("co_clears"), pf_num("co_plays")], _a1)
+        pf_filas(cx + 212, cy + 148, 149, 56, pf_txt.hist, pf_txt.hist_f, [pf_num("played"), pf_num("cleared"), pf_num("tries"), pf_num("deaths")], _a1)
+    }
+    if (_a0 > 0)   // ---- Lo de siempre ----
+    {
+        draw_set_alpha(_a0 * 0.75); draw_set_colour(c_white)
+        px_roundrect(cx + 130, cy + 61, cx + 254, cy + 84, 5, 5, false); px_roundrect(cx + 130, cy + 104, cx + 190, cy + 130, 5, 5, false); px_roundrect(cx + 194, cy + 104, cx + 254, cy + 130, 5, 5, false)
+        draw_set_alpha(_a0); draw_set_colour(col_oscuro); draw_set_halign(fa_center)
+        texto_cabe(cx + 192, cy + 53, pf_txt.genial, 122); texto_cabe(cx + 160, cy + 96, pf_txt.puntos, 62); texto_cabe(cx + 224, cy + 96, pf_txt.valora, 60)
+        draw_text(cx + 192, cy + 143, pf_txt.medallas)
+        var _lk = string(pf_num("maker_points")), _va = pf_valor()
+        draw_sprite_ext(spr_pf_iconos, 0, cx + 148, cy + 72.5, 0.24, 0.24, 0, col_oscuro, _a0)
+        draw_text_transformed(cx + 192, cy + 73, _lk, 2, 2, 0)
+        draw_sprite_ext(spr_pf_iconos, 1, cx + 138, cy + 117.5, 0.18, 0.18, 0, col_oscuro, _a0)
+        draw_text(cx + 163, cy + 118, _lk)
+        draw_text(cx + 213, cy + 114, string(pf_num("rating"))); draw_text_transformed(cx + 238, cy + 114, _va[0], 2, 2, 0)
+        draw_set_colour(make_colour_rgb(200, 192, 180)); px_caja(cx + 207, cy + 124, 34, 2.5)
+        draw_set_colour(make_colour_rgb(255, 160, 0)); px_caja(cx + 207, cy + 124, 34 * _va[1], 2.5)
+        // Medallas, con los dibujos de SMM2: de oro con lazo a bronce según tu puesto entre todos los jugadores
+        var _r = (variable_struct_exists(perfil, "ranks") && is_array(perfil.ranks)) ? perfil.ranks : [pf_num("maker_rank"), 0, 0, 0, 0, 0], _er = perfil.endless_rank, _mh = -1
+        for (var k = 0; k < 10; k++)
+        {
+            var _mx0 = 144 + (k mod 5) * 24, _my0 = 162 + (k div 5) * 24, _p = (k < 6) ? _r[k] : _er[k - 6]
+            var _gr = (_p <= 0) ? 6 : ((_p <= 3) ? _p - 1 : ((_p <= 10) ? 3 : ((_p <= 50) ? 4 : ((_p <= 100) ? 5 : 6))))
+            draw_set_alpha(_a0 * 0.6); draw_set_colour(c_white); px_roundrect(cx + _mx0 - 11, cy + _my0 - 11, cx + _mx0 + 11, cy + _my0 + 11, 4, 4, false); draw_set_alpha(1)
+            draw_sprite_ext(spr_pf_medallas, k * 7 + _gr, cx + _mx0, cy + _my0, 0.27, 0.27, 0, c_white, (_gr == 6) ? _a0 * 0.35 : _a0)
+            if (perfil_t == 0 && dentro(mx, my, _mx0 - 11, _my0 - 11, 23, 23) && !_bloq) _mh = k
+        }
+        // Tu supermundo
+        var _w = (variable_struct_exists(perfil, "world") && is_struct(perfil.world)) ? perfil.world : undefined, _hj = (is_struct(_w) && perfil_t == 0 && dentro(mx, my, 268, 146, 83, 22) && !_bloq)
+        draw_set_alpha(_a0 * 0.75); draw_set_colour(c_white); px_roundrect(cx + 258, cy + 47, cx + 360, cy + 202, 6, 6, false); draw_set_alpha(_a0)
+        draw_set_colour(is_struct(_w) ? c_black : make_colour_rgb(150, 154, 160)); draw_rectangle(cx + 266, cy + 53, cx + 352, cy + 101.5, false)
+        if (is_struct(_w))
+        {
+            if (variable_struct_exists(_w, "map") && is_struct(_w.map)) sm_dibuja(_w.map, cx + 266, cy + 53, 86.4 / 336, [0, 0], undefined)
+            if (_a0 < 1) { draw_set_alpha(1 - _a0); draw_set_colour(make_colour_rgb(238, 236, 226)); draw_rectangle(cx + 266, cy + 53, cx + 353, cy + 102, false); draw_set_alpha(_a0) }
+            var _fi = [[2, 112, pf_txt.mundos, _w.worlds], [3, 126, pf_txt.niveles, _w.courses]]
+            for (var i = 0; i < 2; i++)
+            {
+                draw_sprite_ext(spr_pf_iconos, _fi[i][0], cx + 274, cy + _fi[i][1], 0.15, 0.15, 0, col_oscuro, _a0)
+                draw_set_colour(col_oscuro); draw_set_halign(fa_left); draw_text(cx + 283, cy + _fi[i][1], _fi[i][2])
+                draw_set_halign(fa_right); draw_text(cx + 350, cy + _fi[i][1], string(_fi[i][3]))
+                draw_set_colour(make_colour_rgb(222, 214, 200)); px_caja(cx + 267, cy + _fi[i][1] + 6, 84, 1)
+            }
+        }
+        else { draw_set_colour(c_white); draw_set_halign(fa_center); draw_text(cx + 309, cy + 77, pf_txt.sin_mundo) }
+        draw_set_halign(fa_center)
+        draw_set_colour(is_struct(_w) ? (_hj ? col_oscuro : make_colour_rgb(255, 206, 0)) : make_colour_rgb(196, 192, 186)); px_roundrect(cx + 268, cy + 146, cx + 350, cy + 167, 5, 5, false)
+        draw_set_colour(is_struct(_w) ? (_hj ? make_colour_rgb(255, 206, 0) : col_oscuro) : make_colour_rgb(140, 136, 130)); draw_text(cx + 309, cy + 157, pf_txt.jugar)
+        if (_hj) esquinas(cx + 268, cy + 146, 82, 21)
+        if (is_struct(_w)) { draw_set_colour(make_colour_rgb(130, 115, 100)); draw_text(cx + 309, cy + 180, _w.code) }
+        draw_set_alpha(1)
+        // Nombre de la medalla, en su globito
+        if (_mh >= 0)
+        {
+            var _g = cx + 144 + (_mh mod 5) * 24, _gy = cy + 162 + (_mh div 5) * 24 - 13, _an = string_width(pf_txt.med[_mh]) + 14, _gx = clamp(_g - _an / 2, cx + 16, cx + 368 - _an)
+            draw_set_colour(col_oscuro); px_roundrect(_gx, _gy - 16, _gx + _an, _gy - 3, 8, 8, false)
+            draw_triangle(_g - 4, _gy - 4, _g + 4, _gy - 4, _g, _gy + 1, false)
+            draw_set_colour(c_white); draw_text(_gx + _an / 2, _gy - 9, pf_txt.med[_mh])
+        }
+    }
+    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_colour(c_white)
+}
 // Abre una pestaña de la ficha: 0 resumen; 1-3 listas de niveles (con la misma petición que el explorador)
 perfil_pestana = function(_t) {
     perfil_tab = _t
     perfil_scroll = 0
+    perfil_mas = false; perfil_t = 0
     if (_t == 0) { if (is_undefined(perfil)) pedir_perfil(); exit }
     pestana = [0, 5, 6, 4, 7][_t]
     pagina = 0
@@ -1138,8 +1359,8 @@ maker_valor = function() {
 // Pestañas del editor: iconos de spr_nm_pest
 maker_pest_iconos = function() { return (maker_sel == "ropa") ? [0, 1, 2, 3, 4, 5, 11, 12, 13] : [7, 8, 9, 10] }
 // ---- Editor de Mii (maker_sel == "mii"): las opciones, los colores, los ajustes y las páginas. Los datos, en scr_mii ----
-mii_color_x = function(_n, _i) { return 289 - _n * 6.5 + _i * 13 }
-mii_pest_x = function(_i) { return 203 + floor(_i * 15.7) }
+mii_color_x = function(_n, _i) { return (_n > 12) ? 207 + _i * 12.6 : 289 - _n * 6.5 + _i * 13 }
+mii_pest_x = function(_i) { return 203 + round(_i * 12.3) }
 mii_ajuste_x = function(_n, _i) { return round(289 - (_n * 34 - 2) / 2 + (_i div 2) * 34 + (_i mod 2) * 16) }
 mii_abrir = function() {
     mii_editor_ini()
@@ -1162,14 +1383,14 @@ mii_ir = function(_t) {
 mii_musica = function(_si) {
     if (_si == snd3dw_playing(snd_mii_editar)) exit
     if (_si) { snd3dw_stop(snd_super_experto); snd3dw_play(snd_mii_editar, 99, true) }
-    else { snd3dw_stop(snd_mii_editar); snd3dw_play(snd_super_experto, 99, true) }
+    else { snd3dw_stop(snd_mii_editar); snd3dw_stop(snd_super_experto); snd3dw_play(snd_super_experto, 99, true) }
 }
 mii_guardar = function() { if (mii_sucio) { mii_sucio = false; guardar_ropa() } }
 mii_ed_encima = function(mx, my) {
     var _t = global.mii_pest[maker_pest], _pgs = mii_paginas(maker_pest), _pg = _pgs[mii_pag]
-    for (var i = 0; i < 11; i++) if dentro(mx, my, mii_pest_x(i), 33, 15, 16) return "t" + string(i)
+    for (var i = 0; i < 14; i++) if dentro(mx, my, mii_pest_x(i), 33, 12, 16) return "t" + string(i)
     for (var i = 0; i < _pg[2]; i++) if dentro(mx, my, 210 + (i mod 4) * 40, 53 + (i div 4) * 30, 38, 28) return "o" + string(i)
-    var _n = array_length(_t.l)
+    var _n = mii_pest_col(maker_pest)
     for (var i = 0; i < _n; i++) if dentro(mx, my, mii_color_x(_n, i), 144, 12, 11) return "c" + string(i)
     _n = array_length(_t.a)
     for (var i = 0; i < _n * 2; i++) if dentro(mx, my, mii_ajuste_x(_n, i), 158, 15, 14) return "a" + string(i)
@@ -1190,7 +1411,14 @@ mii_ed_clic = function(_h) {
     if (_l == "<") { mii_pag = (mii_pag + array_length(_pgs) - 1) mod array_length(_pgs); exit }
     if (_l == ">") { mii_pag = (mii_pag + 1) mod array_length(_pgs); exit }
     if (_h == "b2") { mii_peticion = get_string_async(mm.mii_pega, ""); exit }
-    if (_l == "o") global.mii[_pg[0][0]] = _pg[1] + _i
+    if (_l == "o")
+    {
+        var _q = _pg[0][0]
+        global.mii[_q] = _pg[1] + _i
+        // El traje entero va en lugar de la camiseta y el pantalón, y al revés
+        if (_q == MII_TRAJE && global.mii[_q] > 0) { global.mii[MII_CAMISA] = 0; global.mii[MII_PANTALON] = 0 }
+        else if (_q == MII_CAMISA || _q == MII_PANTALON) global.mii[MII_TRAJE] = 0
+    }
     else if (_l == "c")
     {
         var _q = _t.c[0], _v = _t.l[_i], _a = global.mii[_q]
@@ -1213,17 +1441,17 @@ mii_ed_clic = function(_h) {
     mii_sucio = true
 }
 // Tu Mii a la izquierda, siempre entero: en 3D y animado, se gira arrastrándolo
-mii_ed_figura = function(_cx, _cy) { mii_dibujar_cuerpo(mii_codigo(global.mii), _cx + 97, _cy + 177, 142) }
+mii_ed_figura = function(_cx, _cy) { global.m3_zoom = true; mii_dibujar_cuerpo(mii_codigo(global.mii), _cx + 97, _cy + 177, 142) }
 mii_ed_dibujar = function(_cx, _cy, _bloq) {
     var _osc = make_colour_rgb(60, 40, 30), _cl = make_colour_rgb(255, 240, 120), _roj = make_colour_rgb(230, 0, 18)
     var _t = global.mii_pest[maker_pest], _pgs = mii_paginas(maker_pest), _pg = _pgs[mii_pag], _n, _x, _y
     draw_set_colour(make_colour_rgb(255, 228, 0)); px_roundrect(_cx + 200, _cy + 30, _cx + 378, _cy + 210, 6, 6, false)
-    for (var i = 0; i < 11; i++)
+    for (var i = 0; i < 14; i++)
     {
         _x = _cx + mii_pest_x(i)
         draw_set_colour((maker_pest == i) ? col_oscuro : _cl)
-        draw_rectangle(_x, _cy + 33, _x + 14, _cy + 48, false)
-        draw_sprite_ext(spr_mii_pest, i, _x + 0.5, _cy + 34, 1, 1, 0, (maker_pest == i) ? c_white : _osc, 1)
+        draw_rectangle(_x, _cy + 33, _x + 11, _cy + 48, false)
+        draw_sprite_ext(spr_mii_pest, i, _x - 1, _cy + 34, 1, 1, 0, (maker_pest == i) ? c_white : _osc, 1)
     }
     draw_set_colour(make_colour_rgb(250, 246, 222)); draw_rectangle(_cx + 206, _cy + 50, _cx + 372, _cy + 206, false)
     // Opciones
@@ -1243,7 +1471,7 @@ mii_ed_dibujar = function(_cx, _cy, _bloq) {
         for (var g = 0; g < 2; g++) px_borde(_x - 1 + g, _y - 1 + g, _x + 38 - g, _y + 28 - g)
     }
     // Colores
-    _n = array_length(_t.l)
+    _n = mii_pest_col(maker_pest)
     for (var i = 0; i < _n; i++)
     {
         _x = _cx + floor(mii_color_x(_n, i)); _y = _cy + 144
@@ -1278,9 +1506,9 @@ mii_ed_dibujar = function(_cx, _cy, _bloq) {
     // Las esquinas de lo que tiene el ratón encima, después de todo
     if (_bloq || mm_hover == "") exit
     var _l = string_char_at(mm_hover, 1), _i = (string_digits(mm_hover) != "") ? real(string_digits(mm_hover)) : 0
-    if (_l == "t") esquinas(_cx + mii_pest_x(_i), _cy + 33, 15, 16)
+    if (_l == "t") esquinas(_cx + mii_pest_x(_i), _cy + 33, 12, 16)
     else if (_l == "o") esquinas(_cx + 210 + (_i mod 4) * 40, _cy + 53 + (_i div 4) * 30, 38, 28)
-    else if (_l == "c") esquinas(_cx + floor(mii_color_x(array_length(_t.l), _i)), _cy + 144, 12, 11)
+    else if (_l == "c") esquinas(_cx + floor(mii_color_x(mii_pest_col(maker_pest), _i)), _cy + 144, 12, 11)
     else if (_l == "a") esquinas(_cx + mii_ajuste_x(_n, _i), _cy + 158, 15, 14)
     else if (_l == "<") esquinas(_cx + 246, _cy + 174, 15, 13)
     else if (_l == ">") esquinas(_cx + 317, _cy + 174, 15, 13)
@@ -1305,6 +1533,79 @@ acc_barra = function() {
         hy: 36, h1: _x0 + (_b[0] + _l[2]) * _ex, h2: _x0 + (_b[0] + _l[3]) * _ex, hk: _x0 + _p[0] * _ex }
 }
 // Ficha del nivel elegido (sel), en el explorador o encima de tu ficha de creador
+// ---- Fichas que se abren dentro de la propia lista, como en SMM2 (Explorar niveles y elegir nivel en Multijugador) ----
+ab_i = -1; ab_t = 0       // la abierta y los fotogramas que lleva abriéndose (5 crece, 5 aparece lo de dentro)
+ab_j = -1; ab_u = 0       // la que se está cerrando
+lis_meta = -1             // adónde se está desplazando sola la lista (-1: a ningún sitio)
+lis_flecha = 0            // cuánto ha salido la flecha de subir (0-5)
+ficha_linea = false       // el clic es para los botones de la ficha abierta
+#macro FICHA_MAS 116
+lis_k = function(_i) { return (_i < 0) ? 0 : ((_i == ab_i) ? sm_frena(ab_t, 0, 5) : ((_i == ab_j) ? sm_frena(ab_u, 0, 5) : 0)); }
+lis_y = function(_i) {   // dónde empieza una tarjeta, contando desde la primera
+    return _i * card_paso + ((ab_i >= 0 && _i > ab_i) ? FICHA_MAS * lis_k(ab_i) : 0) + ((ab_j >= 0 && _i > ab_j) ? FICHA_MAS * lis_k(ab_j) : 0);
+}
+lis_max = function(_n, _alto) { return max(0, lis_y(_n) - _alto); }
+lis_cierra = function() { ab_i = -1; ab_t = 0; ab_j = -1; ab_u = 0; lis_meta = -1 }
+lis_toca = function(_i, _scroll, _alto) {   // abre o cierra una
+    snd3dw_play((_i == ab_i) ? snd_back : snd_aceptar, 0, false)
+    ab_j = ab_i; ab_u = min(ab_t, 5)
+    if (_i == ab_i) { ab_i = -1; ab_t = 0; exit }
+    ab_i = _i; ab_t = 0
+    // que se vea entera
+    var _y = _i * card_paso
+    lis_meta = max(0, min(_y, max(_scroll, _y + 51 + FICHA_MAS + 4 - _alto)))
+}
+lis_paso = function() {
+    if (ab_i >= 0) ab_t = min(ab_t + 1, 10)
+    if (ab_j >= 0) { ab_u--; if (ab_u <= 0) ab_j = -1 }
+    var _esta = (pantalla == "lista" || pantalla == "mj_niveles"), _s = (pantalla == "mj_niveles") ? mj_scroll : scroll
+    lis_flecha = clamp(lis_flecha + ((_esta && _s > 4) ? 1 : -1), 0, 5)
+    if (!_esta || lis_meta < 0) { lis_meta = -1; exit }
+    var _d = lis_meta - _s
+    _s = (abs(_d) < 1) ? lis_meta : _s + _d * 0.3
+    if (abs(_d) < 1 && ab_t != 1) lis_meta = -1
+    if (pantalla == "mj_niveles") mj_scroll = _s
+    else scroll = _s
+}
+// Tarjeta que está abierta o moviéndose (n: el nivel; _k: cuánto ha crecido)
+lis_dibuja = function(_i, n, x0, y0, mx, my, _hov) {
+    var _k = lis_k(_i), _cx = camera_get_view_x(view_get_camera(0)), _cy = camera_get_view_y(view_get_camera(0))
+    if (_k <= 0) { tarjeta(n, x0, y0, _hov); exit }
+    if (_i == ab_i && ab_t >= 5)
+    {
+        var _sel = sel, _dx = det_x, _dy = det_y
+        sel = n; det_x = x0 - _cx; det_y = y0 - _cy
+        dibujar_ficha(mx, my)
+        sel = _sel; det_x = _dx; det_y = _dy
+        if (ab_t < 10)
+        {
+            draw_set_alpha(1 - (ab_t - 5) / 5); draw_set_colour(make_colour_rgb(255, 253, 237))
+            draw_rectangle(x0 + 4, y0 + 53, x0 + 247, y0 + 163, false)
+            draw_set_alpha(1); draw_set_colour(c_white)
+        }
+        exit
+    }
+    draw_set_colour(make_colour_rgb(255, 253, 237)); px_roundrect(x0, y0, x0 + 251, y0 + 50 + FICHA_MAS * _k, 6, 6, false); draw_set_colour(c_white)
+    tarjeta(n, x0, y0, false)
+}
+// Flecha de abajo a la derecha: vuelve arriba del todo (_y: su borde de abajo)
+flecha_dibuja = function(cx, cy, _y, mx, my) {
+    if (lis_flecha <= 0) exit
+    var _x = 345 + floor(global.vdx), _yy = _y - 20 * lis_flecha / 5, _h = (lis_flecha == 5 && dentro(mx, my, _x, _y - 20, 21, 20))
+    draw_set_alpha(0.25 * lis_flecha / 5); draw_set_colour(c_black); px_roundrect(cx + _x, cy + _yy + 1, cx + _x + 20, cy + _yy + 20, 5, 5, false)
+    draw_set_alpha(lis_flecha / 5); draw_set_colour(_h ? col_oscuro : make_colour_rgb(255, 250, 228)); px_roundrect(cx + _x, cy + _yy, cx + _x + 20, cy + _yy + 19, 5, 5, false); draw_set_alpha(1)
+    draw_sprite_ext(spr_com_iconos, 0, cx + _x + 10.5, cy + _yy + 10, 0.26, 0.26, 0, _h ? make_colour_rgb(255, 206, 0) : col_oscuro, lis_flecha / 5)
+    if (_h) esquinas(cx + _x, cy + _yy, 20, 19)
+    draw_set_colour(c_white)
+}
+flecha_toca = function(_y, mx, my) {
+    if (lis_flecha < 5 || !dentro(mx, my, 345 + floor(global.vdx), _y - 20, 21, 20)) return false;
+    snd3dw_play(snd_aceptar, 0, false)
+    lis_cierra()
+    lis_meta = 0
+    return true;
+}
+ficha_mj = false          // la ficha es para elegir nivel en Multijugador: solo el botón de Jugar
 dibujar_ficha = function(mx, my) {
     var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_camera(0))
     var n = sel
@@ -1340,7 +1641,7 @@ dibujar_ficha = function(mx, my) {
     // Foto del creador encima de su nombre (abre su ficha)
     dibujar_foto(pj_struct(n, n.author), dx + 216, dy + 17, dentro(mx, my, det_x + 216, det_y + 17, 22, 22) && !instance_exists(obj_edit_menu))
     draw_set_color(col_oscuro)
-    draw_text_ext(dx + 14, dy + 57, (n.description != "") ? n.description : txt.sin_desc, 12, 220)
+    texto_en_caja(dx + 14, dy + 57, (n.description != "") ? n.description : txt.sin_desc, 12, 220, 28)
     // Cajas: Record, Victorias, ID
     draw_set_halign(fa_center)
     // La de la ID es un botón (copia la ID): se aclara con el ratón encima, como en la 3.6.0
@@ -1364,11 +1665,11 @@ dibujar_ficha = function(mx, my) {
     if (alterna)
     {
         draw_set_halign(fa_left)
-        draw_sprite(spr_nm_icons, 1, dx + 88, dy + 98)
-        draw_text(dx + 102, dy + 97, string(n.plays))
-        draw_rectangle(dx + 80, dy + 107, dx + 124, dy + 107, false)
-        draw_sprite(spr_nm_icons, 5, dx + 90, dy + 111)
-        draw_text(dx + 105, dy + 110, string(_vic))
+        draw_sprite(spr_nm_icons, 1, dx + 88, dy + 100)
+        draw_text(dx + 104, dy + 96, string(n.plays))
+        draw_rectangle(dx + 80, dy + 109, dx + 124, dy + 109, false)
+        draw_sprite(spr_nm_icons, 5, dx + 88, dy + 113)
+        draw_text(dx + 104, dy + 110, string(_vic))
         draw_set_halign(fa_center)
     }
     else draw_text(dx + 102, dy + 100, string_format((n.plays > 0) ? min(100, _vic * 100 / n.plays) : 0, 1, 2) + "%")
@@ -1380,7 +1681,8 @@ dibujar_ficha = function(mx, my) {
     var ya = (req_datos != -1 && accion_datos == "descargar") || file_exists(ruta_descarga(n))
     var hd = !ya && dentro(mx, my, det_x + 80, det_y + 139, 81, 22), hj = dentro(mx, my, det_x + 167, det_y + 139, 81, 22)
     var propio = online_logged_in() && string_lower(n.author) == string_lower(global.online_user)
-    if (propio)
+    if (ficha_mj) ya = true
+    else if (propio)
     {
         // Tu nivel: papelera (se pone roja al pasar el ratón) y el de reportar en gris
         var hb = dentro(mx, my, det_x + 5, det_y + 139, 21, 21) && !instance_exists(obj_ventana_verificar)
@@ -1390,10 +1692,25 @@ dibujar_ficha = function(mx, my) {
     }
     else
         draw_sprite(spr_nm_button_report, dentro(mx, my, det_x + 50, det_y + 139, 21, 21) ? 1 : 0, dx + 50, dy + 139)
-    draw_sprite(spr_nm_button_download, ya ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
+    if (!ficha_mj)
+    {
+        // Ver los comentarios, con cuántos tiene
+        var _hc = dentro(mx, my, det_x + 27, det_y + 139, 21, 21), _nc = variable_struct_exists(n, "comments") ? n.comments : 0
+        draw_set_colour(_hc ? col_oscuro : make_colour_rgb(255, 243, 211)); px_roundrect(dx + 27, dy + 139, dx + 47, dy + 159, 4, 4, false)
+        draw_sprite_ext(spr_com_iconos, 1, dx + 37.5, dy + 149.5, 0.26, 0.26, 0, _hc ? make_colour_rgb(253, 203, 0) : col_oscuro, 1)
+        if (_nc > 0)
+        {
+            var _tn = (_nc > 99) ? "99+" : string(_nc), _wn = max(11, string_width(_tn) + 5)
+            draw_set_colour(make_colour_rgb(62, 170, 120)); px_roundrect(dx + 50 - _wn, dy + 135, dx + 49, dy + 144, 8, 8, false)
+            draw_set_colour(c_white); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_text(dx + 50 - _wn / 2, dy + 139, _tn); draw_set_halign(fa_left); draw_set_valign(fa_top)
+        }
+        if (_hc) esquinas(dx + 27, dy + 139, 21, 21)
+        draw_sprite(spr_nm_button_download, ya ? 2 : (hd ? 1 : 0), dx + 80, dy + 139)
+    }
     draw_sprite(spr_nm_button_play, hj ? 1 : 0, dx + 167, dy + 139)
     draw_set_halign(fa_center); draw_set_valign(fa_middle)
-    draw_set_color(ya ? make_colour_rgb(222, 225, 230) : (hd ? make_colour_rgb(253, 203, 0) : col_oscuro)); draw_text(dx + 80 + 50, dy + 150, txt.descargar)
+    if (!ficha_mj) draw_set_color(ya ? make_colour_rgb(222, 225, 230) : (hd ? make_colour_rgb(253, 203, 0) : col_oscuro))
+    if (!ficha_mj) draw_text(dx + 80 + 50, dy + 150, txt.descargar)
     draw_set_color(hj ? make_colour_rgb(253, 203, 0) : col_oscuro); draw_text(dx + 167 + 52, dy + 150, txt.jugar)
     draw_set_halign(fa_left); draw_set_valign(fa_top)
 }
@@ -1726,7 +2043,7 @@ paso_amigos = function(mx, my, clic) {
     if (pantalla == "chat")
     {
         if (current_time > chat_t && req_chat == -1) pedir_chat()
-        if (_rueda != 0) chat_scroll = max(0, chat_scroll - _rueda * 20)
+        chat_scroll = lista_rueda("chat", chat_scroll, -_rueda * 34, 100000)
         if (keyboard_check_pressed(vk_enter)) { enviar_chat(); return; }
         if (keyboard_check_pressed(vk_escape) || (clic && dentro(mx, my, 14, 5, 18, 18)))
         {
@@ -1782,7 +2099,7 @@ paso_amigos = function(mx, my, clic) {
         return;
     }
     var _filas = amigos_filas()
-    if (_rueda != 0) amigos_scroll = clamp(amigos_scroll + _rueda * 20, 0, max(0, array_length(_filas) * AMIGOS_FILA - 160))
+    amigos_scroll = lista_rueda("amigos", amigos_scroll, _rueda * 34, max(0, array_length(_filas) * AMIGOS_FILA - 160))
     if (keyboard_check_pressed(vk_escape)) { snd3dw_play(snd_back, 0, false); pantalla = "hub"; return; }
     if (!clic) return;
     if (dentro(mx, my, 352, 5, 18, 18)) { snd3dw_play(snd_back, 0, false); pantalla = "hub"; return; }
@@ -1940,4 +2257,20 @@ flor_dibuja = function(_x, _y, _c1, _c2) {
         draw_vertex_colour(_x + _q[1], _y + _q[4], _k, 1)
     }
     draw_primitive_end()
+}
+
+// De vuelta de un nivel de Explorar niveles: como se dejó
+if (variable_global_exists("nm_vuelta") && is_struct(global.nm_vuelta))
+{
+    if (pantalla == "hub")
+    {
+        var _nv = global.nm_vuelta
+        pestana = _nv.pestana; pagina = _nv.pagina; paginas = _nv.paginas
+        niveles = _nv.niveles; sel = _nv.sel; scroll = _nv.scroll; volver_a = _nv.volver_a
+        f_nombre = _nv.f_nombre; f_creador = _nv.f_creador; etiquetas_sel = _nv.etiquetas_sel; perfil_de = _nv.perfil_de
+        for (var i = 0; i < array_length(filtros); i++) filtros[i].valor = _nv.filtros[i].valor
+        pantalla = "detalle"
+        if (_nv.ab >= 0) { pantalla = "lista"; ab_i = _nv.ab; ab_t = 10 }   // con la ficha abierta en la lista
+    }
+    global.nm_vuelta = undefined
 }

@@ -2,6 +2,23 @@ var vobj,depht;
 // Rampas (ver scr_auto_tile_slope): la pieza se dibuja sin hacer de bloque y la rampa pone su
 // colisión en diagonal. La rampa de techo es bloque solo en su mitad de arriba
 rampa_reajustar()
+var _sv = (suave_i >= 0 || suave_o >= 0) ? suave_spr(sprite_index) : -1
+if (_sv >= 0 && suave_i >= 0 && suave_i < 4)   // rampa suave
+{
+	with (instance_create_depth(x, y, 5, obj_modelbgo_dec))
+	{
+		rel_suelo = true
+		image_speed = 0
+		sprite_index = _sv
+		image_index = other.suave_i
+	}
+	with (instance_create_depth(x, y, 5, (suave_i < 2) ? obj_sloperight : obj_slopeleft))
+	{
+		suave = other.suave_i
+		mask_index = asset_get_index("spr_suave_masc" + string(suave))
+	}
+	exit
+}
 if (rampa_es(sprite_index, image_index))
 {
 	var _rk = round(image_index - rampa_base(sprite_index))
@@ -11,6 +28,11 @@ if (rampa_es(sprite_index, image_index))
 		image_speed = 0
 		sprite_index = other.sprite_index
 		image_index = other.image_index
+		if (_sv >= 0 && other.suave_i >= 8)   // de techo, bajo una rampa de suelo
+		{
+			sprite_index = _sv
+			image_index = other.suave_i
+		}
 	}
 	if (_rk == 0 || _rk == 4)
 		instance_create_depth(x, y, 5, obj_sloperight)
@@ -32,6 +54,16 @@ if (rampa_es(sprite_index, image_index))
 // Esquinas de rampa encima de la pieza normal
 if (!variable_instance_exists(id, "rampa_ov1")) rampa_calc_ov(image_index)
 var _ov = rampa_ov1
+if (_sv >= 0 && suave_o >= 0)
+{
+	with (instance_create_depth(x, y, 4, obj_modelbgo_dec))
+	{
+		rel_suelo = true
+		image_speed = 0
+		sprite_index = _sv
+		image_index = other.suave_o
+	}
+}
 repeat (2)
 {
 	if (_ov >= 0)

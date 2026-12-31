@@ -31,7 +31,8 @@ if (obj_levelmanager.editor_sonidos == 0)
     var b = instance_number(obj_bowser_res)
     var bjr = instance_number(obj_bowserjr_res)
     var boss = (b + bjr)
-    if ((obj == obj_pink_coin_res && instance_number(obj_pink_coin_res) > 4) || (obj == obj_angrysun_res && instance_number(obj_angrysun_res) > 0) || (obj == obj_checkpoint_res && instance_number(obj_checkpoint_res) > 0) || ((obj == obj_bowser_res || obj == obj_bowserjr_res) && boss > 2) || (obj == obj_boomboom_res && instance_number(obj_boomboom_res) > 4) || (obj == obj_boomboom_b_res && instance_number(obj_boomboom_b_res) > 4) || (obj == obj_door_res && instance_number(obj_door_res) > 3) || (obj == obj_door_switch_res && instance_number(obj_door_switch_res) > 3) || (obj == obj_door_lock_res && instance_number(obj_door_lock_res) > 3) || (obj == obj_door_lock_res && instance_number(obj_tuberia_res) > 10))
+    // (con condición de Elementos o Estado no se pueden poner banderines, como en SMM2)
+    if ((obj == obj_checkpoint_res && global.condiciones == 1 && global.condiciones_type != 0) || (obj == obj_pink_coin_res && instance_number(obj_pink_coin_res) > 4) || (obj == obj_angrysun_res && instance_number(obj_angrysun_res) > 0) || (obj == obj_checkpoint_res && instance_number(obj_checkpoint_res) > 0) || ((obj == obj_bowser_res || obj == obj_bowserjr_res) && boss > 2) || (obj == obj_boomboom_res && instance_number(obj_boomboom_res) > 4) || (obj == obj_boomboom_b_res && instance_number(obj_boomboom_b_res) > 4) || (obj == obj_door_res && instance_number(obj_door_res) > 3) || (obj == obj_door_switch_res && instance_number(obj_door_switch_res) > 3) || (obj == obj_door_lock_res && instance_number(obj_door_lock_res) > 3) || (obj == obj_door_lock_res && instance_number(obj_tuberia_res) > 10) || (obj == obj_warpbox_res && instance_number(obj_warpbox_res) > 7))
     {
         if (disabled == 0)
         {

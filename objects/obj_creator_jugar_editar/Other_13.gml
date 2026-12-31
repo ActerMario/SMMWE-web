@@ -12,7 +12,7 @@ no_instances_above_camera = true;
 if instance_exists(obj_parent_resource){
 with (obj_parent_resource) {
 	// Check for items and enemies above the camera
-     if (y < obj_levelmanager.cam_top - 8) {
+     if (tubot_alto() < obj_levelmanager.cam_top - 8) {
         no_instances_above_camera = false;
         break;
     }
@@ -43,6 +43,7 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
 				}
 			}
 		}
+		cond_ajusta()   // (scr_condiciones)
 		scr_edit_to_play()
         if instance_exists(obj_player_trail)
         {
@@ -65,9 +66,9 @@ if (obj_ground2.y < (obj_levelmanager.cam_top - 8) || obj_ground3.y < (obj_level
                 break
         }
 
-        if (global.condiciones == 1 && global.condiciones_type == 0)
+        cond_empieza()   // (scr_condiciones)
+        if (global.condiciones == 1)
         {
-            global.condiciones_clear = 1
             with (instance_create((camera_get_view_x(view_get_camera(0)) + 54), (camera_get_view_y(view_get_camera(0)) + 43), obj_alert_condicion))
                 start = 1
         }

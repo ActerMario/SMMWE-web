@@ -1,3 +1,4 @@
+nombre_medio = ""
 switch global.apariencia
 {
     case 0:

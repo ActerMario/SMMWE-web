@@ -11,6 +11,7 @@
 function tuberia_juego(_res) {
 	switch (_res)
 	{
+		case "obj_ninji_res": if (global.apariencia == 3) return [obj_NSMBU_ninji, 5, 7]; return [obj_ninji, 0, 0]
 		case "obj_goomba_res": return [obj_galoomba, 8, 0]
 		case "obj_goomba_b_res": return [obj_galoomba_b, 8, 0]
 		case "obj_goombrat_res": return [obj_galoomba2, 8, 0]
@@ -25,6 +26,7 @@ function tuberia_juego(_res) {
 		case "obj_spiny_res": return [obj_spiny, 8, 0]
 		case "obj_spiketop_res": return [obj_spiketop, 8, 0]
 		case "obj_pezhueso_res": return [obj_pezhueso, 8, 0]
+		case "obj_pyonchu_res": return [obj_pyonchu, 8, 0]
 		case "obj_bobomb_res": return [obj_bobomb, 8, 0]
 		case "obj_bobomb_ready_res": return [obj_bobomb_ready, 8, 0]
 		case "obj_bonybeetle_res": return [obj_bonybeetle, 8, 0]

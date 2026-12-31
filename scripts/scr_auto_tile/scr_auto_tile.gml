@@ -16,6 +16,7 @@ function scr_auto_tile() //gml_Script_scr_auto_tile
 // muchos segundos en los niveles con mucho suelo. Mientras se carga hay una lista casilla -> pieza de suelo.
 // (solo entre abrir y cerrar: después el suelo se puede mover)
 global.suelo_rejilla = -1
+global.suelo_rejilla_sola = false   // la lista ya lleva también el suelo de estar jugando
 function suelo_rejilla_abrir() {
     suelo_rejilla_cerrar()
     global.suelo_rejilla = ds_map_create()
@@ -42,7 +43,7 @@ function suelo_en(_px, _py, _obj) {
     }
     else
     if (collision_rectangle(_px + 1, _py + 1, _px + 14, _py + 14, _obj, false, true) != noone) return true
-    if (_obj == obj_ground && suelo_jugando_en(_px, _py)) return true
+    if (_obj == obj_ground && !global.suelo_rejilla_sola && suelo_jugando_en(_px, _py)) return true
     // El suelo del inicio y de la meta llega por debajo del nivel: esa parte no cuenta (si no, el
     // suelo de al lado pondría una esquina, como si el de abajo a un lado sí estuviera)
     if (_obj == obj_ground && _py < room_height && suelo_inicio_se_une())
@@ -102,12 +103,20 @@ function scr_auto_tile_en(_cx, _cy, _obj)
     }
     // Debajo de una rampa el hueco de al lado lo tapa la rampa (con su esquina, rampa_ov1): sin esto la pieza
     // ponía además su rincón con hierba y asomaba un trocito en cada escalón de la cuesta
+    var _lisa = false
     if (_obj == obj_ground && object_index == obj_ground && w_up && (!w_upleft || !w_upright)
         && sprite_get_number(sprite_index) >= RAMPA_FRAMES && _cy - 16 >= 0 && rampa_marcada(_cx, _cy - 16))
     {
         var _rt = rampa_tipo_en(_cx, _cy - 16, _obj, true)
         if (_rt == 1) w_upleft = true
         else if (_rt == 2) w_upright = true
+        else if (_rt == 0 && rampa_valor(_cx, _cy - 16) == 2)
+        {
+            _rt = suave_en(_cx, _cy - 16)
+            if (_rt == 1) w_upleft = true
+            else if (_rt == 4) w_upright = true
+        }
+        _lisa = (_rt != 0)   // y lisa: las piezas con adornos salían cortadas en cada escalón
     }
     if (_cy == (room_height - 16))
         var tile = 2
@@ -142,7 +151,9 @@ function scr_auto_tile_en(_cx, _cy, _obj)
                                 tile = 39
                                 if w_upleft
                                 {
-                                    if ((vent1 && vent2) || (vent3 && vent4))
+                                    if (_lisa)
+                                        tile = 43
+                                    else if ((vent1 && vent2) || (vent3 && vent4))
                                         tile = 49
                                     else if (borde1 && borde2)
                                         tile = 48
@@ -318,10 +329,11 @@ function suelo_inicio_se_une() {
 
 // ¿Hay suelo puesto (obj_ground) alrededor de esta casilla? (para obj_ground2/3)
 function suelo_cerca(_px, _py) {
-    if (!suelo_inicio_se_une()) return false
-    if (collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_ground, false, true) != noone) return true
-    if (instance_number(obj_ground) > 0) return false
-    return collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelsolid, false, true) != noone || collision_rectangle(_px - 15, _py - 15, _px + 30, _py + 30, obj_modelbgo, false, true) != noone
+    // (la usa solo suelo_piezas, con la lista de casillas ya hecha)
+    for (var _j = -16; _j <= 16; _j += 16)
+        for (var _k = -16; _k <= 16; _k += 16)
+            if (suelo_rejilla_en(_px + _k, _py + _j) != noone) return true
+    return false
 }
 
 // (self = obj_ground2 / obj_ground3) Piezas del suelo de la salida o de la meta, por filas. Mirar qué
@@ -337,6 +349,25 @@ function suelo_piezas() {
     pz_sy = size_y
     pz_s = sprite_index
     pz = []
+    // El suelo puesto cerca, por casillas y de una vez: preguntar por cada casilla entre todas las piezas
+    // costaba medio segundo por fotograma en los niveles grandes al jugar, al editar y al guardar (con todo despierto)
+    var _une = suelo_inicio_se_une(), _antes = global.suelo_rejilla, _sola = global.suelo_rejilla_sola
+    var _x1 = x - 48, _x2 = x + size_x * 16 + 48, _y1 = y - 48, _y2 = y + size_y * 16 + 48, _s = sprite_index, _m = ds_map_create()
+    if (_une)
+    {
+        if (instance_exists(obj_ground))
+        {
+            with (obj_ground) if (x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) _m[? (x div 16) + (y div 16) * 10000] = id
+        }
+        else
+        {
+            with (obj_modelsolid) if (sprite_index == _s && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) _m[? (x div 16) + (y div 16) * 10000] = id
+            with (obj_modelbgo) if (sprite_index == _s && x >= _x1 && x <= _x2 && y >= _y1 && y <= _y2) _m[? (x div 16) + (y div 16) * 10000] = id
+        }
+    }
+    var _hay = (ds_map_size(_m) > 0)
+    global.suelo_rejilla = _m
+    global.suelo_rejilla_sola = true
     // La meta tiene el borde a la izquierda; la salida, a la derecha
     var _meta = (object_index == obj_ground3), _n = 0
     for (var v = 0; v < size_y; v++)
@@ -351,11 +382,14 @@ function suelo_piezas() {
             }
             else if (_bd) { if (_meta) _i = 18; else _i = 24 }
             // Con suelo puesto al lado, esa casilla se une a él (autoajuste, como el suelo normal)
-            if (suelo_cerca(x + (h * 16), y + (v * 16)))
+            if (_hay && suelo_cerca(x + (h * 16), y + (v * 16)))
                 _i = scr_auto_tile_en(x + (h * 16), y + (v * 16), obj_ground)
             pz[_n] = _i
             _n++
         }
+    global.suelo_rejilla = _antes
+    global.suelo_rejilla_sola = _sola
+    ds_map_destroy(_m)
     return pz
 }
 

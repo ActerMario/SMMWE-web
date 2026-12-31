@@ -1,6 +1,6 @@
 if (drag == 1)
 {
-    if ((place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_resource) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id))) && unlocked == 0) || place_meeting(x, y, obj_arrow_lock))
+    if ((pieza_tropieza(obj_creation_preview.x, obj_creation_preview.y) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id))) && unlocked == 0) || place_meeting(x, y, obj_arrow_lock))
         drop_lock = 1
     else
         drop_lock = 0

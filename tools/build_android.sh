@@ -1,10 +1,11 @@
 #!/bin/bash
 # Compila los APK nativos de Android (GameMaker, VM) para subirlos al release de GitHub:
-#   SMMWE-Web-<versión>-bordes-64bits.apk  (casi todos los móviles; también emuladores y Chromebook)
-#   SMMWE-Web-<versión>-32bits.apk         (móviles antiguos)
+#   SMMWE-Web-<versión>-64bits.apk  (casi todos los móviles; también emuladores y Chromebook)
+#   SMMWE-Web-<versión>-32bits-con-hd.apk  (móviles antiguos)
+#   SMMWE-Web-<versión>-32bits-sin-hd.apk  (móviles antiguos con poca memoria)
 # Desde la 4.0.0 solo hay una app (paquete com.heiring.smmwewebbordes): 16:9, 4:3, estirada o completa se elige en
 # Ajustes. Las apps instaladas buscan el último release y descargan el .apk de su móvil: la 4.0.0 y siguientes, el que
-# lleva "64bits" o "32bits"; la 1.7.1 con bordes, el que lleva "bordes" (por eso solo uno tiene esa palabra).
+# lleva "64bits", "32bits-con-hd" o "32bits-sin-hd" (PickMe.java). La 1.7.1 busca "bordes" o "estirado" y no encuentra ninguno: se pasa a mano.
 #
 # Uso: bash tools/build_android.sh [carpeta_salida]     (desde la carpeta del proyecto)
 # Variables opcionales:
@@ -102,7 +103,7 @@ EOF
         [ -f "$DROID" ] || { echo "No encuentro $DROID"; FALLOS=1; continue; }
         (cd "$APK_HD" && python nativo/hd_droid.py "$DROID" "$TMP/game-hd.droid" spr vn fo pi nw dv ci of rs s3 gl ui) || { echo "Falló la capa HD"; FALLOS=1; continue; }
         mv "$TMP/hdsd.dat" "$TMP/hdsd-ok.dat"
-        # la de 32 bits va sin HD (solo las letras): los datos se cargan enteros en memoria y esos móviles tienen poca
+        # una de las de 32 bits va sin HD (solo las letras): los datos se cargan enteros en memoria y esos móviles tienen poca
         (cd "$APK_HD" && python nativo/hd_droid.py "$DROID" "$TMP/game-ligera.droid") || { echo "Fallaron las letras"; FALLOS=1; continue; }
         cp "$TMP/game-hd.droid" "$DROID"
         # y lo que hace falta para poder quitarlo desde los ajustes
@@ -179,7 +180,7 @@ EOF2
     if [ -f "$APK" ]; then
         BT=$(ls -d "$(cygpath -u "$SDK")"/build-tools/* | sort -V | tail -1)
         KS_PASS="$KS_PASS" python -I "$PROY/tools/partir_apk.py" "$APK" "$(cygpath -m "$BT")" "$KS" "$KEY_ALIAS" \
-            "$SALIDA/SMMWE-Web-$VER-bordes-64bits.apk" "$SALIDA/SMMWE-Web-$VER-32bits.apk" ${APK_HD:+"$TMP/game-ligera.droid"} || FALLOS=1
+            "$SALIDA/SMMWE-Web-$VER-64bits.apk" "$SALIDA/SMMWE-Web-$VER-32bits-con-hd.apk" "$SALIDA/SMMWE-Web-$VER-32bits-sin-hd.apk" ${APK_HD:+"$TMP/game-ligera.droid"} || FALLOS=1
     else
         grep -A4 "What went wrong" "$LOG" | head; FALLOS=1
     fi

@@ -48,3 +48,6 @@ cont_panel_bottom = 0
 copy = 1
 // El cursor del juego siempre por encima de botones y menús
 depth = -15000
+global.carta_saca = noone
+global.carta_va = false
+deshacer_nuevo()   // (scr_deshacer)

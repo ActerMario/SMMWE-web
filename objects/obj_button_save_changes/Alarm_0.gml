@@ -1,3 +1,10 @@
+if (duerme == 1)
+{
+    duerme = 0
+    global.instance_deactivate = 0
+    alarm[0] = 3
+    exit
+}
 if instance_exists(obj_parent_resource)
 {
     if (instance_exists(obj_arrow_lock) && obj_arrow_lock.visible == true)

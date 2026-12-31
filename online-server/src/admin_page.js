@@ -433,7 +433,30 @@ async function cargarReportes() {
     '<div class="nombre">' + (r.name ? esc(r.name) : '<span class="code">(nivel borrado)</span>') + '<div class="fila"><span class="code">' + esc(r.code) + '</span>' + (r.author ? '<span>por ' + esc(r.author) + '</span>' : '') + '</div></div>' +
     '<span class="etiqueta">' + esc(r.motivo) + '</span><span style="font-size:18px">' + esc(r.reporter) + '<br>' + fechaHora(r.created_at) + '</span>' +
     '<button class="btn blanco px" data-clr="' + esc(r.code) + '">Descartar</button>' + (r.name && puedo("admin_borrar") ? '<button class="btn malo px" data-del="' + esc(r.code) + '">Borrar nivel</button>' : '') + '</div>').join("")
-    || '<div class="vacio">No hay reportes</div>';
+    || '<div class="vacio">No hay reportes de niveles</div>';
+  // Comentarios reportados (sin la tabla nueva, no sale nada)
+  const c = await api("/api/admin/comments").catch(() => null);
+  if (!c || !c.comments.length) return;
+  $("rt").innerHTML += c.comments.map((x) => '<div class="persona px">' + spr("spr_nm_icons", 2, 3) +
+    '<div class="nombre">' + (x.type === 0 ? esc(x.body) : x.type === 1 ? '<canvas data-dib="' + esc(x.body) + '" width="320" height="180" style="width:160px;height:90px;background:#fff"></canvas>' : 'Sello ' + (Number(x.body) + 1)) +
+    '<div class="fila"><span>Comentario de ' + esc(x.author) + ' en ' + esc(x.name || "") + '</span> <span class="code">' + esc(x.code) + '</span></div></div>' +
+    '<span class="etiqueta">' + (x.reports | 0) + ' reporte' + (x.reports === 1 ? '' : 's') + '</span><span style="font-size:18px">' + fechaHora(x.created_at) + '</span>' +
+    '<button class="btn blanco px" data-comok="' + (x.id | 0) + '">Descartar</button><button class="btn malo px" data-comdel="' + (x.id | 0) + '" data-code="' + esc(x.code) + '">Borrar</button></div>').join("");
+  $("rt").querySelectorAll("canvas[data-dib]").forEach(pintarDibujo);
+}
+// Dibujo de un comentario: "!" + color + grosor + punto (4 letras) y después pasos de 2 letras (como com_dibujo_pinta en el juego)
+const COM_COL = "#707070 #bebebe #e82020 #ff7820 #ffd000 #fff096 #90d820 #109038 #30d0c8 #50b8ff #1848d8 #8038c0 #ff80c0 #ffd0a8 #884818".split(" "), COM_GRO = [1.5, 3, 5.5, 10, 5, 10, 18];
+function pintarDibujo(cv) {
+  const g = cv.getContext("2d"), v = (t, i) => t.charCodeAt(i) - 35;
+  g.lineCap = g.lineJoin = "round";
+  cv.dataset.dib.split("!").slice(1).forEach((t) => {
+    if (t.length < 6) return;
+    let x = v(t, 2) * 92 + v(t, 3), y = v(t, 4) * 92 + v(t, 5);
+    g.strokeStyle = COM_COL[v(t, 0)] || "#fff"; g.lineWidth = 2 * (COM_GRO[v(t, 1)] || 2);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + .1, y);
+    for (let i = 6; i + 1 < t.length; i += 2) { x += t.charCodeAt(i) - 80; y += t.charCodeAt(i + 1) - 80; g.lineTo(x, y); }
+    g.stroke();
+  });
 }
 
 async function cargarUsuarios() {
@@ -469,6 +492,8 @@ document.addEventListener("click", async (e) => {
     if (d.kaizo) { await api("/api/admin/levels/" + d.kaizo + "/kaizo", "POST", { value: d.v === "1" }); cargarNiveles(); }
     if (d.star) { await api("/api/admin/levels/" + d.star + "/promising", "POST", { value: d.v === "1" }); cargarNiveles(); }
     else if (d.del && await confirmar("¿Borrar el nivel " + d.del + "?\\nNo se puede deshacer.")) { await api("/api/admin/levels/" + d.del, "DELETE"); $("reportes").classList.contains("hidden") ? cargarNiveles() : cargarReportes(); }
+    else if (d.comok) { await api("/api/admin/comments/" + d.comok + "/report", "DELETE"); cargarReportes(); }
+    else if (d.comdel && await confirmar("¿Borrar este comentario?\\nNo se puede deshacer.")) { await api("/api/admin/comments/" + d.comdel, "DELETE"); cargarReportes(); }
     else if (d.clr) { await api("/api/admin/reports/" + d.clr, "DELETE"); cargarReportes(); }
     else if (d.ban && await confirmar((d.v === "1" ? "¿Bloquear a " : "¿Desbloquear a ") + d.ban + "?")) { await api("/api/admin/users/" + d.ban + "/ban", "POST", { value: d.v === "1" }); cargarUsuarios(); }
     else if (d.adm && await confirmar((d.v === "1" ? "¿Hacer administrador a " : "¿Quitar administrador a ") + d.adm + "?")) {

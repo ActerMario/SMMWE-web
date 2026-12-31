@@ -1,4 +1,6 @@
 if (instance_exists(obj_rueda_sonidos)) exit   // rueda de los sonidos abierta
+if (cubeta_clic(true)) exit   // rellenar (scr_artilugios)
+if (tubot_clic(true)) exit   // un tubo transparente: mover, alargar o doblar
 if (serp_clic(true)) exit   // tirador del camino de un bloque serpiente
 if (room == rm_editor 
 and instance_exists(obj_levelmanager) 
@@ -19,7 +21,7 @@ or obj_levelmanager.editor_sonidos == 1))
 		and global.select_resource != obj_resource_empty 
 		and (((!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_parent_resource, 1, 1))) 
 		and (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_resource)))) or (place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_sounds) 
-		and obj_levelmanager.editor_sonidos == 0)) 
+		and obj_levelmanager.editor_sonidos == 0 and !casilla_ocupada())) 
 		and (!(collision_rectangle((floor((mouse_x / 16)) * 16), (floor((mouse_y / 16)) * 16), ((floor((mouse_x / 16)) * 16) + 15), ((floor((mouse_y / 16)) * 16) + 15), obj_arrow_lock, 0, 1))) and obj_creation_preview.place == 0 
 		and (obj_cursor.dont_move == 0 or obj_cursor.dont_move == 2) 
 		and global.select_resource != obj_ground and global.select_resource != obj_rails_res 

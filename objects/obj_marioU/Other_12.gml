@@ -138,6 +138,7 @@ if (mj_kp(global.saltar) && disablecontrols == 0 && jumpnow == 0 && state < 2 &&
     jumpnow = 1
     state = 2
     gp_limit = 8
+    salto_largo()   // 3D World: corriendo y agachado (scr_ideas_tod)
 }
 if ((mj_kp(global.saltar_spin) && disablecontrols == 0 && holding < 3 && isduck == 0 && jumpnow == 0 && state < 2 && global.powerup != -30) || (mj_kp(global.saltar_spin) && disablecontrols == 0 && holding == 3 && isduck == 0 && global.yoshi > 0 && vspeed == 0 && jumpnow == 0 && state < 2))
 {

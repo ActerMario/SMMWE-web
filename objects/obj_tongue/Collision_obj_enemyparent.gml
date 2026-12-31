@@ -1,5 +1,6 @@
 if (hunger == 0 && ready == 0 && other.object_index != obj_thwomp && other.object_index != obj_grinder && other.object_index != obj_banzaibill && other.object_index != obj_bowserjr_shell && other.object_index != obj_grrrol)
 {
+    if (other.edible != 2) cond_cae(other.id)   // tragado (scr_condiciones)
     if (other.edible == 2)
     {
         ready = 1

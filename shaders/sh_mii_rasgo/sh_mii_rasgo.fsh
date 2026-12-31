@@ -1,3 +1,6 @@
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;             // con la media, en los moviles salen cosas negras o borrosas
+#endif
 // Rasgos de la cara: cada canal del dibujo es una parte (se les pone su color). Sale ya multiplicado por su transparencia
 uniform vec3 u_r;
 uniform vec3 u_g;

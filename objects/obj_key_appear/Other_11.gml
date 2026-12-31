@@ -1,4 +1,4 @@
-if (global.keys < instance_number(obj_door_lock))
+if (global.keys < instance_number(obj_door_lock) + base_llaves_faltan())
 {
     if instance_exists(obj_mario)
     {

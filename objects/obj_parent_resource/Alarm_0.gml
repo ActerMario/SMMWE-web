@@ -5,10 +5,11 @@ if (drag == 1)
         image_speed = 0
         image_index = 0
     }
-    if ((place_meeting(obj_creation_preview.x, obj_creation_preview.y, obj_parent_resource) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id))) && unlocked == 0) || place_meeting(x, y, obj_arrow_lock))
+    if ((pieza_tropieza(obj_creation_preview.x, obj_creation_preview.y) && (!(place_meeting(obj_creation_preview.x, obj_creation_preview.y, id))) && unlocked == 0) || place_meeting(x, y, obj_arrow_lock))
         drop_lock = 1
     else
         drop_lock = 0
+    if (instance_exists(obj_tubot_res) && tubot_tropieza()) drop_lock = 1
     editor_meter_marcar((drop_lock == 1) ? editor_meter_destino() : noone)
     depth = -19
     x_draw = (raton_x() + xx)

@@ -3,22 +3,26 @@
 # mucho menos en cargar, sobre todo desde el móvil.
 # Uso: python tools/optimize_png.py <carpeta html5game>
 import glob, io, os, sys
+from multiprocessing import Pool
 from PIL import Image
 
-carpeta = sys.argv[1]
-antes = despues = 0
-for f in glob.glob(os.path.join(carpeta, "**", "*.png"), recursive=True):
+
+def una(f):
     with Image.open(f) as im:
         im.load()
         datos = io.BytesIO()
         im.save(datos, "PNG", optimize=True)
     nuevo = datos.getvalue()
     viejo = os.path.getsize(f)
-    antes += viejo
     if len(nuevo) < viejo:
         with open(f, "wb") as g:
             g.write(nuevo)
-        despues += len(nuevo)
-    else:
-        despues += viejo
-print("imagenes: %d KB -> %d KB" % (antes // 1024, despues // 1024))
+        return viejo, len(nuevo)
+    return viejo, viejo
+
+
+if __name__ == "__main__":
+    lista = glob.glob(os.path.join(sys.argv[1], "**", "*.png"), recursive=True)
+    with Pool(4) as p:
+        r = p.map(una, lista, chunksize=4)
+    print("imagenes: %d KB -> %d KB" % (sum(a for a, _ in r) // 1024, sum(b for _, b in r) // 1024))

@@ -40,7 +40,7 @@ pdesl = 288 + vx
 vmas = (311 + vx) / 311   // para llegar a la vez viniendo de más lejos
 desliza = 180 + vx
 // Puerta
-pspr = spr_doorlock_anim
+pspr = spr_in5_doorlock_anim
 pfr = 0
 pvel = 0
 // Animaciones sueltas (llave entrando en la cerradura y brillos)

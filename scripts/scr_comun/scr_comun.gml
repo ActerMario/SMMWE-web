@@ -1165,7 +1165,7 @@ function comun_curtainin_Step_0() {
 	    surface_set_target(surf)
 	    draw_clear((c_white - surf_colour))
 	    gpu_set_blendmode(bm_subtract)
-	    draw_circle_colour_precise((x - vista_x()), (y - vista_y()), scale, 16777215, 16777215, 0, 64)
+	    draw_circle_colour_precise((x - vista_x()), (vuelta_y(y) - vista_y()), scale, 16777215, 16777215, 0, 64)
 	    gpu_set_blendmode(bm_normal)
 	    surface_reset_target()
 	}
@@ -1834,7 +1834,7 @@ function comun_iname_Other_63() {
 function comun_iname_Step_0() {
 	var buff;
 	image_index = write
-	if (obj_persistent.modo_android == 0)
+	if (!teclado_movil())
 	{
 	    if (write == 1)
 	    {
@@ -2437,11 +2437,11 @@ function comun_tongue_Collision_obj_coin10() {
 	    snd3dw_stop(snd_coin10)
 	    snd3dw_play(snd_coin10, 0, false)
 	    if (other.object_index == obj_coin50)
-	        global.coins += 50
+	        { global.coins += 50; cond_suma(49) }
 	    else if (other.object_index == obj_coin30)
-	        global.coins += 30
+	        { global.coins += 30; cond_suma(48) }
 	    else
-	        global.coins += 10
+	        { global.coins += 10; cond_suma(47) }
 	    with (instance_create(other.x, other.y, obj_score))
 	        event_user(0)
 	    if (global.apariencia != 0)

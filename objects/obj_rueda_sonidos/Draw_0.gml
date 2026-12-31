@@ -18,7 +18,7 @@ if (rt >= 1)
 if (esc < 1) rueda_pinta(true, pag, _x + 192, _y + 125, esc, 1, 1, 1)   // abriéndose, ya con sus sonidos
 else
 {
-	draw_sprite_ext(spr_rueda_sonidos, pag, _x + 192, _y + 125, 1, 1, 0, c_white, 1)
+	draw_sprite_ext(spr_rueda_sonidos, dib[pag], _x + 192, _y + 125, 1, 1, 0, c_white, 1)
 	var _c = cartas[pag], _s = sitios[pag]
 	if (porcion >= 0 && objs[_c[porcion]] != -1)
 		draw_sprite(spr_rueda_sonidos_porcion, primera[pag] + porcion, _x + 192, _y + 125)

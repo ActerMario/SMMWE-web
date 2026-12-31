@@ -36,5 +36,6 @@ else
     color[1] = make_colour_rgb(254, 138, 139)
     color[2] = make_colour_rgb(102, 245, 157)
 }
-
-
+largo = 0   // salto largo (scr_ideas_tod)
+largo_dir = 1
+largo_v = 0

@@ -5,7 +5,7 @@ if (global.levelguardabot != "")
     if file_exists((global.directorio + global.levelguardabot))
     {
         mundos = LoadJSONFromFile((global.directorio + global.levelguardabot));
-        if (mundos == 0 || !ds_map_exists(mundos, "MAIN"))
+        if (nivel_roto(mundos))   // (scr_repara)
         {
             show_debug_message("Error loading JSON or incorrect structure.");
             // En la pantalla de título el nivel solo es la demo de fondo: si no se puede
@@ -101,15 +101,8 @@ if (global.levelguardabot != "")
         global.condiciones_type = ds_map_find_value(_map, "condiciones_type")
         global.condiciones_object = ds_map_find_value(_map, "condiciones_object")
         global.condiciones_count = ds_map_find_value(_map, "condiciones_count")
-        if (global.condiciones != 0 && global.condiciones != 1)
-            global.condiciones = 0
-        if (global.condiciones_type != 0 || global.condiciones_object != 0)
-        {
-            global.condiciones_type = 0
-            global.condiciones_object = 0
-        }
-        if (global.condiciones_count > 3 || global.condiciones_count < 0)
-            global.condiciones_count = 0
+        if (global.hist_activo == 1) hist_condicion(global.hist_nivel)
+        cond_revisa()   // (scr_condiciones)
         if ds_map_exists(_map, "ds_s")
             global.sounds_level = ds_map_find_value(_map, "ds_s")
         if (global.sounds_level != 0 && global.sounds_level != 1)
@@ -301,7 +294,7 @@ if (global.levelguardabot != "")
 			// Check for items and enemies above the camera
 			var no_instances_above_camera = true;
 			with(obj_parent_resource) {
-				if (y < obj_levelmanager.cam_top - 8) {
+				if (tubot_alto() < obj_levelmanager.cam_top - 8) {
 					no_instances_above_camera = false;
 					break;
 				}
@@ -433,9 +426,9 @@ if (global.levelguardabot != "")
         instance_create(0, 0, obj_firemaker)
 	if (global.bg_level == "mountain" && global.apariencia == 3 && global.modo_noche == 1 && !instance_exists(obj_firemaker))
         instance_create(0, 0, obj_firemaker)
-            if (global.condiciones == 1 && global.condiciones_type == 0)
+            cond_empieza()   // (scr_condiciones)
+            if (global.condiciones == 1)
             {
-                global.condiciones_clear = 1
                 with (obj_alert_condicion)
                     instance_destroy()
                 with (instance_create((camera_get_view_x(view_get_camera(0)) + 54), (camera_get_view_y(view_get_camera(0)) + 43), obj_alert_condicion))

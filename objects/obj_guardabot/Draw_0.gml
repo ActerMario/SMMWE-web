@@ -8,3 +8,6 @@ draw_text_color((camera_get_view_x(view_get_camera(0)) + can_x), (camera_get_vie
 draw_sprite(spr_guardabot_tabs, 0, (camera_get_view_x(view_get_camera(0)) + 34), (camera_get_view_y(view_get_camera(0)) + 30))
 draw_set_color(c_white)
 draw_text((camera_get_view_x(view_get_camera(0)) + 176), (camera_get_view_y(view_get_camera(0)) + 32), string_hash_to_newline(gb_text_level))
+// N.º de niveles publicados (abajo a la derecha, como en SMM2)
+if (publicados >= 0) pub_t++
+cartel_publicados(camera_get_view_x(view_get_camera(0)) + 201, camera_get_view_y(view_get_camera(0)) + 202, tr("Niveles publicados", "Courses uploaded", "Níveis publicados", "Livelli pubblicati", "已上传的关卡"), string(max(0, publicados)), pub_t)

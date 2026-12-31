@@ -89,6 +89,7 @@ else
     global.pause = 32
     global.w_scale = 1
 }
+tactil_cargar()   // mandos táctiles a su gusto
 // Sesión del servidor online propio guardada en una partida anterior
 aj_api_cargar()
 online_load_session()

@@ -109,7 +109,7 @@ switch real_time
         break
 }
 
-if ((variable_instance_exists(follow, "state") && follow.state == 3) || (variable_instance_exists(follow, "fly_cap") && follow.fly_cap > 0) || (variable_instance_exists(follow, "modo_vuelo") && follow.modo_vuelo == 1) || (variable_instance_exists(follow, "disablegrav") && follow.disablegrav > 0) || (variable_instance_exists(follow, "isswim") && follow.isswim == 1) || (variable_instance_exists(follow, "helice_fly") && follow.helice_fly == 1) || (variable_instance_exists(follow, "inclown") && follow.inclown == 1) || follow.object_index == obj_doormario || global.powerup == -82)
+if ((variable_instance_exists(follow, "tub") && !is_undefined(follow.tub)) || (variable_instance_exists(follow, "state") && follow.state == 3) || (variable_instance_exists(follow, "fly_cap") && follow.fly_cap > 0) || (variable_instance_exists(follow, "modo_vuelo") && follow.modo_vuelo == 1) || (variable_instance_exists(follow, "disablegrav") && follow.disablegrav > 0) || (variable_instance_exists(follow, "isswim") && follow.isswim == 1) || (variable_instance_exists(follow, "helice_fly") && follow.helice_fly == 1) || (variable_instance_exists(follow, "inclown") && follow.inclown == 1) || follow.object_index == obj_doormario || global.powerup == -82)
 {
     real_time = 1
     view_move = 0

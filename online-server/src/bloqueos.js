@@ -6,6 +6,7 @@ export const BLOQUEOS_JUEGO = [
 	["jugar", "Jugar y descargar niveles online"],
 	["votar", "Votar niveles"],
 	["reportar", "Reportar niveles"],
+	["comentar", "Comentar en los niveles"],
 	["records", "Guardar superados y récords"],
 	["sinfin", "Mario Sin Fin"],
 	["borrar_propios", "Borrar sus propios niveles"],

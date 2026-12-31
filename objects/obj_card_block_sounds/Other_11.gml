@@ -1,3 +1,4 @@
+barra_sonidos_guarda()   // lo que tiene puesto, para la próxima vez
 if instance_exists(obj_card_item)
 {
     with (obj_card_item)

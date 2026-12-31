@@ -1,6 +1,7 @@
 mj_cargar()
 if (mj_congelar()) exit   // multijugador: otro jugador se está transformando
 if (mj_llevado_paso()) exit   // multijugador: otro jugador lo lleva agarrado
+if (tubot_dentro()) exit   // 3D World: por dentro de un tubo transparente
 if (!arbol_suelto()) exit   // 3D World: encima de un árbol
 if (gato_ocupado()) exit   // 3D World: Mario gato trepando por una pared
 gato_fin()   // 3D World: la velocidad de los ataques del gato y del martillo

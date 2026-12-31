@@ -20,7 +20,7 @@ if (codigo_hover && mouse_check_button_pressed(mb_left))
         url_open(CODIGO_FUENTE_URL)
 }
 // Desplazamiento: rueda, flechas o arrastrando la barra
-scroll += (mouse_wheel_down() - mouse_wheel_up()) * 16
+scroll = lista_rueda("t", scroll, (mouse_wheel_down() - mouse_wheel_up()) * 24, 100000)
 scroll += (keyboard_check(vk_down) - keyboard_check(vk_up)) * 2
 var bx = wx + ww - 12, by = wy + 26, bh = wh - 32
 if (mouse_check_button_pressed(mb_left) && mouse_x >= bx - 2 && mouse_x < bx + 8 && mouse_y >= by && mouse_y < by + bh)

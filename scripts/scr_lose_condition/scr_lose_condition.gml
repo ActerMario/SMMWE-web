@@ -1,5 +1,5 @@
 function scr_lose_condition() {
-	if (global.condiciones == 1 && global.condiciones_count == 0)
+	if (global.condiciones == 1 && global.condiciones_type == 0 && global.condiciones_count == 0)
 	    {
 	        if (global.condiciones_clear == 1)
 	        {

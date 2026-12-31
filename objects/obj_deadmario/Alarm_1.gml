@@ -24,6 +24,16 @@ else
             exit
         }
     }
+    else if (global.sm_activo)
+    {
+        // Supermundos: una vida menos; sin vidas, Game Over y al principio del mundo
+        if (!sm_perder_vida())
+        {
+            global.online_return = 0
+            room_goto(rm_gameover)
+            exit
+        }
+    }
     else if (global.dsm == 1)
     {
         global.lives--

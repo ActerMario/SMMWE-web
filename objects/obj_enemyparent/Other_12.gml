@@ -40,6 +40,12 @@ switch object_index
         hs_water = 0.3
         hs_normal = 0.5
 }
+// Goomba de 3D World persiguiendo a alguien (goomba_caza)
+if ((object_index == obj_galoomba || object_index == obj_galoomba_b) && variable_instance_exists(id, "caza") && caza == 2)
+{
+    hs_water = 0.6
+    hs_normal = 1.1
+}
 
 if (object_index != obj_grinder)
 {

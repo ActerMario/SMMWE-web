@@ -28,6 +28,15 @@ if (modo == 1)
     }
     exit
 }
+// --- Reparar un nivel dañado: guarda una copia arreglada y vuelve a cargar la lista ---
+if (modo == 2)
+{
+    repara_pregunta(function() {
+        if (repara_guardado(global.levelguardabot) != "")
+            with (obj_btn_import) importado()
+    })
+    exit
+}
 // --- Publicar en el servidor online propio ---
 if (!online_logged_in())
 {
@@ -47,4 +56,7 @@ if (!nivel_completado(global.levelguardabot))
 // Ya completado: "Publicando..." y la ventana con el ID (obj_publicar_nivel)
 snd3dw_play(snd_aceptar, 0, false)
 with (instance_create_depth(0, 0, -100000, obj_publicar_nivel))
-    publicar()
+{
+    fase = 1           // (antes pregunta cuándo se pueden leer los comentarios)
+    espera_envio = 60
+}

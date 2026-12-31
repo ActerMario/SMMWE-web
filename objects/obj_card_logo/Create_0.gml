@@ -3,6 +3,7 @@ apariencia = 0
 es3dw = 0        // 1 = carta de 3D World, 2 = de Newer (apariencia 3 + global.estilo_3dw)
 anim = 0
 active = 0
+estilo_ok = 0   // 1 = ha dicho que sí al aviso de salir de 3D World, 2 = cambiando
 x_pos = 0
 y_pos = 0
 s_music_editor = snd_editor_overworld

@@ -1,7 +1,9 @@
 // Multijugador: si quedan otros Marios vivos no se reinicia el nivel (el jugador reaparece)
 if (mj_muerte()) { instance_destroy(id, false); exit }
+if (room == rm_guardabot_play && global.nm_play == 1) est_suma("deaths")   // para la ficha
 jug_marcar()   // multijugador: de qué jugador es
 sprite_index = scr_mariodead()
+if (vuelta_es()) depth = -12   // se le da la vuelta con el nivel
 image_speed = 0
 dead_lava = 0
 if (global.apariencia == 3)

@@ -68,7 +68,7 @@ function luigi_nsmbu_sync() {
 		for (var i = 0; i < _n; i++)
 		{
 			var _s0 = asset_get_index(_l[i]), _c = -1
-			if (_s0 >= 0) { _c = sprite_duplicate(spr_firemaker); sprite_assign(_c, _s0) }
+			if (_s0 >= 0) { _c = sprite_hueco(); sprite_assign(_c, _s0) }
 			global.lui_copias[i] = _c
 		}
 	}

@@ -24,6 +24,7 @@ function a3_ini() {
 	a3_pon(_m, "skid_left,skid_right", "Turn", "Run")
 	a3_pon(_m, "stun", "Shock", "Shock")
 	a3_pon(_m, "jump1,triple_jump0,triple_jump1,triple_jump2,triple_jump3", "Jump", "FallLoop")
+	a3_pon(_m, "largo", "JumpBroad", "JumpBroadLoop")
 	a3_pon(_m, "jump2", "Jump2", "FallLoop")
 	a3_pon(_m, "jump3", "Jump3", "FallLoop")
 	a3_pon(_m, "cae", "Fall", "FallLoop")
@@ -32,6 +33,10 @@ function a3_ini() {
 	a3_pon(_m, "crouch_idle,crouch_fall,crouch_jump,spincrouch", "SquatWait", "SquatWait")
 	a3_pon(_m, "climb", "TreeClimb", "TreeClimb")
 	a3_pon(_m, "climb_start,climb_quieto", "TreeWait", "TreeWait")
+	a3_pon(_m, "tubo", "Tubo", "Tubo")   // volando por el tubo transparente
+	a3_pon(_m, "pino0", "Pino0", "Pino")
+	a3_pon(_m, "pinogira,pinogira2", "PinoGira", "Pino")
+	a3_pon(_m, "pinosalta", "PinoSalta", "FallLoop")
 	a3_pon(_m, "climb_pole", "GoalPoleFall", "GoalPoleFall")
 	a3_pon(_m, "standup_pole", "GoalPoleFallEnd", "")
 	a3_pon(_m, "goalpole", "GoalPoleJump", "")
@@ -269,6 +274,8 @@ function a3_dibuja(_spr, _img, _x, _y, _xs, _ys, _rot, _col, _a, _j) {
 			if (a3_mv == "cae" && _img >= 22) _m = "cae"
 		}
 	}
+	if (variable_instance_exists(id, "largo") && largo > 0) _m = "largo"
+	if (variable_instance_exists(id, "arbol_mov") && arbol_mov != "") _m = arbol_mov   // encima del árbol o saltando de él
 	var _manda = variable_instance_exists(id, "a3_orden") && a3_orden != "" && (_f == "arcon" || _f == "penguin")
 	if (_manda) _m = a3_orden
 	var _p = a3_pagina(a3_letra(_pj) + "_" + _f)

@@ -70,7 +70,19 @@ if (mj_kp(global.izquierda)) cambiar(pag - 1, -1)
 else if (mj_kp(global.derecha)) cambiar(pag + 1, 1)
 else if (mouse_check_button_pressed(mb_left))
 {
-	if (_tipo == "boton") cambiar(pag_ini[_val], 0)
+	if (_d < 27 && pag == 6 && !global.cucaracha_ok)
+	{
+		toques++
+		clic(toques)
+		if (toques >= 5)
+		{
+			global.cucaracha_ok = true
+			cucaracha()
+			elegida = 47
+			snd3dw_play(snd_sfx_47, 0, false)
+		}
+	}
+	else if (_tipo == "boton") cambiar(pag_ini[_val], 0)
 	else if (_tipo == "flecha") cambiar(pag + _val, _val)
 	else if (_tipo == "carta") elegir(cartas[pag][_val])
 	else if (_tipo == "cerrar")

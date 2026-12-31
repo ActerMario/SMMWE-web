@@ -1,6 +1,7 @@
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (press == 1)
 {
+    if (instance_exists(obj_condiciones) && !cond_acepta()) exit   // (scr_condiciones)
     snd3dw_stop(snd_panel_close)
     snd3dw_play(snd_panel_close, 0, false)
     if instance_exists(obj_time)

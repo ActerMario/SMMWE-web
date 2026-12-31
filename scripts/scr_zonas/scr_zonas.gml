@@ -922,7 +922,8 @@ function zona_viajar() {
 	}
 	with (obj_levelmanager)
 	{
-		snd3dw_stop(levelmusic)
+		if (levelmusic == snd_hi_quiz) global.quiz_sigue = true   // (la del Modo Historia no se para en ningún momento)
+		else snd3dw_stop(levelmusic)
 		if (sound_effect != 0) snd3dw_stop(sound_effect)
 	}
 	global.zona_viaje = _v

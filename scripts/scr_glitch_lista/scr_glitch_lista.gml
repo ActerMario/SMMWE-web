@@ -352,6 +352,7 @@ function glitch_lista() {
 		"spr_NSMBU_ninji_res",
 		"spr_NSMBU_noteblock",
 		"spr_NSMBU_nswitch",
+		"spr_SMB_pboton", "spr_SMB3_pboton", "spr_pboton", "spr_NSMBU_pboton",
 		"spr_NSMBU_nube",
 		"spr_NSMBU_numbers",
 		"spr_NSMBU_numbers_points",

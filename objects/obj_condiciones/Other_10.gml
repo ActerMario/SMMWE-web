@@ -7,10 +7,12 @@ with (obj_tabs_condiciones)
 with (obj_button_ok)
     instance_destroy()
 obj_card_condiciones.active = 0
+cond_cierra()   // (scr_condiciones)
 if (global.condiciones == 0)
 {
     global.condiciones_clear = 0
     global.condiciones_type = 0
+    global.condiciones_object = 0
     global.condiciones_count = 0
 }
 panel5_cierra()

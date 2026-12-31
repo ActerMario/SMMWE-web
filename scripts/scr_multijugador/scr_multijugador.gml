@@ -97,7 +97,14 @@ function mj_j_de() {
 	return 0
 }
 
+// Con el nivel del revés (subterráneo de noche), arriba y abajo se cambian: se pulsa hacia donde se ve
+function mj_vuelta(_k) {
+	if (global.modo_noche != 1 || (_k != global.arriba && _k != global.abajo) || !vuelta_es()) return _k
+	return (_k == global.arriba) ? global.abajo : global.arriba
+}
+
 function mj_k(_k) {
+	_k = mj_vuelta(_k)
 	if (!global.mj_activo) return keyboard_check(_k)
 	var _b = mj_bit(_k)
 	if (_b == 0) return keyboard_check(_k)
@@ -107,6 +114,7 @@ function mj_k(_k) {
 	return mj_tiene(global.mj_in[_j].c, _b)
 }
 function mj_kp(_k) {
+	_k = mj_vuelta(_k)
 	if (!global.mj_activo) return keyboard_check_pressed(_k)
 	var _b = mj_bit(_k)
 	if (_b == 0) return keyboard_check_pressed(_k)
@@ -116,6 +124,7 @@ function mj_kp(_k) {
 	return mj_tiene(global.mj_in[_j].c, _b) && !mj_tiene(global.mj_in[_j].p, _b)
 }
 function mj_kr(_k) {
+	_k = mj_vuelta(_k)
 	if (!global.mj_activo) return keyboard_check_released(_k)
 	var _b = mj_bit(_k)
 	if (_b == 0) return keyboard_check_released(_k)
@@ -408,8 +417,12 @@ function mj_split_mover(_directo) {
 		var _cam = (i == 0) ? view_get_camera(0) : split_cams[i]
 		var _m = noone
 		with (obj_mario) if (variable_instance_exists(id, "mj_j") && mj_j == i) _m = id
-		if (_m == noone) _m = global.mj_lider
-		if (!instance_exists(_m)) continue
+		if (_m == noone && instance_exists(obj_mj_control)) { if (is_struct(obj_mj_control.burb[i])) _m = obj_mj_control.burb[i] }
+		if (!is_struct(_m))
+		{
+			if (_m == noone) _m = global.mj_lider
+			if (!instance_exists(_m)) continue
+		}
 		var _tx = clamp(_m.x - _t[0] / 2, 0, max(0, room_width - _t[0]))
 		var _ty = clamp(_m.y - _t[1] / 2 - 16, 0, max(0, room_height - _t[1]))
 		var _vx = camera_get_view_x(_cam), _vy = camera_get_view_y(_cam)
@@ -474,6 +487,7 @@ function mp_mi_mario() {
 
 function mp_init() {
 	global.mp_barrera = 0; global.mp_techo = -100000; global.mp_suelo = 0
+	global.mp_sonido = {}        // en red, hasta qué fotograma suena cada sonido (scr_snd3dw)
 	global.mp_red = false        // jugando un nivel en red ahora mismo
 	global.mp_corriendo = false  // ya se cuentan fotogramas (desde que empieza el nivel)
 	global.mp_sala = undefined   // última información de la sala (del servidor)
@@ -586,11 +600,13 @@ function mp_empezar_partida(_jug, _semilla, _retraso) {
 	var _slots = ""
 	for (var i = 0; i < array_length(_jug); i++) _slots += string(_jug[i].slot) + ","
 	global.mp_semilla = _semilla
+	global.mp_sonido = {}
 	global.mp_red = true
 	global.mp_corriendo = false
 	global.mp_pausa = 0
 	global.mp_desync = 0
 	global.mp_cuenta = -1
+	est_suma("co_plays")
 	web_mp_empezar(global.mp_sala.yo, _slots, _retraso)
 	mj_empezar(_jug)
 }
@@ -634,6 +650,8 @@ function mp_traza(_f) {
 	for (var j = 0; j < array_length(global.mj_in); j++) _t += " b" + string(global.mj_in[j].c)
 	with (obj_mario) _t += " | " + string(variable_instance_exists(id, "mj_j") ? mj_j : undefined) + " " + string_format(x, 0, 5) + " " + string_format(y, 0, 5) + " " + string_format(hspeed, 0, 5) + " " + string_format(vspeed, 0, 5) + " " + string_format(gravity, 0, 5) + " s" + string(state) + " " + object_get_name(object_index) + " " + sprite_get_name(sprite_index) + " " + string_format(image_index, 0, 4) + " " + string(bbox_left) + " " + string(bbox_right) + " " + string(bbox_top) + " " + string(bbox_bottom)
 	if (instance_count < 12) with (all) _t += " | " + object_get_name(object_index) + " a" + string(alarm[0]) + "," + string(alarm[1]) + "," + string(alarm[2]) + " y" + string_format(y, 0, 2) + " i" + string_format(image_alpha, 0, 3)
+	with (obj_claw) if (abs(x - obj_mario.x) < 400) _t += " | g" + string(xstart) + " " + string_format(x, 0, 5) + " " + string_format(y, 0, 5) + " " + string(hold) + " " + string(ready) + " " + string(alarm[0]) + " " + string_format(knopen_xspeed[segmenten], 0, 9) + " " + string_format(knopen_x[segmenten], 0, 9)
+	if (_f > 160 && _f mod 20 == 0) { var _m = {}; with (all) { var _k = object_get_name(object_index); _m[$ _k] = (variable_struct_exists(_m, _k) ? _m[$ _k] : 0) + 1 } var _ks = variable_struct_get_names(_m); array_sort(_ks, true); var _u = "O " + string(_f); for (var _i = 0; _i < array_length(_ks); _i++) _u += " " + _ks[_i] + ":" + string(_m[$ _ks[_i]]); show_debug_message(_u) }
 	show_debug_message(_t)
 }
 
@@ -688,7 +706,7 @@ function mp_actualizar_entrada() {
 // (los demás siguen jugando) y con "Salir" como único botón. Mientras está abierto tus botones no cuentan
 function mp_pausa_alternar() {
 	if (!global.mp_red) exit
-	if (instance_exists(obj_settings_panel) || instance_exists(obj_nm_reportar)) exit
+	if (instance_exists(obj_settings_panel) || (instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios))) exit
 	if (global.mp_pausa > 0) mp_pausa_cerrar()
 	else if (!instance_exists(obj_player_goal_parent))
 	{
@@ -716,12 +734,11 @@ function mp_pausa_paso() {
 	if (!global.mp_red || global.mp_pausa <= 0) { pausa_hover = 0; pausa_pulsado = 0; exit }
 	global.mp_pausa++
 	if (pausa_pulsado > 0) { pausa_pulsado -= 1; if (pausa_pulsado <= 0) { with (obj_cursor) instance_destroy(); mp_salir_partida() } exit }
-	var _libre = !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar)
+	var _libre = !instance_exists(obj_settings_panel) && !(instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios))
 	var _s = pantalla_gk()
 	var _mx = device_mouse_x_to_gui(0) / _s - global.pant_dx, _my = device_mouse_y_to_gui(0) / _s - global.pant_dy
 	var _a = [pausa_hover, pausa_voto, pausa_rep, pausa_aj]
 	// 1 Continuar, 2 Volver a empezar (bloqueado: en red no se puede reiniciar solo para uno), 3 Salir
-	if (!IS_WEB && os_type == os_android) { _mx = device_mouse_x_to_gui(0) * global.gw / display_get_gui_width(); _my = device_mouse_y_to_gui(0) * global.gh / display_get_gui_height() }   // (los toques ya llegan arreglados)
 	pausa_hover = 0
 	if (_libre && _mx >= MP_PAUSA_BX && _mx < MP_PAUSA_BX + sprite_get_width(spr_bt_parent))
 		for (var k = 0; k < 3; k++) if (k != 1 && _my >= MP_PAUSA_BY + k * 26 && _my < MP_PAUSA_BY + k * 26 + sprite_get_height(spr_bt_parent)) pausa_hover = k + 1
@@ -825,7 +842,8 @@ function mp_pausa_dibujar() {
 	else draw_text(x0 - 195 - round(string_width(string_hash_to_newline(_record)) / 2), cy + 145, string_hash_to_newline(_record))
 	var _cc = global.condiciones_count
 	var _cnd = [scr_language(46), scr_language(47), scr_language(48), scr_language(49)]
-	draw_text(cx + 26, cy + 63, (_cc != 0 && _cc < 4) ? string_hash_to_newline(_cnd[_cc]) : "--")
+	if (global.condiciones == 1 && global.condiciones_type != 0) texto_cabe(cx + 26, cy + 63, cond_texto(), 170)
+	else draw_text(cx + 26, cy + 63, (_cc != 0 && _cc < 4) ? string_hash_to_newline(_cnd[_cc]) : "--")
 	draw_sprite(spr_pausaicons, 7, cx + 12, cy + 194)
 	draw_text(cx + 26, cy + 192, string_hash_to_newline((is_string(global.my1) && global.my1 != "") ? global.my1 : "--"))
 	// Votos ¡Genial! / ¡Así No! (como en la pausa de Niveles Mundiales)

@@ -23,6 +23,7 @@ instance_activate_object(obj_yoshi2)
 instance_activate_object(obj_smoke_cap)
 instance_activate_object(obj_autoscroll)
 instance_activate_object(obj_rainmaker)
+instance_activate_object(obj_vuelta)
 // Multijugador: el controlador sigue activo (cámara de cada jugador, controles, red)
 if (global.mj_activo) { instance_activate_object(obj_mj_control); instance_activate_object(obj_fallow_view) }
 if (global.yoshi == 0)

@@ -23,4 +23,5 @@ s_hongo_1 = 0
 number = 5
 snd3dw_play(snd_open_windows, 0, false)
 no_enable_move = 0
+giro = 0   // 1 normal, -1 hacia la derecha (cerca del borde izquierdo no cabe)
 

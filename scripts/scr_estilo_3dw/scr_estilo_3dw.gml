@@ -37,7 +37,7 @@ function estilo_3dw_poner() {
 			var _c = -1
 			if (_s0 >= 0)
 			{
-				_c = sprite_duplicate(spr_firemaker)
+				_c = sprite_hueco()
 				sprite_assign(_c, _s0)
 			}
 			global.e3dw_copias[i] = _c
@@ -70,7 +70,7 @@ function estilo_3dw_mario_sync(_estilo) {
 		{
 			var _s0 = asset_get_index(_l[i])
 			var _c = -1
-			if (_s0 >= 0) { _c = sprite_duplicate(spr_firemaker); sprite_assign(_c, _s0) }
+			if (_s0 >= 0) { _c = sprite_hueco(); sprite_assign(_c, _s0) }
 			global.e3dw_mcopias[i] = _c
 		}
 	if (_quiero == global.e3dw_mario) exit
@@ -174,7 +174,7 @@ function estilo_3dw_lista() {
 		"spr_NSMBU_mp2_overworld", "spr_NSMBU_mp3_overworld", "spr_NSMBU_mushroom", "spr_NSMBU_musicblock",
 		"spr_NSMBU_noteblock", "spr_NSMBU_nube", "spr_NSMBU_oneway", "spr_NSMBU_onoffblock_off",
 		"spr_NSMBU_onoffblock_on", "spr_NSMBU_onoffblock_verde", "spr_NSMBU_onoffblock_rosa", "spr_riel_bola", "spr_NSMBU_onoffplatform_blue", "spr_NSMBU_onoffplatform_verde", "spr_NSMBU_onoffplatform_rosa", "spr_NSMBU_onoffplatform", "spr_NSMBU_pblock",
-		"spr_NSMBU_pinchos_night", "spr_NSMBU_pinchos", "spr_NSMBU_spikeblock", "spr_NSMBU_nswitch", "spr_NSMBU_pink_coin", "spr_NSMBU_pipes_part",
+		"spr_NSMBU_pinchos_night", "spr_NSMBU_pinchos", "spr_NSMBU_spikeblock", "spr_NSMBU_balancin", "spr_NSMBU_pboton", "spr_NSMBU_dashpanel", "spr_NSMBU_nswitch", "spr_NSMBU_pink_coin", "spr_NSMBU_pipes_part",
 		"spr_NSMBU_pipes", "spr_NSMBU_platform_blue", "spr_NSMBU_platform", "spr_NSMBU_podoboo_b",
 		"spr_NSMBU_podoboo", "spr_NSMBU_points", "spr_NSMBU_pow_explode", "spr_NSMBU_pow",
 		"spr_NSMBU_pplant_deads", "spr_NSMBU_pplant", "spr_NSMBU_pswitch", "spr_NSMBU_qblock_dark",
@@ -412,29 +412,82 @@ function relieve_3dw_bloque(_x1, _y1, _x2, _y2) {
 
 // ── Árbol de 3D World ───────────────────────────────────────────────────────────────────────────
 // En 3D World la enredadera puesta en el editor (obj_vine_res / obj_vine_green) es un árbol: tronco
-// que se trepa como la enredadera y copa de campana a rayas arriba. Dentro de la copa Mario queda
+// que se trepa como la enredadera y copa arriba (en SMM2 cada tema tiene la suya: ver arbol_tipo). Dentro de la copa Mario queda
 // detrás y se ve gris con puntitos; al llegar arriba del todo se queda encima, se gira con los
 // lados y al saltar sale disparado dando vueltas hacia donde mira
-#macro ARBOL_COPA_H 44
 function arbol_3dw() {
 	return global.apariencia == 3 && variable_global_exists("estilo_3dw") && global.estilo_3dw == 1
 }
-// Tronco (el último trozo con la base) y, si _copa, la copa encima
-function arbol_dibujar(_x, _y, _n, _copa) {
+// Árbol de cada tema: 0 campana, 1 pino nevado, 2 palmera, 3 de hojas, 4 esponjoso
+function arbol_tipo() {
+	switch (global.bg_level)
+	{
+		case "snow": return 1
+		case "desert": case "beach": return 2
+		case "forest": return 3
+		case "underwater": return 4
+	}
+	return 0
+}
+// Alto y medio ancho de la copa
+function arbol_copa_alto() {
+	var _h = [60, 82, 36, 56, 59]
+	return _h[arbol_tipo()]
+}
+function arbol_copa_medio() {
+	var _w = [32, 35, 38, 36, 27]
+	return _w[arbol_tipo()]
+}
+// Lo mínimo que mide (en trozos) para que por debajo de la copa asome tronco
+function arbol_min() { return ceil((arbol_copa_alto() + 10) / 16) }
+// Lo que sube la copa cuando el tronco es más corto que eso (enredaderas de otros estilos): se ve como uno del mínimo
+function arbol_alza(_n) { return max(0, arbol_min() - _n) * 16 }
+// (en un obj_vine_res) deja en size_y / y lo que ya se ve, para que al estirarlo la copa no se mueva
+function arbol_ajusta() {
+	var _q = arbol_min() - size_y
+	if (_q <= 0) exit
+	size_y += _q
+	y -= _q * 16
+	y_draw = y
+	image_yscale = size_y
+	mask_index = spr_square
+}
+// Sombra: la copa y el tronco que asoma por debajo de ella (sin repetir donde se juntan), hasta el suelo
+function arbol_sombra(_x, _y, _n) {
+	var _a = 0.4 * image_alpha, _q = arbol_tipo(), _t = _q * 9, _c = [58, 69, 34, 51, 56]
+	var _cy = _y - arbol_alza(_n), _y1 = _cy + _c[_q] + 3, _y2 = _y + _n * 16
+	draw_sprite_ext(spr_3dw_arbol_copa, _q, _x + 11, _cy + 3, 1, 1, 0, c_black, _a)
 	for (var v = 0; v < _n; v++)
-		draw_sprite(spr_3dw_arbol_tronco, (v == _n - 1) ? 1 : 0, _x, _y + v * 16)
-	if (_copa) draw_sprite(spr_3dw_arbol_copa, 0, _x + 8, _y)
+	{
+		var _f = v mod 6, _p = _y + v * 16 + 3
+		if (v == _n - 1) _f = 7
+		else if (v == _n - 2) _f = 6
+		var _s = max(0, _y1 - _p), _b = min(16, _y2 - _p)
+		if (_b > _s) draw_sprite_part_ext(spr_3dw_arbol_tronco, _t + _f, 0, _s, 28, _b - _s, _x - 3, _p + _s, 1, 1, c_black, _a)
+	}
+}
+// Tronco (los dos últimos trozos son la base) y, si _copa, la copa encima
+function arbol_dibujar(_x, _y, _n, _copa) {
+	var _t = arbol_tipo() * 9, _e = arbol_alza(_n)
+	for (var v = (_t == 18) ? 2 : 1; v < _n; v++)
+	{
+		var _f = v mod 6
+		if (v == _n - 1) _f = 7
+		else if (v == _n - 2) _f = 6
+		draw_sprite(spr_3dw_arbol_tronco, _t + _f, _x, _y + v * 16)
+	}
+	if (_copa) draw_sprite(spr_3dw_arbol_copa, arbol_tipo(), _x + 8, _y - _e)
 }
 // (en un obj_vine_green, en Fin de dibujo) la copa por delante de Mario y los que están dentro de
 // ella, en gris con puntitos
 function arbol_copa_dibujar() {
-	var _cx = x + 8
-	draw_sprite(spr_3dw_arbol_copa, 0, _cx, y)
-	var _x1 = _cx - 24, _y1 = y, _x2 = _cx + 24, _y2 = y + ARBOL_COPA_H
+	var _cx = x + 8, _w = arbol_copa_medio(), _cy = y - arbol_alza(size_y)
+	draw_sprite(spr_3dw_arbol_copa, arbol_tipo(), _cx, _cy)
+	var _x1 = _cx - _w, _y1 = _cy, _x2 = _cx + _w, _y2 = _cy + arbol_copa_alto()
 	with (obj_marioU)
-		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
+		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, _cy)
 	with (obj_mario)
-		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, other.y)
+		if (visible && arbol_suelto() && arbol_toca(_x1, _y1 + 2, _x2, _y2)) arbol_silueta(_cx, _cy)
 	// (la copa va en el Fin de dibujo, después del cursor: si el cursor pasa por encima, se vuelve a dibujar)
 	with (obj_cursor)
 		if (visible && mouse_x > _x1 - 16 && mouse_x < _x2 + 16 && mouse_y > _y1 - 16 && mouse_y < _y2 + 16)
@@ -475,14 +528,14 @@ function arbol_silueta(_copa_x, _copa_y) {
 	// transparencia del damero y de la copa)
 	gpu_set_blendmode_ext(bm_zero, bm_src_alpha)
 	draw_sprite_tiled(global.arbol_puntos, 0, (round(x) + round(y)) mod 2, 0)
-	draw_sprite(spr_3dw_arbol_copa, 0, _copa_x - round(x) + 48, _copa_y - round(y) - 1 + 64)
+	draw_sprite(spr_3dw_arbol_copa, arbol_tipo(), _copa_x - round(x) + 48, _copa_y - round(y) - 1 + 64)
 	// y lo que queda fuera de la caja de la copa se borra (multiplicar por transparencia 0)
-	var _l = _copa_x - 24 - round(x) + 48, _t = _copa_y - round(y) - 1 + 64
+	var _l = _copa_x - 40 - round(x) + 48, _t = _copa_y - round(y) - 1 + 64
 	draw_set_alpha(0)
 	draw_rectangle(-1, -1, 97, _t - 1, false)
-	draw_rectangle(-1, _t + ARBOL_COPA_H, 97, 97, false)
+	draw_rectangle(-1, _t + 84, 97, 97, false)
 	draw_rectangle(-1, -1, _l - 1, 97, false)
-	draw_rectangle(_l + 48, -1, 97, 97, false)
+	draw_rectangle(_l + 80, -1, 97, 97, false)
 	draw_set_alpha(1)
 	gpu_set_blendmode(bm_normal)
 	surface_reset_target()
@@ -498,12 +551,14 @@ function arbol_step() {
 function arbol_ini() {
 	if (!variable_instance_exists(id, "arbol"))
 	{
-		arbol = noone; arbol_ang = 0; arbol_giro = 0; arbol_vuelta = 0; arbol_dir = 1
+		arbol = noone; arbol_ang = 0; arbol_giro = 0; arbol_vuelta = 0; arbol_dir = 1; arbol_t = 0; arbol_mov = ""
 	}
 }
 function arbol_subir(_a) {
 	arbol_ini()
 	arbol = _a
+	arbol_t = 0
+	arbol_mov = "pino0"   // hace el pino, como en SMM2 (TreeHandStand)
 	state = 0; jumpnow = 0; vspeed = 0; hspeed = 0; gravity = 0
 	if (snd3dw_playing(snd_NSMBU_vine_up)) snd3dw_stop(snd_NSMBU_vine_up)
 }
@@ -533,24 +588,30 @@ function arbol_paso() {
 		if (arbol_giro < 18) hspeed = 2.6 * arbol_dir
 		// (en el suelo para: state < 2, o pisando algo aunque aún no haya cambiado state)
 		var _suelo = vspeed >= 0 && (place_meeting(x, y + 1, obj_solid) || collision_rectangle(bbox_left, bbox_bottom + 1, bbox_right, bbox_bottom + 1, obj_solidtop, false, true))
-		if ((arbol_giro > 6 && (state < 2 || _suelo)) || state == 3 || arbol_giro > 300) arbol_giro = 0
+		if ((arbol_giro > 6 && (state < 2 || _suelo)) || state == 3 || arbol_giro > 300) { arbol_giro = 0; arbol_mov = "" }
 	}
 	if (arbol == noone) return false
-	if (!instance_exists(arbol)) { arbol = noone; return false }
+	if (!instance_exists(arbol)) { arbol = noone; arbol_mov = ""; return false }
 	hspeed = 0; vspeed = 0; gravity = 0; state = 0
-	// Arriba del todo, agachado encima (como en 3D World)
+	arbol_t++
+	// Arriba del todo, haciendo el pino (a3_dibuja, con arbol_mov); el sprite de siempre es solo por si aún no ha llegado
 	sprite_index = scr_NSMBU_crouch_idle()
 	image_speed = 0
 	image_index = 0
 	x = arbol.x + 8
-	y += (arbol.y + 1) - bbox_bottom
+	y += (arbol.y + 1 - arbol_alza(arbol.size_y)) - bbox_bottom
 	// A los lados: solo mira hacia ese lado
-	if (mj_kp(global.izquierda)) direct = -1
-	else if (mj_kp(global.derecha)) direct = 1
+	var _lado = mj_kp(global.izquierda) ? -1 : (mj_kp(global.derecha) ? 1 : 0)
+	if (_lado != 0 && _lado != direct)
+	{
+		direct = _lado
+		if (arbol_t > 33) { arbol_mov = (arbol_mov == "pinogira") ? "pinogira2" : "pinogira"; arbol_t = 34 }
+	}
 	// Saltar: sale disparado girando hacia donde mira
 	if (mj_kp(global.saltar) || mj_kp(global.saltar_spin))
 	{
 		arbol = noone
+		arbol_mov = "pinosalta"
 		state = 2
 		jumpnow = 1
 		vspeed = -4.5
@@ -923,7 +984,7 @@ function gato_trepa() {
 }
 // (trepando por un árbol) velocidades de SMM2: el gato sube a 1,875 y baja a 2,4375; los demás a 1 y 1,5 (corriendo, 1,25 y 1,875)
 function trepa_3dw() {
-	if (!arbol_3dw() || vspeed == 0) return
+	if (!arbol_3dw() || vspeed == 0) exit
 	var _r = mj_k(global.lanzar_agarrar), _v
 	if (gato_3dw()) _v = (vspeed < 0) ? -1.875 : 2.4375
 	else _v = (vspeed < 0) ? (_r ? -1.25 : -1) : (_r ? 1.875 : 1.5)
@@ -936,7 +997,7 @@ function gato_deja() {
 }
 // (al empezar el Fin de paso) la velocidad que manda cada ataque
 function gato_fin() {
-	if (!variable_instance_exists(id, "gato_modo")) return
+	if (!variable_instance_exists(id, "gato_modo")) exit
 	if (gato_modo == 4) { hspeed = gato_muro(gato_dir) ? 0 : gato_v; direct = gato_dir }
 	else if (gato_modo == 5)
 	{
@@ -953,7 +1014,7 @@ function gato_fin() {
 function gato_golpe(_cx, _cy, _mx, _my) {
 	var _c = x + _cx * gato_dir, _h = bbox_bottom + 1 - _cy
 	golpe_enemigos_3dw(_c - _mx, _h - _my, _c + _mx, _h + _my - 1, 98, gato_dados)
-	if (gato_modo == 5 || gato_bloque) return
+	if (gato_modo == 5 || gato_bloque) exit
 	var _bx = x + 16 * gato_dir, _pie = bbox_bottom + 1
 	if (golpe_bloque_3dw(_bx, _pie - 8, false) || (gato_modo != 4 && golpe_bloque_3dw(_bx, _pie - 24, false))) gato_bloque = true
 }
@@ -1049,7 +1110,7 @@ function martillo_paso() {
 	{
 		martillo_modo = 0; martillo_t = 0
 		if (martillo_3dw()) { a3_orden = ""; a3_fijo = -1 }
-		return
+		exit
 	}
 	a3_orden = ""; a3_fijo = -1
 	var _suelo = (state < 2), _lados = mj_k(global.izquierda) || mj_k(global.derecha)
@@ -1114,7 +1175,7 @@ function martillo_golpear() {
 		var _c = x + (20 + min(2 * (_t - 10) - 8, 0)) * martillo_dir
 		golpe_enemigos_3dw(_c - 10, _pie - 28, _c + 10, _pie - 1, 99, martillo_dados)
 	}
-	if (_t < 11 || _t > 17 || martillo_golpe) return
+	if (_t < 11 || _t > 17 || martillo_golpe) exit
 	var _bx = x + 22 * martillo_dir
 	if (golpe_bloque_3dw(_bx, _pie - 24, true) || golpe_bloque_3dw(_bx, _pie - 8, true))
 	{
@@ -1358,10 +1419,10 @@ function checkpoint_3dw(_som = false) {
 function apariencia_calienta() {
 	if (!IS_WEB || global.ligero > 0) exit
 	var _e = ["spr_SMB_", "spr_SMB3_", "spr_", "spr_NSMBU_", "s3dw_spr_NSMBU_", "snw_spr_NSMBU_"]
-	var _q = ["ground", "block", "qblock", "coin", "mario_big_idle"]
+	var _q = ["mario_editor", "ground", "block", "qblock", "coin", "mario_big_idle"]
 	for (var i = 0; i < 6; i++)
 	{
-		for (var j = 0; j < 5; j++)
+		for (var j = 0; j < 6; j++)
 		{
 			var _s = asset_get_index(_e[i] + _q[j])
 			if (_s >= 0 && sprite_exists(_s)) sprite_prefetch(_s)
@@ -1373,4 +1434,57 @@ function apariencia_calienta() {
 		var _t = asset_get_index(_c[k])
 		if (_t >= 0) sprite_prefetch(_t)
 	}
+}
+
+// ---------- Salir de 3D World ----------
+// Lo que solo existe en 3D World (los demás estilos no tienen dibujos para ello)
+function estilo_3dw_solo() { return ["obj_tubot_res", "obj_warpbox_res", "obj_pyonchu_res"]; }
+function estilo_3dw_avisa(_carta) {
+	snd3dw_play(snd_abrir_menu, 0, false)
+	var _v = instance_create_depth(0, 0, -1000, obj_ventana_verificar)
+	_v.texto = tr("Al cambiar a esta apariencia podrían desaparecer\nalgunos elementos que solo existen en\nSuper Mario 3D World. ¿Quieres continuar?",
+		"Changing to this Game Style may erase\nsome parts that only exist in\nSuper Mario 3D World. Is that OK?",
+		"Ao mudar para esta aparência, podem desaparecer\nalguns elementos que só existem em\nSuper Mario 3D World. Quer continuar?",
+		"Cambiando stile potrebbero sparire\nalcuni elementi che esistono solo in\nSuper Mario 3D World. Vuoi continuare?",
+		"切换到此游戏风格后，\n只存在于超级马力欧3D世界的\n部分零件可能会消失。确定吗？")
+	_v.accion = method({ c: _carta }, function() { with (c) estilo_ok = 1 })
+}
+function estilo_3dw_limpia() {
+	var _l = estilo_3dw_solo(), _n = array_length(_l), i, j
+	for (i = 0; i < _n; i++)
+	{
+		var _o = asset_get_index(_l[i])
+		instance_activate_object(_o)
+		with (_o) { borra_anima(); instance_destroy() }
+		// Las cartas de la barra de arriba pasan a ser el bloque de pinchos, que está en su misma rueda
+		with (obj_card_item)
+		{
+			if (obj == _o)
+			{
+			if (global.select_resource == _o) global.select_resource = obj_spikeblock_res
+			obj = obj_spikeblock_res
+			obj_draw = 251 + (variable_global_exists("pincho_color") ? global.pincho_color : 0)
+			}
+		}
+	}
+	// Los que llevan dentro las tuberías
+	instance_activate_object(obj_tuberia_res)
+	with (obj_tuberia_res) for (i = 0; i < _n; i++) if (enemigo == _l[i]) enemigo = ""
+	// Y la otra zona del nivel, que va guardada en texto
+	if (!variable_global_exists("zona_otra") || global.zona_otra == "") exit
+	var _m = json_decode(global.zona_otra)
+	if (!zona_es_area(_m)) exit
+	var _obj = ds_map_find_value(_m, "NIVEL"), _tub = ds_map_find_value(_m, "TUBERIAS")
+	for (j = ds_list_size(_obj) - 1; j >= 0; j--)
+	{
+		var _nom = ds_map_find_value(ds_list_find_value(_obj, j), "object")
+		for (i = 0; i < _n; i++) if (_nom == _l[i]) { ds_list_delete(_obj, j); break }
+	}
+	for (j = 0; j < ds_list_size(_tub); j++)
+	{
+		var _t = ds_list_find_value(_tub, j)
+		for (i = 0; i < _n; i++) if (ds_map_find_value(_t, "enemigo") == _l[i]) ds_map_replace(_t, "enemigo", "")
+	}
+	global.zona_otra = json_encode(_m)
+	ds_map_destroy(_m)
 }

@@ -7,6 +7,13 @@ if (vista_cambiada)
 	camera_set_view_pos(view_get_camera(0), vista_x, vista_y)
 	if (vista_obj != noone) camera_set_view_target(view_get_camera(0), vista_obj)
 }
+// En red, la cámara de la lógica (la misma en todos) sigue al nivel a mano: el motor la movería entre Pre-Draw y Post-Draw,
+// justo cuando está prestada para dibujar, y se quedaba fuera del nivel (Lakitu, el sol, el POW o los sonidos la usan)
+if (global.mp_red && !split && instance_exists(obj_levelmanager))
+{
+	var _cl = view_get_camera(0), _cw = camera_get_view_width(_cl), _ch = camera_get_view_height(_cl)
+	camera_set_view_pos(_cl, clamp(round(obj_levelmanager.x - _cw / 2), 0, max(0, room_width - _cw)), clamp(round(obj_levelmanager.y - _ch / 2), 0, max(0, room_height - _ch)))
+}
 // Chat en red: la T abre un cuadro de texto; lo que se escribe se manda a la sala
 if (global.mp_red && !IS_WEB)
 {

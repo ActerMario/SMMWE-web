@@ -96,7 +96,7 @@ function nivel_serializar() {
 	        ds_map_add(_map3, "x_pos", x)
 	        ds_map_add(_map3, "y_pos", y)
 	        ds_map_add(_map3, "index", image_index)
-	        if (rampa == 1) ds_map_add(_map3, "rampa", 1)
+	        if (rampa > 0) ds_map_add(_map3, "rampa", rampa)
 	    }
 	}
 	var _root_list6 = ds_list_create()
@@ -136,7 +136,7 @@ function nivel_serializar() {
 	        ds_map_add(_map, "modo_water", modo_water)
 	        ds_map_add(_map, "s_scaley", s_scaley)
 	        if (elem != 0) ds_map_add(_map, "elem", elem)
-	        if (object_index == obj_serpiente_res) ds_map_add(_map, "ruta", ruta)
+	        if (object_index == obj_serpiente_res || object_index == obj_tubot_res) ds_map_add(_map, "ruta", ruta)
 	    }
 	}
 	var _root_list4 = ds_list_create()
@@ -274,7 +274,7 @@ function ed_datos(_t) {
 	{
 		case "S": return [_t, _n, x, y, image_index, rampa]
 		case "D": return [_t, _n, x, y, sprite_get_name(sprite_index), image_index]
-		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley, elem, (object_index == obj_serpiente_res) ? ruta : ""]
+		case "N": return [_t, _n, x, y, sprout, progresivo, wings, rotacion, direct_t, paracaidas, key, inup, modo_water, s_scaley, elem, (object_index == obj_serpiente_res || object_index == obj_tubot_res) ? ruta : ""]
 		case "T": return [_t, _n, x, y, size, rotacion, direct_t, s_scalex, color, plant, image_xscale, image_yscale, warp, t_x_pos, t_y_pos, t_size, t_rotacion, t_direct_t, t_s_scalex, t_color, t_xscale, t_yscale, enemigo, zona_id]
 		case "C": return [_t, _n, x, y, direct, d, u, l, r]
 		case "P": return [_t, _n, x, y, sprite_get_name(sprite_index), color, depth, size_x, size_y, direct_t, wings]
@@ -322,7 +322,7 @@ function ed_buscar(_a) {
 // Crea el objeto de unos datos (igual que al cargar un nivel: obj_load_level)
 function ed_crear(_a) {
 	var _o = asset_get_index(_a[1])
-	if (_o < 0 || !object_exists(_o)) return
+	if (_o < 0 || !object_exists(_o)) exit
 	// Que no cambie la carta elegida de este jugador (obj_parent_resource Create)
 	var _carta = global.selected_card
 	global.selected_card = -1
@@ -340,7 +340,8 @@ function ed_crear(_a) {
 				sprout = _a[4]; progresivo = _a[5]; wings = _a[6]; rotacion = _a[7]; direct_t = _a[8]
 				paracaidas = _a[9]; key = _a[10]; inup = _a[11]; modo_water = _a[12]; s_scaley = _a[13]
 				elem = (array_length(_a) > 14) ? _a[14] : 0
-				if (_o == obj_serpiente_res && array_length(_a) > 15) ruta = _a[15]
+				if ((_o == obj_serpiente_res || _o == obj_tubot_res) && array_length(_a) > 15) ruta = _a[15]
+				if (_o == obj_warpbox_res) alarm[1] = -1   // la pareja llega aparte
 				break
 			case "T":
 				size = _a[4]; rotacion = _a[5]; R = _a[5]; direct_t = _a[6]; s_scalex = _a[7]; color = _a[8]; plant = _a[9]
@@ -359,20 +360,26 @@ function ed_crear(_a) {
 	}
 }
 
-// Aplica los cambios de otro jugador: {s: [datos en texto...], b: [claves...]}
+// Aplica los cambios de otro jugador (o lo que se deshace): {s: [datos en texto...], b: [claves...]}
 function ed_aplicar(_d) {
 	ed_activar()
+	// Qué instancia hay en cada sitio, para no recorrer el nivel entero por cada pieza
+	var _donde = ds_map_create()
+	with (obj_parent_resource) if (object_index != obj_tuberia_res || warp != 2) _donde[? object_get_name(object_index) + "|" + string(x) + "|" + string(y)] = id
+	with (obj_decoracion_parent) _donde[? object_get_name(object_index) + "|" + string(x) + "|" + string(y)] = id
 	var _suelo = [] // sitios donde ha cambiado el suelo: luego se ajustan las piezas de alrededor
 	if (variable_struct_exists(_d, "b") && is_array(_d.b))
 		for (var i = 0; i < array_length(_d.b); i++)
 		{
 			var _k = string(_d.b[i])
 			if (!is_undefined(global.ed_base)) variable_struct_remove(global.ed_base, _k)
+			if (!is_undefined(global.des_base)) variable_struct_remove(global.des_base, _k)   // (lo de los demás no se deshace)
 			var _p = string_split(_k, "|")
 			if (array_length(_p) < 4) continue
 			if (_p[0] == "S") array_push(_suelo, [real(_p[2]), real(_p[3])])
-			var _i = ed_buscar(_p)
-			if (_i != noone) with (_i) instance_destroy()
+			var _i = _donde[? _p[1] + "|" + _p[2] + "|" + _p[3]]
+			if (is_undefined(_i) || !instance_exists(_i)) _i = noone
+			if (_i != noone) with (_i) { wb_sola = true; instance_destroy() }
 		}
 	if (variable_struct_exists(_d, "s") && is_array(_d.s))
 		for (var i = 0; i < array_length(_d.s); i++)
@@ -383,20 +390,30 @@ function ed_aplicar(_d) {
 			var _k = ed_clave(_a)
 			if (_a[0] == "S") array_push(_suelo, [real(_a[2]), real(_a[3])])
 			if (!is_undefined(global.ed_base)) variable_struct_set(global.ed_base, _k, _v)
-			var _i = ed_buscar(_a)
+			if (!is_undefined(global.des_base)) variable_struct_set(global.des_base, _k, _v)
+			var _i = _donde[? _a[1] + "|" + string(_a[2]) + "|" + string(_a[3])]
+			if (is_undefined(_i) || !instance_exists(_i)) _i = noone
 			if (_i != noone)
 			{
 				// El suelo solo cambia de pieza (autoajuste); lo demás se vuelve a crear
 				if (_a[0] == "S") { _i.image_index = _a[4]; if (array_length(_a) > 5) _i.rampa = _a[5]; continue }
-				with (_i) instance_destroy()
+				with (_i) { wb_sola = true; instance_destroy() }
 			}
 			ed_crear(_a)
 		}
 	// Autoajuste del suelo puesto o quitado y de sus vecinos (como al pintar en el editor)
+	ds_map_destroy(_donde)
 	if (array_length(_suelo) > 0)
-		with (obj_ground)
-			for (var i = 0; i < array_length(_suelo); i++)
-				if (abs(x - _suelo[i][0]) <= 16 && abs(y - _suelo[i][1]) <= 16) { event_user(5); break }
+	{
+		var _cerca = ds_map_create()
+		for (var i = 0; i < array_length(_suelo); i++)
+			for (var _u = -1; _u <= 1; _u++) for (var _w = -1; _w <= 1; _w++)
+				_cerca[? string(floor(_suelo[i][0] / 16) + _u) + "|" + string(floor(_suelo[i][1] / 16) + _w)] = 1
+		suelo_rejilla_abrir()
+		with (obj_ground) if (ds_map_exists(_cerca, string(floor(x / 16)) + "|" + string(floor(y / 16)))) event_user(5)
+		suelo_rejilla_cerrar()
+		ds_map_destroy(_cerca)
+	}
 }
 
 // Diferencias entre la foto anterior y la de ahora: {s, b} (undefined si no hay)

@@ -17,7 +17,7 @@ var cx = camera_get_view_x(view_get_camera(0)), cy = camera_get_view_y(view_get_
 var mx = mouse_x - cx - global.vdx / 2, my = mouse_y - cy
 var rx = mx - global.vdx / 2, ry = my - global.vdy   // el botón de reportar, en la esquina
 // Desafío de Mario Sin Fin: Skip! pasa al siguiente nivel sin contarlo como superado
-if (global.dsm == 1 && !instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar))
+if (global.dsm == 1 && !global.sm_activo && !instance_exists(obj_settings_panel) && !(instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios)))
 {
     var _sa = skip_hover
     skip_hover = (mx >= 255 && ry >= 183 && mx < 321 && ry < 204)
@@ -34,17 +34,23 @@ if (global.dsm == 1 && !instance_exists(obj_settings_panel) && !instance_exists(
         exit
     }
 }
-var _libre = (!instance_exists(obj_settings_panel) && !instance_exists(obj_nm_reportar))
-var _antes = voto_hover, _antes_r = reporte_hover
+var _libre = (!instance_exists(obj_settings_panel) && !(instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios)))
+var _antes = voto_hover, _antes_r = reporte_hover, _antes_c = com_hover
 voto_hover = 0
 reporte_hover = 0
+com_hover = 0
 if (_libre)
 {
-    if (point_distance(mx, my, 281, 71) < 27) voto_hover = 1
-    else if (point_distance(mx, my, 341, 71) < 27) voto_hover = -1
+    if (com_boton)
+    {
+        if (mx >= 255 && my >= 88 && mx < 367 && my < 110) com_hover = 1
+        else if (global.dsm == 0 && rx >= 255 && ry >= 183 && rx < 326 && ry < 204) com_hover = 2
+    }
+    if (point_distance(mx, my, 281, voto_y) < 27) voto_hover = 1
+    else if (point_distance(mx, my, 341, voto_y) < 27) voto_hover = -1
     reporte_hover = (rx >= 329 && ry >= 183 && rx < 350 && ry < 204)
 }
-if ((voto_hover != 0 && voto_hover != _antes) || (reporte_hover && !_antes_r))
+if ((voto_hover != 0 && voto_hover != _antes) || (reporte_hover && !_antes_r) || (com_hover != 0 && com_hover != _antes_c))
 {
     snd3dw_stop(snd_paloma_move)
     snd3dw_play(snd_paloma_move, 0, false)
@@ -52,6 +58,24 @@ if ((voto_hover != 0 && voto_hover != _antes) || (reporte_hover && !_antes_r))
 if (!_libre || !mouse_check_button_pressed(mb_left))
     exit
 
+if (com_hover == 2)
+{
+    com_ver_poner(1 - global.com_ver)
+    snd3dw_play((global.com_ver == 1) ? snd_aceptar : snd_back, 0, false)
+    exit
+}
+if (com_hover == 1)
+{
+    if (!online_logged_in())
+    {
+        snd3dw_play(snd_wrong, 0, false)
+        scr_toast(1, tr("Inicia sesión en Niveles Mundiales", "Log in from Course World first", "Inicie sessão nos Níveis Mundiais", "Accedi dai Livelli Mondiali", "请先在世界关卡中登录"))
+        exit
+    }
+    snd3dw_play(snd_abrir_menu, 0, false)
+    com_abre_poner(back, com_x, com_y, global.zona)
+    exit
+}
 if (voto_hover != 0)
 {
     if (online_logged_in() && string_lower(string(global.author)) == string_lower(global.online_user))

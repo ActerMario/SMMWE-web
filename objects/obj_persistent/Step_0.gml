@@ -49,6 +49,12 @@ if (global.ligero < 2 && modo_android == 1 && instance_exists(obj_levelmanager))
     }
 }
 else ligero_t = 0
+// Modo rendimiento de los Ajustes: sin relieve, sombras ni partículas de fondo, y la imagen a 2x (suave_resolucion)
+if (global.rendimiento != rendim_antes)
+{
+    rendim_antes = global.rendimiento
+    global.ligero = (rendim_antes == 1) ? 2 : 0
+}
 if (!global.e3dw_activo || global.ligero > 0) { global.rel_a = 0; global.rel_juego = false }   // sin relieve fuera de 3D World
 if (global.e3dw_activo && !instance_exists(obj_relieve_3dw)) instance_create_depth(0, 0, 250, obj_relieve_3dw)   // relieve del suelo
 a3_paso()   // 3D World: reloj y páginas de las animaciones oficiales (scr_anim3d)
@@ -230,7 +236,14 @@ if (room == rm_intro)
 {
     vista_anclar(obj_btn_social, 1, 1)
     vista_anclar(obj_version, -1, 1)
-    vista_anclar(obj_settings_button, 1, -1)
+    // Con el HD, la llave de Ajustes va en la fila de abajo con las redes, como en la 5.0.0
+    var _fila = (global.hd == 1)
+    with (obj_settings_button)
+    {
+        if (!variable_instance_exists(id, "base_x")) { base_x = x; base_y = y; arr_x = x; arr_y = y }
+        if (titulo == 1) { base_x = _fila ? 242 : arr_x; base_y = _fila ? 185 : arr_y }
+    }
+    vista_anclar(obj_settings_button, 1, _fila ? 1 : -1)
 }
 if IS_WEB
 {
@@ -496,4 +509,6 @@ if (online_logged_in() && aj_api_externo() == "" && get_timer() / 1000 - online_
     online_ping_t = get_timer() / 1000
     online_ping_id = online_request("POST", "/api/me/ping", { menu: online_menu() })
 }
+yoshi_ritmo_paso()   // su percusión en la música (scr_ajustes2)
+hist_cuenta_paso()   // la partida del Modo Historia (scr_historia)
 pj_cuenta_paso()   // tu personaje, igual en todos los dispositivos (scr_web)

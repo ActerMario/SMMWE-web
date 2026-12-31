@@ -11,6 +11,10 @@ if instance_exists(obj_rainmaker)
 }
 music = obj_levelmanager.levelmusic
 var sx = obj_persistent.s
+// Dónde estabas (los comentarios salen ahí)
+com_x = camera_get_view_x(view_get_camera(0)) + 192
+com_y = camera_get_view_y(view_get_camera(0)) + 108
+if (instance_exists(obj_mario)) { com_x = obj_mario.x; com_y = obj_mario.y }
 back = background_create_from_surface(application_surface, 0, 0, (global.gw * 2), (global.gh * 2), false, false)
 instance_deactivate_all(true)
 /*
@@ -69,6 +73,13 @@ snd3dw_play(scr_snd_pausa(), 0, false)
 // abajo y el botón "!" para reportar el nivel junto a la llave de ajustes
 pausa_nm = (global.nm_play != 0 && global.postnivel == 0)   // también en el Desafío de Mario Sin Fin
 var _bdy = pausa_nm ? 24 : 0
+// Con comentarios (scr_comentarios): los votos suben, y entre ellos y los botones, "Comentar"
+com_boton = (pausa_nm && com_hay())
+com_hover = 0   // 1 Comentar, 2 Comentarios sí / no
+voto_y = com_boton ? 57 : 71
+com_ver_leer()
+var _bpa = com_boton ? 23 : 26
+if (com_boton) _bdy = 30
 voto_hover = 0
 voto_anim = 0
 reporte_hover = 0
@@ -76,14 +87,14 @@ req_voto = -1
 if (global.postnivel == 0)
 {
     instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 81 + _bdy), obj_pausa_button)
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 107 + _bdy), obj_pausa_button))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 81 + _bpa + _bdy), obj_pausa_button))
     {
         type = 1
 		text = scr_language(150)
         bloqueado = (global.dsm == 1 && !global.aniv_activo)   // en el Desafío no se puede volver a empezar (como en 3.5.1)
         sprite_index = spr_bt_parent
     }
-    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 133 + _bdy), obj_pausa_button))
+    with (instance_create((camera_get_view_x(view_get_camera(0)) + 255), (camera_get_view_y(view_get_camera(0)) + 81 + 2 * _bpa + _bdy), obj_pausa_button))
     {
         type = 2
 		text = scr_language(161)

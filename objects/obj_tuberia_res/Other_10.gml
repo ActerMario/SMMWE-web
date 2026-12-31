@@ -1,5 +1,4 @@
-// (la ventana mide 197 y crece hacia la izquierda: cerca del borde se corre para que quepa entera)
-with (instance_create(max(x + 8, vista_x() + 199), (y + 9), obj_ventana))
+with (instance_create((x + 8), (y + 9), obj_ventana))
 {
     id_object = other.id
     index_object1 = 134

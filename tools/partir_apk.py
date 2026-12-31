@@ -1,9 +1,11 @@
-# Parte la APK de todas las arquitecturas en dos: 64 bits (móviles de ahora, emuladores y Chromebook) y 32 bits.
-# Uso: python partir_apk.py <apk> <carpeta de build-tools> <clave.jks> <alias> <salida 64> <salida 32>   (contraseña en KS_PASS)
+# Parte la APK de todas las arquitecturas en tres: 64 bits (móviles de ahora, emuladores y Chromebook), 32 bits
+# con HD y 32 bits sin HD (los móviles con poca memoria).
+# Uso: python partir_apk.py <apk> <carpeta de build-tools> <clave.jks> <alias> <salida 64> <salida 32 con HD> <salida 32 sin HD> <datos sin HD>   (contraseña en KS_PASS)
 import os, subprocess, sys, zipfile
-apk, bt, ks, alias, s64, s32 = sys.argv[1:7]
-ligera = sys.argv[7] if len(sys.argv) > 7 else ""   # datos sin los gráficos HD, para la de 32 bits
-for sal, fuera in ((s64, ("lib/armeabi-v7a/",)), (s32, ("lib/arm64-v8a/", "lib/x86_64/"))):
+apk, bt, ks, alias, s64, s32hd, s32 = sys.argv[1:8]
+ligera = sys.argv[8] if len(sys.argv) > 8 else ""   # datos sin los gráficos HD
+NO64 = ("lib/arm64-v8a/", "lib/x86_64/")
+for sal, fuera in ((s64, ("lib/armeabi-v7a/",)), (s32hd, NO64), (s32, NO64)):
     tmp, ali = sal + ".tmp", sal + ".ali"
     # (los datos se copian enteros, con la misma compresión que traían)
     with zipfile.ZipFile(apk) as e, zipfile.ZipFile(tmp, "w", allowZip64=False) as s:

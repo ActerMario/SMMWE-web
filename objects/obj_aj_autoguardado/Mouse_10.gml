@@ -1,3 +1,4 @@
+if (aj_recien()) effect_hover = 1   // aparece debajo del cursor: marcado, pero sin sonido
 if (menu_tapa(depth)) exit   // hay un menú abierto delante
 if (effect_hover == 0)
 {

@@ -47,3 +47,10 @@ with (instance_create((camera_get_view_x(view_get_camera(0)) + 144), (camera_get
     mask_index = spr_circle_mask7_7
     value = 6
 }
+with (instance_create((camera_get_view_x(view_get_camera(0)) + 157), (camera_get_view_y(view_get_camera(0)) + 150), obj_card_circle))
+{
+    obj = obj_ninji_res
+    image_index = 266
+    mask_index = spr_circle_mask7_5
+    value = 4
+}

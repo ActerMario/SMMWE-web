@@ -58,18 +58,19 @@ else if (crecer_v2 == 2)
     mask_index = spr_square
     crecer_v2 = 0
 }
+var _tope = arbol_3dw() ? arbol_min() : 3   // lo menos que puede medir
 if (mouse_check_button(mb_left) && obj_editormanager.expand_open == 0 && poder_girar == 1 && crecer_v == 0)
 {
     if (mouse_y > (y - 16) && mouse_y < y && size_y < (size_limit_y + 1))
         crecer_v = 1
-    else if (mouse_y < (y + 32) && mouse_y > (y + 16) && size_y > 3)
+    else if (mouse_y < (y + 32) && mouse_y > (y + 16) && size_y > _tope)
         crecer_v = 2
 }
 if (mouse_check_button(mb_left) && obj_editormanager.expand_open == 0 && poder_girar == 2 && crecer_v2 == 0)
 {
     if (mouse_y > (y + (16 * size_y)) && mouse_y < ((y + (16 * size_y)) + 16) && size_y < (size_limit_y + 1))
         crecer_v2 = 1
-    else if (mouse_y < ((y + (16 * size_y)) - 16) && mouse_y > ((y + (16 * size_y)) - 32) && size_y > 3)
+    else if (mouse_y < ((y + (16 * size_y)) - 16) && mouse_y > ((y + (16 * size_y)) - 32) && size_y > _tope)
         crecer_v2 = 2
 }
 else if (mouse_check_button_released(mb_left) && obj_levelmanager.editor == 1 && (draw_p == 1 || draw_p == 2))
@@ -84,7 +85,7 @@ else if (mouse_check_button_released(mb_left) && obj_levelmanager.editor == 1 &&
 // 3D World (árbol): también se coge pinchando en los lados de la copa, no solo en el tronco
 if (arbol_3dw() && mouse_check_button_pressed(mb_left) && instance_exists(obj_levelmanager) && obj_levelmanager.editor == 1)
 {
-	var _dentro = (mouse_x > x - 16 && mouse_x < x + 32 && mouse_y > y && mouse_y < y + ARBOL_COPA_H)
+	var _dentro = (abs(mouse_x - x - 8) < arbol_copa_medio() && mouse_y > y - arbol_alza(size_y) && mouse_y < y - arbol_alza(size_y) + arbol_copa_alto())
 	if (_dentro && !(mouse_x > bbox_left && mouse_x < bbox_right + 1 && mouse_y > bbox_top && mouse_y < bbox_bottom + 1)
 		&& collision_point(mouse_x, mouse_y, obj_parent_resource, false, true) == noone)
 		event_perform(ev_mouse, ev_left_press)

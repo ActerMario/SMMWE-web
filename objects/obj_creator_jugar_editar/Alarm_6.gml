@@ -1,3 +1,11 @@
+if (duerme == 1)
+{
+    duerme = 0
+    global.instance_deactivate = 0
+    instance_activate_object(obj_parent_save)
+    alarm[6] = 2
+    exit
+}
 if (golpe_act == 1)
 {
     golpe_act = 0

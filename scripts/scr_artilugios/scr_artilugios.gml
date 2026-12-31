@@ -1,7 +1,7 @@
 // Cinta transportadora, panel turbo, bloques de pinchos de colores y botones N / infinitos.
 // Lo que distingue a cada uno en el editor va en el campo elem de obj_parent_resource (se guarda en el nivel):
 //   obj_spikeblock_res: color (0 rojo, 1 azul, 2 verde, 3 rosa, 4 amarillo)
-//   obj_pswitch_res:    unidades = botón (0 P, 1 N roja, 2 N verde) y +10 si es infinito
+//   obj_pswitch_res:    unidades = botón (0 P, 1 N roja, 2 N verde, 3 bloque P) y +10 si es infinito
 //   enemigos:           elementales (ver scr_elementales)
 
 // ---------- Cinta transportadora ----------
@@ -354,8 +354,71 @@ function puesto_anima(_que)
 	if (!global.hd) return false
 	puesto_q = _que
 	puesto_t = current_time
+	puesto_s = (object_index == obj_ground)   // el suelo nace y ya está, sin rebote (como en la 5.0.0)
 	if (_que == 1) global.puesto_ult = id
 	return true
+}
+// Al borrar (solo en HD), como en la 5.0.0: se aplasta contra el suelo, un 40 % de lo que le queda en cada fotograma.
+// (self = el objeto, justo antes de destruirse)
+global.borrados = []
+function borra_anima()
+{
+	if (!global.hd || !visible || sprite_index < 0 || outside_view()) exit
+	if (array_length(global.borrados) > 80) exit
+	var _x = x, _y = y, _r = 0
+	if (variable_instance_exists(id, "x_draw") && variable_instance_exists(id, "y_draw")) { _x = x_draw; _y = y_draw }
+	if (variable_instance_exists(id, "rotacion")) _r = rotacion
+	// Lo que se dibuja con varias piezas (tubos, setas, puentes...) se aplasta entero: se saca una foto de cómo está
+	if (borra_compuesto())
+	{
+		var _w = ceil(vista_w()) + 2, _h = ceil(vista_h()) + 2, _vx = floor(vista_x()), _vy = floor(vista_y()), _s = surface_create(_w * 2, _h * 2), _p = bbox_bottom + 1
+		if (object_index == obj_tubot_res) for (var _i = 0; _i < array_length(pz); _i++) _p = max(_p, pz[_i][4] + pz[_i][6])
+		surface_set_target(_s)
+		draw_clear_alpha(c_black, 0)
+		matrix_set(matrix_world, matrix_build(-_vx * 2, -_vy * 2, 0, 0, 0, 0, 2, 2, 1))
+		global.bal_on = true   // (que no se balancee)
+		drag = 0; mouse_up = 0; draw_p = 0; sobre = 0; poder_girar = 0
+		event_perform(ev_draw, 0)
+		global.bal_on = false
+		matrix_set(matrix_world, matrix_build_identity())
+		surface_reset_target()
+		array_push(global.borrados, { s: -1, sf: _s, px: _vx, py: _vy, pie: _p + _y - y, t: current_time })
+		exit
+	}
+	array_push(global.borrados, { s: sprite_index, i: image_index, px: _x, py: _y, r: _r, ex: image_xscale, ey: image_yscale, pie: bbox_bottom + 1 + _y - y, t: current_time })
+}
+function borra_compuesto()
+{
+	switch (object_index)
+	{
+		case obj_tubot_res: case obj_mushroom_platform_res: case obj_puente_res: case obj_vine_res: case obj_tuberia_res:
+		case obj_platform_res: case obj_platform_blue_res: case obj_cinta_res: case obj_cinta_on_res: case obj_serpiente_res:
+		case obj_balancin_res: case obj_pokey_res: case obj_firebar_res: case obj_bullebill_base_res: case obj_bullebill_base_red_res:
+		case obj_semisolid_platform1:
+			return true
+	}
+	return false
+}
+function borrados_dibuja()
+{
+	var _l = global.borrados, _q = 0
+	if (array_length(_l) == 0) exit
+	for (var _k = 0; _k < array_length(_l); _k++)
+	{
+		var _b = _l[_k], _n = (current_time - _b.t) * 0.06
+		if (_n > 10)
+		{
+			_q++
+			if (_b.s == -1) { if (surface_exists(_b.sf)) surface_free(_b.sf) }
+			continue
+		}
+		var _e = power(0.6, _n + 1)
+		matrix_set(matrix_world, matrix_build(0, _b.pie * (1 - _e), 0, 0, 0, 0, 1, _e, 1))
+		if (_b.s == -1) { if (surface_exists(_b.sf)) draw_surface_ext(_b.sf, _b.px, _b.py, 0.5, 0.5, 0, c_white, 1) }
+		else draw_sprite_ext(_b.s, _b.i, _b.px, _b.py, _b.ex, _b.ey, _b.r, c_white, 1)
+	}
+	matrix_set(matrix_world, matrix_build_identity())
+	if (_q == array_length(_l)) global.borrados = []
 }
 function puesto_escala()
 {
@@ -364,10 +427,11 @@ function puesto_escala()
 	var _n = (current_time - puesto_t) * 0.06
 	if (puesto_q == 1)
 	{
+		if (_n < 10 && !mouse_check_button(mb_left)) puesto_s = true   // clic rápido: ya no rebota después de nacer
 		if (_n < 10) return 1 - power(0.6, _n + 1)
 		if (mouse_check_button(mb_left) && global.puesto_ult == id && drag == 0) return 1
 		// Al soltar, el rebote (solo el último que se ha puesto, no toda una fila)
-		if (global.puesto_ult == id && drag == 0) { puesto_q = 2; puesto_t = current_time }
+		if (global.puesto_ult == id && drag == 0 && !puesto_s) { puesto_q = 2; puesto_t = current_time }
 		else puesto_q = 0
 		return 1
 	}
@@ -527,6 +591,28 @@ function art_humo(_dx)
 
 // ---------- Botones N e infinitos (obj_pswitch con elem) ----------
 
+// Bloque P (elem 3): se golpea por debajo como un bloque ? y hace lo del botón P. Al jugar es un obj_onoffblock
+// con verde = 2 (de un uso) o 3 (infinito): así vale con conchas, bolas, el casco...
+function bloque_p_sprite()
+{
+	switch (global.apariencia)
+	{
+		case 0: return spr_SMB_pboton
+		case 1: return spr_SMB3_pboton
+		case 3: return spr_NSMBU_pboton
+	}
+	return spr_pboton
+}
+function bloque_p_golpe()   // (self = el bloque)
+{
+	snd3dw_play(scr_snd_pwarning(), 0, false)
+	with (obj_levelmanager)
+	{
+		pwarning = 0
+		alarm[10] = 600
+		event_user(1)
+	}
+}
 function boton_sprite()
 {
 	switch (global.apariencia)
@@ -538,15 +624,13 @@ function boton_sprite()
 	return spr_nswitch
 }
 
-// Fotograma: 0-3 N roja/verde/azul/rosa, 4-7 infinito, 8-15 los mismos más claros (los infinitos parpadean)
+// Fotograma: 0-3 N roja/verde/azul/rosa, 4-7 infinito, 8-15 los mismos más claros (ya no se usan)
 function boton_fotograma(_e, _jugando)
 {
 	var _b = _e mod 10, _inf = (_e >= 10), _c = 2
 	if (_b == 1) _c = (_jugando && global.onoffblock != 0) ? 2 : 0
 	else if (_b == 2) _c = (_jugando && global.onoffblock2 != 0) ? 3 : 1
-	var _f = _c + (_inf ? 4 : 0)
-	if (_inf && _jugando && ((current_time div 250) mod 2) == 1) _f += 8
-	return _f
+	return _c + (_inf ? 4 : 0)
 }
 
 function boton_carta(_e)
@@ -558,6 +642,8 @@ function boton_carta(_e)
 		case 10: return 258
 		case 11: return 259
 		case 12: return 260
+		case 3: return 267
+		case 13: return 268
 	}
 	return 117
 }
@@ -576,7 +662,7 @@ function onoff_cambiar(_verde)
 		global.onoffblock2 = (global.onoffblock2 == 0) ? 1 : 0
 	else
 		global.onoffblock = (global.onoffblock == 0) ? 1 : 0
-	with (obj_onoffblock)
+	with (obj_onoffblock) if (verde < 2)
 	{
 		sprite_index = onoff_sprite(verde, verde ? global.onoffblock2 : global.onoffblock)
 		enable = 1
@@ -592,9 +678,11 @@ function boton_pulsar()
 	if (_inf)
 	{
 		// Mientras siga alguien encima no vuelve a contar
-		var _ya = (pisado > 0)
+		var _ya = (pisado > 0 || hundido > 0)
 		pisado = 6
 		if (_ya) return true
+		hundido = 10   // se aplasta como el normal y vuelve a subir
+		hundido_f = 16 + (boton_fotograma(elem, true) mod 4)
 	}
 	if (global.apariencia == 3)
 	{
@@ -603,6 +691,7 @@ function boton_pulsar()
 	}
 	if (_b == 0)
 	{
+		if (_inf) cond_suma(45)   // (scr_condiciones)
 		snd3dw_play(scr_snd_pwarning(), 0, false)
 		with (obj_levelmanager)
 		{
@@ -630,28 +719,35 @@ function boton_ventana()
 	with (instance_create((x + 8), (y + 9), obj_ventana))
 	{
 		id_object = other.id
-		sprite_index = spr_windows_4
+		sprite_index = (other.elem mod 10 == 3) ? spr_windows_4 : spr_riel_ventana   // (el bloque P no lleva alas)
 		s_contorno_1 = other.wings
 		number = 17
 	}
 }
 
-// Alas, infinito y los otros dos botones (los que no es ahora mismo)
+// Alas, infinito y los otros tres botones (los que no es ahora mismo), en el orden de la 5.0.0
 function boton_ventana_botones()
 {
 	if (!instance_exists(id_object)) exit
-	var _e = id_object.elem, _b = _e mod 10, _w = instance_create((x - 117), (y - 39), obj_button_wings)
-	_w.id_object = id_object
-	_w.s_index = 1
-	_w.s_contorno = s_contorno_1
-	var _i = instance_create((x - 92), (y - 39), obj_window_button)
+	var _e = id_object.elem, _b = _e mod 10
+	var _px = x - ((_b == 3) ? 117 : 142), _ord = [0, 3, 1, 2]
+	if (_b != 3)
+	{
+		var _w = instance_create(_px, (y - 39), obj_button_wings)
+		_w.id_object = id_object
+		_w.s_index = 1
+		_w.s_contorno = s_contorno_1
+		_px += 25
+	}
+	var _i = instance_create(_px, (y - 39), obj_window_button)
 	_i.id_object = id_object
 	_i.icono = spr_icono_infinito
 	_i.image_index = (_e >= 10) ? 1 : 0
 	_i.transform = 9
-	var _px = x - 67
-	for (var _k = 0; _k < 3; _k++)
+	_px += 25
+	for (var _q = 0; _q < 4; _q++)
 	{
+		var _k = _ord[_q]
 		if (_k == _b) continue
 		var _n = instance_create(_px, (y - 39), obj_window_button)
 		_n.id_object = id_object
@@ -668,6 +764,7 @@ function boton_cambiar(_t)
 		elem = (elem >= 10) ? (elem - 10) : (elem + 10)
 	else
 		elem = _t + ((elem >= 10) ? 10 : 0)
+	if (elem mod 10 == 3) wings = 0
 	global.boton_elem = elem
 	with (obj_card_item)
 	{
@@ -682,6 +779,8 @@ function artilugios_jugar()
 	global.pincho_t0 = current_time
 	balancin_jugar()
 	enemigos2_jugar()
+	ideas_jugar()
+	tubot_jugar()
 	koopalings_jugar()
 	if (!instance_exists(obj_niebla))
 		instance_create_depth(x, y, -12, obj_niebla)
@@ -703,6 +802,8 @@ function artilugios_borrar()
 {
 	balancin_borrar()
 	enemigos2_borrar()
+	ideas_borrar()
+	tubot_borrar()
 	koopalings_borrar()
 	with (obj_dashpanel) instance_destroy()
 	with (obj_spikeblock) instance_destroy()
@@ -749,5 +850,177 @@ function anda_cogido()
 	var _f = floor(current_time * (_a == 3 ? 0.03 : 0.009)) mod sprite_get_number(_s)
 	// (los de jugar miran a la derecha y los del editor a la izquierda)
 	draw_sprite_ext(_s, _f, x_draw + 8 * _g * s_scalex, y_draw, -s_scalex, s_scaley, rotacion, c_white, m_alpha)
+	return true
+}
+
+// ---- Coger una carta de la barra de arriba y soltarla en el nivel (también se puede elegir y poner, como siempre) ----
+global.carta_saca = noone
+global.carta_saca_x = 0
+global.carta_saca_y = 0
+global.carta_va = false
+function carta_saca_paso()   // (self = obj_cursor)
+{
+	var _c = global.carta_saca
+	if (_c == noone) exit
+	if (!instance_exists(_c) || !instance_exists(obj_creation_preview) || !instance_exists(obj_editormanager) || instance_exists(obj_rueda_sonidos) || instance_exists(obj_panel_circle) || obj_levelmanager.editor != 1)
+	{
+		global.carta_saca = noone
+		global.carta_va = false
+		exit
+	}
+	var _mx = mouse_x - camera_get_view_x(view_get_camera(0)), _my = mouse_y - camera_get_view_y(view_get_camera(0))
+	if (!global.carta_va && _my > 31 - global.vdy && point_distance(_mx, _my, global.carta_saca_x, global.carta_saca_y) > 6)
+	{
+		global.carta_va = true
+		if (_c.active == 0 && _c.disabled == 0)   // al apretar una que ya estaba elegida se había soltado
+		{
+			with (obj_card_item) active = 0
+			_c.active = 1
+			_c.cont = 1
+			global.select_resource = _c.obj
+			snd3dw_stop(snd_item_deselect)
+		}
+		snd3dw_play(snd_drag, 0, false)
+	}
+	if (mouse_check_button(mb_left)) exit
+	var _va = global.carta_va, _o = global.select_resource
+	global.carta_saca = noone
+	global.carta_va = false
+	if (!_va || _o == obj_resource_empty || _o == obj_rails_res || obj_editormanager.zoom != 0) exit
+	if (dont_move == 1 || mouse_x < 0 || mouse_y < 0 || mouse_x >= room_width || mouse_y >= room_height) exit
+	with (obj_creation_preview) event_perform(ev_step, ev_step_begin)
+	global.resource_create = 0
+	if (obj_levelmanager.editor_sonidos == 1) event_perform(ev_mouse, ev_global_left_press)
+	else
+	{
+		var _x = floor(mouse_x / 16) * 16, _y = floor(mouse_y / 16) * 16, _suelo = (_o == obj_ground || _o == obj_slopes)
+		if (collision_rectangle(_x, _y, _x + 15, _y + 15, obj_groundparent, 1, 1) || collision_rectangle(_x, _y, _x + 15, _y + 15, obj_arrow_lock, 0, 1) || collision_rectangle(_x, _y, _x + 15, _y + 15, obj_mario_editor, 1, 1) || (_suelo && collision_rectangle(_x, _y, _x + 15, _y + 15, obj_parent_resource, 1, 1)))
+		{
+			snd3dw_stop(snd_wrong)
+			snd3dw_play(snd_wrong, 0, false)
+			exit
+		}
+		// Encima de un bloque se mete dentro, igual que al arrastrar algo que ya está puesto
+		global.resource_create = 1
+		event_user(1)
+	}
+	global.resource_create = 0
+}
+function carta_saca_dibuja()   // lo que se lleva en la mano
+{
+	if (!global.carta_va || global.select_resource == obj_resource_empty) exit
+	// el dibujo de su carta, que ya es el de la apariencia de ahora
+	var _c = global.carta_saca
+	if (!instance_exists(_c) || !sprite_exists(_c.sprite_card)) exit
+	draw_sprite_ext(_c.sprite_card, _c.obj_draw, raton_x() - 11 + sprite_get_xoffset(_c.sprite_card), raton_y() - 17 + sprite_get_yoffset(_c.sprite_card), 1, 1, 0, c_white, 0.9)
+}
+
+// ---------- Cubeta: rellena de golpe el hueco en el que se pulsa ----------
+// Desde la casilla pulsada se extiende por las vacías que se tocan, hasta lo que haya puesto o el borde de la pantalla.
+// Solo con lo que se pinta arrastrando (una casilla cada uno)
+global.cubeta = 0   // lo que se está rellenando: { o, l: casillas, i }
+function cubeta_sirve(_o)
+{
+	var _l = [obj_ground, obj_block_res, obj_rock_res, obj_ice_res, obj_onoffplatform_res, obj_onoffplatform_blue_res, obj_onoffplatform_verde_res, obj_onoffplatform_rosa_res, obj_pblock_res, obj_pblock2_res, obj_qblock_res, obj_block_hidden_res, obj_pinchos_res, obj_coin_res]
+	for (var _i = 0; _i < array_length(_l); _i++) if (_l[_i] == _o) return true
+	return false
+}
+function cubeta_libre(_x, _y, _o, _rieles)
+{
+	if (collision_rectangle(_x + 1, _y + 1, _x + 14, _y + 14, obj_parent_resource, false, true) != noone) return false
+	if (collision_rectangle(_x + 1, _y + 1, _x + 14, _y + 14, obj_groundparent, false, true) != noone) return false
+	if (collision_rectangle(_x + 1, _y + 1, _x + 14, _y + 14, obj_mario_editor, false, true) != noone) return false
+	if (collision_rectangle(_x + 1, _y + 1, _x + 14, _y + 14, obj_arrow_lock, false, true) != noone) return false
+	return !(_o == obj_ground && riel_hay(_rieles, _x div 16, _y div 16))
+}
+// (obj_cursor, al pulsar y mientras se aprieta) true = se encarga la cubeta
+function cubeta_clic(_pulsa)
+{
+	if (!instance_exists(obj_cubeta) || obj_cubeta.active == 0 || global.cursor != 0 || global.editor_activity != 1) return false
+	if (obj_levelmanager.editor != 1 || obj_levelmanager.editor_sonidos != 0 || obj_editormanager.expand_open != 0 || obj_editormanager.zoom != 0) return false
+	if (global.select_resource == obj_resource_empty && !_pulsa) return false   // (sin nada elegido se sigue pudiendo mover la vista)
+	if (!_pulsa) return true
+	if (global.carta_saca != noone || !scr_insideview() || menu_tapa(0) || obj_cursor.dont_move == 1) return true
+	if (collision_point(mouse_x, mouse_y, obj_parent_layout, false, true) != noone) return true
+	if (instance_exists(obj_ventana) || instance_exists(obj_ventana_mario) || instance_exists(obj_panelparent)) return true
+	var _o = global.select_resource
+	if (_o == obj_resource_empty) return false
+	if (!cubeta_sirve(_o))
+	{
+		snd3dw_stop(snd_wrong)
+		snd3dw_play(snd_wrong, 0, false)
+		scr_toast(0, tr("La cubeta solo rellena con suelo, bloques, monedas y pinchos", "The bucket only fills with ground, blocks, coins and spikes", "O balde só preenche com chão, blocos, moedas e espinhos", "Il secchio riempie solo con terreno, blocchi, monete e spine", "油漆桶只能填充地面、砖块、金币和尖刺"))
+		return true
+	}
+	if (is_struct(global.cubeta)) return true
+	// Casillas que se ven
+	var _x0 = max(0, floor(vista_x() / 16)), _y0 = max(0, floor(vista_y() / 16))
+	var _x1 = min(floor((room_width - 1) / 16), floor((vista_x() + vista_w() - 1) / 16)), _y1 = min(floor((room_height - 1) / 16), floor((vista_y() + vista_h() - 1) / 16))
+	var _cx = floor(mouse_x / 16), _cy = floor(mouse_y / 16)
+	if (_cx < _x0 || _cx > _x1 || _cy < _y0 || _cy > _y1) return true
+	var _r = riel_mapa(false)
+	if (!cubeta_libre(_cx * 16, _cy * 16, _o, _r)) return true
+	var _v = ds_grid_create(_x1 - _x0 + 1, _y1 - _y0 + 1), _l = [[_cx, _cy]], _dx = [1, -1, 0, 0], _dy = [0, 0, 1, -1]
+	ds_grid_clear(_v, 0)
+	_v[# _cx - _x0, _cy - _y0] = 1
+	for (var _i = 0; _i < array_length(_l); _i++)
+	{
+		var _c = _l[_i]
+		for (var _d = 0; _d < 4; _d++)
+		{
+			var _x = _c[0] + _dx[_d], _y = _c[1] + _dy[_d]
+			if (_x < _x0 || _x > _x1 || _y < _y0 || _y > _y1) continue
+			if (_v[# _x - _x0, _y - _y0] == 1) continue
+			_v[# _x - _x0, _y - _y0] = 1
+			if (cubeta_libre(_x * 16, _y * 16, _o, _r)) array_push(_l, [_x, _y])
+		}
+	}
+	ds_grid_destroy(_v)
+	global.cubeta = { o: _o, l: _l, i: 0 }
+	return true
+}
+function cubeta_suelo()   // las piezas de suelo de alrededor, a juego
+{
+	var _x0 = vista_x() - 64, _x1 = vista_x() + vista_w() + 64, _y0 = vista_y() - 64, _y1 = vista_y() + vista_h() + 64
+	suelo_rejilla_abrir()
+	with (obj_ground) if (x >= _x0 && x <= _x1 && y >= _y0 && y <= _y1) event_user(5)
+	suelo_rejilla_cerrar()
+}
+// (Step de obj_cubeta) su sitio, su dibujo y el relleno, que se extiende desde donde se ha pulsado
+function cubeta_paso()
+{
+	x = camera_get_view_x(view_get_camera(0)) + camera_get_view_width(view_get_camera(0)) - 26 + obj_cursor.anim_right + global.vdx
+	y = camera_get_view_y(view_get_camera(0)) + 134 + global.vdy
+	if (obj_levelmanager.editor != 1 || obj_levelmanager.editor_sonidos != 0 || (obj_erase.active == 1 && obj_cursor.fast_clean == 0)) active = 0
+	image_index = (active == 0) ? 0 : 1 + (current_time div 180) mod 2
+	var _c = global.cubeta
+	if (is_struct(_c))
+	{
+		var _n = array_length(_c.l), _hasta = min(_n, _c.i + max(2, ceil(_n / 14)))
+		if (obj_levelmanager.editor != 1) _hasta = _c.i
+		else if (global.editor_activity != 1) _hasta = _n   // se ha dado a jugar: lo que falte, de golpe
+		if (_hasta > _c.i)
+		{
+			snd3dw_stop(snd_mario_add)
+			snd3dw_play(snd_mario_add, 0, false)
+		}
+		for (; _c.i < _hasta; _c.i++)
+		{
+			var _p = _c.l[_c.i], _i = instance_create(_p[0] * 16, _p[1] * 16, _c.o)
+			with (_i)
+			{
+				if (object_index == obj_ground) event_user(8)
+				if (!puesto_anima(1) && object_index != obj_ground) expand3 = 1
+			}
+		}
+		if (_c.o == obj_ground) cubeta_suelo()
+		if (_c.i >= _n || obj_levelmanager.editor != 1) global.cubeta = 0
+	}
+}
+// (Draw de obj_cursor) con la cubeta elegida el cursor es ella, sin mano, y apunta el chorro. true = ya está dibujado
+function cubeta_dibuja()
+{
+	if (!instance_exists(obj_cubeta) || obj_cubeta.active == 0 || global.cursor != 0 || obj_editormanager.expand_open != 0) return false
+	draw_sprite(spr_cubeta_mano, 0, raton_x() - 14, raton_y() - 15)
 	return true
 }

@@ -1,3 +1,10 @@
+if (duerme == 1)
+{
+    duerme = 0
+    global.instance_deactivate = 0
+    alarm[7] = 2
+    exit
+}
 if (moment == 0) exit
 if (!instance_exists(obj_mario_transform2))
 {

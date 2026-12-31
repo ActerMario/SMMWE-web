@@ -13,13 +13,11 @@ if (sprite_index == spr_panel_condiciones)
     {
         index = 1
 		text = scr_language(44)
-        disabled = 1
     }
     with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 237), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 86), obj_tabs_condiciones))
     {
         index = 2
 		text = scr_language(45)
-        disabled = 1
     }
 
     with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 313), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 64), obj_tabs_condiciones))
@@ -31,18 +29,7 @@ if (sprite_index == spr_panel_condiciones)
         else
             disabled = 1
     }
-    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 100), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 107), obj_condiciones_button))
-    {
-        sprite_index = spr_condiciones_button_up
-        if (global.condiciones_count == 3)
-            image_index = 1
-    }
-    with (instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 100), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 151), obj_condiciones_button))
-    {
-        sprite_index = spr_condiciones_button_down
-        if (global.condiciones_count == 0)
-            image_index = 1
-    }
+    cond_botones()   // (scr_condiciones)
     instance_create(((camera_get_view_x(view_get_camera(0)) - global.vdx) + 224), ((camera_get_view_y(view_get_camera(0)) - global.vdy) + 154), obj_button_ok)
 }
 

@@ -4,6 +4,8 @@ with (obj_settings_button)
     instance_destroy()
 with (obj_nm_reportar)
     instance_destroy()
+with (obj_comentarios)
+    instance_destroy()
 
 /*
 if instance_exists(obj_audio_control)

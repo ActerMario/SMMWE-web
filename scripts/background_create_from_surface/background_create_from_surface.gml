@@ -32,7 +32,8 @@ function background_create_from_surface(argument0, argument1, argument2, argumen
 }
 
 // Dibuja una foto de la pantalla entera justo encima de ella, píxel a píxel
-function foto_dibujar(_foto) {
+function foto_dibujar(_foto, _reves = false) {
 	// (draw_sprite_stretched le quita los decimales a la posición en la web, y todo saltaba medio píxel a la derecha)
+	if (_reves) { draw_sprite_ext(_foto, 0, vista_x(), vista_y() + vista_h(), vista_w() / sprite_get_width(_foto), -vista_h() / sprite_get_height(_foto), 0, c_white, 1); exit }
 	draw_sprite_ext(_foto, 0, vista_x(), vista_y(), vista_w() / sprite_get_width(_foto), vista_h() / sprite_get_height(_foto), 0, c_white, 1)
 }

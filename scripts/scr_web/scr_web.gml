@@ -247,8 +247,14 @@ function tr(_es, _en, _pt, _it, _zh) {
 
 // ¿Hay un menú abierto delante de algo que está a la profundidad _d? (los ajustes o el menú
 // principal amarillo). Sirve para que los botones de detrás no reaccionen al ratón ni a los clics.
+// Ajustes se acaba de abrir: el mismo clic (o dedo) que lo abre no puede pulsar además lo que aparece debajo
+function aj_recien() {
+	return (instance_exists(obj_settings_panel) && current_time - obj_settings_panel.abierto_t < 150);
+}
 function menu_tapa(_d) {
+	if (aj_recien()) return true
 	if (instance_exists(obj_edit_menu) && obj_edit_menu.cerrando) return true   // el menú se está yendo
+	if (instance_exists(obj_tactil_ed) && _d > obj_tactil_ed.depth) return true   // colocando los mandos táctiles
 	if (instance_exists(obj_settings_panel) && _d > obj_settings_panel.depth)
 		return true;
 	if (instance_exists(obj_edit_menu) && _d > obj_edit_menu.depth)
@@ -674,6 +680,7 @@ function thwomp_aire_tecla(_d)
 	if (_d == 2) { _k = global.izquierda; _k2 = _k; _k3 = _k }
 	if (_d == 3) { _k = global.derecha; _k2 = _k; _k3 = _k }
 	if (_d == 4) { _k = global.saltar; _k2 = global.saltar_spin; _k3 = global.arriba }
+	_k = mj_vuelta(_k); _k2 = mj_vuelta(_k2); _k3 = mj_vuelta(_k3)
 	if (!global.mj_activo)
 	{
 		if (keyboard_check_pressed(_k) || keyboard_check_pressed(_k2) || keyboard_check_pressed(_k3)) return 2
@@ -1215,7 +1222,9 @@ function base_llaves_faltan()
 		if (tipo == 1)
 			_n += cantidad
 	}
-	return _n
+	var _w = 0   // una llave abre las dos Warp Box de la pareja
+	with (obj_warpbox) if (elem >= 10) _w++
+	return _n + ceil(_w / 2)
 }
 
 // Juego (obj_levelmanager, fin de paso): las monedas que se cogen también suman al contador de las bases
@@ -1237,7 +1246,7 @@ function hud_base_monedas(_x, _y, _esc = 1)
 	if (!variable_global_exists("base_hud") || !global.base_hud)
 		exit
 	if (global.condiciones == 1 && obj_levelmanager.editor == 0)
-		_x += 34
+		_x += (global.condiciones_type == 1) ? 56 : 34
 	draw_text_transformed((camera_get_view_x(view_get_camera(0)) + _x), (camera_get_view_y(view_get_camera(0)) + _y), string_hash_to_newline(string_add_zeros(global.base_monedas, 3)), _esc, _esc, 0)
 }
 
@@ -1964,11 +1973,20 @@ function glitch_sync()
 		if (_g < 0) _g = asset_get_index("sgl_" + _l[i])
 		if (_g < 0) continue
 		if (global.gl_copias[i] < 0)
-			global.gl_copias[i] = sprite_duplicate(spr_firemaker)
+			global.gl_copias[i] = sprite_hueco()
 		sprite_assign(global.gl_copias[i], _s)
 		sprite_assign(_s, _g)
 	}
 	global.gl_activo = true
+}
+
+// Un sprite diminuto para guardar otro con sprite_assign. En PC y Android duplicar un sprite del juego lee su
+// textura entera (65 s en el móvil con los 2500 del glitch), y duplicar un duplicado no: solo se lee la primera vez
+function sprite_hueco()
+{
+	if (IS_WEB) return sprite_duplicate(spr_firemaker)
+	if (!variable_global_exists("spr_hueco")) global.spr_hueco = sprite_duplicate(spr_firemaker)
+	return sprite_duplicate(global.spr_hueco)
 }
 
 function glitch_quitar()
@@ -2098,6 +2116,18 @@ function px_filas(_x, _y, _w, _in, _borde) {
 }
 // Óvalo de _w x _h con la esquina en (_x, _y)
 function px_ovalo(_x, _y, _w, _h, _borde) {
+	if (global.hd == 1 && !_borde)   // en HD, la curva a medio píxel (los pequeños, a cuarto)
+	{
+		var _S = (_h > 40) ? 0.5 : 0.25, _y0 = 0, _e0 = -1, _n = round(_h / _S)
+		for (var i = 0; i <= _n; i++)   // (las filas iguales, de una vez)
+		{
+			var _q = ((i + 0.5) * _S - _h / 2) / (_h / 2), _e = (i == _n) ? -2 : round((_w / 2 - _w / 2 * sqrt(max(0, 1 - _q * _q))) / _S) * _S
+			if (_e == _e0) continue
+			if (_e0 >= 0 && _w - 2 * _e0 > 0) px_caja(_x + _e0, _y + _y0 * _S, _w - 2 * _e0, (i - _y0) * _S)
+			_e0 = _e; _y0 = i
+		}
+		exit
+	}
 	var _in = []
 	for (var i = 0; i < _h; i++)
 	{
@@ -2400,7 +2430,10 @@ dibujar_pj = function(_pj, _x, _y, _e, _ropa = global.nm_ropa, _piel = global.nm
     if (_mc != "")
     {
         draw_set_alpha(0.18); draw_set_colour(c_black)
-        px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
+        m3_ini()
+        if (31 * _e > 90 && global.m3_mesa) { }   // en su peana, la sombra ya va con ella
+        else if (31 * _e > 90) { m3_disco(_x, _y + 16.5 * _e, 15.25 * _e, 7 * _e, 0, global.m3_giro.pit, c_black, c_black, c_black, false) }   // (gira con él)
+        else px_elipse(_x - 7 * _e, _y + 30.5 * _e, _x + 7 * _e, _y + 33 * _e, false)
         draw_set_alpha(1)
         if (mii_dibujar_cuerpo(_mc, _x, _y + 32 * _e, 31 * _e)) exit
     }
@@ -2485,4 +2518,19 @@ function grafica_volver(_t)
 	else if (_d.donde == "guardabot") room_goto(rm_guardabot)
 	else if (_d.donde == "mundiales") room_goto(rm_course_world)
 	else room_goto(rm_title)
+}
+
+
+// (obj_creator_jugar_editar) ¿vale ahora el Enter para jugar / editar? No mientras se escribe en el chat,
+// ni con un menú o una ventanita delante, ni con el botón escondido
+function enter_puede() {
+	if (!visible || room != rm_editor || keyboard_check(vk_alt)) return false
+	if (instance_exists(obj_edit_menu) || instance_exists(obj_settings_panel) || instance_exists(obj_ventana_verificar)) return false
+	if (instance_exists(obj_ventana) || instance_exists(obj_rueda_sonidos) || instance_exists(obj_menu_pausa)) return false
+	if (variable_global_exists("mp_red") && global.mp_red)
+	{
+		if (IS_WEB) { if (web_chat_abierto()) return false }
+		else if (instance_exists(obj_mj_control) && !is_undefined(obj_mj_control.chat_txt)) return false
+	}
+	return true
 }

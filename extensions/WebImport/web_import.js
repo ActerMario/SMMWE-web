@@ -226,6 +226,10 @@ function web_open_url(url) {
 
 // ---------------------------------------------------------------------------------------------
 // ¿Se está jugando en un móvil o tableta (pantalla táctil sin ratón)? Activa los controles táctiles.
+// ¿La última pulsación ha sido con el dedo? (portátiles y tabletas con ratón: así también sale el teclado de la pantalla)
+var __dedo = 0;
+if (typeof window !== "undefined") window.addEventListener("pointerdown", function (e) { __dedo = (e.pointerType === "touch") ? 1 : 0; }, true);
+function web_toco_dedo() { return __dedo; }
 function web_es_tactil() {
 	try {
 		var tactil = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);

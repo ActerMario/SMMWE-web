@@ -10,7 +10,13 @@ active = 1
 instance_create((camera_get_view_x(view_get_camera(0)) + 361), camera_get_view_y(view_get_camera(0)) + 4, obj_menu_editor_ext)
 instance_create(376, 58, obj_scrollbar2)
 can_anim = 1
-anim = 0
+anim = 40        // al entrar o recargar, la boca está cerrada y se abre (como en SMM2)
+// Los niveles que has publicado (cartel de abajo): sale cuando se sabe; sin cuenta, cero
+publicados = -1
+pub_t = 0
+req_pubs = -1
+if (online_logged_in()) req_pubs = online_request("GET", "/api/levels?sort=recent&size=1&author=" + global.online_user, undefined)
+else publicados = 0
 snd3dw_play(snd_guardabot, 99, true)
 pos_x = 38
 pos_y = 55

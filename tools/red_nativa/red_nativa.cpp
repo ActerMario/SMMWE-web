@@ -214,6 +214,64 @@ FN double nat_mp_hd(double v) {
 	return H.pon(v != 0, hd_abre);
 }
 
+// ---------- La ventana ----------
+// libre: se cambia de tamaño y se maximiza como cualquier programa; si no, mide w x h (centrada). completa: sin bordes;
+// con "libre" tapa toda la pantalla y sin ella mide lo que quepa de w:h, con una ventana negra detrás.
+static HWND vJuego = 0, vNegra = 0;
+static BOOL CALLBACK vBusca(HWND h, LPARAM) {
+	DWORD p; GetWindowThreadProcessId(h, &p);
+	if (p == GetCurrentProcessId() && IsWindowVisible(h) && !GetWindow(h, GW_OWNER) && h != vNegra && GetConsoleWindow() != h) { vJuego = h; return FALSE; }
+	return TRUE;
+}
+static LRESULT CALLBACK vNegraP(HWND h, UINT m, WPARAM w, LPARAM l) {
+	if (m == WM_SETCURSOR) { SetCursor(LoadCursor(0, IDC_ARROW)); return TRUE; }
+	if (m == WM_MOUSEACTIVATE) { SetForegroundWindow(vJuego); return MA_NOACTIVATE; }
+	return DefWindowProcW(h, m, w, l);
+}
+FN double nat_mp_ventana(double libre, double completa, double w, double h) {
+	if (!vJuego || !IsWindow(vJuego)) { vJuego = 0; EnumWindows(vBusca, 0); }
+	if (!vJuego) return 0;
+	static bool antesC = false, antesL = false; static RECT guardada; static bool hayG = false;
+	bool L = libre != 0, C = completa != 0;
+	LONG_PTR s = GetWindowLongPtrW(vJuego, GWL_STYLE);
+	MONITORINFO mi; mi.cbSize = sizeof mi; GetMonitorInfoW(MonitorFromWindow(vJuego, MONITOR_DEFAULTTONEAREST), &mi);
+	RECT m = mi.rcMonitor, a = mi.rcWork; int mw = m.right - m.left, mh = m.bottom - m.top;
+	if (C) {
+		if (!antesC) { hayG = antesL && !IsZoomed(vJuego); if (hayG) GetWindowRect(vJuego, &guardada); }
+		if (IsZoomed(vJuego)) ShowWindow(vJuego, SW_RESTORE);
+		SetWindowLongPtrW(vJuego, GWL_STYLE, (s & ~(LONG_PTR)(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE)) | WS_POPUP);
+		int x = m.left, y = m.top, vw = mw, vh = mh;
+		if (!L) {
+			double k = mw / w < mh / h ? mw / w : mh / h; vw = (int)(w * k + .5); vh = (int)(h * k + .5); x += (mw - vw) / 2; y += (mh - vh) / 2;
+			if (!vNegra) {
+				WNDCLASSW c = {}; c.lpfnWndProc = vNegraP; c.hInstance = GetModuleHandleW(0); c.lpszClassName = L"SMMWENegro"; c.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH); RegisterClassW(&c);
+				vNegra = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"SMMWENegro", L"", WS_POPUP, 0, 0, 1, 1, 0, 0, c.hInstance, 0);
+			}
+		}
+		SetWindowPos(vJuego, HWND_TOP, x, y, vw, vh, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
+		if (vNegra) { if (L) ShowWindow(vNegra, SW_HIDE); else SetWindowPos(vNegra, vJuego, m.left, m.top, mw, mh, SWP_NOACTIVATE | SWP_SHOWWINDOW); }
+	} else {
+		if (vNegra) ShowWindow(vNegra, SW_HIDE);
+		if (!L && IsZoomed(vJuego)) ShowWindow(vJuego, SW_RESTORE);
+		s &= ~(LONG_PTR)WS_POPUP; s |= WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
+		if (L) s |= WS_THICKFRAME | WS_MAXIMIZEBOX; else s &= ~(LONG_PTR)(WS_THICKFRAME | WS_MAXIMIZEBOX);
+		SetWindowLongPtrW(vJuego, GWL_STYLE, s);
+		if (L && antesL && !antesC) SetWindowPos(vJuego, 0, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+		else if (L && antesC && hayG) SetWindowPos(vJuego, 0, guardada.left, guardada.top, guardada.right - guardada.left, guardada.bottom - guardada.top, SWP_FRAMECHANGED | SWP_NOZORDER);
+		else {
+			RECT r = {0, 0, (LONG)w, (LONG)h}; AdjustWindowRectEx(&r, (DWORD)s, FALSE, (DWORD)GetWindowLongPtrW(vJuego, GWL_EXSTYLE));
+			int vw = r.right - r.left, vh = r.bottom - r.top, x = a.left + (a.right - a.left - vw) / 2, y = a.top + (a.bottom - a.top - vh) / 2;
+			SetWindowPos(vJuego, 0, x < a.left ? a.left : x, y < a.top ? a.top : y, vw, vh, SWP_FRAMECHANGED | SWP_NOZORDER);
+		}
+	}
+	antesC = C; antesL = L; return 1;
+}
+// Si el jugador se va a otro programa, lo negro no se queda delante
+FN double nat_mp_ventana_paso() {
+	if (vNegra && IsWindowVisible(vNegra) && IsIconic(vJuego)) ShowWindow(vNegra, SW_HIDE);
+	return vJuego && GetForegroundWindow() == vJuego;
+}
+
 // ---------- "Jugando" en Discord ----------
 // Habla con el programa de Discord que esté abierto en el PC (\\.\pipe\discord-ipc-0..9). Si no hay, no pasa nada y
 // se vuelve a probar cada 15 s. El juego da los textos (JSON de la actividad); aquí se pone la hora de empezar.

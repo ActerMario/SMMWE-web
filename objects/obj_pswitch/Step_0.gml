@@ -3,6 +3,7 @@ if (elem != 0)
     sprite_index = boton_sprite()
     image_speed = 0
     image_index = boton_fotograma(elem, true)
+    if (hundido > 0) { hundido--; image_index = hundido_f }
     if (pisado > 0) pisado--
 }
 var col_estalactita, col_mario_left, col_mario_right;

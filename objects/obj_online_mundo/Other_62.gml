@@ -1,7 +1,8 @@
 /// @description Respuestas del servidor
-var _id = async_load[? "id"]
-if (obj_persistent.prueba_red) show_debug_message("async62 id=" + string(_id) + " estado=" + string(async_load[? "status"]) + " http=" + string(async_load[? "http_status"]) + " mj=" + string(req_mj))
-if (async_load[? "status"] == 1)
+var _al = red_resp()
+var _id = _al[? "id"]
+if (obj_persistent.prueba_red) show_debug_message("async62 id=" + string(_id) + " estado=" + string(_al[? "status"]) + " http=" + string(_al[? "http_status"]) + " mj=" + string(req_mj))
+if (_al[? "status"] == 1)
     exit
 
 // ----- Amigos, notificaciones y chat -----

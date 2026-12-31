@@ -1,3 +1,4 @@
+deshacer_paso()   // (scr_deshacer)
 x = mouse_x
 y = mouse_y
 if place_meeting(x, y, obj_parent_layout)
@@ -185,3 +186,4 @@ if instance_exists(obj_levelmanager)
             anim_bottom = 0
     }
 }
+carta_saca_paso()   // una carta cogida de la barra (scr_artilugios)

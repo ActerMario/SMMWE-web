@@ -212,11 +212,10 @@ int Get_Permission = 20;
 	}
 
 	// Ajustes -> Pantalla: 1 16:9 con franjas, 2 4:3, 3 estirada, 4 completa sin estirar (scr_suave: apk_pantalla_paso).
-	// Se cambia el tamaño de la vista del juego dentro de la pantalla. Si se ve más de los 384x216 (_dx, _dy píxeles
-	// de más a cada lado), los toques se pasan a la medida de siempre: el motor cuenta 384x216 en toda la vista
+	// Se cambia el tamaño de la vista del juego dentro de la pantalla. Si se ve más de los 384x216, los toques los
+	// pasa a su sitio el propio juego (red_nativa/letras.gml)
 	private static int pantModo = 1;
 	private static volatile int pantAncho = 0, pantAlto = 0;
-	private static volatile float pantDx = 0, pantDy = 0;
 	private static boolean pantPuesta = false;
 
 	private static void pantColocar()
@@ -233,12 +232,6 @@ int Get_Permission = 20;
 				public void onLayoutChange(android.view.View p, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
 					if (r - l != or - ol || b - t != ob - ot) p.post(new Runnable() { public void run() { pantColocar(); } });
 				}
-			});
-			v.setOnTouchListener(new android.view.View.OnTouchListener() {
-				public boolean onTouch(android.view.View w, MotionEvent e) { pantToque(w, e); return false; }
-			});
-			v.setOnGenericMotionListener(new android.view.View.OnGenericMotionListener() {
-				public boolean onGenericMotion(android.view.View w, MotionEvent e) { if ((e.getSource() & InputDevice.SOURCE_CLASS_POINTER) != 0) pantToque(w, e); return false; }
 			});
 		}
 		int pw = padre.getWidth(), ph = padre.getHeight();
@@ -257,21 +250,9 @@ int Get_Permission = 20;
 		v.setLayoutParams(new android.widget.FrameLayout.LayoutParams(w, h, android.view.Gravity.CENTER));
 	}
 
-	private static void pantToque(android.view.View v, MotionEvent e)
-	{
-		float dx = pantDx, dy = pantDy;
-		if (dx == 0 && dy == 0) return;
-		android.graphics.Matrix m = new android.graphics.Matrix();
-		m.setScale((384 + 2 * dx) / 384, (216 + 2 * dy) / 216);
-		m.postTranslate(-dx * v.getWidth() / 384, -dy * v.getHeight() / 216);
-		e.transform(m);
-	}
-
 	public double apkPantalla(double modo, double dx, double dy)
 	{
 		final int m = (int) modo;
-		pantDx = (float) dx;
-		pantDy = (float) dy;
 		RunnerActivity.CurrentActivity.runOnUiThread(new Runnable() {
 			public void run() { pantModo = m; try { pantColocar(); } catch (Throwable e) { Log.i("yoyo", "Pantalla: " + e); } }
 		});
@@ -339,7 +320,10 @@ int Get_Permission = 20;
 		final String tag = j.optString("tag_name", "");
 		Log.i("yoyo", "Actualizador: instalada " + actual + ", última " + tag);
 		if (tag.length() == 0 || apkComparar(tag, actual) <= 0) return;
-		String variante = Build.SUPPORTED_64_BIT_ABIS.length > 0 ? "64bits" : "32bits";
+		// Cada app se actualiza con la suya: la que no lleva los gráficos HD (hdsd.dat) sigue sin ellos
+		boolean hd = false;
+		try { act.getAssets().open("hdsd.dat").close(); hd = true; } catch (Exception e) {}
+		String variante = !hd ? "32bits-sin-hd" : (Build.SUPPORTED_64_BIT_ABIS.length > 0 ? "64bits" : "32bits-con-hd");
 		org.json.JSONArray assets = j.optJSONArray("assets");
 		String url = null;
 		if (assets != null)

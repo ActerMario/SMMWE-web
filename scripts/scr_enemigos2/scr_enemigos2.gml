@@ -705,7 +705,7 @@ function st_res_sup()
 function e2_res_paso(_pez)
 {
 	var _e = (elem >= 10) ? 2 : 1
-	if (_pez) image_index = global.apariencia
+	if (_pez) image_index = global.apariencia   // (1 pez hueso, 2 Skipsqueak)
 	else
 	{
 		image_index = global.apariencia * 2 + (elem mod 10)
@@ -722,6 +722,7 @@ function e2_res_paso(_pez)
 }
 function e2_res_pinta(_pez, _x, _y, _c, _a)
 {
+	if (_pez == 2) { sk_res_pinta(_x, _y, _c, _a); exit }
 	var _e = (elem >= 10) ? 2 : 1, _f = -1, _an = 0, _s, _i
 	if (_pez)
 	{
@@ -754,8 +755,12 @@ function st_ventana_botones()
 	if (!instance_exists(id_object)) exit
 	var _n = instance_create(x - 117, y - 39, obj_window_button), _w
 	_n.id_object = id_object
-	_n.icono = spr_spiketop_res
-	_n.icono_f = global.apariencia * 2 + 1 - (id_object.elem mod 10)
+	if (id_object.object_index == obj_pyonchu_res) _n.index_object = ((id_object.elem mod 10) == 1) ? 262 : 264
+	else
+	{
+		_n.icono = spr_spiketop_res
+		_n.icono_f = global.apariencia * 2 + 1 - (id_object.elem mod 10)
+	}
 	for (var _i = 0; _i < 3; _i++)
 	{
 		_w = instance_create(x - 92 + 25 * _i, y - 39, obj_button_wings)

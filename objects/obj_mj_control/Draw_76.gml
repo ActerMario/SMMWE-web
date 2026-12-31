@@ -7,12 +7,18 @@ vista_dib_y = camera_get_view_y(_c)
 if (!global.mp_red || split || instance_exists(obj_autoscroll) || !instance_exists(obj_fallow_view)) { vista_off_x = -1; exit }
 var _yo = mp_mi_mario()
 // Muerto (esperando a reaparecer): la cámara se queda donde estaba, no se va con los demás
-var _muerto = (_yo == noone)
+// (en la burbuja, con el jugador al que se acerca: así se la ve entrar por un lado)
+var _bur = undefined
+if (_yo == noone) for (var j = 0; j < array_length(global.mj_jug); j++) if (global.mj_jug[j].pad == MJ_RED_LOCAL) _bur = burb[j]
+var _muerto = (_yo == noone && !is_struct(_bur))
 if (_muerto && vista_off_x < 0) exit
+var _px = 0, _py = 0
+if (is_struct(_bur)) { _px = _bur.mx; _py = _bur.my }
+else if (!_muerto) { _px = _yo.x; _py = _yo.y }
 var _w = camera_get_view_width(_c), _h = camera_get_view_height(_c)
 // Horizontal: centrada en ti; vertical: la regla del nivel desplazada hasta tu altura
-var _tx = _muerto ? vista_off_x : clamp(_yo.x - _w / 2, 0, max(0, room_width - _w))
-var _ty = _muerto ? vista_off_y : clamp(vista_dib_y + (_yo.y - obj_fallow_view.y), 0, max(0, room_height - _h))
+var _tx = _muerto ? vista_off_x : clamp(_px - _w / 2, 0, max(0, room_width - _w))
+var _ty = _muerto ? vista_off_y : clamp(vista_dib_y + (_py - obj_fallow_view.y), 0, max(0, room_height - _h))
 if (vista_off_x < 0) { vista_off_x = _tx; vista_off_y = _ty }   // vista_off_* = dónde se dibuja
 else
 {

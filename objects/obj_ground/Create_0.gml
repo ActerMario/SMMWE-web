@@ -1,3 +1,5 @@
+suave_i = -1   // piezas de rampa suave (scr_auto_tile_slope)
+suave_o = -1
 event_inherited()
 move_snap(16, 16)
 create_bgo = 0

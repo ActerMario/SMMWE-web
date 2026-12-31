@@ -27,6 +27,7 @@ function pegado_macizo(_o)
 		case obj_spikeblock_res:
 		case obj_balancin_res:
 		case obj_serpiente_res:
+		case obj_tubot_res:
 			return true
 	}
 	return false
@@ -387,4 +388,35 @@ function pegado_paso()
 	}
 	global.pega_vs = _vs
 	if (array_length(_l) == 0) global.pega_modo = 0
+}
+
+// ¿Hay algo que no sea un sonido en la casilla del ratón? Encima de un sonido se puede construir, pero solo si lo demás está
+// libre: antes no se miraba y, con el botón apretado, se ponía un bloque nuevo en cada fotograma (parpadeaba y se amontonaban)
+function casilla_ocupada()
+{
+	var _x = floor(mouse_x / 16) * 16, _y = floor(mouse_y / 16) * 16, _l = ds_list_create(), _r = false
+	var _n = collision_rectangle_list(_x, _y, _x + 15, _y + 15, obj_parent_resource, true, true, _l, false)
+	for (var i = 0; i < _n; i++)
+	{
+		var _q = _l[| i]
+		if (!object_is_ancestor(_q.object_index, obj_parent_sounds)) { _r = true; break }
+	}
+	ds_list_destroy(_l)
+	return _r
+}
+
+// (self = lo que se lleva en la mano) ¿Tropieza con algo en ese sitio? Los sonidos sueltos no cuentan: no se ven fuera de su
+// modo y no dejaban soltar nada encima, sin que se supiera por qué
+function pieza_tropieza(_x, _y)
+{
+	if (!place_meeting(_x, _y, obj_parent_resource)) return false
+	if (!place_meeting(_x, _y, obj_parent_sounds)) return true
+	var _l = ds_list_create(), _r = false, _n = instance_place_list(_x, _y, obj_parent_resource, _l, false)
+	for (var i = 0; i < _n; i++)
+	{
+		var _q = _l[| i]
+		if (!object_is_ancestor(_q.object_index, obj_parent_sounds)) { _r = true; break }
+	}
+	ds_list_destroy(_l)
+	return _r
 }

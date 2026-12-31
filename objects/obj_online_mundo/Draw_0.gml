@@ -9,15 +9,22 @@ if (tv_activo() && instance_exists(obj_persistent) && obj_persistent.tv_usado &&
     if (!is_undefined(_tvr)) { mx = (_tvr[0] + _tvr[2]) / 2 - cx; my = (_tvr[1] + _tvr[3]) / 2 - cy }
 }
 // Con Ajustes u otra ventana delante, nada de esta pantalla se ilumina al pasar por encima
-if (instance_exists(obj_settings_panel) || instance_exists(obj_edit_menu) || instance_exists(obj_nm_reportar) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control)) { mx = -9999; my = -9999 }
+if (instance_exists(obj_settings_panel) || instance_exists(obj_edit_menu) || (instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios)) || instance_exists(obj_ventana_verificar) || instance_exists(obj_iname_control)) { mx = -9999; my = -9999 }
 if (tv_grabando) tv_guardar_zonas(cx, cy)   // el dibujado anterior acabó en un exit (hub, etc.): guardar sus zonas ahora
 tv_grabando = tv_activo(); tv_gmx = mx; tv_gmy = my; tv_zonas_nuevas = []
 var t = current_time / 1000
 draw_set_font(global.font_google)
 draw_set_halign(fa_left); draw_set_valign(fa_top)
 
+// Los dibujos de los Supermundos y de las contrarrelojes se van trayendo desde el menú: así al entrar ya están
+if (pantalla == "hub" && precarga_mw < 36)
+{
+    var _pre = [spr_mw_planeta, spr_mw_aro, spr_mw_socorro, spr_mw_voz, spr_mw_iconos, spr_mw_super, spr_mw_noche, spr_mw_marco, spr_mw_anillo, spr_mw_flecha, spr_mw_claqueta, spr_mw_num, spr_mw_planetaq, spr_nj_iconos, spr_nj_patron, spr_nj_corre, spr_nj_menu, spr_nm_volver]
+    draw_sprite_ext(_pre[precarga_mw mod 18], 0, cx, cy, 0.02, 0.02, 0, c_white, 0.01)
+    precarga_mw++
+}
 // El Desafío de Mario Sin Fin (obj_sinfin) dibuja su propia pantalla
-if (pantalla == "sinfin")
+if (pantalla == "sinfin" || pantalla == "supermundo")
     exit
 
 // ================= MENÚ DE NIVELES MUNDIALES (como en Mario Maker 2) =================
@@ -28,6 +35,8 @@ var _det_amigos = (pantalla == "detalle" && volver_a == "amigos")   // nivel abi
 if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_perfil || pantalla == "amigos" || pantalla == "chat" || _det_amigos)
 {
     var _bloq = (popup_id || instance_exists(obj_edit_menu) || _det_perfil || _det_amigos || pantalla == "amigos" || pantalla == "chat")
+    if (capa_hub != 2)   // (capa_hub: 1 solo el fondo, 2 solo lo de delante, 3 el fondo con los planetas)
+    {
     // Degradado azul noche → azul verdoso, con dos ondas más claras y estrellas (como el original)
     var c_arriba = make_colour_rgb(0, 25, 58), c_abajo = make_colour_rgb(16, 92, 128)
     if (global.hd)
@@ -71,6 +80,8 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         draw_set_colour(((s mod 3) == 0) ? make_colour_rgb(255, 230, 120) : make_colour_rgb(90, 150, 200))
         draw_rectangle(cx + sx, cy + sy, cx + sx + ((s mod 5) == 0), cy + sy + ((s mod 5) == 0), false)
     }
+    if (capa_hub != 1)
+    {
     draw_sprite(spr_nm_planet_3, 0, cx + 110, cy + 18)
     draw_sprite(spr_nm_planet_2, 0, cx + 275, cy + 71)
     draw_sprite(spr_nm_planet_1, 0, cx + 14, cy + 106)
@@ -92,18 +103,23 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         }
     }
     else draw_sprite_ext(spr_nm_robot, 0, cx + 288, cy + 24 + sin(t * 2.5) * 3, 1, 1, 360 - ((t * 80) mod 360), c_white, 1)   // gira sin parar hacia la izquierda
+    }
+    }
+    if (capa_hub == 1 || capa_hub == 3) exit
 
     // --- Pantalla del creador: el personaje a la izquierda y los botones a la derecha ---
     if (pantalla == "maker")
     {
         var _c1 = make_colour_rgb(252, 252, 252), _c2 = make_colour_rgb(222, 224, 232)
         draw_rectangle_colour(cx - global.vdx, cy - global.vdy, cx + 194, cy + 216 + global.vdy, _c1, _c1, _c2, _c2, false)
-        // Peana gris debajo del personaje
-        draw_set_colour(make_colour_rgb(205, 205, 210)); px_elipse(cx + 60, cy + 168, cx + 134, cy + 184, false)
-        draw_set_colour(make_colour_rgb(232, 232, 236)); px_elipse(cx + 62, cy + 167, cx + 132, cy + 181, false)
+        // La peana de los Mii de Super Mario Maker 2 (gira con el Mii)
+        m3_ini()
         global.mii_tapado = (maker_sel == "ropa" || maker_sel == "cara")   // cambiando la ropa se ve a tu personaje
+        global.m3_mesa = (maker_sel == "mii" || mii_de_ropa(global.nm_ropa) != "")
+        if (!global.m3_mesa) m3_mesa_sola(cx + 97, cy + 173, 142)
         if (maker_sel == "mii") mii_ed_figura(cx, cy)
         else dibujar_pj(global.jugador, cx + 97, cy + 46, 4)
+        global.m3_mesa = false
         // Barras para mover el estampado o el accesorio (vertical a la derecha, horizontal encima)
         var _ab = acc_barra()
         if (!is_undefined(_ab))
@@ -276,6 +292,24 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
     draw_set_halign(fa_left); draw_set_valign(fa_top)
     draw_sprite(spr_nm_title, clamp(global.idioma, 0, 5), cx + 118, cy + 102)
 
+    // Supermundos (como en Mario Maker 2): el planeta con Peach y el texto curvado
+    var _sy = cy + floor(global.vdy)
+    draw_set_alpha(0.25); draw_set_colour(c_black); px_elipse(cx + 21 - global.vdx, _sy + 180, cx + 45 - global.vdx, _sy + 204, false); draw_set_alpha(1); draw_set_colour(c_white)
+    draw_sprite_ext(spr_mw_planeta, 0, cx + 32 - global.vdx, _sy + 189, 0.16, 0.16, 0, c_white, 1)
+    draw_sprite_ext(spr_mw_socorro, floor(current_time / 250) mod 4, cx + 32 - global.vdx, _sy + 177, 0.3, 0.3, 0, c_white, 1)
+    draw_sprite_ext(spr_mw_arco, clamp(global.idioma, 0, 4), cx + 6 - global.vdx, _sy + 157, 0.203, 0.203, 0, c_white, 1)
+    if (pantalla == "hub" && dentro(mx, my, 8 - global.vdx, 157 + floor(global.vdy), 48, 48) && !_bloq) esquinas(cx + 10 - global.vdx, _sy + 159, 44, 44)
+
+    // Contrarrelojes Ninji: el botón azul ancho de abajo
+    draw_set_alpha(0.25); draw_set_colour(c_black); px_roundrect(cx + 112, _sy + 188, cx + 272, _sy + 210, 5, 5, false); draw_set_alpha(1)
+    draw_set_colour(make_colour_rgb(67, 150, 215)); px_roundrect(cx + 112, _sy + 187, cx + 272, _sy + 209, 5, 5, false)
+    draw_set_colour(c_white); draw_set_halign(fa_left); draw_set_valign(fa_middle)
+    var _nj_t = tr("Contrarrelojes Ninji", "Ninji Speedruns", "Contrarrelógios Ninji", "Gare a tempo Ninji", "忍者竞速"), _nj_x = cx + 192 - (string_width(_nj_t) * 0.88 + 22) / 2
+    ninji_duerme(_nj_x + 9, _sy + 198, 0.21)
+    draw_text_transformed(_nj_x + 22, _sy + 198, _nj_t, 0.88, 0.88, 0)
+    draw_set_halign(fa_left); draw_set_valign(fa_top)
+    if (pantalla == "hub" && dentro(mx, my, 112, 187 + floor(global.vdy), 160, 22) && !_bloq) esquinas(cx + 112, _sy + 187, 160, 22)
+
     // Pestaña ID (buscar un nivel por su código)
     var _azul = make_colour_rgb(52, 84, 200)
     draw_set_colour(_azul); px_roundrect(cx + 336 + global.vdx, cy + 42 - hub_sep(), cx + 392 + global.vdx, cy + 68 - hub_sep(), 6, 6, false)
@@ -323,7 +357,7 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
             if (is_struct(sel)) dibujar_ficha(mx, my)
             // Volver (lo cierra el paso, como tocar fuera de la ficha)
             draw_sprite(spr_back_button_white, 0, cx + 27, cy + 180)
-            if (dentro(mx, my, 27, 180, 23, 23) && !instance_exists(obj_edit_menu) && !instance_exists(obj_nm_reportar) && !instance_exists(obj_ventana_verificar)) esquinas(cx + 27, cy + 180, 23, 23)
+            if (dentro(mx, my, 27, 180, 23, 23) && !instance_exists(obj_edit_menu) && !(instance_exists(obj_nm_reportar) || instance_exists(obj_comentarios)) && !instance_exists(obj_ventana_verificar)) esquinas(cx + 27, cy + 180, 23, 23)
         }
         draw_set_valign(fa_top); draw_set_color(c_white)
         exit
@@ -345,78 +379,16 @@ if (pantalla == "hub" || pantalla == "perfil" || pantalla == "maker" || _det_per
         }
         else
         {
-            // Tarjeta del personaje
-            draw_set_colour(make_colour_rgb(222, 222, 218)); draw_rectangle(cx + 22, cy + 46, cx + 205, cy + 202, false)
-            draw_set_colour(make_colour_rgb(200, 200, 196)); px_borde(cx + 22, cy + 46, cx + 205, cy + 202)
-            var _dp = (perfil_de == "") ? [global.jugador, global.nm_ropa, global.nm_piel] : pj_de(perfil.name, perfil.character, variable_struct_exists(perfil, "outfit") ? perfil.outfit : "")
-            dibujar_pj(_dp[0], cx + 113, cy + 58, 4, _dp[1], _dp[2])
-            // ID de jugador (para buscarlo con el botón ID)
-            if variable_struct_exists(perfil, "maker_id")
-            {
-                draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(col_gris)
-                draw_text(cx + 113, cy + 195, "ID: " + perfil.maker_id)
-            }
-            draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_colour(_osc)
-            // Puntos de creador
-            draw_sprite(spr_nm_icons, 9, cx + 236, cy + 50)
-            draw_text(cx + 296, cy + 52, mm.puntos)
-            draw_set_colour(c_white); px_roundrect(cx + 220, cy + 59, cx + 364, cy + 80, 4, 4, false)   // (sin el píxel de las esquinas)
-            draw_set_colour(col_oscuro); draw_text_transformed(cx + 293, cy + 66, string(perfil.maker_points), 2, 2, 0)
-            // Medallas: 5 arriba (creador y niveles) y 5 abajo (Desafío sin fin)
-            draw_set_colour(_osc); draw_text(cx + 292, cy + 89, mm.medallas)
-            var _rk = perfil.maker_rank, _er = perfil.endless_rank
-            var _ok = [_rk > 0 && _rk <= 10, _rk > 0 && _rk <= 50, perfil.uploaded >= 10, perfil.cleared >= 50, perfil.played >= 100,
-                _er[0] > 0 && _er[0] <= 50, _er[1] > 0 && _er[1] <= 50, _er[2] > 0 && _er[2] <= 50, _er[3] > 0 && _er[3] <= 50,
-                (perfil.endless[0] + perfil.endless[1] + perfil.endless[2] + perfil.endless[3]) > 0]
-            var _ico = [9, 0, 5, 7, 1, 8, 8, 8, 8, 4]   // corazón, corazón, bandera, meta, pisadas, sin fin..., reloj
-            var _caja = [[0, 0, 10, 8], [0, 0, 10, 8], [3, 0, 6, 8], [0, 0, 9, 9], [0, 0, 10, 8], [0, 1, 7, 7], [0, 1, 7, 7], [0, 1, 7, 7], [0, 1, 7, 7], [1, 0, 8, 8]]
-            var _med_hov = -1
-            for (var k = 0; k < 10; k++)
-            {
-                var _mx0 = cx + 233 + (k mod 5) * 30, _my0 = cy + 106 + (k div 5) * 24
-                // Lo que se ve del icono (esquina y tamaño), para centrarlo; el círculo es par o impar como él
-                var _b = _caja[k], _dm = 20 + (_b[2] mod 2), _cx0 = _mx0 - 10, _cy0 = _my0 - 10
-                draw_set_colour(_ok[k] ? make_colour_rgb(255, 196, 30) : make_colour_rgb(226, 226, 222))
-                px_ovalo(_cx0, _cy0, _dm, _dm, false)
-                draw_set_colour(_ok[k] ? make_colour_rgb(200, 130, 0) : make_colour_rgb(205, 205, 200))
-                px_ovalo(_cx0, _cy0, _dm, _dm, true)
-                var _est = (k >= 5 && k < 9) ? 4 : 0   // debajo van las estrellas de la dificultad
-                draw_sprite_ext(spr_nm_icons, _ico[k], _cx0 + (_dm - _b[2]) / 2 - _b[0], _cy0 + (_dm - _b[3] - _est) / 2 - _b[1], 1, 1, 0, _ok[k] ? c_white : make_colour_rgb(150, 150, 150), _ok[k] ? 1 : 0.6)
-                if (_est > 0)
-                {
-                    draw_set_colour(c_white)
-                    for (var e = 0; e <= k - 5; e++) px_estrella(_cx0 + (_dm - ((k - 4) * 4 - 1)) / 2 + e * 4, _cy0 + 13, false)
-                }
-                if (point_distance(mx, my, _mx0 - cx, _my0 - cy) <= 10 && !_bloq) _med_hov = k
-            }
-            draw_set_colour(make_colour_rgb(130, 115, 100))
-            draw_text(cx + 292, cy + 141, (_med_hov >= 0) ? mm.medalla[_med_hov] : "")
-            // Desafío sin fin: el mejor récord en cada dificultad
-            draw_set_colour(_osc); draw_text(cx + 292, cy + 159, mm.sinfin)
-            draw_set_colour(c_white); px_roundrect(cx + 220, cy + 167, cx + 364, cy + 200, 4, 4, false)
-            for (var k = 0; k < 4; k++)
-            {
-                var _cen = [238, 274.5, 310.5, 347][k]   // centro de la columna, entre barrita y barrita
-                draw_set_colour(make_colour_rgb(255, 180, 0))
-                for (var e = 0; e <= k; e++) px_estrella(cx + floor(_cen - (k * 7 + 5) / 2 + 0.5) + e * 7, cy + 172, true)
-                if (k > 0) { draw_set_colour(make_colour_rgb(214, 206, 192)); px_caja(cx + 220 + k * 36, cy + 171, 1, 26) }   // separación
-                draw_set_colour(col_oscuro); draw_set_halign(fa_left)
-                var _num = string(perfil.endless[k])
-                draw_text(cx + floor(_cen - (string_width(_num) - 1) / 2 + 0.5), cy + 189, _num)   // (la letra deja un píxel vacío detrás)
-                draw_set_halign(fa_center)
-            }
+            perfil_resumen(cx, cy, mx, my, _bloq)
             draw_set_halign(fa_left); draw_set_valign(fa_top)
         }
     }
     else
     {
         // Lista de niveles (subidos, me gusta o jugados); se carga más al llegar abajo
-        for (var i = 0; i < array_length(niveles); i++)
-        {
-            var _y0 = 46 + i * card_paso - perfil_scroll
-            if (_y0 > 216 || _y0 + 51 < 40) continue
-            tarjeta(niveles[i], cx + card_x, cy + _y0, dentro(mx, my, card_x, _y0, 252, 51) && my > 40 && my < 208 && !_bloq)
-        }
+        // (recortada: las tarjetas no se salen del marco)
+        perfil_pinta = [cx, cy, mx, my, _bloq]
+        recorte(3, cx + 14, cy + 40, 356, 169, perfil_lista)
         var aviso = cargando ? txt.cargando : ((mensaje != "") ? mensaje : ((array_length(niveles) == 0) ? txt.vacio : ""))
         if (cargando) draw_sprite_ext(spr_load_image, 1, cx + 192, cy + ((array_length(niveles) == 0) ? 118 : 196), 1, 1, -current_time * 0.36, make_colour_rgb(150, 140, 120), 1)
         if (aviso != "" && array_length(niveles) == 0)
@@ -586,10 +558,20 @@ if (pantalla == "mj_niveles")
     if (array_length(mj_hov_n) != array_length(_lista)) mj_hov_n = array_create(array_length(_lista), 0)
     for (var i = 0; i < array_length(_lista); i++)
     {
-        var x0 = cx + card_x, y0 = cy + 56 - _vb + i * card_paso - mj_scroll
+        var x0 = cx + card_x, y0 = cy + 56 - _vb + lis_y(i) - mj_scroll, _ka = lis_k(i)
         var _hc = dentro(mx, my, card_x, y0 - cy, 252, 51) && my > 50 - _vb && my < 186 + _vb && !instance_exists(obj_edit_menu)
         mj_hov_n[i] = clamp(mj_hov_n[i] + (_hc ? 0.25 : -0.25), 0, 1)
-        if (y0 > cy + 190 + _vb || y0 + 51 < cy + 50 - _vb) continue
+        if (y0 > cy + 190 + _vb || y0 + 51 + FICHA_MAS * _ka < cy + 50 - _vb) continue
+        if (_ka > 0 && mj_tab == 0)
+        {
+            draw_set_alpha(0.25); draw_set_colour(c_black); px_roundrect(x0 + 2, y0 + 3, x0 + 254, y0 + 53 + FICHA_MAS * _ka, 6, 6, false); draw_set_alpha(1); draw_set_colour(c_white)
+            ficha_mj = true
+            var _tm = (my <= 50 - _vb || my >= 188 + _vb || instance_exists(obj_edit_menu))
+            lis_dibuja(i, _lista[i], x0, y0, _tm ? -999 : mx, _tm ? -999 : my, _hc)
+            ficha_mj = false
+            draw_set_halign(fa_left); draw_set_valign(fa_top)
+            continue
+        }
         // Sombra y tarjeta (se ensancha al pasar el ratón, como en Explorar)
         draw_set_alpha(0.25); draw_set_colour(c_black)
         px_roundrect(x0 + 2, y0 + 3, x0 + 254, y0 + 53, 6, 6, false)
@@ -631,8 +613,8 @@ if (pantalla == "mj_niveles")
         draw_set_valign(fa_top)
         if (_hc) esquinas(x0 - 4, y0, 260, 51)
     }
-    var _tot = array_length(_lista) * card_paso
-    if (_tot > 132 + 2 * _vb) barra(cx, cy, mj_scroll / max(1, _tot - 132 - 2 * _vb), make_colour_rgb(255, 190, 90), make_colour_rgb(150, 60, 10))
+    var _tot = lis_y(array_length(_lista))
+    if (_tot > 132 + 2 * _vb) barra(cx, cy, clamp(mj_scroll / max(1, _tot - 132 - 2 * _vb), 0, 1), make_colour_rgb(255, 190, 90), make_colour_rgb(150, 60, 10))
     var _av = (mj_tab == 0) ? (mj_cargando ? txt.cargando : ((mj_msg != "") ? mj_msg : ((array_length(mj_mundo) == 0) ? txt.vacio : ""))) : ((array_length(mj_locales) == 0) ? mj_txt.sin_locales : "")
     if (mj_tab == 0 && mj_cargando)
         draw_sprite_ext(spr_load_image, 1, cx + 193, cy + 110, 1, 1, -current_time * 0.36, c_white, 1)
@@ -658,6 +640,7 @@ if (pantalla == "mj_niveles")
         _fy++
     }
 
+    flecha_dibuja(cx, cy, 186 + _vb, mx, my)
     // Barra de abajo semitransparente: se ven las tarjetas que pasan por detrás
     draw_set_colour(mj_marron)
     draw_set_alpha(0.6)
@@ -1174,14 +1157,16 @@ if (pantalla == "lista")
     for (var i = 0; i < array_length(niveles); i++)
     {
         var n = niveles[i]
-        var x0 = cx + card_x, y0 = cy + card_y0 - _vb + i * card_paso - scroll
-        if (y0 > cy + 216 + global.vdy || y0 + 51 < cy + 40 - _vb) continue
-        var hov_card = (dentro(mx, my, card_x, card_y0 - _vb + i * card_paso - scroll, 252, 51) && my > 48 - _vb && !popup_id && !instance_exists(obj_edit_menu))
-        tarjeta(n, x0, y0, hov_card)
+        var x0 = cx + card_x, y0 = cy + card_y0 - _vb + lis_y(i) - scroll
+        if (y0 > cy + 216 + global.vdy || y0 + 51 + FICHA_MAS * lis_k(i) < cy + 40 - _vb) continue
+        var hov_card = (dentro(mx, my, card_x, y0 - cy, 252, 51) && my > 48 - _vb && !popup_id && !instance_exists(obj_edit_menu))
+        var _tapa = (my <= 48 - _vb || popup_id || instance_exists(obj_edit_menu) || instance_exists(obj_comentarios) || (lis_flecha > 0 && dentro(mx, my, 345 + floor(global.vdx), 192 + _vb, 21, 20)))
+        lis_dibuja(i, n, x0, y0, _tapa ? -999 : mx, _tapa ? -999 : my, hov_card)
     }
     // Barra de desplazamiento
-    var total_h = max(1, array_length(niveles) * card_paso)
-    barra(cx, cy, (total_h > 160 + 2 * _vb) ? scroll / (total_h - 160 - 2 * _vb) : 0)
+    var total_h = max(1, lis_y(array_length(niveles)))
+    barra(cx, cy, (total_h > 160 + 2 * _vb) ? clamp(scroll / (total_h - 160 - 2 * _vb), 0, 1) : 0)
+    flecha_dibuja(cx, cy, 212 + _vb, mx, my)
 
     // Cargando: indicador blanco girando con el texto debajo (como en el original)
     if (cargando)

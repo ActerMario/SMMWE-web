@@ -10,12 +10,14 @@ if (obj_levelmanager.editor == 1 && obj_levelmanager.editor_sonidos == 0 && glob
                 if (mouse_x > x && mouse_x < (x + 16) && mouse_y > y && mouse_y < (y + 16))
                 {
                     poder_girar = 1
+                    if (arbol_3dw()) arbol_ajusta()
                     draw_p = 1
                     obj_cursor.move_tuberia = 1
                 }
                 else if (mouse_x > x && mouse_x < (x + 16) && mouse_y > ((y + (16 * size_y)) - 16) && mouse_y < (y + (16 * size_y)))
                 {
                     poder_girar = 2
+                    if (arbol_3dw()) arbol_ajusta()
                     draw_p = 2
                     obj_cursor.move_tuberia = 1
                 }

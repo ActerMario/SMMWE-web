@@ -1,11 +1,11 @@
 var _cx = cam_x, _cy = cam_y, _px = puerta_x + pdesl
 // Puerta
-if (pspr == spr_doorlock_anim)
+if (pspr == spr_in5_doorlock_anim)
     draw_sprite(pspr, floor(pfr), _cx + _px, _cy + 168)
 else
     draw_sprite(pspr, floor(pfr), _cx + _px - 8, _cy + 168)
 if (llave_puerta >= 0)
-    draw_sprite(spr_doorlock_anim_key, floor(llave_puerta), _cx + _px - 8, _cy + 168)
+    draw_sprite(spr_in5_doorlock_anim_key, floor(llave_puerta), _cx + _px - 8, _cy + 168)
 if (brillo >= 0)
     draw_sprite(spr_sparkles_door, floor(brillo), _cx + _px - 8, _cy + 168)
 // Personajes
@@ -13,7 +13,7 @@ if (bvis > 0) draw_sprite_ext(bspr, floor(bfr), _cx + bx + desliza, _cy + suelo,
 if (evis > 0) draw_sprite_ext(espr, floor(efr), _cx + ex + desliza, _cy + suelo, edir, 1, 0, c_white, (evis > 1) ? (1 - (evis - 1) / 8) : 1)
 if (mvis > 0) draw_sprite_ext(mspr, floor(mfr), _cx + mx + desliza, _cy + suelo, mdir, 1, 0, c_white, 1)
 if (lvis > 0) draw_sprite_ext(lspr, floor(lfr), _cx + lx, _cy + suelo, ldir, 1, 0, c_white, 1)
-if (kvis > 0) draw_sprite(spr_key, floor(kfr), _cx + kx, _cy + ky)
+if (kvis > 0) draw_sprite(spr_in5_key, floor(kfr), _cx + kx, _cy + ky)
 if (navidad)
 {
     // Gorro de Papá Noel encima de la cabeza de cada uno

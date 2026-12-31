@@ -1,7 +1,16 @@
 // Al salir de un nivel o del editor se para todo: antes solo se paraba una lista de sonidos y los
 // demás en bucle (Boom Boom, el payaso, la hélice, nadar...) seguían sonando en los menús
 if (room == rm_guardabot_play || room == rm_editor)
-    audio_stop_all()
+{
+    if (global.quiz_sigue)   // todo menos la canción del quiz
+    {
+        var _snds = asset_get_ids(asset_sound)
+        for (var _j = 0; _j < array_length(_snds); _j++)
+            if (_snds[_j] != snd_hi_quiz && audio_is_playing(_snds[_j])) audio_stop_sound(_snds[_j])
+    }
+    else audio_stop_all()
+}
+global.mp_sonido = {}
 var sx = obj_persistent.s
 global.save_changes = 0
 global.sounds_level = 0

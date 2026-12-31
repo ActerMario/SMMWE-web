@@ -3,6 +3,8 @@ persistent = true
 chat_txt = undefined            // lo que se escribe en el chat (PC y Android; en la web es un cuadro de la página)
 resp_t = array_create(4, 0)     // cuándo reaparece cada jugador muerto (0 = no está esperando)
 muerto_en = array_create(4, undefined)  // dónde murió cada jugador que espera para reaparecer
+burb = array_create(4, undefined)       // burbuja en la que vuelve cada jugador (ver scr_mj_contacto)
+burb_pop = []                            // las que acaban de explotar
 reponer = []
 reponer_vistos = {}
 reponer_tope = 0
