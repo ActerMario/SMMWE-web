@@ -57,10 +57,10 @@ if (global.nm_play != 0)
 }
 else
 {
-	title = global.hist_activo ? scr_language(13) : scr_language(15)
-    texto = global.hist_activo ? global.level_name : global.levelguardabot
+	title = scr_language(15)
+    texto = global.levelguardabot
     level = scr_add3points(texto, 205, 40)  
-	author = global.hist_activo ? "SMM:WE" : global.user_gb
+	author = global.user_gb
 	likes = "--"
 	intentos = "--"
     tag1 = global.tag1_pub

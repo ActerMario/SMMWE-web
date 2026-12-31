@@ -28,7 +28,6 @@ function sfx_bucle(_s) {
 	switch (_s)
 	{
 		case snd_sfx_19_mus: return 9.518
-		case snd_hi_quiz: return 18.7075   // (la del Modo Historia: la entrada suena una sola vez)
 		case snd_sfx_45_mus: return 4.091
 		case snd_sfx_46_mus: return 9.863
 		case snd_sfx_47_mus: return 0.45

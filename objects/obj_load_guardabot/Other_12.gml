@@ -267,7 +267,6 @@ switch global.bg_level
         break
 }
 
-if (room != rm_title) obj_levelmanager.levelmusic = hist_musica(obj_levelmanager.levelmusic)
 obj_levelmanager.levelmusic_original = obj_levelmanager.levelmusic
 if (room == rm_title)
 {

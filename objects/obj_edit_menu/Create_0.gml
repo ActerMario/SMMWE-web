@@ -19,9 +19,9 @@ if (!instance_exists(obj_button_home))
             image_index = _i
             if (_i == 0 || _i == 4) { sprite_index = spr_bh_ancho; image_index = (_i == 4) ? 1 : 0 }
             if (_i == 3 || _i == 5) { sprite_index = spr_bh_robot; image_index = (_i == 5) ? 1 : 0 }
-            // Desde Mario Sin Fin y el Modo Historia (los dos dentro de Niveles Mundiales) se puede ir a Niveles Mundiales
-            var _his = instance_exists(obj_historia), _dsm = (_his || instance_exists(obj_sinfin))
-            if ((_i == 0 && room == rm_editor) || (_i == 3 && room == rm_guardabot) || (_i == 2 && room == rm_course_world && !_dsm && _sm == "" && !global.apk_red) || (_i == 1 && _his) || (_i == 4 && _sm == "editor") || (_i == 5 && _sm == "robot"))
+            // En el Desafío Super Mario (dentro de Niveles Mundiales) se puede ir a Niveles Mundiales, pero no al Desafío
+            var _dsm = instance_exists(obj_sinfin)
+            if ((_i == 0 && room == rm_editor) || (_i == 3 && room == rm_guardabot) || (_i == 2 && room == rm_course_world && !_dsm && _sm == "" && !global.apk_red) || (_i == 1 && _dsm) || (_i == 4 && _sm == "editor") || (_i == 5 && _sm == "robot"))
             {
                 bh_pulsa()
                 disabled = 1

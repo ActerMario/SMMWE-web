@@ -5,7 +5,7 @@ if (room == rm_editor)
 }
 if (global.levelmusic != levelmusic)
 {
-    if (!global.quiz_sigue || global.levelmusic != snd_hi_quiz) snd3dw_stop(global.levelmusic)
+    snd3dw_stop(global.levelmusic)
     global.levelmusic = levelmusic
 }
 global.yoshi = 0

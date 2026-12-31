@@ -25,7 +25,6 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && !pu
     snd3dw_stop(snd_DSM_4)
     snd3dw_stop(snd_guardabot)
     sm_para_musica()
-    hist_para_musica()
     snd3dw_stop(snd_music_mario_land)
     snd3dw_stop(snd_SMB_master_sword)
     snd3dw_stop(snd_SMB_master_sword_underground)
@@ -44,11 +43,21 @@ if (disabled == 0 && press == 1 && (!instance_exists(obj_settings_panel)) && !pu
             alarm[1] = 15
             break
         case 1:
-            // Modo Historia (obj_historia, en la sala de Niveles Mundiales): sin cuenta también
-            global.hist_abrir = 1
-            snd3dw_play(snd_modo_historia, 0, false)
-            bh_pulsa()
-            alarm[1] = 15
+            if (!online_logged_in())
+            {
+                if instance_exists(obj_cursor)
+                    obj_cursor.active_menu = 0
+                press = 1
+                instance_create((camera_get_view_x(view_get_camera(0)) + 112), (camera_get_view_y(view_get_camera(0)) + 12), obj_iname_control2)
+            }
+            else
+            {
+                // Desafío Super Mario: el Desafío de Mario Sin Fin (en la sala de Niveles Mundiales)
+                global.sf_abrir = 1
+                snd3dw_play(snd_modo_historia, 0, false)
+                bh_pulsa()
+                alarm[1] = 15
+            }
             break
         case 2:
             if (!online_logged_in())

@@ -510,5 +510,4 @@ if (online_logged_in() && aj_api_externo() == "" && get_timer() / 1000 - online_
     online_ping_id = online_request("POST", "/api/me/ping", { menu: online_menu() })
 }
 yoshi_ritmo_paso()   // su percusión en la música (scr_ajustes2)
-hist_cuenta_paso()   // la partida del Modo Historia (scr_historia)
 pj_cuenta_paso()   // tu personaje, igual en todos los dispositivos (scr_web)

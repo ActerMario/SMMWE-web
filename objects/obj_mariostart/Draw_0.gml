@@ -19,10 +19,9 @@ if (global.aniv_activo)
 }
 else if (global.nm_play == 0 && global.levelguardabot == ONLINE_TMP_LEVEL)
 {
-    // Modo Historia, Supermundos...: el nivel se ha copiado a un archivo de paso, cuyo nombre no hay que enseñar
+    // Supermundos...: el nivel se ha copiado a un archivo de paso, cuyo nombre no hay que enseñar
     var _nx = camera_get_view_x(view_get_camera(0)), _ny = camera_get_view_y(view_get_camera(0))
     draw_text(_nx + round((384 - string_width(level_name)) / 2), _ny + 28, level_name)
-    if (global.hist_activo) draw_text(_nx + 26, _ny + 48, string(global.hist_nivel + 1) + "/" + string(HIST_N))
 }
 else if (global.nm_play != 0)
 {

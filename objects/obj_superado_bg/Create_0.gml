@@ -2,7 +2,6 @@
 /// el texto animado y después la franja amarilla con los datos del nivel, los votos y los botones
 // Desde el Guardabot (no Niveles Mundiales) se hace lo mismo que en las demás metas
 if (global.aniv_activo) aniv_superado()
-else if (global.hist_activo) hist_superado()
 else if (global.nm_play == 0 && global.level_g == 1)
 {
     nivel_marcar_completado(global.levelguardabot)
@@ -42,7 +41,7 @@ milis = round(global.ms + global.ms_check)   // como el original
 // Datos del nivel: el de Niveles Mundiales o el del Guardabot
 if (global.aniv_activo)
     nombre = global.aniv_nombres[clamp(global.aniv_nivel - 1, 0, 5)]
-else if (global.nm_play != 0 || global.hist_activo)
+else if (global.nm_play != 0)
     nombre = global.level_name
 else
     nombre = string_copy(global.levelguardabot, 1, max(0, string_length(global.levelguardabot) - 4))

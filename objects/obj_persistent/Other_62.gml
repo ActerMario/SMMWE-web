@@ -1,6 +1,5 @@
 // Respuesta del aviso "sigo conectado": mensajes de los administradores para esta cuenta
 if (pj_cuenta_respuesta()) exit   // tu personaje, de la cuenta
-if (hist_cuenta_respuesta()) exit   // Modo Historia
 if (sinfin_nube_respuesta()) exit   // Desafío de Mario Sin Fin
 if (async_load[? "id"] == global.nj_req && global.nj_req != -1 && async_load[? "status"] != 1)
 {

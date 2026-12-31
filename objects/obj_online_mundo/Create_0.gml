@@ -300,8 +300,7 @@ snd3dw_stop(snd_titlemusic_night)
 snd3dw_stop(snd_titlemusic_night_normal)
 snd3dw_stop(snd_titlemusic_smw)
 snd3dw_stop(snd_titlemusic_navidad)
-if (global.hist_activo || global.hist_abrir) snd3dw_stop(snd_super_experto)   // el Modo Historia usa esta sala, pero no es de Niveles Mundiales
-else if (!snd3dw_playing(snd_super_experto))
+if (!snd3dw_playing(snd_super_experto))
     snd3dw_play(snd_super_experto, 99, true)
 
 // ---- Formulario de búsqueda (mismas filas que SMM:WE 3.5.1) ----
@@ -342,7 +341,7 @@ if (variable_global_exists("nm_fallo_carga") && global.nm_fallo_carga)
 {
     global.nm_fallo_carga = 0
     // Si es un nivel de la lista, se ofrece arreglarlo y volver a entrar
-    if (global.levelguardabot == ONLINE_TMP_LEVEL && file_exists(global.directorio + ONLINE_TMP_LEVEL) && is_undefined(global.mp_sala) && !global.mj_activo && global.sf_activo == 0 && global.hist_activo == 0)
+    if (global.levelguardabot == ONLINE_TMP_LEVEL && file_exists(global.directorio + ONLINE_TMP_LEVEL) && is_undefined(global.mp_sala) && !global.mj_activo && global.sf_activo == 0)
     {
         repara_v = variable_global_exists("nm_vuelta") ? global.nm_vuelta : undefined
         repara_pregunta(function() {
@@ -388,14 +387,8 @@ if (global.sf_activo || (variable_global_exists("sf_abrir") && global.sf_abrir))
     }
 }
 
-// Modo Historia (obj_historia): se entra desde el menú principal o se vuelve de un encargo
-if (global.hist_activo || global.hist_abrir)
-{
-    pantalla = "supermundo"
-    instance_create_depth(0, 0, depth - 1, obj_historia)
-}
 // Vuelta de un nivel de un supermundo, o se entra desde el menú principal (Crear un mundo, Mundobot)
-else if (global.sm_activo || global.sm_abrir != "")
+if (global.sm_activo || global.sm_abrir != "")
 {
     pantalla = "supermundo"
     instance_create_depth(0, 0, depth - 1, obj_supermundo)

@@ -33,7 +33,6 @@ else if (global.nm_play != 0) and (global.dsm == 0)
     global.online_return = 0
     room_goto(rm_course_world)
 }
-else if (global.hist_activo) room_goto(rm_course_world)   // Modo Historia
 else
     room_goto(rm_guardabot)
 }

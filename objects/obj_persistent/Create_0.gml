@@ -140,7 +140,6 @@ global.sf_jugados = ""     // códigos ya jugados (para no repetir)
 global.vol_musica = 1; pegado_init()
 global.sfx_vol = 1; global.sfx_vuelve = 0.1; global.sfx_tele = 0; global.musica_voces = []; global.camara_invertida = 0; global.cam_dif = 0; global.cam_dorm = []; global.camara_offset = 0   // (aj_api_cargar)
 nj_iniciar()               // Contrarrelojes Ninji (scr_ninji)
-hist_iniciar()             // Modo Historia (scr_historia)
 sm_iniciar()               // Supermundos (scr_supermundo)
 aniv_iniciar()             // Super Anniversary World (scr_aniversario)
 global.sf_resultado = ""   // cómo acabó el último nivel: superado, skip, gameover, salir
@@ -173,7 +172,6 @@ global.levelmusic = snd_gameover
 global.drez = "2559F35097-2021"
 global.ctor = "2026 | SMMWE WEB" // 
 global.ver = "V6.0.0"   // versión de la web (la del último release)
-global.quiz_sigue = false   // la canción del quiz sigue sonando al pasar a la otra zona (zona_viajar)
 global.descver = "Build ver. 3.6.0 V2 Web " + global.ver + " - 31122026"   // como el "Build ver. 3.5.1 V1 - 24102025" del original
 online_ping_id = -1      // petición del aviso (su respuesta trae los mensajes de los administradores)
 admin_msgs = []          // mensajes de administradores por mostrar arriba {de, texto}
